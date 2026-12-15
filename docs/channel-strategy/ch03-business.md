@@ -2,7 +2,7 @@
 
 # ch03-business — Business & brands
 
-**Nome:** Fork Ledger (proposto, aguardando aprovação) · **Handle:** a verificar (proposta em brand/brand.yaml) · **Onda:** 1 · **Papel:** revenue
+**Nome:** Fork Ledger (aprovado em 2026-12-15, P-16) · **Handle:** a verificar (proposta em brand/brand.yaml) · **Onda:** 1 · **Papel:** revenue
 
 ## 1. Posicionamento
 | Campo | Definição |

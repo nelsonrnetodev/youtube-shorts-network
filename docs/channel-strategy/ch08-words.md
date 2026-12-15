@@ -2,7 +2,7 @@
 
 # ch08-words — Language & etymology
 
-**Nome:** Word Wayfarer (proposto, aguardando aprovação) · **Handle:** a verificar (proposta em brand/brand.yaml) · **Onda:** 1 · **Papel:** reach
+**Nome:** Word Wayfarer (aprovado em 2026-12-15, P-16) · **Handle:** a verificar (proposta em brand/brand.yaml) · **Onda:** 1 · **Papel:** reach
 
 ## 1. Posicionamento
 | Campo | Definição |

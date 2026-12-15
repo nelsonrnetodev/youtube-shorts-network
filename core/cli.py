@@ -1,0 +1,261 @@
+"""Command line for the whole pipeline.  python -m core.cli <command> --help
+
+Typical day:
+    sync                                   load channels and config ideas into the database
+    new-script ch09-horror --idea "..."    write a script skeleton from an idea
+    add-script channels/ch09-horror/scripts/<slug>.md
+    add-asset music/drone-01.wav --kind music --source "YouTube Audio Library" --license "YouTube Audio Library"
+    set-render 12 renders/ch09/012.mp4 --thumbnail renders/ch09/012.jpg
+    qa 12                                  automated policy gate
+    approve 12 --reviewer "Name"           human sign-off (after watching the render)
+    schedule ch09-horror --apply           assign publish times
+    publish                                dry run: shows the exact API requests
+    publish --live                         uploads through the official API (private + publishAt)
+    metrics                                pull Analytics (needs OAuth tokens)
+    dashboard                              build data/dashboard/index.html
+"""
+from __future__ import annotations
+
+import argparse
+import json
+import re
+import sys
+from datetime import date, datetime, timedelta, timezone
+from pathlib import Path
+
+from core.channels.channel_config import ROOT, load
+from core.db import connect, sync_channels
+
+
+def _con():
+    return connect()
+
+
+def cmd_sync(a):
+    con = _con()
+    n = sync_channels(con)
+    ideas = con.execute("SELECT COUNT(*) n FROM ideas").fetchone()["n"]
+    print(f"{n} channels, {ideas} ideas in {con.execute('PRAGMA database_list').fetchone()['file']}")
+
+
+def slugify(t: str) -> str:
+    return re.sub(r"[^a-z0-9]+", "-", t.lower()).strip("-")[:60]
+
+
+def cmd_new_script(a):
+    cfg = load(ROOT / "channels" / a.channel)
+    idea = next((i for i in cfg["ideas"] if i["title"] == a.idea), None) if a.idea else None
+    title = a.title or (idea["title"] if idea else None)
+    if not title:
+        sys.exit("give --idea (a title from the channel config) or --title")
+    fmt = a.format or (idea["format"] if idea else cfg["formats"][0]["id"])
+    fiction = "fiction" in cfg["story_engine"]["truth"].lower() and "nonfiction" not in cfg["story_engine"]["truth"].lower()
+    path = ROOT / "channels" / a.channel / "scripts" / f"{slugify(title)}.md"
+    if path.exists():
+        sys.exit(f"{path.relative_to(ROOT)} already exists")
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text(f"""---
+channel: {a.channel}
+title: {json.dumps(title)}
+format: {fmt}
+hook: {a.hook or cfg['hooks'][0]['id']}
+idea: {json.dumps(idea['title']) if idea else 'null'}
+# series: {{name: "Season 1: ...", episode: 1, of: 6}}
+unique_insight: ""          # the thesis or reveal only this video has (6+ words)
+original: false             # set true once the script is written by us
+fiction: {'true' if fiction else 'false'}
+sources: []                 # URLs; required on factual channels
+synthetic_media: null       # true/false: realistic AI depiction of a real person, place or event?
+sensitive_advice: false
+paid_product_placement: false
+description: ""
+tags: []
+assets: []
+---
+[Visual direction lines go in brackets and are not counted as narration.]
+""", encoding="utf-8")
+    print(path.relative_to(ROOT))
+
+
+def cmd_add_script(a):
+    from core.pipeline.flow import add_script
+    con = _con()
+    for p in a.paths:
+        print(f"video {add_script(con, p)}: {p}")
+
+
+def cmd_add_asset(a):
+    from core.pipeline.flow import register_asset
+    con = _con()
+    aid = register_asset(con, a.path, a.kind, a.source, a.license, channel_id=a.channel, url=a.url,
+                         attribution=a.attribution, content_id_claim=a.content_id_claim, notes=a.notes)
+    print(f"asset {aid}: {a.path}")
+
+
+def cmd_set_render(a):
+    from core.pipeline.flow import set_render
+    set_render(_con(), a.video, a.render, a.thumbnail)
+    print("ok")
+
+
+def cmd_qa(a):
+    from core.pipeline import qa
+    passed, checks = qa.run(_con(), a.video, require_render=not a.no_render)
+    print(qa.report(checks))
+    print("\nPASSED: ready for human sign-off" if passed else "\nBLOCKED: fix the FAIL lines and run qa again")
+    sys.exit(0 if passed else 1)
+
+
+def cmd_approve(a):
+    from core.pipeline.flow import approve
+    approve(_con(), a.video, a.reviewer)
+    print(f"video {a.video} approved by {a.reviewer}")
+
+
+def cmd_reject(a):
+    from core.pipeline.flow import reject
+    reject(_con(), a.video, a.reason)
+    print("rejected")
+
+
+def cmd_schedule(a):
+    from core.pipeline.schedule import plan
+    start = date.fromisoformat(a.start) if a.start else date.today()
+    con = _con()
+    chans = [a.channel] if a.channel != "all" else [r["id"] for r in con.execute("SELECT id FROM channels ORDER BY id")]
+    for ch in chans:
+        for vid, title, at in plan(con, ch, start, a.days, apply=a.apply):
+            print(f"{ch}  video {vid}  {at}  {title}")
+    if not a.apply:
+        print("(preview; add --apply to save)")
+
+
+def cmd_publish(a):
+    from core.youtube.publish import publish
+    res = publish(_con(), live=a.live, horizon_hours=a.horizon, channel=a.channel)
+    for r in res:
+        state = "OK " if r["ok"] else "BLOCKED"
+        print(f"[{state}] {r['mode']} video {r['video_id']} {r['channel']} {r['publish_at']} {r['title']}")
+        for p in r.get("problems", []):
+            print(f"         - {p}")
+        if a.show and r.get("request"):
+            print(json.dumps(r["request"], indent=2))
+    if not res:
+        print("nothing due")
+    if not a.live:
+        print("(dry run: nothing was sent; use --live to upload)")
+    sys.exit(0 if all(r["ok"] for r in res) else 1)
+
+
+def cmd_auth(a):
+    from core.youtube import auth
+    url, state = auth.consent_url()
+    print("1. Sign in with the Google account that owns", a.channel, "and open:\n\n" + url + "\n")
+    print("2. After consent the browser goes to 127.0.0.1:8765 (the page may fail to load; that is fine).")
+    print("   Copy the `code` value from the address bar.")
+    code = input("code: ").strip()
+    token = auth.exchange_code(code)
+    out = Path(a.write_to) if a.write_to else None
+    name = auth.env_name(a.channel)
+    if out:
+        out.write_text(token, encoding="utf-8")
+        out.chmod(0o600)
+        print(f"Refresh token written to {out}. Store it as the secret {name}, e.g.\n  gh secret set {name} < {out}\nthen delete the file.")
+    else:
+        print(f"Store this as the secret {name} (do not commit it):\n{token}")
+
+
+def cmd_metrics(a):
+    from core.analytics.ingest import ingest_channel
+    from core.youtube import auth
+    con = _con()
+    chans = [a.channel] if a.channel else [r["id"] for r in con.execute("SELECT id FROM channels ORDER BY id")]
+    failed = 0
+    for ch in chans:
+        if not auth.has_token(ch):
+            print(f"{ch}: skipped ({auth.env_name(ch)} not set)")
+            continue
+        try:
+            n = ingest_channel(con, ch, auth.access_token(ch), days=a.days, revenue=a.revenue)
+            print(f"{ch}: {n} rows")
+        except Exception as e:  # report and continue with the other channels
+            failed += 1
+            print(f"{ch}: FAILED {e}")
+    sys.exit(1 if failed else 0)
+
+
+def cmd_import_studio(a):
+    from core.analytics.studio_csv import import_csv
+    n, mapping = import_csv(_con(), a.csv, a.channel, a.period_end)
+    print(f"{n} video rows imported; columns used: {mapping}")
+
+
+def cmd_tiers(a):
+    from core.pipeline import tiers
+    con = _con()
+    if a.set:
+        if not a.reviewer:
+            sys.exit("--reviewer is required to change a tier")
+        tiers.set_tier(con, a.set[0], a.set[1], a.reviewer)
+        print(f"{a.set[0]} -> {a.set[1]}")
+        return
+    for r in tiers.review(con):
+        print(f"{r.channel_id:18} {r.tier:6} {r.action:18} {'; '.join(r.reasons)}")
+
+
+def cmd_dashboard(a):
+    from core.dashboard.build import build
+    con = _con()
+    sync_channels(con)
+    print(build(con).relative_to(ROOT))
+
+
+def cmd_status(a):
+    con = _con()
+    rows = con.execute("SELECT channel_id, status, COUNT(*) n FROM videos GROUP BY 1, 2 ORDER BY 1, 2").fetchall()
+    if not rows:
+        print("no videos yet")
+    for r in rows:
+        print(f"{r['channel_id']:18} {r['status']:10} {r['n']}")
+
+
+def main(argv=None):
+    p = argparse.ArgumentParser(prog="python -m core.cli", description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    sub = p.add_subparsers(dest="cmd", required=True)
+    sub.add_parser("sync").set_defaults(f=cmd_sync)
+    s = sub.add_parser("new-script"); s.add_argument("channel"); s.add_argument("--idea"); s.add_argument("--title")
+    s.add_argument("--format"); s.add_argument("--hook"); s.set_defaults(f=cmd_new_script)
+    s = sub.add_parser("add-script"); s.add_argument("paths", nargs="+"); s.set_defaults(f=cmd_add_script)
+    s = sub.add_parser("add-asset"); s.add_argument("path"); s.add_argument("--kind", required=True)
+    s.add_argument("--source", required=True); s.add_argument("--license", required=True); s.add_argument("--channel")
+    s.add_argument("--url"); s.add_argument("--attribution"); s.add_argument("--content-id-claim", action="store_true")
+    s.add_argument("--notes"); s.set_defaults(f=cmd_add_asset)
+    s = sub.add_parser("set-render"); s.add_argument("video", type=int); s.add_argument("render"); s.add_argument("--thumbnail")
+    s.set_defaults(f=cmd_set_render)
+    s = sub.add_parser("qa"); s.add_argument("video", type=int)
+    s.add_argument("--no-render", action="store_true", help="check the script only (does not mark qa_passed)"); s.set_defaults(f=cmd_qa)
+    s = sub.add_parser("approve"); s.add_argument("video", type=int); s.add_argument("--reviewer", required=True); s.set_defaults(f=cmd_approve)
+    s = sub.add_parser("reject"); s.add_argument("video", type=int); s.add_argument("--reason", required=True); s.set_defaults(f=cmd_reject)
+    s = sub.add_parser("schedule"); s.add_argument("channel", help="channel id or 'all'"); s.add_argument("--days", type=int, default=14)
+    s.add_argument("--start"); s.add_argument("--apply", action="store_true"); s.set_defaults(f=cmd_schedule)
+    s = sub.add_parser("publish"); s.add_argument("--live", action="store_true"); s.add_argument("--channel")
+    s.add_argument("--horizon", type=int, default=48, help="upload videos due within N hours"); s.add_argument("--show", action="store_true")
+    s.set_defaults(f=cmd_publish)
+    s = sub.add_parser("auth"); s.add_argument("channel"); s.add_argument("--write-to"); s.set_defaults(f=cmd_auth)
+    s = sub.add_parser("metrics"); s.add_argument("--channel"); s.add_argument("--days", type=int, default=7)
+    s.add_argument("--revenue", action="store_true"); s.set_defaults(f=cmd_metrics)
+    s = sub.add_parser("import-studio"); s.add_argument("csv"); s.add_argument("--channel", required=True)
+    s.add_argument("--period-end", required=True); s.set_defaults(f=cmd_import_studio)
+    s = sub.add_parser("tiers"); s.add_argument("--set", nargs=2, metavar=("CHANNEL", "TIER")); s.add_argument("--reviewer")
+    s.set_defaults(f=cmd_tiers)
+    sub.add_parser("dashboard").set_defaults(f=cmd_dashboard)
+    sub.add_parser("status").set_defaults(f=cmd_status)
+    a = p.parse_args(argv)
+    try:
+        a.f(a)
+    except (RuntimeError, KeyError, ValueError) as e:
+        sys.exit(f"error: {e}")
+
+
+if __name__ == "__main__":
+    main()

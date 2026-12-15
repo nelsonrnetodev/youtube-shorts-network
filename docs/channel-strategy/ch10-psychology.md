@@ -2,7 +2,7 @@
 
 # ch10-psychology — Psychology & behavior
 
-**Nome:** Buggy Brain Lab (proposto, aguardando aprovação) · **Handle:** a verificar (proposta em brand/brand.yaml) · **Onda:** 2 · **Papel:** reach
+**Nome:** Buggy Brain Lab (aprovado em 2026-12-15, P-16) · **Handle:** a verificar (proposta em brand/brand.yaml) · **Onda:** 2 · **Papel:** reach
 
 ## 1. Posicionamento
 | Campo | Definição |

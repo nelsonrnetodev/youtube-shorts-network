@@ -2,7 +2,7 @@
 
 # ch05-history — History
 
-**Nome:** Pivotal Minute (proposto, aguardando aprovação) · **Handle:** a verificar (proposta em brand/brand.yaml) · **Onda:** 1 · **Papel:** revenue+reach
+**Nome:** Pivotal Minute (aprovado em 2026-12-15, P-16) · **Handle:** a verificar (proposta em brand/brand.yaml) · **Onda:** 1 · **Papel:** revenue+reach
 
 ## 1. Posicionamento
 | Campo | Definição |

@@ -2,7 +2,7 @@
 
 # ch09-horror — Horror fiction
 
-**Nome:** After Three Twelve (proposto, aguardando aprovação) · **Handle:** a verificar (proposta em brand/brand.yaml) · **Onda:** 1 · **Papel:** reach+serial-retention
+**Nome:** After Three Twelve (aprovado em 2026-12-15, P-16) · **Handle:** a verificar (proposta em brand/brand.yaml) · **Onda:** 1 · **Papel:** reach+serial-retention
 
 ## 1. Posicionamento
 | Campo | Definição |

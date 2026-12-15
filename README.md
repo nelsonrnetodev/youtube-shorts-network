@@ -2,7 +2,7 @@
 
 A data-driven media operation of **10 English-language YouTube channels**, **Shorts-only and built on short stories** (decision D-06), built to be produced, published, measured and optimized from one central system.
 
-> **Current phase: 3 — Branding (complete, awaiting owner review).** Names, logos, avatars, banners, watermarks, Shorts title cards and a visual guide per channel: [`docs/brand/README.md`](docs/brand/README.md).
+> **Current phase: 4 — Infrastructure (built, awaiting owner review).** Pipeline, QA gate, scheduler, publisher, analytics and dashboard: [`docs/architecture/README.md`](docs/architecture/README.md). Branding: [`docs/brand/README.md`](docs/brand/README.md).
 > Start here: [`docs/channel-strategy/00-network-strategy.md`](docs/channel-strategy/00-network-strategy.md) · Phase 1: [`docs/opportunity-report.md`](docs/opportunity-report.md)
 
 ## Phase status
@@ -10,8 +10,8 @@ A data-driven media operation of **10 English-language YouTube channels**, **Sho
 |---|---|---|
 | 1. Research | Market, competitors, niches, **official monetization policy validation**, opportunity report | ✅ Done (approved) |
 | 2. Strategy | 10 channels, positioning, aesthetics, editorial strategy, growth plan | ✅ Done (Shorts-only, D-06) |
-| 3. Branding | Names, handles, logos, banners, visual guides (real files) | ✅ Done, under review (handles and trademarks to verify) |
-| 4. Infrastructure | Architecture, per-channel config, database, dashboard, publishing | — |
+| 3. Branding | Names, handles, logos, banners, visual guides (real files) | ✅ Names approved (P-16); handles to claim, trademarks to check |
+| 4. Infrastructure | Architecture, per-channel config, database, dashboard, publishing | ✅ Built and tested (no channel connected yet) |
 | 5. Production | Scripts, first videos, editing templates | — |
 | 6. Operation | Calendar, monitoring, cross-channel optimization | — |
 
@@ -30,7 +30,7 @@ docs/
   monetization-policies/        YPP rules, originality, AI disclosure, copyright/music, API limits
   channel-strategy/             network strategy (Shorts-only) + one GENERATED strategy doc per channel
   brand/                        Phase 3 summary: names, assets, how to rebuild
-  architecture/                 (Phase 4)
+  architecture/                 Phase 4: how the pipeline works, script template
 research/
   niche_candidates.yaml         scored niche matrix (analyst estimates)
   reference_channels.yaml       competitor list to verify via the official API
@@ -50,6 +50,12 @@ core/brand/
   identities.py                 the 10 symbols, wordmark type and banner fields
   build.py / render.mjs         generate every brand file (Chromium via Playwright)
   check_handles.py              are the proposed handles already used? (Data API key)
+core/db/                        SQLite schema + YAML sync (data/network.db, gitignored)
+core/pipeline/                  scripts.py, qa.py (policy gate), flow.py (sign-off), schedule.py, tiers.py
+core/youtube/                   auth.py (OAuth per channel), publish.py (official API, dry run by default)
+core/analytics/                 ingest.py (Analytics API), studio_csv.py (viewed vs swiped)
+core/dashboard/build.py         static operations dashboard
+core/cli.py                     python -m core.cli --help
 core/research/
   score_niches.py               reproducible weighted ranking
   verify_channels.py            observed stats of reference channels (YouTube Data API v3, read-only key)
@@ -67,6 +73,7 @@ python core/research/verify_channels.py --proxy-key   # or YOUTUBE_API_KEY=... ;
 python core/research/discover_shorts.py --proxy-key
 python core/brand/fetch_fonts.py && python core/brand/build.py   # brand assets
 python core/brand/check_handles.py --proxy-key
+python -m core.cli sync && python -m core.cli dashboard   # pipeline + dashboard (see docs/architecture)
 ```
 
 ## Claude skills

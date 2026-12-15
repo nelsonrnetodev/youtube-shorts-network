@@ -88,3 +88,16 @@ seasonal_calendar_2027:
   - {date: "2027-12-05", channel: ch09-horror, hook: "Krampus Night folklore retold"}
   - {date: "2027-12-13", channel: ch01-space, hook: "Geminids peak window"}
   - {date: "2028-01-06", channel: ch04-futuretech, hook: "CES week Readiness Report (confirm dates)"}
+
+# QA gate settings (core/pipeline/qa.py). The similarity threshold is a hypothesis:
+# recalibrate after the first 60 scripts by checking which pairs a human judges "too alike".
+qa:
+  hypothesis: true
+  similarity_threshold: 0.25   # max 5-gram Jaccard vs any of the channel's recent scripts
+  similarity_window: 30        # doc 02, checklist item 4
+
+# Upload safety limits (core/youtube/publish.py). Official default is 100 videos.insert/day
+# per Google Cloud project (doc 05); we stop well below it.
+publishing:
+  max_uploads_per_day: 40
+  min_lead_minutes: 60         # publishAt must be at least this far in the future

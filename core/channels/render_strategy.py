@@ -22,7 +22,7 @@ def bullets(items) -> str:
 def render(c: dict) -> str:
     a, s = c["aesthetic"], c["sonic"]
     out = [HEADER.format(id=c["id"])]
-    name = (f"{c['working_name']} (proposto, aguardando aprovação)" if c.get("working_name") else f"`{c['codename']}`")
+    name = (f"{c['working_name']} (aprovado em 2026-12-15, P-16)" if c.get("working_name") else f"`{c['codename']}`")
     out += [
         f"# {c['id']} — {c['niche']}",
         "",
