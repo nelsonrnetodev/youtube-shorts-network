@@ -1,6 +1,6 @@
 id: ch02-engineering
 codename: engineering
-working_name: null
+working_name: "Exploded View"   # proposed in Phase 3, see brand/brand.yaml
 handle: null
 status: strategy-approved
 wave: 2
@@ -45,11 +45,11 @@ references_format:
 aesthetic:
   style: 3D Digital / Technical blueprint
   palette:
-    - {name: Blueprint Ink, hex: "#0B2545", role: background}
-    - {name: Drafting Blue, hex: "#13315C", role: grid and panels}
-    - {name: Line White, hex: "#EEF4ED", role: linework and text}
-    - {name: Safety Amber, hex: "#F9A620", role: the 'clever trick' highlight}
-    - {name: Steel, hex: "#8DA9C4", role: secondary parts}
+    - {name: Blueprint Ink, hex: "#0B2545", role: "background"}
+    - {name: Drafting Blue, hex: "#13315C", role: "grid and panels"}
+    - {name: Line White, hex: "#EEF4ED", role: "linework and text"}
+    - {name: Safety Amber, hex: "#F9A620", role: "the 'clever trick' highlight"}
+    - {name: Steel, hex: "#8DA9C4", role: "secondary parts"}
   typography:
     display: "IBM Plex Sans Condensed (OFL)"
     text: "IBM Plex Mono for labels (OFL)"

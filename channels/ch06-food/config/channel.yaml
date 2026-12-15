@@ -1,6 +1,6 @@
 id: ch06-food
 codename: food
-working_name: null
+working_name: "Molecule Kitchen"   # proposed in Phase 3, see brand/brand.yaml
 handle: null
 status: strategy-approved
 wave: 2
@@ -44,11 +44,11 @@ references_format:
 aesthetic:
   style: Colorful Pop / 3D clay
   palette:
-    - {name: Tomato, hex: "#FF5A5F", role: primary}
-    - {name: Mustard, hex: "#FFC145", role: highlights}
-    - {name: Mint, hex: "#2EC4B6", role: secondary / 'cold' reactions}
-    - {name: Cream, hex: "#FFF8E7", role: background}
-    - {name: Grape, hex: "#3D2C8D", role: text and outlines}
+    - {name: Tomato, hex: "#FF5A5F", role: "primary"}
+    - {name: Mustard, hex: "#FFC145", role: "highlights"}
+    - {name: Mint, hex: "#2EC4B6", role: "secondary / 'cold' reactions"}
+    - {name: Cream, hex: "#FFF8E7", role: "background"}
+    - {name: Grape, hex: "#3D2C8D", role: "text and outlines"}
   typography:
     display: "Fredoka (OFL) — rounded, friendly"
     text: "Nunito (OFL)"

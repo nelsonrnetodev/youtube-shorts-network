@@ -2,15 +2,15 @@
 
 A data-driven media operation of **10 English-language YouTube channels**, **Shorts-only and built on short stories** (decision D-06), built to be produced, published, measured and optimized from one central system.
 
-> **Current phase: 2 — Strategy (complete; revised to Shorts-only on 2026-12-15, D-06).**
+> **Current phase: 3 — Branding (complete, awaiting owner review).** Names, logos, avatars, banners, watermarks, Shorts title cards and a visual guide per channel: [`docs/brand/README.md`](docs/brand/README.md).
 > Start here: [`docs/channel-strategy/00-network-strategy.md`](docs/channel-strategy/00-network-strategy.md) · Phase 1: [`docs/opportunity-report.md`](docs/opportunity-report.md)
 
 ## Phase status
 | Phase | Scope | Status |
 |---|---|---|
 | 1. Research | Market, competitors, niches, **official monetization policy validation**, opportunity report | ✅ Done (approved) |
-| 2. Strategy | 10 channels, positioning, aesthetics, editorial strategy, growth plan | ✅ Done, under review |
-| 3. Branding | Names, handles, logos, banners, visual guides (real files) | — |
+| 2. Strategy | 10 channels, positioning, aesthetics, editorial strategy, growth plan | ✅ Done (Shorts-only, D-06) |
+| 3. Branding | Names, handles, logos, banners, visual guides (real files) | ✅ Done, under review (handles and trademarks to verify) |
 | 4. Infrastructure | Architecture, per-channel config, database, dashboard, publishing | — |
 | 5. Production | Scripts, first videos, editing templates | — |
 | 6. Operation | Calendar, monitoring, cross-channel optimization | — |
@@ -29,6 +29,7 @@ docs/
   market-research/              market overview, formats & hooks, niche analysis, references, sources
   monetization-policies/        YPP rules, originality, AI disclosure, copyright/music, API limits
   channel-strategy/             network strategy (Shorts-only) + one GENERATED strategy doc per channel
+  brand/                        Phase 3 summary: names, assets, how to rebuild
   architecture/                 (Phase 4)
 research/
   niche_candidates.yaml         scored niche matrix (analyst estimates)
@@ -37,12 +38,18 @@ research/
   verified/                     observed API output (created on first run)
 channels/<id>/
   config/channel.yaml           single source of truth for a channel (strategy, aesthetic, formats, story engine, hooks, ideas)
-  brand/ assets/ scripts/ videos/ thumbnails/
+  brand/                        brand.yaml (name, tagline, handles) + GENERATED logo, avatar, banner, watermark, title card, guide.pdf
+  assets/ scripts/ videos/ thumbnails/
 network/network.yaml            launch waves, publish slots, cadence tiers, gates, KPIs, seasonal calendar
 core/channels/
   channel_config.py             load + validate channel configs (python -m core.channels.channel_config)
   render_strategy.py            generate docs/channel-strategy/*.md (python -m core.channels.render_strategy)
 tests/                          pytest suite for configs and network rules
+core/brand/
+  fetch_fonts.py                download OFL fonts from the Google Fonts API (gitignored)
+  identities.py                 the 10 symbols, wordmark type and banner fields
+  build.py / render.mjs         generate every brand file (Chromium via Playwright)
+  check_handles.py              are the proposed handles already used? (Data API key)
 core/research/
   score_niches.py               reproducible weighted ranking
   verify_channels.py            observed stats of reference channels (YouTube Data API v3, read-only key)
@@ -58,6 +65,8 @@ python -m pytest -q
 python core/research/score_niches.py
 python core/research/verify_channels.py --proxy-key   # or YOUTUBE_API_KEY=... ; see docs/research-api.md
 python core/research/discover_shorts.py --proxy-key
+python core/brand/fetch_fonts.py && python core/brand/build.py   # brand assets
+python core/brand/check_handles.py --proxy-key
 ```
 
 ## Claude skills

@@ -1,6 +1,6 @@
 id: ch09-horror
 codename: horror
-working_name: null
+working_name: "The 3:12 Archive"   # proposed in Phase 3, see brand/brand.yaml
 handle: null
 status: strategy-approved
 wave: 1
@@ -47,11 +47,11 @@ references_format:
 aesthetic:
   style: Mystery / Horror — analog
   palette:
-    - {name: Pitch, hex: "#070707", role: background}
-    - {name: Swamp, hex: "#1A1D1A", role: shadows, panels}
-    - {name: Signal Red, hex: "#B3001B", role: the only accent (eyes, timestamps, title cards)}
-    - {name: Bone, hex: "#CFC8B8", role: text}
-    - {name: Fog, hex: "#4A5248", role: mid-tones}
+    - {name: Pitch, hex: "#070707", role: "background"}
+    - {name: Swamp, hex: "#1A1D1A", role: "shadows, panels"}
+    - {name: Signal Red, hex: "#B3001B", role: "the only accent (eyes, timestamps, title cards)"}
+    - {name: Bone, hex: "#CFC8B8", role: "text"}
+    - {name: Fog, hex: "#4A5248", role: "mid-tones"}
   typography:
     display: "Cormorant Garamond (OFL) — literary title cards"
     text: "VT323 (OFL) — VHS timecode and found-footage overlays"

@@ -1,6 +1,6 @@
 id: ch03-business
 codename: business
-working_name: null
+working_name: "The Case Ledger"   # proposed in Phase 3, see brand/brand.yaml
 handle: null
 status: strategy-approved
 wave: 1
@@ -44,11 +44,11 @@ references_format:
 aesthetic:
   style: Luxury / Premium editorial
   palette:
-    - {name: Onyx, hex: "#0A0A0A", role: background}
-    - {name: Gilt, hex: "#C9A227", role: numbers, dividers, highlights}
-    - {name: Ivory, hex: "#F5F1E8", role: text and paper panels}
-    - {name: Bordeaux, hex: "#7A0F1E", role: losses / negative outcomes}
-    - {name: Graphite, hex: "#2B2B2B", role: secondary panels}
+    - {name: Onyx, hex: "#0A0A0A", role: "background"}
+    - {name: Gilt, hex: "#C9A227", role: "numbers, dividers, highlights"}
+    - {name: Ivory, hex: "#F5F1E8", role: "text and paper panels"}
+    - {name: Bordeaux, hex: "#7A0F1E", role: "losses / negative outcomes"}
+    - {name: Graphite, hex: "#2B2B2B", role: "secondary panels"}
   typography:
     display: "Playfair Display (OFL) — high-contrast serif"
     text: "Inter (OFL)"

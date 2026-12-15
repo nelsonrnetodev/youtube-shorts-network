@@ -1,6 +1,6 @@
 id: ch05-history
 codename: history
-working_name: null
+working_name: "Small Hinges"   # proposed in Phase 3, see brand/brand.yaml
 handle: null
 status: strategy-approved
 wave: 1
@@ -45,11 +45,11 @@ references_format:
 aesthetic:
   style: Documentary / Vintage archive
   palette:
-    - {name: Sepia Ink, hex: "#2E2418", role: text and outlines}
-    - {name: Parchment, hex: "#E8DCC2", role: background}
-    - {name: Seal Red, hex: "#8C1C13", role: turning-point stamp, key dates}
-    - {name: Brass, hex: "#B8860B", role: maps, frames}
-    - {name: Dust, hex: "#5C5346", role: secondary}
+    - {name: Sepia Ink, hex: "#2E2418", role: "text and outlines"}
+    - {name: Parchment, hex: "#E8DCC2", role: "background"}
+    - {name: Seal Red, hex: "#8C1C13", role: "turning-point stamp, key dates"}
+    - {name: Brass, hex: "#B8860B", role: "maps, frames"}
+    - {name: Dust, hex: "#5C5346", role: "secondary"}
   typography:
     display: "Libre Baskerville (OFL)"
     text: "Special Elite for typewriter captions (Apache 2.0) + Source Serif (OFL)"

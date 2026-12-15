@@ -110,6 +110,8 @@ def validate(cfg: dict, folder: str | None = None) -> list[str]:
     for c in cfg["aesthetic"].get("palette", []):
         if not HEX.match(str(c.get("hex", ""))):
             errs.append(f"{cid}: invalid hex {c.get('hex')!r}")
+        if set(c) != {"name", "hex", "role"}:
+            errs.append(f"{cid}: palette colour {c.get('name')!r} has stray keys {sorted(set(c) - {'name', 'hex', 'role'})} (quote the role)")
     if not cfg["policy_guardrails"]:
         errs.append(f"{cid}: needs policy guardrails")
     return errs

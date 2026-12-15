@@ -1,0 +1,17 @@
+channel: ch01-space
+status: proposed (awaiting owner approval)
+name: Starscale
+tagline: The universe, in sizes you can feel.
+rationale: 'A ruler for the cosmos: the name is the format (scale comparisons) and works as a series prefix (''Starscale
+  #12'').'
+alternatives:
+- Cosmic Ruler
+- Far Measure
+handle:
+  preferred: '@starscale'
+  fallbacks:
+  - '@starscaleshorts'
+  - '@starscalespace'
+  availability: UNVERIFIED — run core/brand/check_handles.py once the API key works; final check is claiming it
+    in YouTube Studio
+trademark_check: 'pending: search USPTO and EUIPO before the name is public'

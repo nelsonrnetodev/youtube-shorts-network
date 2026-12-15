@@ -1,0 +1,16 @@
+channel: ch04-futuretech
+status: proposed (awaiting owner approval)
+name: Readiness Lab
+tagline: How tomorrow's tech works — and how ready it really is.
+rationale: Names the honest differentiator (the readiness meter) instead of promising hype.
+alternatives:
+- Not Yet Real
+- Proto Signal
+handle:
+  preferred: '@readinesslab'
+  fallbacks:
+  - '@thereadinesslab'
+  - '@readinesslabtech'
+  availability: UNVERIFIED — run core/brand/check_handles.py once the API key works; final check is claiming it
+    in YouTube Studio
+trademark_check: 'pending: search USPTO and EUIPO before the name is public'

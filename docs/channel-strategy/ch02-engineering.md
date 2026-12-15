@@ -2,7 +2,7 @@
 
 # ch02-engineering — Engineering & technology
 
-**Nome:** `engineering` (nome definitivo na Fase 3) · **Handle:** Fase 3 · **Onda:** 2 · **Papel:** revenue
+**Nome:** Exploded View (proposto, aguardando aprovação) · **Handle:** a verificar (proposta em brand/brand.yaml) · **Onda:** 2 · **Papel:** revenue
 
 ## 1. Posicionamento
 | Campo | Definição |

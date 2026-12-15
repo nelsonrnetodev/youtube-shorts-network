@@ -1,0 +1,16 @@
+channel: ch05-history
+status: proposed (awaiting owner approval)
+name: Small Hinges
+tagline: Small details. Giant consequences.
+rationale: 'From the proverb ''small hinges swing big doors'': every story is one small detail that changed everything.'
+alternatives:
+- Turning Point Archive
+- The Hinge Files
+handle:
+  preferred: '@smallhinges'
+  fallbacks:
+  - '@smallhingeshistory'
+  - '@thesmallhinges'
+  availability: UNVERIFIED — run core/brand/check_handles.py once the API key works; final check is claiming it
+    in YouTube Studio
+trademark_check: 'pending: search USPTO and EUIPO before the name is public'

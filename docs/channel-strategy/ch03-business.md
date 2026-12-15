@@ -2,7 +2,7 @@
 
 # ch03-business — Business & brands
 
-**Nome:** `business` (nome definitivo na Fase 3) · **Handle:** Fase 3 · **Onda:** 1 · **Papel:** revenue
+**Nome:** The Case Ledger (proposto, aguardando aprovação) · **Handle:** a verificar (proposta em brand/brand.yaml) · **Onda:** 1 · **Papel:** revenue
 
 ## 1. Posicionamento
 | Campo | Definição |
@@ -41,7 +41,7 @@
 | Cor | Hex | Uso |
 |---|---|---|
 | Onyx | `#0A0A0A` | background |
-| Gilt | `#C9A227` | numbers |
+| Gilt | `#C9A227` | numbers, dividers, highlights |
 | Ivory | `#F5F1E8` | text and paper panels |
 | Bordeaux | `#7A0F1E` | losses / negative outcomes |
 | Graphite | `#2B2B2B` | secondary panels |

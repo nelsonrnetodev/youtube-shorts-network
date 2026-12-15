@@ -1,0 +1,17 @@
+channel: ch08-words
+status: proposed (awaiting owner approval)
+name: Root & Route
+tagline: Every word is a time machine.
+rationale: A word's root and the route it travelled through languages — the Word Journey format in three syllables.
+  The ampersand is itself a word with an origin story.
+alternatives:
+- Word Time Machine
+- Etymon
+handle:
+  preferred: '@rootandroute'
+  fallbacks:
+  - '@rootnroute'
+  - '@rootandroutewords'
+  availability: UNVERIFIED — run core/brand/check_handles.py once the API key works; final check is claiming it
+    in YouTube Studio
+trademark_check: 'pending: search USPTO and EUIPO before the name is public'

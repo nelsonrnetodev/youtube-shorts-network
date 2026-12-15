@@ -2,7 +2,7 @@
 
 # ch09-horror — Horror fiction
 
-**Nome:** `horror` (nome definitivo na Fase 3) · **Handle:** Fase 3 · **Onda:** 1 · **Papel:** reach+serial-retention
+**Nome:** The 3:12 Archive (proposto, aguardando aprovação) · **Handle:** a verificar (proposta em brand/brand.yaml) · **Onda:** 1 · **Papel:** reach+serial-retention
 
 ## 1. Posicionamento
 | Campo | Definição |
@@ -43,8 +43,8 @@
 | Cor | Hex | Uso |
 |---|---|---|
 | Pitch | `#070707` | background |
-| Swamp | `#1A1D1A` | shadows |
-| Signal Red | `#B3001B` | the only accent (eyes |
+| Swamp | `#1A1D1A` | shadows, panels |
+| Signal Red | `#B3001B` | the only accent (eyes, timestamps, title cards) |
 | Bone | `#CFC8B8` | text |
 | Fog | `#4A5248` | mid-tones |
 

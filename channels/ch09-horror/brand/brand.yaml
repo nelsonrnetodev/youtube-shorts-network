@@ -1,0 +1,17 @@
+channel: ch09-horror
+status: proposed (awaiting owner approval)
+name: The 3:12 Archive
+tagline: Original horror, recovered after midnight.
+rationale: 'Uses the in-world anchor (3:12 a.m.) as the brand: viewers who know the lore recognise it; newcomers
+  get a mystery.'
+alternatives:
+- Marrow Lake Tapes
+- Static & Bone
+handle:
+  preferred: '@the312archive'
+  fallbacks:
+  - '@312archive'
+  - '@the312tapes'
+  availability: UNVERIFIED — run core/brand/check_handles.py once the API key works; final check is claiming it
+    in YouTube Studio
+trademark_check: 'pending: search USPTO and EUIPO before the name is public'

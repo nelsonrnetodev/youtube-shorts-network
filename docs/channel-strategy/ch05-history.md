@@ -2,7 +2,7 @@
 
 # ch05-history — History
 
-**Nome:** `history` (nome definitivo na Fase 3) · **Handle:** Fase 3 · **Onda:** 1 · **Papel:** revenue+reach
+**Nome:** Small Hinges (proposto, aguardando aprovação) · **Handle:** a verificar (proposta em brand/brand.yaml) · **Onda:** 1 · **Papel:** revenue+reach
 
 ## 1. Posicionamento
 | Campo | Definição |
@@ -44,8 +44,8 @@
 |---|---|---|
 | Sepia Ink | `#2E2418` | text and outlines |
 | Parchment | `#E8DCC2` | background |
-| Seal Red | `#8C1C13` | turning-point stamp |
-| Brass | `#B8860B` | maps |
+| Seal Red | `#8C1C13` | turning-point stamp, key dates |
+| Brass | `#B8860B` | maps, frames |
 | Dust | `#5C5346` | secondary |
 
 - **Tipografia:** display Libre Baskerville (OFL); texto Special Elite for typewriter captions (Apache 2.0) + Source Serif (OFL)

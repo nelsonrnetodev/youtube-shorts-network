@@ -1,6 +1,6 @@
 id: ch08-words
 codename: words
-working_name: null
+working_name: "Root & Route"   # proposed in Phase 3, see brand/brand.yaml
 handle: null
 status: strategy-approved
 wave: 1
@@ -43,10 +43,10 @@ references_format:
 aesthetic:
   style: Minimalist typographic editorial
   palette:
-    - {name: Cream, hex: "#F7F3E9", role: background}
-    - {name: Ink, hex: "#111111", role: type}
-    - {name: Vermilion, hex: "#D7263D", role: the single accent (current letter, route)}
-    - {name: Pencil, hex: "#6B6B6B", role: secondary text, dates}
+    - {name: Cream, hex: "#F7F3E9", role: "background"}
+    - {name: Ink, hex: "#111111", role: "type"}
+    - {name: Vermilion, hex: "#D7263D", role: "the single accent (current letter, route)"}
+    - {name: Pencil, hex: "#6B6B6B", role: "secondary text, dates"}
   typography:
     display: "Fraunces (OFL) — expressive serif with optical sizes"
     text: "DM Mono (OFL) for dates and languages"

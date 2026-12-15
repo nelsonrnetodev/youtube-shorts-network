@@ -2,7 +2,7 @@
 
 # ch07-maps — Geography & maps
 
-**Nome:** `maps` (nome definitivo na Fase 3) · **Handle:** Fase 3 · **Onda:** 1 · **Papel:** hybrid
+**Nome:** Reveal Atlas (proposto, aguardando aprovação) · **Handle:** a verificar (proposta em brand/brand.yaml) · **Onda:** 1 · **Papel:** hybrid
 
 ## 1. Posicionamento
 | Campo | Definição |
@@ -42,7 +42,7 @@
 | Cor | Hex | Uso |
 |---|---|---|
 | Paper | `#F4F1EA` | land/background |
-| Atlas Navy | `#1D3557` | borders |
+| Atlas Navy | `#1D3557` | borders, text |
 | Reveal Red | `#E63946` | the single highlight |
 | Sea Glass | `#A8DADC` | water |
 | Harbor Blue | `#457B9D` | secondary data |

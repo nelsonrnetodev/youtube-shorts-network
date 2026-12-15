@@ -2,7 +2,7 @@
 
 # ch06-food — Food science
 
-**Nome:** `food` (nome definitivo na Fase 3) · **Handle:** Fase 3 · **Onda:** 2 · **Papel:** hybrid
+**Nome:** Molecule Kitchen (proposto, aguardando aprovação) · **Handle:** a verificar (proposta em brand/brand.yaml) · **Onda:** 2 · **Papel:** hybrid
 
 ## 1. Posicionamento
 | Campo | Definição |

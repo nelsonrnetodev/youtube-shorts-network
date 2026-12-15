@@ -1,6 +1,6 @@
 id: ch04-futuretech
 codename: futuretech
-working_name: null
+working_name: "Readiness Lab"   # proposed in Phase 3, see brand/brand.yaml
 handle: null
 status: strategy-approved
 wave: 2
@@ -43,11 +43,11 @@ references_format:
 aesthetic:
   style: Futuristic / Holographic HUD
   palette:
-    - {name: Night Lab, hex: "#07050F", role: background}
-    - {name: Ultraviolet, hex: "#7B2FF7", role: primary glow}
-    - {name: Neon Mint, hex: "#00F5A0", role: data, readiness meter}
-    - {name: Lavender White, hex: "#E6E6FA", role: text}
-    - {name: Signal Magenta, hex: "#FF2E88", role: warnings / hype flags}
+    - {name: Night Lab, hex: "#07050F", role: "background"}
+    - {name: Ultraviolet, hex: "#7B2FF7", role: "primary glow"}
+    - {name: Neon Mint, hex: "#00F5A0", role: "data, readiness meter"}
+    - {name: Lavender White, hex: "#E6E6FA", role: "text"}
+    - {name: Signal Magenta, hex: "#FF2E88", role: "warnings / hype flags"}
   typography:
     display: "Orbitron (OFL) for meter and labels; Sora (OFL) for headlines"
     text: "Inter (OFL)"

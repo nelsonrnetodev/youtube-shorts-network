@@ -2,7 +2,7 @@
 
 # ch01-space — Space & astronomy
 
-**Nome:** `space` (nome definitivo na Fase 3) · **Handle:** Fase 3 · **Onda:** 2 · **Papel:** revenue+reach
+**Nome:** Starscale (proposto, aguardando aprovação) · **Handle:** a verificar (proposta em brand/brand.yaml) · **Onda:** 2 · **Papel:** revenue+reach
 
 ## 1. Posicionamento
 | Campo | Definição |
@@ -44,7 +44,7 @@
 |---|---|---|
 | Void | `#05070D` | background |
 | Deep Navy | `#0E1A2B` | secondary background |
-| Signal Cyan | `#3DE0FF` | rulers |
+| Signal Cyan | `#3DE0FF` | rulers, highlights, captions accent |
 | Star White | `#F2F5F7` | text |
 | Sun Amber | `#FFB347` | single warm accent for reveals |
 

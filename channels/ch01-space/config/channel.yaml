@@ -1,6 +1,6 @@
 id: ch01-space
 codename: space
-working_name: null            # defined in Phase 3 (branding)
+working_name: "Starscale"   # proposed in Phase 3, see brand/brand.yaml            # defined in Phase 3 (branding)
 handle: null                  # defined in Phase 3
 status: strategy-approved
 wave: 2
@@ -47,11 +47,11 @@ references_format:
 aesthetic:
   style: Cinematic / Dark sci-fi
   palette:
-    - {name: Void, hex: "#05070D", role: background}
-    - {name: Deep Navy, hex: "#0E1A2B", role: secondary background}
-    - {name: Signal Cyan, hex: "#3DE0FF", role: rulers, highlights, captions accent}
-    - {name: Star White, hex: "#F2F5F7", role: text}
-    - {name: Sun Amber, hex: "#FFB347", role: single warm accent for reveals}
+    - {name: Void, hex: "#05070D", role: "background"}
+    - {name: Deep Navy, hex: "#0E1A2B", role: "secondary background"}
+    - {name: Signal Cyan, hex: "#3DE0FF", role: "rulers, highlights, captions accent"}
+    - {name: Star White, hex: "#F2F5F7", role: "text"}
+    - {name: Sun Amber, hex: "#FFB347", role: "single warm accent for reveals"}
   typography:
     display: "Space Grotesk (Google Fonts, OFL) — wide, technical"
     text: "Inter (Google Fonts, OFL)"

@@ -1,0 +1,17 @@
+channel: ch02-engineering
+status: proposed (awaiting owner approval)
+name: Exploded View
+tagline: See inside the things you use every day.
+rationale: The engineering term for a drawing that pulls an object apart into layers — exactly the signature 3-layer
+  cutaway.
+alternatives:
+- Cutaway Club
+- Three Layers Deep
+handle:
+  preferred: '@explodedview'
+  fallbacks:
+  - '@explodedviewlab'
+  - '@theexplodedview'
+  availability: UNVERIFIED — run core/brand/check_handles.py once the API key works; final check is claiming it
+    in YouTube Studio
+trademark_check: 'pending: search USPTO and EUIPO before the name is public'

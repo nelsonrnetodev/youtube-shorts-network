@@ -2,7 +2,7 @@
 
 # ch04-futuretech — Future technology & AI
 
-**Nome:** `futuretech` (nome definitivo na Fase 3) · **Handle:** Fase 3 · **Onda:** 2 · **Papel:** revenue
+**Nome:** Readiness Lab (proposto, aguardando aprovação) · **Handle:** a verificar (proposta em brand/brand.yaml) · **Onda:** 2 · **Papel:** revenue
 
 ## 1. Posicionamento
 | Campo | Definição |
@@ -42,7 +42,7 @@
 |---|---|---|
 | Night Lab | `#07050F` | background |
 | Ultraviolet | `#7B2FF7` | primary glow |
-| Neon Mint | `#00F5A0` | data |
+| Neon Mint | `#00F5A0` | data, readiness meter |
 | Lavender White | `#E6E6FA` | text |
 | Signal Magenta | `#FF2E88` | warnings / hype flags |
 

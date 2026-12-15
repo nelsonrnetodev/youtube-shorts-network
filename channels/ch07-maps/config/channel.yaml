@@ -1,6 +1,6 @@
 id: ch07-maps
 codename: maps
-working_name: null
+working_name: "Reveal Atlas"   # proposed in Phase 3, see brand/brand.yaml
 handle: null
 status: strategy-approved
 wave: 1
@@ -44,11 +44,11 @@ references_format:
 aesthetic:
   style: Minimalist / Modern cartography
   palette:
-    - {name: Paper, hex: "#F4F1EA", role: land/background}
-    - {name: Atlas Navy, hex: "#1D3557", role: borders, text}
-    - {name: Reveal Red, hex: "#E63946", role: the single highlight}
-    - {name: Sea Glass, hex: "#A8DADC", role: water}
-    - {name: Harbor Blue, hex: "#457B9D", role: secondary data}
+    - {name: Paper, hex: "#F4F1EA", role: "land/background"}
+    - {name: Atlas Navy, hex: "#1D3557", role: "borders, text"}
+    - {name: Reveal Red, hex: "#E63946", role: "the single highlight"}
+    - {name: Sea Glass, hex: "#A8DADC", role: "water"}
+    - {name: Harbor Blue, hex: "#457B9D", role: "secondary data"}
   typography:
     display: "Archivo (OFL) — geometric, bold"
     text: "Inter Tight (OFL)"

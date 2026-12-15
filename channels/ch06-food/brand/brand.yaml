@@ -1,0 +1,16 @@
+channel: ch06-food
+status: proposed (awaiting owner approval)
+name: Molecule Kitchen
+tagline: Why food does what it does.
+rationale: Says 'science' and 'food' in two friendly words and introduces the molecule mascots.
+alternatives:
+- Inside the Bite
+- Snack Science Lab
+handle:
+  preferred: '@moleculekitchen'
+  fallbacks:
+  - '@themoleculekitchen'
+  - '@moleculekitchenlab'
+  availability: UNVERIFIED — run core/brand/check_handles.py once the API key works; final check is claiming it
+    in YouTube Studio
+trademark_check: 'pending: search USPTO and EUIPO before the name is public'

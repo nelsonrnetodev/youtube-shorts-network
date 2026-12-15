@@ -22,11 +22,11 @@ def bullets(items) -> str:
 def render(c: dict) -> str:
     a, s = c["aesthetic"], c["sonic"]
     out = [HEADER.format(id=c["id"])]
-    name = c.get("working_name") or f"`{c['codename']}` (nome definitivo na Fase 3)"
+    name = (f"{c['working_name']} (proposto, aguardando aprovação)" if c.get("working_name") else f"`{c['codename']}`")
     out += [
         f"# {c['id']} — {c['niche']}",
         "",
-        f"**Nome:** {name} · **Handle:** {c.get('handle') or 'Fase 3'} · **Onda:** {c['wave']} · **Papel:** {c['role']}",
+        f"**Nome:** {name} · **Handle:** {c.get('handle') or 'a verificar (proposta em brand/brand.yaml)'} · **Onda:** {c['wave']} · **Papel:** {c['role']}",
         "",
         "## 1. Posicionamento",
         "| Campo | Definição |",

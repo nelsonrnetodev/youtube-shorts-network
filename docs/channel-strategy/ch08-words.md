@@ -2,7 +2,7 @@
 
 # ch08-words — Language & etymology
 
-**Nome:** `words` (nome definitivo na Fase 3) · **Handle:** Fase 3 · **Onda:** 1 · **Papel:** reach
+**Nome:** Root & Route (proposto, aguardando aprovação) · **Handle:** a verificar (proposta em brand/brand.yaml) · **Onda:** 1 · **Papel:** reach
 
 ## 1. Posicionamento
 | Campo | Definição |
@@ -42,8 +42,8 @@
 |---|---|---|
 | Cream | `#F7F3E9` | background |
 | Ink | `#111111` | type |
-| Vermilion | `#D7263D` | the single accent (current letter |
-| Pencil | `#6B6B6B` | secondary text |
+| Vermilion | `#D7263D` | the single accent (current letter, route) |
+| Pencil | `#6B6B6B` | secondary text, dates |
 
 - **Tipografia:** display Fraunces (OFL) — expressive serif with optical sizes; texto DM Mono (OFL) for dates and languages
 - **Imagens:** Kinetic typography + minimal outline maps; no stock footage

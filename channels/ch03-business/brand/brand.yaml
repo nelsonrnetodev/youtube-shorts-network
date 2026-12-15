@@ -1,0 +1,17 @@
+channel: ch03-business
+status: proposed (awaiting owner approval)
+name: The Case Ledger
+tagline: One decision. What it cost. What it earned.
+rationale: A ledger records costs and gains; 'case' points to the Case File series. Premium, calm, no hype words
+  like 'money' or 'rich'.
+alternatives:
+- One Decision
+- Gilt & Onyx
+handle:
+  preferred: '@thecaseledger'
+  fallbacks:
+  - '@caseledger'
+  - '@caseledgerhq'
+  availability: UNVERIFIED — run core/brand/check_handles.py once the API key works; final check is claiming it
+    in YouTube Studio
+trademark_check: 'pending: search USPTO and EUIPO before the name is public'

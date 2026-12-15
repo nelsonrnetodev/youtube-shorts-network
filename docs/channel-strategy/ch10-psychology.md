@@ -2,7 +2,7 @@
 
 # ch10-psychology — Psychology & behavior
 
-**Nome:** `psychology` (nome definitivo na Fase 3) · **Handle:** Fase 3 · **Onda:** 2 · **Papel:** reach
+**Nome:** Brain Bug Lab (proposto, aguardando aprovação) · **Handle:** a verificar (proposta em brand/brand.yaml) · **Onda:** 2 · **Papel:** reach
 
 ## 1. Posicionamento
 | Campo | Definição |

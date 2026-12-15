@@ -1,6 +1,6 @@
 id: ch10-psychology
 codename: psychology
-working_name: null
+working_name: "Brain Bug Lab"   # proposed in Phase 3, see brand/brand.yaml
 handle: null
 status: strategy-approved
 wave: 2
@@ -44,11 +44,11 @@ references_format:
 aesthetic:
   style: Cartoon / Animated pastel
   palette:
-    - {name: Blush, hex: "#FFD6E0", role: warm backgrounds}
-    - {name: Sky, hex: "#C1E1FF", role: cool backgrounds}
-    - {name: Butter, hex: "#FFF1B5", role: highlights}
-    - {name: Mint, hex: "#B5EAD7", role: replicated badge}
-    - {name: Outline Ink, hex: "#2D2A32", role: lines and text}
+    - {name: Blush, hex: "#FFD6E0", role: "warm backgrounds"}
+    - {name: Sky, hex: "#C1E1FF", role: "cool backgrounds"}
+    - {name: Butter, hex: "#FFF1B5", role: "highlights"}
+    - {name: Mint, hex: "#B5EAD7", role: "replicated badge"}
+    - {name: Outline Ink, hex: "#2D2A32", role: "lines and text"}
   typography:
     display: "Baloo 2 (OFL)"
     text: "Nunito (OFL)"
