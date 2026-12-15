@@ -31,7 +31,8 @@ docs/
   channel-strategy/             network strategy (Shorts-only) + one GENERATED strategy doc per channel
   brand/                        Phase 3 summary: names, assets, how to rebuild
   architecture/                 Phase 4: how the pipeline works, script template
-  production/                   Phase 5: templates, visual directions, pilots, fact-check, what is missing
+  production/                   Phase 5: templates, visual directions, pilots, fact-check, what is missing;
+                                narration.md (AI voices, P-22), skills.md (third-party skills review)
 research/
   niche_candidates.yaml         scored niche matrix (analyst estimates)
   reference_channels.yaml       competitor list to verify via the official API

@@ -14,6 +14,8 @@ Typical day:
     metrics                                pull Analytics (needs OAuth tokens)
     dashboard                              build data/dashboard/index.html
     produce <script> --preview             silent preview with the channel's editing template (Phase 5)
+    produce <script> --tts                 narrated render with the channel's AI voice (P-22)
+    narrate voices | audition <script> | synth <script>   AI narration tools (docs/production/narration.md)
 """
 from __future__ import annotations
 
@@ -214,16 +216,48 @@ def cmd_dashboard(a):
     print(build(con).relative_to(ROOT))
 
 
+def _voice_override(a) -> dict | None:
+    v = {k: val for k, val in (("model", a.model), ("voice", a.voice), ("speed", a.speed)) if val is not None}
+    return v or None
+
+
 def cmd_produce(a):
     from core.production.render import render
     for p in a.scripts:
-        out = render(Path(p), tts=a.tts, audio=Path(a.audio) if a.audio else None, preview=a.preview, frames=a.frames)
+        out = render(Path(p), tts=a.tts, audio=Path(a.audio) if a.audio else None, preview=a.preview, frames=a.frames,
+                     voice=_voice_override(a))
         print(out.relative_to(ROOT))
         if a.register and not out.parent.name == "previews":
             from core.pipeline.flow import add_script, set_render
             con = _con()
             set_render(con, add_script(con, p), out)
             print("  registered as the video's render")
+
+
+def cmd_narrate(a):
+    from core.pipeline.scripts import parse
+    from core.production import narrate
+    from core.production.themes import THEMES
+    if a.action == "voices":
+        for m in narrate.speech_models():
+            sp = (m.get("output_modalities") or [{}])[0].get("supported_parameters", {})
+            ts = "word-timestamps" if "timestamp_granularities" in sp else "via-transcription"
+            print(f"{m['id']:42} {ts:18} voices: {', '.join((sp.get('voice') or {}).get('values', [])[:12])}")
+        return
+    for p in a.scripts:
+        s = parse(Path(p))
+        base = THEMES[s.channel]["voice"]
+        if a.action == "audition":
+            models = a.models.split(",") if a.models else [base["model"]]
+            voices = a.voices.split(",") if a.voices else [base["voice"]]
+            vs = [{**base, "model": m, "voice": v} for m in models for v in voices]
+            for out in narrate.audition(s, vs, ROOT / "renders" / "auditions"):
+                print(out.relative_to(ROOT))
+        else:  # synth: narration + word timings only (no video)
+            v = {**base, **(_voice_override(a) or {})}
+            out = ROOT / "renders" / "narration" / f"{Path(p).stem}.mp3"
+            t = narrate.synthesize(s, v, out, refresh=a.refresh)
+            print(f"{out.relative_to(ROOT)}  {len(t)} words, {narrate.audio_seconds(out):.1f}s")
 
 
 def cmd_status(a):
@@ -266,10 +300,18 @@ def main(argv=None):
     s.set_defaults(f=cmd_tiers)
     s = sub.add_parser("produce", help="render scripts with the channel's editing template")
     s.add_argument("scripts", nargs="+"); s.add_argument("--preview", action="store_true", help="silent, estimated timing, stamped PREVIEW")
-    s.add_argument("--tts", action="store_true", help="Google Cloud Text-to-Speech narration (GOOGLE_TTS_API_KEY)")
+    s.add_argument("--tts", action="store_true", help="AI narration with the channel's voice (OpenRouter; see narrate)")
+    s.add_argument("--model"); s.add_argument("--voice"); s.add_argument("--speed", type=float)
     s.add_argument("--audio", help="recorded narration file"); s.add_argument("--frames", help="e.g. 0-90 for a quick test")
     s.add_argument("--register", action="store_true", help="attach the render to the video in the database")
     s.set_defaults(f=cmd_produce)
+    s = sub.add_parser("narrate", help="AI narration: list voices, audition a hook, or synthesise a script")
+    s.add_argument("action", choices=["voices", "audition", "synth"]); s.add_argument("scripts", nargs="*")
+    s.add_argument("--models", help="audition: comma-separated OpenRouter model ids")
+    s.add_argument("--voices", help="audition: comma-separated voice ids")
+    s.add_argument("--model"); s.add_argument("--voice"); s.add_argument("--speed", type=float)
+    s.add_argument("--refresh", action="store_true", help="synth: ignore the cache (pays again)")
+    s.set_defaults(f=cmd_narrate)
     sub.add_parser("dashboard").set_defaults(f=cmd_dashboard)
     sub.add_parser("status").set_defaults(f=cmd_status)
     a = p.parse_args(argv)

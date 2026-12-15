@@ -1,8 +1,9 @@
 """Per-channel look for the editing templates (production/). Colours come from each
 channel's palette (channels/<id>/config/channel.yaml); fonts are the OFL/Apache files
-fetched by core/brand/fetch_fonts.py. Voices are Google Cloud Text-to-Speech voice names,
-used only where the channel config allows a synthetic voice (D-03: business, history and
-horror are meant for a contracted human narrator; TTS there is for previews only).
+fetched by core/brand/fetch_fonts.py. Voices (P-22): AI narration through OpenRouter
+(core/production/narrate.py), one distinct stock voice per channel, chosen by audition
+(python -m core.cli narrate audition ...); `fallback` is a Google Cloud TTS voice.
+Never a cloned or imitated real person's voice.
 """
 from __future__ import annotations
 
@@ -19,7 +20,8 @@ THEMES: dict[str, dict] = {
         "fonts": [("Playfair Display", "PlayfairDisplay-700.ttf", "700"), ("Playfair Display", "PlayfairDisplay-900.ttf", "900"),
                   ("Playfair Display", "PlayfairDisplay-400i.ttf", "400", "italic"), ("Inter", "Inter-500.ttf", "500"),
                   ("Inter", "Inter-700.ttf", "700")],
-        "tts": {"voice": "en-US-Neural2-J", "rate": 1.0, "allowed": False},
+        "voice": {"provider": "openrouter", "model": "elevenlabs/eleven-v3", "voice": "daniel", "speed": 1.0,
+                  "fallback": {"provider": "google", "voice": "en-US-Neural2-J", "rate": 1.0}},
     },
     "ch05-history": {
         "template": "history",
@@ -28,7 +30,8 @@ THEMES: dict[str, dict] = {
         "fonts": [("Libre Baskerville", "LibreBaskerville-400.ttf", "400"), ("Libre Baskerville", "LibreBaskerville-700.ttf", "700"),
                   ("Libre Baskerville", "LibreBaskerville-400i.ttf", "400", "italic"), ("Source Serif 4", "SourceSerif4-600.ttf", "600"),
                   ("Special Elite", "SpecialElite-400.ttf", "400")],
-        "tts": {"voice": "en-US-Neural2-D", "rate": 0.97, "allowed": False},
+        "voice": {"provider": "openrouter", "model": "elevenlabs/eleven-v3", "voice": "george", "speed": 0.95,
+                  "fallback": {"provider": "google", "voice": "en-US-Neural2-D", "rate": 0.97}},
     },
     "ch07-maps": {
         "template": "maps",
@@ -36,7 +39,8 @@ THEMES: dict[str, dict] = {
         "display": "Archivo", "text": "Inter Tight", "mono": "Inter Tight",
         "fonts": [("Archivo", "Archivo-800.ttf", "800"), ("Archivo", "Archivo-900.ttf", "900"),
                   ("Inter Tight", "InterTight-600.ttf", "600"), ("Inter Tight", "InterTight-400.ttf", "400")],
-        "tts": {"voice": "en-US-Neural2-F", "rate": 1.05, "allowed": True},
+        "voice": {"provider": "openrouter", "model": "elevenlabs/eleven-v3", "voice": "eric", "speed": 1.05,
+                  "fallback": {"provider": "google", "voice": "en-US-Neural2-F", "rate": 1.05}},
     },
     "ch08-words": {
         "template": "words",
@@ -45,7 +49,8 @@ THEMES: dict[str, dict] = {
         "fonts": [("Fraunces", "Fraunces-600.ttf", "600"), ("Fraunces", "Fraunces-900.ttf", "900"),
                   ("Fraunces", "Fraunces-300i.ttf", "300", "italic"), ("Fraunces", "Fraunces-600i.ttf", "600", "italic"),
                   ("DM Mono", "DMMono-400.ttf", "400"), ("DM Mono", "DMMono-500.ttf", "500")],
-        "tts": {"voice": "en-GB-Neural2-B", "rate": 1.0, "allowed": True},
+        "voice": {"provider": "openrouter", "model": "elevenlabs/eleven-v3", "voice": "lily", "speed": 1.0,
+                  "fallback": {"provider": "google", "voice": "en-GB-Neural2-B", "rate": 1.0}},
     },
     "ch09-horror": {
         "template": "horror",
@@ -53,7 +58,8 @@ THEMES: dict[str, dict] = {
         "display": "Cormorant Garamond", "text": "Cormorant Garamond", "mono": "VT323",
         "fonts": [("Cormorant Garamond", "CormorantGaramond-500.ttf", "500"), ("Cormorant Garamond", "CormorantGaramond-700.ttf", "700"),
                   ("Cormorant Garamond", "CormorantGaramond-400i.ttf", "400", "italic"), ("VT323", "VT323-400.ttf", "400")],
-        "tts": {"voice": "en-US-Neural2-I", "rate": 0.9, "allowed": False},
+        "voice": {"provider": "openrouter", "model": "elevenlabs/eleven-v3", "voice": "callum", "speed": 0.9,
+                  "fallback": {"provider": "google", "voice": "en-US-Neural2-I", "rate": 0.9}},
     },
 }
 

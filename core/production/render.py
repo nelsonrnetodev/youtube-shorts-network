@@ -1,7 +1,7 @@
 """Render a script to a vertical 1080x1920 MP4 with the channel's Remotion template.
 
     python -m core.cli produce channels/ch08-words/scripts/muscle-means-little-mouse.md --preview
-    python -m core.cli produce <script> --tts                 # synthetic narration (allowed channels)
+    python -m core.cli produce <script> --tts                 # AI narration with the channel's voice (narrate.py)
     python -m core.cli produce <script> --audio narration.wav # a recorded narration
 
 Outputs go to renders/<channel>/<slug>.mp4 (gitignored). A `--preview` render is silent,
@@ -47,20 +47,21 @@ def _stage_fonts(th: dict) -> None:
         shutil.copy2(FONT_DIR / f["file"], dest / f["file"])
 
 
-def plan(script_path: Path, *, tts: bool = False, audio: Path | None = None, preview: bool = False) -> tuple[dict, Path]:
+def plan(script_path: Path, *, tts: bool = False, audio: Path | None = None, preview: bool = False,
+         voice: dict | None = None) -> tuple[dict, Path]:
     s = parse(script_path)
     cfg = load(ROOT / "channels" / s.channel)
     th = theme(s.channel)
     slug = Path(script_path).stem
     timings, audio_rel, audio_dur = None, None, None
     if tts:
-        from core.production import tts as tts_mod
-        voice = THEMES[s.channel]["tts"]
+        from core.production import narrate
+        v = {**THEMES[s.channel]["voice"], **(voice or {})}
         out = PUBLIC / "audio" / f"{slug}.mp3"
-        timings = tts_mod.synthesize(s, voice["voice"], voice["rate"], out)
+        timings = narrate.synthesize(s, v, out)
         audio_rel = f"audio/{slug}.mp3"
     elif audio:
-        from core.production.tts import audio_seconds
+        from core.production.narrate import audio_seconds
         dest = PUBLIC / "audio" / f"{slug}{Path(audio).suffix}"
         dest.parent.mkdir(parents=True, exist_ok=True)
         shutil.copy2(audio, dest)
@@ -73,8 +74,8 @@ def plan(script_path: Path, *, tts: bool = False, audio: Path | None = None, pre
 
 
 def render(script_path: Path, *, tts: bool = False, audio: Path | None = None, preview: bool = False,
-           frames: str | None = None, still: int | None = None) -> Path:
-    props, out = plan(script_path, tts=tts, audio=audio, preview=preview)
+           frames: str | None = None, still: int | None = None, voice: dict | None = None) -> Path:
+    props, out = plan(script_path, tts=tts, audio=audio, preview=preview, voice=voice)
     _stage_fonts(props["theme"])
     JOBS.mkdir(parents=True, exist_ok=True)
     job = JOBS / f"{Path(script_path).stem}.json"

@@ -8,14 +8,14 @@
 ```
 script (channels/<id>/scripts/<slug>.md)
   └─ core/production/timeline.py   splits the script into scenes and times every word
-       └─ narration: TTS (core/production/tts.py) | a recorded file | estimate (preview)
+       └─ narration: AI voice (core/production/narrate.py, docs/production/narration.md) | a recorded file | estimate (preview)
             └─ production/ (Remotion)   draws the scenes with the channel's template
                  └─ renders/<channel>/<slug>.mp4  ->  qa  ->  approve  ->  schedule  ->  publish
 ```
 Commands:
 ```bash
 python -m core.cli produce channels/ch08-words/scripts/muscle-means-little-mouse.md --preview   # silent preview
-python -m core.cli produce <script> --tts --register        # synthetic voice (maps, words only)
+python -m core.cli produce <script> --tts --register        # AI narration with the channel's voice (P-22)
 python -m core.cli produce <script> --audio take1.wav --register   # recorded narration
 ```
 Setup: `pip install -r requirements.txt`, `python core/brand/fetch_fonts.py`, `cd production && npm ci`.
@@ -68,8 +68,7 @@ checking the draft already caught one error (the car, 1886, is older than Ninten
 ## 5. What is missing before a pilot can be approved
 | Item | Who | Notes |
 |---|---|---|
-| **Narration** for maps and words | owner: create a Text-to-Speech API key in the network's Google Cloud project (P-19) | then `produce --tts`. Voices are in `core/production/themes.py` |
-| **Narration** for business, history, horror | owner: hire narrators (D-03 recommendation) or allow TTS for these channels | until then, TTS there is only a scratch track for previews |
+| **Narration** | done for ch07 and ch08 pilots (OpenRouter, P-22). Owner: add OpenRouter credit (audio needs a balance ≥ $0.50 for transcription; about $0.05 per Short), then audition the voices | `narrate audition`, then `produce --tts` |
 | **Music** | owner: download tracks from the YouTube Audio Library (Studio) | register each with `add-asset --kind music --license "YouTube Audio Library"`; template mixing comes next |
 | **Illustrations** for history and horror | owner decision | the identities call for engraving-style and painted illustrations; the templates currently use type, stamps and one drawn corridor |
 | Human fact-check and sign-off | reviewer | `qa <id>` then `approve <id> --reviewer "Name"` |

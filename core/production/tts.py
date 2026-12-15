@@ -6,9 +6,8 @@ Each word is preceded by an SSML <mark/>; the v1beta1 API returns the time of ev
 Credentials: GOOGLE_TTS_API_KEY (an API key restricted to the Text-to-Speech API, from the
 network's own Google Cloud project, P-19). Never committed.
 
-Use only where the channel allows a synthetic voice (themes.THEMES[...]['tts']['allowed']);
-for the other channels this produces a scratch track for previews, replaced by the
-contracted narrator's recording before sign-off.
+Fallback provider for core/production/narrate.py (P-22): a channel voice with
+"provider": "google" routes here.
 """
 from __future__ import annotations
 

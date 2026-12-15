@@ -68,8 +68,11 @@ def test_themes_use_channel_palette_and_known_fonts():
         assert {th["display"], th["text"], th["mono"]} <= {f["family"] for f in th["fonts"]}
 
 
-def test_human_narrated_channels_do_not_allow_tts():
-    assert {c for c, t in THEMES.items() if t["tts"]["allowed"]} == {"ch07-maps", "ch08-words"}
+def test_every_channel_has_its_own_voice():
+    voices = [(t["voice"]["model"], t["voice"]["voice"]) for t in THEMES.values()]
+    assert len(set(voices)) == len(voices)  # rule 7: no two channels share a narrator
+    for t in THEMES.values():
+        assert t["voice"]["provider"] in {"openrouter", "google"} and t["voice"]["fallback"]["provider"] == "google"
 
 
 def test_preview_render_cannot_be_attached(tmp_path):
