@@ -10,81 +10,82 @@
 
 weights:
   reach: 0.20            # evidence of audience demand on Shorts (views, large + small channels)
-  monetization: 0.25     # long-form RPM category + sponsor/affiliate fit (Shorts RPM is low everywhere)
+  monetization: 0.25     # advertiser value of the audience (RPM category as proxy) + sponsor/affiliate fit; Shorts RPM is low everywhere
   policy_safety: 0.20    # inverse of risk under reused / inauthentic / advertiser-friendly / AI-persona rules
   scalability: 0.15      # cost & time to produce a HIGH-QUALITY, original video repeatedly
   competition_gap: 0.10  # room for a new, well-branded entrant
-  longform_bridge: 0.10  # how naturally Shorts expand into 6-15 min long-form (needed for YPP after Feb 2027)
+  story_serial: 0.10     # D-06 (Shorts-only): how naturally the niche tells complete short stories and serializes
+                         # into Shorts Series. Replaced the long-form bridge score on 2026-12-15; analyst estimates
 
 candidates:
   - id: body-science-3d
     name: "Human body & biology in 3D"
-    scores: {reach: 5, monetization: 4, policy_safety: 3, scalability: 3, competition_gap: 2, longform_bridge: 4}
+    scores: {reach: 5, monetization: 4, policy_safety: 3, scalability: 3, competition_gap: 2, story_serial: 3}
     key_risk: "Health-adjacent: must never give medical advice or use an AI 'doctor' persona; format heavily imitated."
   - id: space-cosmos
     name: "Space, astronomy & cosmic scale"
-    scores: {reach: 4, monetization: 4, policy_safety: 5, scalability: 4, competition_gap: 3, longform_bridge: 5}
+    scores: {reach: 4, monetization: 4, policy_safety: 5, scalability: 4, competition_gap: 3, story_serial: 4}
     key_risk: "AI-slop saturation in the niche; realistic AI renders of real missions/events need disclosure."
   - id: micro-history
     name: "Micro-history: forgotten moments & decisions"
-    scores: {reach: 4, monetization: 4, policy_safety: 4, scalability: 4, competition_gap: 3, longform_bridge: 5}
+    scores: {reach: 4, monetization: 4, policy_safety: 4, scalability: 4, competition_gap: 3, story_serial: 5}
     key_risk: "War/violence imagery must stay non-graphic and contextual; accuracy errors damage trust."
   - id: how-things-work-3d
     name: "Engineering: how things work (3D cutaways)"
-    scores: {reach: 4, monetization: 5, policy_safety: 5, scalability: 2, competition_gap: 4, longform_bridge: 4}
+    scores: {reach: 4, monetization: 5, policy_safety: 5, scalability: 2, competition_gap: 4, story_serial: 3}
     key_risk: "Production bottleneck (3D modeling); needs a reusable asset library to scale."
   - id: business-stories
     name: "Business & brand stories (no financial advice)"
-    scores: {reach: 3, monetization: 5, policy_safety: 4, scalability: 4, competition_gap: 3, longform_bridge: 5}
+    scores: {reach: 3, monetization: 5, policy_safety: 4, scalability: 4, competition_gap: 3, story_serial: 5}
     key_risk: "Must stay narrative/analysis, never investment advice; no AI 'finance guru' persona."
   - id: mysteries-unexplained
     name: "Mysteries & the unexplained (non-graphic)"
-    scores: {reach: 5, monetization: 3, policy_safety: 3, scalability: 4, competition_gap: 2, longform_bridge: 5}
+    scores: {reach: 5, monetization: 3, policy_safety: 3, scalability: 4, competition_gap: 2, story_serial: 5}
     key_risk: "Advertiser-friendly limits on graphic tragedy; 'shock-only' content flagged as unsatisfying."
   - id: maps-geography
     name: "Maps & geography explained"
-    scores: {reach: 4, monetization: 4, policy_safety: 4, scalability: 4, competition_gap: 4, longform_bridge: 4}
+    scores: {reach: 4, monetization: 4, policy_safety: 4, scalability: 4, competition_gap: 4, story_serial: 3}
     key_risk: "Disputed borders / politics are sensitive; must cite data sources."
   - id: psychology-behavior
     name: "Psychology & human behavior (research-based)"
-    scores: {reach: 4, monetization: 4, policy_safety: 3, scalability: 4, competition_gap: 3, longform_bridge: 4}
+    scores: {reach: 4, monetization: 4, policy_safety: 3, scalability: 4, competition_gap: 3, story_serial: 4}
     key_risk: "Mental-health topics are sensitive; no AI therapist persona; avoid pop-psych clichés."
   - id: etymology-language
     name: "Words & language origins"
-    scores: {reach: 3, monetization: 3, policy_safety: 5, scalability: 5, competition_gap: 5, longform_bridge: 3}
+    scores: {reach: 3, monetization: 3, policy_safety: 5, scalability: 5, competition_gap: 5, story_serial: 3}
     key_risk: "Typography-only videos risk 'scrolling text with minimal narrative' — needs story per word."
   - id: horror-stories
     name: "Original horror stories (fiction, narrated + illustrated)"
-    scores: {reach: 5, monetization: 3, policy_safety: 3, scalability: 4, competition_gap: 2, longform_bridge: 5}
+    scores: {reach: 5, monetization: 3, policy_safety: 3, scalability: 4, competition_gap: 2, story_serial: 5}
     key_risk: "Must be ORIGINAL fiction (reading others' stories = reused); no gore focus; never present fiction as real events."
     note: "Added 2026-12-15 at the owner's request (decision P-08)."
   - id: animated-micro-series
     name: "Original animated micro-series (serialized fiction)"
-    scores: {reach: 4, monetization: 3, policy_safety: 3, scalability: 2, competition_gap: 4, longform_bridge: 3}
+    scores: {reach: 4, monetization: 3, policy_safety: 3, scalability: 2, competition_gap: 4, story_serial: 5}
     key_risk: "'Same situation, same outcome' and stitched AI clips are explicitly non-monetizable; needs real writing."
   - id: future-tech-ai
     name: "Future tech & AI explained"
-    scores: {reach: 4, monetization: 5, policy_safety: 4, scalability: 4, competition_gap: 2, longform_bridge: 4}
+    scores: {reach: 4, monetization: 5, policy_safety: 4, scalability: 4, competition_gap: 2, story_serial: 3}
     key_risk: "Extremely crowded; news-reading without analysis = reused content."
   - id: food-science
     name: "Food science: why food works the way it does"
-    scores: {reach: 4, monetization: 4, policy_safety: 5, scalability: 3, competition_gap: 4, longform_bridge: 4}
+    scores: {reach: 4, monetization: 4, policy_safety: 5, scalability: 3, competition_gap: 4, story_serial: 3}
     key_risk: "Nutrition claims drift into health advice; macro footage is costly unless illustrated/3D."
   - id: planet-extremes
     name: "Earth's extremes: oceans, volcanoes, deep earth"
-    scores: {reach: 4, monetization: 4, policy_safety: 5, scalability: 3, competition_gap: 4, longform_bridge: 4}
+    scores: {reach: 4, monetization: 4, policy_safety: 5, scalability: 3, competition_gap: 4, story_serial: 3}
     key_risk: "Realistic AI disaster footage of REAL places requires disclosure and must not mislead."
   - id: retro-tech-nostalgia
     name: "Retro tech & internet nostalgia"
-    scores: {reach: 3, monetization: 4, policy_safety: 4, scalability: 3, competition_gap: 4, longform_bridge: 4}
+    scores: {reach: 3, monetization: 4, policy_safety: 4, scalability: 3, competition_gap: 4, story_serial: 4}
     key_risk: "Old ads/TV clips are copyrighted; must recreate visuals instead of reusing footage."
   - id: animal-intelligence
     name: "Animal intelligence & weird biology"
-    scores: {reach: 4, monetization: 3, policy_safety: 4, scalability: 2, competition_gap: 2, longform_bridge: 3}
+    scores: {reach: 4, monetization: 3, policy_safety: 4, scalability: 2, competition_gap: 2, story_serial: 3}
     key_risk: "Footage licensing; AI 'animal in peril' content explicitly called out as non-monetizable."
   - id: aviation-military-tech
     name: "Aviation & military technology"
-    scores: {reach: 3, monetization: 5, policy_safety: 4, scalability: 3, competition_gap: 3, longform_bridge: 5}
+    scores: {reach: 3, monetization: 5, policy_safety: 4, scalability: 3, competition_gap: 3, story_serial: 4}
     key_risk: "Combat footage (graphic) limits ads; overlaps with micro-history and engineering."
 
 # Niches evaluated and EXCLUDED on policy/business grounds (not scored).

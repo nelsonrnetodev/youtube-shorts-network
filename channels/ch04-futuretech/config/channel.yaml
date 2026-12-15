@@ -30,7 +30,7 @@ viral_potential:
 monetization_potential:
   score: 5
   streams:
-    - Long-form ads (tech audiences)
+    - "Shorts Creator Pool share after YPP (needs 10M qualified Shorts views in the last 90 days, checked monthly)"
     - "Brand deals: software, AI tools, hardware, online courses"
     - "Affiliate: gadgets and dev kits (Shopping)"
 competitors:
@@ -89,9 +89,9 @@ formats:
     structure: [One staggering number, What it means physically, Why it matters for the product]
   - id: F5
     name: Readiness Report
-    type: long
-    duration: "10-15 min"
-    structure: [Cold open on the boldest claim, 5 technologies in one field, Meter for each, What to watch next year]
+    type: series
+    duration: "45-60s per episode"
+    structure: ["Episode N of 5: one technology", "The boldest claim (quoted, sourced)", "Who is building it and what blocked them", "Readiness meter", "Next episode teaser"]
 
 hooks:
   - {id: H1, pattern: Readiness tease, example: "Everyone says this will change everything. Our meter says... not yet."}
@@ -112,6 +112,17 @@ ideas:
   - {title: "Why Chips Can't Shrink Forever", pillar: Computing, format: F2, angle: "Quantum tunneling and heat"}
   - {title: "Beaming Solar Power From Space", pillar: Energy, format: F1, angle: "Caltech's 2023 in-space power transmission demo; meter"}
 
+story_engine:
+  protagonist: "A lab, team or prototype chasing an impossible goal"
+  arc:
+    - "Hook: the claim or the demo that looks impossible"
+    - "Obstacle: the physics or cost problem"
+    - "Turn: the attempt, success or failure"
+    - "Payoff: the readiness meter"
+    - "Loop: what would move the meter next"
+  serialization: "Readiness Report Series of 5 technologies per field"
+  truth: "Nonfiction; hype labelled as claims, with sources"
+
 narration:
   voice: "Premium licensed synthetic voice, crisp and neutral"
   pace_wpm: "160-170"
@@ -128,16 +139,16 @@ retention:
   - Meter teased at start, revealed at end
   - One analogy per video to anchor understanding
 cta:
-  shorts: "'Full Readiness Report' related-video link"
-  longform: "Viewers vote next technology in comments/posts"
+  shorts: "Related-video link to the next Readiness Report episode"
+  community: "Viewers vote the next technology in comments and posts"
 growth:
   - "Conference calendar (CES in January, major AI and chip events) for timely explainers with original analysis"
-  - "Yearly 'Readiness Report' tentpole long-form"
+  - "Yearly 'Readiness Report' tentpole as a 5-episode Shorts Series"
 policy_guardrails:
   - "No news reading; every video adds mechanism analysis (reused-content defense)"
   - "Medical uses of tech described, never recommended"
   - "No realistic fake product demos; diagrams are visibly illustrative"
 cadence:
-  launch: "1 Short/day; 1 long-form every 2 weeks from week 3"
-  grow: "2 Shorts/day; 1 long-form/week"
-  scale: "2-3 Shorts/day; 1-2 long-form/week"
+  launch: "1 Short/day"
+  grow: "2 Shorts/day"
+  scale: "2-3 Shorts/day"

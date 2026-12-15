@@ -24,7 +24,7 @@
 - Shares 'this is actually real' discoveries
 
 **Fontes de receita**
-- Long-form ads (tech audiences)
+- Shorts Creator Pool share after YPP (needs 10M qualified Shorts views in the last 90 days, checked monthly)
 - Brand deals: software, AI tools, hardware, online courses
 - Affiliate: gadgets and dev kits (Shopping)
 
@@ -74,8 +74,14 @@ Everyday analogy → How the machine does it → The surprising limit → Payoff
 ### F4 · Numbers That Matter (short, 25-35s)
 One staggering number → What it means physically → Why it matters for the product
 
-### F5 · Readiness Report (long, 10-15 min)
-Cold open on the boldest claim → 5 technologies in one field → Meter for each → What to watch next year
+### F5 · Readiness Report (series, 45-60s per episode)
+Episode N of 5: one technology → The boldest claim (quoted, sourced) → Who is building it and what blocked them → Readiness meter → Next episode teaser
+
+### Motor de história (todo Short é uma história curta completa)
+- **Protagonista:** A lab, team or prototype chasing an impossible goal
+- **Arco:** Hook: the claim or the demo that looks impossible → Obstacle: the physics or cost problem → Turn: the attempt, success or failure → Payoff: the readiness meter → Loop: what would move the meter next
+- **Serialização:** Readiness Report Series of 5 technologies per field
+- **Verdade/ficção:** Nonfiction; hype labelled as claims, with sources
 
 ## 5. Modelos de gancho (EN)
 | ID | Padrão | Exemplo |
@@ -117,17 +123,17 @@ Cold open on the boldest claim → 5 technologies in one field → Meter for eac
 - One analogy per video to anchor understanding
 
 ## 10. Estratégia de CTA
-- **Shorts:** 'Full Readiness Report' related-video link
-- **Long-form:** Viewers vote next technology in comments/posts
+- **Shorts:** Related-video link to the next Readiness Report episode
+- **Comunidade:** Viewers vote the next technology in comments and posts
 
 ## 11. Estratégia de crescimento
 - Conference calendar (CES in January, major AI and chip events) for timely explainers with original analysis
-- Yearly 'Readiness Report' tentpole long-form
+- Yearly 'Readiness Report' tentpole as a 5-episode Shorts Series
 
 ## 12. Cadência
-- **Lançamento:** 1 Short/day; 1 long-form every 2 weeks from week 3
-- **Crescimento:** 2 Shorts/day; 1 long-form/week
-- **Escala:** 2-3 Shorts/day; 1-2 long-form/week
+- **Lançamento:** 1 Short/day
+- **Crescimento:** 2 Shorts/day
+- **Escala:** 2-3 Shorts/day
 
 ## 13. Guardrails de política (bloqueiam publicação)
 - No news reading; every video adds mechanism analysis (reused-content defense)

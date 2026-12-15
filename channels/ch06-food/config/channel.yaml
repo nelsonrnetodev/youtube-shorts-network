@@ -26,11 +26,11 @@ differentiator: >
   macro 3D kitchen. Strictly science, never diet or health advice.
 viral_potential:
   score: 4
-  why: "Food is universal; myth-busting and 'why' questions drive shares (AIR: food benefits from Shorts+long mix)."
+  why: "Food is universal; myth-busting and 'why' questions drive shares."
 monetization_potential:
   score: 4
   streams:
-    - "Long-form ads (food/lifestyle CPMs)"
+    - "Shorts Creator Pool share after YPP (needs 10M qualified Shorts views in the last 90 days, checked monthly)"
     - "YouTube Shopping: kitchen tools and gadgets featured"
     - "Brand deals: kitchen appliances, cookware, grocery and meal kits"
 competitors:
@@ -90,9 +90,9 @@ formats:
     structure: [Sensation, Receptor reveal, Why evolution did it, Fun takeaway]
   - id: F5
     name: The Science of [Dish]
-    type: long
-    duration: "8-12 min"
-    structure: [Cold open on the perfect result, 5-6 science steps of one dish, Common mistakes explained, Recap card]
+    type: series
+    duration: "40-60s per episode"
+    structure: ["The perfect result first", "One science step per episode", "The common mistake", "The fix, shown", "Next step teaser"]
 
 hooks:
   - {id: H1, pattern: Contradiction, example: "Stale bread isn't dry. It's actually doing something much weirder."}
@@ -111,7 +111,18 @@ ideas:
   - {title: "Why Honey Almost Never Spoils", pillar: Kitchen Chemistry, format: F1, angle: "Low water activity and acidity"}
   - {title: "Does Salt Make Water Boil Faster?", pillar: Food Myths, format: F2, angle: "Effect is tiny; boiling point actually rises slightly"}
   - {title: "Why Mint Feels Cold", pillar: Taste & Senses, format: F4, angle: "Menthol activates cold receptors (TRPM8)"}
-  - {title: "The Science of the Perfect Steak", pillar: Kitchen Chemistry, format: F5, angle: "Long-form compiling Maillard, resting, salt"}
+  - {title: "The Science of the Perfect Steak", pillar: Kitchen Chemistry, format: F5, angle: "3-episode Series: Maillard, resting, salt"}
+
+story_engine:
+  protagonist: "The food itself, or a cook about to make a classic mistake"
+  arc:
+    - "Hook: the surprising thing happening inside the food"
+    - "Problem: the mistake most people make"
+    - "Turn: the chemistry, shown up close"
+    - "Payoff: the fixed result"
+    - "Loop: the first bite again, now explained"
+  serialization: "Dish Series of 3-5 steps"
+  truth: "Nonfiction; health claims avoided; science sourced"
 
 narration:
   voice: "Premium licensed synthetic voice with a bright, friendly character"
@@ -129,8 +140,8 @@ retention:
   - Verdict stamp withheld until the end (myth format)
   - Sound design peaks on every reaction
 cta:
-  shorts: "'Next bite: [food]' + related-video link to the dish long-form"
-  longform: "Pinned comment: 'Which food should we take apart next?'"
+  shorts: "'Next bite: [food]' + related-video link to the next episode"
+  community: "Pinned comment: 'Which food should we take apart next?'"
 growth:
   - "Seasonal food calendar (Thanksgiving, holidays, summer BBQ)"
   - "Viewer 'myth requests' series"
@@ -139,6 +150,6 @@ policy_guardrails:
   - "Stylized clay render = non-realistic; no disclosure needed unless realistic"
   - "Brand names only descriptively"
 cadence:
-  launch: "1 Short/day; 1 long-form every 2 weeks from week 4 (3D pipeline ramp)"
-  grow: "2 Shorts/day; 1 long-form/week"
-  scale: "2-3 Shorts/day; 1-2 long-form/week"
+  launch: "1 Short/day (3D pipeline ramp)"
+  grow: "2 Shorts/day"
+  scale: "2-3 Shorts/day"

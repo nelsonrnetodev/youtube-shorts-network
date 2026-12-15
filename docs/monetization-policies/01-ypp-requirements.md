@@ -98,13 +98,30 @@ O canal é considerado ativo com **qualquer** um destes:
 
 🔮 **Hipótese de trabalho:** para nichos educacionais e narrativos, o caminho de **8.000 horas é muito mais previsível** do que 20M de Shorts. Os Shorts continuam essenciais para **descoberta e inscritos** (são o principal motor de descoberta da plataforma, segundo o estudo Metricool de 799.718 vídeos), mas **não pagam a conta sozinhos**.
 
-### 4.3 Recomendação estratégica derivada (a aprovar pelo dono)
-**Modelo "Shorts-first, long-form-anchored":**
+### 4.3 Recomendação estratégica original (histórico: substituída por D-06)
+> ⚠️ **2026-12-15:** o dono decidiu que a rede é **só de Shorts, com histórias curtas** (D-06). O modelo abaixo fica registrado como análise; o caminho vigente está em §4.4.
+
+**Modelo "Shorts-first, long-form-anchored" (não adotado):**
 - **Shorts** = o maior volume de produção, o motor de descoberta e a fábrica de testes de hooks e temas.
 - **Long-form âncora** (6–15 min, 1–2 por semana por canal, quase sempre expandindo Shorts vencedores) = horas qualificadas + RPM 5–30× maior.
 - **Related video link** em cada Short apontando para o long-form correspondente. A fonte de tráfego `SHORTS_CONTENT_LINKS` existe na Analytics API, então o funil é mensurável.
 - **Monetização paralela a partir de 500 inscritos:** afiliados via YouTube Shopping, brand deals via Creator Partnerships e memberships.
 - Evidência de apoio (terceiros, correlacional): no estudo AIR com ~18.000 canais, misturar Shorts com long-form ajudou em **fitness, food, business e education**, mas canais só de long-form foram melhor em **gaming, science e beauty**. Os melhores resultados apareceram com **25–40% de Shorts** no total de uploads. ⚠️ Isso **conflita** com o "foco principal em Shorts" do briefing. Ver a decisão D-01 no relatório de oportunidades.
+
+### 4.4 Caminho vigente: só Shorts (D-06)
+| Marco | Regra oficial ✅ | Ritmo por canal 📐 |
+|---|---|---|
+| YPP expandido | 500 inscritos + 3M de views qualificadas de Shorts em 90 dias | ~33 mil views/dia |
+| YPP (canais novos a partir de 01/02/2027) | 1.000 inscritos + 20M de views qualificadas de Shorts em 90 dias | ~222 mil views/dia |
+| Creator Pool de Shorts | 10M de views qualificadas de Shorts nos últimos 90 dias, checado mês a mês | ~111 mil views/dia |
+| Atividade | 5 Shorts a cada 90 dias | — |
+
+📐 O ritmo é só o limite dividido por 90 dias, não uma previsão.
+
+Consequências que o plano assume, sem reabrir a decisão:
+- 🔮 Com o RPM de Shorts relatado por terceiros (📊 US$ 0,07–0,20), um canal no piso do pool gera cerca de **US$ 230–670/mês** em anúncios (ver §4.1). Por isso **marcas, afiliados (Shopping) e memberships a partir de 500 inscritos** são a principal receita esperada, e o painel mede receita por hora de produção.
+- Todo Short é uma **história curta completa**, e cada canal tem pelo menos uma **Shorts Series**. A retenção de um episódio para o próximo é um KPI de rede (`network/network.yaml`).
+- Shorts acima de 1 minuto com conteúdo reivindicado pelo Content ID são bloqueados (doc 04). Episódios acima de 1 minuto usam só áudio próprio ou licenciado sem reivindicação.
 
 ---
 

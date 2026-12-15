@@ -24,7 +24,7 @@
 - Distrusts hype and clickbait about "the end of the world"
 
 **Fontes de receita**
-- Long-form ad revenue (Education & Science is the top median long-form RPM in AIR's 300-channel set)
+- Shorts Creator Pool share after YPP (needs 10M qualified Shorts views in the last 90 days, checked monthly)
 - {'YouTube Shopping': 'telescopes, binoculars, star maps, books (from 500 subs)'}
 - {'Brand deals': 'education platforms, astronomy apps'}
 
@@ -34,7 +34,7 @@
 - Kurzgesagt ([@kurzgesagt](https://www.youtube.com/@kurzgesagt))
 - Astrum
 
-- What If: second-person hypotheticals feeding a long-form library
+- What If: second-person hypotheticals told as one-minute stories
 - Kurzgesagt: unmistakable visual identity applied to every frame
 
 ## 2. Identidade visual (base para a Fase 3)
@@ -76,8 +76,14 @@ The most striking real image → What we are looking at → How it was captured 
 ### F4 · Myth vs Physics (short, 25-35s)
 State the myth → Visual contradiction → The real physics → Payoff fact
 
-### F5 · Grand Tour (long, 10-14 min)
-Cold open with the biggest scale reveal → Chaptered journey (5-7 stops) → Recurring ruler device → Synthesis → Next-tour teaser
+### F5 · Mission Log (series, 50-75s per episode)
+Episode tag + mission date → The crew or probe and the problem → The decision under pressure → What happened (sourced) → Cliffhanger, or the final reveal in the last episode
+
+### Motor de história (todo Short é uma história curta completa)
+- **Protagonista:** A real mission, probe or scientist, or 'you' in second-person POV
+- **Arco:** Hook: the impossible fact or the moment things go wrong → Stakes: what is at risk, in one line → Turn: the measurement, decision or discovery → Payoff: the scale reveal, sourced → Loop: the last line points back to the first frame
+- **Serialização:** Mission Log seasons of 3-5 episodes in a Shorts Series
+- **Verdade/ficção:** Nonfiction; any dramatized scene is labelled as a reconstruction
 
 ## 5. Modelos de gancho (EN)
 | ID | Padrão | Exemplo |
@@ -100,7 +106,7 @@ Cold open with the biggest scale reveal → Chaptered journey (5-7 stops) → Re
 | 7 | Olympus Mons Would Swallow Everest | Scale Shock | F1 | ~22 km tall (about 2.5x Everest) and ~600 km across — roughly the size of Arizona |
 | 8 | The Sunlight You See Is 8 Minutes Old | Deep Time | F1 | Then the light from other stars: years, centuries, millennia |
 | 9 | The August 2, 2027 Eclipse, Explained | Mission Minute | F3 | One of the longest total eclipses of the century; where and why |
-| 10 | A Grand Tour of the Solar System at True Scale | Scale Shock | F5 | Long-form anchor compiling F1 Shorts |
+| 10 | Apollo 13: A Square Filter in a Round Hole | Mission Minute | F5 | 3-episode Series: the oxygen tank, the CO2 fix, the re-entry wait |
 
 ## 7. Direção de narração
 - **Voz:** Premium licensed synthetic voice OR contracted narrator; mid-low register, consistent across all videos
@@ -122,19 +128,19 @@ Cold open with the biggest scale reveal → Chaptered journey (5-7 stops) → Re
 - Final reveal at 80-90%; last line loops to the opening image
 
 ## 10. Estratégia de CTA
-- **Shorts:** Series CTA only ('Scale Shock #12 — next: the nearest star'), plus related-video link to the Grand Tour
-- **Long-form:** Mid-roll verbal pointer to the next tour; end screen to the playlist; no begging for likes
+- **Shorts:** Series CTA only ('Scale Shock #12 — next: the nearest star'), plus related-video link to the previous episode
+- **Comunidade:** Posts tab polls ('which mission next?'); pinned comment with the source list
 
 ## 11. Estratégia de crescimento
 - Event calendar: Aug 2 2027 total solar eclipse, Perseids (Aug), Geminids (Dec), launches and mission milestones
 - 48-hour explainer rule for major NASA/ESA releases (original analysis, never reading the press release)
 - Numbered Shorts series (Scale Shock #1..#100) to drive binge and subscription
-- Every 6-8 Shorts of a theme become one Grand Tour long-form
+- Every theme becomes a Mission Log Series so viewers binge episode to episode
 
 ## 12. Cadência
-- **Lançamento:** 1 Short/day; 1 long-form every 2 weeks from week 3
-- **Crescimento:** 2 Shorts/day; 1 long-form/week
-- **Escala:** 3 Shorts/day; 2 long-form/week
+- **Lançamento:** 1 Short/day
+- **Crescimento:** 2 Shorts/day
+- **Escala:** 3 Shorts/day
 
 ## 13. Guardrails de política (bloqueiam publicação)
 - Realistic AI renders of real missions/places -> containsSyntheticMedia = true

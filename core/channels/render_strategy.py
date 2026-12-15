@@ -82,7 +82,14 @@ def render(c: dict) -> str:
             " → ".join(f["structure"]),
             "",
         ]
+    se = c["story_engine"]
     out += [
+        "### Motor de história (todo Short é uma história curta completa)",
+        f"- **Protagonista:** {se['protagonist']}",
+        f"- **Arco:** {' → '.join(se['arc'])}",
+        f"- **Serialização:** {se['serialization']}",
+        f"- **Verdade/ficção:** {se['truth']}",
+        "",
         "## 5. Modelos de gancho (EN)",
         "| ID | Padrão | Exemplo |",
         "|---|---|---|",
@@ -106,7 +113,7 @@ def render(c: dict) -> str:
         "",
         "## 10. Estratégia de CTA",
         f"- **Shorts:** {c['cta']['shorts']}",
-        f"- **Long-form:** {c['cta']['longform']}",
+        f"- **Comunidade:** {c['cta']['community']}",
         "",
         "## 11. Estratégia de crescimento",
         bullets(c["growth"]),

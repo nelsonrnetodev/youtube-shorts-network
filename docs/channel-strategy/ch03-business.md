@@ -24,7 +24,7 @@
 - Allergic to 'get rich quick' content
 
 **Fontes de receita**
-- Long-form ads (business/finance-adjacent audiences)
+- Shorts Creator Pool share after YPP (needs 10M qualified Shorts views in the last 90 days, checked monthly)
 - Brand deals: B2B software, productivity tools, learning platforms
 - Affiliate: business books, courses by third parties (declared)
 
@@ -74,8 +74,14 @@ The famous brand today → The surprising origin → The pivot moment → Loop t
 ### F4 · Price Tag (short, 30-40s)
 A price that seems irrational → The strategy behind it → The math → Payoff
 
-### F5 · The Case File (long, 10-16 min)
-Cold open at the crisis → Context → 3-5 decision points → Outcome with sourced figures → What changed in the industry
+### F5 · The Case File (series, 50-75s per episode)
+Episode 1 opens at the crisis → Context in one line → One decision point per episode → Outcome with sourced figures in the final episode → Cliffhanger: 'what they did next'
+
+### Motor de história (todo Short é uma história curta completa)
+- **Protagonista:** A founder, executive or company at a decision point
+- **Arco:** Hook: the moment the company almost died, or the strange choice → Stakes: what they stood to lose, sourced → Turn: the decision and who argued against it → Payoff: the outcome with sourced figures → Lesson: one line, never financial advice
+- **Serialização:** Case File Series of 3-5 episodes per company
+- **Verdade/ficção:** Nonfiction; figures from filings, reports or reputable press; no investment advice
 
 ## 5. Modelos de gancho (EN)
 | ID | Padrão | Exemplo |
@@ -119,8 +125,8 @@ Cold open at the crisis → Context → 3-5 decision points → Outcome with sou
 - Lesson line at the end loops to the opening number
 
 ## 10. Estratégia de CTA
-- **Shorts:** 'Full case file' related-video link; series tags (One Decision #N)
-- **Long-form:** Chapters per decision; end screen to related cases
+- **Shorts:** Series tags (One Decision #N) + related-video link to the next Case File episode
+- **Comunidade:** Pinned comment: 'Which company's decision should we open next?'
 
 ## 11. Estratégia de crescimento
 - News-hook rule: when a company makes headlines, publish its 'one decision' within 72 h
@@ -128,9 +134,9 @@ Cold open at the crisis → Context → 3-5 decision points → Outcome with sou
 - Later: newsletter or podcast extension (off-platform asset)
 
 ## 12. Cadência
-- **Lançamento:** 1 Short/day; 1 long-form every 2 weeks from week 3
-- **Crescimento:** 2 Shorts/day; 1 long-form/week
-- **Escala:** 2 Shorts/day; 2 long-form/week
+- **Lançamento:** 1 Short/day
+- **Crescimento:** 2 Shorts/day
+- **Escala:** 2-3 Shorts/day
 
 ## 13. Guardrails de política (bloqueiam publicação)
 - No AI 'finance guru' persona; no investment, tax or legal advice (AI Personas policy)

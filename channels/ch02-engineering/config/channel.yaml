@@ -17,9 +17,9 @@ audience:
     - Values precision and dislikes oversimplification
 value_proposition: "See inside the things you use every day — one object, 45 seconds, total clarity."
 positioning: >
-  A high-cadence Shorts counterpart to slow, long-form 3D explainer channels: one object per
-  Short, always shown in three exploding layers, with a long-form library that answers the
-  evergreen "how does it work" search demand.
+  A high-cadence Shorts channel beside slow 3D explainer channels: one object per Short,
+  always shown in three exploding layers, and told as the story of the problem its inventor
+  had to solve.
 personality: [precise, playful, generous, nerdy-cool]
 tone: "The smart friend at the workbench: confident, clear, delighted by clever mechanisms."
 differentiator: >
@@ -27,11 +27,11 @@ differentiator: >
   the one clever trick). Consistent blueprint-to-render transition as the brand signature.
 viral_potential:
   score: 4
-  why: "Everyday-object curiosity is universal; evergreen search demand for long-form."
+  why: "Everyday-object curiosity is universal and evergreen; problem-then-clever-fix is a natural short story."
 monetization_potential:
   score: 5
   streams:
-    - Long-form ads (tech/education audiences)
+    - "Shorts Creator Pool share after YPP (needs 10M qualified Shorts views in the last 90 days, checked monthly)"
     - "YouTube Shopping: tools, kits, gadgets featured in videos"
     - "Brand deals: hardware, engineering education, maker platforms"
 competitors:
@@ -90,10 +90,10 @@ formats:
     duration: "45-60s"
     structure: [The failure moment (non-graphic), The hidden cause, The fix engineers adopted, Where you see it today]
   - id: F5
-    name: The Machine Library
-    type: long
-    duration: "8-14 min"
-    structure: [Cold open on the most surprising mechanism, 5-8 objects of one family, Shared principle revealed, Recap diagram]
+    name: Invention Story
+    type: series
+    duration: "45-70s per episode"
+    structure: ["The problem people had before it existed", "One failed attempt", "The insight", "The cutaway that shows the trick", "Next episode: the new problem it created"]
 
 hooks:
   - {id: H1, pattern: Everyday mystery, example: "You use this twenty times a day and have no idea what's inside."}
@@ -106,13 +106,24 @@ ideas:
   - {title: "How a Pin Tumbler Lock Works", pillar: Everyday Objects, format: F1, angle: "Spring-loaded pin stacks and the shear line"}
   - {title: "How a Zipper Actually Works", pillar: Everyday Objects, format: F1, angle: "The slider's Y-channel interlocks hooks"}
   - {title: "Inside a Mechanical Watch: the Escapement", pillar: Mechanical Genius, format: F2, angle: "The tick that releases energy in tiny steps"}
-  - {title: "How a Toilet Flushes Without a Pump", pillar: Everyday Objects, format: F5, angle: "The siphon effect; part of a long-form 'Bathroom Machines'"}
+  - {title: "How a Toilet Flushes Without a Pump", pillar: Everyday Objects, format: F5, angle: "Episode 1 of the 'Bathroom Machines' Series: the smell problem, the S-bend, the siphon"}
   - {title: "What Stops an Elevator If the Cable Snaps", pillar: Infrastructure, format: F2, angle: "Safety brakes and multiple cables; Otis's 1853 demonstration"}
   - {title: "Inside a Jet Engine in 45 Seconds", pillar: Machines, format: F1, angle: "Suck, squeeze, bang, blow"}
   - {title: "How Your Car's Wheels Turn at Different Speeds", pillar: Machines, format: F2, angle: "The differential gear"}
   - {title: "How a Fridge Moves Heat Out of the Box", pillar: Everyday Objects, format: F1, angle: "Refrigeration cycle: compression and evaporation"}
   - {title: "Why Airplane Windows Are Round", pillar: Why It Failed, format: F3, angle: "Stress concentration at square corners; de Havilland Comet lessons"}
   - {title: "How a Microwave Heats Your Food", pillar: Everyday Objects, format: F1, angle: "Magnetron, standing waves, why the plate spins"}
+
+story_engine:
+  protagonist: "The object's inventor, or the everyday user with a problem"
+  arc:
+    - "Hook: the hidden trick inside a familiar object"
+    - "Problem: what went wrong before it existed"
+    - "Turn: the insight or the failure that taught it"
+    - "Payoff: the 3-layer cutaway"
+    - "Loop: the object back in normal use"
+  serialization: "Invention Story Series of 3-5 objects from one family (bathroom, kitchen, car)"
+  truth: "Nonfiction; inventor dates and claims sourced"
 
 narration:
   voice: "Premium licensed synthetic voice with consistent character, or contracted narrator"
@@ -132,16 +143,16 @@ retention:
   - Clever-trick reveal held for layer 3 (~75%)
   - Reassembly animation loops into the opening shot
 cta:
-  shorts: "'Next cutaway: [object]' text + related-video link to the matching Machine Library episode"
-  longform: "Chapters for every object; end screen to the next family"
+  shorts: "'Next cutaway: [object]' text + related-video link to the next Invention Story episode"
+  community: "Posts tab: viewers vote the next object; pinned comment lists sources"
 growth:
-  - "Long-form SEO on evergreen 'how does X work' queries"
+  - "Search-friendly titles on evergreen 'how does X work' questions"
   - "Viewer-request series from comments ('You asked: how does X work?')"
   - "Reusable 3D asset library to cut cost per video over time"
 policy_guardrails:
   - "Failures shown non-graphically; no injury footage"
   - "Brand names only descriptively; no logos implying sponsorship unless declared (paidProductPlacement)"
 cadence:
-  launch: "1 Short/day; 1 long-form every 2 weeks from week 4 (3D pipeline ramp)"
-  grow: "2 Shorts/day; 1 long-form/week"
-  scale: "2-3 Shorts/day; 1-2 long-form/week"
+  launch: "1 Short/day (3D pipeline ramp)"
+  grow: "2 Shorts/day"
+  scale: "2-3 Shorts/day"

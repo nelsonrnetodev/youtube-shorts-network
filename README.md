@@ -1,8 +1,8 @@
 # YouTube Shorts Network
 
-A data-driven media operation of **10 English-language YouTube channels**, Shorts-first, built to be produced, published, measured and optimized from one central system.
+A data-driven media operation of **10 English-language YouTube channels**, **Shorts-only and built on short stories** (decision D-06), built to be produced, published, measured and optimized from one central system.
 
-> **Current phase: 2 — Strategy (complete, awaiting owner review).**
+> **Current phase: 2 — Strategy (complete; revised to Shorts-only on 2026-12-15, D-06).**
 > Start here: [`docs/channel-strategy/00-network-strategy.md`](docs/channel-strategy/00-network-strategy.md) · Phase 1: [`docs/opportunity-report.md`](docs/opportunity-report.md)
 
 ## Phase status
@@ -16,7 +16,7 @@ A data-driven media operation of **10 English-language YouTube channels**, Short
 | 6. Operation | Calendar, monitoring, cross-channel optimization | — |
 
 ## Key findings (Phase 1)
-1. From **Feb 1, 2027**, new channels need **1k subs + 8,000 watch hours/365d or 20M Shorts views/90d** to join YPP, and must hold **10M Shorts views/90d** every month to earn from the Shorts pool. → Shorts-only does not pay; the plan is **Shorts-first, long-form-anchored**.
+1. From **Feb 1, 2027**, new channels need **1k subs + 8,000 watch hours/365d or 20M Shorts views/90d** to join YPP, and must hold **10M Shorts views/90d** every month to earn from the Shorts pool. → The owner chose **Shorts-only** (D-06, replacing the earlier long-form-anchored plan): the money path is 3M → 20M → 10M Shorts views/90d, with brand deals, affiliates and memberships from the 500-subscriber tier as the main expected revenue.
 2. YouTube's 2025–2026 policies explicitly demonetize templated, mass-produced AI content and **AI "expert" personas** in health, finance, legal and politics. → Each channel needs its own thesis per video, signature format, voice and art style.
 3. Policy violations can affect **all channels of an operator**. → Central, mandatory policy-QA gate.
 
@@ -24,16 +24,19 @@ A data-driven media operation of **10 English-language YouTube channels**, Short
 ```
 docs/
   00-decision-log.md            every decision, evidence and status
+  research-api.md               how research reuses the canalyoutube Google Cloud project (P-13)
   opportunity-report.md         Phase 1 conclusions + 10 proposed concepts
   market-research/              market overview, formats & hooks, niche analysis, references, sources
   monetization-policies/        YPP rules, originality, AI disclosure, copyright/music, API limits
-  channel-strategy/             network strategy + one GENERATED strategy doc per channel
+  channel-strategy/             network strategy (Shorts-only) + one GENERATED strategy doc per channel
   architecture/                 (Phase 4)
 research/
   niche_candidates.yaml         scored niche matrix (analyst estimates)
   reference_channels.yaml       competitor list to verify via the official API
+  discovery_queries.yaml        per-channel searches for discover_shorts.py
+  verified/                     observed API output (created on first run)
 channels/<id>/
-  config/channel.yaml           single source of truth for a channel (strategy, aesthetic, formats, hooks, ideas)
+  config/channel.yaml           single source of truth for a channel (strategy, aesthetic, formats, story engine, hooks, ideas)
   brand/ assets/ scripts/ videos/ thumbnails/
 network/network.yaml            launch waves, publish slots, cadence tiers, gates, KPIs, seasonal calendar
 core/channels/
@@ -42,33 +45,19 @@ core/channels/
 tests/                          pytest suite for configs and network rules
 core/research/
   score_niches.py               reproducible weighted ranking
-  verify_channels.py            pulls observed channel stats from YouTube Data API v3
+  verify_channels.py            observed stats of reference channels (YouTube Data API v3, read-only key)
+  discover_shorts.py            most-viewed recent story Shorts per niche (YouTube Data API v3, read-only key)
 ```
 
 ## Run the tools
 ```bash
-pip install pyyaml pytest
-python -m core.channels.channel_config
-python -m core.channels.render_strategy
+pip install -r requirements.txt
+python -m core.channels.channel_config      # validate all channels (Shorts-only rules, D-06)
+python -m core.channels.render_strategy     # regenerate docs/channel-strategy/*.md
 python -m pytest -q
-python channels/<id>/
-  config/channel.yaml           single source of truth for a channel (strategy, aesthetic, formats, hooks, ideas)
-  brand/ assets/ scripts/ videos/ thumbnails/
-network/network.yaml            launch waves, publish slots, cadence tiers, gates, KPIs, seasonal calendar
-core/channels/
-  channel_config.py             load + validate channel configs (python -m core.channels.channel_config)
-  render_strategy.py            generate docs/channel-strategy/*.md (python -m core.channels.render_strategy)
-tests/                          pytest suite for configs and network rules
-core/research/score_niches.py
-YOUTUBE_API_KEY=... python channels/<id>/
-  config/channel.yaml           single source of truth for a channel (strategy, aesthetic, formats, hooks, ideas)
-  brand/ assets/ scripts/ videos/ thumbnails/
-network/network.yaml            launch waves, publish slots, cadence tiers, gates, KPIs, seasonal calendar
-core/channels/
-  channel_config.py             load + validate channel configs (python -m core.channels.channel_config)
-  render_strategy.py            generate docs/channel-strategy/*.md (python -m core.channels.render_strategy)
-tests/                          pytest suite for configs and network rules
-core/research/verify_channels.py
+python core/research/score_niches.py
+python core/research/verify_channels.py --proxy-key   # or YOUTUBE_API_KEY=... ; see docs/research-api.md
+python core/research/discover_shorts.py --proxy-key
 ```
 
 ## Claude skills

@@ -2,7 +2,7 @@
 
 # ch09-horror — Horror fiction
 
-**Nome:** `horror` (nome definitivo na Fase 3) · **Handle:** Fase 3 · **Onda:** 1 · **Papel:** reach+watch-hours
+**Nome:** `horror` (nome definitivo na Fase 3) · **Handle:** Fase 3 · **Onda:** 1 · **Papel:** reach+serial-retention
 
 ## 1. Posicionamento
 | Campo | Definição |
@@ -14,7 +14,7 @@
 | Posicionamento | A writers-first horror studio on YouTube: 100% original fiction, serialized in seasons via Shorts Series, with a single recognizable narrator and hand-crafted sound design. Psychological and atmospheric dread, never gore. |
 | Personalidade | unsettling, intimate, literary, patient |
 | Tom | A calm voice in the dark telling you something you will wish you hadn't heard. |
-| Diferencial | "Season of Fear": each season is one original story in 5-8 Short episodes with a recurring in-world detail (the timestamp 3:12 a.m.) tying the universe together, plus nightly long-form compilations. Analog-horror visual language: film grain, VHS timecode, a single red accent. |
+| Diferencial | "Season of Fear": each season is one original story in 5-8 Short episodes with a recurring in-world detail (the timestamp 3:12 a.m.) tying the universe together; every season lives in a Shorts Series so viewers binge from episode to episode. Analog-horror visual language: film grain, VHS timecode, a single red accent. |
 | Potencial de viralização | 5/5 — Horror is one of the strongest retention genres (Mr. Nightmare ~7.1M, IMR Scary Tales 1.25M/312M views per trackers). |
 | Potencial de monetização | 3/5 |
 
@@ -24,7 +24,7 @@
 - Shares 'don't watch this alone' content with friends
 
 **Fontes de receita**
-- Long-form ads via 30-90 min compilations (best watch-hours engine of the network)
+- Shorts Creator Pool share after YPP (needs 10M qualified Shorts views in the last 90 days, checked monthly) (hypothesis: strongest reach candidate of the network)
 - Brand deals: horror games, audiobook/audio apps, horror film releases
 - Memberships: early access to new seasons (from 500 subs)
 
@@ -76,8 +76,14 @@ Job/place setup → Rules 1-3 (strange) → Rule 4 (impossible) → The rule tha
 ### F4 · Found Tape (short, 45-75s)
 Timecode + label → Mundane recording → Anomaly → Cut to static → Final text card
 
-### F5 · Stories for the Dark (long, 30-90 min)
-Narrated intro → Full season or 6-10 tales with new connective narration → Ambient outro (no loud ending)
+### F5 · Two-Line Horror (short, 20-35s)
+Line 1: a normal moment → A beat of silence → Line 2: the turn → The wrong detail confirmed on screen → Hard cut that loops to frame 1
+
+### Motor de história (todo Short é uma história curta completa)
+- **Protagonista:** An ordinary person, or 'you', who notices one wrong detail
+- **Arco:** Hook: the wrong detail in frame 1 → Normal: the routine that should be safe → Escalation: the detail returns, worse → Turn: the discovery that changes the start → Ending: twist or cliffhanger, never a story without an arc
+- **Serialização:** Season of Fear: 5-8 episodes in a Shorts Series; tales and Two-Line Horror between seasons
+- **Verdade/ficção:** Original fiction, always labelled as fiction; never 'true story'
 
 ## 5. Modelos de gancho (EN)
 | ID | Padrão | Exemplo |
@@ -100,7 +106,7 @@ Narrated intro → Full season or 6-10 tales with new connective narration → A
 | 7 | Three Knocks After Midnight | Rules Horror | F3 | House rules left by the previous owner |
 | 8 | The Empty Highway | POV Nightmares | F2 | Second-person; the radio knows you |
 | 9 | Krampus Night, Retold | Folklore Retold | F2 | Alpine December folklore (seasonal), non-graphic |
-| 10 | Stories for the Dark: Season 1 Complete | Rules Horror | F5 | Full Marrow Lake season + new connective narration |
+| 10 | The Ice Machine on Floor Two | Liminal Places | F5 | Two lines and one shot: every ice machine hums, and this one stops when you walk past |
 
 ## 7. Direção de narração
 - **Voz:** Contracted human narrator (required by D-03 recommendation); low, intimate, unhurried
@@ -121,18 +127,18 @@ Narrated intro → Full season or 6-10 tales with new connective narration → A
 - Endings that recontextualize the opening encourage rewatch (loop)
 
 ## 10. Estratégia de CTA
-- **Shorts:** 'Episode N+1 is next in the series' + related-video link to the full-season long-form
-- **Long-form:** Pinned comment for theories; Posts tab with in-world clues between episodes
+- **Shorts:** 'Episode N+1 is next in the series' + related-video link to the next episode
+- **Comunidade:** Pinned comment for theories; Posts tab with in-world clues between episodes
 
 ## 11. Estratégia de crescimento
 - Halloween (October) and winter folklore (December) tentpoles
 - In-world lore: recurring 3:12 a.m. detail rewards long-time viewers and drives theory comments
-- Nightly long-form compilations target sleep/listening sessions (watch hours toward 8,000 h)
+- New episodes on a fixed night each week so the season becomes an appointment
 
 ## 12. Cadência
-- **Lançamento:** 1 Short/day (alternating episodes and tales); 1 long-form every 2 weeks from week 3
-- **Crescimento:** 2 Shorts/day; 1 long-form/week
-- **Escala:** 2 Shorts/day; 2 long-form/week
+- **Lançamento:** 1 Short/day (alternating episodes and tales)
+- **Crescimento:** 2 Shorts/day
+- **Escala:** 2-3 Shorts/day
 
 ## 13. Guardrails de política (bloqueiam publicação)
 - 100% original fiction; never read Reddit/nosleep/creepypasta or viewer submissions

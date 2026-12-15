@@ -35,11 +35,46 @@ def test_validator_catches_missing_idea_pillar(configs):
     assert any("not in pillars" in e for e in validate(bad))
 
 
-def test_validator_requires_long_form(configs):
+def test_validator_rejects_long_form_format(configs):
+    bad = copy.deepcopy(configs[0])
+    bad["formats"][-1].update(type="long", duration="10-14 min")
+    errs = validate(bad)
+    assert any("Shorts-only" in e for e in errs)
+    assert any("<= 180s" in e for e in errs)
+
+
+def test_validator_rejects_format_over_shorts_limit(configs):
+    bad = copy.deepcopy(configs[0])
+    bad["formats"][0]["duration"] = "90-200s"
+    assert any("<= 180s" in e for e in validate(bad))
+
+
+def test_validator_requires_series_format(configs):
     bad = copy.deepcopy(configs[0])
     for f in bad["formats"]:
         f["type"] = "short"
-    assert any("long-form" in e for e in validate(bad))
+    assert any("type: series" in e for e in validate(bad))
+
+
+def test_validator_rejects_longform_cta_and_cadence(configs):
+    bad = copy.deepcopy(configs[0])
+    bad["cta"]["longform"] = "end screen"
+    bad["cadence"]["grow"] = "2 Shorts/day; 1 long-form/week"
+    errs = validate(bad)
+    assert any("no 'longform'" in e for e in errs)
+    assert any("cadence.grow" in e for e in errs)
+
+
+def test_validator_requires_story_engine_arc(configs):
+    bad = copy.deepcopy(configs[0])
+    bad["story_engine"]["arc"] = ["hook", "payoff"]
+    assert any("at least 4 beats" in e for e in validate(bad))
+
+
+def test_every_channel_is_shorts_only(configs):
+    for c in configs:
+        assert all(f["type"] in ("short", "series") for f in c["formats"]), c["id"]
+        assert "longform" not in c["cta"], c["id"]
 
 
 def test_render_contains_all_sections(configs):

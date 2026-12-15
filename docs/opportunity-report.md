@@ -9,7 +9,7 @@
 ## 1. Cinco conclusões que mudam o projeto
 
 1. **Shorts sozinhos não pagam a operação.** ✅ A partir de **01/02/2027**, canais novos entram no YPP com **1k inscritos + 8.000 h (365 d) ou 20M de views de Shorts (90 d)**, e só recebem do Creator Pool nos meses em que mantêm **10M de views de Shorts em 90 d**. 📊 O RPM mediano de Shorts é de **US$ 0,07–0,20**, contra **~US$ 2,30** (geral) e **~US$ 10,22** (educação e ciência) no long-form.
-   → **Modelo recomendado: "Shorts-first, long-form-anchored"** (Shorts para descoberta e testes, long-form para horas qualificadas e receita).
+   → Recomendação original: "Shorts-first, long-form-anchored". **Substituída em 2026-12-15 pela decisão D-06 do dono: a rede é só de Shorts, com histórias curtas.** O caminho de dinheiro passa a ser 3M → 20M → 10M views de Shorts em 90 dias (ver `docs/channel-strategy/00-network-strategy.md` §4), com marcas e afiliados a partir de 500 inscritos (item 2).
 2. **O primeiro marco de dinheiro é o de 500 inscritos.** ✅ Com 500 inscritos + 3M de views de Shorts/90 d (ou 3.000 h), o canal libera **Shopping (afiliados), Creator Partnerships (marcas) e fan funding**. Escolhemos nichos com **marcas e afiliados naturais**.
 3. **A barreira agora é editorial, não técnica.** ✅ Jul/2025: *inauthentic content* (mass-produced). ✅ A política atual traz exemplos explícitos de IA não monetizável (templates genéricos, clipes costurados, personas de IA em temas sensíveis). 📰 Em nov/2026 houve onda de desmonetização de canais faceless e de IA. → Cada canal precisa de **tese por vídeo, formato-assinatura, voz recorrente e estilo de arte exclusivo**.
 4. **Em uma rede, o risco é coletivo.** ✅ Violações graves podem atingir *"all of your existing channels"*. → **Gate de QA de políticas central e obrigatório** antes de qualquer upload.
@@ -23,7 +23,7 @@
 2. O ranking puro concentrava 5 canais de "ciência explicada" e **nenhum motor narrativo**. Aplicamos então **regras de portfólio**:
    - **R1.** Nenhum par de canais com a mesma promessa principal ao público.
    - **R2.** Pelo menos **2 motores de alcance** narrativos (crescimento de inscritos da rede).
-   - **R3.** Pelo menos **4 motores de receita** com RPM long-form alto.
+   - **R3.** Pelo menos **4 motores de receita** com público de alto valor para anunciantes e marcas (critério original: RPM long-form alto; reinterpretado por D-06).
    - **R4.** **10 estéticas distintas**, reconhecíveis a 1 segundo no feed.
 3. Ajustes feitos em relação ao ranking puro (documentados em `docs/00-decision-log.md`):
    - **Entraram:** *Original horror stories* (#14, pedido do dono; substituiu *Mysteries* #13, que tinha entrado por R2), por ser motor narrativo de alcance; *Psychology* (#11) por R1/R4, com público distinto e estética cartoon.
@@ -44,7 +44,7 @@
 | 06 | `food` | A ciência por trás da comida | Híbrido | **Colorful Pop / 3D clay** (cores saturadas, formas macias) | "Inside the Bite": a reação química visualizada |
 | 07 | `maps` | O mundo explicado por um mapa e um dado | Híbrido | **Minimalist / Modern cartography** (flat, cores sólidas) | "Map + Reveal": um mapa, um dado surpreendente |
 | 08 | `words` | A origem inesperada das palavras | Alcance (baixo custo) | **Minimal tipográfico editorial** (creme, tinta, 1 cor) | "Word Journey": a palavra viaja por séculos |
-| 09 | `horror` | **Histórias de terror originais** (ficção narrada e ilustrada) — *pedido do dono* | Alcance + horas long-form (motor de inscritos) | **Mystery / Horror analógico** (preto-tinta, grão de filme, um único acento vermelho, artefatos VHS) | "Season of Fear": temporadas em Shorts Series + contos de 60–90 s com final-gancho; compilações long-form noturnas |
+| 09 | `horror` | **Histórias de terror originais** (ficção narrada e ilustrada) — *pedido do dono* | Alcance + retenção em série (motor de inscritos) | **Mystery / Horror analógico** (preto-tinta, grão de filme, um único acento vermelho, artefatos VHS) | "Season of Fear": temporadas em Shorts Series + contos de 60–90 s com final-gancho |
 | 10 | `psychology` | O experimento que explica o comportamento humano | Alcance | **Cartoon / Animated pastel** (personagens simples, cores suaves) | "The Experiment": 1 estudo real recriado |
 
 **Reservas** (podem substituir qualquer um dos 10): `mysteries` (mistérios documentados; saiu para dar lugar a `horror`, mesmo público e estética), `body3d` (Human body 3D), `planet` (Earth's extremes), `aviation`, `retrotech`.
@@ -65,7 +65,7 @@
 | 06 food | **Médio-alto** (utensílios; Shopping) | 🟡 nutrição vira conselho de saúde | 3D/clay estilizado (não realista) | 🟢 baixo | Voz amigável (TTS premium aceitável) | 3D/clay próprio | Pop leve licenciada |
 | 07 maps | **Médio-alto** (edu; viagem e livros) | 🟡 fronteiras disputadas e política | Pouca (motion programático) | 🟢 baixo | Voz clara | Dados abertos (Natural Earth, OSM com atribuição) | Eletrônica leve |
 | 08 words | **Médio** (apps de idiomas, livros) | 🟡 "scrolling text": exige história por palavra | Baixa | 🟢 baixo | **Carismática** (a personalidade é o diferencial) | Kinetic type própria | Minimal |
-| 09 horror | **Médio** (📰 RPM de horror US$ 4–8 long-form); **alto em horas de exibição** (compilações noturnas); marcas de jogos, audiobooks e filmes | 🟡 gore em foco → ads limitados (✅ violência dramatizada não gráfica = monetizável); 🟡 "disturbing themes without narrative"; 🟡 ficção apresentada como real = enganoso | Ilustração atmosférica **não realista**; apoio à escrita | 🔴 **se** ler histórias de terceiros (Reddit/creepypasta) → **100% roteiros originais** | **Humana obrigatória** (a voz é o produto) | Ilustração própria; folclore em domínio público reescrito | Dark ambient licenciada + **sound design próprio** |
+| 09 horror | **Médio** (📰 RPM de horror US$ 4–8 long-form); **alta retenção em série** (temporadas em Shorts Series); marcas de jogos, audiobooks e filmes | 🟡 gore em foco → ads limitados (✅ violência dramatizada não gráfica = monetizável); 🟡 "disturbing themes without narrative"; 🟡 ficção apresentada como real = enganoso | Ilustração atmosférica **não realista**; apoio à escrita | 🔴 **se** ler histórias de terceiros (Reddit/creepypasta) → **100% roteiros originais** | **Humana obrigatória** (a voz é o produto) | Ilustração própria; folclore em domínio público reescrito | Dark ambient licenciada + **sound design próprio** |
 | 10 psychology | **Médio-alto** (apps de bem-estar, livros) | 🔴 **saúde mental**: sem persona de terapeuta, sem diagnóstico | Animação estilizada | 🟢 baixo (estudos citados) | **Humana** recomendada | Animação 2D própria | Suave licenciada |
 
 Regras comuns a todos: zero música comercial; zero clipes de terceiros; registro de licença por asset; `containsSyntheticMedia` sempre preenchido; `selfDeclaredMadeForKids=false`; zero palavrão em metadados e áudio.
@@ -76,7 +76,7 @@ Regras comuns a todos: zero música comercial; zero clipes de terceiros; registr
 
 | ID | Decisão | Recomendação |
 |---|---|---|
-| **D-01** | Mix de formato | **Shorts-first, long-form-anchored**: cerca de 3 Shorts/dia + 1–2 long-form/semana por canal no início, com ajuste por dados. (📊 AIR sugere 25–40% de Shorts no total de uploads para crescimento; isso conflita com o foco em Shorts e será testado.) |
+| **D-01** | Mix de formato | **Shorts-first, long-form-anchored**: cerca de 3 Shorts/dia + 1–2 long-form/semana por canal no início, com ajuste por dados. (📊 AIR sugere 25–40% de Shorts no total de uploads para crescimento; isso conflita com o foco em Shorts e será testado.) **→ Substituída por D-06 (2026-12-15): só Shorts.** |
 | **D-02** | Aprovar os 10 conceitos ou trocar por reservas | Aprovar como está |
 | **D-03** | Narração humana | Humana (ou clone consentido) em **business, history, horror e psychology**; voz premium licenciada nos demais |
 | **D-04** | Lançamento | **Duas ondas**: 5 canais na semana 1 e 5 na semana 5, para calibrar QA, custo e pipeline sem multiplicar erros por 10. Alternativa: 10 de uma vez |
@@ -87,8 +87,8 @@ Regras comuns a todos: zero música comercial; zero clipes de terceiros; registr
 ## 6. Plano de validação (como saberemos se a escolha estava certa)
 - **Dias 0–30:** cada canal publica variações dos 5 modelos de hook e de 2–3 durações. Métricas: **Viewed vs. Swiped** (Studio), `engagedViews`, `averageViewPercentage`, inscritos por 1.000 engaged views.
 - **Dia 60, revisão de portfólio:** canais no **quartil inferior** da rede em inscritos/1k views **e** em % de viewed entram em plano de reformulação (formato ou hook). Canais no **quartil superior** recebem +50% de capacidade de produção.
-- **Dia 90, decisão de capital:** substituir até 2 canais pelas reservas e concentrar long-form nos 3–4 com melhor caminho para 8.000 h.
-- Critério-mãe: **receita projetada por hora de produção**, não views.
+- **Dia 90, decisão de capital:** substituir até 2 canais pelas reservas e concentrar capacidade nos 3–4 com melhor ritmo rumo a 3M e 20M views de Shorts em 90 dias.
+- Critério-mãe: **receita real e views qualificadas por hora de produção**, não views brutas.
 
 ---
 

@@ -32,7 +32,7 @@ viral_potential:
 monetization_potential:
   score: 4
   streams:
-    - Long-form ad revenue (Education & Science is the top median long-form RPM in AIR's 300-channel set)
+    - "Shorts Creator Pool share after YPP (needs 10M qualified Shorts views in the last 90 days, checked monthly)"
     - YouTube Shopping: telescopes, binoculars, star maps, books (from 500 subs)
     - Brand deals: education platforms, astronomy apps
 competitors:
@@ -41,7 +41,7 @@ competitors:
   - {name: Kurzgesagt, handle: "@kurzgesagt", verified: false}
   - {name: Astrum, handle: null, verified: false}
 references_format:
-  - "What If: second-person hypotheticals feeding a long-form library"
+  - "What If: second-person hypotheticals told as one-minute stories"
   - "Kurzgesagt: unmistakable visual identity applied to every frame"
 
 aesthetic:
@@ -92,10 +92,10 @@ formats:
     duration: "25-35s"
     structure: [State the myth, Visual contradiction, The real physics, Payoff fact]
   - id: F5
-    name: Grand Tour
-    type: long
-    duration: "10-14 min"
-    structure: [Cold open with the biggest scale reveal, Chaptered journey (5-7 stops), Recurring ruler device, Synthesis, Next-tour teaser]
+    name: Mission Log
+    type: series
+    duration: "50-75s per episode"
+    structure: ["Episode tag + mission date", "The crew or probe and the problem", "The decision under pressure", "What happened (sourced)", "Cliffhanger, or the final reveal in the last episode"]
 
 hooks:
   - {id: H1, pattern: Impossible scale, example: "If the Sun were this basketball, Earth would be... this."}
@@ -114,7 +114,18 @@ ideas:
   - {title: "Olympus Mons Would Swallow Everest", pillar: Scale Shock, format: F1, angle: "~22 km tall (about 2.5x Everest) and ~600 km across — roughly the size of Arizona"}
   - {title: "The Sunlight You See Is 8 Minutes Old", pillar: Deep Time, format: F1, angle: "Then the light from other stars: years, centuries, millennia"}
   - {title: "The August 2, 2027 Eclipse, Explained", pillar: Mission Minute, format: F3, angle: "One of the longest total eclipses of the century; where and why"}
-  - {title: "A Grand Tour of the Solar System at True Scale", pillar: Scale Shock, format: F5, angle: "Long-form anchor compiling F1 Shorts"}
+  - {title: "Apollo 13: A Square Filter in a Round Hole", pillar: Mission Minute, format: F5, angle: "3-episode Series: the oxygen tank, the CO2 fix, the re-entry wait"}
+
+story_engine:
+  protagonist: "A real mission, probe or scientist, or 'you' in second-person POV"
+  arc:
+    - "Hook: the impossible fact or the moment things go wrong"
+    - "Stakes: what is at risk, in one line"
+    - "Turn: the measurement, decision or discovery"
+    - "Payoff: the scale reveal, sourced"
+    - "Loop: the last line points back to the first frame"
+  serialization: "Mission Log seasons of 3-5 episodes in a Shorts Series"
+  truth: "Nonfiction; any dramatized scene is labelled as a reconstruction"
 
 narration:
   voice: "Premium licensed synthetic voice OR contracted narrator; mid-low register, consistent across all videos"
@@ -135,18 +146,18 @@ retention:
   - Re-hook at ~50% ("but that's nothing compared to...")
   - Final reveal at 80-90%; last line loops to the opening image
 cta:
-  shorts: "Series CTA only ('Scale Shock #12 — next: the nearest star'), plus related-video link to the Grand Tour"
-  longform: "Mid-roll verbal pointer to the next tour; end screen to the playlist; no begging for likes"
+  shorts: "Series CTA only ('Scale Shock #12 — next: the nearest star'), plus related-video link to the previous episode"
+  community: "Posts tab polls ('which mission next?'); pinned comment with the source list"
 growth:
   - "Event calendar: Aug 2 2027 total solar eclipse, Perseids (Aug), Geminids (Dec), launches and mission milestones"
   - "48-hour explainer rule for major NASA/ESA releases (original analysis, never reading the press release)"
   - "Numbered Shorts series (Scale Shock #1..#100) to drive binge and subscription"
-  - "Every 6-8 Shorts of a theme become one Grand Tour long-form"
+  - "Every theme becomes a Mission Log Series so viewers binge episode to episode"
 policy_guardrails:
   - "Realistic AI renders of real missions/places -> containsSyntheticMedia = true"
   - "No doomsday or fake-event framing (asteroid 'will hit', etc.)"
   - "NASA content: factual use, credit, no logos, no implied endorsement"
 cadence:
-  launch: "1 Short/day; 1 long-form every 2 weeks from week 3"
-  grow: "2 Shorts/day; 1 long-form/week"
-  scale: "3 Shorts/day; 2 long-form/week"
+  launch: "1 Short/day"
+  grow: "2 Shorts/day"
+  scale: "3 Shorts/day"

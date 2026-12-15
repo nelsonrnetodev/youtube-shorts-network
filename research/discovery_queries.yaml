@@ -1,0 +1,19 @@
+# Search queries for core/research/discover_shorts.py (Shorts-only research, D-06).
+# Goal: find which SHORT-STORY Shorts get the most views in each channel's niche, so we can
+# study their patterns (hook, arc, length, serialization) — never to copy them (rule 5).
+# Each query costs 100 quota units (search.list). 10 channels x 2 queries = 2,000 units.
+
+window_days: 180        # only videos published in the last N days
+per_query: 25           # results per query (max 50)
+
+channels:
+  ch01-space:       ["space mission story shorts", "astronaut what if shorts"]
+  ch02-engineering: ["how it works invention story shorts", "engineering explained 3d shorts"]
+  ch03-business:    ["company story decision shorts", "business history story shorts"]
+  ch04-futuretech:  ["future technology explained shorts", "prototype invention story shorts"]
+  ch05-history:     ["history story shorts", "forgotten history moment shorts"]
+  ch06-food:        ["food science explained shorts", "why food story shorts"]
+  ch07-maps:        ["geography map explained shorts", "weird border story shorts"]
+  ch08-words:       ["word origin etymology shorts", "english language story shorts"]
+  ch09-horror:      ["original horror story shorts", "scary story series part 1 shorts"]
+  ch10-psychology:  ["psychology experiment story shorts", "brain bias explained shorts"]

@@ -15,7 +15,7 @@
 | Personalidade | playful, warm, nerdy, appetizing |
 | Tom | Your favorite chemistry teacher who is also a great cook. |
 | Diferencial | "Inside the Bite": original clay-style molecule characters act out the reaction in a macro 3D kitchen. Strictly science, never diet or health advice. |
-| Potencial de viralização | 4/5 — Food is universal; myth-busting and 'why' questions drive shares (AIR: food benefits from Shorts+long mix). |
+| Potencial de viralização | 4/5 — Food is universal; myth-busting and 'why' questions drive shares. |
 | Potencial de monetização | 4/5 |
 
 **Psicografia do público**
@@ -24,7 +24,7 @@
 - Shares fun facts at the dinner table
 
 **Fontes de receita**
-- Long-form ads (food/lifestyle CPMs)
+- Shorts Creator Pool share after YPP (needs 10M qualified Shorts views in the last 90 days, checked monthly)
 - YouTube Shopping: kitchen tools and gadgets featured
 - Brand deals: kitchen appliances, cookware, grocery and meal kits
 
@@ -75,8 +75,14 @@ Odd shape → Guesses → Engineering reason → Payoff
 ### F4 · Your Tongue Is Lying (short, 30-45s)
 Sensation → Receptor reveal → Why evolution did it → Fun takeaway
 
-### F5 · The Science of [Dish] (long, 8-12 min)
-Cold open on the perfect result → 5-6 science steps of one dish → Common mistakes explained → Recap card
+### F5 · The Science of [Dish] (series, 40-60s per episode)
+The perfect result first → One science step per episode → The common mistake → The fix, shown → Next step teaser
+
+### Motor de história (todo Short é uma história curta completa)
+- **Protagonista:** The food itself, or a cook about to make a classic mistake
+- **Arco:** Hook: the surprising thing happening inside the food → Problem: the mistake most people make → Turn: the chemistry, shown up close → Payoff: the fixed result → Loop: the first bite again, now explained
+- **Serialização:** Dish Series of 3-5 steps
+- **Verdade/ficção:** Nonfiction; health claims avoided; science sourced
 
 ## 5. Modelos de gancho (EN)
 | ID | Padrão | Exemplo |
@@ -99,7 +105,7 @@ Cold open on the perfect result → 5-6 science steps of one dish → Common mis
 | 7 | Why Honey Almost Never Spoils | Kitchen Chemistry | F1 | Low water activity and acidity |
 | 8 | Does Salt Make Water Boil Faster? | Food Myths | F2 | Effect is tiny; boiling point actually rises slightly |
 | 9 | Why Mint Feels Cold | Taste & Senses | F4 | Menthol activates cold receptors (TRPM8) |
-| 10 | The Science of the Perfect Steak | Kitchen Chemistry | F5 | Long-form compiling Maillard, resting, salt |
+| 10 | The Science of the Perfect Steak | Kitchen Chemistry | F5 | 3-episode Series: Maillard, resting, salt |
 
 ## 7. Direção de narração
 - **Voz:** Premium licensed synthetic voice with a bright, friendly character
@@ -118,17 +124,17 @@ Cold open on the perfect result → 5-6 science steps of one dish → Common mis
 - Sound design peaks on every reaction
 
 ## 10. Estratégia de CTA
-- **Shorts:** 'Next bite: [food]' + related-video link to the dish long-form
-- **Long-form:** Pinned comment: 'Which food should we take apart next?'
+- **Shorts:** 'Next bite: [food]' + related-video link to the next episode
+- **Comunidade:** Pinned comment: 'Which food should we take apart next?'
 
 ## 11. Estratégia de crescimento
 - Seasonal food calendar (Thanksgiving, holidays, summer BBQ)
 - Viewer 'myth requests' series
 
 ## 12. Cadência
-- **Lançamento:** 1 Short/day; 1 long-form every 2 weeks from week 4 (3D pipeline ramp)
-- **Crescimento:** 2 Shorts/day; 1 long-form/week
-- **Escala:** 2-3 Shorts/day; 1-2 long-form/week
+- **Lançamento:** 1 Short/day (3D pipeline ramp)
+- **Crescimento:** 2 Shorts/day
+- **Escala:** 2-3 Shorts/day
 
 ## 13. Guardrails de política (bloqueiam publicação)
 - No nutrition/diet/health claims (sensitive-topic and advice risk)

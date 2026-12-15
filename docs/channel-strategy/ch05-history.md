@@ -24,7 +24,7 @@
 - Shares surprising facts in conversations
 
 **Fontes de receita**
-- Long-form ads (history RPM estimated US$4-6 for US/UK audiences, single source)
+- Shorts Creator Pool share after YPP (needs 10M qualified Shorts views in the last 90 days, checked monthly)
 - Affiliate: history books, audiobooks, documentaries
 - Brand deals: learning platforms, audiobook services
 
@@ -76,8 +76,14 @@ Absurd claim → Proof (archival) → How it happened → Ending twist
 ### F4 · History Myth (short, 30-40s)
 The myth everyone repeats → Where it came from → The evidence → Corrected fact
 
-### F5 · Turning Points of [Era] (long, 12-18 min)
-Cold open → 5-7 linked turning points in one era → Connective narrative → Final reflection
+### F5 · Turning Points of [Era] (series, 50-75s per episode)
+Episode N of M + date stamp → The person and the moment → The choice → The consequence → Hand-off to the next turning point of the era
+
+### Motor de história (todo Short é uma história curta completa)
+- **Protagonista:** One real person at one real moment
+- **Arco:** Hook: the moment, dated → Stakes: what would have happened otherwise → Turn: the choice, the accident or the mistake → Payoff: the consequence we still live with → Loop: back to the opening detail
+- **Serialização:** Era Series of 4-6 turning points
+- **Verdade/ficção:** Nonfiction; dramatized scenes labelled; contested facts stated as contested
 
 ## 5. Modelos de gancho (EN)
 | ID | Padrão | Exemplo |
@@ -100,7 +106,7 @@ Cold open → 5-7 linked turning points in one era → Connective narrative → 
 | 7 | A Moldy Dish Changed Medicine | Tiny Mistakes | F1 | Fleming's 1928 return from holiday and penicillin |
 | 8 | The Word That Opened the Berlin Wall | Tiny Mistakes | F1 | Schabowski's 'immediately' at the 1989 press conference |
 | 9 | Napoleon Wasn't Short | Myth Busting | F4 | French vs English inches and propaganda |
-| 10 | Close Calls of the Cold War | Close Calls | F5 | Long-form compiling Petrov, Arkhipov and others |
+| 10 | Close Calls of the Cold War | Close Calls | F5 | 4-episode Series: Arkhipov (1962), Petrov (1983) and two more |
 
 ## 7. Direção de narração
 - **Voz:** Contracted human narrator (recommended in D-03); warm documentary storyteller
@@ -120,8 +126,8 @@ Cold open → 5-7 linked turning points in one era → Connective narrative → 
 - 'What if' beat near the end invites comments
 
 ## 10. Estratégia de CTA
-- **Shorts:** 'Turning Point #N' series + related-video link to era long-form
-- **Long-form:** End screen to next era; pinned comment asks for next topic
+- **Shorts:** 'Turning Point #N' series + related-video link to the next episode of the era
+- **Comunidade:** Pinned comment asks for the next topic; Posts tab with the sources
 
 ## 11. Estratégia de crescimento
 - 'On this day' anniversary calendar (each date reused yearly)
@@ -129,9 +135,9 @@ Cold open → 5-7 linked turning points in one era → Connective narrative → 
 - Comment-driven 'you asked' episodes
 
 ## 12. Cadência
-- **Lançamento:** 1 Short/day; 1 long-form every 2 weeks from week 3
-- **Crescimento:** 2 Shorts/day; 1 long-form/week
-- **Escala:** 2-3 Shorts/day; 1-2 long-form/week
+- **Lançamento:** 1 Short/day
+- **Crescimento:** 2 Shorts/day
+- **Escala:** 2-3 Shorts/day
 
 ## 13. Guardrails de política (bloqueiam publicação)
 - War and disaster shown non-graphically, in educational context

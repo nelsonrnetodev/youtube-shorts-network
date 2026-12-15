@@ -17,7 +17,7 @@
 | Estatísticas em lote | `videos.batchGetStats`, 1 unidade, bucket próprio de 10.000/dia (jun/2026) |
 | Made for kids | `status.selfDeclaredMadeForKids` (sempre `false` nesta rede) |
 
-📐 **Capacidade:** 10 canais × 3 Shorts/dia + 2 long-form/semana dá ~33 uploads/dia, dentro do padrão de 100/dia de **um** projeto.
+📐 **Capacidade:** 10 canais × até 3 Shorts/dia dá no máximo 30 uploads/dia (rede só de Shorts, D-06), dentro do padrão de 100/dia de **um** projeto.
 
 ## 2. YouTube Analytics API — métricas para o dashboard ✅
 Disponíveis: `views`, **`engagedViews`**, `estimatedMinutesWatched`, `averageViewDuration`, `averageViewPercentage`, `subscribersGained/Lost`, `likes`, `comments`, `shares`, `estimatedRevenue` (exige o escopo monetário), e retenção por ponto (`audienceWatchRatio` e `relativeRetentionPerformance` com a dimensão `elapsedVideoTimeRatio`).

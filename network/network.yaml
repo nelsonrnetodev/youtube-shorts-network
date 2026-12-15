@@ -4,31 +4,35 @@
 timezone: America/New_York
 language: en
 
+content_mode: shorts_only   # D-06 (2026-12-15): no long-form; every video is a Short (<= 3 min) told as a short story
+
 launch:
   # Proposed dates (D-04 default: two waves). Depend on Phases 3-5 finishing on time.
   wave_1: {date: "2027-02-01", channels: [ch03-business, ch05-history, ch07-maps, ch08-words, ch09-horror], pipeline: "2D illustration / motion graphics"}
   wave_2: {date: "2027-03-01", channels: [ch01-space, ch02-engineering, ch04-futuretech, ch06-food, ch10-psychology], pipeline: "3D / character animation"}
-  pre_launch_buffer: {shorts: 14, longform: 2}   # banked, QA-approved videos per channel before day 1
+  pre_launch_buffer: {shorts: 14, complete_series_seasons: 1}   # banked, QA-approved per channel before day 1
 
 # Daily Short slot per channel (ET). Staggered to spread QA/publishing load.
+# series_day: the weekday a new Series episode goes out (fixed day = appointment viewing).
 publish_slots:
   hypothesis: true
-  ch03-business:    {short: "07:30", longform_day: Tue, longform_time: "08:00"}
-  ch05-history:     {short: "11:00", longform_day: Sat, longform_time: "11:00"}
-  ch07-maps:        {short: "13:00", longform_day: Thu, longform_time: "13:00"}
-  ch08-words:       {short: "09:30", longform_day: Mon, longform_time: "09:30"}
-  ch09-horror:      {short: "21:00", longform_day: Fri, longform_time: "21:00"}
-  ch01-space:       {short: "20:00", longform_day: Sun, longform_time: "19:00"}
-  ch02-engineering: {short: "16:00", longform_day: Wed, longform_time: "16:00"}
-  ch04-futuretech:  {short: "12:00", longform_day: Tue, longform_time: "12:00"}
-  ch06-food:        {short: "17:30", longform_day: Sun, longform_time: "11:00"}
-  ch10-psychology:  {short: "19:00", longform_day: Thu, longform_time: "19:00"}
-  second_short_offset_hours: 6   # when a channel moves to 2 Shorts/day
+  ch03-business:    {short: "07:30", series_day: Tue}
+  ch05-history:     {short: "11:00", series_day: Sat}
+  ch07-maps:        {short: "13:00", series_day: Thu}
+  ch08-words:       {short: "09:30", series_day: Mon}
+  ch09-horror:      {short: "21:00", series_day: Fri}
+  ch01-space:       {short: "20:00", series_day: Sun}
+  ch02-engineering: {short: "16:00", series_day: Wed}
+  ch04-futuretech:  {short: "12:00", series_day: Tue}
+  ch06-food:        {short: "17:30", series_day: Sun}
+  ch10-psychology:  {short: "19:00", series_day: Thu}
+  next_short_offset_hours: 6   # spacing when a channel publishes 2-3 Shorts/day
 
+# 3 Shorts/day is a quality ceiling, not a target (rule 6: no mass-produced content).
 cadence_tiers:
-  test:  {shorts_per_day: 1, longform_per_week: 0.5}
-  grow:  {shorts_per_day: 2, longform_per_week: 1}
-  scale: {shorts_per_day: 3, longform_per_week: 2}
+  test:  {shorts_per_day: 1, series_episodes_per_week: 1}
+  grow:  {shorts_per_day: 2, series_episodes_per_week: 2}
+  scale: {shorts_per_day: 3, series_episodes_per_week: 3}
 
 # Promotion between tiers is evaluated every 30 days against the NETWORK median
 # (relative gates — there is no reliable public benchmark per niche).
@@ -41,8 +45,8 @@ tier_gates:
   promote_to_scale:
     all_of:
       - "subs_per_1k_engaged_views in top 3 of network"
-      - "longform_avg_view_pct >= 35"
-      - "projected_watch_hours_365d >= 4000"
+      - "series_episode_carryover_pct >= network_median"
+      - "engaged_views_90d >= 1500000   # half of the 3M expanded-tier bar (proxy: engagedViews)"
   reformulate:
     any_of:
       - "subs_per_1k_engaged_views in bottom quartile for 2 consecutive reviews"
@@ -58,14 +62,16 @@ hook_testing:
   decision: "drop the worst template after 40 Shorts; replace with a new variant"
 
 kpis:
-  north_star: "projected revenue per production hour"
+  north_star: "qualified Shorts views (90d) per production hour, paced against the milestones below"
   shorts: [engaged_views, viewed_vs_swiped_pct, average_view_pct, subs_per_1k_engaged_views, shares_per_1k]
-  longform: [watch_hours, average_view_duration, average_view_pct, ctr, subs_gained]
-  funnel: [shorts_content_links_views, longform_views_from_shorts_pct]
+  story: [series_episode_carryover_pct, story_completion_pct, rewatch_ratio]   # carryover = views ep N+1 / views ep N
+  funnel: [shorts_content_links_views, series_playlist_views]
+  # Shorts-only path. Daily pace = threshold / 90 days, per channel (arithmetic, not a forecast).
   monetization_milestones:
-    - {name: expanded_ypp, rule: "500 subs + 3,000 qualified watch hours (365d) or 3M qualified Shorts views (90d)"}
-    - {name: ypp_2027, rule: "1,000 subs + 8,000 qualified watch hours (365d) or 20M qualified Shorts views (90d)"}
-    - {name: shorts_pool, rule: "10M qualified Shorts views over the last 90 days (monthly)"}
+    - {name: expanded_ypp, rule: "500 subs + 3M qualified Shorts views (90d)", pace_views_per_day: 33334, unlocks: "fan funding, Shopping, Creator Partnerships"}
+    - {name: ypp_2027, rule: "1,000 subs + 20M qualified Shorts views (90d) — rules for new channels from 2027-02-01", pace_views_per_day: 222223, unlocks: "Shorts ad revenue sharing"}
+    - {name: shorts_pool, rule: "10M qualified Shorts views over the last 90 days, checked each month", pace_views_per_day: 111112, unlocks: "a share of that month's Shorts Creator Pool"}
+    - {name: activity, rule: "at least 5 Shorts every 90 days (new 2027 activity rule)"}
 
 seasonal_calendar_2027:
   - {date: "2027-01-15", channel: ch05-history, hook: "Great Molasses Flood anniversary (1919)"}

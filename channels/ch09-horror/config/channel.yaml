@@ -4,7 +4,7 @@ working_name: null
 handle: null
 status: strategy-approved
 wave: 1
-role: reach+watch-hours
+role: reach+serial-retention
 
 niche: Horror fiction
 subniche: Original serialized horror stories — narrated, illustrated, sound-designed
@@ -24,15 +24,15 @@ personality: [unsettling, intimate, literary, patient]
 tone: "A calm voice in the dark telling you something you will wish you hadn't heard."
 differentiator: >
   "Season of Fear": each season is one original story in 5-8 Short episodes with a recurring
-  in-world detail (the timestamp 3:12 a.m.) tying the universe together, plus nightly long-form
-  compilations. Analog-horror visual language: film grain, VHS timecode, a single red accent.
+  in-world detail (the timestamp 3:12 a.m.) tying the universe together; every season lives in a
+  Shorts Series so viewers binge from episode to episode. Analog-horror visual language: film grain, VHS timecode, a single red accent.
 viral_potential:
   score: 5
   why: "Horror is one of the strongest retention genres (Mr. Nightmare ~7.1M, IMR Scary Tales 1.25M/312M views per trackers)."
 monetization_potential:
   score: 3
   streams:
-    - "Long-form ads via 30-90 min compilations (best watch-hours engine of the network)"
+    - "Shorts Creator Pool share after YPP (needs 10M qualified Shorts views in the last 90 days, checked monthly) (hypothesis: strongest reach candidate of the network)"
     - "Brand deals: horror games, audiobook/audio apps, horror film releases"
     - "Memberships: early access to new seasons (from 500 subs)"
 competitors:
@@ -92,10 +92,10 @@ formats:
     duration: "45-75s"
     structure: [Timecode + label, Mundane recording, Anomaly, Cut to static, Final text card]
   - id: F5
-    name: Stories for the Dark
-    type: long
-    duration: "30-90 min"
-    structure: [Narrated intro, Full season or 6-10 tales with new connective narration, Ambient outro (no loud ending)]
+    name: Two-Line Horror
+    type: short
+    duration: "20-35s"
+    structure: ["Line 1: a normal moment", "A beat of silence", "Line 2: the turn", "The wrong detail confirmed on screen", "Hard cut that loops to frame 1"]
 
 hooks:
   - {id: H1, pattern: Rule, example: "Rule one of the night shift: if the guest in room 6 calls the front desk, don't pick up."}
@@ -114,7 +114,18 @@ ideas:
   - {title: "Three Knocks After Midnight", pillar: Rules Horror, format: F3, angle: "House rules left by the previous owner"}
   - {title: "The Empty Highway", pillar: POV Nightmares, format: F2, angle: "Second-person; the radio knows you"}
   - {title: "Krampus Night, Retold", pillar: Folklore Retold, format: F2, angle: "Alpine December folklore (seasonal), non-graphic"}
-  - {title: "Stories for the Dark: Season 1 Complete", pillar: Rules Horror, format: F5, angle: "Full Marrow Lake season + new connective narration"}
+  - {title: "The Ice Machine on Floor Two", pillar: Liminal Places, format: F5, angle: "Two lines and one shot: every ice machine hums, and this one stops when you walk past"}
+
+story_engine:
+  protagonist: "An ordinary person, or 'you', who notices one wrong detail"
+  arc:
+    - "Hook: the wrong detail in frame 1"
+    - "Normal: the routine that should be safe"
+    - "Escalation: the detail returns, worse"
+    - "Turn: the discovery that changes the start"
+    - "Ending: twist or cliffhanger, never a story without an arc"
+  serialization: "Season of Fear: 5-8 episodes in a Shorts Series; tales and Two-Line Horror between seasons"
+  truth: "Original fiction, always labelled as fiction; never 'true story'"
 
 narration:
   voice: "Contracted human narrator (required by D-03 recommendation); low, intimate, unhurried"
@@ -134,12 +145,12 @@ retention:
   - Episode cliffhangers + 'Episode N of M' counter
   - Endings that recontextualize the opening encourage rewatch (loop)
 cta:
-  shorts: "'Episode N+1 is next in the series' + related-video link to the full-season long-form"
-  longform: "Pinned comment for theories; Posts tab with in-world clues between episodes"
+  shorts: "'Episode N+1 is next in the series' + related-video link to the next episode"
+  community: "Pinned comment for theories; Posts tab with in-world clues between episodes"
 growth:
   - "Halloween (October) and winter folklore (December) tentpoles"
   - "In-world lore: recurring 3:12 a.m. detail rewards long-time viewers and drives theory comments"
-  - "Nightly long-form compilations target sleep/listening sessions (watch hours toward 8,000 h)"
+  - "New episodes on a fixed night each week so the season becomes an appointment"
 policy_guardrails:
   - "100% original fiction; never read Reddit/nosleep/creepypasta or viewer submissions"
   - "About section and descriptions state: 'All stories are original fiction.' Never 'true story'"
@@ -148,6 +159,6 @@ policy_guardrails:
   - "Each story has a full arc (anti 'disturbing themes without narrative')"
   - "Folklore from cultures we retell is researched and treated respectfully"
 cadence:
-  launch: "1 Short/day (alternating episodes and tales); 1 long-form every 2 weeks from week 3"
-  grow: "2 Shorts/day; 1 long-form/week"
-  scale: "2 Shorts/day; 2 long-form/week"
+  launch: "1 Short/day (alternating episodes and tales)"
+  grow: "2 Shorts/day"
+  scale: "2-3 Shorts/day"

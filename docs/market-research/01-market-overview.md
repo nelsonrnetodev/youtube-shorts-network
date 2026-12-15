@@ -16,6 +16,7 @@
 - 📊 Shorts RPM mediano: **US$ 0,07–0,20** na maioria dos nichos (AIR, 274 canais), ou **3–14%** do long-form.
 - 📊 Long-form RPM mediano: **US$ 2,30** (todos os nichos) e **US$ 10,22** (Education & Science) (AIR, 300 canais).
 - 🔮 **Conclusão:** uma rede só de Shorts é um **negócio de alcance, não de receita**. A receita virá de **long-form âncora + Shopping/afiliados + marcas** (a partir de 500 inscritos).
+  - *Atualização 2026-12-15 (D-06):* o dono optou por uma rede **só de Shorts, com histórias curtas**. A conclusão de alcance continua valendo; a receita esperada passa a vir de **Shopping/afiliados + marcas + memberships** (a partir de 500 inscritos e 3M views/90 d) e do Creator Pool (10M views/90 d).
 
 ## 3. Fiscalização (risco do setor)
 - ✅ Jul/2025: a política "repetitious" vira **"inauthentic content"** e passa a incluir explicitamente conteúdo *mass-produced*.

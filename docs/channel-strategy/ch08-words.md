@@ -24,7 +24,7 @@
 - Non-native speakers improving English
 
 **Fontes de receita**
-- Long-form ads (education)
+- Shorts Creator Pool share after YPP (needs 10M qualified Shorts views in the last 90 days, checked monthly)
 - Brand deals: language-learning apps, dictionaries, writing tools
 - Affiliate: books on language
 
@@ -73,8 +73,14 @@ Word → Old meaning reveal → How it shifted → Payoff
 ### F4 · Why Is It Spelled Like That? (short, 30-40s)
 Weird spelling → The historical accident → Payoff
 
-### F5 · The Story of [Theme] Words (long, 8-12 min)
-Cold open with the wildest origin → 10-15 themed words → Pattern synthesis → Viewer word requests
+### F5 · The Story of [Theme] Words (series, 30-50s per episode)
+The wildest origin first → One word per episode, travelling through time → The twist in meaning → How we use it today → Next word teaser
+
+### Motor de história (todo Short é uma história curta completa)
+- **Protagonista:** A word on a journey through people, places and centuries
+- **Arco:** Hook: the everyday word with a strange past → Origin: where and who first used it → Turn: the shift in meaning → Payoff: today's meaning, now surprising → Loop: the word said again in its modern sentence
+- **Serialização:** Themed Series of 3-5 words
+- **Verdade/ficção:** Nonfiction; folk etymologies labelled as myths, with dictionary sources
 
 ## 5. Modelos de gancho (EN)
 | ID | Padrão | Exemplo |
@@ -97,7 +103,7 @@ Cold open with the wildest origin → 10-15 themed words → Pattern synthesis �
 | 7 | 'Goodbye' Is a Shortened Prayer | Phrase Origins | F3 | 'God be with ye' |
 | 8 | OK Started as a Joke | Everyday Words | F1 | 1839 Boston fad: 'oll korrect' |
 | 9 | 'Silly' Used to Mean Blessed | Everyday Words | F3 | Old English sælig |
-| 10 | Why English Spelling Makes No Sense | English Is Weird | F5 | Long-form: printing press, Great Vowel Shift, borrowed spellings |
+| 10 | Why English Spelling Makes No Sense | English Is Weird | F5 | 3-episode Series: the printing press, the Great Vowel Shift, borrowed spellings |
 
 ## 7. Direção de narração
 - **Voz:** Premium licensed synthetic voice with strong personality, or contracted narrator if budget allows
@@ -115,8 +121,8 @@ Cold open with the wildest origin → 10-15 themed words → Pattern synthesis �
 - Weekly 'Fake Origin' episodes create appointment viewing
 
 ## 10. Estratégia de CTA
-- **Shorts:** 'Comment a word for us to trace' + related-video link to themed long-form
-- **Long-form:** Posts tab polls: 'Which word next?'
+- **Shorts:** 'Comment a word for us to trace' + related-video link to the next Series episode
+- **Comunidade:** Posts tab polls: 'Which word next?'
 
 ## 11. Estratégia de crescimento
 - Viewer word requests (community-driven series)
@@ -124,9 +130,9 @@ Cold open with the wildest origin → 10-15 themed words → Pattern synthesis �
 - Second audience: English learners (clear captions)
 
 ## 12. Cadência
-- **Lançamento:** 1 Short/day; 1 long-form every 2 weeks from week 4
-- **Crescimento:** 2 Shorts/day; 1 long-form/week
-- **Escala:** 3 Shorts/day; 1 long-form/week
+- **Lançamento:** 1 Short/day
+- **Crescimento:** 2 Shorts/day
+- **Escala:** 3 Shorts/day
 
 ## 13. Guardrails de política (bloqueiam publicação)
 - Never only text on screen: narration + narrative arc per video

@@ -24,7 +24,7 @@
 - Debates in the comments
 
 **Fontes de receita**
-- Long-form ads (education)
+- Shorts Creator Pool share after YPP (needs 10M qualified Shorts views in the last 90 days, checked monthly)
 - Affiliate: atlases, globes, travel gear (Shopping)
 - Brand deals: travel, language learning, education platforms
 
@@ -75,8 +75,14 @@ Mercator map → Drag a country → Real size shock → Explanation
 ### F4 · Why Here? (short, 35-50s)
 Satellite-style map → The question → Terrain/climate/history reasons → Payoff
 
-### F5 · The World in Maps (long, 10-15 min)
-Cold open with the most shocking map → 8-12 themed maps → Pattern synthesis → Viewer question
+### F5 · The World in Maps (series, 40-60s per episode)
+The surprising map first → The story of why (people, rivers, wars) → A second map that confirms it → The pattern → Viewer question or next episode
+
+### Motor de história (todo Short é uma história curta completa)
+- **Protagonista:** A place, a border or the people who drew it
+- **Arco:** Hook: the map that looks wrong → Question: why is it like this? → Turn: the river, war, treaty or mistake behind it → Payoff: the reveal on the map → Loop: zoom back out to the first frame
+- **Serialização:** Themed Series of 3-5 maps
+- **Verdade/ficção:** Nonfiction; disputed borders shown as disputed
 
 ## 5. Modelos de gancho (EN)
 | ID | Padrão | Exemplo |
@@ -99,7 +105,7 @@ Cold open with the most shocking map → 8-12 themed maps → Pattern synthesis 
 | 7 | Egypt Lives on a Thin Green Line | Where People Live | F4 | ~95% of people on a small share of land along the Nile |
 | 8 | The Country With the Most Time Zones | Weird Borders | F1 | France, thanks to overseas territories (12) |
 | 9 | Bir Tawil: The Land No Country Claims | Weird Borders | F2 | Egypt-Sudan border quirk |
-| 10 | Why Chile Is So Long and Thin | Geography Explains | F5 | Long-form 'Countries Shaped by Mountains' |
+| 10 | Why Chile Is So Long and Thin | Geography Explains | F5 | Episode 1 of the 'Countries Shaped by Mountains' Series |
 
 ## 7. Direção de narração
 - **Voz:** Premium licensed synthetic voice, clear and energetic
@@ -118,17 +124,17 @@ Cold open with the most shocking map → 8-12 themed maps → Pattern synthesis 
 - Ending invites viewers to name their own country's quirk (comments)
 
 ## 10. Estratégia de CTA
-- **Shorts:** 'Comment your country' prompt + related-video link to The World in Maps
-- **Long-form:** Community posts with map quizzes between uploads
+- **Shorts:** 'Comment your country' prompt + related-video link to the next Series episode
+- **Comunidade:** Community posts with map quizzes between uploads
 
 ## 11. Estratégia de crescimento
 - Country-specific episodes to trigger national sharing
 - Map quizzes in Posts tab (counts toward activity) between uploads
 
 ## 12. Cadência
-- **Lançamento:** 1 Short/day; 1 long-form every 2 weeks from week 3
-- **Crescimento:** 2 Shorts/day; 1 long-form/week
-- **Escala:** 3 Shorts/day; 1-2 long-form/week
+- **Lançamento:** 1 Short/day
+- **Crescimento:** 2 Shorts/day
+- **Escala:** 3 Shorts/day
 
 ## 13. Guardrails de política (bloqueiam publicação)
 - Disputed borders: neutral wording and sources; avoid political advocacy

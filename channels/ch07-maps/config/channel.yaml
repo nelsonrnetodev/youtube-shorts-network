@@ -30,7 +30,7 @@ viral_potential:
 monetization_potential:
   score: 4
   streams:
-    - "Long-form ads (education)"
+    - "Shorts Creator Pool share after YPP (needs 10M qualified Shorts views in the last 90 days, checked monthly)"
     - "Affiliate: atlases, globes, travel gear (Shopping)"
     - "Brand deals: travel, language learning, education platforms"
 competitors:
@@ -90,9 +90,9 @@ formats:
     structure: [Satellite-style map, The question, Terrain/climate/history reasons, Payoff]
   - id: F5
     name: The World in Maps
-    type: long
-    duration: "10-15 min"
-    structure: [Cold open with the most shocking map, 8-12 themed maps, Pattern synthesis, Viewer question]
+    type: series
+    duration: "40-60s per episode"
+    structure: ["The surprising map first", "The story of why (people, rivers, wars)", "A second map that confirms it", "The pattern", "Viewer question or next episode"]
 
 hooks:
   - {id: H1, pattern: Border shock, example: "In this town, the border runs through people's living rooms."}
@@ -111,7 +111,18 @@ ideas:
   - {title: "Egypt Lives on a Thin Green Line", pillar: Where People Live, format: F4, angle: "~95% of people on a small share of land along the Nile"}
   - {title: "The Country With the Most Time Zones", pillar: Weird Borders, format: F1, angle: "France, thanks to overseas territories (12)"}
   - {title: "Bir Tawil: The Land No Country Claims", pillar: Weird Borders, format: F2, angle: "Egypt-Sudan border quirk"}
-  - {title: "Why Chile Is So Long and Thin", pillar: Geography Explains, format: F5, angle: "Long-form 'Countries Shaped by Mountains'"}
+  - {title: "Why Chile Is So Long and Thin", pillar: Geography Explains, format: F5, angle: "Episode 1 of the 'Countries Shaped by Mountains' Series"}
+
+story_engine:
+  protagonist: "A place, a border or the people who drew it"
+  arc:
+    - "Hook: the map that looks wrong"
+    - "Question: why is it like this?"
+    - "Turn: the river, war, treaty or mistake behind it"
+    - "Payoff: the reveal on the map"
+    - "Loop: zoom back out to the first frame"
+  serialization: "Themed Series of 3-5 maps"
+  truth: "Nonfiction; disputed borders shown as disputed"
 
 narration:
   voice: "Premium licensed synthetic voice, clear and energetic"
@@ -129,8 +140,8 @@ retention:
   - Number withheld until the red reveal (~60-70%)
   - Ending invites viewers to name their own country's quirk (comments)
 cta:
-  shorts: "'Comment your country' prompt + related-video link to The World in Maps"
-  longform: "Community posts with map quizzes between uploads"
+  shorts: "'Comment your country' prompt + related-video link to the next Series episode"
+  community: "Community posts with map quizzes between uploads"
 growth:
   - "Country-specific episodes to trigger national sharing"
   - "Map quizzes in Posts tab (counts toward activity) between uploads"
@@ -138,6 +149,6 @@ policy_guardrails:
   - "Disputed borders: neutral wording and sources; avoid political advocacy"
   - "OSM data requires attribution in description"
 cadence:
-  launch: "1 Short/day; 1 long-form every 2 weeks from week 3"
-  grow: "2 Shorts/day; 1 long-form/week"
-  scale: "3 Shorts/day; 1-2 long-form/week"
+  launch: "1 Short/day"
+  grow: "2 Shorts/day"
+  scale: "3 Shorts/day"

@@ -4,9 +4,13 @@
 Third-party trackers disagree with each other; this script replaces their numbers
 with observed data, as required by project rule #2 ("do not invent statistics").
 
-Auth: an API key, either
+Auth: a read-only API key (YouTube Data API v3 only), either
   * env var YOUTUBE_API_KEY, or
   * injected by a network proxy as the `X-goog-api-key` header (then run with --proxy-key).
+
+Requests go to youtube.googleapis.com (the API's own host), not www.googleapis.com, so a
+proxy-injected research key never touches the OAuth upload/analytics calls other projects
+make on www.googleapis.com. Override with env YOUTUBE_API_BASE if needed.
 
 Usage:
     python core/research/verify_channels.py                # all channels in research/reference_channels.yaml
@@ -36,7 +40,7 @@ from pathlib import Path
 import yaml
 
 ROOT = Path(__file__).resolve().parents[2]
-API = "https://www.googleapis.com/youtube/v3"
+API = os.environ.get("YOUTUBE_API_BASE", "https://youtube.googleapis.com/youtube/v3")
 SHORTS_MAX_SECONDS = 180  # Shorts can be up to 3 minutes; duration alone is a proxy, not proof.
 
 
@@ -151,6 +155,16 @@ def to_markdown(rows: list[dict], date: str) -> str:
     return "\n".join(out) + "\n"
 
 
+def preflight(api: Client) -> bool:
+    """One 1-unit call before the batch, so a missing or wrong key fails once, clearly."""
+    try:
+        api.get("channels", part="id", forHandle="@YouTube")
+        return True
+    except RuntimeError as exc:
+        print(f"API check failed: {exc}\nThe key is missing, wrong, or not enabled for YouTube Data API v3.", file=sys.stderr)
+        return False
+
+
 def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--recent", type=int, default=50)
@@ -164,6 +178,8 @@ def main() -> int:
 
     cfg = yaml.safe_load((ROOT / "research" / "reference_channels.yaml").read_text(encoding="utf-8"))
     api = Client(key)
+    if not preflight(api):
+        return 3
     rows = []
     for c in cfg["channels"]:
         try:

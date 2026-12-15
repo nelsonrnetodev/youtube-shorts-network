@@ -24,7 +24,7 @@
 - Shares relatable insights with friends and partners
 
 **Fontes de receita**
-- Long-form ads (education)
+- Shorts Creator Pool share after YPP (needs 10M qualified Shorts views in the last 90 days, checked monthly)
 - Brand deals: learning platforms, productivity and wellbeing apps (non-medical claims only)
 - Affiliate: popular psychology books
 
@@ -74,8 +74,14 @@ Famous claim → Original study → Replication attempt → Badge verdict
 ### F4 · Try This On Yourself (short, 25-35s)
 Interactive prompt → Viewer reacts → Reveal → Explanation
 
-### F5 · The Psychology of [Situation] (long, 10-14 min)
-Cold open scenario → 5-6 studies linked to it → What evidence agrees on → Open questions
+### F5 · The Psychology of [Situation] (series, 45-60s per episode)
+The everyday situation, told as a scene → One study per episode (sourced) → What it shows and its limits → A try-this beat → Next study teaser
+
+### Motor de história (todo Short é uma história curta completa)
+- **Protagonista:** A participant in a classic study, or 'you' in an everyday scene
+- **Arco:** Hook: the scene where your brain gets it wrong → Setup: the experiment, in one line → Turn: what the participants did → Payoff: what it shows, and whether it replicated → Loop: back to you in the opening scene
+- **Serialização:** Situation Series of 3-5 studies
+- **Verdade/ficção:** Nonfiction; studies cited; failed replications stated; no diagnosis or therapy advice
 
 ## 5. Modelos de gancho (EN)
 | ID | Padrão | Exemplo |
@@ -98,7 +104,7 @@ Cold open scenario → 5-6 studies linked to it → What evidence agrees on → 
 | 7 | Anchoring: The Spinning Wheel Study | Brain Bugs | F2 | Tversky & Kahneman (1974) |
 | 8 | What Dunning-Kruger Actually Found | Did It Replicate? | F3 | 1999 paper vs the internet meme |
 | 9 | Why You Like Things You've Seen Before | Brain Bugs | F2 | Mere-exposure effect (Zajonc, 1968) |
-| 10 | How False Memories Are Made | Memory & Perception | F5 | Long-form: Loftus's research and memory reconstruction |
+| 10 | How False Memories Are Made | Memory & Perception | F5 | 3-episode Series: Loftus's car-crash wording study, the 'lost in the mall' study, how recall rebuilds a memory |
 
 ## 7. Direção de narração
 - **Voz:** Contracted human narrator (recommended in D-03); warm, curious
@@ -118,17 +124,17 @@ Cold open scenario → 5-6 studies linked to it → What evidence agrees on → 
 - Result withheld until ~65%; caveat as final twist
 
 ## 10. Estratégia de CTA
-- **Shorts:** 'Which experiment next?' prompt + related-video link to the situation long-form
-- **Long-form:** Posts tab polls and mini-quizzes
+- **Shorts:** 'Which experiment next?' prompt + related-video link to the next Series episode
+- **Comunidade:** Posts tab polls and mini-quizzes
 
 ## 11. Estratégia de crescimento
 - Back-to-school and New Year 'habits' tentpoles (science only, no advice)
 - Recurring cast becomes recognizable brand IP
 
 ## 12. Cadência
-- **Lançamento:** 1 Short/day; 1 long-form every 2 weeks from week 4
-- **Crescimento:** 2 Shorts/day; 1 long-form/week
-- **Escala:** 2-3 Shorts/day; 1-2 long-form/week
+- **Lançamento:** 1 Short/day
+- **Crescimento:** 2 Shorts/day
+- **Escala:** 2-3 Shorts/day
 
 ## 13. Guardrails de política (bloqueiam publicação)
 - Mental health is a sensitive topic: no synthetic 'therapist/expert' persona (AI Personas policy)

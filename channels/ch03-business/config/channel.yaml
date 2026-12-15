@@ -31,7 +31,7 @@ viral_potential:
 monetization_potential:
   score: 5
   streams:
-    - Long-form ads (business/finance-adjacent audiences)
+    - "Shorts Creator Pool share after YPP (needs 10M qualified Shorts views in the last 90 days, checked monthly)"
     - "Brand deals: B2B software, productivity tools, learning platforms"
     - "Affiliate: business books, courses by third parties (declared)"
 competitors:
@@ -90,9 +90,9 @@ formats:
     structure: [A price that seems irrational, The strategy behind it, The math, Payoff]
   - id: F5
     name: The Case File
-    type: long
-    duration: "10-16 min"
-    structure: [Cold open at the crisis, Context, 3-5 decision points, Outcome with sourced figures, What changed in the industry]
+    type: series
+    duration: "50-75s per episode"
+    structure: ["Episode 1 opens at the crisis", "Context in one line", "One decision point per episode", "Outcome with sourced figures in the final episode", "Cliffhanger: 'what they did next'"]
 
 hooks:
   - {id: H1, pattern: Status reversal, example: "In 2000, Blockbuster could have bought Netflix for fifty million dollars."}
@@ -113,6 +113,17 @@ ideas:
   - {title: "New Coke: The 79-Day Disaster", pillar: Fatal Decisions, format: F1, angle: "1985 reformulation and the backlash"}
   - {title: "Printers Are Cheap Because Ink Isn't", pillar: Hidden Business Models, format: F2, angle: "Razor-and-blades model"}
 
+story_engine:
+  protagonist: "A founder, executive or company at a decision point"
+  arc:
+    - "Hook: the moment the company almost died, or the strange choice"
+    - "Stakes: what they stood to lose, sourced"
+    - "Turn: the decision and who argued against it"
+    - "Payoff: the outcome with sourced figures"
+    - "Lesson: one line, never financial advice"
+  serialization: "Case File Series of 3-5 episodes per company"
+  truth: "Nonfiction; figures from filings, reports or reputable press; no investment advice"
+
 narration:
   voice: "Contracted human narrator (recommended in D-03); consistent, warm-authoritative"
   pace_wpm: "155-165"
@@ -131,8 +142,8 @@ retention:
   - Ticking counter of money or time
   - Lesson line at the end loops to the opening number
 cta:
-  shorts: "'Full case file' related-video link; series tags (One Decision #N)"
-  longform: "Chapters per decision; end screen to related cases"
+  shorts: "Series tags (One Decision #N) + related-video link to the next Case File episode"
+  community: "Pinned comment: 'Which company's decision should we open next?'"
 growth:
   - "News-hook rule: when a company makes headlines, publish its 'one decision' within 72 h"
   - "Series by industry (airlines, retail, games) to build playlists"
@@ -142,6 +153,6 @@ policy_guardrails:
   - "Trademarks only descriptively; no logos suggesting endorsement"
   - "Every factual claim needs a source in research.sources"
 cadence:
-  launch: "1 Short/day; 1 long-form every 2 weeks from week 3"
-  grow: "2 Shorts/day; 1 long-form/week"
-  scale: "2 Shorts/day; 2 long-form/week"
+  launch: "1 Short/day"
+  grow: "2 Shorts/day"
+  scale: "2-3 Shorts/day"

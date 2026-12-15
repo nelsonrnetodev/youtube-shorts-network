@@ -31,7 +31,7 @@ viral_potential:
 monetization_potential:
   score: 4
   streams:
-    - "Long-form ads (education)"
+    - "Shorts Creator Pool share after YPP (needs 10M qualified Shorts views in the last 90 days, checked monthly)"
     - "Brand deals: learning platforms, productivity and wellbeing apps (non-medical claims only)"
     - "Affiliate: popular psychology books"
 competitors:
@@ -90,9 +90,9 @@ formats:
     structure: [Interactive prompt, Viewer reacts, Reveal, Explanation]
   - id: F5
     name: The Psychology of [Situation]
-    type: long
-    duration: "10-14 min"
-    structure: [Cold open scenario, 5-6 studies linked to it, What evidence agrees on, Open questions]
+    type: series
+    duration: "45-60s per episode"
+    structure: ["The everyday situation, told as a scene", "One study per episode (sourced)", "What it shows and its limits", "A try-this beat", "Next study teaser"]
 
 hooks:
   - {id: H1, pattern: Conformity test, example: "Only one of these lines matches. So why did most people pick a wrong one at least once?"}
@@ -111,7 +111,18 @@ ideas:
   - {title: "Anchoring: The Spinning Wheel Study", pillar: Brain Bugs, format: F2, angle: "Tversky & Kahneman (1974)"}
   - {title: "What Dunning-Kruger Actually Found", pillar: "Did It Replicate?", format: F3, angle: "1999 paper vs the internet meme"}
   - {title: "Why You Like Things You've Seen Before", pillar: Brain Bugs, format: F2, angle: "Mere-exposure effect (Zajonc, 1968)"}
-  - {title: "How False Memories Are Made", pillar: Memory & Perception, format: F5, angle: "Long-form: Loftus's research and memory reconstruction"}
+  - {title: "How False Memories Are Made", pillar: Memory & Perception, format: F5, angle: "3-episode Series: Loftus's car-crash wording study, the 'lost in the mall' study, how recall rebuilds a memory"}
+
+story_engine:
+  protagonist: "A participant in a classic study, or 'you' in an everyday scene"
+  arc:
+    - "Hook: the scene where your brain gets it wrong"
+    - "Setup: the experiment, in one line"
+    - "Turn: what the participants did"
+    - "Payoff: what it shows, and whether it replicated"
+    - "Loop: back to you in the opening scene"
+  serialization: "Situation Series of 3-5 studies"
+  truth: "Nonfiction; studies cited; failed replications stated; no diagnosis or therapy advice"
 
 narration:
   voice: "Contracted human narrator (recommended in D-03); warm, curious"
@@ -130,8 +141,8 @@ retention:
   - Interactive prompts make the viewer a participant
   - Result withheld until ~65%; caveat as final twist
 cta:
-  shorts: "'Which experiment next?' prompt + related-video link to the situation long-form"
-  longform: "Posts tab polls and mini-quizzes"
+  shorts: "'Which experiment next?' prompt + related-video link to the next Series episode"
+  community: "Posts tab polls and mini-quizzes"
 growth:
   - "Back-to-school and New Year 'habits' tentpoles (science only, no advice)"
   - "Recurring cast becomes recognizable brand IP"
@@ -140,6 +151,6 @@ policy_guardrails:
   - "No diagnosis, treatment or advice; add crisis-resource info panel if a topic touches self-harm"
   - "Every study cited; replication status stated"
 cadence:
-  launch: "1 Short/day; 1 long-form every 2 weeks from week 4"
-  grow: "2 Shorts/day; 1 long-form/week"
-  scale: "2-3 Shorts/day; 1-2 long-form/week"
+  launch: "1 Short/day"
+  grow: "2 Shorts/day"
+  scale: "2-3 Shorts/day"

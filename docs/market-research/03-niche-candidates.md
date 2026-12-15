@@ -5,26 +5,28 @@
 
 ## 1. Ranking ponderado (saída do script)
 
-Pesos: alcance 20% · monetização 25% · segurança de política 20% · escalabilidade 15% · lacuna competitiva 10% · ponte para long-form 10%.
+Pesos: alcance 20% · monetização 25% · segurança de política 20% · escalabilidade 15% · lacuna competitiva 10% · **história/serialização 10%**.
 
-| # | Nicho | reach | monet. | safety | scale | gap | long-form | **Score** |
+> **Atualização 2026-12-15 (D-06, rede só de Shorts):** a dimensão "ponte para long-form" saiu e entrou **história/serialização** (quão bem o nicho conta histórias curtas completas e vira Shorts Series). As notas novas também são estimativas 🔮. O top 10 quase não mudou: os mesmos 10 primeiros, com micro-history subindo de 7º para 4º; horror e psychology seguem entrando pelas regras de portfólio e pelo pedido do dono.
+
+| # | Nicho | reach | monet. | safety | scale | gap | story | **Score** |
 |---|---|---|---|---|---|---|---|---|
-| 1 | Space, astronomy & cosmic scale | 4 | 4 | 5 | 4 | 3 | 5 | **4.20** |
-| 2 | Engineering: how things work (3D) | 4 | 5 | 5 | 2 | 4 | 4 | **4.15** |
+| 1 | Space, astronomy & cosmic scale | 4 | 4 | 5 | 4 | 3 | 4 | **4.10** |
+| 2 | Engineering: how things work (3D) | 4 | 5 | 5 | 2 | 4 | 3 | **4.05** |
 | 3 | Business & brand stories | 3 | 5 | 4 | 4 | 3 | 5 | **4.05** |
-| 4 | Future tech & AI explained | 4 | 5 | 4 | 4 | 2 | 4 | **4.05** |
-| 5 | Food science | 4 | 4 | 5 | 3 | 4 | 4 | **4.05** |
-| 6 | Earth's extremes (oceans, volcanoes) | 4 | 4 | 5 | 3 | 4 | 4 | **4.05** |
-| 7 | Micro-history | 4 | 4 | 4 | 4 | 3 | 5 | **4.00** |
-| 8 | Maps & geography | 4 | 4 | 4 | 4 | 4 | 4 | **4.00** |
+| 4 | Micro-history | 4 | 4 | 4 | 4 | 3 | 5 | **4.00** |
+| 5 | Future tech & AI explained | 4 | 5 | 4 | 4 | 2 | 3 | **3.95** |
+| 6 | Food science | 4 | 4 | 5 | 3 | 4 | 3 | **3.95** |
+| 7 | Earth's extremes (oceans, volcanoes) | 4 | 4 | 5 | 3 | 4 | 3 | **3.95** |
+| 8 | Maps & geography | 4 | 4 | 4 | 4 | 4 | 3 | **3.90** |
 | 9 | Words & language origins | 3 | 3 | 5 | 5 | 5 | 3 | **3.90** |
-| 10 | Aviation & military tech | 3 | 5 | 4 | 3 | 3 | 5 | **3.90** |
+| 10 | Aviation & military tech | 3 | 5 | 4 | 3 | 3 | 4 | **3.80** |
 | 11 | Psychology & human behavior | 4 | 4 | 3 | 4 | 3 | 4 | **3.70** |
-| 12 | Human body & biology in 3D | 5 | 4 | 3 | 3 | 2 | 4 | **3.65** |
-| 13 | Mysteries & the unexplained | 5 | 3 | 3 | 4 | 2 | 5 | **3.65** |
-| 14 | Original horror stories (fiction) | 5 | 3 | 3 | 4 | 2 | 5 | **3.65** |
-| 15 | Retro tech & nostalgia | 3 | 4 | 4 | 3 | 4 | 4 | **3.65** |
-| 16 | Original animated micro-series | 4 | 3 | 3 | 2 | 4 | 3 | **3.15** |
+| 12 | Mysteries & the unexplained | 5 | 3 | 3 | 4 | 2 | 5 | **3.65** |
+| 13 | Original horror stories (fiction) | 5 | 3 | 3 | 4 | 2 | 5 | **3.65** |
+| 14 | Retro tech & nostalgia | 3 | 4 | 4 | 3 | 4 | 4 | **3.65** |
+| 15 | Human body & biology in 3D | 5 | 4 | 3 | 3 | 2 | 3 | **3.55** |
+| 16 | Original animated micro-series | 4 | 3 | 3 | 2 | 4 | 5 | **3.35** |
 | 17 | Animal intelligence | 4 | 3 | 4 | 2 | 2 | 3 | **3.15** |
 
 **Problema do ranking puro:** o top 10 tem 5 canais de "ciência explicada" (espaço, planeta, comida, engenharia, tech) e **nenhum motor narrativo de alcance**. Isso contraria a exigência de "propostas editoriais realmente diferentes" e concentra risco num mesmo público. Por isso o relatório de oportunidades aplica **regras de portfólio** (máximo de 2 por cluster, pelo menos 2 canais narrativos, 10 estéticas distintas). Ver `docs/opportunity-report.md`.
@@ -60,7 +62,7 @@ Cada ficha responde às 6 perguntas do briefing e traz a **análise de monetiza�
 ### 3.2 Engineering: how things work (3D cutaways)
 - **Evidência:** 📊 Jared Owen ~4,4–4,5M inscritos e ~530–550M views; 📊 OutlierKit estima ~95% das views em long-form e só ~0,1 vídeo/semana (gargalo de produção), o que indica **espaço para um entrante com cadência de Shorts**. 📊 Animagraffs e Real Engineering aparecem como co-assistidos.
 - **Assistir:** objeto familiar com o "interior secreto". **Continuar:** desmontagem em camadas. **Compartilhar:** "I never knew that's how…".
-- **Diferencial:** **"Cutaway em 45 segundos"**: um objeto por Short, desmontado em 3 camadas; o long-form junta uma família de objetos.
+- **Diferencial:** **"Cutaway em 45 segundos"**: um objeto por Short, desmontado em 3 camadas; uma Shorts Series junta uma família de objetos (D-06).
 - **Escala:** o gargalo é a modelagem 3D. Mitigação: biblioteca de modelos licenciados + Blender scriptado + cenas modulares.
 - **Monetização:** RPM tech/edu alto 🔮; afiliados de ferramentas e kits; marcas industriais e educacionais.
 - **Riscos:** 🟢 reused · 🟢 inautêntico (cada objeto é distinto) · 🟢 ads · 🟡 custo de produção.
@@ -150,8 +152,8 @@ Cada ficha responde às 6 perguntas do briefing e traz a **análise de monetiza�
   - Contraexemplo: 📊 o canal Scary Story Time With Liam (~58k, 13,6M views) consta como descontinuado.
 - **Por que assistem:** medo controlado (excitação segura) e curiosidade pelo "o que é aquilo?". **Por que continuam:** tensão crescente e pergunta sem resposta até o fim. **Por que compartilham:** "não assista sozinho", teorias nos comentários, finais reinterpretáveis.
 - **Diferencial possível:** **universo próprio e serializado.** Temporadas de 5–8 episódios via Shorts Series, mais contos avulsos de 60–90 s com **final-gancho**. Formatos de terror de internet com identidade própria: *rules horror*, *POV em 2ª pessoa*, *found notes*, *folclore mundial recontado* (lendas em domínio público reescritas por nós).
-- **Ponte para long-form:** a **melhor da rede**. Compilações de 30–90 min das nossas histórias ("stories to fall asleep to") somam horas de exibição qualificadas rapidamente, que é o caminho de 8.000 h.
-- **Monetização:** 📰 RPM de horror estimado em US$ 4–8 no long-form (blogs; não confiável isoladamente). Marcas possíveis: jogos de terror, audiobooks e apps de áudio, lançamentos de filmes. Long-form noturno = alto tempo de sessão.
+- **História/serialização:** a **melhor da rede** (5/5). Temporadas em Shorts Series criam o hábito de voltar para o próximo episódio. *(Antes de D-06, este item previa compilações long-form de 30–90 min; isso foi removido.)*
+- **Monetização:** 📰 RPM de horror estimado em US$ 4–8 no long-form (blogs; não confiável isoladamente). Marcas possíveis: jogos de terror, audiobooks e apps de áudio, lançamentos de filmes. Público noturno com hábito de maratonar episódios.
 - **Riscos:**
   - 🔴 **Reused:** ler histórias de terceiros (Reddit/nosleep, creepypastas) é *"readings of other materials you did not originally create"*. → **100% roteiros originais**, com autoria registrada no banco.
   - 🟡 **Ads:** ✅ *"Dramatized content depicting non-graphic violence or graphic violence"* **pode ter anúncios**; ✅ *"Dramatized presentations... focusing on gruesome and gory details"* → limitado. → **Terror psicológico e atmosférico, sem gore em foco**, nada gráfico na thumbnail.

@@ -13,5 +13,5 @@ Gerado a partir de `channels/<id>/config/channel.yaml`. Estratégia da rede: [`0
 | [ch06-food](ch06-food.md) | Food science | hybrid | 2 | Colorful Pop / 3D clay | Inside the Bite |
 | [ch07-maps](ch07-maps.md) | Geography & maps | hybrid | 1 | Minimalist / Modern cartography | Map + Reveal |
 | [ch08-words](ch08-words.md) | Language & etymology | reach | 1 | Minimalist typographic editorial | Word Journey |
-| [ch09-horror](ch09-horror.md) | Horror fiction | reach+watch-hours | 1 | Mystery / Horror — analog | Season of Fear (episode) |
+| [ch09-horror](ch09-horror.md) | Horror fiction | reach+serial-retention | 1 | Mystery / Horror — analog | Season of Fear (episode) |
 | [ch10-psychology](ch10-psychology.md) | Psychology & behavior | reach | 2 | Cartoon / Animated pastel | The Experiment |
