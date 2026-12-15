@@ -2,7 +2,7 @@
 
 # ch03-business — Business & brands
 
-**Nome:** The Case Ledger (proposto, aguardando aprovação) · **Handle:** a verificar (proposta em brand/brand.yaml) · **Onda:** 1 · **Papel:** revenue
+**Nome:** Fork Ledger (proposto, aguardando aprovação) · **Handle:** a verificar (proposta em brand/brand.yaml) · **Onda:** 1 · **Papel:** revenue
 
 ## 1. Posicionamento
 | Campo | Definição |

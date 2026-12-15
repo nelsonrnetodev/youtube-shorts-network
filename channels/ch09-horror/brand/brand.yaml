@@ -1,17 +1,21 @@
 channel: ch09-horror
 status: proposed (awaiting owner approval)
-name: The 3:12 Archive
+name: After Three Twelve
 tagline: Original horror, recovered after midnight.
-rationale: 'Uses the in-world anchor (3:12 a.m.) as the brand: viewers who know the lore recognise it; newcomers
-  get a mystery.'
+rationale: 'Keeps the in-world anchor (3:12 a.m.) and its symbol: every story happens after 3:12. Replaces ''The
+  3:12 Archive'' (channels ''3:12 Archive'' and ''The 3:12 Tapes'' exist).'
 alternatives:
 - Marrow Lake Tapes
-- Static & Bone
+- Marrow Lake Archive
 handle:
-  preferred: '@the312archive'
+  preferred: '@afterthreetwelve'
   fallbacks:
-  - '@312archive'
-  - '@the312tapes'
-  availability: UNVERIFIED — run core/brand/check_handles.py once the API key works; final check is claiming it
-    in YouTube Studio
+  - '@marrowlaketapes'
+  - '@marrowlakearchive'
+  availability: 'preferred: 2026-12-15 via YouTube Data API: preferred handle has no channel (channels.list forHandle)
+    and no channel with the same name in search.list; first proposal collided (research/verified/handles_2026-12-15.json);
+    fallbacks: handle free on the same date, name not searched'
 trademark_check: 'pending: search USPTO and EUIPO before the name is public'
+rejected_names:
+- name: The 3:12 Archive
+  reason: handle or same-name channel already exists (2026-12-15 API check)

@@ -1,16 +1,21 @@
 channel: ch05-history
 status: proposed (awaiting owner approval)
-name: Small Hinges
+name: Pivotal Minute
 tagline: Small details. Giant consequences.
-rationale: 'From the proverb ''small hinges swing big doors'': every story is one small detail that changed everything.'
+rationale: 'A hinge is a pivot: one small detail, one minute, one turning point. Keeps the hinge symbol. Replaces
+  ''Small Hinges'' (active channel since 2014).'
 alternatives:
-- Turning Point Archive
-- The Hinge Files
+- Big Doors History
+- Turning Point Minute
 handle:
-  preferred: '@smallhinges'
+  preferred: '@pivotalminute'
   fallbacks:
-  - '@smallhingeshistory'
-  - '@thesmallhinges'
-  availability: UNVERIFIED — run core/brand/check_handles.py once the API key works; final check is claiming it
-    in YouTube Studio
+  - '@bigdoorshistory'
+  - '@turningpointminute'
+  availability: 'preferred: 2026-12-15 via YouTube Data API: preferred handle has no channel (channels.list forHandle)
+    and no channel with the same name in search.list; first proposal collided (research/verified/handles_2026-12-15.json);
+    fallbacks: handle free on the same date, name not searched'
 trademark_check: 'pending: search USPTO and EUIPO before the name is public'
+rejected_names:
+- name: Small Hinges
+  reason: handle or same-name channel already exists (2026-12-15 API check)

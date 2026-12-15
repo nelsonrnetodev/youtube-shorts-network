@@ -1,16 +1,21 @@
 channel: ch07-maps
 status: proposed (awaiting owner approval)
-name: Reveal Atlas
+name: Pin & Reveal
 tagline: The world, one map at a time.
-rationale: Every Short ends in a map reveal; 'atlas' signals geography without the over-used word 'maps'.
+rationale: Every Short drops a pin and ends in a map reveal, as in the symbol. Replaces 'Reveal Atlas' (an active
+  maps channel).
 alternatives:
-- One Map Atlas
-- Red Pin Maps
+- Pin Reveal Maps
+- Pin & Reveal Atlas
 handle:
-  preferred: '@revealatlas'
+  preferred: '@pinandreveal'
   fallbacks:
-  - '@therevealatlas'
-  - '@revealatlasmaps'
-  availability: UNVERIFIED — run core/brand/check_handles.py once the API key works; final check is claiming it
-    in YouTube Studio
+  - '@pinrevealmaps'
+  - '@pinandrevealmaps'
+  availability: 'preferred: 2026-12-15 via YouTube Data API: preferred handle has no channel (channels.list forHandle)
+    and no channel with the same name in search.list; first proposal collided (research/verified/handles_2026-12-15.json);
+    fallbacks: handle free on the same date, name not searched'
 trademark_check: 'pending: search USPTO and EUIPO before the name is public'
+rejected_names:
+- name: Reveal Atlas
+  reason: handle or same-name channel already exists (2026-12-15 API check)

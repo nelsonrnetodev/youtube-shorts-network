@@ -1,17 +1,21 @@
 channel: ch01-space
 status: proposed (awaiting owner approval)
-name: Starscale
+name: Astroruler
 tagline: The universe, in sizes you can feel.
-rationale: 'A ruler for the cosmos: the name is the format (scale comparisons) and works as a series prefix (''Starscale
-  #12'').'
+rationale: 'A ruler for the cosmos in one coined word: the name is the format (scale comparisons) and matches the
+  ruler symbol. Replaces ''Starscale'' (taken by an active channel).'
 alternatives:
-- Cosmic Ruler
+- Span of Light
 - Far Measure
 handle:
-  preferred: '@starscale'
+  preferred: '@astroruler'
   fallbacks:
-  - '@starscaleshorts'
-  - '@starscalespace'
-  availability: UNVERIFIED — run core/brand/check_handles.py once the API key works; final check is claiming it
-    in YouTube Studio
+  - '@spanoflight'
+  - '@farmeasure'
+  availability: 'preferred: 2026-12-15 via YouTube Data API: preferred handle has no channel (channels.list forHandle)
+    and no channel with the same name in search.list; first proposal collided (research/verified/handles_2026-12-15.json);
+    fallbacks: handle free on the same date, name not searched'
 trademark_check: 'pending: search USPTO and EUIPO before the name is public'
+rejected_names:
+- name: Starscale
+  reason: handle or same-name channel already exists (2026-12-15 API check)

@@ -2,7 +2,7 @@
 
 # ch02-engineering — Engineering & technology
 
-**Nome:** Exploded View (proposto, aguardando aprovação) · **Handle:** a verificar (proposta em brand/brand.yaml) · **Onda:** 2 · **Papel:** revenue
+**Nome:** Three Layer View (proposto, aguardando aprovação) · **Handle:** a verificar (proposta em brand/brand.yaml) · **Onda:** 2 · **Papel:** revenue
 
 ## 1. Posicionamento
 | Campo | Definição |

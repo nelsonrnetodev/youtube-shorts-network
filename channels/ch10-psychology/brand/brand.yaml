@@ -1,17 +1,21 @@
 channel: ch10-psychology
 status: proposed (awaiting owner approval)
-name: Brain Bug Lab
+name: Buggy Brain Lab
 tagline: One real experiment — and what it says about you.
-rationale: '''Brain bug'' is the playful name for a cognitive bias (the Brain Bug format); ''lab'' signals real
-  studies, not self-help.'
+rationale: A 'brain bug' is the playful name for a cognitive bias; 'lab' signals real studies. Keeps the brain-with-antennae
+  symbol. Replaces 'Brain Bug Lab' (existing channels).
 alternatives:
-- Did It Replicate?
-- Tiny Mind Lab
+- Mind Bug Minute
+- The Bias Bug
 handle:
-  preferred: '@brainbuglab'
+  preferred: '@buggybrainlab'
   fallbacks:
-  - '@thebrainbuglab'
-  - '@brainbuglabs'
-  availability: UNVERIFIED — run core/brand/check_handles.py once the API key works; final check is claiming it
-    in YouTube Studio
+  - '@mindbugminute'
+  - '@thebiasbug'
+  availability: 'preferred: 2026-12-15 via YouTube Data API: preferred handle has no channel (channels.list forHandle)
+    and no channel with the same name in search.list; first proposal collided (research/verified/handles_2026-12-15.json);
+    fallbacks: handle free on the same date, name not searched'
 trademark_check: 'pending: search USPTO and EUIPO before the name is public'
+rejected_names:
+- name: Brain Bug Lab
+  reason: handle or same-name channel already exists (2026-12-15 API check)

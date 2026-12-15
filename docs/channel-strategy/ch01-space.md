@@ -2,7 +2,7 @@
 
 # ch01-space — Space & astronomy
 
-**Nome:** Starscale (proposto, aguardando aprovação) · **Handle:** a verificar (proposta em brand/brand.yaml) · **Onda:** 2 · **Papel:** revenue+reach
+**Nome:** Astroruler (proposto, aguardando aprovação) · **Handle:** a verificar (proposta em brand/brand.yaml) · **Onda:** 2 · **Papel:** revenue+reach
 
 ## 1. Posicionamento
 | Campo | Definição |

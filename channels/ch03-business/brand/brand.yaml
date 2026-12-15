@@ -1,17 +1,21 @@
 channel: ch03-business
 status: proposed (awaiting owner approval)
-name: The Case Ledger
+name: Fork Ledger
 tagline: One decision. What it cost. What it earned.
-rationale: A ledger records costs and gains; 'case' points to the Case File series. Premium, calm, no hype words
-  like 'money' or 'rich'.
+rationale: The fork in the road (the decision, drawn in the symbol) and the ledger (what it cost and earned). Replaces
+  'The Case Ledger' (existing channel).
 alternatives:
-- One Decision
-- Gilt & Onyx
+- Decision Desk
+- One Call Ledger
 handle:
-  preferred: '@thecaseledger'
+  preferred: '@forkledger'
   fallbacks:
-  - '@caseledger'
-  - '@caseledgerhq'
-  availability: UNVERIFIED — run core/brand/check_handles.py once the API key works; final check is claiming it
-    in YouTube Studio
+  - '@decisiondesk'
+  - '@onecallledger'
+  availability: 'preferred: 2026-12-15 via YouTube Data API: preferred handle has no channel (channels.list forHandle)
+    and no channel with the same name in search.list; first proposal collided (research/verified/handles_2026-12-15.json);
+    fallbacks: handle free on the same date, name not searched'
 trademark_check: 'pending: search USPTO and EUIPO before the name is public'
+rejected_names:
+- name: The Case Ledger
+  reason: handle or same-name channel already exists (2026-12-15 API check)

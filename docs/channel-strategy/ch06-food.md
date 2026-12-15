@@ -2,7 +2,7 @@
 
 # ch06-food — Food science
 
-**Nome:** Molecule Kitchen (proposto, aguardando aprovação) · **Handle:** a verificar (proposta em brand/brand.yaml) · **Onda:** 2 · **Papel:** hybrid
+**Nome:** Flavor Molecule (proposto, aguardando aprovação) · **Handle:** a verificar (proposta em brand/brand.yaml) · **Onda:** 2 · **Papel:** hybrid
 
 ## 1. Posicionamento
 | Campo | Definição |

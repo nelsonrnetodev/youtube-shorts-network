@@ -1,0 +1,248 @@
+[
+  {
+    "channel": "ch01-space",
+    "handle": "@starscale",
+    "in_use": true,
+    "by": {
+      "title": "Starscale",
+      "subscribers": "193"
+    }
+  },
+  {
+    "channel": "ch01-space",
+    "handle": "@starscaleshorts",
+    "in_use": true,
+    "by": {
+      "title": "Star Scale",
+      "subscribers": "0"
+    }
+  },
+  {
+    "channel": "ch01-space",
+    "handle": "@starscalespace",
+    "in_use": false,
+    "by": null
+  },
+  {
+    "channel": "ch02-engineering",
+    "handle": "@explodedview",
+    "in_use": true,
+    "by": {
+      "title": "explodedview",
+      "subscribers": "1"
+    }
+  },
+  {
+    "channel": "ch02-engineering",
+    "handle": "@explodedviewlab",
+    "in_use": true,
+    "by": {
+      "title": "Exploded View",
+      "subscribers": "0"
+    }
+  },
+  {
+    "channel": "ch02-engineering",
+    "handle": "@theexplodedview",
+    "in_use": true,
+    "by": {
+      "title": "The Exploded View",
+      "subscribers": "0"
+    }
+  },
+  {
+    "channel": "ch03-business",
+    "handle": "@thecaseledger",
+    "in_use": true,
+    "by": {
+      "title": "The Case Ledger",
+      "subscribers": "4"
+    }
+  },
+  {
+    "channel": "ch03-business",
+    "handle": "@caseledger",
+    "in_use": true,
+    "by": {
+      "title": "Case Ledger",
+      "subscribers": "3"
+    }
+  },
+  {
+    "channel": "ch03-business",
+    "handle": "@caseledgerhq",
+    "in_use": true,
+    "by": {
+      "title": "Case Ledger",
+      "subscribers": "4"
+    }
+  },
+  {
+    "channel": "ch04-futuretech",
+    "handle": "@readinesslab",
+    "in_use": false,
+    "by": null
+  },
+  {
+    "channel": "ch04-futuretech",
+    "handle": "@thereadinesslab",
+    "in_use": true,
+    "by": {
+      "title": "The Readiness Lab",
+      "subscribers": "46"
+    }
+  },
+  {
+    "channel": "ch04-futuretech",
+    "handle": "@readinesslabtech",
+    "in_use": false,
+    "by": null
+  },
+  {
+    "channel": "ch05-history",
+    "handle": "@smallhinges",
+    "in_use": true,
+    "by": {
+      "title": "Lindsay ONeill's Small Hinges",
+      "subscribers": "613"
+    }
+  },
+  {
+    "channel": "ch05-history",
+    "handle": "@smallhingeshistory",
+    "in_use": true,
+    "by": {
+      "title": "Small Hinges History",
+      "subscribers": "25"
+    }
+  },
+  {
+    "channel": "ch05-history",
+    "handle": "@thesmallhinges",
+    "in_use": true,
+    "by": {
+      "title": "Huh, Smart.",
+      "subscribers": "71"
+    }
+  },
+  {
+    "channel": "ch06-food",
+    "handle": "@moleculekitchen",
+    "in_use": true,
+    "by": {
+      "title": "MoleculeKitchen",
+      "subscribers": "1"
+    }
+  },
+  {
+    "channel": "ch06-food",
+    "handle": "@themoleculekitchen",
+    "in_use": false,
+    "by": null
+  },
+  {
+    "channel": "ch06-food",
+    "handle": "@moleculekitchenlab",
+    "in_use": false,
+    "by": null
+  },
+  {
+    "channel": "ch07-maps",
+    "handle": "@revealatlas",
+    "in_use": true,
+    "by": {
+      "title": "Reveal Atlas",
+      "subscribers": "158"
+    }
+  },
+  {
+    "channel": "ch07-maps",
+    "handle": "@therevealatlas",
+    "in_use": false,
+    "by": null
+  },
+  {
+    "channel": "ch07-maps",
+    "handle": "@revealatlasmaps",
+    "in_use": false,
+    "by": null
+  },
+  {
+    "channel": "ch08-words",
+    "handle": "@rootandroute",
+    "in_use": true,
+    "by": {
+      "title": "Root and route",
+      "subscribers": "102"
+    }
+  },
+  {
+    "channel": "ch08-words",
+    "handle": "@rootnroute",
+    "in_use": true,
+    "by": {
+      "title": "RootNRoute",
+      "subscribers": "142"
+    }
+  },
+  {
+    "channel": "ch08-words",
+    "handle": "@rootandroutewords",
+    "in_use": false,
+    "by": null
+  },
+  {
+    "channel": "ch09-horror",
+    "handle": "@the312archive",
+    "in_use": true,
+    "by": {
+      "title": "The 3:12 Archive",
+      "subscribers": "3"
+    }
+  },
+  {
+    "channel": "ch09-horror",
+    "handle": "@312archive",
+    "in_use": true,
+    "by": {
+      "title": "3:12 Archive",
+      "subscribers": "0"
+    }
+  },
+  {
+    "channel": "ch09-horror",
+    "handle": "@the312tapes",
+    "in_use": true,
+    "by": {
+      "title": "The 3:12 Tapes",
+      "subscribers": "5"
+    }
+  },
+  {
+    "channel": "ch10-psychology",
+    "handle": "@brainbuglab",
+    "in_use": true,
+    "by": {
+      "title": "Brain Bug Lab",
+      "subscribers": "0"
+    }
+  },
+  {
+    "channel": "ch10-psychology",
+    "handle": "@thebrainbuglab",
+    "in_use": true,
+    "by": {
+      "title": "Kane Lu",
+      "subscribers": "17"
+    }
+  },
+  {
+    "channel": "ch10-psychology",
+    "handle": "@brainbuglabs",
+    "in_use": true,
+    "by": {
+      "title": "Brain Bug Lab",
+      "subscribers": "0"
+    }
+  }
+]

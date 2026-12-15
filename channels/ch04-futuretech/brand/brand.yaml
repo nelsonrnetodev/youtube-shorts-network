@@ -1,16 +1,21 @@
 channel: ch04-futuretech
 status: proposed (awaiting owner approval)
-name: Readiness Lab
+name: Readiness Meter
 tagline: How tomorrow's tech works — and how ready it really is.
-rationale: Names the honest differentiator (the readiness meter) instead of promising hype.
+rationale: Names the honest differentiator, the readiness meter in the symbol, instead of promising hype. Replaces
+  'Readiness Lab' ('The Readiness Lab' exists).
 alternatives:
-- Not Yet Real
-- Proto Signal
+- How Ready Is It
+- Prototype Meter
 handle:
-  preferred: '@readinesslab'
+  preferred: '@readinessmeter'
   fallbacks:
-  - '@thereadinesslab'
-  - '@readinesslabtech'
-  availability: UNVERIFIED — run core/brand/check_handles.py once the API key works; final check is claiming it
-    in YouTube Studio
+  - '@howreadyisit'
+  - '@prototypemeter'
+  availability: 'preferred: 2026-12-15 via YouTube Data API: preferred handle has no channel (channels.list forHandle)
+    and no channel with the same name in search.list; first proposal collided (research/verified/handles_2026-12-15.json);
+    fallbacks: handle free on the same date, name not searched'
 trademark_check: 'pending: search USPTO and EUIPO before the name is public'
+rejected_names:
+- name: Readiness Lab
+  reason: handle or same-name channel already exists (2026-12-15 API check)

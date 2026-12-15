@@ -1,17 +1,21 @@
 channel: ch02-engineering
 status: proposed (awaiting owner approval)
-name: Exploded View
+name: Three Layer View
 tagline: See inside the things you use every day.
-rationale: The engineering term for a drawing that pulls an object apart into layers — exactly the signature 3-layer
-  cutaway.
+rationale: 'Names the signature move: every object shown in three exploding layers, as in the symbol. Replaces ''Exploded
+  View'' (handles taken).'
 alternatives:
-- Cutaway Club
-- Three Layers Deep
+- Exploder Lab
+- Part by Part Lab
 handle:
-  preferred: '@explodedview'
+  preferred: '@threelayerview'
   fallbacks:
-  - '@explodedviewlab'
-  - '@theexplodedview'
-  availability: UNVERIFIED — run core/brand/check_handles.py once the API key works; final check is claiming it
-    in YouTube Studio
+  - '@exploderlab'
+  - '@partbypartlab'
+  availability: 'preferred: 2026-12-15 via YouTube Data API: preferred handle has no channel (channels.list forHandle)
+    and no channel with the same name in search.list; first proposal collided (research/verified/handles_2026-12-15.json);
+    fallbacks: handle free on the same date, name not searched'
 trademark_check: 'pending: search USPTO and EUIPO before the name is public'
+rejected_names:
+- name: Exploded View
+  reason: handle or same-name channel already exists (2026-12-15 API check)

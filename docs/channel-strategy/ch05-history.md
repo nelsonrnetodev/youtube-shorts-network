@@ -2,7 +2,7 @@
 
 # ch05-history — History
 
-**Nome:** Small Hinges (proposto, aguardando aprovação) · **Handle:** a verificar (proposta em brand/brand.yaml) · **Onda:** 1 · **Papel:** revenue+reach
+**Nome:** Pivotal Minute (proposto, aguardando aprovação) · **Handle:** a verificar (proposta em brand/brand.yaml) · **Onda:** 1 · **Papel:** revenue+reach
 
 ## 1. Posicionamento
 | Campo | Definição |

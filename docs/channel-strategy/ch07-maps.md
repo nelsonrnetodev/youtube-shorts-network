@@ -2,7 +2,7 @@
 
 # ch07-maps — Geography & maps
 
-**Nome:** Reveal Atlas (proposto, aguardando aprovação) · **Handle:** a verificar (proposta em brand/brand.yaml) · **Onda:** 1 · **Papel:** hybrid
+**Nome:** Pin & Reveal (proposto, aguardando aprovação) · **Handle:** a verificar (proposta em brand/brand.yaml) · **Onda:** 1 · **Papel:** hybrid
 
 ## 1. Posicionamento
 | Campo | Definição |

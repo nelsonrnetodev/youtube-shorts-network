@@ -1,16 +1,21 @@
 channel: ch06-food
 status: proposed (awaiting owner approval)
-name: Molecule Kitchen
+name: Flavor Molecule
 tagline: Why food does what it does.
-rationale: Says 'science' and 'food' in two friendly words and introduces the molecule mascots.
+rationale: Food science in two friendly words, and the molecule mascot is the symbol. Replaces 'Molecule Kitchen'
+  (existing channel).
 alternatives:
-- Inside the Bite
-- Snack Science Lab
+- Flavor Molecule Lab
+- Bite of Science
 handle:
-  preferred: '@moleculekitchen'
+  preferred: '@flavormolecule'
   fallbacks:
-  - '@themoleculekitchen'
-  - '@moleculekitchenlab'
-  availability: UNVERIFIED — run core/brand/check_handles.py once the API key works; final check is claiming it
-    in YouTube Studio
+  - '@flavormoleculelab'
+  - '@biteofscience'
+  availability: 'preferred: 2026-12-15 via YouTube Data API: preferred handle has no channel (channels.list forHandle)
+    and no channel with the same name in search.list; first proposal collided (research/verified/handles_2026-12-15.json);
+    fallbacks: handle free on the same date, name not searched'
 trademark_check: 'pending: search USPTO and EUIPO before the name is public'
+rejected_names:
+- name: Molecule Kitchen
+  reason: handle or same-name channel already exists (2026-12-15 API check)

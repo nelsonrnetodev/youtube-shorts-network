@@ -2,7 +2,7 @@
 
 # ch04-futuretech — Future technology & AI
 
-**Nome:** Readiness Lab (proposto, aguardando aprovação) · **Handle:** a verificar (proposta em brand/brand.yaml) · **Onda:** 2 · **Papel:** revenue
+**Nome:** Readiness Meter (proposto, aguardando aprovação) · **Handle:** a verificar (proposta em brand/brand.yaml) · **Onda:** 2 · **Papel:** revenue
 
 ## 1. Posicionamento
 | Campo | Definição |

@@ -2,7 +2,7 @@
 
 # ch08-words — Language & etymology
 
-**Nome:** Root & Route (proposto, aguardando aprovação) · **Handle:** a verificar (proposta em brand/brand.yaml) · **Onda:** 1 · **Papel:** reach
+**Nome:** Word Wayfarer (proposto, aguardando aprovação) · **Handle:** a verificar (proposta em brand/brand.yaml) · **Onda:** 1 · **Papel:** reach
 
 ## 1. Posicionamento
 | Campo | Definição |

@@ -1,17 +1,21 @@
 channel: ch08-words
 status: proposed (awaiting owner approval)
-name: Root & Route
+name: Word Wayfarer
 tagline: Every word is a time machine.
-rationale: A word's root and the route it travelled through languages — the Word Journey format in three syllables.
-  The ampersand is itself a word with an origin story.
+rationale: A word travelling through languages and centuries; the dotted route in the symbol is its trail. Replaces
+  'Root & Route' (two channels use it).
 alternatives:
-- Word Time Machine
-- Etymon
+- The Word Route
+- Word Origin Trail
 handle:
-  preferred: '@rootandroute'
+  preferred: '@wordwayfarer'
   fallbacks:
-  - '@rootnroute'
-  - '@rootandroutewords'
-  availability: UNVERIFIED — run core/brand/check_handles.py once the API key works; final check is claiming it
-    in YouTube Studio
+  - '@thewordroute'
+  - '@wordorigintrail'
+  availability: 'preferred: 2026-12-15 via YouTube Data API: preferred handle has no channel (channels.list forHandle)
+    and no channel with the same name in search.list; first proposal collided (research/verified/handles_2026-12-15.json);
+    fallbacks: handle free on the same date, name not searched'
 trademark_check: 'pending: search USPTO and EUIPO before the name is public'
+rejected_names:
+- name: Root & Route
+  reason: handle or same-name channel already exists (2026-12-15 API check)
