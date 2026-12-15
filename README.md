@@ -1,0 +1,48 @@
+# YouTube Shorts Network
+
+A data-driven media operation of **10 English-language YouTube channels**, Shorts-first, built to be produced, published, measured and optimized from one central system.
+
+> **Current phase: 1 — Research (complete, awaiting owner review).**
+> Start here: [`docs/opportunity-report.md`](docs/opportunity-report.md)
+
+## Phase status
+| Phase | Scope | Status |
+|---|---|---|
+| 1. Research | Market, competitors, niches, **official monetization policy validation**, opportunity report | ✅ Done, under review |
+| 2. Strategy | 10 channels, positioning, aesthetics, editorial strategy, growth plan | ⏳ Waiting on decisions D-01…D-05 |
+| 3. Branding | Names, handles, logos, banners, visual guides (real files) | — |
+| 4. Infrastructure | Architecture, per-channel config, database, dashboard, publishing | — |
+| 5. Production | Scripts, first videos, editing templates | — |
+| 6. Operation | Calendar, monitoring, cross-channel optimization | — |
+
+## Key findings (Phase 1)
+1. From **Feb 1, 2027**, new channels need **1k subs + 8,000 watch hours/365d or 20M Shorts views/90d** to join YPP, and must hold **10M Shorts views/90d** every month to earn from the Shorts pool. → Shorts-only does not pay; the plan is **Shorts-first, long-form-anchored**.
+2. YouTube's 2025–2026 policies explicitly demonetize templated, mass-produced AI content and **AI "expert" personas** in health, finance, legal and politics. → Each channel needs its own thesis per video, signature format, voice and art style.
+3. Policy violations can affect **all channels of an operator**. → Central, mandatory policy-QA gate.
+
+## Repository layout (Phase 1)
+```
+docs/
+  00-decision-log.md            every decision, evidence and status
+  opportunity-report.md         Phase 1 conclusions + 10 proposed concepts
+  market-research/              market overview, formats & hooks, niche analysis, references, sources
+  monetization-policies/        YPP rules, originality, AI disclosure, copyright/music, API limits
+  channel-strategy/             (Phase 2)
+  architecture/                 (Phase 4)
+research/
+  niche_candidates.yaml         scored niche matrix (analyst estimates)
+  reference_channels.yaml       competitor list to verify via the official API
+core/research/
+  score_niches.py               reproducible weighted ranking
+  verify_channels.py            pulls observed channel stats from YouTube Data API v3
+```
+
+## Run the research tools
+```bash
+pip install pyyaml
+python core/research/score_niches.py
+YOUTUBE_API_KEY=... python core/research/verify_channels.py
+```
+
+## Ground rules
+Evidence is labelled **official / third-party / estimate / hypothesis**. No invented statistics. No copied scripts, visuals or audio. No mass-produced content. Monetization is planned from day one.

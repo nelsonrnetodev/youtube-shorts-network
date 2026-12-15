@@ -1,0 +1,67 @@
+# Reference channels to verify through the official YouTube Data API.
+# status:
+#   tracker   = numbers came from third-party trackers (vidIQ, Modash, OutlierKit, Social Blade...) via search snippets
+#   unverified_handle = handle not yet confirmed; verify_channels.py will report if it does not resolve
+# Use these channels to study FORMATS and STRUCTURE only. Never copy scripts, characters, visuals or audio.
+
+channels:
+  - handle: "@zackdfilms"
+    niche: body-science-3d
+    why: "Largest proven 3D-facts Shorts format (~29-30M subs per trackers, Oct-Nov 2026)"
+    status: tracker
+  - handle: "@whatifscienceshow"
+    niche: space-cosmos
+    why: "Second-person hypothetical science, Shorts + long-form (~9M subs per trackers)"
+    status: tracker
+  - handle: "@astrokobi"
+    niche: space-cosmos
+    why: "Space Shorts at scale (~3.2M subs, vidIQ Oct 2026)"
+    status: tracker
+  - handle: "@spaceflightpedia"
+    niche: space-cosmos
+    why: "Small space channel; median Short ~31s (vidIQ sample)"
+    status: tracker
+  - handle: "@jaredowen"
+    niche: how-things-work-3d
+    why: "3D how-it-works, long-form heavy, low cadence (~4.4M subs)"
+    status: tracker
+  - handle: "@psych2go"
+    niche: psychology-behavior
+    why: "Animated psychology at scale, slowing growth (~13M subs)"
+    status: tracker
+  - handle: "@animatedhistoryy"
+    niche: micro-history
+    why: "Small channel, very high views per video vs subs (~65k subs, ~448k avg views per directory)"
+    status: tracker
+  - handle: "@geomapanimations"
+    niche: maps-geography
+    why: "Small map-animation channel (~26.6k subs, 12.2M views per OutlierKit)"
+    status: unverified_handle
+  - handle: "@HistoryMatters"
+    niche: micro-history
+    why: "Short animated 'why' history (~1.9M subs per streamforge)"
+    status: unverified_handle
+  - handle: "@SimpleHistory"
+    niche: micro-history
+    why: "Animated military/history (~5.1M subs per streamforge)"
+    status: unverified_handle
+  - handle: "@MrNightmare"
+    niche: mysteries-unexplained
+    why: "Narrated atmospheric stories (~6-7M subs per blogs)"
+    status: unverified_handle
+  - handle: "@kurzgesagt"
+    niche: space-cosmos
+    why: "Benchmark for consistent flat-vector brand identity (~25M subs)"
+    status: unverified_handle
+  - handle: "@RealLifeLore"
+    niche: maps-geography
+    why: "Large geography explainer (long-form)"
+    status: unverified_handle
+  - handle: "@CompanyMan"
+    niche: business-stories
+    why: "Business-history explainer format (long-form)"
+    status: unverified_handle
+  - handle: "@animalfacts"
+    niche: animal-intelligence
+    why: "Counter-example: 185k subs, 41.7M views, ~US$110 est. revenue/28d (vidIQ) — reach != revenue"
+    status: tracker
