@@ -12,7 +12,9 @@
 | [Jared Owen](https://www.youtube.com/@jaredowen) | Engenharia 3D | ~4,4–4,5M inscritos; ~530–550M views; ~95% das views em long-form (estimativa OutlierKit) | Evergreen; gargalo de cadência = oportunidade |
 | Kurzgesagt (*handle a verificar*) | Ciência animada | ~25,2M (Wikipedia, abr/2026, via blog) | Consistência de identidade visual |
 | Simple History (*a verificar*) | História animada | ~5,1M (streamforge 2026) | Série temática |
-| Mr. Nightmare (*a verificar*) | Histórias narradas | ~6–7M (blogs) | A voz e a atmosfera como produto |
+| [Mr. Nightmare](https://www.youtube.com/@mrnightmare) | Terror narrado | ~7,1M (vidIQ/OutlierKit) | A voz e a atmosfera como produto; ⚠️ usa histórias enviadas pelo público, que **nós não faremos** (risco de reused) |
+| [IMR Scary Tales](https://www.youtube.com/@imrscarytales) | Contos de terror | 1,25M inscritos, 312M views, 864 vídeos (vidIQ, 26/11/2026) | Volume com consistência de marca |
+| Scary Story Time (*a verificar*) | Terror original animado | descreve-se como *"every story... is original fiction"* | Modelo de ficção original diária |
 
 ## Médios e pequenos (sinais de lacuna)
 | Canal | Nicho | Dado reportado | Sinal |

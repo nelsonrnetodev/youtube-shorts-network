@@ -1,6 +1,6 @@
 # 03 — Análise de nichos candidatos
 
-> 16 nichos foram pontuados e 8 foram excluídos por política. A ranking reproduzível está em `research/niche_candidates.yaml` (rode `python core/research/score_niches.py`).
+> 17 nichos foram pontuados (16 originais + horror stories, adicionado a pedido do dono) e 8 foram excluídos por política. A ranking reproduzível está em `research/niche_candidates.yaml` (rode `python core/research/score_niches.py`).
 > **As notas são estimativas de analista (🔮)**, justificadas abaixo. Números de canais são de rastreadores de terceiros (📊/📰), **ainda não verificados pela API oficial** (ver `04-reference-channels.md`).
 
 ## 1. Ranking ponderado (saída do script)
@@ -22,9 +22,10 @@ Pesos: alcance 20% · monetização 25% · segurança de política 20% · escala
 | 11 | Psychology & human behavior | 4 | 4 | 3 | 4 | 3 | 4 | **3.70** |
 | 12 | Human body & biology in 3D | 5 | 4 | 3 | 3 | 2 | 4 | **3.65** |
 | 13 | Mysteries & the unexplained | 5 | 3 | 3 | 4 | 2 | 5 | **3.65** |
-| 14 | Retro tech & nostalgia | 3 | 4 | 4 | 3 | 4 | 4 | **3.65** |
-| 15 | Original animated micro-series | 4 | 3 | 3 | 2 | 4 | 3 | **3.15** |
-| 16 | Animal intelligence | 4 | 3 | 4 | 2 | 2 | 3 | **3.15** |
+| 14 | Original horror stories (fiction) | 5 | 3 | 3 | 4 | 2 | 5 | **3.65** |
+| 15 | Retro tech & nostalgia | 3 | 4 | 4 | 3 | 4 | 4 | **3.65** |
+| 16 | Original animated micro-series | 4 | 3 | 3 | 2 | 4 | 3 | **3.15** |
+| 17 | Animal intelligence | 4 | 3 | 4 | 2 | 2 | 3 | **3.15** |
 
 **Problema do ranking puro:** o top 10 tem 5 canais de "ciência explicada" (espaço, planeta, comida, engenharia, tech) e **nenhum motor narrativo de alcance**. Isso contraria a exigência de "propostas editoriais realmente diferentes" e concentra risco num mesmo público. Por isso o relatório de oportunidades aplica **regras de portfólio** (máximo de 2 por cluster, pelo menos 2 canais narrativos, 10 estéticas distintas). Ver `docs/opportunity-report.md`.
 
@@ -137,6 +138,27 @@ Cada ficha responde às 6 perguntas do briefing e traz a **análise de monetiza�
 - **Monetização:** médio (📰); a força está no **alcance e na construção de inscritos** que alimentam a rede.
 - **Riscos:** 🟡 ads (tragédia descrita de forma gráfica → limitado) · 🟡 *"disturbing themes without cohesive narrative"* · 🟡 inautêntico (nicho saturado de IA).
 - **IA:** sim para ilustração atmosférica não realista. **Narração:** **humana fortemente recomendada** (a voz é o produto). **Música:** dark ambient licenciada; design de som próprio.
+
+### 3.13-B Original horror stories (ficção original, narrada e ilustrada) — **pedido do dono, entra na rede**
+- **Evidência:**
+  - 📊 Mr. Nightmare: ~7,1M inscritos (vidIQ/OutlierKit, sem data).
+  - 📊 IMR Scary Tales: **1,25M inscritos, 312M views, 864 vídeos** (vidIQ, 26/11/2026).
+  - 📊 Dr. NoSleep: ~657k (SponsorRadar).
+  - 📰 Horror Shorts Party (~1,4M) e Horror oi (~2,6M) aparecem como canais de horror curto (lista com ~1 ano).
+  - Referências de formato: Scary Story Time (descreve-se como *"every story on this channel is original fiction"*, narrado e animado) e o fenômeno do **analog horror** (Backrooms, de Kane Parsons, virou filme da A24 em mai/2026; Local 58 foi para o Shudder; fonte: Wikipedia).
+  - ✅ Microdramas e Shorts Series (formato serializado) estão em alta.
+  - Contraexemplo: 📊 o canal Scary Story Time With Liam (~58k, 13,6M views) consta como descontinuado.
+- **Por que assistem:** medo controlado (excitação segura) e curiosidade pelo "o que é aquilo?". **Por que continuam:** tensão crescente e pergunta sem resposta até o fim. **Por que compartilham:** "não assista sozinho", teorias nos comentários, finais reinterpretáveis.
+- **Diferencial possível:** **universo próprio e serializado.** Temporadas de 5–8 episódios via Shorts Series, mais contos avulsos de 60–90 s com **final-gancho**. Formatos de terror de internet com identidade própria: *rules horror*, *POV em 2ª pessoa*, *found notes*, *folclore mundial recontado* (lendas em domínio público reescritas por nós).
+- **Ponte para long-form:** a **melhor da rede**. Compilações de 30–90 min das nossas histórias ("stories to fall asleep to") somam horas de exibição qualificadas rapidamente, que é o caminho de 8.000 h.
+- **Monetização:** 📰 RPM de horror estimado em US$ 4–8 no long-form (blogs; não confiável isoladamente). Marcas possíveis: jogos de terror, audiobooks e apps de áudio, lançamentos de filmes. Long-form noturno = alto tempo de sessão.
+- **Riscos:**
+  - 🔴 **Reused:** ler histórias de terceiros (Reddit/nosleep, creepypastas) é *"readings of other materials you did not originally create"*. → **100% roteiros originais**, com autoria registrada no banco.
+  - 🟡 **Ads:** ✅ *"Dramatized content depicting non-graphic violence or graphic violence"* **pode ter anúncios**; ✅ *"Dramatized presentations... focusing on gruesome and gory details"* → limitado. → **Terror psicológico e atmosférico, sem gore em foco**, nada gráfico na thumbnail.
+  - 🟡 **Unsatisfying:** ✅ *"repeatedly uses disturbing themes... without building a cohesive narrative"*. → Toda história tem arco (início, escalada, revelação).
+  - 🟡 **Enganoso:** nunca apresentar ficção como "true story" sobre pessoas ou lugares reais. A seção About declara *"All stories are original fiction"*.
+  - 🟡 **Inautêntico:** o nicho está saturado de vídeos de IA em loop (ex.: canais de "AI horror loops"). A defesa é escrita de verdade, uma voz humana e um estilo de arte próprio.
+- **IA:** sim para ilustração atmosférica **não realista** e apoio à escrita; o enredo, a revisão e a direção são humanos. **Narração:** **humana obrigatória** na recomendação (a voz é o produto). **Imagens:** ilustração própria. **Música/SFX:** dark ambient licenciada + **sound design próprio** (o som é metade do medo).
 
 ### 3.14 Original animated micro-series (ficção serializada)
 - **Evidência:** ✅ microdramas com 6,5B de views no 1º sem/2026 e Shorts Series lançada; ✅ relatório oficial de animação indie.

@@ -44,5 +44,12 @@ python core/research/score_niches.py
 YOUTUBE_API_KEY=... python core/research/verify_channels.py
 ```
 
+## Claude skills
+Official skills (document formats, design, video) are installed with a pinned script, not committed:
+```bash
+bash scripts/install-skills.sh
+```
+Includes `docx`, `pdf`, `pptx`, `xlsx`, `canvas-design`, `algorithmic-art`, `theme-factory`, `frontend-design`, `web-artifacts-builder`, `webapp-testing`, `skill-creator`, `mcp-builder` (anthropics/skills, Apache-2.0) and all `remotion-*` skills (remotion-dev/skills). Remotion is free for individuals and organizations with up to 3 people; larger teams need a company license.
+
 ## Ground rules
 Evidence is labelled **official / third-party / estimate / hypothesis**. No invented statistics. No copied scripts, visuals or audio. No mass-produced content. Monetization is planned from day one.

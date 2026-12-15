@@ -19,14 +19,14 @@
 
 ## 2. Como chegamos aos 10 conceitos
 
-1. **16 nichos** foram pontuados (`research/niche_candidates.yaml`) em 6 critérios ponderados. **8 nichos foram excluídos** por política oficial (Reddit/TTS, compilações, quotes, persona de IA em saúde/finanças, kids, animais em perigo, fofoca, ASMR).
+1. **17 nichos** foram pontuados (`research/niche_candidates.yaml`) em 6 critérios ponderados. **8 nichos foram excluídos** por política oficial (Reddit/TTS, compilações, quotes, persona de IA em saúde/finanças, kids, animais em perigo, fofoca, ASMR).
 2. O ranking puro concentrava 5 canais de "ciência explicada" e **nenhum motor narrativo**. Aplicamos então **regras de portfólio**:
    - **R1.** Nenhum par de canais com a mesma promessa principal ao público.
    - **R2.** Pelo menos **2 motores de alcance** narrativos (crescimento de inscritos da rede).
    - **R3.** Pelo menos **4 motores de receita** com RPM long-form alto.
    - **R4.** **10 estéticas distintas**, reconhecíveis a 1 segundo no feed.
 3. Ajustes feitos em relação ao ranking puro (documentados em `docs/00-decision-log.md`):
-   - **Entraram:** *Mysteries* (#13) por R2, pois tem o maior alcance comprovado entre os nichos narrativos; *Psychology* (#11) por R1/R4, com público distinto e estética cartoon.
+   - **Entraram:** *Original horror stories* (#14, pedido do dono; substituiu *Mysteries* #13, que tinha entrado por R2), por ser motor narrativo de alcance; *Psychology* (#11) por R1/R4, com público distinto e estética cartoon.
    - **Saíram para reserva:** *Earth's extremes* (#6, mesma promessa e estética de Space), *Aviation & military* (#10, se sobrepõe a History e Engineering).
    - **Reserva de alto alcance:** *Human body 3D* (#12): maior alcance observado, mas saturado de imitadores e próximo de temas de saúde.
 
@@ -44,10 +44,12 @@
 | 06 | `food` | A ciência por trás da comida | Híbrido | **Colorful Pop / 3D clay** (cores saturadas, formas macias) | "Inside the Bite": a reação química visualizada |
 | 07 | `maps` | O mundo explicado por um mapa e um dado | Híbrido | **Minimalist / Modern cartography** (flat, cores sólidas) | "Map + Reveal": um mapa, um dado surpreendente |
 | 08 | `words` | A origem inesperada das palavras | Alcance (baixo custo) | **Minimal tipográfico editorial** (creme, tinta, 1 cor) | "Word Journey": a palavra viaja por séculos |
-| 09 | `mysteries` | Mistérios históricos e científicos documentados | Alcance (motor de inscritos) | **Mystery / Analog archive** (verde dessaturado, grão, dossiê) | "Case File": série por caso, pistas e hipóteses |
+| 09 | `horror` | **Histórias de terror originais** (ficção narrada e ilustrada) — *pedido do dono* | Alcance + horas long-form (motor de inscritos) | **Mystery / Horror analógico** (preto-tinta, grão de filme, um único acento vermelho, artefatos VHS) | "Season of Fear": temporadas em Shorts Series + contos de 60–90 s com final-gancho; compilações long-form noturnas |
 | 10 | `psychology` | O experimento que explica o comportamento humano | Alcance | **Cartoon / Animated pastel** (personagens simples, cores suaves) | "The Experiment": 1 estudo real recriado |
 
-**Reservas** (podem substituir qualquer um dos 10): `body3d` (Human body 3D), `planet` (Earth's extremes), `aviation`, `retrotech`.
+**Reservas** (podem substituir qualquer um dos 10): `mysteries` (mistérios documentados; saiu para dar lugar a `horror`, mesmo público e estética), `body3d` (Human body 3D), `planet` (Earth's extremes), `aviation`, `retrotech`.
+
+> **Atualização 2026-12-15 (P-08):** a pedido do dono, o canal 09 passou de *Mysteries* para **Original horror stories**. Os dois disputam o mesmo público e a mesma estética (regras R1/R4), então não cabem os dois. Terror original tem alcance comprovado equivalente (📊 Mr. Nightmare ~7,1M; IMR Scary Tales 1,25M/312M views) e a **melhor ponte para long-form** da rede (compilações noturnas → horas qualificadas).
 
 ---
 
@@ -63,7 +65,7 @@
 | 06 food | **Médio-alto** (utensílios; Shopping) | 🟡 nutrição vira conselho de saúde | 3D/clay estilizado (não realista) | 🟢 baixo | Voz amigável (TTS premium aceitável) | 3D/clay próprio | Pop leve licenciada |
 | 07 maps | **Médio-alto** (edu; viagem e livros) | 🟡 fronteiras disputadas e política | Pouca (motion programático) | 🟢 baixo | Voz clara | Dados abertos (Natural Earth, OSM com atribuição) | Eletrônica leve |
 | 08 words | **Médio** (apps de idiomas, livros) | 🟡 "scrolling text": exige história por palavra | Baixa | 🟢 baixo | **Carismática** (a personalidade é o diferencial) | Kinetic type própria | Minimal |
-| 09 mysteries | **Médio** (📰 RPM de horror US$ 4–8), alto em inscritos | 🟡 tragédia gráfica → ads limitados; 🟡 "disturbing themes without narrative" | Ilustração atmosférica não realista | 🟢 baixo (pesquisa própria) | **Humana fortemente recomendada** | Ilustração própria + arquivo em domínio público | Dark ambient licenciada + sound design próprio |
+| 09 horror | **Médio** (📰 RPM de horror US$ 4–8 long-form); **alto em horas de exibição** (compilações noturnas); marcas de jogos, audiobooks e filmes | 🟡 gore em foco → ads limitados (✅ violência dramatizada não gráfica = monetizável); 🟡 "disturbing themes without narrative"; 🟡 ficção apresentada como real = enganoso | Ilustração atmosférica **não realista**; apoio à escrita | 🔴 **se** ler histórias de terceiros (Reddit/creepypasta) → **100% roteiros originais** | **Humana obrigatória** (a voz é o produto) | Ilustração própria; folclore em domínio público reescrito | Dark ambient licenciada + **sound design próprio** |
 | 10 psychology | **Médio-alto** (apps de bem-estar, livros) | 🔴 **saúde mental**: sem persona de terapeuta, sem diagnóstico | Animação estilizada | 🟢 baixo (estudos citados) | **Humana** recomendada | Animação 2D própria | Suave licenciada |
 
 Regras comuns a todos: zero música comercial; zero clipes de terceiros; registro de licença por asset; `containsSyntheticMedia` sempre preenchido; `selfDeclaredMadeForKids=false`; zero palavrão em metadados e áudio.
@@ -76,7 +78,7 @@ Regras comuns a todos: zero música comercial; zero clipes de terceiros; registr
 |---|---|---|
 | **D-01** | Mix de formato | **Shorts-first, long-form-anchored**: cerca de 3 Shorts/dia + 1–2 long-form/semana por canal no início, com ajuste por dados. (📊 AIR sugere 25–40% de Shorts no total de uploads para crescimento; isso conflita com o foco em Shorts e será testado.) |
 | **D-02** | Aprovar os 10 conceitos ou trocar por reservas | Aprovar como está |
-| **D-03** | Narração humana | Humana (ou clone consentido) em **business, history, mysteries e psychology**; voz premium licenciada nos demais |
+| **D-03** | Narração humana | Humana (ou clone consentido) em **business, history, horror e psychology**; voz premium licenciada nos demais |
 | **D-04** | Lançamento | **Duas ondas**: 5 canais na semana 1 e 5 na semana 5, para calibrar QA, custo e pipeline sem multiplicar erros por 10. Alternativa: 10 de uma vez |
 | **D-05** | Verificação dos concorrentes pela API oficial | Fornecer uma **YouTube Data API key** para rodar `core/research/verify_channels.py` e trocar os números de rastreadores por dados observados |
 

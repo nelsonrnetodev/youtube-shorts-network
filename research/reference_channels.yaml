@@ -45,10 +45,14 @@ channels:
     niche: micro-history
     why: "Animated military/history (~5.1M subs per streamforge)"
     status: unverified_handle
-  - handle: "@MrNightmare"
-    niche: mysteries-unexplained
-    why: "Narrated atmospheric stories (~6-7M subs per blogs)"
-    status: unverified_handle
+  - handle: "@mrnightmare"
+    niche: horror-stories
+    why: "Narrated atmospheric horror; voice + atmosphere as the product (~7.1M subs per vidIQ/OutlierKit)"
+    status: tracker
+  - handle: "@imrscarytales"
+    niche: horror-stories
+    why: "Horror tales at scale: 1.25M subs, 312M views, 864 videos (vidIQ, 2026-11-26)"
+    status: tracker
   - handle: "@kurzgesagt"
     niche: space-cosmos
     why: "Benchmark for consistent flat-vector brand identity (~25M subs)"

@@ -53,6 +53,11 @@ candidates:
     name: "Words & language origins"
     scores: {reach: 3, monetization: 3, policy_safety: 5, scalability: 5, competition_gap: 5, longform_bridge: 3}
     key_risk: "Typography-only videos risk 'scrolling text with minimal narrative' — needs story per word."
+  - id: horror-stories
+    name: "Original horror stories (fiction, narrated + illustrated)"
+    scores: {reach: 5, monetization: 3, policy_safety: 3, scalability: 4, competition_gap: 2, longform_bridge: 5}
+    key_risk: "Must be ORIGINAL fiction (reading others' stories = reused); no gore focus; never present fiction as real events."
+    note: "Added 2026-12-15 at the owner's request (decision P-08)."
   - id: animated-micro-series
     name: "Original animated micro-series (serialized fiction)"
     scores: {reach: 4, monetization: 3, policy_safety: 3, scalability: 2, competition_gap: 4, longform_bridge: 3}
