@@ -1,0 +1,19 @@
+# Licence register for assets every render uses (synced into the assets table by `python -m core.cli sync`).
+# Per-video assets (music, sound effects, archive images, narration) are registered with `add-asset`.
+- {path: template/words, kind: other, source: "production/ (this repository)", license: "own work"}
+- {path: template/maps, kind: other, source: "production/ (this repository)", license: "own work"}
+- {path: template/business, kind: other, source: "production/ (this repository)", license: "own work"}
+- {path: template/history, kind: other, source: "production/ (this repository)", license: "own work"}
+- {path: template/horror, kind: other, source: "production/ (this repository); corridor drawing is original", license: "own work"}
+- {path: data/natural-earth-countries-50m, kind: other, source: "world-atlas 2.0.2 (Natural Earth 1:50m)", url: "https://www.naturalearthdata.com/about/terms-of-use/", license: "Natural Earth: public domain; world-atlas package: ISC", attribution: "Map data: Natural Earth"}
+- {path: font/Fraunces, kind: font, source: "Google Fonts", license: "SIL Open Font License 1.1"}
+- {path: font/DM Mono, kind: font, source: "Google Fonts", license: "SIL Open Font License 1.1"}
+- {path: font/Archivo, kind: font, source: "Google Fonts", license: "SIL Open Font License 1.1"}
+- {path: font/Inter Tight, kind: font, source: "Google Fonts", license: "SIL Open Font License 1.1"}
+- {path: font/Playfair Display, kind: font, source: "Google Fonts", license: "SIL Open Font License 1.1"}
+- {path: font/Inter, kind: font, source: "Google Fonts", license: "SIL Open Font License 1.1"}
+- {path: font/Libre Baskerville, kind: font, source: "Google Fonts", license: "SIL Open Font License 1.1"}
+- {path: font/Source Serif 4, kind: font, source: "Google Fonts", license: "SIL Open Font License 1.1"}
+- {path: font/Special Elite, kind: font, source: "Google Fonts", license: "Apache License 2.0"}
+- {path: font/Cormorant Garamond, kind: font, source: "Google Fonts", license: "SIL Open Font License 1.1"}
+- {path: font/VT323, kind: font, source: "Google Fonts", license: "SIL Open Font License 1.1"}

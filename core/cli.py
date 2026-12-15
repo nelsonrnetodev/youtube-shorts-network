@@ -13,6 +13,7 @@ Typical day:
     publish --live                         uploads through the official API (private + publishAt)
     metrics                                pull Analytics (needs OAuth tokens)
     dashboard                              build data/dashboard/index.html
+    produce <script> --preview             silent preview with the channel's editing template (Phase 5)
 """
 from __future__ import annotations
 
@@ -102,7 +103,10 @@ def cmd_qa(a):
     from core.pipeline import qa
     passed, checks = qa.run(_con(), a.video, require_render=not a.no_render)
     print(qa.report(checks))
-    print("\nPASSED: ready for human sign-off" if passed else "\nBLOCKED: fix the FAIL lines and run qa again")
+    if passed and a.no_render:
+        print("\nSCRIPT OK: attach a final render (not a preview) and run qa again before sign-off")
+    else:
+        print("\nPASSED: ready for human sign-off" if passed else "\nBLOCKED: fix the FAIL lines and run qa again")
     sys.exit(0 if passed else 1)
 
 
@@ -210,6 +214,18 @@ def cmd_dashboard(a):
     print(build(con).relative_to(ROOT))
 
 
+def cmd_produce(a):
+    from core.production.render import render
+    for p in a.scripts:
+        out = render(Path(p), tts=a.tts, audio=Path(a.audio) if a.audio else None, preview=a.preview, frames=a.frames)
+        print(out.relative_to(ROOT))
+        if a.register and not out.parent.name == "previews":
+            from core.pipeline.flow import add_script, set_render
+            con = _con()
+            set_render(con, add_script(con, p), out)
+            print("  registered as the video's render")
+
+
 def cmd_status(a):
     con = _con()
     rows = con.execute("SELECT channel_id, status, COUNT(*) n FROM videos GROUP BY 1, 2 ORDER BY 1, 2").fetchall()
@@ -248,6 +264,12 @@ def main(argv=None):
     s.add_argument("--period-end", required=True); s.set_defaults(f=cmd_import_studio)
     s = sub.add_parser("tiers"); s.add_argument("--set", nargs=2, metavar=("CHANNEL", "TIER")); s.add_argument("--reviewer")
     s.set_defaults(f=cmd_tiers)
+    s = sub.add_parser("produce", help="render scripts with the channel's editing template")
+    s.add_argument("scripts", nargs="+"); s.add_argument("--preview", action="store_true", help="silent, estimated timing, stamped PREVIEW")
+    s.add_argument("--tts", action="store_true", help="Google Cloud Text-to-Speech narration (GOOGLE_TTS_API_KEY)")
+    s.add_argument("--audio", help="recorded narration file"); s.add_argument("--frames", help="e.g. 0-90 for a quick test")
+    s.add_argument("--register", action="store_true", help="attach the render to the video in the database")
+    s.set_defaults(f=cmd_produce)
     sub.add_parser("dashboard").set_defaults(f=cmd_dashboard)
     sub.add_parser("status").set_defaults(f=cmd_status)
     a = p.parse_args(argv)

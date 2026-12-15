@@ -82,6 +82,8 @@ def set_render(con: sqlite3.Connection, video_id: int, render: Path | str, thumb
     if v["status"] in ("scheduled", "published", "rejected"):
         raise FlowError(f"video {video_id} is {v['status']}")
     r = _rel(render)
+    if "/previews/" in f"/{r}" or ".preview." in r:
+        raise FlowError(f"{r} is a silent preview; attach a render with the final narration")
     if not (ROOT / r).exists():
         raise FlowError(f"{r} does not exist")
     t = _rel(thumbnail) if thumbnail else None

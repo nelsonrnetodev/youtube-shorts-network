@@ -197,5 +197,13 @@ def sync_channels(con: sqlite3.Connection) -> int:
                 (cfg["id"], idea["title"], idea["pillar"], idea["format"], idea["angle"]),
             )
         n += 1
+    assets_file = ROOT / "production" / "assets.yaml"
+    if assets_file.exists():
+        for a in yaml.safe_load(assets_file.read_text(encoding="utf-8")) or []:
+            con.execute(
+                """INSERT INTO assets(kind, path, source, url, license, attribution) VALUES (?,?,?,?,?,?)
+                   ON CONFLICT(path) DO UPDATE SET kind=excluded.kind, source=excluded.source, url=excluded.url,
+                   license=excluded.license, attribution=excluded.attribution""",
+                (a["kind"], a["path"], a["source"], a.get("url"), a["license"], a.get("attribution")))
     con.commit()
     return n
