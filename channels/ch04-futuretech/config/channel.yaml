@@ -1,0 +1,143 @@
+id: ch04-futuretech
+codename: futuretech
+working_name: null
+handle: null
+status: strategy-approved
+wave: 2
+role: revenue
+
+niche: Future technology & AI
+subniche: How emerging tech really works — and how close it is to being real
+audience:
+  primary: Tech-curious adults 18-40, early adopters, STEM students
+  geo: [US, UK, CA, AU, DE, NL, Nordics, SG]
+  psychographics:
+    - Reads tech headlines but wants the mechanism, not the hype
+    - Skeptical of press-release futurism
+    - Shares 'this is actually real' discoveries
+value_proposition: "The real mechanism behind the next big technology — and an honest readiness score."
+positioning: >
+  The anti-hype explainer: every video ends with a Readiness Meter (Lab -> Prototype -> Product)
+  based on public evidence, so viewers know what is real today versus science fiction.
+personality: [skeptical-optimist, crisp, inventive, honest]
+tone: "An engineer who loves the future but has read the fine print."
+differentiator: >
+  Signature "Readiness Meter" on every video plus original HUD-style diagrams of patents
+  and prototypes. Explains mechanisms; never re-reads news.
+viral_potential:
+  score: 4
+  why: "AI and frontier tech are among the most-watched topics; crowded, so the meter is the hook."
+monetization_potential:
+  score: 5
+  streams:
+    - Long-form ads (tech audiences)
+    - "Brand deals: software, AI tools, hardware, online courses"
+    - "Affiliate: gadgets and dev kits (Shopping)"
+competitors:
+  - {name: ColdFusion, handle: null, verified: false}
+  - {name: Two Minute Papers, handle: null, verified: false}
+  - {name: TechAltar, handle: null, verified: false}
+references_format:
+  - "Research-paper explainer channels: mechanism-first framing"
+
+aesthetic:
+  style: Futuristic / Holographic HUD
+  palette:
+    - {name: Night Lab, hex: "#07050F", role: background}
+    - {name: Ultraviolet, hex: "#7B2FF7", role: primary glow}
+    - {name: Neon Mint, hex: "#00F5A0", role: data, readiness meter}
+    - {name: Lavender White, hex: "#E6E6FA", role: text}
+    - {name: Signal Magenta, hex: "#FF2E88", role: warnings / hype flags}
+  typography:
+    display: "Orbitron (OFL) for meter and labels; Sora (OFL) for headlines"
+    text: "Inter (OFL)"
+  imagery: "Own wireframe 3D, HUD overlays, diagrams recreated from patents (never press footage without license)"
+  motion: "Scanline reveals, wireframe-to-solid builds, data streams; crisp, fast but readable"
+  thumbnail: "Glowing wireframe object + readiness meter fragment + 2-3 words"
+sonic:
+  music: "Synthwave-lite / modern electronic pulses"
+  sfx: "UI blips, data chirps, servo hums"
+  signature: "Three ascending UI tones as the meter fills"
+
+pillars:
+  - {name: Energy, description: "Fusion, batteries, solar, grid storage"}
+  - {name: Computing, description: "Quantum computing, chips, AI models"}
+  - {name: Robots & Autonomy, description: "Robotics, self-driving, drones"}
+  - {name: Human Interfaces, description: "Brain-computer interfaces, AR, wearables (tech only, no medical advice)"}
+  - {name: Hype Check, description: "Promised technologies that stalled — and why"}
+
+formats:
+  - id: F1
+    name: Prototype Files
+    type: short
+    duration: "40-55s"
+    structure: [The promise in one line, The core mechanism (diagram), The hard problem, Readiness Meter verdict]
+  - id: F2
+    name: Hype Check
+    type: short
+    duration: "35-50s"
+    structure: [The famous promise, What actually happened, The physics or economics wall, Meter verdict]
+  - id: F3
+    name: Explain It Like a Machine
+    type: short
+    duration: "30-45s"
+    structure: [Everyday analogy, How the machine does it, The surprising limit, Payoff]
+  - id: F4
+    name: Numbers That Matter
+    type: short
+    duration: "25-35s"
+    structure: [One staggering number, What it means physically, Why it matters for the product]
+  - id: F5
+    name: Readiness Report
+    type: long
+    duration: "10-15 min"
+    structure: [Cold open on the boldest claim, 5 technologies in one field, Meter for each, What to watch next year]
+
+hooks:
+  - {id: H1, pattern: Readiness tease, example: "Everyone says this will change everything. Our meter says... not yet."}
+  - {id: H2, pattern: Hotter than the Sun, example: "To make fusion work, we heat gas to over 100 million degrees — hotter than the Sun's core."}
+  - {id: H3, pattern: Broken promise, example: "Hyperloop was supposed to be here by now. Here's what killed it."}
+  - {id: H4, pattern: Machine analogy, example: "A normal bit is a light switch. A qubit is something much stranger."}
+  - {id: H5, pattern: Tiny number, example: "Your phone's chip was printed with light just 13.5 nanometers long. Making that light is the hard part."}
+
+ideas:
+  - {title: "Bits vs Qubits in 40 Seconds", pillar: Computing, format: F3, angle: "Superposition and why it helps only some problems"}
+  - {title: "Why Fusion Is So Hard", pillar: Energy, format: F1, angle: "Plasma >100M °C vs Sun's core ~15M °C; confinement"}
+  - {title: "Solid-State Batteries: What's Actually Different", pillar: Energy, format: F1, angle: "Solid electrolyte, safety and density claims; meter"}
+  - {title: "How Chips Are Printed With Extreme UV Light", pillar: Computing, format: F4, angle: "13.5 nm EUV lithography"}
+  - {title: "What Happened to Hyperloop?", pillar: Hype Check, format: F2, angle: "Hyperloop One shut down in 2023; cost and physics"}
+  - {title: "How Brain-Computer Interfaces Read Signals", pillar: Human Interfaces, format: F1, angle: "Electrodes and decoding; tech only"}
+  - {title: "How a Language Model Picks the Next Word", pillar: Computing, format: F3, angle: "Tokens and probabilities, plainly"}
+  - {title: "Lidar vs Cameras: How Self-Driving Cars See", pillar: Robots & Autonomy, format: F3, angle: "Trade-offs of each sensor"}
+  - {title: "Why Chips Can't Shrink Forever", pillar: Computing, format: F2, angle: "Quantum tunneling and heat"}
+  - {title: "Beaming Solar Power From Space", pillar: Energy, format: F1, angle: "Caltech's 2023 in-space power transmission demo; meter"}
+
+narration:
+  voice: "Premium licensed synthetic voice, crisp and neutral"
+  pace_wpm: "160-170"
+  direction:
+    - State the claim, then the evidence, then the verdict
+    - Use "public evidence shows" language; no predictions as facts
+editing:
+  rules:
+    - Frame 1 = glowing wireframe of the technology + meter silhouette
+    - Shot length 2-3 s; HUD build-ons
+    - Readiness Meter appears in the last 15% of every Short (brand device)
+    - Magenta 'HYPE' flag when a claim is unproven
+retention:
+  - Meter teased at start, revealed at end
+  - One analogy per video to anchor understanding
+cta:
+  shorts: "'Full Readiness Report' related-video link"
+  longform: "Viewers vote next technology in comments/posts"
+growth:
+  - "Conference calendar (CES in January, major AI and chip events) for timely explainers with original analysis"
+  - "Yearly 'Readiness Report' tentpole long-form"
+policy_guardrails:
+  - "No news reading; every video adds mechanism analysis (reused-content defense)"
+  - "Medical uses of tech described, never recommended"
+  - "No realistic fake product demos; diagrams are visibly illustrative"
+cadence:
+  launch: "1 Short/day; 1 long-form every 2 weeks from week 3"
+  grow: "2 Shorts/day; 1 long-form/week"
+  scale: "2-3 Shorts/day; 1-2 long-form/week"

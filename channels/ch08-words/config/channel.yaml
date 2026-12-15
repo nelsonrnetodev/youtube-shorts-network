@@ -1,0 +1,141 @@
+id: ch08-words
+codename: words
+working_name: null
+handle: null
+status: strategy-approved
+wave: 1
+role: reach
+
+niche: Language & etymology
+subniche: The surprising journeys of everyday English words
+audience:
+  primary: Word lovers, readers, English learners, trivia fans 16-54
+  geo: [US, UK, CA, AU, IN, PH, NG, global English learners]
+  psychographics:
+    - Enjoys wordplay, puzzles, books
+    - Loves facts to drop in conversation
+    - Non-native speakers improving English
+value_proposition: "Every word is a time machine — take a 40-second ride."
+positioning: >
+  A witty, rigorous word-history channel: each word becomes a character that travels across
+  languages and centuries on a minimal map, and false etymologies get busted on air.
+personality: [witty, theatrical, rigorous, warm]
+tone: "A charismatic linguist at a pub quiz — clever, playful, always correct."
+differentiator: >
+  "Word Journey": the word morphs letter by letter through each language on a travel line.
+  Weekly 'Fake Origin' myth-bust episodes protect credibility.
+viral_potential:
+  score: 3
+  why: "High share value (conversation currency); lower raw reach than entertainment."
+monetization_potential:
+  score: 3
+  streams:
+    - "Long-form ads (education)"
+    - "Brand deals: language-learning apps, dictionaries, writing tools"
+    - "Affiliate: books on language"
+competitors:
+  - {name: Etymology Nerd, handle: null, verified: false}
+  - {name: RobWords, handle: null, verified: false}
+  - {name: NativLang, handle: null, verified: false}
+references_format:
+  - "Etymology Nerd: proves demand for short word-origin content (face-on creator)"
+
+aesthetic:
+  style: Minimalist typographic editorial
+  palette:
+    - {name: Cream, hex: "#F7F3E9", role: background}
+    - {name: Ink, hex: "#111111", role: type}
+    - {name: Vermilion, hex: "#D7263D", role: the single accent (current letter, route)}
+    - {name: Pencil, hex: "#6B6B6B", role: secondary text, dates}
+  typography:
+    display: "Fraunces (OFL) — expressive serif with optical sizes"
+    text: "DM Mono (OFL) for dates and languages"
+  imagery: "Kinetic typography + minimal outline maps; no stock footage"
+  motion: "Letter morphs, route lines, page-turn transitions; generous white space"
+  thumbnail: "One word huge in Fraunces, a vermilion letter, 1-3 small words"
+sonic:
+  music: "Minimal piano / plucked strings (licensed)"
+  sfx: "Typewriter keys, page flips, soft pops on each letter change"
+  signature: "Typewriter bell + pizzicato"
+
+pillars:
+  - {name: Everyday Words, description: "Common words with wild origins"}
+  - {name: Borrowed Words, description: "Words English took from other languages"}
+  - {name: Fake Origins, description: "Popular false etymologies busted"}
+  - {name: Phrase Origins, description: "Idioms and sayings"}
+  - {name: English Is Weird, description: "Spelling and pronunciation oddities"}
+
+formats:
+  - id: F1
+    name: Word Journey
+    type: short
+    duration: "30-45s"
+    structure: [The word now, Surprising earliest meaning, 2-3 stops through languages/centuries, Back to today + loop]
+  - id: F2
+    name: Fake Origin
+    type: short
+    duration: "30-40s"
+    structure: [The story everyone tells, Why it's wrong, The real origin, Verdict]
+  - id: F3
+    name: It Used to Mean...
+    type: short
+    duration: "20-30s"
+    structure: [Word, Old meaning reveal, How it shifted, Payoff]
+  - id: F4
+    name: Why Is It Spelled Like That?
+    type: short
+    duration: "30-40s"
+    structure: [Weird spelling, The historical accident, Payoff]
+  - id: F5
+    name: The Story of [Theme] Words
+    type: long
+    duration: "8-12 min"
+    structure: [Cold open with the wildest origin, 10-15 themed words, Pattern synthesis, Viewer word requests]
+
+hooks:
+  - {id: H1, pattern: Hidden animal, example: "Your muscles are named after a little mouse."}
+  - {id: H2, pattern: Meaning flip, example: "Being called 'nice' used to be an insult."}
+  - {id: H3, pattern: Fake origin, example: "Roman soldiers weren't paid in salt. Here's where 'salary' really comes from."}
+  - {id: H4, pattern: Number inside, example: "'Quarantine' has a number hidden inside it."}
+  - {id: H5, pattern: Spelling crime, example: "Why is 'colonel' pronounced 'kernel'? Blame two languages."}
+
+ideas:
+  - {title: "Muscle Means 'Little Mouse'", pillar: Everyday Words, format: F1, angle: "Latin musculus"}
+  - {title: "'Nice' Used to Mean Foolish", pillar: Everyday Words, format: F3, angle: "Latin nescius, 'ignorant'"}
+  - {title: "Were Romans Really Paid in Salt?", pillar: Fake Origins, format: F2, angle: "Salarium: the salt link is real, the 'paid in salt' story is doubtful"}
+  - {title: "The Number Hidden in 'Quarantine'", pillar: Borrowed Words, format: F1, angle: "Venetian quaranta giorni, forty days"}
+  - {title: "'Robot' Comes From a Play", pillar: Borrowed Words, format: F1, angle: "Czech robota; Karel Čapek's R.U.R. (1920)"}
+  - {title: "A Disaster Is a 'Bad Star'", pillar: Everyday Words, format: F1, angle: "dis- + astro: astrology roots"}
+  - {title: "'Goodbye' Is a Shortened Prayer", pillar: Phrase Origins, format: F3, angle: "'God be with ye'"}
+  - {title: "OK Started as a Joke", pillar: Everyday Words, format: F1, angle: "1839 Boston fad: 'oll korrect'"}
+  - {title: "'Silly' Used to Mean Blessed", pillar: Everyday Words, format: F3, angle: "Old English sælig"}
+  - {title: "Why English Spelling Makes No Sense", pillar: English Is Weird, format: F5, angle: "Long-form: printing press, Great Vowel Shift, borrowed spellings"}
+
+narration:
+  voice: "Premium licensed synthetic voice with strong personality, or contracted narrator if budget allows"
+  pace_wpm: "155-165"
+  direction:
+    - Pronounce foreign forms carefully (pronunciation check in QA)
+    - Theatrical emphasis on the reveal word
+editing:
+  rules:
+    - Frame 1 = the word itself, already starting to morph
+    - Every video has a narrative arc (anti 'scrolling text' rule)
+    - One vermilion element at a time
+retention:
+  - Reveal of the oldest meaning held until ~60%
+  - Weekly 'Fake Origin' episodes create appointment viewing
+cta:
+  shorts: "'Comment a word for us to trace' + related-video link to themed long-form"
+  longform: "Posts tab polls: 'Which word next?'"
+growth:
+  - "Viewer word requests (community-driven series)"
+  - "Themed weeks (food words, sea words, Halloween words)"
+  - "Second audience: English learners (clear captions)"
+policy_guardrails:
+  - "Never only text on screen: narration + narrative arc per video"
+  - "Etymologies verified against reputable dictionaries; label 'uncertain' when scholars disagree"
+cadence:
+  launch: "1 Short/day; 1 long-form every 2 weeks from week 4"
+  grow: "2 Shorts/day; 1 long-form/week"
+  scale: "3 Shorts/day; 1 long-form/week"

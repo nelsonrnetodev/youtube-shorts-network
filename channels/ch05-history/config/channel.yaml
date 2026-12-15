@@ -1,0 +1,147 @@
+id: ch05-history
+codename: history
+working_name: null
+handle: null
+status: strategy-approved
+wave: 1
+role: revenue+reach
+
+niche: History
+subniche: Tiny moments — a mistake, a delay, a note — that changed big outcomes
+audience:
+  primary: History lovers and casual learners 18-54
+  geo: [US, UK, CA, AU, IE, NZ]
+  psychographics:
+    - Enjoys 'history is stranger than fiction' stories
+    - Watches documentaries; reads popular history
+    - Shares surprising facts in conversations
+value_proposition: "Sixty seconds, one small detail, one giant consequence."
+positioning: >
+  A documentary-grade micro-history channel focused on turning points and close calls,
+  illustrated with public-domain archives and original period-style art, always sourced.
+personality: [warm, curious, meticulous, dramatic-but-honest]
+tone: "A great museum guide who knows the gossip — vivid, accurate, never sensational."
+differentiator: >
+  "The Turning Point" device: every story pivots on one tiny cause, marked on screen with a red
+  wax-seal stamp. Archival texture + original illustration in a single consistent vintage look.
+viral_potential:
+  score: 4
+  why: "Small history channels show very high views per video (e.g. Animated History ~448k avg per directory)."
+monetization_potential:
+  score: 4
+  streams:
+    - "Long-form ads (history RPM estimated US$4-6 for US/UK audiences, single source)"
+    - "Affiliate: history books, audiobooks, documentaries"
+    - "Brand deals: learning platforms, audiobook services"
+competitors:
+  - {name: History Matters, handle: null, verified: false}
+  - {name: Simple History, handle: null, verified: false}
+  - {name: Animated History, handle: "@animatedhistoryy", verified: false}
+  - {name: OverSimplified, handle: null, verified: false}
+references_format:
+  - "History Matters: short 'why' explainers"
+  - "OverSimplified: personality-driven narration"
+
+aesthetic:
+  style: Documentary / Vintage archive
+  palette:
+    - {name: Sepia Ink, hex: "#2E2418", role: text and outlines}
+    - {name: Parchment, hex: "#E8DCC2", role: background}
+    - {name: Seal Red, hex: "#8C1C13", role: turning-point stamp, key dates}
+    - {name: Brass, hex: "#B8860B", role: maps, frames}
+    - {name: Dust, hex: "#5C5346", role: secondary}
+  typography:
+    display: "Libre Baskerville (OFL)"
+    text: "Special Elite for typewriter captions (Apache 2.0) + Source Serif (OFL)"
+  imagery: "Public-domain archives (license logged per file) + original illustrations in engraving style"
+  motion: "Parallax on archival photos, ink-line maps drawing routes, stamp transitions"
+  thumbnail: "One historical figure/object cut-out on parchment, red seal with the year, 2-4 words"
+sonic:
+  music: "Orchestral/chamber licensed tracks; period-appropriate textures"
+  sfx: "Quill scratch, wax-seal thud, film projector"
+  signature: "Wax-seal thud + three-note cello motif"
+
+pillars:
+  - {name: Close Calls, description: "Moments the world almost changed course"}
+  - {name: Tiny Mistakes, description: "Errors, typos and wrong turns with huge consequences"}
+  - {name: Strange but True, description: "Bizarre real events"}
+  - {name: Forgotten People, description: "Individuals history overlooked"}
+  - {name: Myth Busting, description: "Popular history myths corrected"}
+
+formats:
+  - id: F1
+    name: The Turning Point
+    type: short
+    duration: "45-70s"
+    structure: [In medias res at the critical moment, Rewind context (2 beats), The tiny cause (seal stamp), The consequence, What if it had gone the other way]
+  - id: F2
+    name: Close Call
+    type: short
+    duration: "45-60s"
+    structure: [Countdown to disaster, The person who decided, The decision, The world that didn't happen]
+  - id: F3
+    name: Strange but True
+    type: short
+    duration: "35-50s"
+    structure: [Absurd claim, Proof (archival), How it happened, Ending twist]
+  - id: F4
+    name: History Myth
+    type: short
+    duration: "30-40s"
+    structure: [The myth everyone repeats, Where it came from, The evidence, Corrected fact]
+  - id: F5
+    name: Turning Points of [Era]
+    type: long
+    duration: "12-18 min"
+    structure: [Cold open, 5-7 linked turning points in one era, Connective narrative, Final reflection]
+
+hooks:
+  - {id: H1, pattern: In medias res, example: "September 26, 1983. A Soviet alarm says five American missiles are inbound."}
+  - {id: H2, pattern: Wrong turn, example: "World War One may have started because a driver took a wrong turn."}
+  - {id: H3, pattern: Absurd but true, example: "In 1932, Australia's military fought a war against birds. The birds won."}
+  - {id: H4, pattern: One word, example: "The Berlin Wall opened because one official said the wrong word on live TV."}
+  - {id: H5, pattern: Myth, example: "Napoleon wasn't short. Blame British cartoons and French inches."}
+
+ideas:
+  - {title: "The Man Who Didn't Start a Nuclear War", pillar: Close Calls, format: F2, angle: "Stanislav Petrov's 1983 false alarm"}
+  - {title: "The Wrong Turn in Sarajevo", pillar: Tiny Mistakes, format: F1, angle: "1914: the driver's wrong turn put Franz Ferdinand in front of Princip"}
+  - {title: "The Great Emu War", pillar: Strange but True, format: F3, angle: "Australia, 1932: machine guns vs emus"}
+  - {title: "The Submarine Officer Who Said No", pillar: Close Calls, format: F2, angle: "Vasili Arkhipov aboard B-59, 1962"}
+  - {title: "The Dancing Plague of 1518", pillar: Strange but True, format: F3, angle: "Strasbourg's mysterious dancing epidemic"}
+  - {title: "Boston's Great Molasses Flood", pillar: Strange but True, format: F3, angle: "1919 tank failure; told non-graphically"}
+  - {title: "A Moldy Dish Changed Medicine", pillar: Tiny Mistakes, format: F1, angle: "Fleming's 1928 return from holiday and penicillin"}
+  - {title: "The Word That Opened the Berlin Wall", pillar: Tiny Mistakes, format: F1, angle: "Schabowski's 'immediately' at the 1989 press conference"}
+  - {title: "Napoleon Wasn't Short", pillar: Myth Busting, format: F4, angle: "French vs English inches and propaganda"}
+  - {title: "Close Calls of the Cold War", pillar: Close Calls, format: F5, angle: "Long-form compiling Petrov, Arkhipov and others"}
+
+narration:
+  voice: "Contracted human narrator (recommended in D-03); warm documentary storyteller"
+  pace_wpm: "150-160"
+  direction:
+    - Open on the moment, present tense
+    - Dates and names said clearly once, then on screen
+    - Distinguish legend from evidence aloud ("the story goes... but records show...")
+editing:
+  rules:
+    - Frame 1 = archival image or illustration of the critical moment
+    - Shot length 2.5-3.5 s; parallax for every still
+    - Red seal stamp marks the turning point (brand device)
+    - Source caption at end ("Sources in description")
+retention:
+  - In medias res + rewind structure creates an open loop
+  - "'What if' beat near the end invites comments"
+cta:
+  shorts: "'Turning Point #N' series + related-video link to era long-form"
+  longform: "End screen to next era; pinned comment asks for next topic"
+growth:
+  - "'On this day' anniversary calendar (each date reused yearly)"
+  - "Era playlists (Cold War, Medieval, Ancient)"
+  - "Comment-driven 'you asked' episodes"
+policy_guardrails:
+  - "War and disaster shown non-graphically, in educational context"
+  - "No realistic fake 'historical photos' generated by AI"
+  - "Every claim sourced; legend vs fact distinguished"
+cadence:
+  launch: "1 Short/day; 1 long-form every 2 weeks from week 3"
+  grow: "2 Shorts/day; 1 long-form/week"
+  scale: "2-3 Shorts/day; 1-2 long-form/week"

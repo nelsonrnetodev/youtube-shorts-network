@@ -1,0 +1,152 @@
+id: ch01-space
+codename: space
+working_name: null            # defined in Phase 3 (branding)
+handle: null                  # defined in Phase 3
+status: strategy-approved
+wave: 2
+role: revenue+reach
+
+niche: Space & astronomy
+subniche: Cosmic scale and real missions, explained in sizes you can feel
+audience:
+  primary: Curious adults 18-44 who enjoy science but never studied it formally
+  geo: [US, UK, CA, AU, IE, NZ]
+  psychographics:
+    - Loves "wow" moments they can repeat to friends
+    - Watches documentaries at night; follows NASA/ESA headlines loosely
+    - Distrusts hype and clickbait about "the end of the world"
+value_proposition: "Understand the universe in sizes you can feel — in under a minute."
+positioning: >
+  The calm, accurate counterpoint to sensational AI space channels: every Short
+  translates one cosmic number into an everyday comparison, built on real NASA/ESA imagery
+  and on-screen scale rulers.
+personality: [awe-struck, precise, calm, quietly funny]
+tone: "A late-night planetarium guide: unhurried, wonder-first, never alarmist."
+differentiator: >
+  "Scale Shock" device — a persistent on-screen ruler that converts every distance, size or
+  time into a familiar object (basketball, city, human lifetime). Real public-domain mission
+  imagery with a proprietary cinematic grade; zero doomsday titles.
+viral_potential:
+  score: 4
+  why: "Awe + social-currency facts; proven appetite (AstroKobi ~3.2M, What If ~9M per trackers)."
+monetization_potential:
+  score: 4
+  streams:
+    - Long-form ad revenue (Education & Science is the top median long-form RPM in AIR's 300-channel set)
+    - YouTube Shopping: telescopes, binoculars, star maps, books (from 500 subs)
+    - Brand deals: education platforms, astronomy apps
+competitors:
+  - {name: What If, handle: "@whatifscienceshow", verified: false}
+  - {name: AstroKobi, handle: "@astrokobi", verified: false}
+  - {name: Kurzgesagt, handle: "@kurzgesagt", verified: false}
+  - {name: Astrum, handle: null, verified: false}
+references_format:
+  - "What If: second-person hypotheticals feeding a long-form library"
+  - "Kurzgesagt: unmistakable visual identity applied to every frame"
+
+aesthetic:
+  style: Cinematic / Dark sci-fi
+  palette:
+    - {name: Void, hex: "#05070D", role: background}
+    - {name: Deep Navy, hex: "#0E1A2B", role: secondary background}
+    - {name: Signal Cyan, hex: "#3DE0FF", role: rulers, highlights, captions accent}
+    - {name: Star White, hex: "#F2F5F7", role: text}
+    - {name: Sun Amber, hex: "#FFB347", role: single warm accent for reveals}
+  typography:
+    display: "Space Grotesk (Google Fonts, OFL) — wide, technical"
+    text: "Inter (Google Fonts, OFL)"
+  imagery: "NASA/ESA public-domain images (credited, no logos) + own 3D planets; deep blacks, subtle bloom"
+  motion: "Slow continuous push-ins and pull-outs; scale jumps as smooth zooms, never jump cuts"
+  thumbnail: "One celestial object, one comparison object, 2-4 word overlay, cyan ruler line"
+sonic:
+  music: "Ambient synth pads, slow evolving drones (YouTube Audio Library: Ambient / Cinematic)"
+  sfx: "Low sub-bass swell on each scale jump; soft digital ticks for the ruler"
+  signature: "2-second rising tone + ruler tick (commissioned, Phase 3)"
+
+pillars:
+  - {name: Scale Shock, description: "Sizes, distances and times translated into everyday objects"}
+  - {name: Hostile Worlds, description: "What it would actually be like to stand on other planets and moons"}
+  - {name: Mission Minute, description: "Real missions and images explained, using public-domain imagery"}
+  - {name: Deep Time, description: "Star lifecycles, the age of light, cosmic history"}
+  - {name: Space Myths, description: "Popular misconceptions corrected with physics"}
+
+formats:
+  - id: F1
+    name: Scale Shock
+    type: short
+    duration: "30-45s"
+    structure: [Familiar object on screen, First scale jump, "Re-hook: 'but that's nothing'", Final jump payoff, Loop line back to the object]
+  - id: F2
+    name: You Are Here (POV)
+    type: short
+    duration: "45-60s"
+    structure: [Second-person landing on a world, First sensation (gravity/temperature), Escalating danger, Physics explanation, Survival verdict]
+  - id: F3
+    name: Mission Minute
+    type: short
+    duration: "45-60s"
+    structure: [The most striking real image, What we are looking at, How it was captured, Why it matters, One-line takeaway]
+  - id: F4
+    name: Myth vs Physics
+    type: short
+    duration: "25-35s"
+    structure: [State the myth, Visual contradiction, The real physics, Payoff fact]
+  - id: F5
+    name: Grand Tour
+    type: long
+    duration: "10-14 min"
+    structure: [Cold open with the biggest scale reveal, Chaptered journey (5-7 stops), Recurring ruler device, Synthesis, Next-tour teaser]
+
+hooks:
+  - {id: H1, pattern: Impossible scale, example: "If the Sun were this basketball, Earth would be... this."}
+  - {id: H2, pattern: POV, example: "You just landed on Venus. The toughest probe we ever sent there lasted about two hours."}
+  - {id: H3, pattern: Contradiction, example: "A day on Venus is longer than its year. Here's how."}
+  - {id: H4, pattern: Light-time, example: "The sunlight on your face right now left the Sun eight minutes ago."}
+  - {id: H5, pattern: Mystery object, example: "This isn't a painting. A spacecraft took it from a billion miles away."}
+
+ideas:
+  - {title: "If the Sun Were a Basketball", pillar: Scale Shock, format: F1, angle: "Earth = peppercorn ~26 m away; Neptune ~0.8 km; nearest star thousands of km"}
+  - {title: "A Day on Venus Is Longer Than Its Year", pillar: Hostile Worlds, format: F4, angle: "243-day rotation vs 225-day orbit, and it spins backwards"}
+  - {title: "Why There Are No Stars in Moon Landing Photos", pillar: Space Myths, format: F4, angle: "Camera exposure for a sunlit surface, not a conspiracy"}
+  - {title: "What Happens If You Try to Land on Jupiter", pillar: Hostile Worlds, format: F2, angle: "No surface: pressure and heat rise until you are crushed"}
+  - {title: "Voyager 1's Messages Take Almost a Day to Arrive", pillar: Mission Minute, format: F3, angle: "Light-time to the most distant human-made object"}
+  - {title: "A Teaspoon of Neutron Star", pillar: Scale Shock, format: F1, angle: "Billions of tonnes per teaspoon (estimates vary with density) — on the order of all 8 billion humans combined"}
+  - {title: "Olympus Mons Would Swallow Everest", pillar: Scale Shock, format: F1, angle: "~22 km tall (about 2.5x Everest) and ~600 km across — roughly the size of Arizona"}
+  - {title: "The Sunlight You See Is 8 Minutes Old", pillar: Deep Time, format: F1, angle: "Then the light from other stars: years, centuries, millennia"}
+  - {title: "The August 2, 2027 Eclipse, Explained", pillar: Mission Minute, format: F3, angle: "One of the longest total eclipses of the century; where and why"}
+  - {title: "A Grand Tour of the Solar System at True Scale", pillar: Scale Shock, format: F5, angle: "Long-form anchor compiling F1 Shorts"}
+
+narration:
+  voice: "Premium licensed synthetic voice OR contracted narrator; mid-low register, consistent across all videos"
+  pace_wpm: "145-160"
+  direction:
+    - Pause half a beat before every scale reveal
+    - Numbers spoken as comparisons first, exact figures second
+    - No hype vocabulary ("insane", "terrifying", "end of the world")
+editing:
+  rules:
+    - Frame 1 is the payoff image or the comparison object; no logo intro
+    - Average shot 3-4 s (slower than network norm; motion carries attention)
+    - Persistent cyan scale ruler as the brand device
+    - Captions bottom-third, short phrases, star-white with cyan keyword
+    - "Credit 'Image: NASA' on screen when NASA imagery is used; never show NASA logos"
+retention:
+  - Ruler counter climbs during the video (visible progress)
+  - Re-hook at ~50% ("but that's nothing compared to...")
+  - Final reveal at 80-90%; last line loops to the opening image
+cta:
+  shorts: "Series CTA only ('Scale Shock #12 — next: the nearest star'), plus related-video link to the Grand Tour"
+  longform: "Mid-roll verbal pointer to the next tour; end screen to the playlist; no begging for likes"
+growth:
+  - "Event calendar: Aug 2 2027 total solar eclipse, Perseids (Aug), Geminids (Dec), launches and mission milestones"
+  - "48-hour explainer rule for major NASA/ESA releases (original analysis, never reading the press release)"
+  - "Numbered Shorts series (Scale Shock #1..#100) to drive binge and subscription"
+  - "Every 6-8 Shorts of a theme become one Grand Tour long-form"
+policy_guardrails:
+  - "Realistic AI renders of real missions/places -> containsSyntheticMedia = true"
+  - "No doomsday or fake-event framing (asteroid 'will hit', etc.)"
+  - "NASA content: factual use, credit, no logos, no implied endorsement"
+cadence:
+  launch: "1 Short/day; 1 long-form every 2 weeks from week 3"
+  grow: "2 Shorts/day; 1 long-form/week"
+  scale: "3 Shorts/day; 2 long-form/week"

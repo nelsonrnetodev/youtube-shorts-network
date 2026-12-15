@@ -1,0 +1,145 @@
+id: ch10-psychology
+codename: psychology
+working_name: null
+handle: null
+status: strategy-approved
+wave: 2
+role: reach
+
+niche: Psychology & behavior
+subniche: Real experiments that explain why humans act the way they do
+audience:
+  primary: Curious adults 18-40, psychology students, self-improvement readers
+  geo: [US, UK, CA, AU, IE, IN, PH]
+  psychographics:
+    - Loves 'so that's why I do that' moments
+    - Tired of pop-psych listicles without sources
+    - Shares relatable insights with friends and partners
+value_proposition: "One real experiment, explained in a minute — and what it says about you."
+positioning: >
+  The evidence-first psychology channel: every video recreates one published study in
+  animation (method, result, caveats), names the paper on screen, and avoids diagnosis or advice.
+personality: [warm, curious, honest, gently funny]
+tone: "A favorite psychology professor: kind, clear, and upfront about what science doesn't know."
+differentiator: >
+  "The Experiment" format with a recurring cast of three original cartoon 'participants' who
+  are placed in a different study each time (different setup, different outcome), plus a
+  'Did it replicate?' badge on every video.
+viral_potential:
+  score: 4
+  why: "Relatability drives sharing; category leader Psych2Go (~13M) shows demand but slowing growth."
+monetization_potential:
+  score: 4
+  streams:
+    - "Long-form ads (education)"
+    - "Brand deals: learning platforms, productivity and wellbeing apps (non-medical claims only)"
+    - "Affiliate: popular psychology books"
+competitors:
+  - {name: Psych2Go, handle: "@psych2go", verified: false}
+  - {name: Sprouts, handle: null, verified: false}
+  - {name: The School of Life, handle: null, verified: false}
+references_format:
+  - "Psych2Go: simple animated characters, relatable framing (we add rigor and sources)"
+
+aesthetic:
+  style: Cartoon / Animated pastel
+  palette:
+    - {name: Blush, hex: "#FFD6E0", role: warm backgrounds}
+    - {name: Sky, hex: "#C1E1FF", role: cool backgrounds}
+    - {name: Butter, hex: "#FFF1B5", role: highlights}
+    - {name: Mint, hex: "#B5EAD7", role: replicated badge}
+    - {name: Outline Ink, hex: "#2D2A32", role: lines and text}
+  typography:
+    display: "Baloo 2 (OFL)"
+    text: "Nunito (OFL)"
+  imagery: "Original flat 2D characters with thick outlines; lab-setting backgrounds"
+  motion: "Simple character animation, pop-in props, whiteboard-style diagrams"
+  thumbnail: "One cast character with an exaggerated expression + the study's key prop + 2-3 words"
+sonic:
+  music: "Soft ukulele/indie-folk or light lo-fi (licensed)"
+  sfx: "Pops, pencil scribbles, gentle 'ding' on results"
+  signature: "Clipboard click + two-note chime"
+
+pillars:
+  - {name: Classic Experiments, description: "Landmark studies and what they really showed"}
+  - {name: Brain Bugs, description: "Cognitive biases in everyday decisions"}
+  - {name: Social Behavior, description: "Conformity, cooperation, persuasion"}
+  - {name: Memory & Perception, description: "Illusions, attention, false memories"}
+  - {name: "Did It Replicate?", description: "Famous findings that didn't hold up"}
+
+formats:
+  - id: F1
+    name: The Experiment
+    type: short
+    duration: "45-60s"
+    structure: [Relatable situation, The study setup (year + researchers), What participants did, The result, Caveat + what it means]
+  - id: F2
+    name: Brain Bug
+    type: short
+    duration: "30-40s"
+    structure: [Everyday mistake, Name of the bias, Mini-demo on the viewer, Payoff]
+  - id: F3
+    name: "Did It Replicate?"
+    type: short
+    duration: "40-55s"
+    structure: [Famous claim, Original study, Replication attempt, Badge verdict]
+  - id: F4
+    name: Try This On Yourself
+    type: short
+    duration: "25-35s"
+    structure: [Interactive prompt, Viewer reacts, Reveal, Explanation]
+  - id: F5
+    name: The Psychology of [Situation]
+    type: long
+    duration: "10-14 min"
+    structure: [Cold open scenario, 5-6 studies linked to it, What evidence agrees on, Open questions]
+
+hooks:
+  - {id: H1, pattern: Conformity test, example: "Only one of these lines matches. So why did most people pick a wrong one at least once?"}
+  - {id: H2, pattern: Interactive, example: "Count how many times the players in white pass the ball. Ready?"}
+  - {id: H3, pattern: Myth, example: "You don't use only ten percent of your brain. Here's where that myth came from."}
+  - {id: H4, pattern: Replication, example: "The marshmallow test made a famous promise about kids. Then scientists tried it again."}
+  - {id: H5, pattern: Everyday bias, example: "A random number can change how much you'd pay for something. Scientists proved it with a spinning wheel."}
+
+ideas:
+  - {title: "Why People Gave the Wrong Answer on Purpose", pillar: Social Behavior, format: F1, angle: "Asch conformity experiments (1950s)"}
+  - {title: "The Smoke-Filled Room", pillar: Social Behavior, format: F1, angle: "Latané & Darley (1968): groups react slower"}
+  - {title: "The Marshmallow Test, Revisited", pillar: "Did It Replicate?", format: F3, angle: "Original Stanford studies vs 2018 replication with controls"}
+  - {title: "The Invisible Gorilla", pillar: Memory & Perception, format: F4, angle: "Simons & Chabris (1999) inattentional blindness"}
+  - {title: "What's Wrong With the Stanford Prison Experiment", pillar: "Did It Replicate?", format: F3, angle: "Methodological critiques"}
+  - {title: "The 10% Brain Myth", pillar: Brain Bugs, format: F2, angle: "Where it came from; imaging shows the whole brain is used"}
+  - {title: "Anchoring: The Spinning Wheel Study", pillar: Brain Bugs, format: F2, angle: "Tversky & Kahneman (1974)"}
+  - {title: "What Dunning-Kruger Actually Found", pillar: "Did It Replicate?", format: F3, angle: "1999 paper vs the internet meme"}
+  - {title: "Why You Like Things You've Seen Before", pillar: Brain Bugs, format: F2, angle: "Mere-exposure effect (Zajonc, 1968)"}
+  - {title: "How False Memories Are Made", pillar: Memory & Perception, format: F5, angle: "Long-form: Loftus's research and memory reconstruction"}
+
+narration:
+  voice: "Contracted human narrator (recommended in D-03); warm, curious"
+  pace_wpm: "150-160"
+  direction:
+    - Name the researchers and year once
+    - Always say what the study did NOT show
+    - No diagnostic language ("signs you have...", "you are a narcissist if...")
+editing:
+  rules:
+    - Frame 1 = a cast character mid-dilemma
+    - Shot length 2-3 s; props pop in on beats
+    - Paper citation card on screen (authors, year)
+    - "'Did it replicate?' badge in every video (mint = yes, butter = mixed, blush = no)"
+retention:
+  - Interactive prompts make the viewer a participant
+  - Result withheld until ~65%; caveat as final twist
+cta:
+  shorts: "'Which experiment next?' prompt + related-video link to the situation long-form"
+  longform: "Posts tab polls and mini-quizzes"
+growth:
+  - "Back-to-school and New Year 'habits' tentpoles (science only, no advice)"
+  - "Recurring cast becomes recognizable brand IP"
+policy_guardrails:
+  - "Mental health is a sensitive topic: no synthetic 'therapist/expert' persona (AI Personas policy)"
+  - "No diagnosis, treatment or advice; add crisis-resource info panel if a topic touches self-harm"
+  - "Every study cited; replication status stated"
+cadence:
+  launch: "1 Short/day; 1 long-form every 2 weeks from week 4"
+  grow: "2 Shorts/day; 1 long-form/week"
+  scale: "2-3 Shorts/day; 1-2 long-form/week"

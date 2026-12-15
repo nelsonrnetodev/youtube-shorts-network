@@ -1,0 +1,147 @@
+id: ch02-engineering
+codename: engineering
+working_name: null
+handle: null
+status: strategy-approved
+wave: 2
+role: revenue
+
+niche: Engineering & technology
+subniche: How everyday objects and machines work inside — 3D cutaways
+audience:
+  primary: Curious makers, students and tech-minded adults 16-44 (male-skewed, not exclusively)
+  geo: [US, UK, CA, AU, DE, NL, Nordics]
+  psychographics:
+    - Takes things apart as a kid; loves "aha" mechanisms
+    - Searches "how does X work" on YouTube
+    - Values precision and dislikes oversimplification
+value_proposition: "See inside the things you use every day — one object, 45 seconds, total clarity."
+positioning: >
+  A high-cadence Shorts counterpart to slow, long-form 3D explainer channels: one object per
+  Short, always shown in three exploding layers, with a long-form library that answers the
+  evergreen "how does it work" search demand.
+personality: [precise, playful, generous, nerdy-cool]
+tone: "The smart friend at the workbench: confident, clear, delighted by clever mechanisms."
+differentiator: >
+  "Cutaway in 45s" — every object is sliced into exactly three layers (shell, mechanism,
+  the one clever trick). Consistent blueprint-to-render transition as the brand signature.
+viral_potential:
+  score: 4
+  why: "Everyday-object curiosity is universal; evergreen search demand for long-form."
+monetization_potential:
+  score: 5
+  streams:
+    - Long-form ads (tech/education audiences)
+    - "YouTube Shopping: tools, kits, gadgets featured in videos"
+    - "Brand deals: hardware, engineering education, maker platforms"
+competitors:
+  - {name: Jared Owen, handle: "@jaredowen", verified: false}
+  - {name: Animagraffs, handle: null, verified: false}
+  - {name: Lesics, handle: null, verified: false}
+  - {name: Real Engineering, handle: null, verified: false}
+references_format:
+  - "Jared Owen: evergreen 3D 'how it works' topics (long-form heavy, low cadence = our opening)"
+
+aesthetic:
+  style: 3D Digital / Technical blueprint
+  palette:
+    - {name: Blueprint Ink, hex: "#0B2545", role: background}
+    - {name: Drafting Blue, hex: "#13315C", role: grid and panels}
+    - {name: Line White, hex: "#EEF4ED", role: linework and text}
+    - {name: Safety Amber, hex: "#F9A620", role: the 'clever trick' highlight}
+    - {name: Steel, hex: "#8DA9C4", role: secondary parts}
+  typography:
+    display: "IBM Plex Sans Condensed (OFL)"
+    text: "IBM Plex Mono for labels (OFL)"
+  imagery: "Own 3D models (Blender) + licensed model library; blueprint linework that 'solidifies' into render"
+  motion: "Exploded views, x-ray wipes, slow orbit cameras; labels draw on with leader lines"
+  thumbnail: "Object split in half on blueprint background, amber circle on the clever part, 2-3 words"
+sonic:
+  music: "Minimal electronic with clockwork percussion"
+  sfx: "Mechanical foley (clicks, latches, gears) recorded or licensed"
+  signature: "Ratchet click + soft synth chord on the blueprint-to-render transition"
+
+pillars:
+  - {name: Everyday Objects, description: "Locks, zippers, toilets, pens — the hidden mechanism"}
+  - {name: Machines, description: "Engines, turbines, pumps, motors"}
+  - {name: Infrastructure, description: "Elevators, bridges, dams, power grids"}
+  - {name: Mechanical Genius, description: "Clever historic mechanisms still in use"}
+  - {name: Why It Failed, description: "Engineering failures and the lessons that changed design"}
+
+formats:
+  - id: F1
+    name: Cutaway in 45s
+    type: short
+    duration: "35-50s"
+    structure: [Whole object + provocative question, Layer 1 shell, Layer 2 mechanism in motion, Layer 3 the clever trick (amber), Reassemble + loop]
+  - id: F2
+    name: The One Part
+    type: short
+    duration: "25-35s"
+    structure: [Zoom on a tiny part, What happens without it, How it works, Payoff]
+  - id: F3
+    name: Why Is It Shaped Like That?
+    type: short
+    duration: "30-40s"
+    structure: [Odd shape shown, Wrong guesses, Physics reason, Real-world proof]
+  - id: F4
+    name: Failure File
+    type: short
+    duration: "45-60s"
+    structure: [The failure moment (non-graphic), The hidden cause, The fix engineers adopted, Where you see it today]
+  - id: F5
+    name: The Machine Library
+    type: long
+    duration: "8-14 min"
+    structure: [Cold open on the most surprising mechanism, 5-8 objects of one family, Shared principle revealed, Recap diagram]
+
+hooks:
+  - {id: H1, pattern: Everyday mystery, example: "You use this twenty times a day and have no idea what's inside."}
+  - {id: H2, pattern: Cut in half, example: "Cut a padlock in half and you'll find a row of tiny springs doing all the work."}
+  - {id: H3, pattern: The one part, example: "This tiny part is the only reason your car can turn a corner."}
+  - {id: H4, pattern: Shape question, example: "Airplane windows are round. It's not for looks — it's because of a disaster."}
+  - {id: H5, pattern: Engineering puzzle, example: "How do you flush a toilet without a single pump? Physics."}
+
+ideas:
+  - {title: "How a Pin Tumbler Lock Works", pillar: Everyday Objects, format: F1, angle: "Spring-loaded pin stacks and the shear line"}
+  - {title: "How a Zipper Actually Works", pillar: Everyday Objects, format: F1, angle: "The slider's Y-channel interlocks hooks"}
+  - {title: "Inside a Mechanical Watch: the Escapement", pillar: Mechanical Genius, format: F2, angle: "The tick that releases energy in tiny steps"}
+  - {title: "How a Toilet Flushes Without a Pump", pillar: Everyday Objects, format: F5, angle: "The siphon effect; part of a long-form 'Bathroom Machines'"}
+  - {title: "What Stops an Elevator If the Cable Snaps", pillar: Infrastructure, format: F2, angle: "Safety brakes and multiple cables; Otis's 1853 demonstration"}
+  - {title: "Inside a Jet Engine in 45 Seconds", pillar: Machines, format: F1, angle: "Suck, squeeze, bang, blow"}
+  - {title: "How Your Car's Wheels Turn at Different Speeds", pillar: Machines, format: F2, angle: "The differential gear"}
+  - {title: "How a Fridge Moves Heat Out of the Box", pillar: Everyday Objects, format: F1, angle: "Refrigeration cycle: compression and evaporation"}
+  - {title: "Why Airplane Windows Are Round", pillar: Why It Failed, format: F3, angle: "Stress concentration at square corners; de Havilland Comet lessons"}
+  - {title: "How a Microwave Heats Your Food", pillar: Everyday Objects, format: F1, angle: "Magnetron, standing waves, why the plate spins"}
+
+narration:
+  voice: "Premium licensed synthetic voice with consistent character, or contracted narrator"
+  pace_wpm: "160-170"
+  direction:
+    - Name each layer explicitly ("Layer one... layer two...")
+    - Emphasize the clever trick word with a micro-pause
+    - Use concrete verbs (push, catch, release) over jargon
+editing:
+  rules:
+    - Frame 1 shows the object already split or glowing in x-ray
+    - Shot length 2-3 s; continuous camera orbit through layer transitions
+    - Labels with leader lines, max 3 words each
+    - Amber only for the key mechanism (visual consistency = brand)
+retention:
+  - Visible "Layer 1/3" progress tags
+  - Clever-trick reveal held for layer 3 (~75%)
+  - Reassembly animation loops into the opening shot
+cta:
+  shorts: "'Next cutaway: [object]' text + related-video link to the matching Machine Library episode"
+  longform: "Chapters for every object; end screen to the next family"
+growth:
+  - "Long-form SEO on evergreen 'how does X work' queries"
+  - "Viewer-request series from comments ('You asked: how does X work?')"
+  - "Reusable 3D asset library to cut cost per video over time"
+policy_guardrails:
+  - "Failures shown non-graphically; no injury footage"
+  - "Brand names only descriptively; no logos implying sponsorship unless declared (paidProductPlacement)"
+cadence:
+  launch: "1 Short/day; 1 long-form every 2 weeks from week 4 (3D pipeline ramp)"
+  grow: "2 Shorts/day; 1 long-form/week"
+  scale: "2-3 Shorts/day; 1-2 long-form/week"

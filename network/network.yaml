@@ -1,0 +1,84 @@
+# Network-level operating config (machine-readable; read by Phase 4 scheduler and analytics).
+# Values marked `hypothesis: true` must be replaced by observed data after 28 days.
+
+timezone: America/New_York
+language: en
+
+launch:
+  # Proposed dates (D-04 default: two waves). Depend on Phases 3-5 finishing on time.
+  wave_1: {date: "2027-02-01", channels: [ch03-business, ch05-history, ch07-maps, ch08-words, ch09-horror], pipeline: "2D illustration / motion graphics"}
+  wave_2: {date: "2027-03-01", channels: [ch01-space, ch02-engineering, ch04-futuretech, ch06-food, ch10-psychology], pipeline: "3D / character animation"}
+  pre_launch_buffer: {shorts: 14, longform: 2}   # banked, QA-approved videos per channel before day 1
+
+# Daily Short slot per channel (ET). Staggered to spread QA/publishing load.
+publish_slots:
+  hypothesis: true
+  ch03-business:    {short: "07:30", longform_day: Tue, longform_time: "08:00"}
+  ch05-history:     {short: "11:00", longform_day: Sat, longform_time: "11:00"}
+  ch07-maps:        {short: "13:00", longform_day: Thu, longform_time: "13:00"}
+  ch08-words:       {short: "09:30", longform_day: Mon, longform_time: "09:30"}
+  ch09-horror:      {short: "21:00", longform_day: Fri, longform_time: "21:00"}
+  ch01-space:       {short: "20:00", longform_day: Sun, longform_time: "19:00"}
+  ch02-engineering: {short: "16:00", longform_day: Wed, longform_time: "16:00"}
+  ch04-futuretech:  {short: "12:00", longform_day: Tue, longform_time: "12:00"}
+  ch06-food:        {short: "17:30", longform_day: Sun, longform_time: "11:00"}
+  ch10-psychology:  {short: "19:00", longform_day: Thu, longform_time: "19:00"}
+  second_short_offset_hours: 6   # when a channel moves to 2 Shorts/day
+
+cadence_tiers:
+  test:  {shorts_per_day: 1, longform_per_week: 0.5}
+  grow:  {shorts_per_day: 2, longform_per_week: 1}
+  scale: {shorts_per_day: 3, longform_per_week: 2}
+
+# Promotion between tiers is evaluated every 30 days against the NETWORK median
+# (relative gates — there is no reliable public benchmark per niche).
+tier_gates:
+  promote_to_grow:
+    all_of:
+      - "subs_per_1k_engaged_views >= network_median"
+      - "viewed_vs_swiped_pct >= network_median"
+      - "policy_incidents_30d == 0"
+  promote_to_scale:
+    all_of:
+      - "subs_per_1k_engaged_views in top 3 of network"
+      - "longform_avg_view_pct >= 35"
+      - "projected_watch_hours_365d >= 4000"
+  reformulate:
+    any_of:
+      - "subs_per_1k_engaged_views in bottom quartile for 2 consecutive reviews"
+      - "viewed_vs_swiped_pct in bottom quartile for 2 consecutive reviews"
+  replace_with_reserve:
+    rule: "day-90 review; max 2 channels; reserves: mysteries, body3d, planet, aviation, retrotech"
+
+hook_testing:
+  rotation: "each channel cycles its 5 hook templates (H1..H5) round-robin"
+  min_samples_per_hook: 8          # Shorts per template before comparing
+  primary_metric: viewed_vs_swiped_pct
+  secondary_metric: average_view_pct
+  decision: "drop the worst template after 40 Shorts; replace with a new variant"
+
+kpis:
+  north_star: "projected revenue per production hour"
+  shorts: [engaged_views, viewed_vs_swiped_pct, average_view_pct, subs_per_1k_engaged_views, shares_per_1k]
+  longform: [watch_hours, average_view_duration, average_view_pct, ctr, subs_gained]
+  funnel: [shorts_content_links_views, longform_views_from_shorts_pct]
+  monetization_milestones:
+    - {name: expanded_ypp, rule: "500 subs + 3,000 qualified watch hours (365d) or 3M qualified Shorts views (90d)"}
+    - {name: ypp_2027, rule: "1,000 subs + 8,000 qualified watch hours (365d) or 20M qualified Shorts views (90d)"}
+    - {name: shorts_pool, rule: "10M qualified Shorts views over the last 90 days (monthly)"}
+
+seasonal_calendar_2027:
+  - {date: "2027-01-15", channel: ch05-history, hook: "Great Molasses Flood anniversary (1919)"}
+  - {date: "2027-02-14", channel: ch08-words, hook: "Love/romance word origins week"}
+  - {date: "2027-06-28", channel: ch05-history, hook: "Sarajevo, 1914"}
+  - {date: "2027-08-02", channel: ch01-space, hook: "Total solar eclipse (long totality across N. Africa / Middle East)"}
+  - {date: "2027-08-12", channel: ch01-space, hook: "Perseids peak window"}
+  - {date: "2027-09-01", channel: ch10-psychology, hook: "Back-to-school: memory and attention studies"}
+  - {date: "2027-09-26", channel: ch05-history, hook: "Petrov incident anniversary (1983)"}
+  - {date: "2027-10-01", channel: ch09-horror, hook: "Halloween month: Season 2 premiere + daily tales"}
+  - {date: "2027-10-27", channel: ch05-history, hook: "Arkhipov / B-59 (1962)"}
+  - {date: "2027-11-09", channel: ch05-history, hook: "Berlin Wall opening (1989)"}
+  - {date: "2027-11-25", channel: ch06-food, hook: "Thanksgiving food science week"}
+  - {date: "2027-12-05", channel: ch09-horror, hook: "Krampus Night folklore retold"}
+  - {date: "2027-12-13", channel: ch01-space, hook: "Geminids peak window"}
+  - {date: "2028-01-06", channel: ch04-futuretech, hook: "CES week Readiness Report (confirm dates)"}

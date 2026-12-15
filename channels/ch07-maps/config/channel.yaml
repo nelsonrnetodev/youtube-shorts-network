@@ -1,0 +1,143 @@
+id: ch07-maps
+codename: maps
+working_name: null
+handle: null
+status: strategy-approved
+wave: 1
+role: hybrid
+
+niche: Geography & maps
+subniche: One map, one surprising data reveal
+audience:
+  primary: Geography and travel enthusiasts, students, trivia fans 16-44
+  geo: [US, UK, CA, AU, IN (English), Nordics, NL]
+  psychographics:
+    - Loves maps, flags, trivia and 'did you know' facts
+    - Curious about their own country's place in the world
+    - Debates in the comments
+value_proposition: "The world makes more sense in one map — and one number."
+positioning: >
+  A clean, data-driven map channel: every video reveals one surprising pattern from open
+  data, animated in a minimalist modern cartography style, with neutral, sourced framing.
+personality: [clear, curious, neutral, slightly cheeky]
+tone: "A friendly cartographer who loves a good 'wait, really?' moment."
+differentiator: >
+  "Map + Reveal" — a minimal map builds up, then one highlight color reveals the surprising
+  fact with its data source on screen. Neutral language on disputed areas.
+viral_potential:
+  score: 4
+  why: "Small map channels show high views per subscriber (Geo Map Animations ~26.6k subs / 12.2M views per tracker)."
+monetization_potential:
+  score: 4
+  streams:
+    - "Long-form ads (education)"
+    - "Affiliate: atlases, globes, travel gear (Shopping)"
+    - "Brand deals: travel, language learning, education platforms"
+competitors:
+  - {name: RealLifeLore, handle: null, verified: false}
+  - {name: JackSucksAtGeography, handle: null, verified: false}
+  - {name: Geo Map Animations, handle: null, verified: false}
+  - {name: MrSpherical, handle: null, verified: false}
+references_format:
+  - "Map-animation Shorts: zoom-in 'did you know' structure"
+
+aesthetic:
+  style: Minimalist / Modern cartography
+  palette:
+    - {name: Paper, hex: "#F4F1EA", role: land/background}
+    - {name: Atlas Navy, hex: "#1D3557", role: borders, text}
+    - {name: Reveal Red, hex: "#E63946", role: the single highlight}
+    - {name: Sea Glass, hex: "#A8DADC", role: water}
+    - {name: Harbor Blue, hex: "#457B9D", role: secondary data}
+  typography:
+    display: "Archivo (OFL) — geometric, bold"
+    text: "Inter Tight (OFL)"
+  imagery: "Programmatic maps from open data (Natural Earth public domain; OSM with attribution)"
+  motion: "Smooth zooms, highlight fills, counting labels; flat, no 3D globe clichés"
+  thumbnail: "Single country/region in red on paper map, one number, 2-3 words"
+sonic:
+  music: "Light electronic / lo-fi with forward pulse"
+  sfx: "Paper rustle on zoom, soft 'pin drop' on reveal"
+  signature: "Pin-drop + two-tone chime"
+
+pillars:
+  - {name: Weird Borders, description: "Enclaves, exclaves, strange lines"}
+  - {name: Where People Live, description: "Population and density reveals"}
+  - {name: Geography Explains, description: "Why cities, countries and roads are where they are"}
+  - {name: True Size, description: "Map projection myths and real sizes"}
+  - {name: Hidden Networks, description: "Cables, rails, shipping lanes, pipelines"}
+
+formats:
+  - id: F1
+    name: Map + Reveal
+    type: short
+    duration: "30-45s"
+    structure: [Familiar map + question, Build-up, Red reveal with number, Why it happens, Source + loop]
+  - id: F2
+    name: Border Weirdness
+    type: short
+    duration: "30-45s"
+    structure: [Zoom into strange border, How it happened, Daily-life consequence, Payoff]
+  - id: F3
+    name: True Size
+    type: short
+    duration: "25-35s"
+    structure: [Mercator map, Drag a country, Real size shock, Explanation]
+  - id: F4
+    name: Why Here?
+    type: short
+    duration: "35-50s"
+    structure: [Satellite-style map, The question, Terrain/climate/history reasons, Payoff]
+  - id: F5
+    name: The World in Maps
+    type: long
+    duration: "10-15 min"
+    structure: [Cold open with the most shocking map, 8-12 themed maps, Pattern synthesis, Viewer question]
+
+hooks:
+  - {id: H1, pattern: Border shock, example: "In this town, the border runs through people's living rooms."}
+  - {id: H2, pattern: True size, example: "Greenland looks as big as Africa. Africa is about fourteen times bigger."}
+  - {id: H3, pattern: Population circle, example: "More than half of all humans live inside this circle."}
+  - {id: H4, pattern: Why here, example: "Almost everyone in Egypt lives on this thin green line. Here's why."}
+  - {id: H5, pattern: Unclaimed, example: "There's land in Africa that no country wants."}
+
+ideas:
+  - {title: "The Town Where the Border Runs Through Houses", pillar: Weird Borders, format: F2, angle: "Baarle-Nassau / Baarle-Hertog"}
+  - {title: "Greenland vs Africa: The Real Size", pillar: True Size, format: F3, angle: "Mercator distortion; Africa ~14x Greenland"}
+  - {title: "Half the World Lives Inside This Circle", pillar: Where People Live, format: F1, angle: "The 'Valeriepieris circle' in Asia"}
+  - {title: "Why Most Canadians Live Near the US Border", pillar: Geography Explains, format: F4, angle: "Climate, farmland, history"}
+  - {title: "The US Town You Can Only Drive To Through Canada", pillar: Weird Borders, format: F2, angle: "Point Roberts, Washington"}
+  - {title: "The Hidden Cables That Carry the Internet", pillar: Hidden Networks, format: F1, angle: "Undersea cable map"}
+  - {title: "Egypt Lives on a Thin Green Line", pillar: Where People Live, format: F4, angle: "~95% of people on a small share of land along the Nile"}
+  - {title: "The Country With the Most Time Zones", pillar: Weird Borders, format: F1, angle: "France, thanks to overseas territories (12)"}
+  - {title: "Bir Tawil: The Land No Country Claims", pillar: Weird Borders, format: F2, angle: "Egypt-Sudan border quirk"}
+  - {title: "Why Chile Is So Long and Thin", pillar: Geography Explains, format: F5, angle: "Long-form 'Countries Shaped by Mountains'"}
+
+narration:
+  voice: "Premium licensed synthetic voice, clear and energetic"
+  pace_wpm: "160-170"
+  direction:
+    - State the number twice (spoken + on map)
+    - Neutral terms for disputed regions ("administered by", "claimed by")
+editing:
+  rules:
+    - Frame 1 = the map already zooming toward the anomaly
+    - Shot length 2-3 s; continuous camera on the map (no hard cuts when possible)
+    - One red highlight per video (brand rule)
+    - Data source label on screen
+retention:
+  - Number withheld until the red reveal (~60-70%)
+  - Ending invites viewers to name their own country's quirk (comments)
+cta:
+  shorts: "'Comment your country' prompt + related-video link to The World in Maps"
+  longform: "Community posts with map quizzes between uploads"
+growth:
+  - "Country-specific episodes to trigger national sharing"
+  - "Map quizzes in Posts tab (counts toward activity) between uploads"
+policy_guardrails:
+  - "Disputed borders: neutral wording and sources; avoid political advocacy"
+  - "OSM data requires attribution in description"
+cadence:
+  launch: "1 Short/day; 1 long-form every 2 weeks from week 3"
+  grow: "2 Shorts/day; 1 long-form/week"
+  scale: "3 Shorts/day; 1-2 long-form/week"

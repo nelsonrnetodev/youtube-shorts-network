@@ -1,0 +1,144 @@
+id: ch06-food
+codename: food
+working_name: null
+handle: null
+status: strategy-approved
+wave: 2
+role: hybrid
+
+niche: Food science
+subniche: The chemistry and physics inside everyday food, visualized
+audience:
+  primary: Home cooks and food lovers 18-44
+  geo: [US, UK, CA, AU, IE]
+  psychographics:
+    - Watches cooking content; wants to know WHY recipes work
+    - Loves kitchen 'hacks' that are actually true
+    - Shares fun facts at the dinner table
+value_proposition: "Why food does what it does — in one bite-sized, colorful minute."
+positioning: >
+  Not a recipe channel: a playful, accurate science channel where molecules are clay
+  characters and every kitchen myth gets tested by chemistry.
+personality: [playful, warm, nerdy, appetizing]
+tone: "Your favorite chemistry teacher who is also a great cook."
+differentiator: >
+  "Inside the Bite": original clay-style molecule characters act out the reaction in a
+  macro 3D kitchen. Strictly science, never diet or health advice.
+viral_potential:
+  score: 4
+  why: "Food is universal; myth-busting and 'why' questions drive shares (AIR: food benefits from Shorts+long mix)."
+monetization_potential:
+  score: 4
+  streams:
+    - "Long-form ads (food/lifestyle CPMs)"
+    - "YouTube Shopping: kitchen tools and gadgets featured"
+    - "Brand deals: kitchen appliances, cookware, grocery and meal kits"
+competitors:
+  - {name: Food Theory, handle: null, verified: false}
+  - {name: Adam Ragusea, handle: null, verified: false}
+  - {name: Ann Reardon / How To Cook That (debunking), handle: null, verified: false}
+references_format:
+  - "Food Theory: question-led analysis"
+  - "Debunking channels: test-the-hack format"
+
+aesthetic:
+  style: Colorful Pop / 3D clay
+  palette:
+    - {name: Tomato, hex: "#FF5A5F", role: primary}
+    - {name: Mustard, hex: "#FFC145", role: highlights}
+    - {name: Mint, hex: "#2EC4B6", role: secondary / 'cold' reactions}
+    - {name: Cream, hex: "#FFF8E7", role: background}
+    - {name: Grape, hex: "#3D2C8D", role: text and outlines}
+  typography:
+    display: "Fredoka (OFL) — rounded, friendly"
+    text: "Nunito (OFL)"
+  imagery: "Own 3D clay-style render (stylized, non-realistic); recurring molecule mascots"
+  motion: "Squash & stretch, bouncy easing, macro dolly into food"
+  thumbnail: "Food item cracked open with a cute molecule peeking out, 2-3 words"
+sonic:
+  music: "Light, bouncy pop/funk (licensed)"
+  sfx: "Sizzles, pops, crunches (foley), cartoon boings for molecules"
+  signature: "Crunch + bright marimba sting"
+
+pillars:
+  - {name: Kitchen Chemistry, description: "Browning, caramelization, emulsions, fermentation"}
+  - {name: Food Myths, description: "Kitchen beliefs tested by science"}
+  - {name: Why It's Shaped Like That, description: "Design and engineering of food and packaging"}
+  - {name: Taste & Senses, description: "Why spicy burns, mint cools, salt enhances"}
+  - {name: Food Physics, description: "Popping, bubbling, freezing, melting"}
+
+formats:
+  - id: F1
+    name: Inside the Bite
+    type: short
+    duration: "35-50s"
+    structure: [Food close-up + question, Zoom into molecules, Reaction acted by mascots, Real-world result, Loop to the bite]
+  - id: F2
+    name: Myth or Science?
+    type: short
+    duration: "30-40s"
+    structure: [The myth, Verdict tease, The chemistry, Verdict stamp]
+  - id: F3
+    name: Why Is It Shaped Like That?
+    type: short
+    duration: "30-40s"
+    structure: [Odd shape, Guesses, Engineering reason, Payoff]
+  - id: F4
+    name: Your Tongue Is Lying
+    type: short
+    duration: "30-45s"
+    structure: [Sensation, Receptor reveal, Why evolution did it, Fun takeaway]
+  - id: F5
+    name: The Science of [Dish]
+    type: long
+    duration: "8-12 min"
+    structure: [Cold open on the perfect result, 5-6 science steps of one dish, Common mistakes explained, Recap card]
+
+hooks:
+  - {id: H1, pattern: Contradiction, example: "Stale bread isn't dry. It's actually doing something much weirder."}
+  - {id: H2, pattern: Why question, example: "Why does cutting an onion make you cry? It's a chemical weapon."}
+  - {id: H3, pattern: Myth verdict, example: "Does salt make water boil faster? Let's ask the molecules."}
+  - {id: H4, pattern: Sensory trick, example: "Spicy food isn't hot. Your tongue is being tricked."}
+  - {id: H5, pattern: Shape question, example: "Pringles are this shape on purpose. It's math."}
+
+ideas:
+  - {title: "Why Onions Make You Cry", pillar: Taste & Senses, format: F1, angle: "Enzymes release syn-propanethial-S-oxide"}
+  - {title: "Why Popcorn Pops", pillar: Food Physics, format: F1, angle: "Water inside the kernel turns to steam and bursts the hull"}
+  - {title: "The Maillard Reaction, Explained", pillar: Kitchen Chemistry, format: F1, angle: "Why seared food tastes better than boiled"}
+  - {title: "Why Pringles Are Saddle-Shaped", pillar: Why It's Shaped Like That, format: F3, angle: "Hyperbolic paraboloid: stacking and strength"}
+  - {title: "Why Bread Goes Stale", pillar: Kitchen Chemistry, format: F2, angle: "Starch retrogradation, not just drying"}
+  - {title: "Why Spicy Food 'Burns'", pillar: Taste & Senses, format: F4, angle: "Capsaicin activates heat receptors (TRPV1)"}
+  - {title: "Why Honey Almost Never Spoils", pillar: Kitchen Chemistry, format: F1, angle: "Low water activity and acidity"}
+  - {title: "Does Salt Make Water Boil Faster?", pillar: Food Myths, format: F2, angle: "Effect is tiny; boiling point actually rises slightly"}
+  - {title: "Why Mint Feels Cold", pillar: Taste & Senses, format: F4, angle: "Menthol activates cold receptors (TRPM8)"}
+  - {title: "The Science of the Perfect Steak", pillar: Kitchen Chemistry, format: F5, angle: "Long-form compiling Maillard, resting, salt"}
+
+narration:
+  voice: "Premium licensed synthetic voice with a bright, friendly character"
+  pace_wpm: "165-175"
+  direction:
+    - Smile in the voice; playful verbs
+    - Name molecules once, then use the mascot nickname
+    - Never suggest health or diet outcomes
+editing:
+  rules:
+    - Frame 1 = macro of the food at its most dramatic moment (pop, sizzle, crack)
+    - Shot length 2-2.5 s; bouncy cuts
+    - Mascot molecules are recurring characters (series continuity, not same outcome)
+retention:
+  - Verdict stamp withheld until the end (myth format)
+  - Sound design peaks on every reaction
+cta:
+  shorts: "'Next bite: [food]' + related-video link to the dish long-form"
+  longform: "Pinned comment: 'Which food should we take apart next?'"
+growth:
+  - "Seasonal food calendar (Thanksgiving, holidays, summer BBQ)"
+  - "Viewer 'myth requests' series"
+policy_guardrails:
+  - "No nutrition/diet/health claims (sensitive-topic and advice risk)"
+  - "Stylized clay render = non-realistic; no disclosure needed unless realistic"
+  - "Brand names only descriptively"
+cadence:
+  launch: "1 Short/day; 1 long-form every 2 weeks from week 4 (3D pipeline ramp)"
+  grow: "2 Shorts/day; 1 long-form/week"
+  scale: "2-3 Shorts/day; 1-2 long-form/week"

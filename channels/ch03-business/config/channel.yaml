@@ -1,0 +1,147 @@
+id: ch03-business
+codename: business
+working_name: null
+handle: null
+status: strategy-approved
+wave: 1
+role: revenue
+
+niche: Business & brands
+subniche: The single decision that made or broke a company
+audience:
+  primary: Professionals, students and aspiring founders 22-45
+  geo: [US, UK, CA, AU, IE, Nordics, DE]
+  psychographics:
+    - Enjoys business podcasts and case studies
+    - Curious about the brands they use daily
+    - Allergic to 'get rich quick' content
+value_proposition: "The story behind one decision — what it cost, what it earned, and what it teaches."
+positioning: >
+  A premium, research-first business storyteller. No gurus, no advice, no hype: each video
+  isolates one real decision with sourced numbers, told like a short documentary.
+personality: [sharp, elegant, wry, rigorous]
+tone: "A seasoned business journalist telling a story at dinner: confident, witty, sourced."
+differentiator: >
+  "One Decision" format: decision -> consequence -> the number, with sources on screen
+  (annual reports, press archives). Luxury editorial look that stands out from loud,
+  meme-heavy business Shorts.
+viral_potential:
+  score: 3
+  why: "Brand stories travel (status reversals), but audience is narrower than pure entertainment."
+monetization_potential:
+  score: 5
+  streams:
+    - Long-form ads (business/finance-adjacent audiences)
+    - "Brand deals: B2B software, productivity tools, learning platforms"
+    - "Affiliate: business books, courses by third parties (declared)"
+competitors:
+  - {name: Company Man, handle: null, verified: false}
+  - {name: ModernMBA, handle: null, verified: false}
+  - {name: Wendover Productions, handle: null, verified: false}
+references_format:
+  - "Company Man: business-history explainers (long-form)"
+
+aesthetic:
+  style: Luxury / Premium editorial
+  palette:
+    - {name: Onyx, hex: "#0A0A0A", role: background}
+    - {name: Gilt, hex: "#C9A227", role: numbers, dividers, highlights}
+    - {name: Ivory, hex: "#F5F1E8", role: text and paper panels}
+    - {name: Bordeaux, hex: "#7A0F1E", role: losses / negative outcomes}
+    - {name: Graphite, hex: "#2B2B2B", role: secondary panels}
+  typography:
+    display: "Playfair Display (OFL) — high-contrast serif"
+    text: "Inter (OFL)"
+  imagery: "Own motion graphics, product silhouettes (no logos), archival-style document textures"
+  motion: "Slow, deliberate: numbers tick up, ledger lines draw, elegant fades"
+  thumbnail: "Product silhouette on onyx, one gold number, 2-4 words in serif"
+sonic:
+  music: "Minimal piano + strings or noir jazz (licensed)"
+  sfx: "Pen scratch, page turn, soft ticker"
+  signature: "Two-note piano motif + ledger 'tick'"
+
+pillars:
+  - {name: Near-Death Comebacks, description: "Companies that almost died and the decision that saved them"}
+  - {name: Fatal Decisions, description: "Choices that destroyed leaders"}
+  - {name: Price Psychology, description: "Why products cost what they cost"}
+  - {name: Origin Stories, description: "Unexpected beginnings of famous companies"}
+  - {name: Hidden Business Models, description: "How a company really makes money"}
+
+formats:
+  - id: F1
+    name: One Decision
+    type: short
+    duration: "45-60s"
+    structure: [The stakes (number + date), The decision, The consequence, The number that proves it, The lesson in one line]
+  - id: F2
+    name: Hidden Model
+    type: short
+    duration: "35-50s"
+    structure: [The product you think is the business, The real revenue source, How the mechanism works, Payoff]
+  - id: F3
+    name: Before They Were Famous
+    type: short
+    duration: "30-45s"
+    structure: [The famous brand today, The surprising origin, The pivot moment, Loop to today]
+  - id: F4
+    name: Price Tag
+    type: short
+    duration: "30-40s"
+    structure: [A price that seems irrational, The strategy behind it, The math, Payoff]
+  - id: F5
+    name: The Case File
+    type: long
+    duration: "10-16 min"
+    structure: [Cold open at the crisis, Context, 3-5 decision points, Outcome with sourced figures, What changed in the industry]
+
+hooks:
+  - {id: H1, pattern: Status reversal, example: "In 2000, Blockbuster could have bought Netflix for fifty million dollars."}
+  - {id: H2, pattern: Specific number, example: "This hot dog has cost $1.50 since 1985. That's the point."}
+  - {id: H3, pattern: Near death, example: "In 1997, Apple was about ninety days from running out of cash."}
+  - {id: H4, pattern: Wrong product, example: "You think this company sells printers. It doesn't."}
+  - {id: H5, pattern: Origin twist, example: "Before video games, Nintendo sold playing cards."}
+
+ideas:
+  - {title: "The $50 Million Netflix Deal Blockbuster Turned Down", pillar: Fatal Decisions, format: F1, angle: "2000 meeting; what Blockbuster misread"}
+  - {title: "How Apple Survived 1997", pillar: Near-Death Comebacks, format: F1, angle: "Jobs's return, product cuts, Microsoft's $150M investment"}
+  - {title: "Why Costco's Hot Dog Is Still $1.50", pillar: Price Psychology, format: F4, angle: "Loss leader and membership model"}
+  - {title: "Nintendo Started as a Playing Card Company", pillar: Origin Stories, format: F3, angle: "1889 hanafuda cards to consoles"}
+  - {title: "Kodak Invented the Digital Camera — in 1975", pillar: Fatal Decisions, format: F1, angle: "Steve Sasson's prototype and the film business conflict"}
+  - {title: "Why IKEA Makes You Build It Yourself", pillar: Hidden Business Models, format: F2, angle: "Flat-pack origin and logistics economics"}
+  - {title: "How LEGO Nearly Went Bankrupt", pillar: Near-Death Comebacks, format: F5, angle: "Early-2000s overexpansion and the turnaround"}
+  - {title: "Why Airlines Sell More Seats Than They Have", pillar: Hidden Business Models, format: F2, angle: "Overbooking math and no-show rates"}
+  - {title: "New Coke: The 79-Day Disaster", pillar: Fatal Decisions, format: F1, angle: "1985 reformulation and the backlash"}
+  - {title: "Printers Are Cheap Because Ink Isn't", pillar: Hidden Business Models, format: F2, angle: "Razor-and-blades model"}
+
+narration:
+  voice: "Contracted human narrator (recommended in D-03); consistent, warm-authoritative"
+  pace_wpm: "155-165"
+  direction:
+    - Numbers spoken slowly and repeated on screen
+    - Wry understatement over exclamation
+    - Never second-person financial instructions ("you should invest...")
+editing:
+  rules:
+    - Frame 1 = the decisive number or the product silhouette
+    - Shot length 2.5-3.5 s; elegant transitions, no meme zooms
+    - Every figure carries a source tag on screen (e.g., "Source: annual report 2004")
+    - Gold for gains, bordeaux for losses — consistent semantic color
+retention:
+  - Open loop on the outcome ("it cost them everything — here's how")
+  - Ticking counter of money or time
+  - Lesson line at the end loops to the opening number
+cta:
+  shorts: "'Full case file' related-video link; series tags (One Decision #N)"
+  longform: "Chapters per decision; end screen to related cases"
+growth:
+  - "News-hook rule: when a company makes headlines, publish its 'one decision' within 72 h"
+  - "Series by industry (airlines, retail, games) to build playlists"
+  - "Later: newsletter or podcast extension (off-platform asset)"
+policy_guardrails:
+  - "No AI 'finance guru' persona; no investment, tax or legal advice (AI Personas policy)"
+  - "Trademarks only descriptively; no logos suggesting endorsement"
+  - "Every factual claim needs a source in research.sources"
+cadence:
+  launch: "1 Short/day; 1 long-form every 2 weeks from week 3"
+  grow: "2 Shorts/day; 1 long-form/week"
+  scale: "2 Shorts/day; 2 long-form/week"

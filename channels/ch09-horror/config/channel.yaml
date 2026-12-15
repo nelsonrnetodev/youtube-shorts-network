@@ -1,0 +1,153 @@
+id: ch09-horror
+codename: horror
+working_name: null
+handle: null
+status: strategy-approved
+wave: 1
+role: reach+watch-hours
+
+niche: Horror fiction
+subniche: Original serialized horror stories — narrated, illustrated, sound-designed
+audience:
+  primary: Horror and creepypasta fans 16-40; late-night listeners
+  geo: [US, UK, CA, AU, IE, NZ, PH]
+  psychographics:
+    - Watches/listens to scary stories at night, often to fall asleep
+    - Loves theories, hidden clues and ambiguous endings
+    - Shares 'don't watch this alone' content with friends
+value_proposition: "Original horror you can't find anywhere else — one minute to get hooked, a whole season to find out the truth."
+positioning: >
+  A writers-first horror studio on YouTube: 100% original fiction, serialized in seasons via
+  Shorts Series, with a single recognizable narrator and hand-crafted sound design. Psychological
+  and atmospheric dread, never gore.
+personality: [unsettling, intimate, literary, patient]
+tone: "A calm voice in the dark telling you something you will wish you hadn't heard."
+differentiator: >
+  "Season of Fear": each season is one original story in 5-8 Short episodes with a recurring
+  in-world detail (the timestamp 3:12 a.m.) tying the universe together, plus nightly long-form
+  compilations. Analog-horror visual language: film grain, VHS timecode, a single red accent.
+viral_potential:
+  score: 5
+  why: "Horror is one of the strongest retention genres (Mr. Nightmare ~7.1M, IMR Scary Tales 1.25M/312M views per trackers)."
+monetization_potential:
+  score: 3
+  streams:
+    - "Long-form ads via 30-90 min compilations (best watch-hours engine of the network)"
+    - "Brand deals: horror games, audiobook/audio apps, horror film releases"
+    - "Memberships: early access to new seasons (from 500 subs)"
+competitors:
+  - {name: Mr. Nightmare, handle: "@mrnightmare", verified: false}
+  - {name: IMR Scary Tales, handle: "@imrscarytales", verified: false}
+  - {name: Dr. NoSleep, handle: null, verified: false}
+  - {name: Scary Story Time, handle: null, verified: false}
+references_format:
+  - "Analog horror series (Local 58, The Backrooms by Kane Parsons): found-footage language and lore"
+  - "Narration channels: the voice as the product"
+
+aesthetic:
+  style: Mystery / Horror — analog
+  palette:
+    - {name: Pitch, hex: "#070707", role: background}
+    - {name: Swamp, hex: "#1A1D1A", role: shadows, panels}
+    - {name: Signal Red, hex: "#B3001B", role: the only accent (eyes, timestamps, title cards)}
+    - {name: Bone, hex: "#CFC8B8", role: text}
+    - {name: Fog, hex: "#4A5248", role: mid-tones}
+  typography:
+    display: "Cormorant Garamond (OFL) — literary title cards"
+    text: "VT323 (OFL) — VHS timecode and found-footage overlays"
+  imagery: "Original painted illustrations (non-realistic), heavy grain, partial reveals; nothing shown fully"
+  motion: "Very slow push-ins, long holds, flicker, tracking-error glitches; silence before reveals"
+  thumbnail: "Dark scene with one small wrong detail in red; 2-4 words in Cormorant; never gore"
+sonic:
+  music: "Dark ambient drones (licensed), mostly low and sparse"
+  sfx: "Own foley and room tones: knocks, static, breathing, distant elevator hums"
+  signature: "Tape-stop + low drone 'breath' (commissioned, Phase 3)"
+
+pillars:
+  - {name: Rules Horror, description: "Lists of rules for strange jobs and places"}
+  - {name: POV Nightmares, description: "Second-person stories: 'You hear a knock...'"}
+  - {name: Found Notes & Tapes, description: "Logs, voicemails and broadcasts (fictional, analog style)"}
+  - {name: Folklore Retold, description: "Public-domain legends rewritten in our own words, respectfully"}
+  - {name: Liminal Places, description: "Empty motels, malls, highways and buildings that feel wrong"}
+
+formats:
+  - id: F1
+    name: Season of Fear (episode)
+    type: series
+    duration: "60-120s"
+    structure: ["Cold open on the wrong detail", "'Previously' in one line (from ep. 2)", "Escalation beat", "Discovery", "Cliffhanger + 'Episode N of M'"]
+  - id: F2
+    name: One-Minute Tale
+    type: short
+    duration: "50-80s"
+    structure: [Normal situation, Small wrong detail, Escalation x2, Twist ending that recontextualizes the start]
+  - id: F3
+    name: The Rules
+    type: short
+    duration: "45-70s"
+    structure: ["Job/place setup", "Rules 1-3 (strange)", "Rule 4 (impossible)", "The rule that was crossed out", "Loop"]
+  - id: F4
+    name: Found Tape
+    type: short
+    duration: "45-75s"
+    structure: [Timecode + label, Mundane recording, Anomaly, Cut to static, Final text card]
+  - id: F5
+    name: Stories for the Dark
+    type: long
+    duration: "30-90 min"
+    structure: [Narrated intro, Full season or 6-10 tales with new connective narration, Ambient outro (no loud ending)]
+
+hooks:
+  - {id: H1, pattern: Rule, example: "Rule one of the night shift: if the guest in room 6 calls the front desk, don't pick up."}
+  - {id: H2, pattern: Time-stamp, example: "At 3:12 a.m., my phone showed a missed call from my own number."}
+  - {id: H3, pattern: POV wrong detail, example: "You've been the only car on this highway for an hour. Then the radio says your name."}
+  - {id: H4, pattern: Impossible place, example: "There's a button in this elevator for a floor that isn't on the building plans."}
+  - {id: H5, pattern: Instruction, example: "If someone knocks three times after midnight, do not open the door. Let me tell you why."}
+
+ideas:
+  - {title: "The Night Shift Rules at Marrow Lake Motel", pillar: Rules Horror, format: F1, angle: "Season 1, 6 episodes; each rule broken escalates the story"}
+  - {title: "Missed Call From My Own Number", pillar: POV Nightmares, format: F2, angle: "3:12 a.m. universe anchor"}
+  - {title: "Floor Zero", pillar: Liminal Places, format: F2, angle: "An elevator button that shouldn't exist"}
+  - {title: "The Lighthouse Keeper's Last Log", pillar: Found Notes & Tapes, format: F4, angle: "Diary entries that change handwriting"}
+  - {title: "Black Shuck, Retold", pillar: Folklore Retold, format: F2, angle: "The ghostly dog of English coastal folklore in an original modern retelling"}
+  - {title: "The Broadcast Only One Town Can Hear", pillar: Found Notes & Tapes, format: F4, angle: "Analog emergency broadcast (fictional)"}
+  - {title: "Three Knocks After Midnight", pillar: Rules Horror, format: F3, angle: "House rules left by the previous owner"}
+  - {title: "The Empty Highway", pillar: POV Nightmares, format: F2, angle: "Second-person; the radio knows you"}
+  - {title: "Krampus Night, Retold", pillar: Folklore Retold, format: F2, angle: "Alpine December folklore (seasonal), non-graphic"}
+  - {title: "Stories for the Dark: Season 1 Complete", pillar: Rules Horror, format: F5, angle: "Full Marrow Lake season + new connective narration"}
+
+narration:
+  voice: "Contracted human narrator (required by D-03 recommendation); low, intimate, unhurried"
+  pace_wpm: "125-140"
+  direction:
+    - Silence is a tool: 1-2 s pauses before reveals
+    - Never shout; dread comes from restraint
+    - Read rules flatly, like a real handbook
+editing:
+  rules:
+    - Frame 1 = the wrong detail (a figure, a door ajar, a timestamp), never a logo
+    - Long holds (4-6 s) broken by sudden micro-glitches; avoid loud jump-scare volume spikes
+    - Captions in VT323 timecode style; red only for the 'wrong' element
+    - Season episodes added to a Shorts Series playlist in order
+retention:
+  - Unanswered question planted in the first 3 seconds and answered (or twisted) at the end
+  - Episode cliffhangers + 'Episode N of M' counter
+  - Endings that recontextualize the opening encourage rewatch (loop)
+cta:
+  shorts: "'Episode N+1 is next in the series' + related-video link to the full-season long-form"
+  longform: "Pinned comment for theories; Posts tab with in-world clues between episodes"
+growth:
+  - "Halloween (October) and winter folklore (December) tentpoles"
+  - "In-world lore: recurring 3:12 a.m. detail rewards long-time viewers and drives theory comments"
+  - "Nightly long-form compilations target sleep/listening sessions (watch hours toward 8,000 h)"
+policy_guardrails:
+  - "100% original fiction; never read Reddit/nosleep/creepypasta or viewer submissions"
+  - "About section and descriptions state: 'All stories are original fiction.' Never 'true story'"
+  - "No gore focus, no graphic injury in thumbnails or titles (advertiser-friendly)"
+  - "No real people, real crimes or real tragedies; no children harmed; no self-harm themes"
+  - "Each story has a full arc (anti 'disturbing themes without narrative')"
+  - "Folklore from cultures we retell is researched and treated respectfully"
+cadence:
+  launch: "1 Short/day (alternating episodes and tales); 1 long-form every 2 weeks from week 3"
+  grow: "2 Shorts/day; 1 long-form/week"
+  scale: "2 Shorts/day; 2 long-form/week"
