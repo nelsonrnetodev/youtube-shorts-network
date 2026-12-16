@@ -39,31 +39,31 @@ Here `CH` is the channel id, `N` is its number from step 0 and `W=/tmp/agents/CH
 
 For ch09 (fiction), there are premises instead of facts.
 
-**Writer.** Pick the N best topics. A topic needs at least 4 facts; fiction needs none. For each
-topic `k`:
+**Writer.** Use one subagent per channel; it writes all of the channel's drafts. Pick the N best
+topics: a topic needs at least 4 facts, fiction needs none. Write each topic object to
+`W/topic-k.json` for k = 1..N. Give the subagent the output of
+`python -m core.cli agents brief CH --role writer --topic W/topic-k.json` for each k, plus this
+instruction:
 
-1. Write the topic object to `W/topic-k.json`.
-2. Give a subagent the output of `python -m core.cli agents brief CH --role writer --topic W/topic-k.json`,
-   plus this instruction:
+> For each k, write `W/draft-k.json` as `{"channel": "CH", "date": "<today>", "topic": <topic k>,
+> "draft": <your JSON>, "review": {}}`. Then run `python -m core.cli agents check W/draft-k.json`
+> and fix every blocking problem except "reviewer did not pass" (no review yet).
 
-   > Write `W/draft-k.json` as `{"channel": "CH", "date": "<today>", "topic": <the topic>,
-   > "draft": <your JSON>, "review": {}}`. Then run `python -m core.cli agents check W/draft-k.json`
-   > and fix every blocking problem except "reviewer did not pass" (no review yet).
+**Reviewer.** Use one NEW subagent per channel, never the writer. Give it the output of
+`python -m core.cli agents brief CH --role reviewer --draft W/draft-k.json` for each k, plus this
+instruction:
 
-**Reviewer.** Use a NEW subagent, never the writer's. Give it the output of
-`python -m core.cli agents brief CH --role reviewer --draft W/draft-k.json`, plus this instruction:
+> Judge each draft strictly and on its own: you are the last check before publication. Put your
+> JSON answer in the "review" field of each draft file.
 
-> Put your JSON answer in the "review" field of `W/draft-k.json`. Judge the draft strictly. You are
-> the last check before publication.
+**Revision.** One round at most, only for the drafts marked "revise":
 
-**Revision.** One round at most. If the verdict is "revise":
-
-1. A writer subagent gets `python -m core.cli agents brief --role writer --draft W/draft-k.json`
-   (it carries the reviewer's notes) and rewrites the draft.
+1. A writer subagent gets `python -m core.cli agents brief --role writer --draft W/draft-k.json`,
+   which carries the reviewer's notes. It rewrites the draft and clears "review".
 2. A new reviewer subagent reviews it again.
 
-If it still does not pass, or the verdict is "reject", drop the draft. An empty slot is better than
-a weak Short.
+If a draft still does not pass, or its verdict is "reject", drop it. An empty slot is better than a
+weak Short.
 
 **Accept.** When `python -m core.cli agents check W/draft-k.json` exits 0, copy the file to
 `channels/CH/scripts/drafts/<today>-<n>.json`. Here `n` is 1, 2, … and must not be in use yet in
