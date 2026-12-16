@@ -1,0 +1,14 @@
+{
+ "source": "OpenRouter elevenlabs/eleven-v4, stock voice 'chris'",
+ "provider": "openrouter",
+ "model": "elevenlabs/eleven-v4",
+ "voice": "chris",
+ "timing_source": "speech",
+ "characters": 700,
+ "cache": "data/narration/201536efb3eec0a0.raw.mp3",
+ "kind": "ai_voice",
+ "script": "/home/runner/work/youtube-shorts-network/youtube-shorts-network/channels/ch02-engineering/scripts/auto/2026-12-16-3-the-hidden-y-inside-every-zipper-and-the-version-that-jammed.md",
+ "duration_s": 48.93,
+ "engine": "OpenMotion native (HyperFrames 0.9.7 + GSAP 3.15.0)",
+ "inputs_sha": "83fea75e6c5dc7a342a68d8496d7418ebbe513df56e73e0023248b7e4c1c67e0"
+}
