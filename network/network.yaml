@@ -99,14 +99,14 @@ qa:
 # per Google Cloud project (doc 05); we stop well below it.
 # Daily production run (python -m core.cli daily; core/pipeline/daily.py)
 production:
-  daily_render_limit: 40           # renders per run (20 a day; up to 40 on the first day: today + tomorrow)
-  daily_narration_budget_usd: 3.00 # AI narration spend cap per run (about $0.05-0.07 per Short with Eleven v4)
+  daily_render_limit: 0            # OWNER STOP 2026-12-16: no renders until new instructions
+  daily_narration_budget_usd: 0.00 # OWNER STOP 2026-12-16: no narration spend
   min_balance_usd: 0.50            # never narrate if it would take the OpenRouter balance below this
   schedule_horizon_days: 75        # approved videos get slots this far ahead (never before the launch date)
   publish_horizon_hours: 48        # uploads go up (private + publishAt) when due within this window
-  live_publish: true               # OWNER DECISION P-27 (2026-12-16): tokens verified 10/10 by auth-check
-  auto_approve: true               # P-26: no human review; QA gate + reviewer agent sign off (recorded as automated)
-  scheduled_runs_from: "2026-12-17" # owner: on 2026-12-16 the first run starts only when the owner authorizes it
+  live_publish: false              # OWNER STOP 2026-12-16: no uploads until new instructions
+  auto_approve: false              # OWNER STOP 2026-12-16
+  scheduled_runs_from: "2099-01-01" # OWNER STOP 2026-12-16: scheduled runs (daily, agents) are off
   schedule_days_ahead: 3           # autopilot schedules approved Shorts into slots up to this many days ahead
 
 publishing:
