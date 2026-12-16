@@ -1,0 +1,2918 @@
+{
+  "date": "2026-12-16",
+  "window_days": 90,
+  "source": "YouTube Data API v3 search.list + videos.list",
+  "label": "observed (sample of top search results; not hashtag reach)",
+  "channels": {
+    "ch01-space": {
+      "queries": [
+        "space mission story shorts",
+        "astronaut what if shorts"
+      ],
+      "shorts": 98,
+      "distinct_channels": 88,
+      "shorts_with_hashtags": 98,
+      "hashtags": [
+        {
+          "tag": "shorts",
+          "videos": 95,
+          "channels": 85,
+          "views": 58333136,
+          "generic": true
+        },
+        {
+          "tag": "space",
+          "videos": 50,
+          "channels": 44,
+          "views": 11792301,
+          "generic": false
+        },
+        {
+          "tag": "astronaut",
+          "videos": 39,
+          "channels": 34,
+          "views": 3684516,
+          "generic": false
+        },
+        {
+          "tag": "nasa",
+          "videos": 29,
+          "channels": 28,
+          "views": 21640720,
+          "generic": false
+        },
+        {
+          "tag": "spacefacts",
+          "videos": 25,
+          "channels": 23,
+          "views": 3322518,
+          "generic": false
+        },
+        {
+          "tag": "science",
+          "videos": 22,
+          "channels": 20,
+          "views": 3641612,
+          "generic": false
+        },
+        {
+          "tag": "sciencefacts",
+          "videos": 16,
+          "channels": 16,
+          "views": 2299014,
+          "generic": false
+        },
+        {
+          "tag": "iss",
+          "videos": 13,
+          "channels": 12,
+          "views": 645791,
+          "generic": false
+        },
+        {
+          "tag": "universe",
+          "videos": 10,
+          "channels": 10,
+          "views": 1817306,
+          "generic": false
+        },
+        {
+          "tag": "spaceexploration",
+          "videos": 10,
+          "channels": 9,
+          "views": 7606679,
+          "generic": false
+        },
+        {
+          "tag": "jupiterincident",
+          "videos": 10,
+          "channels": 9,
+          "views": 4793548,
+          "generic": false
+        },
+        {
+          "tag": "spacehistory",
+          "videos": 9,
+          "channels": 9,
+          "views": 9902641,
+          "generic": false
+        },
+        {
+          "tag": "caseoh",
+          "videos": 9,
+          "channels": 9,
+          "views": 5843296,
+          "generic": false
+        },
+        {
+          "tag": "whatif",
+          "videos": 9,
+          "channels": 9,
+          "views": 462021,
+          "generic": false
+        },
+        {
+          "tag": "jupiter",
+          "videos": 8,
+          "channels": 8,
+          "views": 3514202,
+          "generic": false
+        },
+        {
+          "tag": "astronomy",
+          "videos": 8,
+          "channels": 8,
+          "views": 3049368,
+          "generic": false
+        },
+        {
+          "tag": "ishowspeed",
+          "videos": 7,
+          "channels": 7,
+          "views": 3372645,
+          "generic": false
+        },
+        {
+          "tag": "viral",
+          "videos": 7,
+          "channels": 7,
+          "views": 1689511,
+          "generic": true
+        },
+        {
+          "tag": "animation",
+          "videos": 7,
+          "channels": 7,
+          "views": 1407367,
+          "generic": false
+        },
+        {
+          "tag": "spacemystery",
+          "videos": 7,
+          "channels": 7,
+          "views": 1309279,
+          "generic": false
+        },
+        {
+          "tag": "isro",
+          "videos": 7,
+          "channels": 6,
+          "views": 3470576,
+          "generic": false
+        },
+        {
+          "tag": "youtubeshorts",
+          "videos": 6,
+          "channels": 6,
+          "views": 524024,
+          "generic": true
+        },
+        {
+          "tag": "facts",
+          "videos": 6,
+          "channels": 6,
+          "views": 510399,
+          "generic": false
+        },
+        {
+          "tag": "didyouknow",
+          "videos": 6,
+          "channels": 6,
+          "views": 386158,
+          "generic": false
+        },
+        {
+          "tag": "keys",
+          "videos": 5,
+          "channels": 5,
+          "views": 4429534,
+          "generic": false
+        },
+        {
+          "tag": "kreekcraft",
+          "videos": 5,
+          "channels": 5,
+          "views": 1747887,
+          "generic": false
+        },
+        {
+          "tag": "trending",
+          "videos": 5,
+          "channels": 5,
+          "views": 1080364,
+          "generic": true
+        },
+        {
+          "tag": "spacewalk",
+          "videos": 5,
+          "channels": 5,
+          "views": 633806,
+          "generic": false
+        },
+        {
+          "tag": "edit",
+          "videos": 4,
+          "channels": 4,
+          "views": 10146904,
+          "generic": false
+        },
+        {
+          "tag": "viralshorts",
+          "videos": 4,
+          "channels": 4,
+          "views": 8479528,
+          "generic": true
+        },
+        {
+          "tag": "zerogravity",
+          "videos": 4,
+          "channels": 4,
+          "views": 385346,
+          "generic": false
+        },
+        {
+          "tag": "physics",
+          "videos": 4,
+          "channels": 4,
+          "views": 160656,
+          "generic": false
+        },
+        {
+          "tag": "amazingfacts",
+          "videos": 4,
+          "channels": 4,
+          "views": 57235,
+          "generic": false
+        },
+        {
+          "tag": "spacemission",
+          "videos": 5,
+          "channels": 3,
+          "views": 2581944,
+          "generic": false
+        },
+        {
+          "tag": "ytshorts",
+          "videos": 5,
+          "channels": 3,
+          "views": 144374,
+          "generic": true
+        },
+        {
+          "tag": "oalgo",
+          "videos": 4,
+          "channels": 3,
+          "views": 3715611,
+          "generic": false
+        },
+        {
+          "tag": "kies",
+          "videos": 3,
+          "channels": 3,
+          "views": 3547923,
+          "generic": false
+        },
+        {
+          "tag": "historyfacts",
+          "videos": 3,
+          "channels": 3,
+          "views": 2618983,
+          "generic": false
+        },
+        {
+          "tag": "history",
+          "videos": 3,
+          "channels": 3,
+          "views": 2602943,
+          "generic": false
+        },
+        {
+          "tag": "truestory",
+          "videos": 3,
+          "channels": 3,
+          "views": 2600437,
+          "generic": false
+        }
+      ]
+    },
+    "ch02-engineering": {
+      "queries": [
+        "how it works invention story shorts",
+        "engineering explained 3d shorts"
+      ],
+      "shorts": 78,
+      "distinct_channels": 59,
+      "shorts_with_hashtags": 77,
+      "hashtags": [
+        {
+          "tag": "shorts",
+          "videos": 73,
+          "channels": 54,
+          "views": 48274690,
+          "generic": true
+        },
+        {
+          "tag": "engineering",
+          "videos": 23,
+          "channels": 22,
+          "views": 22408787,
+          "generic": false
+        },
+        {
+          "tag": "howitworks",
+          "videos": 14,
+          "channels": 13,
+          "views": 6775864,
+          "generic": false
+        },
+        {
+          "tag": "civilengineering",
+          "videos": 9,
+          "channels": 9,
+          "views": 5824272,
+          "generic": false
+        },
+        {
+          "tag": "inventions",
+          "videos": 9,
+          "channels": 9,
+          "views": 109495,
+          "generic": false
+        },
+        {
+          "tag": "science",
+          "videos": 7,
+          "channels": 7,
+          "views": 1294067,
+          "generic": false
+        },
+        {
+          "tag": "history",
+          "videos": 7,
+          "channels": 7,
+          "views": 98708,
+          "generic": false
+        },
+        {
+          "tag": "engineeringexplained",
+          "videos": 7,
+          "channels": 6,
+          "views": 5201245,
+          "generic": false
+        },
+        {
+          "tag": "construction",
+          "videos": 5,
+          "channels": 5,
+          "views": 5148767,
+          "generic": false
+        },
+        {
+          "tag": "animation",
+          "videos": 5,
+          "channels": 5,
+          "views": 2956555,
+          "generic": false
+        },
+        {
+          "tag": "invention",
+          "videos": 5,
+          "channels": 5,
+          "views": 325264,
+          "generic": false
+        },
+        {
+          "tag": "facts",
+          "videos": 4,
+          "channels": 4,
+          "views": 2602691,
+          "generic": false
+        },
+        {
+          "tag": "sciencefacts",
+          "videos": 4,
+          "channels": 4,
+          "views": 1836911,
+          "generic": false
+        },
+        {
+          "tag": "youtubeshorts",
+          "videos": 4,
+          "channels": 4,
+          "views": 1645248,
+          "generic": true
+        },
+        {
+          "tag": "technology",
+          "videos": 4,
+          "channels": 4,
+          "views": 427155,
+          "generic": false
+        },
+        {
+          "tag": "trending",
+          "videos": 4,
+          "channels": 4,
+          "views": 29971,
+          "generic": true
+        },
+        {
+          "tag": "explained",
+          "videos": 4,
+          "channels": 3,
+          "views": 2495026,
+          "generic": false
+        },
+        {
+          "tag": "viral",
+          "videos": 3,
+          "channels": 3,
+          "views": 667911,
+          "generic": true
+        },
+        {
+          "tag": "truestory",
+          "videos": 3,
+          "channels": 3,
+          "views": 1160,
+          "generic": false
+        },
+        {
+          "tag": "inventionstory",
+          "videos": 3,
+          "channels": 3,
+          "views": 1071,
+          "generic": false
+        },
+        {
+          "tag": "innovation",
+          "videos": 3,
+          "channels": 3,
+          "views": 1039,
+          "generic": false
+        },
+        {
+          "tag": "eiffeltower",
+          "videos": 3,
+          "channels": 3,
+          "views": 216,
+          "generic": false
+        },
+        {
+          "tag": "automotive",
+          "videos": 3,
+          "channels": 2,
+          "views": 3760723,
+          "generic": false
+        },
+        {
+          "tag": "telugufacts",
+          "videos": 3,
+          "channels": 2,
+          "views": 3579427,
+          "generic": false
+        },
+        {
+          "tag": "howcarswork",
+          "videos": 3,
+          "channels": 2,
+          "views": 125055,
+          "generic": false
+        },
+        {
+          "tag": "physics",
+          "videos": 2,
+          "channels": 2,
+          "views": 4642463,
+          "generic": false
+        },
+        {
+          "tag": "bridge",
+          "videos": 2,
+          "channels": 2,
+          "views": 4029256,
+          "generic": false
+        },
+        {
+          "tag": "infrastructure",
+          "videos": 2,
+          "channels": 2,
+          "views": 4029256,
+          "generic": false
+        },
+        {
+          "tag": "elevator",
+          "videos": 2,
+          "channels": 2,
+          "views": 3975233,
+          "generic": false
+        },
+        {
+          "tag": "architecture",
+          "videos": 2,
+          "channels": 2,
+          "views": 2934300,
+          "generic": false
+        },
+        {
+          "tag": "amazingfacts",
+          "videos": 2,
+          "channels": 2,
+          "views": 2030451,
+          "generic": false
+        },
+        {
+          "tag": "cantileverbridge",
+          "videos": 2,
+          "channels": 2,
+          "views": 1386160,
+          "generic": false
+        },
+        {
+          "tag": "aviation",
+          "videos": 2,
+          "channels": 2,
+          "views": 1311411,
+          "generic": false
+        },
+        {
+          "tag": "structuralengineering",
+          "videos": 2,
+          "channels": 2,
+          "views": 1298882,
+          "generic": false
+        },
+        {
+          "tag": "telugu",
+          "videos": 2,
+          "channels": 2,
+          "views": 1147476,
+          "generic": false
+        },
+        {
+          "tag": "historyfacts",
+          "videos": 2,
+          "channels": 2,
+          "views": 1127966,
+          "generic": false
+        },
+        {
+          "tag": "inventionhistory",
+          "videos": 2,
+          "channels": 2,
+          "views": 1127702,
+          "generic": false
+        },
+        {
+          "tag": "foundation",
+          "videos": 2,
+          "channels": 2,
+          "views": 1100553,
+          "generic": false
+        },
+        {
+          "tag": "electrical",
+          "videos": 2,
+          "channels": 2,
+          "views": 1045342,
+          "generic": false
+        },
+        {
+          "tag": "electricalengineering",
+          "videos": 2,
+          "channels": 2,
+          "views": 620097,
+          "generic": false
+        }
+      ]
+    },
+    "ch03-business": {
+      "queries": [
+        "company story decision shorts",
+        "business history story shorts"
+      ],
+      "shorts": 99,
+      "distinct_channels": 96,
+      "shorts_with_hashtags": 99,
+      "hashtags": [
+        {
+          "tag": "shorts",
+          "videos": 97,
+          "channels": 94,
+          "views": 23268944,
+          "generic": true
+        },
+        {
+          "tag": "history",
+          "videos": 42,
+          "channels": 40,
+          "views": 7098881,
+          "generic": false
+        },
+        {
+          "tag": "business",
+          "videos": 26,
+          "channels": 26,
+          "views": 327271,
+          "generic": false
+        },
+        {
+          "tag": "businesshistory",
+          "videos": 23,
+          "channels": 21,
+          "views": 2513659,
+          "generic": false
+        },
+        {
+          "tag": "businessstory",
+          "videos": 9,
+          "channels": 9,
+          "views": 73823,
+          "generic": false
+        },
+        {
+          "tag": "successstory",
+          "videos": 8,
+          "channels": 8,
+          "views": 3745879,
+          "generic": false
+        },
+        {
+          "tag": "entrepreneurship",
+          "videos": 7,
+          "channels": 7,
+          "views": 4207267,
+          "generic": false
+        },
+        {
+          "tag": "animation",
+          "videos": 6,
+          "channels": 6,
+          "views": 21442,
+          "generic": false
+        },
+        {
+          "tag": "didyouknow",
+          "videos": 6,
+          "channels": 6,
+          "views": 13606,
+          "generic": false
+        },
+        {
+          "tag": "youtubeshorts",
+          "videos": 5,
+          "channels": 5,
+          "views": 4946273,
+          "generic": true
+        },
+        {
+          "tag": "historyshorts",
+          "videos": 5,
+          "channels": 5,
+          "views": 879015,
+          "generic": false
+        },
+        {
+          "tag": "facts",
+          "videos": 5,
+          "channels": 5,
+          "views": 477277,
+          "generic": false
+        },
+        {
+          "tag": "entrepreneur",
+          "videos": 5,
+          "channels": 5,
+          "views": 15387,
+          "generic": false
+        },
+        {
+          "tag": "viral",
+          "videos": 5,
+          "channels": 5,
+          "views": 14700,
+          "generic": true
+        },
+        {
+          "tag": "nvidia",
+          "videos": 5,
+          "channels": 5,
+          "views": 3122,
+          "generic": false
+        },
+        {
+          "tag": "businessgrowth",
+          "videos": 4,
+          "channels": 4,
+          "views": 476984,
+          "generic": false
+        },
+        {
+          "tag": "usa",
+          "videos": 4,
+          "channels": 4,
+          "views": 39259,
+          "generic": false
+        },
+        {
+          "tag": "motivation",
+          "videos": 4,
+          "channels": 4,
+          "views": 10448,
+          "generic": false
+        },
+        {
+          "tag": "netflix",
+          "videos": 4,
+          "channels": 4,
+          "views": 3226,
+          "generic": false
+        },
+        {
+          "tag": "leadership",
+          "videos": 4,
+          "channels": 4,
+          "views": 2471,
+          "generic": false
+        },
+        {
+          "tag": "historyfacts",
+          "videos": 3,
+          "channels": 3,
+          "views": 4896896,
+          "generic": false
+        },
+        {
+          "tag": "warrenbuffett",
+          "videos": 3,
+          "channels": 3,
+          "views": 641840,
+          "generic": false
+        },
+        {
+          "tag": "aviation",
+          "videos": 3,
+          "channels": 3,
+          "views": 277434,
+          "generic": false
+        },
+        {
+          "tag": "truestory",
+          "videos": 3,
+          "channels": 3,
+          "views": 87242,
+          "generic": false
+        },
+        {
+          "tag": "investing",
+          "videos": 3,
+          "channels": 3,
+          "views": 17203,
+          "generic": false
+        },
+        {
+          "tag": "story",
+          "videos": 3,
+          "channels": 3,
+          "views": 15460,
+          "generic": false
+        },
+        {
+          "tag": "shortsfeed",
+          "videos": 3,
+          "channels": 3,
+          "views": 15115,
+          "generic": true
+        },
+        {
+          "tag": "money",
+          "videos": 3,
+          "channels": 3,
+          "views": 4809,
+          "generic": false
+        },
+        {
+          "tag": "finance",
+          "videos": 3,
+          "channels": 3,
+          "views": 4468,
+          "generic": false
+        },
+        {
+          "tag": "tech",
+          "videos": 3,
+          "channels": 3,
+          "views": 3999,
+          "generic": false
+        },
+        {
+          "tag": "businessdocumentary",
+          "videos": 3,
+          "channels": 3,
+          "views": 3670,
+          "generic": false
+        },
+        {
+          "tag": "trending",
+          "videos": 3,
+          "channels": 3,
+          "views": 3595,
+          "generic": true
+        },
+        {
+          "tag": "businessmindset",
+          "videos": 3,
+          "channels": 3,
+          "views": 3181,
+          "generic": false
+        },
+        {
+          "tag": "companyhistory",
+          "videos": 3,
+          "channels": 3,
+          "views": 3110,
+          "generic": false
+        },
+        {
+          "tag": "blockbuster",
+          "videos": 3,
+          "channels": 3,
+          "views": 3011,
+          "generic": false
+        },
+        {
+          "tag": "businesslessons",
+          "videos": 3,
+          "channels": 3,
+          "views": 2978,
+          "generic": false
+        },
+        {
+          "tag": "ai",
+          "videos": 3,
+          "channels": 3,
+          "views": 2789,
+          "generic": false
+        },
+        {
+          "tag": "intel",
+          "videos": 3,
+          "channels": 3,
+          "views": 2658,
+          "generic": false
+        },
+        {
+          "tag": "decisionmaking",
+          "videos": 3,
+          "channels": 3,
+          "views": 2117,
+          "generic": false
+        },
+        {
+          "tag": "businessstories",
+          "videos": 3,
+          "channels": 3,
+          "views": 1968,
+          "generic": false
+        }
+      ]
+    },
+    "ch04-futuretech": {
+      "queries": [
+        "future technology explained shorts",
+        "prototype invention story shorts"
+      ],
+      "shorts": 100,
+      "distinct_channels": 93,
+      "shorts_with_hashtags": 99,
+      "hashtags": [
+        {
+          "tag": "shorts",
+          "videos": 99,
+          "channels": 92,
+          "views": 15948956,
+          "generic": true
+        },
+        {
+          "tag": "technology",
+          "videos": 29,
+          "channels": 23,
+          "views": 15331962,
+          "generic": false
+        },
+        {
+          "tag": "futuretechnology",
+          "videos": 18,
+          "channels": 18,
+          "views": 784207,
+          "generic": false
+        },
+        {
+          "tag": "jamesdyson",
+          "videos": 16,
+          "channels": 16,
+          "views": 5312,
+          "generic": false
+        },
+        {
+          "tag": "dyson",
+          "videos": 12,
+          "channels": 12,
+          "views": 6443,
+          "generic": false
+        },
+        {
+          "tag": "ai",
+          "videos": 11,
+          "channels": 11,
+          "views": 12381303,
+          "generic": false
+        },
+        {
+          "tag": "innovation",
+          "videos": 11,
+          "channels": 11,
+          "views": 6160,
+          "generic": false
+        },
+        {
+          "tag": "motivation",
+          "videos": 11,
+          "channels": 11,
+          "views": 5213,
+          "generic": false
+        },
+        {
+          "tag": "youtubeshorts",
+          "videos": 10,
+          "channels": 10,
+          "views": 633370,
+          "generic": true
+        },
+        {
+          "tag": "inventions",
+          "videos": 10,
+          "channels": 9,
+          "views": 4722,
+          "generic": false
+        },
+        {
+          "tag": "artificialintelligence",
+          "videos": 9,
+          "channels": 9,
+          "views": 12380083,
+          "generic": false
+        },
+        {
+          "tag": "invention",
+          "videos": 9,
+          "channels": 9,
+          "views": 4239,
+          "generic": false
+        },
+        {
+          "tag": "businessstory",
+          "videos": 8,
+          "channels": 8,
+          "views": 5118,
+          "generic": false
+        },
+        {
+          "tag": "entrepreneurship",
+          "videos": 8,
+          "channels": 8,
+          "views": 3454,
+          "generic": false
+        },
+        {
+          "tag": "engineering",
+          "videos": 7,
+          "channels": 7,
+          "views": 4193,
+          "generic": false
+        },
+        {
+          "tag": "successstory",
+          "videos": 7,
+          "channels": 7,
+          "views": 3450,
+          "generic": false
+        },
+        {
+          "tag": "entrepreneur",
+          "videos": 7,
+          "channels": 7,
+          "views": 3042,
+          "generic": false
+        },
+        {
+          "tag": "success",
+          "videos": 7,
+          "channels": 7,
+          "views": 1788,
+          "generic": false
+        },
+        {
+          "tag": "tech",
+          "videos": 12,
+          "channels": 6,
+          "views": 3140138,
+          "generic": false
+        },
+        {
+          "tag": "facts",
+          "videos": 6,
+          "channels": 6,
+          "views": 69577,
+          "generic": false
+        },
+        {
+          "tag": "history",
+          "videos": 6,
+          "channels": 6,
+          "views": 1875,
+          "generic": false
+        },
+        {
+          "tag": "science",
+          "videos": 5,
+          "channels": 5,
+          "views": 4273,
+          "generic": false
+        },
+        {
+          "tag": "nevergiveup",
+          "videos": 5,
+          "channels": 5,
+          "views": 3716,
+          "generic": false
+        },
+        {
+          "tag": "sciencefacts",
+          "videos": 5,
+          "channels": 5,
+          "views": 2912,
+          "generic": false
+        },
+        {
+          "tag": "truestory",
+          "videos": 5,
+          "channels": 5,
+          "views": 2153,
+          "generic": false
+        },
+        {
+          "tag": "trending",
+          "videos": 4,
+          "channels": 4,
+          "views": 122099,
+          "generic": true
+        },
+        {
+          "tag": "viralshorts",
+          "videos": 4,
+          "channels": 4,
+          "views": 3997,
+          "generic": true
+        },
+        {
+          "tag": "amazingfacts",
+          "videos": 4,
+          "channels": 4,
+          "views": 2747,
+          "generic": false
+        },
+        {
+          "tag": "businesshistory",
+          "videos": 4,
+          "channels": 4,
+          "views": 2192,
+          "generic": false
+        },
+        {
+          "tag": "business",
+          "videos": 4,
+          "channels": 4,
+          "views": 1369,
+          "generic": false
+        },
+        {
+          "tag": "inventor",
+          "videos": 4,
+          "channels": 4,
+          "views": 586,
+          "generic": false
+        },
+        {
+          "tag": "technews",
+          "videos": 3,
+          "channels": 3,
+          "views": 777923,
+          "generic": false
+        },
+        {
+          "tag": "apple",
+          "videos": 3,
+          "channels": 3,
+          "views": 193409,
+          "generic": false
+        },
+        {
+          "tag": "flyingcar",
+          "videos": 3,
+          "channels": 3,
+          "views": 152903,
+          "generic": false
+        },
+        {
+          "tag": "elonmusk",
+          "videos": 3,
+          "channels": 3,
+          "views": 152889,
+          "generic": false
+        },
+        {
+          "tag": "spacex",
+          "videos": 3,
+          "channels": 3,
+          "views": 149337,
+          "generic": false
+        },
+        {
+          "tag": "story",
+          "videos": 3,
+          "channels": 3,
+          "views": 63407,
+          "generic": false
+        },
+        {
+          "tag": "hindifacts",
+          "videos": 3,
+          "channels": 3,
+          "views": 3521,
+          "generic": false
+        },
+        {
+          "tag": "techhistory",
+          "videos": 3,
+          "channels": 3,
+          "views": 2353,
+          "generic": false
+        },
+        {
+          "tag": "finance",
+          "videos": 3,
+          "channels": 3,
+          "views": 1805,
+          "generic": false
+        }
+      ]
+    },
+    "ch05-history": {
+      "queries": [
+        "history story shorts",
+        "forgotten history moment shorts"
+      ],
+      "shorts": 81,
+      "distinct_channels": 69,
+      "shorts_with_hashtags": 81,
+      "hashtags": [
+        {
+          "tag": "shorts",
+          "videos": 79,
+          "channels": 67,
+          "views": 270259037,
+          "generic": true
+        },
+        {
+          "tag": "history",
+          "videos": 28,
+          "channels": 25,
+          "views": 65471655,
+          "generic": false
+        },
+        {
+          "tag": "youtubeshorts",
+          "videos": 10,
+          "channels": 10,
+          "views": 72475113,
+          "generic": true
+        },
+        {
+          "tag": "forgottenhistory",
+          "videos": 10,
+          "channels": 9,
+          "views": 2776,
+          "generic": false
+        },
+        {
+          "tag": "viral",
+          "videos": 9,
+          "channels": 8,
+          "views": 35336876,
+          "generic": true
+        },
+        {
+          "tag": "historyshorts",
+          "videos": 7,
+          "channels": 7,
+          "views": 4852808,
+          "generic": false
+        },
+        {
+          "tag": "facts",
+          "videos": 7,
+          "channels": 6,
+          "views": 67056683,
+          "generic": false
+        },
+        {
+          "tag": "historyfacts",
+          "videos": 5,
+          "channels": 5,
+          "views": 3107,
+          "generic": false
+        },
+        {
+          "tag": "ancienthistory",
+          "videos": 5,
+          "channels": 4,
+          "views": 8070802,
+          "generic": false
+        },
+        {
+          "tag": "story",
+          "videos": 4,
+          "channels": 4,
+          "views": 15962850,
+          "generic": false
+        },
+        {
+          "tag": "mystery",
+          "videos": 4,
+          "channels": 3,
+          "views": 6507501,
+          "generic": false
+        },
+        {
+          "tag": "shortsfeed",
+          "videos": 3,
+          "channels": 3,
+          "views": 38518767,
+          "generic": true
+        },
+        {
+          "tag": "hindumythology",
+          "videos": 3,
+          "channels": 3,
+          "views": 34678069,
+          "generic": false
+        },
+        {
+          "tag": "trending",
+          "videos": 3,
+          "channels": 3,
+          "views": 17942699,
+          "generic": true
+        },
+        {
+          "tag": "historydocumentary",
+          "videos": 3,
+          "channels": 3,
+          "views": 3218923,
+          "generic": false
+        },
+        {
+          "tag": "historicalfacts",
+          "videos": 3,
+          "channels": 3,
+          "views": 3218439,
+          "generic": false
+        },
+        {
+          "tag": "viralshorts",
+          "videos": 3,
+          "channels": 3,
+          "views": 2668219,
+          "generic": true
+        },
+        {
+          "tag": "fyp",
+          "videos": 3,
+          "channels": 3,
+          "views": 2419152,
+          "generic": true
+        },
+        {
+          "tag": "historicalphotos",
+          "videos": 3,
+          "channels": 3,
+          "views": 1529,
+          "generic": false
+        },
+        {
+          "tag": "militaryhistory",
+          "videos": 3,
+          "channels": 3,
+          "views": 694,
+          "generic": false
+        },
+        {
+          "tag": "wwii",
+          "videos": 3,
+          "channels": 3,
+          "views": 252,
+          "generic": false
+        },
+        {
+          "tag": "ushistory",
+          "videos": 3,
+          "channels": 3,
+          "views": 211,
+          "generic": false
+        },
+        {
+          "tag": "americanhistory",
+          "videos": 3,
+          "channels": 3,
+          "views": 41,
+          "generic": false
+        },
+        {
+          "tag": "documentary",
+          "videos": 3,
+          "channels": 2,
+          "views": 8070714,
+          "generic": false
+        },
+        {
+          "tag": "onthisday",
+          "videos": 3,
+          "channels": 2,
+          "views": 1320,
+          "generic": false
+        },
+        {
+          "tag": "mahadev",
+          "videos": 2,
+          "channels": 2,
+          "views": 36501648,
+          "generic": false
+        },
+        {
+          "tag": "sanatandharma",
+          "videos": 2,
+          "channels": 2,
+          "views": 32011431,
+          "generic": false
+        },
+        {
+          "tag": "love",
+          "videos": 2,
+          "channels": 2,
+          "views": 14306187,
+          "generic": false
+        },
+        {
+          "tag": "france",
+          "videos": 2,
+          "channels": 2,
+          "views": 12902301,
+          "generic": false
+        },
+        {
+          "tag": "frenchhistory",
+          "videos": 2,
+          "channels": 2,
+          "views": 8307799,
+          "generic": false
+        },
+        {
+          "tag": "india",
+          "videos": 2,
+          "channels": 2,
+          "views": 6507362,
+          "generic": false
+        },
+        {
+          "tag": "ramayana",
+          "videos": 2,
+          "channels": 2,
+          "views": 5693339,
+          "generic": false
+        },
+        {
+          "tag": "motivation",
+          "videos": 2,
+          "channels": 2,
+          "views": 5279304,
+          "generic": false
+        },
+        {
+          "tag": "foryou",
+          "videos": 2,
+          "channels": 2,
+          "views": 4591900,
+          "generic": true
+        },
+        {
+          "tag": "short",
+          "videos": 2,
+          "channels": 2,
+          "views": 468084,
+          "generic": true
+        },
+        {
+          "tag": "oldphotos",
+          "videos": 2,
+          "channels": 2,
+          "views": 1429,
+          "generic": false
+        },
+        {
+          "tag": "didyouknow",
+          "videos": 2,
+          "channels": 2,
+          "views": 1391,
+          "generic": false
+        },
+        {
+          "tag": "darkhistory",
+          "videos": 2,
+          "channels": 2,
+          "views": 1028,
+          "generic": false
+        },
+        {
+          "tag": "rarefootage",
+          "videos": 2,
+          "channels": 2,
+          "views": 153,
+          "generic": false
+        },
+        {
+          "tag": "historicalfootage",
+          "videos": 2,
+          "channels": 2,
+          "views": 152,
+          "generic": false
+        }
+      ]
+    },
+    "ch06-food": {
+      "queries": [
+        "food science explained shorts",
+        "why food story shorts"
+      ],
+      "shorts": 100,
+      "distinct_channels": 81,
+      "shorts_with_hashtags": 99,
+      "hashtags": [
+        {
+          "tag": "shorts",
+          "videos": 96,
+          "channels": 77,
+          "views": 194899315,
+          "generic": true
+        },
+        {
+          "tag": "foodscience",
+          "videos": 27,
+          "channels": 24,
+          "views": 7373500,
+          "generic": false
+        },
+        {
+          "tag": "youtubeshorts",
+          "videos": 23,
+          "channels": 17,
+          "views": 23094586,
+          "generic": true
+        },
+        {
+          "tag": "sciencefacts",
+          "videos": 15,
+          "channels": 14,
+          "views": 19887872,
+          "generic": false
+        },
+        {
+          "tag": "food",
+          "videos": 19,
+          "channels": 13,
+          "views": 30201080,
+          "generic": false
+        },
+        {
+          "tag": "science",
+          "videos": 15,
+          "channels": 13,
+          "views": 18865243,
+          "generic": false
+        },
+        {
+          "tag": "indianfood",
+          "videos": 16,
+          "channels": 12,
+          "views": 32766210,
+          "generic": false
+        },
+        {
+          "tag": "foodshorts",
+          "videos": 15,
+          "channels": 11,
+          "views": 42918612,
+          "generic": false
+        },
+        {
+          "tag": "didyouknow",
+          "videos": 11,
+          "channels": 11,
+          "views": 504563,
+          "generic": false
+        },
+        {
+          "tag": "viral",
+          "videos": 12,
+          "channels": 9,
+          "views": 10723638,
+          "generic": true
+        },
+        {
+          "tag": "cooking",
+          "videos": 8,
+          "channels": 7,
+          "views": 6467719,
+          "generic": false
+        },
+        {
+          "tag": "foodstory",
+          "videos": 8,
+          "channels": 6,
+          "views": 5781879,
+          "generic": false
+        },
+        {
+          "tag": "facts",
+          "videos": 7,
+          "channels": 6,
+          "views": 9944760,
+          "generic": false
+        },
+        {
+          "tag": "ghiblistyle",
+          "videos": 6,
+          "channels": 6,
+          "views": 11415850,
+          "generic": false
+        },
+        {
+          "tag": "trending",
+          "videos": 7,
+          "channels": 5,
+          "views": 14101138,
+          "generic": true
+        },
+        {
+          "tag": "ytshorts",
+          "videos": 6,
+          "channels": 5,
+          "views": 16795626,
+          "generic": true
+        },
+        {
+          "tag": "desifood",
+          "videos": 6,
+          "channels": 5,
+          "views": 12870860,
+          "generic": false
+        },
+        {
+          "tag": "villagecooking",
+          "videos": 5,
+          "channels": 5,
+          "views": 3167361,
+          "generic": false
+        },
+        {
+          "tag": "amazingfacts",
+          "videos": 5,
+          "channels": 5,
+          "views": 2360495,
+          "generic": false
+        },
+        {
+          "tag": "nutritionfacts",
+          "videos": 5,
+          "channels": 5,
+          "views": 605227,
+          "generic": false
+        },
+        {
+          "tag": "fyp",
+          "videos": 8,
+          "channels": 4,
+          "views": 5415257,
+          "generic": true
+        },
+        {
+          "tag": "foodfacts",
+          "videos": 8,
+          "channels": 4,
+          "views": 151933,
+          "generic": false
+        },
+        {
+          "tag": "health",
+          "videos": 7,
+          "channels": 4,
+          "views": 5970377,
+          "generic": false
+        },
+        {
+          "tag": "aivideo",
+          "videos": 5,
+          "channels": 4,
+          "views": 11085345,
+          "generic": false
+        },
+        {
+          "tag": "streetfood",
+          "videos": 5,
+          "channels": 4,
+          "views": 5472446,
+          "generic": false
+        },
+        {
+          "tag": "explained",
+          "videos": 5,
+          "channels": 4,
+          "views": 5138367,
+          "generic": false
+        },
+        {
+          "tag": "aistory",
+          "videos": 5,
+          "channels": 4,
+          "views": 4584464,
+          "generic": false
+        },
+        {
+          "tag": "foodanimation",
+          "videos": 4,
+          "channels": 4,
+          "views": 34943555,
+          "generic": false
+        },
+        {
+          "tag": "familydrama",
+          "videos": 4,
+          "channels": 4,
+          "views": 14749778,
+          "generic": false
+        },
+        {
+          "tag": "biology",
+          "videos": 4,
+          "channels": 4,
+          "views": 12261517,
+          "generic": false
+        },
+        {
+          "tag": "momos",
+          "videos": 4,
+          "channels": 4,
+          "views": 10026510,
+          "generic": false
+        },
+        {
+          "tag": "shortvideo",
+          "videos": 4,
+          "channels": 4,
+          "views": 3141203,
+          "generic": true
+        },
+        {
+          "tag": "india",
+          "videos": 6,
+          "channels": 3,
+          "views": 22857966,
+          "generic": false
+        },
+        {
+          "tag": "foodvlog",
+          "videos": 6,
+          "channels": 3,
+          "views": 21341829,
+          "generic": false
+        },
+        {
+          "tag": "foodie",
+          "videos": 6,
+          "channels": 3,
+          "views": 20807632,
+          "generic": false
+        },
+        {
+          "tag": "cookingstory",
+          "videos": 6,
+          "channels": 3,
+          "views": 14126503,
+          "generic": false
+        },
+        {
+          "tag": "emotionalstory",
+          "videos": 5,
+          "channels": 3,
+          "views": 23224457,
+          "generic": false
+        },
+        {
+          "tag": "story",
+          "videos": 4,
+          "channels": 3,
+          "views": 11992545,
+          "generic": false
+        },
+        {
+          "tag": "digestion",
+          "videos": 4,
+          "channels": 3,
+          "views": 3706576,
+          "generic": false
+        },
+        {
+          "tag": "ai",
+          "videos": 4,
+          "channels": 3,
+          "views": 2242181,
+          "generic": false
+        }
+      ]
+    },
+    "ch07-maps": {
+      "queries": [
+        "geography map explained shorts",
+        "weird border story shorts"
+      ],
+      "shorts": 100,
+      "distinct_channels": 88,
+      "shorts_with_hashtags": 98,
+      "hashtags": [
+        {
+          "tag": "shorts",
+          "videos": 90,
+          "channels": 81,
+          "views": 40613329,
+          "generic": true
+        },
+        {
+          "tag": "geography",
+          "videos": 78,
+          "channels": 69,
+          "views": 47400817,
+          "generic": false
+        },
+        {
+          "tag": "history",
+          "videos": 31,
+          "channels": 29,
+          "views": 22364118,
+          "generic": false
+        },
+        {
+          "tag": "maps",
+          "videos": 29,
+          "channels": 27,
+          "views": 17585786,
+          "generic": false
+        },
+        {
+          "tag": "geographyfacts",
+          "videos": 18,
+          "channels": 17,
+          "views": 9078389,
+          "generic": false
+        },
+        {
+          "tag": "youtubeshorts",
+          "videos": 17,
+          "channels": 15,
+          "views": 5959416,
+          "generic": true
+        },
+        {
+          "tag": "map",
+          "videos": 15,
+          "channels": 13,
+          "views": 15305596,
+          "generic": false
+        },
+        {
+          "tag": "mapfacts",
+          "videos": 13,
+          "channels": 13,
+          "views": 5440995,
+          "generic": false
+        },
+        {
+          "tag": "mapanimation",
+          "videos": 15,
+          "channels": 12,
+          "views": 7123077,
+          "generic": false
+        },
+        {
+          "tag": "usa",
+          "videos": 12,
+          "channels": 12,
+          "views": 3618719,
+          "generic": false
+        },
+        {
+          "tag": "india",
+          "videos": 13,
+          "channels": 11,
+          "views": 11529552,
+          "generic": false
+        },
+        {
+          "tag": "canada",
+          "videos": 11,
+          "channels": 11,
+          "views": 1442515,
+          "generic": false
+        },
+        {
+          "tag": "facts",
+          "videos": 11,
+          "channels": 10,
+          "views": 7831103,
+          "generic": false
+        },
+        {
+          "tag": "borders",
+          "videos": 10,
+          "channels": 9,
+          "views": 3243429,
+          "generic": false
+        },
+        {
+          "tag": "weirdborders",
+          "videos": 9,
+          "channels": 8,
+          "views": 12534,
+          "generic": false
+        },
+        {
+          "tag": "worldmap",
+          "videos": 8,
+          "channels": 8,
+          "views": 2531186,
+          "generic": false
+        },
+        {
+          "tag": "indiangeography",
+          "videos": 8,
+          "channels": 7,
+          "views": 4392334,
+          "generic": false
+        },
+        {
+          "tag": "didyouknow",
+          "videos": 7,
+          "channels": 7,
+          "views": 3236092,
+          "generic": false
+        },
+        {
+          "tag": "finland",
+          "videos": 7,
+          "channels": 7,
+          "views": 3633,
+          "generic": false
+        },
+        {
+          "tag": "sweden",
+          "videos": 7,
+          "channels": 7,
+          "views": 3633,
+          "generic": false
+        },
+        {
+          "tag": "geopolitics",
+          "videos": 6,
+          "channels": 6,
+          "views": 5292886,
+          "generic": false
+        },
+        {
+          "tag": "europe",
+          "videos": 6,
+          "channels": 6,
+          "views": 2811719,
+          "generic": false
+        },
+        {
+          "tag": "geographyshorts",
+          "videos": 6,
+          "channels": 6,
+          "views": 1353488,
+          "generic": false
+        },
+        {
+          "tag": "baarle",
+          "videos": 6,
+          "channels": 6,
+          "views": 7366,
+          "generic": false
+        },
+        {
+          "tag": "belgium",
+          "videos": 6,
+          "channels": 6,
+          "views": 7113,
+          "generic": false
+        },
+        {
+          "tag": "netherlands",
+          "videos": 6,
+          "channels": 6,
+          "views": 7113,
+          "generic": false
+        },
+        {
+          "tag": "worldfacts",
+          "videos": 6,
+          "channels": 5,
+          "views": 3516391,
+          "generic": false
+        },
+        {
+          "tag": "worldgeography",
+          "videos": 5,
+          "channels": 5,
+          "views": 4237151,
+          "generic": false
+        },
+        {
+          "tag": "worldhistory",
+          "videos": 5,
+          "channels": 5,
+          "views": 4418,
+          "generic": false
+        },
+        {
+          "tag": "amazingfacts",
+          "videos": 5,
+          "channels": 5,
+          "views": 2354,
+          "generic": false
+        },
+        {
+          "tag": "pakistan",
+          "videos": 5,
+          "channels": 4,
+          "views": 4325041,
+          "generic": false
+        },
+        {
+          "tag": "funfacts",
+          "videos": 5,
+          "channels": 4,
+          "views": 8746,
+          "generic": false
+        },
+        {
+          "tag": "countryballs",
+          "videos": 4,
+          "channels": 4,
+          "views": 7946542,
+          "generic": false
+        },
+        {
+          "tag": "geoshorts",
+          "videos": 4,
+          "channels": 4,
+          "views": 3622474,
+          "generic": false
+        },
+        {
+          "tag": "historyshorts",
+          "videos": 4,
+          "channels": 4,
+          "views": 3230142,
+          "generic": false
+        },
+        {
+          "tag": "border",
+          "videos": 4,
+          "channels": 4,
+          "views": 3131588,
+          "generic": false
+        },
+        {
+          "tag": "education",
+          "videos": 4,
+          "channels": 4,
+          "views": 2349102,
+          "generic": false
+        },
+        {
+          "tag": "strangeborders",
+          "videos": 4,
+          "channels": 4,
+          "views": 4964,
+          "generic": false
+        },
+        {
+          "tag": "animation",
+          "videos": 4,
+          "channels": 3,
+          "views": 2865603,
+          "generic": false
+        },
+        {
+          "tag": "learn",
+          "videos": 3,
+          "channels": 3,
+          "views": 7627811,
+          "generic": false
+        }
+      ]
+    },
+    "ch08-words": {
+      "queries": [
+        "word origin etymology shorts",
+        "english language story shorts"
+      ],
+      "shorts": 100,
+      "distinct_channels": 86,
+      "shorts_with_hashtags": 99,
+      "hashtags": [
+        {
+          "tag": "shorts",
+          "videos": 99,
+          "channels": 85,
+          "views": 35638364,
+          "generic": true
+        },
+        {
+          "tag": "etymology",
+          "videos": 41,
+          "channels": 32,
+          "views": 2159015,
+          "generic": false
+        },
+        {
+          "tag": "history",
+          "videos": 27,
+          "channels": 23,
+          "views": 1194139,
+          "generic": false
+        },
+        {
+          "tag": "wordorigins",
+          "videos": 23,
+          "channels": 15,
+          "views": 203731,
+          "generic": false
+        },
+        {
+          "tag": "didyouknow",
+          "videos": 22,
+          "channels": 15,
+          "views": 35062,
+          "generic": false
+        },
+        {
+          "tag": "learnenglish",
+          "videos": 15,
+          "channels": 14,
+          "views": 249717,
+          "generic": false
+        },
+        {
+          "tag": "language",
+          "videos": 11,
+          "channels": 9,
+          "views": 250949,
+          "generic": false
+        },
+        {
+          "tag": "english",
+          "videos": 8,
+          "channels": 8,
+          "views": 189943,
+          "generic": false
+        },
+        {
+          "tag": "historyfacts",
+          "videos": 8,
+          "channels": 6,
+          "views": 34371,
+          "generic": false
+        },
+        {
+          "tag": "englishwords",
+          "videos": 7,
+          "channels": 6,
+          "views": 274965,
+          "generic": false
+        },
+        {
+          "tag": "englishvocabulary",
+          "videos": 6,
+          "channels": 6,
+          "views": 28606479,
+          "generic": false
+        },
+        {
+          "tag": "youtubeshorts",
+          "videos": 6,
+          "channels": 6,
+          "views": 1336463,
+          "generic": true
+        },
+        {
+          "tag": "englishspeaking",
+          "videos": 7,
+          "channels": 5,
+          "views": 33733,
+          "generic": false
+        },
+        {
+          "tag": "englishlanguage",
+          "videos": 5,
+          "channels": 5,
+          "views": 112287,
+          "generic": false
+        },
+        {
+          "tag": "englishstory",
+          "videos": 5,
+          "channels": 5,
+          "views": 30768,
+          "generic": false
+        },
+        {
+          "tag": "words",
+          "videos": 5,
+          "channels": 5,
+          "views": 18602,
+          "generic": false
+        },
+        {
+          "tag": "wordhistory",
+          "videos": 5,
+          "channels": 5,
+          "views": 9997,
+          "generic": false
+        },
+        {
+          "tag": "funfacts",
+          "videos": 5,
+          "channels": 5,
+          "views": 7476,
+          "generic": false
+        },
+        {
+          "tag": "facts",
+          "videos": 5,
+          "channels": 4,
+          "views": 31615,
+          "generic": false
+        },
+        {
+          "tag": "signlanguage",
+          "videos": 4,
+          "channels": 4,
+          "views": 245310,
+          "generic": false
+        },
+        {
+          "tag": "shortvideo",
+          "videos": 4,
+          "channels": 4,
+          "views": 144870,
+          "generic": true
+        },
+        {
+          "tag": "ok",
+          "videos": 4,
+          "channels": 4,
+          "views": 6398,
+          "generic": false
+        },
+        {
+          "tag": "viral",
+          "videos": 4,
+          "channels": 4,
+          "views": 4955,
+          "generic": true
+        },
+        {
+          "tag": "moralstory",
+          "videos": 4,
+          "channels": 4,
+          "views": 3797,
+          "generic": false
+        },
+        {
+          "tag": "geography",
+          "videos": 4,
+          "channels": 3,
+          "views": 1130507,
+          "generic": false
+        },
+        {
+          "tag": "comedyshorts",
+          "videos": 3,
+          "channels": 3,
+          "views": 387605,
+          "generic": false
+        },
+        {
+          "tag": "vocabulary",
+          "videos": 3,
+          "channels": 3,
+          "views": 37094,
+          "generic": false
+        },
+        {
+          "tag": "languagefacts",
+          "videos": 3,
+          "channels": 3,
+          "views": 6967,
+          "generic": false
+        },
+        {
+          "tag": "reels",
+          "videos": 3,
+          "channels": 3,
+          "views": 6960,
+          "generic": false
+        },
+        {
+          "tag": "englishlearning",
+          "videos": 3,
+          "channels": 3,
+          "views": 5475,
+          "generic": false
+        },
+        {
+          "tag": "story",
+          "videos": 3,
+          "channels": 3,
+          "views": 5308,
+          "generic": false
+        },
+        {
+          "tag": "animation",
+          "videos": 3,
+          "channels": 3,
+          "views": 3674,
+          "generic": false
+        },
+        {
+          "tag": "trending",
+          "videos": 3,
+          "channels": 3,
+          "views": 3544,
+          "generic": true
+        },
+        {
+          "tag": "wordorigin",
+          "videos": 3,
+          "channels": 2,
+          "views": 5428,
+          "generic": false
+        },
+        {
+          "tag": "maps",
+          "videos": 2,
+          "channels": 2,
+          "views": 1127432,
+          "generic": false
+        },
+        {
+          "tag": "culturaldifferences",
+          "videos": 2,
+          "channels": 2,
+          "views": 309054,
+          "generic": false
+        },
+        {
+          "tag": "cannabiseducation",
+          "videos": 2,
+          "channels": 2,
+          "views": 151927,
+          "generic": false
+        },
+        {
+          "tag": "short",
+          "videos": 2,
+          "channels": 2,
+          "views": 142886,
+          "generic": true
+        },
+        {
+          "tag": "englishforkids",
+          "videos": 2,
+          "channels": 2,
+          "views": 142236,
+          "generic": false
+        },
+        {
+          "tag": "englishshorts",
+          "videos": 2,
+          "channels": 2,
+          "views": 142236,
+          "generic": false
+        }
+      ]
+    },
+    "ch09-horror": {
+      "queries": [
+        "original horror story shorts",
+        "scary story series part 1 shorts"
+      ],
+      "shorts": 84,
+      "distinct_channels": 64,
+      "shorts_with_hashtags": 81,
+      "hashtags": [
+        {
+          "tag": "shorts",
+          "videos": 66,
+          "channels": 48,
+          "views": 153657168,
+          "generic": true
+        },
+        {
+          "tag": "bhoot",
+          "videos": 32,
+          "channels": 22,
+          "views": 75107004,
+          "generic": false
+        },
+        {
+          "tag": "horrorstories",
+          "videos": 32,
+          "channels": 22,
+          "views": 41471868,
+          "generic": false
+        },
+        {
+          "tag": "horror",
+          "videos": 22,
+          "channels": 22,
+          "views": 83761866,
+          "generic": false
+        },
+        {
+          "tag": "ghost",
+          "videos": 29,
+          "channels": 19,
+          "views": 43921273,
+          "generic": false
+        },
+        {
+          "tag": "haunted",
+          "videos": 25,
+          "channels": 15,
+          "views": 34732883,
+          "generic": false
+        },
+        {
+          "tag": "scarystories",
+          "videos": 25,
+          "channels": 15,
+          "views": 33986569,
+          "generic": false
+        },
+        {
+          "tag": "bhootwala",
+          "videos": 24,
+          "channels": 14,
+          "views": 30007395,
+          "generic": false
+        },
+        {
+          "tag": "horrorstory",
+          "videos": 14,
+          "channels": 14,
+          "views": 32242921,
+          "generic": false
+        },
+        {
+          "tag": "bhootwalacartoon",
+          "videos": 23,
+          "channels": 13,
+          "views": 29147937,
+          "generic": false
+        },
+        {
+          "tag": "cartoon",
+          "videos": 23,
+          "channels": 13,
+          "views": 28795107,
+          "generic": false
+        },
+        {
+          "tag": "bhootbhoot",
+          "videos": 22,
+          "channels": 12,
+          "views": 28313744,
+          "generic": false
+        },
+        {
+          "tag": "ghoststories",
+          "videos": 22,
+          "channels": 12,
+          "views": 28313744,
+          "generic": false
+        },
+        {
+          "tag": "jinn",
+          "videos": 22,
+          "channels": 12,
+          "views": 28313744,
+          "generic": false
+        },
+        {
+          "tag": "khaufnaakhaadsa",
+          "videos": 22,
+          "channels": 12,
+          "views": 28313744,
+          "generic": false
+        },
+        {
+          "tag": "latesttruehorrorstory",
+          "videos": 22,
+          "channels": 12,
+          "views": 28313744,
+          "generic": false
+        },
+        {
+          "tag": "ghoststory",
+          "videos": 10,
+          "channels": 10,
+          "views": 22733937,
+          "generic": false
+        },
+        {
+          "tag": "youtubeshorts",
+          "videos": 8,
+          "channels": 8,
+          "views": 31325705,
+          "generic": true
+        },
+        {
+          "tag": "creepy",
+          "videos": 8,
+          "channels": 8,
+          "views": 21076870,
+          "generic": false
+        },
+        {
+          "tag": "hindihorrorstory",
+          "videos": 7,
+          "channels": 7,
+          "views": 17258723,
+          "generic": false
+        },
+        {
+          "tag": "horrorshorts",
+          "videos": 7,
+          "channels": 7,
+          "views": 8943332,
+          "generic": false
+        },
+        {
+          "tag": "viral",
+          "videos": 6,
+          "channels": 6,
+          "views": 54272434,
+          "generic": true
+        },
+        {
+          "tag": "scarystory",
+          "videos": 6,
+          "channels": 6,
+          "views": 15005993,
+          "generic": false
+        },
+        {
+          "tag": "trending",
+          "videos": 5,
+          "channels": 5,
+          "views": 47891510,
+          "generic": true
+        },
+        {
+          "tag": "scary",
+          "videos": 5,
+          "channels": 5,
+          "views": 32118985,
+          "generic": false
+        },
+        {
+          "tag": "hindihorror",
+          "videos": 5,
+          "channels": 5,
+          "views": 17887451,
+          "generic": false
+        },
+        {
+          "tag": "funny",
+          "videos": 4,
+          "channels": 4,
+          "views": 13715846,
+          "generic": false
+        },
+        {
+          "tag": "bhootkikahani",
+          "videos": 4,
+          "channels": 4,
+          "views": 11835135,
+          "generic": false
+        },
+        {
+          "tag": "story",
+          "videos": 4,
+          "channels": 4,
+          "views": 2647103,
+          "generic": false
+        },
+        {
+          "tag": "movie",
+          "videos": 3,
+          "channels": 3,
+          "views": 18053985,
+          "generic": false
+        },
+        {
+          "tag": "fyp",
+          "videos": 3,
+          "channels": 3,
+          "views": 17710767,
+          "generic": true
+        },
+        {
+          "tag": "viralshorts",
+          "videos": 3,
+          "channels": 3,
+          "views": 17673627,
+          "generic": true
+        },
+        {
+          "tag": "horrorshortfilm",
+          "videos": 3,
+          "channels": 3,
+          "views": 6509963,
+          "generic": false
+        },
+        {
+          "tag": "paranormal",
+          "videos": 3,
+          "channels": 3,
+          "views": 6334550,
+          "generic": false
+        },
+        {
+          "tag": "shortvideo",
+          "videos": 3,
+          "channels": 3,
+          "views": 5160928,
+          "generic": true
+        },
+        {
+          "tag": "horroranimation",
+          "videos": 3,
+          "channels": 3,
+          "views": 4321341,
+          "generic": false
+        },
+        {
+          "tag": "chudail",
+          "videos": 3,
+          "channels": 3,
+          "views": 3013829,
+          "generic": false
+        },
+        {
+          "tag": "analoghorror",
+          "videos": 4,
+          "channels": 2,
+          "views": 4214824,
+          "generic": false
+        },
+        {
+          "tag": "animation",
+          "videos": 2,
+          "channels": 2,
+          "views": 29633392,
+          "generic": false
+        },
+        {
+          "tag": "ai",
+          "videos": 2,
+          "channels": 2,
+          "views": 27600115,
+          "generic": false
+        }
+      ]
+    },
+    "ch10-psychology": {
+      "queries": [
+        "psychology experiment story shorts",
+        "brain bias explained shorts"
+      ],
+      "shorts": 98,
+      "distinct_channels": 92,
+      "shorts_with_hashtags": 98,
+      "hashtags": [
+        {
+          "tag": "shorts",
+          "videos": 98,
+          "channels": 92,
+          "views": 12212579,
+          "generic": true
+        },
+        {
+          "tag": "psychology",
+          "videos": 73,
+          "channels": 68,
+          "views": 10049379,
+          "generic": false
+        },
+        {
+          "tag": "psychologyfacts",
+          "videos": 28,
+          "channels": 27,
+          "views": 663424,
+          "generic": false
+        },
+        {
+          "tag": "mindset",
+          "videos": 18,
+          "channels": 16,
+          "views": 1470338,
+          "generic": false
+        },
+        {
+          "tag": "humanbehavior",
+          "videos": 14,
+          "channels": 14,
+          "views": 41343,
+          "generic": false
+        },
+        {
+          "tag": "cognitivebias",
+          "videos": 14,
+          "channels": 14,
+          "views": 24013,
+          "generic": false
+        },
+        {
+          "tag": "history",
+          "videos": 13,
+          "channels": 13,
+          "views": 8476139,
+          "generic": false
+        },
+        {
+          "tag": "darkpsychology",
+          "videos": 13,
+          "channels": 12,
+          "views": 645843,
+          "generic": false
+        },
+        {
+          "tag": "confirmationbias",
+          "videos": 13,
+          "channels": 12,
+          "views": 19644,
+          "generic": false
+        },
+        {
+          "tag": "selfimprovement",
+          "videos": 12,
+          "channels": 11,
+          "views": 1427567,
+          "generic": false
+        },
+        {
+          "tag": "negativitybias",
+          "videos": 11,
+          "channels": 11,
+          "views": 23151,
+          "generic": false
+        },
+        {
+          "tag": "facts",
+          "videos": 11,
+          "channels": 11,
+          "views": 20380,
+          "generic": false
+        },
+        {
+          "tag": "brainfacts",
+          "videos": 13,
+          "channels": 10,
+          "views": 20517,
+          "generic": false
+        },
+        {
+          "tag": "didyouknow",
+          "videos": 10,
+          "channels": 10,
+          "views": 8473935,
+          "generic": false
+        },
+        {
+          "tag": "youtubeshorts",
+          "videos": 8,
+          "channels": 8,
+          "views": 8464713,
+          "generic": true
+        },
+        {
+          "tag": "science",
+          "videos": 8,
+          "channels": 8,
+          "views": 15791,
+          "generic": false
+        },
+        {
+          "tag": "humanpsychology",
+          "videos": 8,
+          "channels": 7,
+          "views": 26412,
+          "generic": false
+        },
+        {
+          "tag": "sciencefacts",
+          "videos": 7,
+          "channels": 7,
+          "views": 9389,
+          "generic": false
+        },
+        {
+          "tag": "criticalthinking",
+          "videos": 7,
+          "channels": 6,
+          "views": 9598,
+          "generic": false
+        },
+        {
+          "tag": "experiment",
+          "videos": 6,
+          "channels": 6,
+          "views": 21072,
+          "generic": false
+        },
+        {
+          "tag": "darkhistory",
+          "videos": 6,
+          "channels": 6,
+          "views": 8647,
+          "generic": false
+        },
+        {
+          "tag": "explained",
+          "videos": 8,
+          "channels": 5,
+          "views": 9172,
+          "generic": false
+        },
+        {
+          "tag": "viral",
+          "videos": 5,
+          "channels": 5,
+          "views": 8473243,
+          "generic": true
+        },
+        {
+          "tag": "truestory",
+          "videos": 5,
+          "channels": 5,
+          "views": 8461122,
+          "generic": false
+        },
+        {
+          "tag": "selfawareness",
+          "videos": 5,
+          "channels": 5,
+          "views": 31800,
+          "generic": false
+        },
+        {
+          "tag": "animation",
+          "videos": 5,
+          "channels": 5,
+          "views": 21919,
+          "generic": false
+        },
+        {
+          "tag": "viralshorts",
+          "videos": 5,
+          "channels": 5,
+          "views": 18992,
+          "generic": true
+        },
+        {
+          "tag": "milgram",
+          "videos": 5,
+          "channels": 5,
+          "views": 6599,
+          "generic": false
+        },
+        {
+          "tag": "obedience",
+          "videos": 5,
+          "channels": 5,
+          "views": 6360,
+          "generic": false
+        },
+        {
+          "tag": "mindblowingfacts",
+          "videos": 5,
+          "channels": 5,
+          "views": 5999,
+          "generic": false
+        },
+        {
+          "tag": "storytime",
+          "videos": 4,
+          "channels": 4,
+          "views": 637712,
+          "generic": false
+        },
+        {
+          "tag": "socialexperiment",
+          "videos": 4,
+          "channels": 4,
+          "views": 30810,
+          "generic": false
+        },
+        {
+          "tag": "personalgrowth",
+          "videos": 4,
+          "channels": 4,
+          "views": 9302,
+          "generic": false
+        },
+        {
+          "tag": "neuroscience",
+          "videos": 4,
+          "channels": 4,
+          "views": 6160,
+          "generic": false
+        },
+        {
+          "tag": "interestingfacts",
+          "videos": 4,
+          "channels": 4,
+          "views": 5558,
+          "generic": false
+        },
+        {
+          "tag": "psychologyshorts",
+          "videos": 4,
+          "channels": 4,
+          "views": 5431,
+          "generic": false
+        },
+        {
+          "tag": "humanbrain",
+          "videos": 4,
+          "channels": 4,
+          "views": 4541,
+          "generic": false
+        },
+        {
+          "tag": "overthinking",
+          "videos": 4,
+          "channels": 4,
+          "views": 4124,
+          "generic": false
+        },
+        {
+          "tag": "hindifacts",
+          "videos": 4,
+          "channels": 3,
+          "views": 8008,
+          "generic": false
+        },
+        {
+          "tag": "lifelessons",
+          "videos": 3,
+          "channels": 3,
+          "views": 632606,
+          "generic": false
+        }
+      ]
+    }
+  }
+}
