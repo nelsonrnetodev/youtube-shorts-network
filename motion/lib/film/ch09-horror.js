@@ -516,7 +516,8 @@
   /** [reveal: Closing line ; view=place ; match=SHORT RED LINE] — the lights fail, the figure is close, then the end card */
   shots.reveal = (g, s, t, e) => {
     const [sp0, sp1] = F.spoken(s), last = F.data.shots.filter((x) => x.i < s.i && (x.kind === "scene" || x.kind === "cam")).pop();
-    const view = viewOf(F.kv(s, "view", last ? F.kv(last, "view", last.args[0] || "") : "hallway")), lost = Math.max(sp0 + 1.5, F.cueText(s, "fiction", sp1 - 1.2) - 0.4);
+    const view = viewOf(F.kv(s, "view", last ? F.kv(last, "view", last.args[0] || "") : "hallway")), lost = Math.max(sp0 + 1.5, F.cueText(s, F.arg(s, 0, ""), sp1 - 2.4) - 0.4);
+    const card = F.clamp(lost + 2.2, lost + 0.8, Math.max(lost + 0.8, s.t1 - 1.9));   // the film's end title
     const f1 = F.lerp(sp0, lost, 0.45), f2 = F.lerp(sp0, lost, 0.7), f3 = lost - 0.55;
     if (t < lost) {
       const off = (t > f1 && t < f1 + 0.14) || (t > f2 && t < f2 + 0.22) || (t > f3 - 0.05 && t < f3);
@@ -525,11 +526,22 @@
       if (t > f3) { const fz = set(view).near; glow(g, W / 2, 760, 820, LAMP, 0.16); figure(g, fz[0] * 0.3, 0, cam.z + 1.5, { a: 1, eyes: 1, fog: 0.05 }); }
       const mt = F.kv(s, "match", ""); if (mt) { const m = F.seg(t, F.lerp(sp0, f1, 0.6), F.lerp(sp0, f1, 0.6) + 0.5); F.text(g, mt.toUpperCase(), W / 2, 1240, { family: FONT.d, size: 46, weight: 700, color: C.red, ls: 6, align: "center", alpha: m * (1 - F.seg(t, f1, f1 + 0.1)), shadow: "rgba(0,0,0,0.9)", blur: 14 }); }
       F.vignette(g, 0.8, "#000", 0.3);
-    } else {
+    } else if (t < card) {
       g.fillStyle = "#030304"; g.fillRect(0, 0, W, H); fogBank(g, t, 1000, 0.25, 0.2, 2);
-      const o = { family: FONT.d, size: 78, weight: 400, style: "italic" }, wr = F.wrap(g, F.arg(s, 0, ""), 880, o), a = F.seg(t, lost + 0.3, lost + 1.1);
+      const o = { family: FONT.d, size: 78, weight: 400, style: "italic" }, wr = F.wrap(g, F.arg(s, 0, ""), 880, o);
+      const a = F.seg(t, lost + 0.3, lost + 1.1) * (1 - F.seg(t, card - 0.45, card));
       wr.slice(0, 3).forEach((l, k) => F.text(g, l, W / 2, 860 - (wr.length - 1) * 44 + k * 88, { ...o, color: C.bone, align: "center", alpha: a }));
-      F.text(g, "THIS IS FICTION", W / 2, 1060, { family: FONT.d, size: 40, weight: 700, color: C.red, ls: 10, align: "center", alpha: F.seg(t, lost + 0.2, lost + 0.7) });
+    } else {
+      // end title, as a film closes: the channel name lit from behind, a red rule drawn under it
+      const u = t - card, k = 0.92 + 0.08 * F.noise(t * 9, 3);
+      g.fillStyle = "#020203"; g.fillRect(0, 0, W, H);
+      glow(g, W / 2, 900, 900, LAMP, 0.07 * F.seg(u, 0, 1.2) * k); fogBank(g, t, 960, 0.18, 0.16, 4);
+      const a = F.seg(u, 0.15, 1.0), r = F.seg(u, 0.5, 1.4);
+      F.text(g, "AFTER THREE TWELVE", W / 2 + 7, 912, { family: FONT.d, size: 84, weight: 700, color: C.bone, ls: 14, align: "center", alpha: a * k, shadow: "rgba(0,0,0,0.9)", blur: 24 });
+      g.save(); g.globalAlpha = r; g.strokeStyle = C.red; g.lineWidth = 3; g.beginPath(); g.moveTo(W / 2 - 230 * r, 966); g.lineTo(W / 2 + 230 * r, 966); g.stroke(); g.restore();
+      const sub = F.kv(s, "series", "");
+      if (sub) F.text(g, sub, W / 2, 1036, { family: FONT.d, size: 40, weight: 400, style: "italic", color: C.bone, align: "center", alpha: 0.75 * F.seg(u, 0.8, 1.5) });
+      F.vignette(g, 0.9, "#000", 0.25);
     }
   };
   shots.title = shots.note;

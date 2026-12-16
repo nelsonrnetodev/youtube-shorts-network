@@ -149,8 +149,8 @@ CATALOG: dict[str, dict[str, tuple[str, str]]] = {
                    "the flashlight searches the dark and finds one object; the note is written on it in red"),
         "phone": ("Sender | the message ; time=3:12 AM",
                   "a phone lights up in a dark room with one message, typed as it is read"),
-        "reveal": ("Closing line ; view=place ; match=short red line",
-                   "the last place: the lights fail three times, the figure is closer each time, then the closing line and THIS IS FICTION"),
+        "reveal": ("Closing line ; view=place ; match=short red line ; series=Ezra Vale · episode name",
+                   "the last place: the lights fail three times, the figure is closer each time, then the closing line and the end title AFTER THREE TWELVE, as a film closes"),
     },
     "ch10-psychology": {
         "test": ("short label",

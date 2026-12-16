@@ -12,7 +12,7 @@ assets:
 - template/explainer
 - icons/lucide-static
 - font/Cormorant Garamond
-- font/VT323
+- font/Inter
 synthetic_media: false
 sensitive_advice: false
 paid_product_placement: false
@@ -48,14 +48,14 @@ agents:
 [note: Rule one | Never open a bag tagged with your own name.]
 Rule one of the lost-and-found desk: never open a bag tagged with your own name.
 [scene: Greyhollow Station | Platform two, after midnight ; view=platform ; figure=far ; at=remember]
-I found the card my first night at Greyhollow Station. The desk closes at midnight. I don't remember anyone telling me to stay.
+My name is Ezra Vale. I found the card my first night at Greyhollow Station. The desk closes at midnight. I don't remember anyone telling me to stay.
 [note: Rules | Rule two: If an item knows where it was lost, return it to the shelf, not the owner. | Rule three: Never read a claim ticket aloud.]
 Rule two. If an item knows where it was lost, return it to the shelf, not the owner. Rule three. Never read a claim ticket aloud.
 [clock: 3:12 | Rule four]
 Rule four. Do not log any item turned in after 3:12 a.m.
-[closer: The bottom shelf ; obj=tag ; note=my name]
-On the bottom shelf sits a bag. Its tag has my name on it, in my handwriting. I leave it shut.
+[closer: The bottom shelf ; obj=tag ; note=Ezra Vale]
+On the bottom shelf sits a bag. The tag says Ezra Vale, in my handwriting. I leave it shut.
 [crossed: If someone comes to the counter to claim you, go with them. | Rule five, crossed out]
 Rule five is crossed out. If someone comes to the counter to claim you, go with them.
-[reveal: I was turned in. ; view=desk ; match=ticket matches tag]
-At 3:12 a.m., a stranger slides a claim ticket across the desk. The number matches my bag's tag. I was never hired. I was turned in. This is fiction.
+[reveal: I was turned in. ; view=desk ; match=ticket matches tag ; series=Ezra Vale · The Lost-and-Found Desk]
+At 3:12 a.m., a stranger slides a claim ticket across the desk. The number matches my bag's tag. I was never hired. I was turned in.

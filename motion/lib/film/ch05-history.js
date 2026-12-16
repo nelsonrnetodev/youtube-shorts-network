@@ -345,7 +345,8 @@
   shots.loupe = (g, s, t, e) => {
     const [sp0, sp1] = F.spoken(s); paper(g, t, { page: s.i });
     const sp = F.data.shots.find((x) => x.kind === "split"), sh = F.data.shots.filter((x) => x !== s && x.kind !== "reveal"), a0 = (sh[0] && sh[0].args) || [], a1 = (sh[1] && sh[1].args) || [];
-    const A = (sp ? sp.args : [a0[0] || "", a0[1] || "", a1[0] || "", a1[1] || ""]).map((x) => String(x || ""));
+    const A = (sp ? sp.args : [a0[0] || "", a0[1] || "", a1[0] || "", a1[1] || ""]);
+    for (let k = 0; k < 4; k++) A[k] = String(A[k] || "");
     const desk = (g2) => {
       sheet(g2, 300, CY - 60, 440, 640, -0.06, (h) => { typed(h, A[0].toUpperCase(), -180, -230, 1, 44); typed(h, A[1], -180, -100, 1, 52); });
       sheet(g2, 780, CY + 40, 440, 640, 0.05, (h) => { typed(h, A[2].toUpperCase(), -180, -230, 1, 44); typed(h, A[3], -180, -100, 1, 52); });

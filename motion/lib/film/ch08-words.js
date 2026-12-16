@@ -127,7 +127,7 @@
   };
   /** [tally: 1377 | Ragusa | 30 ; word=trentine ; mark=trent] — days are counted in pencil tallies, then the word that counts them */
   shots.tally = (g, s, t, e) => {
-    const [sp0, sp1] = F.spoken(s), n = parseInt(F.arg(s, 2, "30")), word = F.kv(s, "word", ""), mark = F.kv(s, "mark", "");
+    const [sp0, sp1] = F.spoken(s), n = F.int(F.arg(s, 2, "30"), 30), word = F.kv(s, "word", ""), mark = F.kv(s, "mark", "");
     paper(g, t); ghost(g, t, String(n), s.i);
     const yp = F.seg(t, s.t0, s.t0 + 0.5);
     F.text(g, F.arg(s, 0, ""), 170, 380, { family: FONT.d, size: 120 * (0.9 + 0.1 * E.back(yp)), weight: 900, color: C.red, alpha: yp });

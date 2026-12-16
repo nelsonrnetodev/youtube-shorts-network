@@ -52,6 +52,9 @@ def brief(cfg: dict, brand: dict) -> str:
             f"Channel config (JSON):\n{json.dumps(keep, ensure_ascii=False)}")
 
 
+PROTAGONIST = "Ezra Vale"   # the recurring narrator of the horror channel (owner request 2026-12-16)
+
+
 def fiction(cfg: dict) -> bool:
     """Only the horror channel tells fiction (its niche says so); "Nonfiction" elsewhere must not match."""
     return bool(re.search(r"(?<!non)(?<!non-)\bfiction\b", str(cfg.get("niche", "")).lower()))
@@ -67,6 +70,11 @@ def researcher_prompt(cfg: dict, brand: dict, recent: list[str], signals: list[s
 
 Today is {today}. Propose {n} premises for ORIGINAL one-minute horror stories for this channel.
 - Use the channel's pillars and formats F2-F5 (standalone stories, no multi-episode series).
+- Every story is lived and told by the channel's recurring narrator (story_engine.protagonist): a new place
+  and night shift each time, the same man. Viewers come back for him.
+- Pick premises the film can SHOW with its shots: night places (hallway, stairs, room, door, forest, road,
+  house, window, desk, shelves, platform), a note or list of rules, a clock, one found object (tag, bag,
+  photo, key, letter, box, mirror, candle, phone), a phone message.
 - Every premise must be new: not an existing creepypasta, franchise, film, game, SCP, Backrooms or known urban legend
   character. Public-domain folklore may inspire a setting only if retold in a new story of our own.
 - Avoid premises close to these recent titles of ours: {json.dumps(recent[:60])}
@@ -200,10 +208,10 @@ Topic (from the researcher): {json.dumps({k: v for k, v in topic.items() if k !=
 Write one Short.
 - Narration: {words[0]}-{words[1]} words in total, in the channel's tone and narration direction. First sentence is the hook
   (use the channel hook template named in "hook"). Short spoken sentences. Write numbers as digits ("1.3 million", "109").
-  End with a line that pays off the hook{' and labels nothing as true: this is fiction' if is_fic else ''}.
+  End with a line that pays off the hook{'. Never say "this is fiction" or "true story": the description labels it and the film closes on the channel end title' if is_fic else ''}.
 - 5 to 8 scenes. {order}. Pick the scene type that SHOWS what the narration
   says at that moment. Every on-screen word or number must also be spoken in that scene's narration.
-- {'No facts are needed: it is an original story. No real people, brands or places presented as real events.' if is_fic else 'Every factual sentence must be supported by the verified facts; list the fact ids you used.'}
+- {'No facts are needed: it is an original story. No real people, brands or places presented as real events.' + chr(10) + '  The narrator is ' + PROTAGONIST + ', in first person. He says his own name at least once, and wherever the story shows or speaks his name (a tag, a note, a voice, a message) it is written ' + PROTAGONIST + ', never "my name".' if is_fic else 'Every factual sentence must be supported by the verified facts; list the fact ids you used.'}
 - Title: under 70 characters, curiosity without deceit, no hashtags, no all-caps words.
 - Description: 1-2 sentences in English describing the video. Credit nothing: there is no third-party material.
 - {look}.
@@ -298,6 +306,9 @@ def validate(draft: dict, cfg: dict, topic: dict, words: tuple[int, int]) -> tup
                     problems.append(f"scene {k + 1}: '=' inside an argument (use ; key=value)")
                 if k == len(scenes) - 1 and kind != film_catalog.closing(cfg["id"]):
                     problems.append(f"last scene must be a {film_catalog.closing(cfg['id'])} shot")
+                # shot schema (P-31): repair names the kit can draw, flag what the shot cannot show
+                body, _notes, bad_args = film_catalog.review(cfg["id"], kind, body)
+                problems += [f"scene {k + 1}: {x}" for x in bad_args]
             else:
                 if k == 0 and kind != "hook":
                     problems.append("scene 1 must be a hook scene")
@@ -340,12 +351,21 @@ def validate(draft: dict, cfg: dict, topic: dict, words: tuple[int, int]) -> tup
     text = title + " " + " ".join(s["narration"] for s in fixed)
     if sum(1 for ch in text if ord(ch) > 127 and ch not in "’‘“”—–…×°") > 3:
         problems.append("non-English characters in title or narration")
+    if fiction(cfg):
+        story = " ".join(s["narration"] for s in fixed)
+        if PROTAGONIST.lower() not in story.lower():
+            problems.append(f"the narrator {PROTAGONIST} never says his name")
+        if re.search(r"\bmy name\b", " ".join(s["direction"] for s in fixed), re.I):
+            problems.append(f"on-screen text says 'my name': write {PROTAGONIST}")
+        if re.search(r"\b(this is|it's|it is) (a )?(work of )?fiction\b|\btrue story\b", story, re.I):
+            problems.append("narration labels the story (fiction / true story): the description does that")
     if not fiction(cfg):
         used = [i for i in draft.get("fact_ids") or [] if i in facts]
         if not used:
             problems.append("no verified fact ids cited")
     said = (" ".join(s["narration"] for s in fixed) + " " + " ".join(s["direction"] for s in fixed)).lower()
-    if NO_IMAGERY.search(said) or re.search(r"\b(imagery|image|photo|footage)\b", str(draft.get("description", "")), re.I):
+    # in fiction a photo or a clip is part of the story, not a claim about the video's imagery
+    if (NO_IMAGERY.search(said) and not fiction(cfg)) or re.search(r"\b(imagery|image|photo|footage)\b", str(draft.get("description", "")), re.I):
         problems.append("refers to images/photos/footage: the video is motion graphics only (no imagery to show or credit)")
     fmt_ids = {f["id"] for f in cfg.get("formats", [])}
     hook_ids = {h["id"] for h in cfg.get("hooks", [])}

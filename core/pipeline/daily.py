@@ -122,11 +122,13 @@ def _need(con: sqlite3.Connection, channel: str) -> int:
 
 
 def produce(con: sqlite3.Connection, rep: Report, cfg: dict, *, dry: bool, render_fn=None, balance_fn=balance_usd,
-            price_fn=price_per_char) -> list[int]:
+            price_fn=price_per_char, preflight_fn=None) -> list[int]:
     from core.production import narrate
     from core.production.themes import THEMES
     if render_fn is None:
         from core.production.render import render as render_fn
+        if preflight_fn is None:
+            preflight_fn = _preflight
     todo = []
     for v in con.execute("SELECT * FROM videos WHERE status='scripted' ORDER BY id").fetchall():
         if v["channel_id"] not in THEMES:
@@ -178,6 +180,13 @@ def produce(con: sqlite3.Connection, rep: Report, cfg: dict, *, dry: bool, rende
         if dry:
             rep.add("Produce", f"video {v['id']} ({v['channel_id']}): would narrate (${cost:.3f}) and render")
             continue
+        if preflight_fn is not None:
+            # every shot drawn from estimated timings before any narration is bought (P-31)
+            bad = preflight_fn(ROOT / v["script_path"], v["channel_id"])
+            if bad:
+                rep.add("Produce", f"video {v['id']} ({v['channel_id']}): preflight fails, not narrated: {'; '.join(bad)[:300]}")
+                log(con, "preflight_failed", "; ".join(bad)[:500], v["channel_id"], v["id"])
+                continue
         try:
             out = render_fn(ROOT / v["script_path"], tts=True)
             flow.set_render(con, v["id"], out)
@@ -190,6 +199,18 @@ def produce(con: sqlite3.Connection, rep: Report, cfg: dict, *, dry: bool, rende
         done.append(v["id"])
         rep.add("Produce", f"video {v['id']} ({v['channel_id']}): rendered {Path(out).relative_to(ROOT)} (${cost:.3f})")
     return done
+
+
+def _preflight(script: Path, channel: str) -> list[str]:
+    """Problems the film would show on screen (blank frames, crashed shots, text cut by the frame);
+    empty when it is clean or the channel has no film kit. A preflight that cannot run is a problem too."""
+    from core.production.motion import film_catalog, preflight
+    if not film_catalog.has_kit(channel):
+        return []
+    try:
+        return preflight.check_script(script).problems()
+    except Exception as e:  # noqa: BLE001
+        return [f"preflight could not run: {str(e)[-200:]}"]
 
 
 def rebuild_renders(con: sqlite3.Connection, rep: Report, *, dry: bool, render_fn=None, limit: int | None = None) -> int:

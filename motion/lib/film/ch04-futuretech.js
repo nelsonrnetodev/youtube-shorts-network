@@ -211,7 +211,7 @@
   };
   /** [date: 2022 | what happened ; from=2010] — a tunnel of rings, one per year, rushes past and locks */
   shots.date = (g, s, t, e) => {
-    const [sp0] = F.spoken(s), y1 = parseInt(F.arg(s, 0, "2020")), y0 = parseInt(F.kv(s, "from", String(y1 - 10)));
+    const [sp0] = F.spoken(s), y1 = F.int(F.arg(s, 0, "2020"), 2020), y0 = F.int(F.kv(s, "from", ""), y1 - 10);
     g.fillStyle = C.night; g.fillRect(0, 0, W, H);
     const run = F.tw(t, s.t0, sp0 + 1.6, E.io3), yr = Math.round(F.lerp(y0, y1, run)), n = y1 - y0;
     g.save(); g.globalCompositeOperation = "lighter";

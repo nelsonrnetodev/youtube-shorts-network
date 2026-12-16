@@ -199,3 +199,21 @@ def test_validate_refuses_imagery_and_computed_figures(monkeypatch):
     assert any("motion graphics only" in p for p in problems)
     assert any("['26']" in p for p in problems)
     assert not any("'32'" in p or "'3'" in p for p in problems)
+
+
+def test_horror_story_is_told_by_its_recurring_narrator():
+    cfg = load(ROOT / "channels" / "ch09-horror")
+    words = " ".join(["word"] * 16)
+    scenes = [{"direction": "[note: Rule one | Never answer the desk phone]", "narration": f"Rule one. {words}"},
+              {"direction": "[scene: The desk | After midnight ; view=desk]", "narration": f"I work nights. {words}"},
+              {"direction": "[clock: 3:12 | Rule two]", "narration": f"Rule two. {words}"},
+              {"direction": "[closer: The shelf ; obj=tag ; note=my name]", "narration": f"A tag. {words}"},
+              {"direction": "[crossed: Leave at dawn | crossed out]", "narration": f"Crossed out. {words}"},
+              {"direction": "[reveal: I never left.]", "narration": f"I never left. This is fiction. {words}"}]
+    d = {"title": "Rules for the Night Desk at the Station", "scenes": scenes, "format": "F3", "hook": "H1"}
+    _, problems = roles.validate(d, cfg, {"format": "F3"}, roles.word_target(cfg, "F3"))
+    assert any(roles.PROTAGONIST in p and "never says" in p for p in problems)
+    assert any("'my name'" in p for p in problems)
+    assert any("labels the story" in p for p in problems)
+    _, user = roles.writer_prompt(cfg, {}, {"format": "F3"}, (100, 140), None, None)
+    assert roles.PROTAGONIST in user and "this is fiction" in user.lower()

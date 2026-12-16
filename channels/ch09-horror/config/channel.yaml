@@ -117,7 +117,12 @@ ideas:
   - {title: "The Ice Machine on Floor Two", pillar: Liminal Places, format: F5, angle: "Two lines and one shot: every ice machine hums, and this one stops when you walk past"}
 
 story_engine:
-  protagonist: "An ordinary person, or 'you', who notices one wrong detail"
+  protagonist: >-
+    Ezra Vale, the recurring narrator of every story (owner decision 2026-12-16, name checked against
+    known horror characters by web search the same day). A quiet man in his thirties who takes night
+    shifts nobody else wants: a station desk, a motel, a toll booth, a hospital archive. He tells each
+    story in first person, says his name at least once, and his name is what appears on tags, notes and
+    messages. He notices one wrong detail, and never fully escapes it.
   arc:
     - "Hook: the wrong detail in frame 1"
     - "Normal: the routine that should be safe"
@@ -125,7 +130,7 @@ story_engine:
     - "Turn: the discovery that changes the start"
     - "Ending: twist or cliffhanger, never a story without an arc"
   serialization: "Season of Fear: 5-8 episodes in a Shorts Series; tales and Two-Line Horror between seasons"
-  truth: "Original fiction, always labelled as fiction; never 'true story'"
+  truth: "Original fiction, labelled as fiction in the description and About section; never 'true story'. The film itself ends on the AFTER THREE TWELVE end title, not a spoken disclaimer (owner decision 2026-12-16)"
 
 narration:
   voice: "Contracted human narrator (required by D-03 recommendation); low, intimate, unhurried"
@@ -138,7 +143,8 @@ editing:
   rules:
     - Frame 1 = the wrong detail (a figure, a door ajar, a timestamp), never a logo
     - Long holds (4-6 s) broken by sudden micro-glitches; avoid loud jump-scare volume spikes
-    - Captions in VT323 timecode style; red only for the 'wrong' element
+    - Captions in Cormorant Garamond (lantern noir); red only for the 'wrong' element
+    - Every film ends on the end title AFTER THREE TWELVE, as a film closes
     - Season episodes added to a Shorts Series playlist in order
 retention:
   - Unanswered question planted in the first 3 seconds and answered (or twisted) at the end

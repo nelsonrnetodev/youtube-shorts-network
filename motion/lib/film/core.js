@@ -158,10 +158,20 @@
     g.textAlign = o.align || "left"; g.textBaseline = o.base || "alphabetic";
     if (o.ls) g.letterSpacing = `${o.ls}px`;
     g.globalAlpha *= o.alpha == null ? 1 : o.alpha;
+    const w = g.measureText(s).width;
+    if (s && !o.free) {   // safety: text anchored on screen never runs off it; too wide shrinks, then slides in
+      const m = g.getTransform(), A = m.a * x + m.c * y + m.e, Ay = m.b * x + m.d * y + m.f, sc = Math.hypot(m.a, m.b) || 1;
+      if (A >= 0 && A <= W && Ay >= 0 && Ay <= H) {
+        const al = g.textAlign, x0 = al === "center" ? x - w / 2 : al === "right" || al === "end" ? x - w : x;
+        const M = 40, room = W - 2 * M, ws = w * sc, k = ws > room ? room / ws : 1;
+        let lo = A + (m.a * x0 + m.c * y + m.e - A) * k, hi = lo + ws * k, dx = 0;
+        if (lo < M) dx = M - lo; else if (hi > W - M) dx = W - M - hi;
+        if (k < 1 || dx) g.setTransform(new DOMMatrix().translate(dx, 0).translate(A, Ay).scale(k, k).translate(-A, -Ay).multiply(m));
+      }
+    }
     if (o.shadow) { g.shadowColor = o.shadow; g.shadowBlur = o.blur || 0; g.shadowOffsetX = o.sx || 0; g.shadowOffsetY = o.sy || 0; }
     if (o.stroke) { g.lineJoin = "round"; g.strokeStyle = o.stroke; g.lineWidth = o.lw || 8; g.strokeText(s, x, y); }
     g.fillStyle = o.color || "#fff"; g.fillText(s, x, y);
-    const w = g.measureText(s).width;
     if (F.watch && s && g.globalAlpha > 0.2) {   // preflight: text cut by the frame edge
       const m = g.getTransform(), al = g.textAlign, x0 = al === "center" ? x - w / 2 : al === "right" || al === "end" ? x - w : x;
       const a = m.a * x0 + m.c * y + m.e, b = m.a * (x0 + w) + m.c * y + m.e, sy = m.b * x0 + m.d * y + m.f;
@@ -191,18 +201,21 @@
     F.text(g, s, x, y + (1 - E.out3(p)) * size * 1.2, o); g.restore(); return w;
   };
   F.typed = (s, p) => s.slice(0, Math.round(String(s).length * F.clamp(p)));
-  F.num = (v, dec = 0, grouped = true) =>
+  F.num = (v, dec = 0, grouped = true) => !isFinite(v) ? "" :
     grouped ? v.toLocaleString("en-US", { minimumFractionDigits: dec, maximumFractionDigits: dec }) : v.toFixed(dec);
   /** parse "1.3 million" → {v:1.3, dec:1, tail:" million"} */
   F.parseNum = (s) => {
     const m = String(s).match(/-?\d[\d,]*(?:\.\d+)?/);
     if (!m) return null;
     const raw = m[0].replace(/,/g, "");
+    if (!isFinite(parseFloat(raw))) return null;
     return { v: parseFloat(raw), dec: raw.includes(".") ? raw.split(".")[1].length : 0, head: String(s).slice(0, m.index), tail: String(s).slice(m.index + m[0].length) };
   };
 
   /** parseNum that never returns null: a direction without a number shows the default */
-  F.pnum = (x, d = 0) => F.parseNum(x) || { v: d, dec: 0, head: String(x == null ? "" : x), tail: "" };
+  /** first whole number in x (a year, a count), or d when there is none */
+  F.int = (x, d = 0) => { const m = String(x == null ? "" : x).replace(/,/g, "").match(/-?\d+/), v = m ? parseInt(m[0], 10) : NaN; return isFinite(v) ? v : d; };
+  F.pnum = (x, d = 0) => F.parseNum(x) || { v: d, dec: 0, head: "", tail: "" };
 
   // ------------------------------------------------------------------ camera
   /** Run fn inside a camera: world point (cx,cy) at screen centre, zoom z, rotation r.

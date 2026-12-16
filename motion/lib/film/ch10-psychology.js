@@ -73,7 +73,7 @@
   };
   /** [date: 1972 | label] — the calendar on the lab wall flips to the year; the researcher arrives */
   shots.date = (g, s, t, e) => {
-    const [sp0, sp1] = F.spoken(s), y1 = parseInt(F.arg(s, 0, "1970")), y0 = parseInt(F.kv(s, "from", String(y1 - 6)));
+    const [sp0, sp1] = F.spoken(s), y1 = F.int(F.arg(s, 0, "1970"), 1970), y0 = F.int(F.kv(s, "from", ""), y1 - 6);
     room(g, t);
     const cue = F.cueText(s, F.arg(s, 0, ""), F.lerp(sp0, sp1, 0.6)), fl = F.tw(t, s.t0 + 0.2, cue, E.io2), yr = Math.round(F.lerp(y0, y1, fl));
     g.save(); g.translate(W / 2 + 120, 640); g.rotate(-0.04);

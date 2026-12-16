@@ -320,7 +320,7 @@
 
   /** [fill: 1.3 million | Earths fill the Sun ; small=earth ; big=sun] — the small body pours in until the big one is full */
   shots.fill = (g, s, t, e) => {
-    const big = typeOf(s.kv.big || "sun"), small = typeOf(s.kv.small || "earth"), num = F.parseNum(F.arg(s, 0, "1000")) || { v: 1000, dec: 0, tail: "" };
+    const big = typeOf(s.kv.big || "sun"), small = typeOf(s.kv.small || "earth"), num = F.pnum(F.arg(s, 0, "1000"), 1000);
     const [sp0, sp1] = F.spoken(s), R = 360, cx = W / 2, cy = CY;
     const cam = CAM(0, F.lerp(-30, 0, e.p), F.lerp(1.06, 0.96, E.io2(e.p)));
     sky(g, t, cam);
@@ -457,6 +457,8 @@
     const items = [];
     for (let k = 0; k + 1 < s.args.length; k += 2) items.push({ n: s.args[k], v: (F.parseNum(s.args[k + 1]) || { v: 1 }).v || 1, type: typeOf(s.args[k]) });
     if (!items.length) return;
+    const mxv = Math.max(...items.map((it) => Math.abs(it.v))) || 1;   // only the ratios matter: keep sizes finite
+    items.forEach((it) => { it.v = Math.max(Math.abs(it.v) / mxv, 0.002) * 10; });
     let x = 0; const gap = 0.6;
     items.forEach((it, k) => { it.x = x + it.v; x += it.v * 2 + gap * Math.max(1, it.v * 0.15); });
     const [sp0, sp1] = F.spoken(s);

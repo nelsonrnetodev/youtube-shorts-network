@@ -271,7 +271,7 @@
   };
   /** [span: 1889 | Nintendo | 1903 | first powered flight] — two markers on the tape; the gap between them is measured */
   shots.span = (g, s, t, e) => {
-    const [sp0, sp1] = F.spoken(s), ya = parseInt(F.arg(s, 0, "1900")), yb = parseInt(F.arg(s, 2, "1910"));
+    const [sp0, sp1] = F.spoken(s), ya = F.int(F.arg(s, 0, "1900"), 1900), yb = F.int(F.arg(s, 2, "1910"), ya + 10);
     const pull = F.tw(t, s.t0, sp0 + 1.5, E.io3), dr = F.drift(t, 22, 5), late = F.seg(t, sp0 + 1.5, s.t1),
       cam = { x: s.i * STEP + dr.x + 90 * Math.sin(late * Math.PI * 0.5), y: TAPE + 300 + dr.y, r: dr.r * 2, z: F.lerp(1.05, 0.74, pull) * (1 + 0.1 * E.io2(late)) };
     world(g, t, cam, s); lamp(g, W / 2, OY - 300, 1300);
