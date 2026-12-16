@@ -205,6 +205,9 @@ LOOK: dict[str, str] = {
     "ch10-psychology": "a blob lab: round pastel characters in a soft lab who take the test, form crowds and become data",
 }
 # key=value parameters that position the camera and never appear on screen (the number check skips them)
+# seconds of silent hold after the last word, for a channel whose film closes on an end title (P-34)
+END_HOLD = {"ch09-horror": 3.2}
+
 UNSHOWN = {"lon", "lat", "from", "to", "span"}
 CLOSE: dict[str, str] = {"ch03-business": "span", "ch04-futuretech": "meter"}
 

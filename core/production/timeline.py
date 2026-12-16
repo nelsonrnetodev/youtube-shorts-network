@@ -130,7 +130,7 @@ def build(s: Script, cfg: dict, theme: dict, *, timings: list[tuple[float, float
     for i, sc in enumerate(scenes):
         nxt = scenes[i + 1].start if i + 1 < len(scenes) else None
         last = words[sc.words[-1]]["end"] if sc.words else sc.start + 1.0
-        sc.end = nxt if nxt is not None else last + TAIL_S
+        sc.end = nxt if nxt is not None else last + TAIL_S + film_catalog.END_HOLD.get(s.channel, 0.0)
     scenes[0].start = 0.0
     total = max(scenes[-1].end, (audio_duration or 0) + 0.3)
     series = s.meta.get("series") or None
