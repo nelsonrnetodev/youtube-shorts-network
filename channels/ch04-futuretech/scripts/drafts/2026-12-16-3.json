@@ -25,13 +25,13 @@
     "id": "f3",
     "claim": "The light source fires molten tin droplets about 25 micrometers wide at about 70 m/s through a vacuum chamber.",
     "source_url": "https://en.wikipedia.org/wiki/Extreme_ultraviolet_lithography",
-    "quote": "The source architecture centers on a droplet generator that ejects ~25 \u03bcm diameter molten tin droplets at ~70 m/s through a vacuum chamber."
+    "quote": "The source architecture centers on a droplet generator that ejects ~25 μm diameter molten tin droplets at ~70 m/s through a vacuum chamber."
    },
    {
     "id": "f4",
     "claim": "The source runs at about 50 kHz with roughly 5-6% conversion efficiency.",
     "source_url": "https://en.wikipedia.org/wiki/Extreme_ultraviolet_lithography",
-    "quote": "The source operates at a repetition rate of ~50 kHz and conversion efficiency of ~5\u20136%."
+    "quote": "The source operates at a repetition rate of ~50 kHz and conversion efficiency of ~5–6%."
    },
    {
     "id": "f5",
@@ -84,6 +84,79 @@
     "narration": "Even then, the mirrors absorb 96% of the EUV light. So the source must be extremely bright."
    },
    {
+    "direction": "[steps: Light source | Molten tin droplets | Through a vacuum]",
+    "narration": "The light source fires molten tin droplets through a vacuum chamber."
+   },
+   {
+    "direction": "[date: 2006 | One wafer in 23 hours]",
+    "narration": "ASML's first prototype, in 2006, made one wafer in 23 hours."
+   },
+   {
+    "direction": "[number: 200 | wafers per hour, 2022 ; prefix=up to ]",
+    "narration": "By 2022, a scanner made up to 200 wafers per hour."
+   },
+   {
+    "direction": "[reveal: Readiness Meter: Product ; icon=gauge]",
+    "narration": "Readiness Meter: Product. Light of 13.5 nanometers, tamed by mirrors."
+   }
+  ]
+ },
+ "review": {
+  "verdict": "pass",
+  "scores": {
+   "accuracy": 9,
+   "originality": 8,
+   "hook": 8,
+   "clarity": 8,
+   "brand_fit": 8,
+   "policy": 10,
+   "visuals": 8
+  },
+  "issues": [
+   "Calling the tin droplets 'fuel for the light' goes beyond fact f3."
+  ],
+  "edits": [
+   "Scene 4: narration and steps now state only what f3 says: the light source fires molten tin droplets through a vacuum chamber."
+  ]
+ },
+ "revisions": 1,
+ "previous_draft": {
+  "title": "EUV Chip Light Loses 96% to Mirrors. It Still Works",
+  "format": "F4",
+  "hook": "H5",
+  "pillar": "Computing",
+  "unique_insight": "EUV light is swallowed by glass, air and even mirrors, yet the lithography machine still reached 200 wafers per hour.",
+  "description": "EUV lithography patterns chips with 13.5 nanometer light that glass and air absorb, so mirrors in a vacuum carry it and still lose 96%. Here is how far the machine has come and where our Readiness Meter lands.",
+  "tags": [
+   "EUV lithography",
+   "chips",
+   "semiconductors",
+   "ASML",
+   "computing",
+   "lithography",
+   "future tech"
+  ],
+  "fact_ids": [
+   "f1",
+   "f2",
+   "f3",
+   "f5",
+   "f6"
+  ],
+  "scenes": [
+   {
+    "direction": "[hook: Light of 13.5 nanometers ; icon=cpu]",
+    "narration": "EUV machines pattern chips with light of just 13.5 nanometers. Our Readiness Meter reads at the end."
+   },
+   {
+    "direction": "[icon: wind | Glass and air absorb it ; also=lightbulb]",
+    "narration": "Glass and air absorb that light. So lenses are out. Mirrors in a vacuum do the job."
+   },
+   {
+    "direction": "[number: 96 | of the light absorbed by mirrors ; suffix=%]",
+    "narration": "Even then, the mirrors absorb 96% of the EUV light. So the source must be extremely bright."
+   },
+   {
     "direction": "[steps: Molten tin droplets | Fired through vacuum | Fuel for the light]",
     "narration": "The fuel is molten tin droplets, fired through a vacuum chamber."
    },
@@ -100,7 +173,5 @@
     "narration": "Readiness Meter: Product. Light of 13.5 nanometers, tamed by mirrors."
    }
   ]
- },
- "review": {},
- "revisions": 1
+ }
 }

@@ -25,7 +25,7 @@
     "id": "f3",
     "claim": "For energy production, output must be at least an order of magnitude more than the energy powering NIF's laser amplifiers, 400 MJ.",
     "source_url": "https://en.wikipedia.org/wiki/National_Ignition_Facility",
-    "quote": "To be useful for energy production, a fusion facility must produce fusion output at least an order of magnitude more than the energy used to power the laser amplifiers \u2013 400 MJ in the case of NIF."
+    "quote": "To be useful for energy production, a fusion facility must produce fusion output at least an order of magnitude more than the energy used to power the laser amplifiers – 400 MJ in the case of NIF."
    },
    {
     "id": "f4",
@@ -48,6 +48,84 @@
   ]
  },
  "draft": {
+  "title": "Fusion Beat Its Laser Input. The Wall Plug Disagrees",
+  "format": "F1",
+  "hook": "H1",
+  "pillar": "Energy",
+  "unique_insight": "NIF's gain counts only the laser light, while the energy powering the lasers is far larger, so the bar is ten times that.",
+  "description": "NIF's 2022 shot really did produce more fusion energy than the laser light it received. Here is why the whole facility still returned less than 1%, and why our Readiness Meter reads Lab.",
+  "tags": [
+   "fusion",
+   "NIF",
+   "ignition",
+   "fusion energy",
+   "lasers",
+   "readiness meter",
+   "energy",
+   "future tech"
+  ],
+  "fact_ids": [
+   "f1",
+   "f2",
+   "f3",
+   "f5",
+   "f6"
+  ],
+  "scenes": [
+   {
+    "direction": "[hook: More out than in, not yet ; icon=flame]",
+    "narration": "Fusion got more energy out than the laser light put in. Our Readiness Meter says: not yet."
+   },
+   {
+    "direction": "[quote: Ignition is close now | Scientific American, 2010]",
+    "narration": "In 2010, Scientific American wrote: ignition is close now, within a year or two."
+   },
+   {
+    "direction": "[date: 2022 | NIF reached scientific breakeven]",
+    "narration": "It took until December 5, 2022, when NIF, the National Ignition Facility, reached scientific breakeven."
+   },
+   {
+    "direction": "[compare: Laser light in | 2.05 | Fusion out | 3.15 ; unit=MJ]",
+    "narration": "The count: laser light in, 2.05 megajoules. Fusion out, 3.15. A gain of about 1.5."
+   },
+   {
+    "direction": "[icon: factory | Less than 1% back ; also=plug]",
+    "narration": "Now the fine print. Count the whole facility, and the experiment produced less than 1% of the energy used to create it."
+   },
+   {
+    "direction": "[number: 400 | powering the laser amplifiers ; suffix=MJ]",
+    "narration": "Powering the laser amplifiers took 400 megajoules. To be useful, fusion output must beat that by at least an order of magnitude."
+   },
+   {
+    "direction": "[compare: Fusion out | 5.2 | Laser light in | 2.2 ; unit=MJ]",
+    "narration": "Progress is real. A February 2024 experiment yielded 5.2 megajoules from 2.2 of laser input."
+   },
+   {
+    "direction": "[reveal: Readiness Meter: Lab ; icon=gauge]",
+    "narration": "Our Readiness Meter reads: Lab. It moves when fusion output beats the energy powering the lasers by ten times or more, not just the laser light."
+   }
+  ]
+ },
+ "review": {
+  "verdict": "pass",
+  "scores": {
+   "accuracy": 9,
+   "originality": 8,
+   "hook": 8,
+   "clarity": 8,
+   "brand_fit": 9,
+   "policy": 10,
+   "visuals": 9
+  },
+  "issues": [
+   "Hook on-screen words 'Out beat in' were not spoken."
+  ],
+  "edits": [
+   "Scene 1: narration 'got more energy out than the laser light put in' and on-screen 'More out than in, not yet'."
+  ]
+ },
+ "revisions": 1,
+ "previous_draft": {
   "title": "Fusion Beat Its Laser Input. The Wall Plug Disagrees",
   "format": "F1",
   "hook": "H1",
@@ -105,7 +183,5 @@
     "narration": "Our Readiness Meter reads: Lab. It moves when fusion output beats the energy powering the lasers by ten times or more, not just the laser light."
    }
   ]
- },
- "review": {},
- "revisions": 1
+ }
 }

@@ -96,6 +96,21 @@
    }
   ]
  },
- "review": {},
+ "review": {
+  "verdict": "pass",
+  "scores": {
+   "accuracy": 9,
+   "originality": 8,
+   "hook": 8,
+   "clarity": 9,
+   "brand_fit": 9,
+   "policy": 10,
+   "visuals": 9
+  },
+  "issues": [
+   "Minor: history scenes come before the three layers, acceptable for the inventor-story angle."
+  ],
+  "edits": []
+ },
  "revisions": 1
 }

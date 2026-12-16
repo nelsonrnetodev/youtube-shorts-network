@@ -76,6 +76,86 @@
    },
    {
     "direction": "[icon: wrench | Mechanical problems ; also=settings]",
+    "narration": "Mechanical problems made his prototype jam."
+   },
+   {
+    "direction": "[icon: gauge | Ten or eleven teeth per inch ; also=settings]",
+    "narration": "Then Sundback redesigned Judson's fastener to be more durable. He raised the number of teeth from four per inch to ten or eleven."
+   },
+   {
+    "direction": "[date: 1913 | The zipper goes on sale]",
+    "narration": "In 1913, the zipper first went on sale."
+   },
+   {
+    "direction": "[icon: target | The Y-shaped channel ; also=settings]",
+    "narration": "Now the clever part. Inside the slider is a Y-shaped channel."
+   },
+   {
+    "direction": "[steps: Slide one way | Teeth mesh | Slide back | Teeth separate]",
+    "narration": "Slide one way, and the channel meshes the teeth. Slide back, and it separates them."
+   },
+   {
+    "direction": "[reveal: One Y, two jobs ; icon=sparkles]",
+    "narration": "One Y, two jobs. Zip up, zip down, same channel. Next episode: the new problem the zipper created."
+   }
+  ]
+ },
+ "review": {
+  "verdict": "pass",
+  "scores": {
+   "accuracy": 9,
+   "originality": 8,
+   "hook": 7,
+   "clarity": 8,
+   "brand_fit": 8,
+   "policy": 10,
+   "visuals": 8
+  },
+  "issues": [
+   "Jamming was tied to the fair exhibit rather than the prototype (fact f2).",
+   "Mixed digit/word numbers in one line."
+  ],
+  "edits": [
+   "Scene 3: 'Mechanical problems made his prototype jam' to match f2.",
+   "Scene 4: 'four per inch' and on-screen 'per inch' so the figure reads correctly."
+  ]
+ },
+ "revisions": 1,
+ "previous_draft": {
+  "title": "The Hidden Y Inside Every Zipper, and the Version That Jammed",
+  "format": "F5",
+  "hook": "H1",
+  "pillar": "Everyday Objects",
+  "unique_insight": "The zipper's slider works because one Y-shaped channel meshes the teeth in one direction and separates them in the other.",
+  "description": "The invention story of the zipper, from Whitcomb Judson's jam-prone clasp locker at the 1893 Chicago World's Fair to Sundback's redesign, with a cutaway of the Y-shaped channel inside the slider.",
+  "tags": [
+   "zipper",
+   "how a zipper works",
+   "invention story",
+   "Whitcomb Judson",
+   "Sundback",
+   "zipper slider",
+   "engineering",
+   "how things work"
+  ],
+  "fact_ids": [
+   "f1",
+   "f2",
+   "f3",
+   "f4",
+   "f5"
+  ],
+  "scenes": [
+   {
+    "direction": "[hook: Inside the slider ; icon=search]",
+    "narration": "You pull a zipper every day without ever seeing what's inside the slider. Its inventor's first prototype worked, but it jammed."
+   },
+   {
+    "direction": "[date: 1893 | The clasp locker at the fair]",
+    "narration": "In 1893, Whitcomb Judson showed his clasp locker at the World's Fair in Chicago. It drew little attention."
+   },
+   {
+    "direction": "[icon: wrench | Mechanical problems ; also=settings]",
     "narration": "Mechanical problems made it jam."
    },
    {
@@ -99,7 +179,5 @@
     "narration": "One Y, two jobs. Zip up, zip down, same channel. Next episode: the new problem the zipper created."
    }
   ]
- },
- "review": {},
- "revisions": 1
+ }
 }

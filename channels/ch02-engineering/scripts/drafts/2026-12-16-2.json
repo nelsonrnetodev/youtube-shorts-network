@@ -68,6 +68,81 @@
   "scenes": [
    {
     "direction": "[hook: The brake shoes ; icon=shield]",
+    "narration": "These brake shoes are the one part that stops an elevator if its rope breaks."
+   },
+   {
+    "direction": "[icon: user | Elisha Otis ; also=building]",
+    "narration": "Elisha Otis invented the safety elevator to do exactly that."
+   },
+   {
+    "direction": "[icon: cog | Redundant cables ; also=building]",
+    "narration": "Without that brake, only cables hold the car: typically 2 to 6, each able to hold the rated load plus twenty-five percent alone."
+   },
+   {
+    "direction": "[steps: Car too fast | Shoes clamp rails | Car stops]",
+    "narration": "If the car descends faster than its design speed, the shoes clamp the rails. It stops quickly, but not abruptly."
+   },
+   {
+    "direction": "[date: 1854 | Crystal Palace demonstration]",
+    "narration": "Otis demonstrated it at New York's Crystal Palace in 1854. Demand rose."
+   },
+   {
+    "direction": "[date: 1857 | First passenger safety elevator]",
+    "narration": "In 1857, the first passenger safety elevator was installed in New York City."
+   },
+   {
+    "direction": "[reveal: Brake shoes on the rails ; icon=lock]",
+    "narration": "Cables carry you. The brake shoes wait for the moment they don't."
+   }
+  ]
+ },
+ "review": {
+  "verdict": "pass",
+  "scores": {
+   "accuracy": 9,
+   "originality": 8,
+   "hook": 8,
+   "clarity": 8,
+   "brand_fit": 8,
+   "policy": 10,
+   "visuals": 8
+  },
+  "issues": [
+   "Narration 132 words, over the format target.",
+   "Rope-breaking idea repeated in hook and scene 2."
+  ],
+  "edits": [
+   "Tightened every scene (no facts added or removed) to bring narration within the word target; removed the repeated rope-breaking line."
+  ]
+ },
+ "revisions": 1,
+ "previous_draft": {
+  "title": "The One Part That Stops an Elevator if Its Rope Breaks",
+  "format": "F2",
+  "hook": "H3",
+  "pillar": "Infrastructure",
+  "unique_insight": "Elevator safety rests on a separate brake that clamps the shaft's rails when the car goes too fast, not on cables that never fail.",
+  "description": "How the elevator safety brake works: brake shoes that clamp the shaft's rails when a car goes too fast. Elisha Otis invented a safety elevator that halts if the hoisting rope breaks, and demonstrated it in 1854.",
+  "tags": [
+   "elevator",
+   "elevator safety",
+   "Elisha Otis",
+   "safety brake",
+   "how elevators work",
+   "engineering",
+   "infrastructure",
+   "how things work"
+  ],
+  "fact_ids": [
+   "f1",
+   "f2",
+   "f3",
+   "f4",
+   "f5"
+  ],
+  "scenes": [
+   {
+    "direction": "[hook: The brake shoes ; icon=shield]",
     "narration": "These brake shoes are the one part that stops an elevator if its hoisting rope breaks."
    },
    {
@@ -95,7 +170,5 @@
     "narration": "So cables carry you, and the brake shoes on the rails wait for the moment they don't."
    }
   ]
- },
- "review": {},
- "revisions": 1
+ }
 }

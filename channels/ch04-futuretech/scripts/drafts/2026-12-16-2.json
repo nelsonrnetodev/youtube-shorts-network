@@ -13,13 +13,13 @@
     "id": "f1",
     "claim": "Conventional encryption multiplies two very large prime numbers; reversing that is very hard for a normal computer.",
     "source_url": "https://www.nist.gov/cybersecurity/what-post-quantum-cryptography",
-    "quote": "While multiplying the prime numbers is easy and fast, it\u2019s far more difficult and time-consuming to reverse the process and figure out which two prime numbers were multiplied together"
+    "quote": "While multiplying the prime numbers is easy and fast, it’s far more difficult and time-consuming to reverse the process and figure out which two prime numbers were multiplied together"
    },
    {
     "id": "f2",
     "claim": "A capable quantum computer might solve that puzzle in days or hours instead of billions of years.",
     "source_url": "https://www.nist.gov/cybersecurity/what-post-quantum-cryptography",
-    "quote": "Instead of billions of years, it\u2019s possible a quantum computer could solve this puzzle in days or even hours, putting everything from state secrets to bank account information at risk."
+    "quote": "Instead of billions of years, it’s possible a quantum computer could solve this puzzle in days or even hours, putting everything from state secrets to bank account information at risk."
    },
    {
     "id": "f3",
@@ -31,7 +31,7 @@
     "id": "f4",
     "claim": "No one knows when a code-breaking quantum computer will exist; expert estimates range from a few years to a few decades.",
     "source_url": "https://www.nist.gov/cybersecurity/what-post-quantum-cryptography",
-    "quote": "No one knows. Researchers need to surmount many technical challenges before this can happen. Experts\u2019 estimates range from a few years to a few decades."
+    "quote": "No one knows. Researchers need to surmount many technical challenges before this can happen. Experts’ estimates range from a few years to a few decades."
    },
    {
     "id": "f5",
@@ -48,6 +48,87 @@
   ]
  },
  "draft": {
+  "title": "Quantum Can't Break Encryption Yet. NIST Finalized the New Lock",
+  "format": "F3",
+  "hook": "H4",
+  "pillar": "Computing",
+  "unique_insight": "Because encrypted data can be harvested now and decrypted later, the defense is finalized before the threat exists.",
+  "description": "Encryption works like a lock built from prime numbers, and a future quantum computer might pick it. Here is why the threat is still Lab on our Readiness Meter while NIST's new standard is already finalized.",
+  "tags": [
+   "quantum computing",
+   "encryption",
+   "post-quantum cryptography",
+   "NIST",
+   "FIPS 203",
+   "qubits",
+   "cybersecurity",
+   "future tech"
+  ],
+  "fact_ids": [
+   "f1",
+   "f2",
+   "f3",
+   "f4",
+   "f5",
+   "f6"
+  ],
+  "scenes": [
+   {
+    "direction": "[hook: Stolen today, cracked later ; icon=lock]",
+    "narration": "Your data could be stolen today and cracked later. Our Readiness Meter has two readings."
+   },
+   {
+    "direction": "[steps: Multiply primes: easy | Reverse it: very hard]",
+    "narration": "Conventional encryption is a lock of two very large primes, multiplied. Multiplying is easy. Reversing it is very hard."
+   },
+   {
+    "direction": "[steps: Normal computer: billions of years | Quantum: days or hours]",
+    "narration": "A normal computer needs billions of years. A capable quantum computer might need days, or even hours."
+   },
+   {
+    "direction": "[icon: zap | Qubits are fragile]",
+    "narration": "The catch: qubits are fragile. Slight disturbances corrupt them."
+   },
+   {
+    "direction": "[icon: hourglass | A few years to decades]",
+    "narration": "So when? No one knows. Estimates range from a few years to a few decades."
+   },
+   {
+    "direction": "[icon: package | Harvest now, decrypt later ; also=lock]",
+    "narration": "The twist: data can be captured now and held for a future quantum computer. Harvest now, decrypt later."
+   },
+   {
+    "direction": "[icon: shield | FIPS 203 ; also=lock]",
+    "narration": "So NIST finalized FIPS 203, its primary standard for general encryption."
+   },
+   {
+    "direction": "[reveal: Threat: Lab. New lock: finalized ; icon=gauge]",
+    "narration": "Readiness Meter: threat, Lab. New lock, standard finalized."
+   }
+  ]
+ },
+ "review": {
+  "verdict": "pass",
+  "scores": {
+   "accuracy": 9,
+   "originality": 8,
+   "hook": 8,
+   "clarity": 8,
+   "brand_fit": 9,
+   "policy": 10,
+   "visuals": 9
+  },
+  "issues": [
+   "'Encryption' generalised beyond f1 (conventional encryption).",
+   "Hook said 'years from now', not in the facts; on-screen said 'cracked later'."
+  ],
+  "edits": [
+   "Scene 1: 'cracked later' to match screen and f5.",
+   "Scene 2: 'Conventional encryption' per f1."
+  ]
+ },
+ "revisions": 1,
+ "previous_draft": {
   "title": "Quantum Can't Break Encryption Yet. NIST Finalized the New Lock",
   "format": "F3",
   "hook": "H4",
@@ -106,7 +187,5 @@
     "narration": "Readiness Meter: threat, Lab. New lock, standard finalized."
    }
   ]
- },
- "review": {},
- "revisions": 1
+ }
 }
