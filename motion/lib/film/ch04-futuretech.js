@@ -65,6 +65,14 @@
   };
   const proj = (p, v) => { const [x, y, z] = rot(p, v.yaw, v.pitch), s = FOCAL / (FOCAL + z + (v.dz || 0)) * (v.z || 1); return [(v.cx || W / 2) + x * s, (v.cy || CY) + y * s, s, z]; };
   const SHAPES = {};
+  const SHAPE_ALIAS = [[/fusion|reactor|chamber|plasma|laser/, "chamber"], [/tokamak|torus|ring|stellarator/, "torus"], [/chip|processor|semiconductor|transistor|computer|cpu|gpu/, "chip"],
+    [/qubit|quantum/, "qubit"], [/lock|encrypt|security|password|key/, "lock"], [/battery|cell|storage|energy storage/, "battery"], [/rocket|launch|spacecraft/, "rocket"],
+    [/solar|panel|photovoltaic/, "panel"], [/dna|gene|crispr|genome|cell therapy/, "dna"], [/brain|neural|ai\b|artificial intelligence|neuron|implant/, "brain"],
+    [/screen|display|headset|phone|glasses|vr|ar\b/, "screen"], [/car|vehicle|truck|ev\b/, "car"], [/drone|aircraft|air taxi|plane/, "drone"], [/robot|humanoid|android/, "robot"], [/sphere|planet|globe/, "sphere"]];
+  const KNOWN_SHAPES = new Set(["torus", "chip", "qubit", "sphere", "chamber", "lock", "battery", "rocket", "panel", "dna", "brain", "screen", "car", "drone", "robot"]);
+  /** obj= or the device's own name picks the shape; anything else is the generic lattice */
+  const shapeOf = (obj, name) => { const o = String(obj || "").toLowerCase().trim(); if (KNOWN_SHAPES.has(o)) return o;
+    const n = (o + " " + String(name || "")).toLowerCase(); for (const [re, k] of SHAPE_ALIAS) if (re.test(n)) return k; return "generic"; };
   const shape = (name) => {
     if (SHAPES[name]) return SHAPES[name];
     const P = [], R = F.rng(F.hash(name));
@@ -86,6 +94,32 @@
     } else if (name === "battery") {
       for (let j = 0; j <= 14; j++) ring(60, (a) => [140 * Math.cos(a), -260 + j * 37, 140 * Math.sin(a)]);
       ring(40, (a) => [60 * Math.cos(a), -300, 60 * Math.sin(a)]);
+    } else if (name === "rocket") {
+      for (let j = 0; j <= 22; j++) { const y = -330 + j * 26, r = y < -200 ? 90 * (y + 330) / 130 : 90; ring(40, (a) => [r * Math.cos(a), y, r * Math.sin(a)]); }
+      for (let k = 0; k < 3; k++) { const a = k / 3 * TAU; for (let m = 0; m <= 20; m++) { const u = m / 20; P.push([Math.cos(a) * (90 + u * 80), 160 + u * 130, Math.sin(a) * (90 + u * 80)]); } }
+    } else if (name === "panel") {
+      for (let i = 0; i <= 24; i++) for (let j = 0; j <= 16; j++) { const x = -300 + i * 25, z = -200 + j * 25; if (i % 6 === 0 || j % 4 === 0 || (i + j) % 2 === 0) P.push([x, -60 + z * 0.35, z]); }
+      for (let m = 0; m <= 40; m++) P.push([0, -60 + m * 7, 0]);
+    } else if (name === "dna") {
+      for (let m = 0; m <= 160; m++) { const u = m / 160, y = -340 + u * 680, a = u * TAU * 2.2; P.push([Math.cos(a) * 130, y, Math.sin(a) * 130], [Math.cos(a + Math.PI) * 130, y, Math.sin(a + Math.PI) * 130]);
+        if (m % 8 === 0) for (let q = 0; q <= 10; q++) P.push([F.lerp(Math.cos(a) * 130, Math.cos(a + Math.PI) * 130, q / 10), y, F.lerp(Math.sin(a) * 130, Math.sin(a + Math.PI) * 130, q / 10)]); }
+    } else if (name === "brain") {
+      for (let k = 0; k < 1100; k++) { const a = R() * TAU, b = Math.acos(2 * R() - 1), side = a < Math.PI ? 1 : -1, w = 1 + 0.12 * Math.sin(b * 9) * Math.cos(a * 7);
+        P.push([side * 30 + 230 * Math.sin(b) * Math.cos(a) * w, -40 + 170 * Math.cos(b) * w, 190 * Math.sin(b) * Math.sin(a) * w]); }
+    } else if (name === "screen") {
+      for (let i = 0; i <= 30; i++) for (let j = 0; j <= 20; j++) if (i % 30 === 0 || j % 20 === 0 || (j % 4 === 0 && i % 2 === 0)) P.push([-300 + i * 20, -220 + j * 20, 0]);
+      for (let m = 0; m <= 30; m++) P.push([0, 180 + m * 4, 0], [-90 + m * 6, 300, 0]);
+    } else if (name === "car") {
+      for (let i = 0; i <= 40; i++) { const x = -320 + i * 16, top = Math.abs(x) < 150 ? -150 : -60; for (const z of [-120, 120]) { P.push([x, top, z], [x, 40, z]); } }
+      for (const x of [-200, 200]) for (const z of [-130, 130]) ring(30, (a) => [x + 60 * Math.cos(a), 60 + 60 * Math.sin(a), z]);
+    } else if (name === "drone") {
+      for (let m = 0; m <= 40; m++) { const u = -260 + m * 13; P.push([u, 0, u], [u, 0, -u]); }
+      for (const [x, z] of [[-260, -260], [260, -260], [-260, 260], [260, 260]]) ring(40, (a) => [x + 110 * Math.cos(a), -30, z + 110 * Math.sin(a)]);
+      ring(30, (a) => [60 * Math.cos(a), 0, 60 * Math.sin(a)]);
+    } else if (name === "robot") {
+      for (let i = 0; i <= 12; i++) for (let j = 0; j <= 12; j++) if (i % 12 === 0 || j % 12 === 0) P.push([-120 + i * 20, -330 + j * 20, 0], [-160 + i * 26.6, -60 + j * 26, 0]);
+      for (const x of [-60, 60]) ring(20, (a) => [x + 22 * Math.cos(a), -270 + 22 * Math.sin(a), 0]);
+      for (let m = 0; m <= 30; m++) P.push([-220, -40 + m * 8, 0], [220, -40 + m * 8, 0], [-80, 260 + m * 4, 0], [80, 260 + m * 4, 0]);
     } else {   // generic lattice
       for (let k = 0; k < 900; k++) { const a = R() * TAU, b = Math.acos(2 * R() - 1), r = 180 + R() * 100; P.push([r * Math.sin(b) * Math.cos(a), r * Math.cos(b), r * Math.sin(b) * Math.sin(a)]); }
     }
@@ -140,7 +174,7 @@
   const shots = {};
   /** [device: Fusion | More out than in, not yet ; obj=chamber|torus|chip|qubit|lock|battery] */
   shots.device = (g, s, t, e) => {
-    const [sp0] = F.spoken(s), obj = F.kv(s, "obj", "sphere"), first = s.i === 0;
+    const [sp0] = F.spoken(s), obj = shapeOf(F.kv(s, "obj", ""), F.arg(s, 0, "")), first = s.i === 0;
     lab(g, t, { beam: F.tw(t, s.t0, s.t0 + 0.6, E.out2) });
     const a = F.tw(t, s.t0 - 0.2, s.t0 + (first ? 1.2 : 1.6), E.lin), v = view(t, s, e, { z0: first ? 1.35 : 0.85, z1: first ? 1.0 : 1.15 });
     cloud(g, shape(obj), v, a, t, { out: outOf(t, s) });
@@ -202,13 +236,13 @@
   };
   /** [energy: Laser light in | 2.05 | Fusion out | 3.15 ; unit=MJ ; year=2024] — light streams in and out of the core */
   shots.energy = (g, s, t, e) => {
-    const [sp0, sp1] = F.spoken(s), a = F.parseNum(F.arg(s, 1, "1")), b = F.parseNum(F.arg(s, 3, "1")), unit = F.kv(s, "unit", "");
+    const [sp0, sp1] = F.spoken(s), a = F.pnum(F.arg(s, 1, "1"), 1), b = F.pnum(F.arg(s, 3, "1"), 1), unit = F.kv(s, "unit", "");
     lab(g, t, { beam: 0.6, tilt: Math.sin(t * 0.3) * 0.2 });
     const v = { yaw: 0.6 + t * 0.5, pitch: 0.4, z: F.lerp(0.42, 0.5, e.p), cy: CY + 40 };
-    cloud(g, shape(F.kv(s, "obj", "chamber")), v, 1, t, { size: 4, out: outOf(t, s) });
+    cloud(g, shape(shapeOf(F.kv(s, "obj", ""), "chamber")), v, 1, t, { size: 4, out: outOf(t, s) });
     const tb = F.cueText(s, F.arg(s, 2, ""), F.lerp(sp0, sp1, 0.5));
     const pin = F.tw(t, sp0, Math.min(tb, sp0 + 2.5), E.lin), pout = F.tw(t, tb, sp1, E.lin);
-    const mx = Math.max(a.v, b.v), na = Math.round(260 * a.v / mx), nb = Math.round(260 * b.v / mx);
+    const mx = Math.max(a.v, b.v) || 1, na = Math.round(260 * a.v / mx), nb = Math.round(260 * b.v / mx);
     g.save(); g.globalCompositeOperation = "lighter";
     // inflow from the left, outflow up and right; particle count follows the numbers
     const flow = (n, seed, p, x0, y0, x1, y1, col, bend) => {
@@ -234,10 +268,10 @@
   };
   /** [bars: 400 | Powering the lasers | 3.15 | Fusion out ; unit=MJ] — two columns of light at true ratio */
   shots.bars = (g, s, t, e) => {
-    const [sp0, sp1] = F.spoken(s), a = F.parseNum(F.arg(s, 0, "1")), b = F.parseNum(F.arg(s, 2, "1")), unit = F.kv(s, "unit", "");
+    const [sp0, sp1] = F.spoken(s), a = F.pnum(F.arg(s, 0, "1"), 1), b = F.pnum(F.arg(s, 2, "1"), 1), unit = F.kv(s, "unit", "");
     const grow = F.tw(t, sp0 + 0.2, F.lerp(sp0, sp1, 0.6), E.io3), look = F.tw(t, sp0 + 0.3, F.lerp(sp0, sp1, 0.55), E.io2);
     const hz = 1010 + look * 200; lab(g, t, { hz, pad: false });
-    const base = 1290 + look * 40, top = 330, hA = (base - top) * grow, hB = Math.max(4, (base - top) * grow * b.v / a.v);
+    const base = 1290 + look * 40, top = 330, mxb = Math.max(Math.abs(a.v), Math.abs(b.v)) || 1, hA = Math.max(4, (base - top) * grow * Math.abs(a.v) / mxb), hB = Math.max(4, (base - top) * grow * Math.abs(b.v) / mxb);
     g.save(); g.globalCompositeOperation = "lighter";
     const col = (x, w, h, c) => {
       const gr = g.createLinearGradient(0, base, 0, base - h); gr.addColorStop(0, F.rgba(c, 0.55)); gr.addColorStop(1, F.rgba(c, 0.12));

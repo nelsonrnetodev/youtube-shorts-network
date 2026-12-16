@@ -145,7 +145,7 @@
   };
   /** [wait: 12 | minutes waited ; suffix= min ; ratio=4 ; a=Promise kept ; b=Promise broken] — two timers race */
   shots.wait = (g, s, t, e) => {
-    const [sp0, sp1] = F.spoken(s), n = F.parseNum(F.arg(s, 0, "10")), ratio = parseFloat(F.kv(s, "ratio", "4")), suf = F.kv(s, "suffix", "");
+    const [sp0, sp1] = F.spoken(s), n = F.pnum(F.arg(s, 0, "10")), ratio = F.clamp(F.pnum(F.kv(s, "ratio", "4"), 4).v || 4, 1, 50), suf = F.kv(s, "suffix", "");
     room(g, t);
     const run = F.tw(t, sp0 + 0.3, F.lerp(sp0, sp1, 0.85), E.lin);
     const rows = [{ lbl: F.kv(s, "a", "Promise kept"), frac: run, col: C.mint, y: 620 }, { lbl: F.kv(s, "b", "Promise broken"), frac: Math.min(run, 1 / ratio), col: C.blush, y: 960 }];

@@ -70,6 +70,9 @@
   // ------------------------------------------------------------------ colour
   const parse = (c) => {
     if (Array.isArray(c)) return c;
+    c = String(c || "#000").trim();
+    const m = c.match(/^rgba?\(([^)]+)\)/i);   // rgb()/rgba() from F.mix and F.shade can be mixed again
+    if (m) return m[1].split(",").slice(0, 3).map((v) => Math.round(parseFloat(v)) || 0);
     c = c.replace("#", "");
     if (c.length === 3) c = c.split("").map((x) => x + x).join("");
     return [parseInt(c.slice(0, 2), 16), parseInt(c.slice(2, 4), 16), parseInt(c.slice(4, 6), 16)];
@@ -147,6 +150,9 @@
   // ------------------------------------------------------------------ text
   F.font = (size, family, weight = 700, style = "normal") => `${style} ${weight} ${Math.round(size)}px "${family}"`;
   F.text = (g, s, x, y, o = {}) => {
+    s = s == null ? "" : String(s);
+    if (/NaN|undefined|Infinity|\[object/.test(s)) { F.fail("bad text", s); s = s.replace(/NaN|undefined|Infinity|\[object \w+\]/g, "").trim(); }
+    if (!isFinite(x) || !isFinite(y)) { F.fail("bad text position", s); return; }
     g.save();
     g.font = F.font(o.size || 48, o.family || "sans-serif", o.weight || 700, o.style || "normal");
     g.textAlign = o.align || "left"; g.textBaseline = o.base || "alphabetic";
@@ -155,7 +161,13 @@
     if (o.shadow) { g.shadowColor = o.shadow; g.shadowBlur = o.blur || 0; g.shadowOffsetX = o.sx || 0; g.shadowOffsetY = o.sy || 0; }
     if (o.stroke) { g.lineJoin = "round"; g.strokeStyle = o.stroke; g.lineWidth = o.lw || 8; g.strokeText(s, x, y); }
     g.fillStyle = o.color || "#fff"; g.fillText(s, x, y);
-    const w = g.measureText(s).width; g.restore(); return w;
+    const w = g.measureText(s).width;
+    if (F.watch && s && g.globalAlpha > 0.2) {   // preflight: text cut by the frame edge
+      const m = g.getTransform(), al = g.textAlign, x0 = al === "center" ? x - w / 2 : al === "right" || al === "end" ? x - w : x;
+      const a = m.a * x0 + m.c * y + m.e, b = m.a * (x0 + w) + m.c * y + m.e, sy = m.b * x0 + m.d * y + m.f;
+      const lo = Math.min(a, b), hi = Math.max(a, b); if ((lo < -6 && hi > 6) || (lo < W - 6 && hi > W + 6)) F.warns.push({ kind: "offscreen", text: s, t: F.now, x0: Math.round(Math.min(a, b)), x1: Math.round(Math.max(a, b)), y: Math.round(sy) });
+    }
+    g.restore(); return w;
   };
   F.measure = (g, s, o = {}) => {
     g.save(); g.font = F.font(o.size || 48, o.family || "sans-serif", o.weight || 700, o.style || "normal");
@@ -188,6 +200,9 @@
     const raw = m[0].replace(/,/g, "");
     return { v: parseFloat(raw), dec: raw.includes(".") ? raw.split(".")[1].length : 0, head: String(s).slice(0, m.index), tail: String(s).slice(m.index + m[0].length) };
   };
+
+  /** parseNum that never returns null: a direction without a number shows the default */
+  F.pnum = (x, d = 0) => F.parseNum(x) || { v: d, dec: 0, head: String(x == null ? "" : x), tail: "" };
 
   // ------------------------------------------------------------------ camera
   /** Run fn inside a camera: world point (cx,cy) at screen centre, zoom z, rotation r.
@@ -329,17 +344,28 @@
     const fn = kit.shots[s.kind] || kit.shots[kit.fallback];
     const dur = Math.max(0.01, s.t1 - s.t0);
     ctx.save();
-    try { fn(ctx, s, t, { lt: t - s.t0, dur, p: F.clamp((t - s.t0) / dur), kit, F }); }
-    catch (err) {   // never leave a stale frame: paint the kit's ground and report once
+    const e = { lt: t - s.t0, dur, p: F.clamp((t - s.t0) / dur), kit, F };
+    try { fn(ctx, s, t, e); }
+    catch (err) {   // never leave a stale or empty frame: redraw with the kit's fallback shot, else its ground
+      F.fail("shot " + s.i + " " + s.kind, err);
       ctx.restore(); ctx.save(); ctx.fillStyle = kit.ground || "#000"; ctx.fillRect(0, 0, W, H);
-      if (!F._errs) F._errs = {}; if (!F._errs[s.i]) { F._errs[s.i] = 1; console.error("shot", s.i, s.kind, err); }
+      const fb = kit.shots[kit.fallback];
+      if (fb && fb !== fn) { try { fb(ctx, { ...s, kind: kit.fallback, args: s.args.slice(0, 1), kv: {} }, t, e); } catch (err2) { F.fail("fallback " + s.i, err2); } }
     }
     ctx.restore();
+  };
+  /** every error is recorded once (window.__FILM_ERRORS) so the preflight check can refuse the film before rendering */
+  F.errors = (window.__FILM_ERRORS = window.__FILM_ERRORS || []);
+  F.warns = (window.__FILM_WARNS = window.__FILM_WARNS || []);
+  F.watch = !!window.__FILM_WATCH;
+  F.fail = (where, err) => {
+    const msg = where + ": " + (err && err.message ? err.message : String(err));
+    if (!F.errors.includes(msg)) { F.errors.push(msg); console.error(msg); }
   };
   F.render = (t) => {
     const kit = F.kits[D.channel];
     if (!kit || !g) return;
-    t = F.clamp(t, 0, D.total - 0.001);
+    t = F.clamp(t, 0, D.total - 0.001); F.now = t;
     if (kit.prepare && !kit._prepared) { kit.prepare(D); kit._prepared = true; }
     const i = shotIndex(t), s = D.shots[i], X = kit.xfade == null ? 0.6 : kit.xfade;
     const nx = D.shots[i + 1], pv = D.shots[i - 1];
@@ -353,11 +379,11 @@
       a.setTransform(1, 0, 0, 1, 0, 0); b.setTransform(1, 0, 0, 1, 0, 0);
       a.clearRect(0, 0, W, H); b.clearRect(0, 0, W, H);
       F.drawShot(a, kit, A, t); F.drawShot(b, kit, B, t);
-      g.save(); kit.transition(g, bufA, bufB, E.io3(p), { A, B, t, p }); g.restore();
+      g.save(); try { kit.transition(g, bufA, bufB, E.io3(p), { A, B, t, p }); } catch (err) { F.fail("transition " + A.i, err); g.drawImage(p < 0.5 ? bufA : bufB, 0, 0); } g.restore();
     } else {
       F.drawShot(g, kit, p >= 1 && B ? B : s, t);
     }
-    if (kit.overlay) { g.save(); kit.overlay(g, t, s); g.restore(); }
+    if (kit.overlay) { g.save(); try { kit.overlay(g, t, s); } catch (err) { F.fail("overlay", err); } g.restore(); }
   };
   F.start = () => {
     cv = document.getElementById("film");

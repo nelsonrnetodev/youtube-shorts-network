@@ -16,7 +16,37 @@
     if (!FEATS && window.WORLD && topo) FEATS = topo.feature(window.WORLD, window.WORLD.objects.countries).features;
     return FEATS || [];
   };
-  const byName = (n) => feats().find((f) => f.properties && f.properties.name === n);
+  // names are matched without case; the validator has already turned "USA" into "United States of America"
+  let NAMES = null;
+  const byName = (n) => {
+    if (!NAMES) { NAMES = {}; for (const f of feats()) if (f.properties && f.properties.name) NAMES[f.properties.name.toLowerCase()] = f; }
+    return n ? NAMES[String(n).trim().toLowerCase()] || null : null;
+  };
+  const list = (v) => String(v || "").split(",").map((x) => x.trim()).filter(Boolean);
+  /** the largest polygon of a country (the USA without Alaska, France without its overseas parts) */
+  const mainland = (f) => {
+    if (!f || !f.geometry || f.geometry.type !== "MultiPolygon") return f;
+    let best = null, ba = -1;
+    for (const c of f.geometry.coordinates) { const poly = { type: "Polygon", coordinates: c }, a = d3.geoArea(poly); if (a < 6 && a > ba) { ba = a; best = poly; } }
+    return best ? { type: "Feature", properties: f.properties, geometry: best } : f;
+  };
+  const centre = (n) => { const f = mainland(byName(n)); return f ? d3.geoCentroid(f) : null; };
+  const num = (s, k, d) => { const v = parseFloat(F.kv(s, k, "")); return isFinite(v) ? v : d; };
+  const lonlat = (s, k) => { const v = F.kv(s, k, "").split(",").map((x) => parseFloat(x)); return v.length === 2 && v.every(isFinite) ? [v[0], v[1]] : null; };
+  /** where a shot happens: lon/lat, else the first focus country, else null */
+  const place = (s) => { const lo = num(s, "lon", NaN), la = num(s, "lat", NaN); if (isFinite(lo) && isFinite(la)) return [lo, la]; const f = list(F.kv(s, "focus", "")); return f.length ? centre(f[0]) : null; };
+  // projected paths are built once per shot and kept as Path2D
+  const P2 = {};
+  const p2 = (key, proj, obj) => { if (!P2[key]) { let d = ""; try { d = d3.geoPath(proj)(obj) || ""; } catch (err) { F.fail("ch07 path", err); } P2[key] = new Path2D(d); } return P2[key]; };
+  /** the whole world on one projection: sea glass, graticule, every country in sand */
+  const land = (g, key, proj, a = 1) => {
+    g.fillStyle = C.glass; g.fillRect(-600, -600, W + 1200, H + 1200);
+    g.save(); g.globalAlpha *= F.clamp(a);
+    g.strokeStyle = F.rgba(C.harbor, 0.3); g.lineWidth = 1.5; g.stroke(p2(key + ":grat", proj, d3.geoGraticule10()));
+    const L = p2(key + ":land", proj, { type: "FeatureCollection", features: feats() }); g.fillStyle = C.sand; g.fill(L); g.strokeStyle = F.rgba(C.navy, 0.55); g.lineWidth = 1.6; g.stroke(L);
+    g.restore();
+  };
+  const safe = (x, y) => [F.clamp(x, 170, W - 170), F.clamp(y, 380, 1300)];
 
   // ---------------------------------------------------------------- paper and plotter primitives
   const paper = (g, t) => {
@@ -105,22 +135,22 @@
   const shots = {};
   /** [locate: Baarle-Hertog | Belgian town ; lon=4.93 ; lat=51.44 ; focus=Belgium,Netherlands] */
   shots.locate = (g, s, t, e) => {
-    const [sp0, sp1] = F.spoken(s), lon = parseFloat(F.kv(s, "lon", "0")), lat = parseFloat(F.kv(s, "lat", "0"));
-    const focus = F.kv(s, "focus", "").split(",").map((x) => x.trim()).filter(Boolean), cols = [F.mix(C.red, C.paper, 0.3), C.harbor];
+    const [sp0, sp1] = F.spoken(s), focus = list(F.kv(s, "focus", "")), cols = [F.mix(C.red, C.paper, 0.3), C.harbor];
     paper(g, t); if (!d3 || !feats().length) return;
+    const [lon, lat] = place(s) || [0, 20];
     const cut = F.lerp(s.t0, sp1, 0.42), phase = t < cut ? 0 : 1;
     if (!phase) {
       const p = F.seg(t, s.t0, cut), sc = F.lerp(420, 1500, E.in3(p)), rot = F.lerp(70, 0, E.out3(p));
       g.save(); globe(g, t, lon, lat, rot, sc, p, focus.map((n, k) => [n, cols[k % 2]])); g.restore();
       compass(g, W - 150, 360, t, 1 - p);
     } else {
-      const R = region(s.i + ":" + focus.join(), focus.length ? focus : ["Belgium"], lon, lat, parseFloat(F.kv(s, "span", "2.2"))), p = F.seg(t, cut, sp1), z = F.lerp(1.35, 1.0, E.out3(F.seg(t, cut, cut + 0.9)));
+      const R = region(s.i + ":" + focus.join(), focus, lon, lat, F.clamp(num(s, "span", 2.2), 0.05, 60)), p = F.seg(t, cut, sp1), z = F.lerp(1.35, 1.0, E.out3(F.seg(t, cut, cut + 0.9)));
       const [px, py] = R.proj([lon, lat]);
       g.save(); g.translate(px, py); g.scale(z * (1 + 0.15 * p), z * (1 + 0.15 * p)); g.translate(-px, -py);
-      g.fillStyle = C.glass; g.fillRect(-200, 0, W + 400, H);
+      land(g, "loc" + R.key, R.proj, F.seg(t, cut, cut + 0.6));
       R.fs.forEach((f, k) => { const rs = rings(`${R.key}:${k}`, f, R.proj); g.save(); g.beginPath(); ringsPath(rs)(g); g.fillStyle = C.paper; g.fill(); g.restore();
         hatchClip(g, ringsPath(rs), F.rgba(k ? C.harbor : C.red, 0.4), 12, k ? -0.7 : 0.7, 2, F.seg(t, cut + 0.3, cut + 1.4)); plot(g, rs, C.navy, 4, F.seg(t, cut, cut + 1.3)); });
-      R.fs.forEach((f, k) => { const [cx, cy] = R.proj(d3.geoCentroid(f)); tag(g, f.properties.name, cx, cy, F.seg(t, cut + 0.8, cut + 1.6), k ? C.harbor : C.red, 34); });
+      R.fs.forEach((f, k) => { const [cx, cy] = safe(...R.proj(d3.geoCentroid(mainland(f)))); tag(g, f.properties.name, cx, cy, F.seg(t, cut + 0.8, cut + 1.6), k ? C.harbor : C.red, 34); });
       g.restore();
       const [sx, sy] = [px, py]; pin(g, sx, sy, F.seg(t, F.cueText(s, F.arg(s, 0, "").split(/[ -]/)[0], cut + 0.8), F.cueText(s, F.arg(s, 0, "").split(/[ -]/)[0], cut + 0.8) + 0.7), t, F.arg(s, 0, ""), 58);
       compass(g, W - 150, 360, t);
@@ -129,7 +159,7 @@
   };
   /** [count: 22 | Belgian exclaves in the Netherlands ; mode=inner] — pieces of one country inside another */
   shots.count = (g, s, t, e) => {
-    const [sp0, sp1] = F.spoken(s), n = parseInt(F.arg(s, 0, "1")), inner = F.kv(s, "mode", "") === "inner";
+    const [sp0, sp1] = F.spoken(s), n = Math.max(0, Math.round(F.pnum(F.arg(s, 0, "1")).v || 0)), inner = F.kv(s, "mode", "") === "inner";
     paper(g, t);
     const show = inner ? 1 : F.tw(t, sp0 + 0.3, F.lerp(sp0, sp1, 0.75), E.lin), ip = inner ? F.tw(t, sp0 + 0.4, F.lerp(sp0, sp1, 0.55), E.lin) : 0;
     // inner mode: zoom into one enclave until the nesting fills the frame
@@ -139,7 +169,7 @@
     g.restore();
     const shown = inner ? Math.min(n, Math.round(ip * n * 1.05)) : Math.min(n, Math.round(show * n));
     counter(g, shown, F.arg(s, 1, ""), W / 2, 380, inner ? C.harbor : C.red, F.seg(t, sp0, sp0 + 0.4) * (1 - zp * 0.0));
-    if (inner && zp > 0.6) { const a = F.seg(zp, 0.6, 1); ["Netherlands", "Belgium", "Netherlands"].forEach((x, k) => tag(g, x, W / 2, 1120 + k * 52 - 0, F.seg(a, k * 0.3, k * 0.3 + 0.4), k === 1 ? C.red : C.harbor, 30)); }
+    if (inner && zp > 0.6) { const a = F.seg(zp, 0.6, 1); (F.kv(s, "a", "") && F.kv(s, "b", "") ? [F.kv(s, "a", ""), F.kv(s, "b", ""), F.kv(s, "a", "")] : []).forEach((x, k) => tag(g, x, W / 2, 1120 + k * 52 - 0, F.seg(a, k * 0.3, k * 0.3 + 0.4), k === 1 ? C.red : C.harbor, 30)); }
     legend(g, F.seg(t, s.t0 + 0.5, s.t0 + 1.2));
   };
   /** [swap: Medieval treaties | Land swaps | Sales] — parcels change hands one step at a time */
@@ -180,7 +210,7 @@
   };
   /** [border: Move to the Belgian side ; a=Netherlands ; b=Belgium] — a border line through a restaurant, seen from above */
   shots.border = (g, s, t, e) => {
-    const [sp0, sp1] = F.spoken(s), A = F.kv(s, "a", "Netherlands"), B = F.kv(s, "b", "Belgium"); paper(g, t);
+    const [sp0, sp1] = F.spoken(s), A = F.kv(s, "a", ""), B = F.kv(s, "b", ""); paper(g, t);
     const z = F.lerp(1.25, 1.0, E.io3(F.tw(t, s.t0, sp0 + 1.2))); g.save(); g.translate(W / 2, CY); g.scale(z, z); g.rotate(-0.05); g.translate(-W / 2, -CY);
     // floor tiles
     for (let y = 300; y < 1400; y += 90) for (let x = 60; x < W - 60; x += 90) { g.strokeStyle = F.rgba(C.navy, 0.12); g.lineWidth = 2; g.strokeRect(x, y, 90, 90); }
@@ -196,7 +226,7 @@
     F.each(7, 5, (i, a, b) => { const y = 470 + i * 110 + (b - 0.5) * 40, x0 = 210 + a * 150, x1 = bx + 120 + a * 200; const x = F.lerp(x0, x1, F.clamp(mv * 1.4 - i * 0.06));
       F.circle(g, x + 6, y + 6, 34, F.rgba(C.navy, 0.2)); F.circle(g, x, y, 34, i % 2 ? C.navy : C.harbor); F.circle(g, x - 8, y - 8, 10, F.rgba("#fff", 0.35)); });
     g.restore();
-    tag(g, A, 230, 330, F.seg(t, s.t0 + 0.5, s.t0 + 1.2), C.harbor, 34); tag(g, B, W - 230, 330, F.seg(t, s.t0 + 0.7, s.t0 + 1.4), C.red, 34);
+    if (A) tag(g, A, 270, 330, F.seg(t, s.t0 + 0.5, s.t0 + 1.2), C.harbor, 34); if (B) tag(g, B, W - 270, 330, F.seg(t, s.t0 + 0.7, s.t0 + 1.4), C.red, 34);
     // closing-time clock
     const cp = F.seg(t, sp0 + 0.8, sp0 + 1.4); if (cp > 0) { g.save(); g.globalAlpha = cp; g.translate(W - 180, 1270); F.circle(g, 0, 0, 74, C.paper, C.navy, 5);
       const hh = (t * 0.6) % TAU; F.stroke(g, [[0, 0], [Math.cos(hh - 1.6) * 52, Math.sin(hh - 1.6) * 52]], C.red, 6); F.stroke(g, [[0, 0], [Math.cos(-0.6) * 36, Math.sin(-0.6) * 36]], C.navy, 7); g.restore(); }

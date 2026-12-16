@@ -23,8 +23,9 @@
     [/mercury|asteroid|rock/, "rocky"], [/pea|marble|ball/, "pea"], [/comet/, "comet"], [/iss|station|satellite|probe|orbiter|craft|telescope/, "craft"],
     [/astronaut|crew|person|you\b/, "astronaut"],
   ];
+  const KNOWN = new Set(["earth", "moon", "mars", "venus", "jupiter", "saturn", "neptune", "rocky", "sun", "pea", "craft", "comet", "blackhole", "reddwarf", "redgiant", "bluegiant", "astronaut"]);
   const typeOf = (name, hint) => {
-    if (hint) return hint;
+    if (hint) { const h = String(hint).toLowerCase().trim(); if (KNOWN.has(h)) return h; name = h; }   // an unknown type= reads like a name
     const n = String(name).toLowerCase();
     for (const [re, t] of TYPES) if (re.test(n)) return t;
     return "rocky";

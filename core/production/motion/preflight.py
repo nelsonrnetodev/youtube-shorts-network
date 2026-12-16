@@ -1,0 +1,112 @@
+"""Preflight of a film before anything is paid for (P-31).
+
+The film is built with estimated word timings (no narration needed), opened in a headless browser, and every shot is drawn at
+three moments: just after its cut, its middle and just before its end. The check fails when:
+- a shot, transition or caption throws (core.js records it in window.__FILM_ERRORS);
+- text shows "NaN", "undefined" or "Infinity", or has no position;
+- a frame is blank (one flat colour);
+- a text is cut by the frame edge once the shot has settled (middle and end samples).
+
+It runs in the daily run before narration, so a script whose picture would break never costs narration or render time.
+"""
+from __future__ import annotations
+
+import glob
+import os
+import tempfile
+from dataclasses import dataclass, field
+from pathlib import Path
+
+CHROME_CANDIDATES = [os.environ.get("PREFLIGHT_CHROME", ""), "/opt/pw-browsers/chromium",
+                     *sorted(glob.glob(str(Path.home() / ".cache/hyperframes/chrome/*/chrome-headless-shell-linux64/chrome-headless-shell")))]
+
+
+@dataclass
+class Report:
+    errors: list[str] = field(default_factory=list)
+    blank: list[str] = field(default_factory=list)
+    offscreen: list[str] = field(default_factory=list)
+    samples: int = 0
+
+    @property
+    def ok(self) -> bool:
+        return not (self.errors or self.blank or self.offscreen)
+
+    def problems(self) -> list[str]:
+        return ([f"picture error: {e}" for e in self.errors] + [f"blank frame: {b}" for b in self.blank] +
+                [f"text cut by the frame: {o}" for o in self.offscreen])
+
+
+STATS_JS = """() => {
+  const c = document.getElementById('film'), g = c.getContext('2d');
+  const d = g.getImageData(0, 0, c.width, c.height).data; let n = 0, s = 0, s2 = 0;
+  for (let i = 0; i < d.length; i += 4 * 997) { const l = 0.3 * d[i] + 0.59 * d[i + 1] + 0.11 * d[i + 2]; n++; s += l; s2 += l * l; }
+  const m = s / n; return Math.sqrt(Math.max(0, s2 / n - m * m));
+}"""
+
+
+def _launch(p):
+    for exe in CHROME_CANDIDATES:
+        if exe and Path(exe).exists():
+            try:
+                return p.chromium.launch(executable_path=exe, args=["--no-sandbox"])
+            except Exception:  # noqa: BLE001 - try the next browser
+                continue
+    return p.chromium.launch(args=["--no-sandbox"])
+
+
+def check_project(project: Path, shots: list[dict], *, keep: Path | None = None) -> Report:
+    """Draw every shot of a built film project at three moments and collect what went wrong."""
+    from playwright.sync_api import sync_playwright
+    rep = Report()
+    with sync_playwright() as p:
+        b = _launch(p)
+        page = b.new_page(viewport={"width": 1080, "height": 1920})
+        page.add_init_script("window.__FILM_WATCH = true;")
+        page_errors: list[str] = []
+        page.on("pageerror", lambda e: page_errors.append(str(e)))
+        page.goto((project / "index.html").as_uri())
+        page.wait_for_function("window.F && window.F.render && document.fonts && document.fonts.status === 'loaded'", timeout=30000)
+        cut: dict[str, set] = {}
+        for s in shots:
+            t0, t1 = s["start"], s["end"]
+            for tag, t in (("start", t0 + 0.35), ("middle", (t0 + t1) / 2), ("end", max(t0, t1 - 0.3))):
+                page.evaluate("t => { window.__FILM_WARNS.length = 0; window.F.render(t); }", t)
+                rep.samples += 1
+                sd = page.evaluate(STATS_JS)
+                if sd < 1.5:
+                    rep.blank.append(f"scene {s['i'] + 1} ({s['type']}) at {t:.1f}s")
+                if tag != "start":
+                    for w in page.evaluate("() => window.__FILM_WARNS.slice()"):
+                        key = f"scene {s['i'] + 1} ({s['type']}): {w['text'][:40]!r} spans x {w['x0']}..{w['x1']} of 1080"
+                        cut.setdefault(f"{s['i']}|{w['text']}", set()).add(tag)
+                        cut.setdefault("msg|" + f"{s['i']}|{w['text']}", set()).add(key)
+                if keep:
+                    keep.mkdir(parents=True, exist_ok=True)
+                    page.screenshot(path=str(keep / f"s{s['i'] + 1:02d}-{tag}.png"))
+        rep.errors = list(dict.fromkeys(page.evaluate("() => window.__FILM_ERRORS.slice()") + page_errors))
+        b.close()
+        # a text cut in one sample only (a camera passing over it) is motion; cut at middle AND end, it is a defect
+        rep.offscreen = [sorted(cut["msg|" + k])[0] for k, tags in cut.items() if not k.startswith("msg|") and len(tags) >= 2]
+    return rep
+
+
+def check_script(script_path: Path, *, keep: Path | None = None) -> Report:
+    """Build the script's film with estimated timings and preflight it. Needs no narration and spends nothing."""
+    from core.production import motion, render as R
+    props, _ = R.plan(Path(script_path))
+    slug = "preflight-" + Path(script_path).stem
+    project, _ = motion.build(props, slug, None)
+    try:
+        return check_project(project, [{**sc, "i": i} for i, sc in enumerate(props["scenes"])], keep=keep)
+    finally:
+        import shutil
+        shutil.rmtree(project, ignore_errors=True)
+
+
+def check_text(text: str, *, keep: Path | None = None) -> Report:
+    """Preflight a script given as text (the agents' draft before it is written to the channel)."""
+    with tempfile.TemporaryDirectory() as d:
+        f = Path(d) / "draft.md"
+        f.write_text(text, encoding="utf-8")
+        return check_script(f, keep=keep)

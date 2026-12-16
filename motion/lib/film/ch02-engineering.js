@@ -113,6 +113,60 @@
       }
     },
   };
+  // ---------------------------------------------------------------- any machine: an assembly built from its named parts
+  /** each part's shape comes from what it is called (motor, gear, shaft, tank...); the parts stack along one drive line */
+  const KIND = (name) => { const n = String(name).toLowerCase();
+    if (/fan|turbine|propeller|rotor|impeller|blade/.test(n)) return "rotor";
+    if (/motor|engine|pump|generator|compressor/.test(n)) return "motor";
+    if (/gear|cog|transmission|gearbox|differential/.test(n)) return "gear";
+    if (/wheel|disc|disk|pulley|sheave|drum|tire|tyre|flywheel/.test(n)) return "wheel";
+    if (/shaft|axle|rod|piston|spindle|beam|cable|rope|wire|chain|belt|arm|lever|track|rail/.test(n)) return "rod";
+    if (/tank|boiler|chamber|cylinder|vessel|reactor|battery|cell|furnace|oven/.test(n)) return "tank";
+    if (/spring|coil|magnet|solenoid|heater|element/.test(n)) return "coil";
+    if (/panel|plate|deck|wing|blade|sail|screen|board|chip|mirror|lens|filter|membrane/.test(n)) return "panel";
+    if (/valve|switch|sensor|lock|latch|brake|clutch|clamp|bolt|nozzle|seal|fuse|governor/.test(n)) return "valve";
+    return "block"; };
+  const assembly = (names) => {
+    const list = names.length ? names.slice(0, 6) : ["Input", "Mechanism", "Output"], n = list.length, gap = 300, top = -((n - 1) * gap) / 2 - 650;
+    const parts = {}, items = list.map((nm, k) => { const it = { name: nm, key: nm.toLowerCase(), kind: KIND(nm), x: (k % 2 ? 1 : -1) * 70, y: top + k * gap }; parts[it.key] = [it.x, it.y, 0, 1.7]; return it; });
+    const mid = top + ((n - 1) * gap) / 2;
+    parts.whole = [0, mid, 0, Math.min(0.95, 2.6 / n)]; parts.car = parts[items[0].key]; parts.platform = parts.whole; parts.cables = parts.whole;
+    const shape = (g, it, t, st, y) => {
+      const x = it.x, fail = st.fail === it.key, hl = st.hl === it.key, xr = (st.xray || "").includes(it.key);
+      const base = fail ? C.fail : hl ? C.load : { rotor: "#C9D4E0", motor: "#D3D7DE", gear: C.motion, wheel: "#C9CED6", rod: "#BFC6D0", tank: "#E2DED4", coil: "#D9A441", panel: "#C8D3E6", valve: C.safe, block: C.face }[it.kind];
+      const S = xr ? { xray: true } : { fill: base }, spin = t * (st.spin == null ? 1 : st.spin);
+      switch (it.kind) {
+        case "motor": prism(g, disc(x, y, 92), -90, 90, S); box(g, x - 120, y + 70, -70, x + 120, y + 96, 70, { fill: "#C4CAD3" });
+          for (let k = -3; k <= 3; k++) line3(g, [x + k * 22, y - 92, 92], [x + k * 22, y + 70, 92], "rgba(38,41,46,0.35)", 1.5); prism(g, disc(x, y, 24), -110, 110, { fill: "#9EA6B2" }); break;
+        case "rotor": prism(g, disc(x, y, 112, 40), -14, 14, xr ? S : { fill: "#E4E7EC" });
+          for (let k = 0; k < 14; k++) { const a = spin * 1.6 + (k / 14) * TAU, b = a + 0.32;
+            g.beginPath(); for (const [rr, an] of [[26, a], [106, a + 0.12], [106, b], [26, b - 0.1]]) { const q = P(x + Math.cos(an) * rr, y + Math.sin(an) * rr, 16); g.lineTo(q[0], q[1]); } g.closePath();
+            g.fillStyle = base; g.fill(); g.strokeStyle = C.ink; g.lineWidth = 1.6; g.stroke(); }
+          prism(g, disc(x, y, 28), -30, 30, { fill: "#9EA6B2" }); break;
+        case "gear": prism(g, gearPoly(x, y, 96, 12, spin * 0.9), -24, 24, S); prism(g, disc(x, y, 26), -34, 34, { fill: "#9EA6B2" }); break;
+        case "wheel": prism(g, disc(x, y, 104), -26, 26, S); for (let k = 0; k < 4; k++) { const a = spin + (k / 4) * TAU; line3(g, [x, y, 28], [x + Math.cos(a) * 90, y + Math.sin(a) * 90, 28], C.ink2, 4); } prism(g, disc(x, y, 22), -36, 36, { fill: "#9EA6B2" }); break;
+        case "rod": box(g, x - 190, y - 16, -16, x + 190, y + 16, 16, S); for (let k = 0; k < 3; k++) { const u = ((spin * 0.4 + k / 3) % 1) * 380 - 190; line3(g, [x + u, y - 17, 17], [x + u, y + 17, 17], C.ink2, 2); } break;
+        case "tank": box(g, x - 105, y - 130, -95, x + 105, y + 130, 95, S); for (const by of [-80, 0, 80]) box(g, x - 109, y + by - 6, -99, x + 109, y + by + 6, 99, { fill: "#B9BFC8", lw: 1.4 }); break;
+        case "coil": for (let k = 0; k < 9; k++) prism(g, disc(x - 160 + k * 40, y, 54, 18), -6, 6, { fill: base, lw: 1.6 }); line3(g, [x - 190, y, 0], [x + 190, y, 0], C.ink2, 3); break;
+        case "panel": box(g, x - 200, y - 12, -130, x + 200, y + 12, 130, S); for (let k = -2; k <= 2; k++) line3(g, [x + k * 80, y - 13, -130], [x + k * 80, y - 13, 130], "rgba(38,41,46,0.3)", 1.4); break;
+        case "valve": box(g, x - 70, y - 70, -60, x + 70, y + 70, 60, S); prism(g, disc(x, y - 110, 56, 20), -10, 10, { fill: hl || fail ? base : "#AEB6C4" }); line3(g, [x, y - 70, 0], [x, y - 100, 0], C.ink, 6); break;
+        default: box(g, x - 120, y - 85, -85, x + 120, y + 85, 85, S);
+      }
+    };
+    return { generic: true, items, parts,
+      draw(g, t, st) {
+        const ex = st.explode || 0, brk = st.brk || 0, fi = items.findIndex((it) => it.key === st.fail);
+        const Y = (it, k) => it.y + (it.y - mid) * ex * 0.45 + (fi >= 0 && k > fi ? brk * 160 : 0);
+        // the drive line through every part; a pulse shows the power flowing down it
+        const y0 = Y(items[0], 0), y1 = Y(items[n - 1], n - 1);
+        if (!brk) line3(g, [0, y0, 0], [0, y1, 0], C.ink2, 5);
+        else { const yb = Y(items[fi], fi); line3(g, [0, y0, 0], [0, yb - 30, 0], C.ink2, 5); line3(g, [0, yb + 30 + brk * 120, 0], [0, y1, 0], C.ink2, 5); }
+        if (!brk) { const ph = (t * 0.45) % 1, [px, py] = P(0, F.lerp(y0, y1, ph), 0); F.circle(g, px, py, 10, C.motion); F.circle(g, px, py, 22, null, F.rgba(C.motion, 0.5), 3); }
+        items.forEach((it, k) => { if (k) { const a = items[k - 1]; line3(g, [a.x, Y(a, k - 1), 0], [0, Y(a, k - 1), 0], C.ink2, 3); } line3(g, [it.x, Y(it, k), 0], [0, Y(it, k), 0], C.ink2, 3); shape(g, it, t, st, Y(it, k)); });
+        if (st.sparks > 0 && fi >= 0) F.each(16, 41, (i, a, b, c2) => { const ph = (t * 3 + a) % 1, p0 = P(items[fi].x, Y(items[fi], fi), 0);
+          g.globalAlpha = st.sparks * (1 - ph); F.circle(g, p0[0] + (b - 0.5) * 220 * ph, p0[1] + 30 + ph * 170 * (0.5 + c2), 4, i % 3 ? C.load : C.fail); g.globalAlpha = 1; });
+      } };
+  };
   const MODELS = { elevator };
 
   // ---------------------------------------------------------------- paper, tags, dimension lines
@@ -154,10 +208,21 @@
 
   // ---------------------------------------------------------------- camera over the model
   let MODEL = elevator;
-  const prepare = (D) => { const k = D.shots.map((s) => s.kv.obj).find(Boolean); MODEL = MODELS[k] || elevator; };
+  const prepare = (D) => {
+    const k = D.shots.map((s) => s.kv.obj).find(Boolean);
+    if (MODELS[k]) { MODEL = MODELS[k]; return; }
+    // any other machine: parts= on any shot, else the parts the view/cut/steps shots name, in order
+    const listed = D.shots.map((s) => s.kv.parts).find(Boolean);
+    let names = listed ? String(listed).split(",").map((x) => x.trim()).filter(Boolean) : [];
+    if (!names.length) D.shots.forEach((s) => { if (s.kind === "view" || s.kind === "cut" || s.kind === "explode") names.push(F.arg(s, 0, "")); if (s.kind === "steps") names.push(...s.args); });
+    names = [...new Map(names.filter((x) => x && x.length < 30).map((x) => [x.toLowerCase(), x])).values()];
+    MODEL = assembly(names);
+  };
   const frame = (part, zMul = 1) => { const a = MODEL.parts[part] || MODEL.parts.car, p = P(a[0], a[1], a[2]); return { x: p[0], y: p[1], z: a[3] * zMul, oy: OY }; };
   const between = (a, b, p) => ({ x: F.lerp(a.x, b.x, p), y: F.lerp(a.y, b.y, p), z: Math.exp(F.lerp(Math.log(a.z), Math.log(b.z), p)), oy: OY });
-  const partOf = (name) => { const n = String(name).toLowerCase(); for (const k of Object.keys(MODEL.parts)) if (n.includes(k.replace(/s$/, ""))) return k;
+  const partOf = (name) => { const n = String(name).toLowerCase();
+    if (MODEL.generic) { const it = MODEL.items.find((x) => x.key === n) || MODEL.items.find((x) => n.includes(x.key) || x.key.includes(n)) || MODEL.items.find((x) => x.kind === KIND(n)) || MODEL.items[0]; return it.key; }
+    for (const k of Object.keys(MODEL.parts)) if (n.includes(k.replace(/s$/, ""))) return k;
     if (/brake|safety|gear|wedge/.test(n)) return "shoes"; if (/rope|cable/.test(n)) return "cables"; if (/motor|drum|sheave/.test(n)) return "machine"; return "car"; };
   const scene = (g, t, cam, st, yaw) => {
     VIEW.yaw = yaw == null ? -0.55 + Math.sin(t * 0.12) * 0.08 : yaw;
@@ -190,11 +255,13 @@
     const shake = snap ? F.env(t, ts + 0.85, ts + 1.5, 0.05, 0.5) * 10 : 0;
     const cam = between(frame("cables", 1.15), frame(part), F.tw(t, ts + 1.1, ts + 2.6, E.io3));
     cam.x += Math.sin(t * 60) * shake; cam.y += Math.cos(t * 53) * shake;
-    const st = { carY, cut: snap ? F.tw(t, ts, ts + 0.4, E.out3) : 0, clamp, sparks: snap ? F.env(t, ts + 0.8, ts + 2.4, 0.1, 0.8) : 0, gov: t * (1 + fall * 6), speed: fall, hl: part, xray: "car" };
+    const st = MODEL.generic
+      ? { hl: part, fail: snap ? part : "", brk: snap ? F.tw(t, ts, ts + 0.6, E.out3) : 0, sparks: snap ? F.env(t, ts + 0.3, ts + 2.4, 0.1, 0.8) : 0, spin: snap ? 1 - fall : 1, xray: snap ? "" : part }
+      : { carY, cut: snap ? F.tw(t, ts, ts + 0.4, E.out3) : 0, clamp, sparks: snap ? F.env(t, ts + 0.8, ts + 2.4, 0.1, 0.8) : 0, gov: t * (1 + fall * 6), speed: fall, hl: part, xray: "car" };
     scene(g, t, cam, st);
     if (snap && t > ts && t < ts + 0.4) { const p = F.seg(t, ts, ts + 0.4); g.fillStyle = F.rgba(C.fail, 0.16 * (1 - p)); g.fillRect(0, 0, W, H); }
-    const a = MODEL.parts[part], [x, y] = S(cam, a[0], a[1] + carY, a[2]);
-    callout(g, "", F.arg(s, 1, ""), x, y, "L", OY + 540, F.seg(t, ts + 1.6, ts + 2.4), C.safe);
+    const a = MODEL.parts[part], [x, y] = S(cam, a[0], a[1] + (MODEL.generic ? 0 : carY), a[2]);
+    callout(g, "", F.arg(s, 1, ""), x, y, "L", OY + 540, F.seg(t, ts + 1.6, ts + 2.4), snap && MODEL.generic ? C.fail : C.safe);
     F.rise(g, F.arg(s, 0, ""), 70, 330, F.seg(t, ts + 1.3, ts + 1.9), { family: FONT.d, size: 84, weight: 700, color: C.ink });
     fig(g, s, t);
   };
@@ -203,7 +270,7 @@
   shots.load = (g, s, t, e) => {
     const n = Math.round(F.clamp((F.parseNum(F.arg(s, 0, "4")) || { v: 4 }).v, 1, 8)), [sp0, sp1] = F.spoken(s);
     const cam = between(frame("cables", 0.9), frame("cables", 1.25), F.tw(t, s.t0, s.t1, E.io2));
-    scene(g, t, cam, { carY: 0, cables: n, hl: "cables", gov: t });
+    scene(g, t, cam, MODEL.generic ? { xray: MODEL.items.map((x) => x.key).join("|") } : { carY: 0, cables: n, hl: "cables", gov: t });
     const bp = F.tw(t, F.lerp(sp0, sp1, 0.45), F.lerp(sp0, sp1, 0.85), E.out3), top = 380, bh = 600;
     for (let k = 0; k < n; k++) {
       const x = W / 2 - ((n - 1) / 2) * 120 + k * 120, a = F.seg(t, sp0 + 0.3 + k * 0.15, sp0 + 0.8 + k * 0.15);
@@ -218,12 +285,13 @@
     if (bp > 0.75) { tag(g, "rated load", W / 2 - ((n - 1) / 2) * 120 - 60, top + bh - 8 - (bh * 0.9) / 1.25 - 18, F.seg(bp, 0.75, 1), C.fail);
       tag(g, "+25%", W / 2 + ((n - 1) / 2) * 120 + 50, top + 40, F.seg(bp, 0.85, 1), C.ink); }
     F.rise(g, F.arg(s, 1, ""), W / 2, 1180, F.seg(t, sp0 + 0.6, sp0 + 1.3), { family: FONT.d, size: 56, weight: 700, color: C.ink, align: "center" });
-    F.text(g, `${n} cables`, W / 2, 330, { family: FONT.m, size: 40, weight: 600, color: C.ink, align: "center", alpha: F.seg(t, sp0, sp0 + 0.5) });
+    F.text(g, `${n} ${F.kv(s, "unit", MODEL.generic ? "parts" : "cables")}`, W / 2, 330, { family: FONT.m, size: 40, weight: 600, color: C.ink, align: "center", alpha: F.seg(t, sp0, sp0 + 0.5) });
     fig(g, s, t);
   };
 
   /** [steps: Car too fast | Shoes clamp rails | Car stops] — the model plays its own sequence, numbered */
   shots.steps = (g, s, t, e) => {
+    if (MODEL.generic) return stepsGeneric(g, s, t, e);
     const n = s.args.length || 3, cues = s.args.map((a, k) => F.cueText(s, a, F.beats(s, n)[k]));
     const t1 = cues[0], t2 = cues[1] || t1 + 2, t3 = cues[2] || t2 + 2;
     const fallV = F.tw(t, t1 - 0.3, t2, E.in2), stop = F.tw(t, t2, t2 + 1.2, E.out3);
@@ -246,6 +314,19 @@
     fig(g, s, t);
   };
 
+  /** generic machine: each step lights the part it happens in, the camera travels down the drive line with the power */
+  const stepsGeneric = (g, s, t, e) => {
+    const n = s.args.length || 1, cues = s.args.map((a, k) => F.cueText(s, a, F.beats(s, n)[k]));
+    let k = 0; for (let j = 0; j < n; j++) if (t >= cues[j] - 0.2) k = j;
+    const its = MODEL.items, it = its[Math.min(its.length - 1, Math.round((k / Math.max(1, n - 1)) * (its.length - 1)))] || its[0];
+    const prevIt = its[Math.min(its.length - 1, Math.round((Math.max(0, k - 1) / Math.max(1, n - 1)) * (its.length - 1)))] || it;
+    const cam = between(frame(prevIt.key, 0.75), frame(it.key, 0.75), F.tw(t, cues[k] - 0.4, cues[k] + 0.6, E.io3));
+    scene(g, t, cam, { hl: it.key, spin: 1 + k });
+    s.args.forEach((a, j) => { const tgt = its[Math.min(its.length - 1, Math.round((j / Math.max(1, n - 1)) * (its.length - 1)))] || it, p = MODEL.parts[tgt.key], [px, py] = S(cam, p[0], p[1], p[2]);
+      callout(g, j + 1, a, px, py, j % 2 ? "L" : "R", 420 + j * 130, F.seg(t, cues[j], cues[j] + 0.8), j === k ? C.load : C.ink); });
+    fig(g, s, t);
+  };
+
   /** [plate: 1854 | Crystal Palace demonstration] — a drafting plate is pen-plotted; the date is stamped */
   shots.plate = (g, s, t, e) => {
     const [sp0, sp1] = F.spoken(s), seed = F.hash(s.args.join());
@@ -264,11 +345,11 @@
     for (let gy = -600; gy <= 380; gy += 40) { g.beginPath(); g.moveTo(-400, gy); g.lineTo(400, gy); g.stroke(); }
     const odd = s.i % 2 === 1, plat = s.kv.state === "platform";
     VIEW.yaw = odd ? 0.55 : -0.4;
-    const k = (plat ? 0.78 : 0.66) * F.lerp(1, 1.08, e.p), [mcx, mcy] = P(0, plat ? -200 : -120, 0);
+    const k = (MODEL.generic ? MODEL.parts.whole[3] * 0.8 : plat ? 0.78 : 0.66) * F.lerp(1, 1.08, e.p), [mcx, mcy] = P(0, MODEL.generic ? MODEL.parts.whole[1] : plat ? -200 : -120, 0);
     g.save(); g.translate(0, -130); g.scale(k, k); g.translate(-mcx, -mcy);
 
     MODEL.draw(g, t, { carY: plat ? -300 : -200, gov: 0, xray: plat ? "" : "car", cut: plat ? 0 : 1, clamp: 1 });
-    if (plat) { const [px, py] = P(0, -300, 0); g.fillStyle = C.ink; F.circle(g, px - 30, py - 230, 22, C.ink); F.rrect(g, px - 56, py - 205, 52, 110, 14); g.fill();
+    if (plat && !MODEL.generic) { const [px, py] = P(0, -300, 0); g.fillStyle = C.ink; F.circle(g, px - 30, py - 230, 22, C.ink); F.rrect(g, px - 56, py - 205, 52, 110, 14); g.fill();
       F.circle(g, px + 40, py - 222, 20, C.ink); F.rrect(g, px + 16, py - 200, 48, 104, 14); g.fill(); }
     g.restore();
     g.restore();
@@ -292,6 +373,14 @@
   /** [explode: label] — the parts separate along their axes, dimensioned */
   shots.explode = (g, s, t, e) => {
     const [sp0] = F.spoken(s), ex = F.tw(t, sp0, sp0 + 1.6, E.io3);
+    if (MODEL.generic) {
+      const part = partOf(F.arg(s, 0, "")), cam = between(frame("whole"), frame("whole", 0.85), ex); cam.z *= 1 + 0.05 * e.p;
+      scene(g, t, cam, { explode: ex, hl: part }, -0.7 + e.p * 0.25);
+      MODEL.items.forEach((it, k) => { const p = MODEL.parts[it.key], [px, py] = S(cam, p[0] + (it.x > 0 ? 230 : -230), p[1] + (p[1] - MODEL.parts.whole[1]) * ex * 0.45, 0);
+        tag(g, `${k + 1} ${it.name}`, px, py, F.seg(ex, 0.4 + k * 0.08, 0.7 + k * 0.08), it.key === part ? C.ink : C.ink2, it.x > 0 ? "left" : "right"); });
+      F.rise(g, F.arg(s, 0, ""), 70, 340, F.seg(t, sp0 + 0.4, sp0 + 1), { family: FONT.d, size: 72, weight: 700, color: C.ink });
+      fig(g, s, t); return;
+    }
     const cam = frame("shoes", 1.6); cam.z *= 1 + 0.05 * e.p;
     VIEW.yaw = -0.7 + e.p * 0.25; paper(g, t, cam);
     F.cam(g, cam, 1, () => {
@@ -311,7 +400,7 @@
     const [sp0] = F.spoken(s), cam = between(frame("car", 1.1), frame("platform", 0.8), F.tw(t, s.t0, s.t1, E.io2));
     scene(g, t, cam, { carY: 0, gov: t });
     F.cam(g, cam, 1, () => {
-      const [x, y] = P(260, 0, 60); g.save(); g.translate(x, y); g.fillStyle = C.ink;
+      const last = MODEL.generic ? MODEL.items[MODEL.items.length - 1] : null, [x, y] = last ? P(last.x + 300, last.y + 120, 60) : P(260, 0, 60); g.save(); g.translate(x, y); g.fillStyle = C.ink;
       F.circle(g, 0, -170, 16, C.ink); F.rrect(g, -18, -150, 36, 80, 12); g.fill(); g.fillRect(-14, -74, 11, 74); g.fillRect(3, -74, 11, 74); g.restore();
     });
     F.rise(g, F.arg(s, 0, ""), 70, 340, F.seg(t, sp0 + 0.3, sp0 + 1), { family: FONT.d, size: 72, weight: 700, color: C.ink });

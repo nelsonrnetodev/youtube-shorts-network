@@ -49,33 +49,84 @@
     // the burst hull stays as a little cap at the base
     g.save(); g.translate(0, r * 0.55 * grow); riso(g, (cc) => { cc.moveTo(-50 * grow, 0); cc.quadraticCurveTo(0, 70 * grow, 50 * grow, 0); cc.quadraticCurveTo(0, 25 * grow, -50 * grow, 0); }, C.hull, { shade: false, lw: 4 }); g.restore();
   };
-  /** the kernel, whole or opened (open 0..1), with heat 0..1 and pressure wobble */
-  const kernel = (g, t, o = {}) => {
-    const r = o.r || 220, open = o.open || 0, heat = o.heat || 0, hl = o.hl || "";
-    const hullCol = F.mix(C.hull, C.tomato, heat * 0.6);
-    if (open <= 0) { riso(g, (c) => tear(c, r), hullCol, { sx: r * 0.4, sy: r * 0.2 }); shine(g, r); return; }
+  // ---------------------------------------------------------------- any ingredient: outline, skin, flesh, what it becomes
+  const egg = (c, r) => { c.moveTo(0, -r * 1.2); c.bezierCurveTo(r * 0.95, -r * 1.2, r * 1.0, r * 0.95, 0, r * 0.95); c.bezierCurveTo(-r * 1.0, r * 0.95, -r * 0.95, -r * 1.2, 0, -r * 1.2); c.closePath(); };
+  const drop = (c, r) => { c.moveTo(0, -r * 1.3); c.quadraticCurveTo(r * 1.0, -r * 0.1, r * 0.85, r * 0.4); c.arc(0, r * 0.4, r * 0.85, 0, Math.PI); c.quadraticCurveTo(-r * 1.0, -r * 0.1, 0, -r * 1.3); c.closePath(); };
+  const FOODS = {
+    kernel: { path: tear, skin: C.hull, flesh: C.starch, after: "popcorn" },
+    egg: { path: egg, skin: "#FFF1D6", flesh: "#FFFFFF", yolk: true, after: "fried" },
+    bean: { path: (c, r) => c.ellipse(0, 0, r * 0.75, r * 1.05, 0, 0, TAU), skin: "#8A5A36", flesh: "#C9905C", crease: true },
+    drop: { path: drop, skin: C.mint, flesh: "#BFF0EA", after: "splash" },
+    loaf: { path: (c, r) => { c.moveTo(-r * 1.1, r * 0.7); c.lineTo(-r * 1.1, -r * 0.1); c.bezierCurveTo(-r * 1.1, -r * 1.0, r * 1.1, -r * 1.0, r * 1.1, -r * 0.1); c.lineTo(r * 1.1, r * 0.7); c.closePath(); }, skin: "#E0913F", flesh: "#FCE3B0", after: "risen" },
+    fruit: { path: (c, r) => c.arc(0, 0, r * 0.95, 0, TAU), skin: C.tomato, flesh: "#FFD6C9", leaf: true, seeds: true },
+    cheese: { path: (c, r) => { c.moveTo(-r * 1.1, r * 0.6); c.lineTo(r * 1.1, r * 0.6); c.lineTo(r * 1.1, -r * 0.2); c.lineTo(-r * 0.6, -r * 0.9); c.closePath(); }, skin: "#F7B731", flesh: "#FFE08A", holes: true },
+    leaf: { path: (c, r) => { c.moveTo(0, -r * 1.2); c.quadraticCurveTo(r * 1.1, -r * 0.2, 0, r * 1.2); c.quadraticCurveTo(-r * 1.1, -r * 0.2, 0, -r * 1.2); c.closePath(); }, skin: "#4FB06D", flesh: "#BDE8B0", vein: true },
+    cube: { path: (c, r) => F.rrect(c, -r * 0.85, -r * 0.85, r * 1.7, r * 1.7, r * 0.18), skin: "#FFFFFF", flesh: "#F3F0FF", after: "melt" },
+  };
+  // words a writer may use for the same thing
+  const ALIAS = { popcorn: "kernel", corn: "kernel", seed: "kernel", grain: "kernel", rice: "kernel", coffee: "bean", cocoa: "bean", nut: "bean", almond: "bean", peanut: "bean",
+    milk: "drop", water: "drop", oil: "drop", honey: "drop", juice: "drop", sauce: "drop", wine: "drop", bread: "loaf", dough: "loaf", cake: "loaf",
+    apple: "fruit", tomato: "fruit", orange: "fruit", lemon: "fruit", chili: "fruit", pepper: "fruit", onion: "fruit", potato: "fruit", herb: "leaf", tea: "leaf", basil: "leaf", mint: "leaf",
+    sugar: "cube", salt: "cube", chocolate: "cube", ice: "cube", butter: "cube", marshmallow: "cube" };
+  const foodOf = (name) => { const n = String(name || "").toLowerCase().trim(); if (FOODS[n]) return n; for (const [k, v] of Object.entries(ALIAS)) if (n.includes(k)) return v; for (const k of Object.keys(FOODS)) if (n.includes(k)) return k; return "fruit"; };
+  let FOOD = FOODS.kernel, FOOD_KEY = "kernel";
+  const prepare = (D) => { const k = D.shots.map((s) => s.kv.food).find(Boolean); FOOD_KEY = k ? foodOf(k) : "kernel"; FOOD = FOODS[FOOD_KEY]; };
+  /** what the ingredient turns into (popcorn, a fried egg, a splash, a risen loaf, a puddle); null if it does not change shape */
+  const after = (g, r, t, grow = 1) => {
+    switch (FOOD.after) {
+      case "popcorn": popcorn(g, r, t, grow); return true;
+      case "fried": riso(g, (c) => blobPath(c, r * 1.1 * grow, 3, t, 11), "#FFFFFF", { dot: C.mustard, sx: 40, sy: 40 }); riso(g, (c) => c.arc(0, 0, r * 0.38 * grow, 0, TAU), C.mustard, { sx: 20, sy: 20 }); return true;
+      case "splash": for (let k = 0; k < 9; k++) { const a = Math.PI + (k / 8) * Math.PI, h = r * (0.6 + 0.5 * F.noise(k, 2)) * grow; g.save(); g.rotate(a + Math.PI / 2); riso(g, (c) => drop(c, r * 0.16 * grow), FOOD.skin, { shade: false, lw: 4 }); g.restore();
+          F.circle(g, Math.cos(a) * h, Math.sin(a) * h - r * 0.2, r * 0.09 * grow, FOOD.skin, C.grape, 3); } riso(g, (c) => c.ellipse(0, r * 0.3, r * 1.1 * grow, r * 0.28 * grow, 0, 0, TAU), FOOD.skin, { sx: 40, sy: 10 }); return true;
+      case "risen": g.save(); g.scale(grow * 1.25, grow * 1.35); food(g, t, { r }); g.restore(); return true;
+      case "melt": riso(g, (c) => blobPath(c, r * 1.2 * grow, 8, t, 12), F.mix(FOOD.skin, C.mustard, 0.3), { sx: 60, sy: 20 }); return true;
+      default: return false;
+    }
+  };
+  const food = (g, t, o = {}) => {
+    const r = o.r || 220, open = o.open || 0, heat = o.heat || 0, hl = o.hl || "", P = (c, rr) => FOOD.path(c, rr);
+    const skinCol = F.mix(FOOD.skin, C.tomato, heat * 0.5), fleshCol = F.mix(FOOD.flesh, C.mustard, heat * 0.4);
+    const extras = (rr) => {
+      if (FOOD.leaf) { g.save(); g.translate(rr * 0.1, -rr * 0.95); g.rotate(0.5); riso(g, (c) => FOODS.leaf.path(c, rr * 0.28), "#4FB06D", { shade: false, lw: 4 }); g.restore(); }
+      if (FOOD.crease) F.stroke(g, [[0, -rr * 0.9], [rr * 0.12, -rr * 0.3], [-rr * 0.1, rr * 0.3], [0, rr * 0.9]], C.grape, 7, 1, { smooth: true });
+      if (FOOD.vein) F.stroke(g, [[0, -rr * 1.1], [0, rr * 1.1]], F.rgba(C.grape, 0.6), 5);
+    };
+    if (open <= 0) { riso(g, (c) => P(c, r), skinCol, { sx: r * 0.4, sy: r * 0.2 }); extras(r); shine(g, r); return; }
     // two halves slide apart; the inside is printed on the cut face
     const off = open * r * 0.75;
     for (const sd of [-1, 1]) {
       g.save(); g.translate(sd * off, 0); g.rotate(sd * open * 0.12);
       g.beginPath(); g.rect(sd < 0 ? -r * 1.3 : 0, -r * 1.4, r * 1.3, r * 2.6); g.clip();
-      riso(g, (c) => tear(c, r), hullCol, { shade: false, lw: 7 });
-      riso(g, (c) => tear(c, r * 0.8), F.mix(C.starch, C.mustard, heat * 0.4), { dot: C.mustard, sx: 20, sy: 20, lw: 4 });
-      if (hl === "hull") { g.save(); g.strokeStyle = C.tomato; g.lineWidth = 16 + Math.sin(t * 8) * 4; g.beginPath(); tear(g, r * 0.9); g.stroke(); g.restore(); }
+      riso(g, (c) => P(c, r), skinCol, { shade: false, lw: 7 });
+      riso(g, (c) => P(c, r * 0.8), fleshCol, { dot: C.mustard, sx: 20, sy: 20, lw: 4 });
+      if (FOOD.yolk) riso(g, (c) => c.arc(0, r * 0.05, r * 0.36, 0, TAU), C.mustard, { sx: 10, sy: 10, lw: 4 });
+      if (FOOD.holes) F.each(6, 9, (i, a, b, c2) => F.circle(g, (a - 0.5) * r, (b - 0.3) * r * 0.7, 12 + c2 * 22, F.rgba(C.grape, 0.18)));
+      if (SKIN.test(hl)) { g.save(); g.strokeStyle = C.tomato; g.lineWidth = 16 + Math.sin(t * 8) * 4; g.beginPath(); P(g, r * 0.9); g.stroke(); g.restore(); }
       g.restore();
     }
     // the cut face shows water: droplets (or steam) jiggling inside the starch
     g.save(); g.beginPath(); g.moveTo(-off, -r); g.lineTo(off, -r); g.lineTo(off, r); g.lineTo(-off, r); g.clip(); g.restore();
-    const n = o.drops == null ? 26 : o.drops, steam = o.steam || 0;
+    const n = o.drops == null ? 26 : o.drops, steam = o.steam || 0, kind = particleOf(hl);
     F.each(n, 4, (i, a, b, c) => {
       const ph = t * (1.2 + steam * 5) + i, jit = 6 + steam * 40;
       let x = (a - 0.5) * r * 1.0 + Math.sin(ph * 1.3) * jit * (i % 2 ? 1 : -1), y = (b - 0.45) * r * 1.4 + Math.cos(ph) * jit;
       const side = x < 0 ? -1 : 1; x += side * off;
       const rr = (10 + c * 12) * (1 + steam * 0.4);
-      if (steam > 0.05) { F.circle(g, x, y, rr * 1.4, F.rgba("#FFFFFF", 0.85)); F.circle(g, x, y, rr * 1.4, null, F.rgba(C.grape, 0.5), 3); }
+      if (steam > 0.05 || kind === "air") { F.circle(g, x, y, rr * 1.4, F.rgba("#FFFFFF", 0.85)); F.circle(g, x, y, rr * 1.4, null, F.rgba(C.grape, 0.5), 3); }
+      else if (kind === "fat") { F.circle(g, x, y, rr * 1.1, F.rgba(C.mustard, 0.9), C.grape, 3); }
+      else if (kind === "crystal") { g.save(); g.translate(x, y); g.rotate(ph * 0.3); g.fillStyle = "#FFFFFF"; g.fillRect(-rr, -rr, rr * 2, rr * 2); g.strokeStyle = C.grape; g.lineWidth = 3; g.strokeRect(-rr, -rr, rr * 2, rr * 2); g.restore(); }
+      else if (kind === "strand") { F.stroke(g, [[x - rr * 2, y], [x - rr, y - rr * 0.8], [x, y], [x + rr, y + rr * 0.8], [x + rr * 2, y]], C.tomato, 5, 1, { smooth: true }); }
+      else if (kind === "grain") { F.circle(g, x, y, rr * 0.9, C.starch, C.grape, 3); }
       else { F.circle(g, x + 3, y + 3, rr, F.rgba(C.grape, 0.3)); F.circle(g, x, y, rr, hl === "water" ? C.mint : F.rgba(C.mint, 0.85)); F.circle(g, x - rr * 0.3, y - rr * 0.3, rr * 0.3, "#fff"); }
     });
   };
+  const SKIN = /hull|skin|shell|crust|peel|rind|coat|membrane/;
+  /** what fills the cut face: water drops, air bubbles, fat, crystals, protein strands or starch grains */
+  const particleOf = (part) => { const p = String(part || "").toLowerCase();
+    if (/air|gas|bubble|co2|carbon|foam|steam/.test(p)) return "air"; if (/fat|oil|butter|lipid/.test(p)) return "fat";
+    if (/sugar|salt|crystal|sucrose/.test(p)) return "crystal"; if (/protein|gluten|fiber|fibre|muscle|strand/.test(p)) return "strand";
+    if (/starch|grain|flour|granule/.test(p)) return "grain"; return "water"; };
+  const kernel = (g, t, o) => food(g, t, o);
   const shine = (g, r) => { g.save(); g.globalAlpha = 0.7; g.fillStyle = "#FFF8E7"; g.beginPath(); g.ellipse(-r * 0.35, -r * 0.5, r * 0.12, r * 0.3, 0.4, 0, TAU); g.fill(); g.restore(); };
   const steamPuffs = (g, t, x, y, k, n = 10) => {
     if (k <= 0) return;
@@ -108,12 +159,12 @@
   };
   /** [inside: label | value ; part=water|starch|hull] — the hero splits open, the camera dives into the cut */
   shots.inside = (g, s, t, e) => {
-    const [sp0, sp1] = F.spoken(s), part = F.kv(s, "part", "water"); ground(g, t, part === "hull" ? "#FFE9D6" : C.cream);
-    const open = F.tw(t, s.t0, s.t0 + 0.8, E.spring), z = F.lerp(1.1, part === "hull" ? 1.3 : 1.75, E.io3(F.tw(t, sp0 + 0.4, sp1)));
-    hero(g, t, s, e, { open: part === "hull" ? 0.25 * open : open, z, hl: part, bounce: false, y: CY + 40 });
-    sticker(g, F.arg(s, 0, ""), W / 2, 330, F.seg(t, sp0 + 0.3, sp0 + 0.9), part === "hull" ? C.tomato : C.mint, -0.04);
+    const [sp0, sp1] = F.spoken(s), part = F.kv(s, "part", "water"); ground(g, t, SKIN.test(part) ? "#FFE9D6" : C.cream);
+    const open = F.tw(t, s.t0, s.t0 + 0.8, E.spring), z = F.lerp(1.1, SKIN.test(part) ? 1.3 : 1.75, E.io3(F.tw(t, sp0 + 0.4, sp1)));
+    hero(g, t, s, e, { open: SKIN.test(part) ? 0.25 * open : open, z, hl: part, bounce: false, y: CY + 40 });
+    sticker(g, F.arg(s, 0, ""), W / 2, 330, F.seg(t, sp0 + 0.3, sp0 + 0.9), SKIN.test(part) ? C.tomato : C.mint, -0.04);
     const v = F.arg(s, 1, ""); if (v) sticker(g, v, W / 2 + 80, 1230, F.seg(t, F.cueText(s, v, sp0 + 1.5), F.cueText(s, v, sp0 + 1.5) + 0.4), C.mustard, 0.05, 64);
-    if (part === "hull") {   // a shield of arrows bouncing off: moisture stays in
+    if (SKIN.test(part)) {   // a shield of arrows bouncing off: moisture stays in
       F.each(8, 21, (i, a) => { const ang = a * TAU, ph = (t * 0.9 + i / 8) % 1, r = 700 - Math.abs(Math.sin(ph * Math.PI)) * 300;
         const x = W / 2 + Math.cos(ang) * r, y = CY + 40 + Math.sin(ang) * r * 1.1; F.circle(g, x, y, 16, F.rgba(C.mint, 0.9)); F.circle(g, x, y, 16, null, C.grape, 3); });
     }
@@ -139,13 +190,13 @@
   };
   /** [gauge: 930 | pressure that cracks the hull ; suffix= kPa] — a gauge swings to the number, then POP */
   shots.gauge = (g, s, t, e) => {
-    const [sp0, sp1] = F.spoken(s), n = F.parseNum(F.arg(s, 0, "0")), suf = F.kv(s, "suffix", "");
-    const pop = F.cueText(s, "pop", sp1 - 0.3), sw = F.tw(t, sp0, Math.min(pop - 0.3, sp0 + 2.2), E.io2);
+    const [sp0, sp1] = F.spoken(s), n = F.pnum(F.arg(s, 0, "0")), suf = F.kv(s, "suffix", "");
+    const pop = FOOD.after ? F.cueText(s, F.kv(s, "at", FOOD.after === "popcorn" ? "pop" : ""), sp1 - 0.3) : 1e9, sw = F.tw(t, sp0, Math.min(pop - 0.3, sp0 + 2.2), E.io2);
     ground(g, t, F.mix("#FFE1CF", C.mustard, F.seg(t, pop, pop + 0.15) * (1 - F.seg(t, pop + 0.15, pop + 0.8))));
     if (t < pop) hero(g, t, s, e, { heat: 0.8, steam: 1, open: 0, z: 1.1 + 0.15 * sw, y: CY + 330, rot: Math.sin(t * 40) * 0.05 * sw, bounce: false });
-    else { const b = F.tw(t, pop, pop + 0.5, E.out5); g.save(); g.translate(W / 2, CY + 330); popcorn(g, 230, t, 0.3 + 0.9 * b);
+    else { const b = F.tw(t, pop, pop + 0.5, E.out5); g.save(); g.translate(W / 2, CY + 330); after(g, 230, t, 0.3 + 0.9 * b);
       F.each(18, 9, (i, a, c) => { const ang = a * TAU, r = 200 + b * 600; g.save(); g.globalAlpha = 1 - b; g.translate(Math.cos(ang) * r, Math.sin(ang) * r); g.rotate(ang); riso(g, (cc) => cc.ellipse(0, 0, 26, 12, 0, 0, TAU), c > 0.5 ? C.hull : C.tomato, { shade: false, lw: 3 }); g.restore(); }); g.restore();
-      sticker(g, "POP!", W / 2 + 180, CY + 40, F.seg(t, pop, pop + 0.25), C.tomato, -0.12, 110); }
+      if (FOOD.after === "popcorn") sticker(g, "POP!", W / 2 + 180, CY + 40, F.seg(t, pop, pop + 0.25), C.tomato, -0.12, 110); }
     // the gauge
     g.save(); g.translate(W / 2, 560); const R = 250;
     riso(g, (c) => c.arc(0, 0, R, 0, TAU), "#FFFFFF", { dot: C.grape, sx: 120, sy: 120 });
@@ -164,12 +215,12 @@
     const g0 = F.tw(t, s.t0, F.lerp(sp0, sp1, 0.7), E.spring);
     if (ruler) {
       g.save(); g.translate(250, CY + 200); g.scale(0.25, 0.25); kernel(g, t, {}); g.restore();
-      g.save(); g.translate(660, CY); popcorn(g, 260, t, 0.25 + g0 * 0.75); g.restore();
+      g.save(); g.translate(660, CY); if (!after(g, 260, t, 0.25 + g0 * 0.75)) { g.scale(0.25 + g0 * 0.75, 0.25 + g0 * 0.75); food(g, t, { r: 260 }); } g.restore();
       const top = CY - 260 * (0.25 + g0 * 0.75), bot = CY + 260 * (0.25 + g0 * 0.75);
       F.stroke(g, [[930, bot], [930, top]], C.grape, 6); F.stroke(g, [[900, bot], [960, bot]], C.grape, 6); F.stroke(g, [[900, top], [960, top]], C.grape, 6);
       F.stroke(g, [[150, CY + 255], [350, CY + 255]], C.grape, 6);
     } else {
-      g.save(); g.translate(W / 2, CY); const st = Math.exp(-F.lerp(0, 8, g0)) ; popcorn(g, 320, t, 0.2 + 0.8 * g0); g.restore();
+      g.save(); g.translate(W / 2, CY); if (!after(g, 320, t, 0.2 + 0.8 * g0)) { g.scale(0.4 + 0.6 * g0, 0.4 + 0.6 * g0); food(g, t, { r: 300 }); } g.restore();
       // steam escaping as the starch sets into foam
       steamPuffs(g, t, W / 2, CY - 200, 1 - F.seg(t, sp1 - 1, sp1), 8);
       F.each(30, 3, (i, a, b) => { const ph = (a + t * 0.2) % 1; F.circle(g, W / 2 + (b - 0.5) * 900, CY - 600 + ph * 1200, 8, F.rgba(C.mustard, 0.5 * (1 - ph))); });
@@ -182,7 +233,7 @@
     const [sp0, sp1] = F.spoken(s); ground(g, t);
     const z = F.lerp(0.9, 1.4, E.io3(F.tw(t, sp0, F.lerp(sp0, sp1, 0.5))));
     g.save(); g.translate(W / 2, CY + 120); g.scale(z, z); g.translate(-80 * F.tw(t, sp0, F.lerp(sp0, sp1, 0.5)), 0);
-    F.each(11, 44, (i, a, b) => { g.save(); g.translate((a - 0.5) * 620, -170 + b * 140 - Math.abs(a - 0.5) * 80); popcorn(g, 90, t + i, 1); g.restore(); });
+    F.each(11, 44, (i, a, b) => { g.save(); g.translate((a - 0.5) * 620, -170 + b * 140 - Math.abs(a - 0.5) * 80); if (!after(g, 90, t + i, 1)) food(g, t + i, { r: 80 }); g.restore(); });
     riso(g, (c) => { c.moveTo(-460, -60); c.lineTo(460, -60); c.bezierCurveTo(430, 260, 260, 330, 0, 330); c.bezierCurveTo(-260, 330, -430, 260, -460, -60); c.closePath(); }, C.tomato, { dot: C.grape, sx: 200, sy: 40 });
     for (let k = 0; k < 4; k++) F.stroke(g, [[-430 + k * 40, -10 + k * 60], [430 - k * 40, -10 + k * 60]], F.rgba("#fff", 0.6), 10);
     g.save(); g.translate(90, -70); g.rotate(0.4); g.scale(0.3, 0.3); kernel(g, t, { r: 220 }); g.restore();   // the dud, on the rim
@@ -206,5 +257,5 @@
     F.captions(g, t, { family: FONT.d, size: 58, weight: 700, color: "#FFFFFF", hi: C.mustard, y: 1500, maxWords: 3, maxChars: 20, enter: "rise", box: 1, boxColor: C.grape, radius: 26, pad: 24 });
     F.grain(g, t, 0.07, 6);
   };
-  F.kits["ch06-food"] = { shots, transition, overlay, fallback: "hero", xfade: 0.45, ground: C.cream };
+  F.kits["ch06-food"] = { shots, transition, overlay, prepare, fallback: "hero", xfade: 0.45, ground: C.cream };
 })();

@@ -63,11 +63,11 @@ agents:
 September 23, 1999. 9 months after launch, the Mars Climate Orbiter makes its last contact. Then, silence.
 [plate: Nine months to Mars | guided by software ; draw=trajectory]
 Rewind. For 9 months, the spacecraft is guided toward Mars. Its whole path depends on trajectory calculations done by software.
-[split: Ground | English units | Onboard | Metric]
+[split: Ground | English units | Onboard | Metric ; a=gear ; b=orbiter]
 But two programs disagree. On the ground, the software uses English units. Onboard, the software works in metric.
-[telex: Units never translated | GROUND  →  ORBITER]
+[telex: Units never translated | GROUND  →  ORBITER ; draw=trajectory ; head=MCO / NAVIGATION]
 And nobody translates one into the other. Units never translated. That small failure is the turning point.
-[measure: 57 | too close to Mars ; suffix= km]
+[measure: 57 | too close to Mars ; suffix= km ; ground=planet ; obj=orbiter]
 The trajectory math goes wrong, and the orbiter drifts too close to Mars. Later calculations show its path would take it within 57 kilometers, or 35 miles, of the surface.
 [plate: Burned up | in the atmosphere of Mars ; draw=burn]
 An investigation finds it burned up in the atmosphere of Mars.

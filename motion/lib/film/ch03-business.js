@@ -117,7 +117,46 @@
       g.fillRect(-60, -10, 260, 20); g.fillStyle = C.ink; F.rrect(g, 220, -40, 110, 80, 8); g.fill(); g.restore();
     },
   };
-  const OBJ_OF = (s) => s.kv.obj || ({ ledger: "cards", object: "cards", flow: "cards" })[s.kind] || "cards";
+  // any other company object: a product box with its name printed, or one of these paper models
+  let LABEL = "";
+  Object.assign(OBJ, {
+    box(g, p, t) {
+      const up = E.back(F.seg(p, 0, 0.6)); shadow(g, 420, 140, 0, 12);
+      g.save(); g.translate(0, 60); g.scale(1, up); g.translate(0, -60);
+      g.fillStyle = C.bord; g.fillRect(-180, -300, 360, 360); g.fillStyle = C.bord2; g.beginPath(); g.moveTo(180, -300); g.lineTo(240, -340); g.lineTo(240, 20); g.lineTo(180, 60); g.fill();
+      g.fillStyle = "#7A1F23"; g.beginPath(); g.moveTo(-180, -300); g.lineTo(-120, -340); g.lineTo(240, -340); g.lineTo(180, -300); g.fill();
+      g.fillStyle = C.ivory; g.fillRect(-150, -210, 300, 150);
+      const o = { family: FONT.d, size: 64, weight: 900 }, txt = LABEL || "BRAND";
+      F.text(g, txt, 0, -115, { ...o, size: F.fit(g, txt, 270, { ...o, lo: 22 }), color: C.ink, align: "center" });
+      F.circle(g, 0, -10, 26 + 3 * Math.sin(t * 3), C.gilt); g.restore();
+    },
+    phone(g, p, t) { shadow(g, 260, 460, 0.05); g.fillStyle = C.ink; F.rrect(g, -120, -230, 240, 460, 34); g.fill();
+      g.fillStyle = F.mix(C.ivory, C.lamp, 0.3 + 0.2 * Math.sin(t * 2)); F.rrect(g, -104, -200, 208, 390, 18); g.fill();
+      for (let k = 0; k < 6; k++) { g.fillStyle = [C.bord, C.jade, C.gilt][k % 3]; F.rrect(g, -80 + (k % 3) * 60, -170 + Math.floor(k / 3) * 70, 44, 44, 10); g.fill(); } },
+    bottle(g, p, t) { shadow(g, 200, 80, 0); g.fillStyle = C.jade; g.beginPath(); g.moveTo(-70, 60); g.lineTo(-70, -160); g.quadraticCurveTo(-70, -220, -26, -250); g.lineTo(-26, -330); g.lineTo(26, -330); g.lineTo(26, -250); g.quadraticCurveTo(70, -220, 70, -160); g.lineTo(70, 60); g.closePath(); g.fill();
+      g.fillStyle = C.ivory; g.fillRect(-70, -140, 140, 110); g.fillStyle = C.bord; g.fillRect(-30, -350, 60, 26); F.circle(g, -40, -200, 10, F.rgba("#fff", 0.5)); },
+    factory(g, p, t) { const up = E.back(F.seg(p, 0, 0.6)); shadow(g, 560, 120, 0); g.save(); g.translate(0, 60); g.scale(1, up); g.translate(0, -60);
+      g.fillStyle = C.ivory2; g.fillRect(-270, -180, 540, 240); g.fillStyle = C.ink; for (let k = 0; k < 4; k++) { g.beginPath(); g.moveTo(-270 + k * 135, -180); g.lineTo(-270 + k * 135, -260); g.lineTo(-135 + k * 135, -180); g.fill(); }
+      g.fillStyle = C.bord; g.fillRect(150, -380, 50, 200); g.restore();
+      F.each(5, 3, (i, a) => { const ph = (t * 0.4 + a) % 1; F.circle(g, 175 + Math.sin(ph * 5) * 20, -400 - ph * 220, 20 + ph * 30, F.rgba(C.ivory, 0.5 * (1 - ph))); }); },
+    car(g, p, t) { shadow(g, 560, 90, 0); g.fillStyle = C.bord; F.rrect(g, -260, -90, 520, 110, 30); g.fill(); g.beginPath(); g.moveTo(-150, -90); g.lineTo(-90, -170); g.lineTo(110, -170); g.lineTo(170, -90); g.fill();
+      g.fillStyle = C.ivory; g.fillRect(-80, -155, 80, 55); g.fillRect(20, -155, 80, 55);
+      for (const x of [-160, 160]) { F.circle(g, x, 30, 52, C.ink); F.stroke(g, [[x, 30], [x + Math.cos(t * 4) * 40, 30 + Math.sin(t * 4) * 40]], C.gilt, 6); } },
+    tower(g, p, t) { const up = E.back(F.seg(p, 0, 0.6)); shadow(g, 320, 100, 0); g.save(); g.translate(0, 60); g.scale(1, up); g.translate(0, -60);
+      g.fillStyle = C.ink; g.fillRect(-130, -520, 260, 580);
+      for (let r = 0; r < 9; r++) for (let c = 0; c < 4; c++) { const on = F.noise(r * 3 + c, Math.floor(t * 0.7)) > 0.45; g.fillStyle = on ? F.rgba(C.lamp, 0.85) : "#2A2420"; g.fillRect(-105 + c * 55, -490 + r * 58, 40, 38); }
+      g.restore(); },
+    bag(g, p, t) { shadow(g, 300, 100, 0); g.fillStyle = C.ivory; g.beginPath(); g.moveTo(-140, 60); g.lineTo(-120, -220); g.lineTo(120, -220); g.lineTo(140, 60); g.closePath(); g.fill();
+      F.stroke(g, [[-60, -220], [-50, -310], [50, -310], [60, -220]], C.ink, 8, 1, { smooth: true }); g.fillStyle = C.bord; g.fillRect(-120, -140, 240, 40); },
+  });
+  const ALIAS = { card: "cards", game: "cards", toy: "cards", store: "shop", shop: "shop", restaurant: "shop", cafe: "shop", printing: "press", print: "press", newspaper: "press",
+    console: "console", video: "console", hotel: "club", club: "club", money: "coin", cash: "coin", price: "coin", plane: "plane", airline: "plane", train: "plane",
+    phone: "phone", app: "phone", software: "phone", bottle: "bottle", drink: "bottle", soda: "bottle", beer: "bottle", factory: "factory", plant: "factory", car: "car", truck: "car",
+    tower: "tower", office: "tower", bank: "tower", building: "tower", bag: "bag", fashion: "bag", clothes: "bag", shoe: "bag", box: "box", product: "box", brand: "box" };
+  const objOf = (name) => { const n = String(name || "").toLowerCase().trim(); if (OBJ[n]) return n; for (const [k, v] of Object.entries(ALIAS)) if (n.includes(k)) return v; return "box"; };
+  const OBJ_OF = (s) => objOf(s.kv.obj || "box");
+  /** draw an object by name, with the label a box prints */
+  const drawObj = (g, name, p, t, label) => { LABEL = String(label || "").slice(0, 18); OBJ[objOf(name)](g, p, t); };
 
   // ---------------------------------------------------------------- slips (text as paper on the table)
   const slip = (g, x, y, txt, p, rot = -0.03, size = 46) => {
@@ -167,7 +206,7 @@
         const p = F.seg(t, s.t0 + 0.15, s.t0 + 1.4), obj = OBJ_OF(s);
         g.save(); g.translate(a.x + (s.kind === "flow" ? -260 : 0), 120); g.scale(1.35, 1.35);
         const drop = 1 - E.out3(F.seg(p, 0, 0.4)); g.translate(0, -drop * 120); g.scale(1 + drop * 0.15, 1 + drop * 0.15);
-        (OBJ[obj] || OBJ.cards)(g, p, t);
+        drawObj(g, obj, p, t, s.args[0]);
         g.restore();
         if (s.kind === "ledger") { // the year stamp on the tape
           const sp = F.seg(t, F.cueText(s, s.args[0], s.t0 + 0.4), F.cueText(s, s.args[0], s.t0 + 0.4) + 0.3);
@@ -203,7 +242,7 @@
     const cam = camAt(s.i, F.lerp(-200, 220, F.tw(t, s.t0, s.t1, E.io2)), 80, 0.9);
     world(g, t, cam, s);
     F.cam(g, { ...cam, oy: OY }, 1, () => {
-      g.save(); g.translate(x1 + 200, 140); OBJ.club(g, F.seg(t, s.t0 + 0.4, s.t0 + 1.4), t); g.restore();
+      g.save(); g.translate(x1 + 200, 140); drawObj(g, s.kv.to || "box", F.seg(t, s.t0 + 0.4, s.t0 + 1.4), t, F.arg(s, 1, "")); g.restore();
       for (let k = 0; k < 9; k++) {
         const q = F.seg(t, F.lerp(sp0, sp1, k / 12), F.lerp(sp0, sp1, k / 12) + 1.4);
         if (q <= 0) continue;
@@ -243,11 +282,12 @@
         g.save(); g.globalAlpha = a; F.stroke(g, [[x, TAPE - 140], [x, TAPE + 200]], C.gilt, 6);
         F.text(g, String(y), x, TAPE - 170, { family: FONT.d, size: 110, weight: 900, color: C.ivory, align: "center" });
         F.text(g, lbl, x, TAPE + 270, { family: FONT.t, size: 46, weight: 700, color: C.ivory, align: "center" }); g.restore();
-        g.save(); g.translate(x, 300); (k ? OBJ.plane : OBJ.cards)(g, a, t); g.restore();
+        g.save(); g.translate(x, 300); drawObj(g, (k ? s.kv.b : s.kv.a) || "box", a, t, lbl); g.restore();
       }
       if (pm > 0) {
         const xm = F.lerp(xa, xb, pm); F.stroke(g, [[xa, TAPE + 120], [xm, TAPE + 120]], C.bord, 10);
-        F.text(g, `${Math.round((yb - ya) * pm)} years`, (xa + xm) / 2, TAPE + 105, { family: FONT.d, size: 64, weight: 900, color: C.bord, align: "center" });
+        const gap = F.kv(s, "gap", "");   // only a figure the script states (no on-screen arithmetic)
+        if (gap) F.text(g, gap, (xa + xm) / 2, TAPE + 105, { family: FONT.d, size: 64, weight: 900, color: C.bord, align: "center", alpha: F.seg(pm, 0.6, 1) });
       }
     });
   };
