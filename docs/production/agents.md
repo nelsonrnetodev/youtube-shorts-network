@@ -5,7 +5,8 @@ in Claude Code, on the owner's Claude plan.
 
 | Time (Brasília) | What runs |
 |---|---|
-| **08:30** | A scheduled **Claude Code session** runs the researcher, writer and reviewer subagents of each channel ([agents-runbook.md](agents-runbook.md)). It pushes one draft per Short to `channels/<id>/scripts/drafts/`. |
+| **07:30** | The `agents` workflow (GitHub Actions) researches and writes on the OpenAI API and pushes drafts to `channels/<id>/scripts/review/` (P-30). |
+| **08:30** | A scheduled **Claude Code session** reviews and edits each draft once with two Opus subagents ([agents-runbook.md](agents-runbook.md)), then pushes the passing ones to `channels/<id>/scripts/drafts/`. |
 | right after the push | The **`daily` GitHub workflow** turns the drafts into Shorts: it checks every fact against its source page, writes the scripts, narrates them (OpenRouter), renders them (HyperFrames), runs the QA gate, auto-approves and uploads. |
 | 10:30 | A fallback run of the same workflow, if the push did not start one. |
 | **11:00 / 20:00** | Each channel publishes, one day ahead: tomorrow's Shorts were uploaded today, as private + `publishAt`. |
@@ -14,7 +15,7 @@ No human reviews the Shorts. The owner chose this on 2026-12-16 (P-26).
 
 ## 1. The three agents (Claude Code subagents)
 
-Each role runs on its own model (P-29): researcher on Haiku, writer on Sonnet, reviewer on Opus.
+Since P-30, research and writing run on the OpenAI API (`core/agents/openai_drafts.py`, workflow `agents`, 07:30 BRT) and Claude (Opus) reviews and edits each draft once at 08:30 ([agents-runbook.md](agents-runbook.md)). The P-29 split (Haiku/Sonnet/Opus subagents) is superseded.
 
 | Agent | Job |
 |---|---|

@@ -1,0 +1,84 @@
+name: agents
+# P-30: research and writing on the OpenAI API, every day at 07:30 America/Sao_Paulo.
+# Writes one draft per Short still needed (plus one spare per channel) to channels/*/scripts/review/.
+# The 08:30 Claude Code session reviews and edits them once, then pushes the passing ones to
+# channels/*/scripts/drafts/, which starts the `daily` workflow (verify, narrate, render, upload).
+# Spend stops at agents.openai.budget_usd (network/network.yaml); the run log is in state/agents/<date>/.
+on:
+  schedule:
+    - cron: "30 10 * * *"     # 10:30 UTC = 07:30 in Brasília (UTC-3, no daylight saving)
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: "plan = show what would be written (free); live = call the OpenAI API"
+        type: choice
+        options: [plan, live]
+        default: plan
+      channel:
+        description: "only this channel (e.g. ch01-space); empty = all"
+        required: false
+        default: ""
+      budget:
+        description: "USD cap for this run; empty = network.yaml"
+        required: false
+        default: ""
+permissions:
+  contents: write
+concurrency:
+  group: agents
+  cancel-in-progress: false
+jobs:
+  draft:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    env:
+      TZ: America/Sao_Paulo
+      OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
+      YOUTUBE_API_KEY: ${{ secrets.YOUTUBE_API_KEY }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - run: pip install -q -r requirements.txt
+      - name: Icons (the writer may only use installed Lucide icons)
+        run: cd motion && npm ci --no-audit --no-fund
+      - name: Key present?
+        run: |
+          if [ -z "$OPENAI_API_KEY" ]; then
+            echo "::error::OPENAI_API_KEY is not set in this repository's Actions secrets"; exit 1
+          fi
+      - name: Draft
+        run: |
+          set -o pipefail
+          MODE="${{ github.event_name == 'schedule' && 'live' || inputs.mode }}"
+          if [ "${{ github.event_name }}" = "schedule" ]; then
+            python - <<'EOF' || { echo "scheduled runs start later (production.scheduled_runs_from)"; exit 0; }
+          import datetime, sys, yaml
+          start = str((yaml.safe_load(open("network/network.yaml"))["production"]).get("scheduled_runs_from", "2000-01-01"))
+          sys.exit(0 if datetime.date.today().isoformat() >= start else 1)
+          EOF
+          fi
+          ARGS=""
+          [ "$MODE" = "live" ] && ARGS="$ARGS --live"
+          [ -n "${{ inputs.budget }}" ] && ARGS="$ARGS --budget ${{ inputs.budget }}"
+          python -m core.cli agents draft ${{ inputs.channel }} $ARGS | tee draft-report.json
+      - name: Commit drafts for review
+        run: |
+          git config user.name "shorts-network-bot"
+          git config user.email "actions@users.noreply.github.com"
+          git add channels/*/scripts/review state/agents 2>/dev/null || true
+          git diff --cached --quiet && { echo "nothing to commit"; exit 0; }
+          git commit -q -m "agents: drafts for review $(date +%F) (OpenAI)"
+          for i in 1 2 3 4; do git pull -q --rebase origin main && git push -q origin HEAD:main && exit 0; sleep $((i * 5)); done
+          exit 1
+      - name: Summary
+        if: always()
+        run: |
+          { echo '### Agents (OpenAI research + writing)'; echo '```json'; cat draft-report.json 2>/dev/null; echo '```'; } >> "$GITHUB_STEP_SUMMARY"

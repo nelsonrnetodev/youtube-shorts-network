@@ -33,7 +33,7 @@ def local_today(net: dict, now: datetime) -> date:
     return now.astimezone(ZoneInfo(net["timezone"])).date()
 
 
-def needs(con: sqlite3.Connection, net: dict, now: datetime) -> dict[str, int]:
+def needs(con: sqlite3.Connection, net: dict, now: datetime, *, count_review: bool = True) -> dict[str, int]:
     """Per channel: free slots from now to the end of day +`agents.days_ahead` (still ahead of the
     upload lead time) minus Shorts in hand. Writing a day ahead means a slow render or a failed run
     never empties the next slot: tomorrow's Shorts are uploaded (private + publishAt) today."""
@@ -51,6 +51,8 @@ def needs(con: sqlite3.Connection, net: dict, now: datetime) -> dict[str, int]:
         in_hand = con.execute(f"SELECT COUNT(*) FROM videos WHERE channel_id=? AND status IN ({','.join('?' * len(SUPPLY))})",
                               (ch["id"], *SUPPLY)).fetchone()[0]
         in_hand += len(list((ROOT / "channels" / ch["id"] / "scripts" / "drafts").glob("*.json")))   # written, not yet verified
+        if count_review:   # written by the OpenAI agents, waiting for Claude's review (P-30)
+            in_hand += len(list((ROOT / "channels" / ch["id"] / "scripts" / "review").glob("*.json")))
         out[ch["id"]] = max(0, len(free) - in_hand)
     return out
 

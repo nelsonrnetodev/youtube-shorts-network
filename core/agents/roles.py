@@ -1,6 +1,6 @@
-"""The three agents of a channel's daily run (P-26, P-28): researcher, writer, reviewer.
+"""The three agents of a channel's daily run (P-26, P-30): researcher, writer, reviewer.
 
-Each is a Claude Code subagent of the daily agents session, given a fixed brief built from the
+Research and writing run on the OpenAI API (openai_drafts.py); the reviewer is Claude. Each gets a fixed brief built from the
 channel's own config (niche, audience, tone, pillars, formats, hooks, guardrails) and the network
 rules (`python -m core.cli agents brief`). Answers are JSON. Rules the code can check are checked
 by code (sources.py, validate()); the reviewer judges the rest.
@@ -95,6 +95,51 @@ Reply with JSON only:
     return system, user
 
 
+def scout_prompt(cfg: dict, brand: dict, recent: list[str], signals: list[str], n: int, today: str,
+                 web_search: bool = False) -> tuple[str, str]:
+    """Step 1 of the OpenAI research (P-30): topics and the pages that hold their facts. The facts
+    themselves are copied later from the pages the code downloads, so a page that does not exist
+    or does not say it simply yields no fact."""
+    system = ("You are the research lead of an original YouTube Shorts channel. You pick topics this channel's "
+              "audience will love and you know where the facts are published.\n\n" + NETWORK_RULES)
+    how = ("Search the web to find the pages." if web_search else
+           "Give pages you are confident exist at that exact URL. The pages will be downloaded; a wrong URL just loses the topic.")
+    user = f"""{brief(cfg, brand)}
+
+Today is {today}. Propose {n} strong topics for this channel's Shorts.
+- For each topic, 2 to 4 source pages that state its key facts. Prefer primary and official sources (government
+  agencies, space agencies, museums, universities, journals, official company pages); an English Wikipedia article
+  (https://en.wikipedia.org/wiki/Title) is a fine fallback. Never social media, video sites, forums or content farms.
+  {how}
+- Topics must fit the channel's pillars and formats and deliver its value proposition.
+- Do not repeat or closely resemble these recent titles of ours: {json.dumps(recent[:60])}
+- What is doing well in the niche right now (titles from other channels, for PATTERNS only; never copy a topic's
+  angle, title or script): {json.dumps(signals[:15])}
+
+Reply with JSON only:
+{{"topics": [{{"working_title": "...", "pillar": "...", "format": "F1", "hook": "H1", "angle": "the surprising idea in one sentence",
+  "why_it_works": "...", "sources": ["https://...", "https://..."]}}]}}"""
+    return system, user
+
+
+def facts_prompt(cfg: dict, topic: dict, pages: dict[str, str]) -> tuple[str, str]:
+    """Step 2: facts copied from the downloaded page text (checked by code against that text)."""
+    system = ("You are a fact checker. You copy facts from the page texts you are given, word for word, and never add "
+              "anything that is not written there.\n\n" + NETWORK_RULES)
+    body = "\n\n".join(f"PAGE {u}\n{x}" for u, x in pages.items())
+    user = f"""Topic: {json.dumps({k: topic.get(k) for k in ('working_title', 'angle', 'format')}, ensure_ascii=False)}
+
+From the page texts below ONLY, give 4 to 6 facts that this Short needs. Each fact: a short claim, the page URL, and
+a quote of 20-300 characters copied character for character from that page's text that proves the claim. Every number
+in the claim must be in the quote. If the pages do not support the topic, return fewer facts; never fill in from memory.
+
+{body}
+
+Reply with JSON only:
+{{"facts": [{{"claim": "...", "source_url": "https://...", "quote": "..."}}]}}"""
+    return system, user
+
+
 # ---------------------------------------------------------------- writer
 
 SCENE_HELP = """Scene directions (one per scene, exactly this syntax; the narration of the scene follows it):
@@ -174,11 +219,15 @@ Score each 1-10 and decide:
 - brand_fit: tone, pillar, format and value proposition of THIS channel
 - policy: YouTube policies and the network rules (title true to the video, no advice, no gore/profanity)
 - visuals: each scene direction shows what is being said at that moment; on-screen words are spoken
-verdict "pass" only if the Short is ready to publish as is; "revise" if fixable; "reject" if the topic itself is wrong.
+You are also the editor, and there is no second round (P-30): if a problem can be fixed by rewording within the
+verified facts (an overstated line, an unspoken on-screen word, a weak hook, a line that is too long), fix it yourself
+in the draft with the smallest edit that works, keep the writer's voice, then score the FIXED draft. Never add a fact,
+a number or a source that is not in the verified facts. Verdict "pass" if the fixed draft is ready to publish;
+"reject" if it needs something the facts do not give or the topic itself is wrong.
 
-Reply with JSON only:
-{{"verdict": "pass|revise|reject", "scores": {{"accuracy": 0, "originality": 0, "hook": 0, "clarity": 0, "brand_fit": 0,
-  "policy": 0, "visuals": 0}}, "issues": ["..."], "required_changes": ["..."]}}"""
+Reply with JSON only (with "draft": the full fixed draft, the same JSON shape as above, or null if unchanged):
+{{"verdict": "pass|reject", "scores": {{"accuracy": 0, "originality": 0, "hook": 0, "clarity": 0, "brand_fit": 0,
+  "policy": 0, "visuals": 0}}, "issues": ["..."], "edits": ["what you changed"], "draft": null}}"""
     return system, user
 
 

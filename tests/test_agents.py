@@ -93,7 +93,7 @@ def test_finalize_verifies_sources_and_writes_a_script_that_passes_script_qa(tmp
     s = parse(next((tmp_path / "auto").glob("*.md")))
     assert s.meta["auto"] is True and s.meta["design"] == "explainer" and s.meta["sources"] == ["https://example.org/a"]
     assert s.meta["agents"]["review"]["verdict"] == "pass"
-    assert s.meta["agents"]["models"]["writer"] == "claude-code subagent (sonnet)"
+    assert s.meta["agents"]["models"]["writer"].startswith("openai")
     assert [x["claim"] for x in s.meta["agents"]["facts"]] == [FACTS[0]["claim"], FACTS[1]["claim"], FACTS[2]["claim"]]
     cfg = load(ROOT / "channels" / "ch07-maps")
     checks = qa.check_script(s, cfg, recent_scripts=[])
@@ -121,7 +121,7 @@ def test_brief_gives_each_role_its_instructions(tmp_path):
     w = agents.brief("ch07-maps", "writer", topic=topic)
     assert "motion graphics" in w and "Reply with JSON only" in w
     v = agents.brief("ch07-maps", "reviewer", topic=topic, draft=draft())
-    assert '"verdict": "pass|revise|reject"' in v
+    assert '"verdict": "pass|reject"' in v
     h = agents.brief("ch09-horror", "researcher", count=2)
     assert "ORIGINAL one-minute horror stories" in h
 

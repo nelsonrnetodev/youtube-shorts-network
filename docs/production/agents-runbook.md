@@ -1,25 +1,20 @@
-# Agents runbook: the daily Claude Code session (P-28)
+# Agents runbook: the daily Claude review (P-30)
 
-This is what the scheduled Claude Code session does every day at 08:30 America/Sao_Paulo. It uses
-the owner's Claude plan. **Never call OpenRouter or any other paid model API from this session.**
-OpenRouter is for narration only, and narration runs later in GitHub Actions.
+The day's agents are split by cost (owner, 2026-12-16):
 
-Each channel has three agents, run as separate subagents with the Agent tool. Each role has its own
-model (P-29), passed as the Agent tool's `model` parameter. The heavy, checkable work goes to the
-cheaper models; judgement goes to the strongest one:
-
-| Agent | Model | Job | Output |
+| Step | Who | When | Where |
 |---|---|---|---|
-| researcher | `haiku` | Finds topics and facts on the web, with verbatim quotes | `topics.json` |
-| writer (and revision) | `sonnet` | Writes the narration and the scene directions | a draft file |
-| reviewer | `opus` | Scores the draft and decides pass / revise / reject | the draft file, with its review |
+| Research + writing | OpenAI API, the best-value model the key can use (`agents.openai.models`) | 07:30 BRT | GitHub Actions `agents` workflow |
+| Review + edit, once | Claude (Opus), in the scheduled Claude Code session | 08:30 BRT | this runbook |
+| Verify, narrate, render, upload | code + OpenRouter (narration only) | after the push | GitHub Actions `daily` workflow |
 
-The researcher can use the cheapest model because its output is checked by code: every quote is
-fetched again and must be on the page (`sources.verify`), so a weak fact is dropped, not published.
-The reviewer is the last check before publication, so it gets the best model. Never give a role a
-stronger model than this table says: the plan's 5-hour limit is shared by all 30 agents.
+**This session never calls OpenAI, OpenRouter or any other paid API.** It only reviews the drafts the
+`agents` workflow pushed to `channels/*/scripts/review/`.
 
-The session itself only orchestrates them. It does not research, write or review.
+**Why there is no back-and-forth any more.** The reviewer is also the editor: it fixes what can be fixed
+with wording inside the verified facts, then says pass or reject. No draft goes back to a writer.
+Each channel also gets one spare draft, so a rejection rarely empties a slot. The code re-checks every
+edit (`agents apply-review`), so an edit cannot add an unverified number.
 
 ## 0. Setup
 
@@ -27,82 +22,49 @@ The session itself only orchestrates them. It does not research, write or review
 cd youtube-shorts-network && git pull -q origin main
 pip install -q -r requirements.txt
 (cd motion && npm ci --no-audit --no-fund)    # the icon list comes from lucide-static
-mkdir -p /tmp/agents
-python -m core.cli agents needs               # JSON: channel -> Shorts to write
+ls channels/*/scripts/review/*.json           # today's drafts from the agents workflow
 ```
 
-Skip every channel whose number is 0. If all are 0, stop: there is nothing to write today.
+If there is no file, stop and report "no drafts from the agents workflow" (check its run on GitHub).
 
-## 1. Per channel: run up to 5 channels at a time
+## 1. Review: two Opus subagents, nothing else
 
-Here `CH` is the channel id, `N` is its number from step 0 and `W=/tmp/agents/CH`.
+Split the files into two lists of about the same size, keeping each channel's files together.
+Start **two** subagents with the Agent tool, `model: opus`, in the background, each with its list and
+this instruction:
 
-**Researcher** (`model: haiku`). Give a subagent the output of
-`python -m core.cli agents brief CH --role researcher --count N`, plus this instruction:
+> You are the final reviewer and editor of these Shorts drafts. For each file F:
+> 1. Run `python -m core.cli agents brief --role reviewer --draft F` and follow it exactly.
+> 2. Write your JSON answer to `/tmp/review-<file name>` (with `"draft"` set to the full fixed draft if
+>    you edited it, otherwise `null`).
+> 3. Run `python -m core.cli agents apply-review F --review /tmp/review-<file name>`. If it reports a
+>    blocking problem, you may fix the draft once more and apply again; then move on.
+> Never add facts, never call a paid API, never edit other files. Reply with one line per file:
+> file, verdict, title.
 
-> Use WebSearch to find pages and WebFetch to read them. Copy each quote verbatim from the page you
-> read: it will be checked word for word against the live page. Prefer official and primary sources.
-> Write only the JSON object to `W/topics.json`.
+Do not review, rewrite or re-run anything yourself, and do not start more subagents.
 
-For ch09 (fiction), there are premises instead of facts.
-
-**Writer** (`model: sonnet`). Use one subagent per channel; it writes all of the channel's drafts. Pick the N best
-topics: a topic needs at least 4 facts, fiction needs none. Write each topic object to
-`W/topic-k.json` for k = 1..N. Give the subagent the output of
-`python -m core.cli agents brief CH --role writer --topic W/topic-k.json` for each k, plus this
-instruction:
-
-> For each k, write `W/draft-k.json` as `{"channel": "CH", "date": "<today>", "topic": <topic k>,
-> "draft": <your JSON>, "review": {}}`. Then run `python -m core.cli agents check W/draft-k.json`
-> and fix every blocking problem except "reviewer did not pass" (no review yet).
-
-**Reviewer** (`model: opus`). Use one NEW subagent per channel, never the writer. Give it the output of
-`python -m core.cli agents brief CH --role reviewer --draft W/draft-k.json` for each k, plus this
-instruction:
-
-> Judge each draft strictly and on its own: you are the last check before publication. Put your
-> JSON answer in the "review" field of each draft file.
-
-**Revision.** One round at most, only for the drafts marked "revise":
-
-1. A writer subagent (`model: sonnet`) gets `python -m core.cli agents brief --role writer --draft W/draft-k.json`,
-   which carries the reviewer's notes. It rewrites the draft and clears "review".
-2. A new reviewer subagent (`model: opus`) reviews it again.
-
-If a draft still does not pass, or its verdict is "reject", drop it. An empty slot is better than a
-weak Short.
-
-**Accept.** When `python -m core.cli agents check W/draft-k.json` exits 0, copy the file to
-`channels/CH/scripts/drafts/<today>-<n>.json`. Here `n` is 1, 2, … and must not be in use yet in
-that folder for today.
-
-## 2. Hand-off: one push
+## 2. Accept and push once
 
 ```bash
-git add channels/*/scripts/drafts && git commit -m "agents: drafts <today>" && git push origin main
+python -m core.cli agents accept      # best reviewed drafts -> scripts/drafts (up to each channel's need); the rest are logged and removed
+git add -A channels/*/scripts state/agents
+git commit -m "agents: reviewed drafts <today>" && git push origin main
 ```
 
-Use one commit and one push at the end. The push starts the `daily` workflow. On the runner, where
-the network is open, the workflow:
-
-1. checks every quote against its page;
-2. drops facts that fail;
-3. runs the checks again;
-4. narrates (OpenRouter), renders, runs QA and uploads.
+The push starts the `daily` workflow. On the runner, where the network is open, it checks every quote
+against its page again, drops what fails, narrates (OpenRouter), renders, runs QA and uploads.
 
 ## 3. Report
 
-End with a short summary:
-
-- the drafts per channel;
-- what was dropped and why;
-- the link to the workflow run (`gh api repos/nelsonrnetodev/youtube-shorts-network/actions/runs?per_page=1`).
+End with a short summary in Portuguese: accepted drafts per channel, what was rejected and why, and
+the OpenAI spend of the morning run (`state/agents/<today>/openai-run.json`, field `spent_usd`).
 
 ## Rules the agents must keep
 
 These are network rules 1–12 (README) and the brief:
 
-- Facts and numbers come only from pages the researcher actually read. A number of 10 or more, or with
+- Facts and numbers come only from pages the code downloaded. A number of 10 or more, or with
   decimals, must be written in a verified fact. No computed ratios.
 - The video is motion graphics only: there are no photos, footage or images to mention or credit.
 - Work must be original: never copy another creator's video, script, title or story.

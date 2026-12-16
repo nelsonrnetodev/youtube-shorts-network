@@ -343,6 +343,38 @@ def cmd_agents(a):
     elif a.action == "finalize":
         for r in agents.finalize_all():
             print(f"{r.channel} {r.draft}: {r.script or 'REJECTED ' + '; '.join(agents.blocking(r.problems))}")
+    elif a.action in ("draft", "accept"):   # P-30: OpenAI research + writing; Claude review; accept
+        from core import storage
+        from core.agents import openai_drafts
+        from core.pipeline import autopilot
+        from core.pipeline.schedule import network
+        storage.load()
+        con = _con()
+        sync_channels(con)
+        need = autopilot.needs(con, network(), datetime.now(timezone.utc), count_review=a.action == "draft")
+        if a.action == "accept":
+            for line in openai_drafts.accept(need):
+                print(line)
+            return
+        if a.target:
+            need = {k: v for k, v in need.items() if k == a.target}
+        if not a.live:
+            print(_json.dumps({"plan": need, "budget_usd": a.budget or openai_drafts.settings()["budget_usd"]}, indent=1))
+            return
+        rep = openai_drafts.draft_all(need, budget=a.budget, con=con)
+        print(_json.dumps({k: rep[k] for k in ("date", "model", "budget_usd", "spent_usd", "channels")}, indent=1))
+    elif a.action == "apply-review":   # the reviewer's JSON into the draft file (edits included), then the checks
+        path = Path(a.target)
+        d = _json.loads(path.read_text(encoding="utf-8"))
+        rv = _json.loads(Path(a.review).read_text(encoding="utf-8"))
+        if isinstance(rv.get("draft"), dict) and rv["draft"].get("scenes"):
+            d["previous_draft"] = d["draft"]
+            d["draft"] = rv["draft"]
+        d["review"] = {k: v for k, v in rv.items() if k != "draft"}
+        path.write_text(_json.dumps(d, indent=1, ensure_ascii=False), encoding="utf-8")
+        _, problems, _, _ = agents.check(path)
+        hard = agents.blocking(problems)
+        print(_json.dumps({"draft": a.target, "ok": not hard, "blocking": hard}, indent=1))
 
 
 def cmd_state(a):
@@ -413,9 +445,12 @@ def main(argv=None):
     s.add_argument("--scheduled", action="store_true", help="started by the schedule (respects production.scheduled_runs_from)")
     s.add_argument("--local", action="store_true", help="do not load/save state/")
     s.set_defaults(f=cmd_autopilot)
-    s = sub.add_parser("agents", help="hand-off for the agents' Claude Code session: needs, brief, check, finalize")
-    s.add_argument("action", choices=["needs", "brief", "check", "finalize"])
-    s.add_argument("target", nargs="?", help="brief: channel id; check: draft json")
+    s = sub.add_parser("agents", help="daily agents: needs, draft (OpenAI), brief, apply-review, accept, check, finalize")
+    s.add_argument("action", choices=["needs", "brief", "check", "finalize", "draft", "accept", "apply-review"])
+    s.add_argument("target", nargs="?", help="brief/draft: channel id; check/apply-review: draft json")
+    s.add_argument("--live", action="store_true", help="draft: call the OpenAI API (default: plan only)")
+    s.add_argument("--budget", type=float, help="draft: USD cap for this run (default: agents.openai.budget_usd)")
+    s.add_argument("--review", help="apply-review: the reviewer's JSON answer")
     s.add_argument("--role", choices=["researcher", "writer", "reviewer"])
     s.add_argument("--count", type=int, default=1, help="brief researcher: Shorts to find topics for")
     s.add_argument("--topic", help="brief writer: a json file with one topic")

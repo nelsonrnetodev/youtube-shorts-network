@@ -118,10 +118,16 @@ publishing:
 # OpenRouter is used for narration only (owner, 2026-12-16). See docs/production/agents.md.
 agents:
   models:
-    # P-29: the cheapest model where code checks the output, the best where judgement decides.
-    researcher: claude-code subagent (haiku)   # web search + reading the source pages; quotes re-verified by code
-    writer: claude-code subagent (sonnet)      # also the revision round
-    reviewer: claude-code subagent (opus)      # a separate subagent from the writer: an independent read
+    # P-30: research and writing on the OpenAI API (GitHub Actions, 07:30), review by Claude (08:30).
+    researcher: openai (best value model, see openai.models)
+    writer: openai (best value model, see openai.models)
+    reviewer: claude-code (opus)       # reviews AND edits once: no second round
+  openai:
+    models: [gpt-5-mini, gpt-4.1-mini, gpt-4o-mini]   # the first one the key can use
+    reasoning: low
+    budget_usd: 0.60               # hard stop per daily run, counted from the API's usage numbers
+    web_search: false              # true = paid web search ($0.01 a call) in the scout step; pages are downloaded by the code either way
+    spare_drafts: 1                # one extra draft per channel, so a rejected one does not empty a slot
   max_topics: 4                    # topics proposed per channel (at least count + 2); only those with 3+ verified facts are written
   signals: true                    # top recent niche Shorts titles (YouTube Data API) as pattern signals, when a key is set
   min_minutes_before_slot: 75      # a slot closer than this is not written for (render + upload time)
