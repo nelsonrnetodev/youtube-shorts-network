@@ -9,6 +9,11 @@ original: true
 fiction: false
 sources:
 - https://www.nasa.gov/learning-resources/for-kids-and-students/what-is-microgravity-grades-5-8/
+assets:
+- template/explainer
+- icons/lucide-static
+- font/Space Grotesk
+- font/Inter
 synthetic_media: false
 sensitive_advice: false
 paid_product_placement: false

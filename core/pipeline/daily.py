@@ -90,10 +90,13 @@ class Report:
         return "\n".join(out)
 
 
+SCRIPTS_GLOB = "channels/*/scripts/**/*.md"   # tests narrow it to the fixed pilot scripts
+
+
 def intake(con: sqlite3.Connection, rep: Report) -> list[int]:
     known = {r["script_path"] for r in con.execute("SELECT script_path FROM videos")}
     new = []
-    for p in sorted(ROOT.glob("channels/*/scripts/**/*.md")):
+    for p in sorted(ROOT.glob(SCRIPTS_GLOB)):
         rel = p.relative_to(ROOT).as_posix()
         if rel in known:
             continue

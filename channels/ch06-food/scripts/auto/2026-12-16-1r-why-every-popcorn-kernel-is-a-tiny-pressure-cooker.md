@@ -9,6 +9,11 @@ original: true
 fiction: false
 sources:
 - https://en.wikipedia.org/wiki/Popcorn
+assets:
+- template/explainer
+- icons/lucide-static
+- font/Fredoka
+- font/Nunito
 synthetic_media: false
 sensitive_advice: false
 paid_product_placement: false

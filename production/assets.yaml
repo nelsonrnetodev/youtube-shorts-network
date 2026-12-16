@@ -17,3 +17,13 @@
 - {path: font/Special Elite, kind: font, source: "Google Fonts", license: "Apache License 2.0"}
 - {path: font/Cormorant Garamond, kind: font, source: "Google Fonts", license: "SIL Open Font License 1.1"}
 - {path: font/VT323, kind: font, source: "Google Fonts", license: "SIL Open Font License 1.1"}
+- {path: template/explainer, kind: other, source: "core/production/motion/explainer.py (this repository)", license: "own work"}
+- {path: icons/lucide-static, kind: other, source: "lucide-static 1.84.0 (npm)", url: "https://lucide.dev/license", license: "ISC"}
+- {path: font/Space Grotesk, kind: font, source: "Google Fonts", license: "SIL Open Font License 1.1"}
+- {path: font/IBM Plex Sans Condensed, kind: font, source: "Google Fonts", license: "SIL Open Font License 1.1"}
+- {path: font/IBM Plex Mono, kind: font, source: "Google Fonts", license: "SIL Open Font License 1.1"}
+- {path: font/Sora, kind: font, source: "Google Fonts", license: "SIL Open Font License 1.1"}
+- {path: font/Orbitron, kind: font, source: "Google Fonts", license: "SIL Open Font License 1.1"}
+- {path: font/Baloo 2, kind: font, source: "Google Fonts", license: "SIL Open Font License 1.1"}
+- {path: font/Fredoka, kind: font, source: "Google Fonts", license: "SIL Open Font License 1.1"}
+- {path: font/Nunito, kind: font, source: "Google Fonts", license: "SIL Open Font License 1.1"}

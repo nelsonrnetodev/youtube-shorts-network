@@ -96,8 +96,10 @@ def test_finalize_verifies_sources_and_writes_a_script_that_passes_script_qa(tmp
     assert s.meta["agents"]["models"]["writer"].startswith("openai")
     assert [x["claim"] for x in s.meta["agents"]["facts"]] == [FACTS[0]["claim"], FACTS[1]["claim"], FACTS[2]["claim"]]
     cfg = load(ROOT / "channels" / "ch07-maps")
-    checks = qa.check_script(s, cfg, recent_scripts=[])
-    assert all(c.ok for c in checks if c.blocking and c.id in {"1", "2", "4", "5", "6", "7", "8", "S2", "S3", "S4", "S5", "S6"}), \
+    import yaml
+    reg = {a["path"]: {"license": a["license"], "kind": a["kind"], "attribution": a.get("attribution", "")} for a in yaml.safe_load((ROOT / "production" / "assets.yaml").read_text())}
+    checks = qa.check_script(s, cfg, recent_scripts=[], assets=reg)
+    assert all(c.ok for c in checks if c.blocking and c.id in {"1", "2", "3", "4", "5", "6", "7", "8", "S2", "S3", "S4", "S5", "S6"}), \
         [(c.id, c.detail) for c in checks if not c.ok]
     log = json.loads((tmp_path / "logs" / "2026-12-16" / "ch07-maps-2026-12-16-1.json").read_text())
     assert log["result"]["script"] and len(log["facts_checked"]) == 5

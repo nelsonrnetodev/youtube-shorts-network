@@ -8,6 +8,11 @@ unique_insight: Every rule on the lost-and-found card was written for the clerk 
 original: true
 fiction: true
 sources: []
+assets:
+- template/explainer
+- icons/lucide-static
+- font/Cormorant Garamond
+- font/VT323
 synthetic_media: false
 sensitive_advice: false
 paid_product_placement: false

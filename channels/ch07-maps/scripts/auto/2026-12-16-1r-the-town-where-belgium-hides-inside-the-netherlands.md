@@ -9,6 +9,11 @@ original: true
 fiction: false
 sources:
 - https://en.wikipedia.org/wiki/Baarle-Hertog
+assets:
+- template/explainer
+- icons/lucide-static
+- font/Archivo
+- font/Inter Tight
 synthetic_media: false
 sensitive_advice: false
 paid_product_placement: false

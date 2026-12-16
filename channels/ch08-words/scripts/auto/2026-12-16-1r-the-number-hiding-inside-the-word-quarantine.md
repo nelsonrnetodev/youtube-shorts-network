@@ -10,6 +10,11 @@ fiction: false
 sources:
 - https://en.wikipedia.org/wiki/Quarantine
 - https://www.merriam-webster.com/dictionary/quarantine
+assets:
+- template/explainer
+- icons/lucide-static
+- font/Fraunces
+- font/DM Mono
 synthetic_media: false
 sensitive_advice: false
 paid_product_placement: false

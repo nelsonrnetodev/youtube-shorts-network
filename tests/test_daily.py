@@ -20,6 +20,7 @@ TODAY = date(2026, 12, 16)
 def con(tmp_path, monkeypatch):
     monkeypatch.setattr(narrate, "CACHE", tmp_path / "cache")  # nothing cached -> every narration has a cost
     monkeypatch.setattr(motion, "has_design", lambda template: True)  # the run's logic, whatever the designs
+    monkeypatch.setattr(daily, "SCRIPTS_GLOB", "channels/*/scripts/*.md")  # the 5 pilots, not the daily scripts
     c = connect(tmp_path / "t.db")
     sync_channels(c)
     yield c

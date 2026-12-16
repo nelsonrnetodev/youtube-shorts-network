@@ -90,6 +90,13 @@ def market_signals(cfg: dict, days: int = 14) -> list[str]:
         return []
 
 
+def explainer_assets(channel: str) -> list[str]:
+    """What every explainer render of this channel uses, as registered in production/assets.yaml (QA check 3)."""
+    from core.production.themes import EXPLAINER
+    fams = list(dict.fromkeys(f[0] for f in EXPLAINER.get(channel, {}).get("fonts", [])))
+    return ["template/explainer", "icons/lucide-static", *[f"font/{f}" for f in fams]]
+
+
 def script_text(cfg: dict, draft: dict, topic: dict, review: dict, models: dict, today: str) -> str:
     fic = roles.fiction(cfg)
     used = [f for f in topic.get("facts", []) if f["id"] in (draft.get("fact_ids") or [])]
@@ -97,6 +104,7 @@ def script_text(cfg: dict, draft: dict, topic: dict, review: dict, models: dict,
         "channel": cfg["id"], "title": draft["title"].strip(), "design": "explainer", "format": draft["format"],
         "hook": draft["hook"], "unique_insight": draft.get("unique_insight", ""), "original": True, "fiction": fic,
         "sources": sorted({f["source_url"] for f in used}) if not fic else [],
+        "assets": explainer_assets(cfg["id"]),
         "synthetic_media": False, "sensitive_advice": False, "paid_product_placement": False,
         "description": draft.get("description", "").strip(), "tags": [str(t) for t in (draft.get("tags") or [])][:10],
         "auto": True,

@@ -10,6 +10,12 @@ fiction: false
 sources:
 - https://en.wikipedia.org/wiki/Mars_Climate_Orbiter
 - https://science.nasa.gov/mission/mars-climate-orbiter/
+assets:
+- template/explainer
+- icons/lucide-static
+- font/Libre Baskerville
+- font/Source Serif 4
+- font/Special Elite
 synthetic_media: false
 sensitive_advice: false
 paid_product_placement: false

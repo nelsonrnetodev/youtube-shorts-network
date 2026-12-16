@@ -9,6 +9,11 @@ original: true
 fiction: false
 sources:
 - https://en.wikipedia.org/wiki/Stanford_marshmallow_experiment
+assets:
+- template/explainer
+- icons/lucide-static
+- font/Baloo 2
+- font/Nunito
 synthetic_media: false
 sensitive_advice: false
 paid_product_placement: false

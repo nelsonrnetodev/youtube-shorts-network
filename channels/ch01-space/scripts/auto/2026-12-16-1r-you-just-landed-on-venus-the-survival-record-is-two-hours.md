@@ -9,6 +9,11 @@ original: true
 fiction: false
 sources:
 - https://science.nasa.gov/venus/venus-facts/
+assets:
+- template/explainer
+- icons/lucide-static
+- font/Space Grotesk
+- font/Inter
 synthetic_media: false
 sensitive_advice: false
 paid_product_placement: false
