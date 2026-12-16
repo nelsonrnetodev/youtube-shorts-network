@@ -1,0 +1,101 @@
+{
+ "channel": "ch02-engineering",
+ "date": "2026-12-16",
+ "topic": {
+  "working_title": "Why an Elevator Can't Just Fall: The One Part Otis Added",
+  "pillar": "Infrastructure",
+  "format": "F2",
+  "hook": "H3",
+  "angle": "Elevators are safe not because cables never break but because a separate brake clamps the rails the moment the car goes too fast - an idea Elisha Otis turned into a public stunt in 1854.",
+  "why_it_works": "Taps a common everyday fear with a reassuring, precise mechanism; the Crystal Palace demonstration is a vivid non-graphic story beat and the rail-clamping brake is a clean 'one part' reveal.",
+  "facts": [
+   {
+    "id": "f1",
+    "claim": "Otis invented the safety elevator, which automatically halts if the hoisting rope breaks.",
+    "source_url": "https://en.wikipedia.org/wiki/Elisha_Otis",
+    "quote": "In response, Otis invented the safety elevator, which automatically comes to a halt if the hoisting rope breaks."
+   },
+   {
+    "id": "f2",
+    "claim": "Otis publicly demonstrated the invention at the New York Crystal Palace in 1854, after which demand rose.",
+    "source_url": "https://en.wikipedia.org/wiki/Elisha_Otis",
+    "quote": "After giving a public demonstration of his new invention at the New York Crystal Palace in 1854, demand for the safety elevator began to rise."
+   },
+   {
+    "id": "f3",
+    "claim": "The first passenger safety elevator was installed at the E. V. Haughwout Building in New York City in 1857.",
+    "source_url": "https://en.wikipedia.org/wiki/Elisha_Otis",
+    "quote": "He installed the first safety elevator for passenger service at the E. V. Haughwout Building in New York City in 1857."
+   },
+   {
+    "id": "f4",
+    "claim": "If a car descends faster than its design speed, a device makes brake shoes clamp onto the shaft's vertical rails.",
+    "source_url": "https://en.wikipedia.org/wiki/Elevator",
+    "quote": "if this happens, the device causes copper (or silicon nitride ceramic in high rise installations) brake shoes to clamp down along the vertical rails in the shaft, stopping the elevator quickly, but not so abruptly as to cause injury."
+   },
+   {
+    "id": "f5",
+    "claim": "A cab typically hangs on 2 to 6 redundant cables, each able to hold the rated load plus twenty-five percent alone.",
+    "source_url": "https://en.wikipedia.org/wiki/Elevator",
+    "quote": "An elevator cab is typically borne by 2 to 6 (up to 12 or more in high rise installations) redundant hoist cables or belts, each of which is capable on its own of supporting the rated load of the elevator plus twenty-five percent more weight."
+   }
+  ]
+ },
+ "draft": {
+  "title": "The One Part That Stops an Elevator if Its Rope Breaks",
+  "format": "F2",
+  "hook": "H3",
+  "pillar": "Infrastructure",
+  "unique_insight": "Elevator safety rests on a separate brake that clamps the shaft's rails when the car goes too fast, not on cables that never fail.",
+  "description": "How the elevator safety brake works: brake shoes that clamp the shaft's rails when a car goes too fast. Elisha Otis invented a safety elevator that halts if the hoisting rope breaks, and demonstrated it in 1854.",
+  "tags": [
+   "elevator",
+   "elevator safety",
+   "Elisha Otis",
+   "safety brake",
+   "how elevators work",
+   "engineering",
+   "infrastructure",
+   "how things work"
+  ],
+  "fact_ids": [
+   "f1",
+   "f2",
+   "f3",
+   "f4",
+   "f5"
+  ],
+  "scenes": [
+   {
+    "direction": "[hook: The brake shoes ; icon=shield]",
+    "narration": "These brake shoes are the one part that stops an elevator if its hoisting rope breaks."
+   },
+   {
+    "direction": "[icon: user | Elisha Otis ; also=building]",
+    "narration": "Elisha Otis invented the safety elevator, which automatically halts if the hoisting rope breaks."
+   },
+   {
+    "direction": "[icon: cog | Redundant cables ; also=building]",
+    "narration": "Without that brake, only cables hold the car. A cab typically hangs on 2 to 6 redundant cables, each able to hold the rated load plus twenty-five percent alone."
+   },
+   {
+    "direction": "[steps: Car too fast | Shoes clamp rails | Car stops]",
+    "narration": "If the car descends faster than its design speed, a device makes the brake shoes clamp the shaft's rails. The car stops quickly, but not abruptly."
+   },
+   {
+    "direction": "[date: 1854 | Crystal Palace demonstration]",
+    "narration": "Otis gave a public demonstration at New York's Crystal Palace in 1854. Demand began to rise."
+   },
+   {
+    "direction": "[date: 1857 | First passenger safety elevator]",
+    "narration": "In 1857, the first passenger safety elevator was installed in New York City."
+   },
+   {
+    "direction": "[reveal: Brake shoes on the rails ; icon=lock]",
+    "narration": "So cables carry you, and the brake shoes on the rails wait for the moment they don't."
+   }
+  ]
+ },
+ "review": {},
+ "revisions": 1
+}
