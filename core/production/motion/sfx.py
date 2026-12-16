@@ -76,7 +76,7 @@ def mix(narration: Path, cues: list[tuple[float, str, float]], total: float, des
               "-c:a", "pcm_s16le", str(pre)])
         r = _run(["ffmpeg", "-v", "info", "-i", str(pre), "-af", "loudnorm=I=-14:TP=-1.5:LRA=11:print_format=json",
                   "-f", "null", "-"])
-        m = json.loads(r.stderr[r.stderr.rindex("{"):])
+        m = json.loads(r.stderr[r.stderr.rindex("{"):r.stderr.rindex("}") + 1])   # newer ffmpeg prints more after the JSON
         ln = (f"loudnorm=I=-14:TP=-1.5:LRA=11:measured_I={m['input_i']}:measured_TP={m['input_tp']}:"
               f"measured_LRA={m['input_lra']}:measured_thresh={m['input_thresh']}:offset={m['target_offset']}:linear=true")
         dest.parent.mkdir(parents=True, exist_ok=True)
