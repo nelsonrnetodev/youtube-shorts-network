@@ -54,16 +54,16 @@ CREATE TABLE channels (
     launched_on   TEXT,                      -- YYYY-MM-DD
     updated_at    TEXT NOT NULL DEFAULT (datetime('now'))
 );
-INSERT INTO "channels" VALUES('ch01-space','Astroruler','@astroruler','UCyG4MhopR7c4IIvgC3z096Q',2,'test',NULL,'2026-12-16 15:34:45');
-INSERT INTO "channels" VALUES('ch02-engineering','Three Layer View','@threelayerview','UCVfCjyghdzSZm3gLqtyb8Vw',2,'test',NULL,'2026-12-16 15:34:45');
-INSERT INTO "channels" VALUES('ch03-business','Fork Ledger','@forkledger','UCo_hJ7gxHFvc130s1y8VETQ',1,'test',NULL,'2026-12-16 15:34:45');
-INSERT INTO "channels" VALUES('ch04-futuretech','Readiness Meter','@readinessmeter','UC65QW7Ft0HqruWoq5zmtD-A',2,'test',NULL,'2026-12-16 15:34:45');
-INSERT INTO "channels" VALUES('ch05-history','Pivotal Minute','@pivotalminute','UC0C5daEKy8ow9sc4C_mOzIQ',1,'test',NULL,'2026-12-16 15:34:45');
-INSERT INTO "channels" VALUES('ch06-food','Flavor Molecule','@flavormolecule','UCf5Y1uyg4R7r_HJYcJcFDWQ',2,'test',NULL,'2026-12-16 15:34:45');
-INSERT INTO "channels" VALUES('ch07-maps','Pin & Reveal','@pinandreveal','UCREP1JUXHPzrv88PKUt0Y5g',1,'test',NULL,'2026-12-16 15:34:45');
-INSERT INTO "channels" VALUES('ch08-words','Word Wayfarer','@wordwayfarer','UCQf449OoauY5gtm6I3Siafw',1,'test',NULL,'2026-12-16 15:34:45');
-INSERT INTO "channels" VALUES('ch09-horror','After Three Twelve','@afterthreetwelve','UCBaiVG-G_0UGicjfq0OJJOA',1,'test',NULL,'2026-12-16 15:34:45');
-INSERT INTO "channels" VALUES('ch10-psychology','Buggy Brain Lab','@buggybrainlab','UCCziuB8yeHpC09G0Ci1luXQ',2,'test',NULL,'2026-12-16 15:34:45');
+INSERT INTO "channels" VALUES('ch01-space','Astroruler','@astroruler','UCyG4MhopR7c4IIvgC3z096Q',2,'test',NULL,'2026-12-16 15:52:41');
+INSERT INTO "channels" VALUES('ch02-engineering','Three Layer View','@threelayerview','UCVfCjyghdzSZm3gLqtyb8Vw',2,'test',NULL,'2026-12-16 15:52:41');
+INSERT INTO "channels" VALUES('ch03-business','Fork Ledger','@forkledger','UCo_hJ7gxHFvc130s1y8VETQ',1,'test',NULL,'2026-12-16 15:52:41');
+INSERT INTO "channels" VALUES('ch04-futuretech','Readiness Meter','@readinessmeter','UC65QW7Ft0HqruWoq5zmtD-A',2,'test',NULL,'2026-12-16 15:52:41');
+INSERT INTO "channels" VALUES('ch05-history','Pivotal Minute','@pivotalminute','UC0C5daEKy8ow9sc4C_mOzIQ',1,'test',NULL,'2026-12-16 15:52:41');
+INSERT INTO "channels" VALUES('ch06-food','Flavor Molecule','@flavormolecule','UCf5Y1uyg4R7r_HJYcJcFDWQ',2,'test',NULL,'2026-12-16 15:52:41');
+INSERT INTO "channels" VALUES('ch07-maps','Pin & Reveal','@pinandreveal','UCREP1JUXHPzrv88PKUt0Y5g',1,'test',NULL,'2026-12-16 15:52:41');
+INSERT INTO "channels" VALUES('ch08-words','Word Wayfarer','@wordwayfarer','UCQf449OoauY5gtm6I3Siafw',1,'test',NULL,'2026-12-16 15:52:41');
+INSERT INTO "channels" VALUES('ch09-horror','After Three Twelve','@afterthreetwelve','UCBaiVG-G_0UGicjfq0OJJOA',1,'test',NULL,'2026-12-16 15:52:42');
+INSERT INTO "channels" VALUES('ch10-psychology','Buggy Brain Lab','@buggybrainlab','UCCziuB8yeHpC09G0Ci1luXQ',2,'test',NULL,'2026-12-16 15:52:42');
 CREATE TABLE events (
     id         INTEGER PRIMARY KEY,
     channel_id TEXT,
@@ -132,6 +132,11 @@ INSERT INTO "events" VALUES(57,'ch10-psychology',23,'render_failed','Extra data:
 INSERT INTO "events" VALUES(58,'ch07-maps',20,'render_failed','Extra data: line 13 column 1 (char 263)','2026-12-16 15:37:30');
 INSERT INTO "events" VALUES(59,'ch08-words',21,'render_failed','Extra data: line 13 column 1 (char 263)','2026-12-16 15:37:50');
 INSERT INTO "events" VALUES(60,NULL,NULL,'autopilot_run','{"Agents": 2, "Produce": 14, "Intake": 9, "Schedule": 1, "Publish": 1, "Buffer": 10, "Write next": 10}','2026-12-16 15:37:50');
+INSERT INTO "events" VALUES(61,'ch08-words',1,'signoff_voided','rebuilt render differs from the signed-off inputs','2026-12-16 15:54:53');
+INSERT INTO "events" VALUES(62,'ch08-words',1,'approved','signed by automated (P-26): QA gate (script written and fact-checked before P-26)','2026-12-16 15:54:53');
+INSERT INTO "events" VALUES(63,'ch08-words',1,'scheduled','2026-12-16T23:00:00Z','2026-12-16 15:54:53');
+INSERT INTO "events" VALUES(64,'ch08-words',1,'uploaded','MfpdTaurpZI public at 2026-12-16T23:00:00Z','2026-12-16 15:54:55');
+INSERT INTO "events" VALUES(65,NULL,NULL,'autopilot_run','{"Agents": 2, "Produce": 1, "Intake": 1, "QA": 1, "Schedule": 1, "Publish": 1, "Buffer": 10, "Write next": 10}','2026-12-16 15:54:55');
 CREATE TABLE ideas (
     id         INTEGER PRIMARY KEY,
     channel_id TEXT NOT NULL REFERENCES channels(id),
@@ -336,6 +341,7 @@ CREATE TABLE uploads (
     ok         INTEGER NOT NULL,
     created_at TEXT NOT NULL DEFAULT (datetime('now'))
 );
+INSERT INTO "uploads" VALUES(1,1,'live','{"snippet": {"title": "Muscle Means ''Little Mouse''", "description": "Flex your arm and look closely. The Romans saw a mouse.\n\nSources:\n- https://en.wikipedia.org/wiki/Muscle#Etymology", "tags": ["etymology", "word origins", "latin", "english words", "muscle"], "categoryId": "27", "defaultLanguage": "en", "defaultAudioLanguage": "en"}, "status": {"privacyStatus": "private", "publishAt": "2026-12-16T23:00:00Z", "selfDeclaredMadeForKids": false, "containsSyntheticMedia": false, "embeddable": true, "license": "youtube"}, "paidProductPlacementDetails": {"hasPaidProductPlacement": false}}','{"kind": "youtube#video", "etag": "Etp3jkXK86uYKWqvQ4Sl4U-Ewnw", "id": "MfpdTaurpZI", "snippet": {"publishedAt": "2026-12-16T15:54:53Z", "channelId": "UCQf449OoauY5gtm6I3Siafw", "title": "Muscle Means ''Little Mouse''", "description": "Flex your arm and look closely. The Romans saw a mouse.\n\nSources:\n- https://en.wikipedia.org/wiki/Muscle#Etymology", "thumbnails": {"default": {"url": "https://i9.ytimg.com/vi/MfpdTaurpZI/default.jpg?sqp=CKjmitkG&rs=AOn4CLDcnG9HpPfY5qvLLMl-S0xq1Uyaww", "width": 120, "height": 90}, "medium": {"url": "https://i9.ytimg.com/vi/MfpdTaurpZI/mqdefault.jpg?sqp=CKjmitkG&rs=AOn4CLC2nfV4yWk5cIY6sV5OQDMi65DTjw", "width": 320, "height": 180}, "high": {"url": "https://i9.ytimg.com/vi/MfpdTaurpZI/hqdefault.jpg?sqp=CKjmitkG&rs=AOn4CLCk0Njrm64GRy2ug2rRXzkTF-prCQ", "width": 480, "height": 360}}, "channelTitle": "Word Wayfarer", "tags": ["english words", "etymology", "latin", "muscle", "word origins"], "categoryId": "27", "liveBroadcastContent": "none", "defaultLanguage": "en", "localized": {"title": "Muscle Means ''Little Mouse''", "description": "Flex your arm and look closely. The Romans saw a mouse.\n\nSources:\n- https://en.wikipedia.org/wiki/Muscle#Etymology"}, "defaultAudioLanguage": "en"}, "status": {"uploadStatus": "uploaded", "privacyStatus": "private", "publishAt": "2026-12-16T23:00:00Z", "license": "youtube", "embeddable": true, "publicStatsViewable": true, "selfDeclaredMadeForKids": false, "containsSyntheticMedia": false}}',1,'2026-12-16 15:54:55');
 CREATE TABLE video_assets (
     video_id INTEGER NOT NULL REFERENCES videos(id) ON DELETE CASCADE,
     asset_id INTEGER NOT NULL REFERENCES assets(id),
@@ -368,7 +374,7 @@ CREATE TABLE videos (
     created_at     TEXT NOT NULL DEFAULT (datetime('now')),
     updated_at     TEXT NOT NULL DEFAULT (datetime('now'))
 );
-INSERT INTO "videos" VALUES(1,'ch08-words',71,'channels/ch08-words/scripts/muscle-means-little-mouse.md','renders/ch08-words/muscle-means-little-mouse.mp4',NULL,'Muscle Means ''Little Mouse''','F1','H1',NULL,NULL,42.2,'scheduled','Owner','2026-12-16 02:31:15','4bef02f9369d6dc057288adea7af774577036a1cf100f7f6c12a9f783c526882','2027-02-01T14:30:00Z',NULL,'2026-12-15 23:19:46','2026-12-16 02:31:24');
+INSERT INTO "videos" VALUES(1,'ch08-words',71,'channels/ch08-words/scripts/muscle-means-little-mouse.md','renders/ch08-words/muscle-means-little-mouse.mp4',NULL,'Muscle Means ''Little Mouse''','F1','H1',NULL,NULL,42.2,'published','automated (P-26): QA gate (script written and fact-checked before P-26)','2026-12-16 15:54:53','c985d38c2bd7359ce06807004b81a4466092303d7907819178a02b237b7517e2','2026-12-16T23:00:00Z','MfpdTaurpZI','2026-12-15 23:19:46','2026-12-16 15:54:55');
 INSERT INTO "videos" VALUES(2,'ch07-maps',62,'channels/ch07-maps/scripts/greenland-vs-africa-the-real-size.md','renders/ch07-maps/greenland-vs-africa-the-real-size.mp4',NULL,'Greenland vs Africa: The Real Size','F3','H1',NULL,NULL,38.3,'scheduled','Owner','2026-12-16 02:31:15','6022234383830b4d93fc8202bfff54e964adda750ae66b66fe29a0e3bd8449bb','2027-02-01T18:00:00Z',NULL,'2026-12-15 23:19:46','2026-12-16 02:31:24');
 INSERT INTO "videos" VALUES(3,'ch03-business',24,'channels/ch03-business/scripts/nintendo-started-as-a-playing-card-company.md',NULL,NULL,'Nintendo Started as a Playing Card Company','F3','H1',NULL,NULL,40.1,'scripted',NULL,NULL,NULL,NULL,NULL,'2026-12-15 23:26:53','2026-12-15 23:26:53');
 INSERT INTO "videos" VALUES(4,'ch05-history',41,'channels/ch05-history/scripts/the-man-who-didnt-start-a-nuclear-war.md',NULL,NULL,'The Man Who Didn''t Start a Nuclear War','F2','H1',NULL,NULL,52.6,'scripted',NULL,NULL,NULL,NULL,NULL,'2026-12-15 23:26:53','2026-12-15 23:26:53');
