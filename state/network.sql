@@ -83,6 +83,10 @@ INSERT INTO "events" VALUES(18,'ch08-words',1,'script_updated','channels/ch08-wo
 INSERT INTO "events" VALUES(19,'ch08-words',1,'render_set','renders/ch08-words/muscle-means-little-mouse.mp4','2026-12-16 02:18:59');
 INSERT INTO "events" VALUES(20,'ch07-maps',2,'script_updated','channels/ch07-maps/scripts/greenland-vs-africa-the-real-size.md','2026-12-16 02:20:03');
 INSERT INTO "events" VALUES(21,'ch07-maps',2,'render_set','renders/ch07-maps/greenland-vs-africa-the-real-size.mp4','2026-12-16 02:20:03');
+INSERT INTO "events" VALUES(22,'ch08-words',1,'approved','signed by Owner','2026-12-16 02:31:15');
+INSERT INTO "events" VALUES(23,'ch07-maps',2,'approved','signed by Owner','2026-12-16 02:31:15');
+INSERT INTO "events" VALUES(24,'ch08-words',1,'scheduled','2027-02-01T14:30:00Z','2026-12-16 02:31:24');
+INSERT INTO "events" VALUES(25,'ch07-maps',2,'scheduled','2027-02-01T18:00:00Z','2026-12-16 02:31:24');
 CREATE TABLE ideas (
     id         INTEGER PRIMARY KEY,
     channel_id TEXT NOT NULL REFERENCES channels(id),
@@ -286,8 +290,8 @@ CREATE TABLE videos (
     created_at     TEXT NOT NULL DEFAULT (datetime('now')),
     updated_at     TEXT NOT NULL DEFAULT (datetime('now'))
 );
-INSERT INTO "videos" VALUES(1,'ch08-words',71,'channels/ch08-words/scripts/muscle-means-little-mouse.md','renders/ch08-words/muscle-means-little-mouse.mp4',NULL,'Muscle Means ''Little Mouse''','F1','H1',NULL,NULL,38.6,'qa_passed',NULL,NULL,NULL,NULL,NULL,'2026-12-15 23:19:46','2026-12-16 02:20:08');
-INSERT INTO "videos" VALUES(2,'ch07-maps',62,'channels/ch07-maps/scripts/greenland-vs-africa-the-real-size.md','renders/ch07-maps/greenland-vs-africa-the-real-size.mp4',NULL,'Greenland vs Africa: The Real Size','F3','H1',NULL,NULL,33.5,'qa_passed',NULL,NULL,NULL,NULL,NULL,'2026-12-15 23:19:46','2026-12-16 02:20:08');
+INSERT INTO "videos" VALUES(1,'ch08-words',71,'channels/ch08-words/scripts/muscle-means-little-mouse.md','renders/ch08-words/muscle-means-little-mouse.mp4',NULL,'Muscle Means ''Little Mouse''','F1','H1',NULL,NULL,42.2,'scheduled','Owner','2026-12-16 02:31:15','4bef02f9369d6dc057288adea7af774577036a1cf100f7f6c12a9f783c526882','2027-02-01T14:30:00Z',NULL,'2026-12-15 23:19:46','2026-12-16 02:31:24');
+INSERT INTO "videos" VALUES(2,'ch07-maps',62,'channels/ch07-maps/scripts/greenland-vs-africa-the-real-size.md','renders/ch07-maps/greenland-vs-africa-the-real-size.mp4',NULL,'Greenland vs Africa: The Real Size','F3','H1',NULL,NULL,38.3,'scheduled','Owner','2026-12-16 02:31:15','6022234383830b4d93fc8202bfff54e964adda750ae66b66fe29a0e3bd8449bb','2027-02-01T18:00:00Z',NULL,'2026-12-15 23:19:46','2026-12-16 02:31:24');
 INSERT INTO "videos" VALUES(3,'ch03-business',24,'channels/ch03-business/scripts/nintendo-started-as-a-playing-card-company.md',NULL,NULL,'Nintendo Started as a Playing Card Company','F3','H1',NULL,NULL,40.1,'scripted',NULL,NULL,NULL,NULL,NULL,'2026-12-15 23:26:53','2026-12-15 23:26:53');
 INSERT INTO "videos" VALUES(4,'ch05-history',41,'channels/ch05-history/scripts/the-man-who-didnt-start-a-nuclear-war.md',NULL,NULL,'The Man Who Didn''t Start a Nuclear War','F2','H1',NULL,NULL,52.6,'scripted',NULL,NULL,NULL,NULL,NULL,'2026-12-15 23:26:53','2026-12-15 23:26:53');
 INSERT INTO "videos" VALUES(5,'ch09-horror',81,'channels/ch09-horror/scripts/marrow-lake-01-rule-one.md',NULL,NULL,'Rule One: Never Answer the Lobby Phone','F1','H1','Marrow Lake Motel',1,61.1,'scripted',NULL,NULL,NULL,NULL,NULL,'2026-12-15 23:26:53','2026-12-15 23:26:53');

@@ -87,8 +87,11 @@ def set_render(con: sqlite3.Connection, video_id: int, render: Path | str, thumb
     if not (ROOT / r).exists():
         raise FlowError(f"{r} does not exist")
     t = _rel(thumbnail) if thumbnail else None
+    from core.pipeline.qa import media_seconds
+    secs = media_seconds(ROOT / r)  # the render's real length replaces the script estimate
     con.execute("UPDATE videos SET render_path=?, thumbnail_path=?, status='produced', qa_signed_by=NULL,"
-                " qa_signed_at=NULL, approved_sha=NULL, updated_at=datetime('now') WHERE id=?", (r, t, video_id))
+                " qa_signed_at=NULL, approved_sha=NULL, duration_s=COALESCE(?, duration_s), updated_at=datetime('now')"
+                " WHERE id=?", (r, t, round(secs, 1) if secs else None, video_id))
     log(con, "render_set", r, v["channel_id"], video_id)
     con.commit()
 
