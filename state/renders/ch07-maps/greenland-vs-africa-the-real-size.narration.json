@@ -1,0 +1,13 @@
+{
+ "source": "OpenRouter elevenlabs/eleven-v3, stock voice 'eric'",
+ "provider": "openrouter",
+ "model": "elevenlabs/eleven-v3",
+ "voice": "eric",
+ "timing_source": "speech",
+ "characters": 557,
+ "cache": "data/narration/5439435536b9923c.raw.mp3",
+ "kind": "ai_voice",
+ "script": "/home/user/youtube-shorts-network/channels/ch07-maps/scripts/greenland-vs-africa-the-real-size.md",
+ "duration_s": 41.87,
+ "inputs_sha": "e08d23d04b0da364b46d5ab4d023f8a83484c669d58ccbf6166e1f4829f154d1"
+}

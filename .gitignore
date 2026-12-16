@@ -7,7 +7,7 @@ brand/fonts/
 brand/.build/
 data/
 channels/*/scripts/.pytest/
-renders/
+/renders/
 production/public/fonts/
 production/public/audio/
 production/.jobs/
