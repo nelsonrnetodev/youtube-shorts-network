@@ -133,7 +133,12 @@ Write one Short.
   says at that moment. Every on-screen word or number must also be spoken in that scene's narration.
 - {'No facts are needed: it is an original story. No real people, brands or places presented as real events.' if is_fic else 'Every factual sentence must be supported by the verified facts; list the fact ids you used.'}
 - Title: under 70 characters, curiosity without deceit, no hashtags, no all-caps words.
-- Description: 1-2 sentences in English describing the video.
+- Description: 1-2 sentences in English describing the video. Credit nothing: there is no third-party material.
+- The video is motion graphics made in code: icons, numbers, type, bars and steps. There are NO photos, footage, maps
+  or third-party images, whatever the channel brief says about imagery. Never say "this image", "this photo",
+  "look at this"; describe things in words, and let the scene types show them.
+- Every number of 10 or more (or with decimals) that you show or say must appear in a verified fact, as written there
+  or rounded. Do not compute new figures (ratios, "26 times", differences): unverifiable arithmetic is not allowed.
 
 {SCENE_HELP.format(icons=", ".join(icon_choices()))}
 
@@ -226,9 +231,12 @@ def validate(draft: dict, cfg: dict, topic: dict, words: tuple[int, int]) -> tup
             if kind == "icon":
                 first = body.split("|")[0].split(";")[0].strip()
                 body = body.replace(first, fix_icon(first), 1) if first else body
-            if kind in ("number", "compare") and not fiction(cfg):
-                shown = {n.replace(",", "") for n in re.findall(r"\d+(?:[.,]\d+)*", body.split(";")[0])}
-                missing = {n for n in shown if not supported(n, fact_numbers)}
+            if not fiction(cfg):
+                # every figure on screen or spoken must come from a verified fact (rule 2): counts under 10
+                # ("3 steps") are free, anything else (even correct arithmetic) needs a fact that states it
+                spoken = body.split(";")[0] + " " + narr
+                shown = {n.replace(",", "") for n in re.findall(r"\d+(?:[.,]\d+)*", spoken)}
+                missing = {n for n in shown if _counts(n) and not supported(n, fact_numbers)}
                 if missing:
                     problems.append(f"scene {k + 1}: numbers {sorted(missing)} are not in the verified facts")
             d = f"[{kind}: {body}]"
@@ -249,6 +257,9 @@ def validate(draft: dict, cfg: dict, topic: dict, words: tuple[int, int]) -> tup
         used = [i for i in draft.get("fact_ids") or [] if i in facts]
         if not used:
             problems.append("no verified fact ids cited")
+    said = (" ".join(s["narration"] for s in fixed) + " " + " ".join(s["direction"] for s in fixed)).lower()
+    if NO_IMAGERY.search(said) or re.search(r"\b(imagery|image|photo|footage)\b", str(draft.get("description", "")), re.I):
+        problems.append("refers to images/photos/footage: the video is motion graphics only (no imagery to show or credit)")
     fmt_ids = {f["id"] for f in cfg.get("formats", [])}
     hook_ids = {h["id"] for h in cfg.get("hooks", [])}
     if draft.get("format") not in fmt_ids:
@@ -256,6 +267,18 @@ def validate(draft: dict, cfg: dict, topic: dict, words: tuple[int, int]) -> tup
     if draft.get("hook") not in hook_ids:
         draft["hook"] = topic.get("hook") if topic.get("hook") in hook_ids else sorted(hook_ids)[0]
     return draft, problems
+
+
+NO_IMAGERY = re.compile(r"\b(this|that|the|first|an?)\s+(image|photo|photograph|picture|painting|footage|clip|shot)s?\b"
+                        r"|\blook (again )?at (this|that|the)\b")
+
+
+def _counts(n: str) -> bool:
+    """A figure that needs a source: 10 and above, or any decimal."""
+    try:
+        return "." in n or float(n) >= 10
+    except ValueError:
+        return True
 
 
 def supported(shown: str, fact_numbers: set[str]) -> bool:

@@ -19,6 +19,9 @@ API = "https://openrouter.ai/api/v1/chat/completions"
 
 Transport = Callable[[dict], dict]
 
+# Exa: $0.007 a search (2026-12-16 price list); at most 5 searches of 4 results, 2,500 characters each
+WEB_SEARCH = {"engine": "exa", "max_results": 4, "max_uses": 5, "max_total_results": 16, "max_characters": 2500}
+
 
 class LLMError(RuntimeError):
     pass
@@ -104,24 +107,34 @@ def ask(model: str, system: str, user: str, *, ledger: Ledger, role: str, web: b
     body = {"model": model, "max_tokens": max_tokens, "temperature": temperature, "usage": {"include": True},
             "messages": [{"role": "system", "content": system}, {"role": "user", "content": user}]}
     if web:
-        body["plugins"] = [{"id": "web", "max_results": 6}]
+        # OpenRouter's web search server tool on Exa, capped. The default ("auto") uses Anthropic's native
+        # search, which read whole pages: about 180k prompt tokens ($0.50) a call in the first live test.
+        body["tools"] = [{"type": "openrouter:web_search", "parameters": dict(WEB_SEARCH)}]
     send = transport or _http
     out, rec = None, None
     for attempt in range(2):
         res = send(body)
         msg = (res.get("choices") or [{}])[0].get("message") or {}
         usage = res.get("usage") or {}
+        finish = (res.get("choices") or [{}])[0].get("finish_reason")
         rec = {"role": role, "model": res.get("model", model), "prompt_tokens": usage.get("prompt_tokens", 0),
                "completion_tokens": usage.get("completion_tokens", 0), "cost": float(usage.get("cost") or 0.0),
+               "finish": finish,
                "citations": [a.get("url_citation", {}).get("url") for a in msg.get("annotations") or []
                              if a.get("type") == "url_citation"]}
         ledger.calls.append(rec)
+        content = msg.get("content") or ""
+        if isinstance(content, list):   # some providers return content parts
+            content = "".join(p.get("text", "") for p in content if isinstance(p, dict))
         try:
-            out = extract_json(msg.get("content") or "")
+            out = extract_json(content)
             break
         except (LLMError, json.JSONDecodeError) as e:
+            rec["bad_reply"] = content[:1500]
             if attempt:
-                raise LLMError(f"{role}: reply was not valid JSON ({e})") from None
-            body["messages"].append({"role": "assistant", "content": msg.get("content") or ""})
+                raise LLMError(f"{role}: reply was not valid JSON ({e}; finish={finish})") from None
+            # the repair turn only reformats: no second web search
+            body.pop("tools", None)
+            body["messages"].append({"role": "assistant", "content": content or "(empty)"})
             body["messages"].append({"role": "user", "content": "Reply again with ONLY the JSON object, valid JSON, nothing else."})
     return out, rec

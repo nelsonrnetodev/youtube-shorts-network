@@ -130,7 +130,7 @@ def test_run_channel_writes_a_script_that_passes_script_qa(tmp_path):
     log = json.loads((tmp_path / "logs" / "2026-12-16" / "ch07-maps.json").read_text())
     assert log["cost_usd"] == pytest.approx(0.05) and len(log["drafts"]) == 2
     # the researcher used web search; writer and reviewer did not
-    assert "plugins" in send.calls[0] and all("plugins" not in c for c in send.calls[1:])
+    assert "tools" in send.calls[0] and all("tools" not in c for c in send.calls[1:])
 
 
 def test_run_channel_drops_unverifiable_topics(tmp_path):
@@ -166,3 +166,16 @@ def test_scheduled_run_waits_for_the_start_date(tmp_path):
     con = connect(tmp_path / "s.db")
     rep = autopilot.run(con, live=True, scheduled=True, now=datetime(2026, 12, 16, 11, 30, tzinfo=timezone.utc))
     assert "skipped" in rep.lines["Intake"][0]
+
+
+def test_validate_refuses_imagery_and_computed_figures():
+    cfg = load(ROOT / "channels" / "ch01-space")
+    topic = {"facts": [{"id": "f1", "claim": "The orbit got 32 minutes shorter.", "quote": "by 32 minutes", "verified": True}]}
+    draft = {"title": "An orbit 32 minutes shorter", "fact_ids": ["f1"], "description": "Imagery: NASA.",
+             "scenes": [{"direction": "[hook: A moon was hit ; icon=orbit]", "narration": "Look at this image of a moon."},
+                        {"direction": "[icon: ruler | 26 times the goal]", "narration": "That is 26 times the goal, in 3 steps."},
+                        {"direction": "[reveal: 32 minutes ; icon=orbit]", "narration": "32 minutes shorter."}]}
+    _, problems = roles.validate(draft, cfg, topic, (5, 60))
+    assert any("motion graphics only" in p for p in problems)
+    assert any("['26']" in p for p in problems)
+    assert not any("'32'" in p or "'3'" in p for p in problems)

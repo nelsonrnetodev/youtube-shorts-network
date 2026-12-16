@@ -1,0 +1,568 @@
+{
+ "channel": "ch01-space",
+ "date": "2026-12-16",
+ "models": {
+  "researcher": "anthropic/claude-sonnet-5.5",
+  "writer": "anthropic/claude-opus-5.5",
+  "reviewer": "anthropic/claude-sonnet-5.5"
+ },
+ "count": 1,
+ "topics": [
+  {
+   "working_title": "Voyager 1 Just Became One Light-Day Away",
+   "pillar": "Scale Shock",
+   "format": "F1",
+   "hook": "H4",
+   "angle": "Voyager 1 is now so far away that a radio message takes a full day to reach it and another full day to come back, so a single 'hello' and reply takes two days.",
+   "why_it_works": "The milestone is brand new (Nov 18, 2026) and turns a huge distance into something people can feel: waiting for a text reply. It's a calm, accurate counterpoint to hype news. The ruler can count up from light-seconds through light-hours to one light-day.",
+   "facts": [
+    {
+     "id": "f1",
+     "claim": "A light-day is the distance light travels in 24 hours, about 16.1 billion miles (25.9 billion km).",
+     "source_url": "https://www.jpl.nasa.gov/news/nasas-voyager-1-makes-history-reaching-one-light-day-from-earth/",
+     "quote": "A light-day is the distance light travels in 24 hours, equaling about 16.1 billion miles (25.9 billion kilometers).",
+     "fetch_error": "<urlopen error Tunnel connection failed: 403 Forbidden (agent proxy: no rule or network setting allows this host)>",
+     "verified": false,
+     "why": "page could not be fetched"
+    },
+    {
+     "id": "f2",
+     "claim": "Voyager 1 reached one light-day from Earth after more than 49 years of travel.",
+     "source_url": "https://www.jpl.nasa.gov/news/nasas-voyager-1-makes-history-reaching-one-light-day-from-earth/",
+     "quote": "has reached one light-day from Earth, after more than 49 years of constant travel.",
+     "verified": false,
+     "why": "page could not be fetched"
+    },
+    {
+     "id": "f3",
+     "claim": "A command to Voyager 1 takes 24 hours to arrive, and the response takes another 24 hours to return.",
+     "source_url": "https://science.nasa.gov/svs/how-far-away-is-voyager-1-one-light-day-explained/",
+     "quote": "a command sent from Earth takes 24 hours to reach the spacecraft, and another 24 hours for a response to return.",
+     "verified": false,
+     "why": "claim numbers ['1'] not in the quote"
+    },
+    {
+     "id": "f4",
+     "claim": "Voyager 1 launched in 1977 and is more than 16 billion miles away in interstellar space.",
+     "source_url": "https://www.jpl.nasa.gov/news/nasas-voyager-1-makes-history-reaching-one-light-day-from-earth/",
+     "quote": "The probe, launched in 1977, is more than 16 billion miles away in interstellar space.",
+     "verified": false,
+     "why": "page could not be fetched"
+    },
+    {
+     "id": "f5",
+     "claim": "Voyager 1 reached the one light-day mark on Nov. 18, 2026, at 5:16:07 a.m. EST.",
+     "source_url": "https://science.nasa.gov/mission/voyager/voyager-1/voyager-1-what-is-a-light-day/",
+     "quote": "a point that Voyager 1 reached on Wednesday, Nov. 18, 2026, at 5:16:07 a.m. EST.",
+     "verified": true,
+     "why": "quote found on the page"
+    }
+   ],
+   "verified": [
+    {
+     "id": "f5",
+     "claim": "Voyager 1 reached the one light-day mark on Nov. 18, 2026, at 5:16:07 a.m. EST.",
+     "source_url": "https://science.nasa.gov/mission/voyager/voyager-1/voyager-1-what-is-a-light-day/",
+     "quote": "a point that Voyager 1 reached on Wednesday, Nov. 18, 2026, at 5:16:07 a.m. EST.",
+     "verified": true,
+     "why": "quote found on the page"
+    }
+   ]
+  },
+  {
+   "working_title": "You Land on Venus: The Two-Hour Clock",
+   "pillar": "Hostile Worlds",
+   "format": "F2",
+   "hook": "H2",
+   "angle": "The longest-lived lander on Venus was built for about half an hour, and it still ran for 127 minutes in 457 °C heat and 84 times Earth's air pressure.",
+   "why_it_works": "It puts the viewer on Venus with a countdown clock on screen, and it ends on a record-breaking engineering story. It's wonder-first with no doom framing. Keep the survival verdict honest: humans would not last.",
+   "facts": [
+    {
+     "id": "f1",
+     "claim": "Venera 13 landed on Venus on 1 March 1982 and survived on the surface for 2 hours, 7 minutes.",
+     "source_url": "https://nssdc.gsfc.nasa.gov/imgcat/html/object_page/v13_yg06847.html",
+     "quote": "It survived on the surface for 2 hours, 7 minutes.",
+     "fetch_error": "<urlopen error Tunnel connection failed: 403 Forbidden (agent proxy: no rule or network setting allows this host)>",
+     "verified": false,
+     "why": "page could not be fetched"
+    },
+    {
+     "id": "f2",
+     "claim": "The lander was expected to last only about 30 minutes but transmitted for 127 minutes.",
+     "source_url": "https://www.guinnessworldrecords.com/world-records/78367-longest-time-survived-on-venus-by-a-spacecraft",
+     "quote": "it managed to keep transmitting data until 06:04 UTC, 127 minutes later.",
+     "fetch_error": "<urlopen error Tunnel connection failed: 403 Forbidden (agent proxy: no rule or network setting allows this host)>",
+     "verified": false,
+     "why": "page could not be fetched"
+    },
+    {
+     "id": "f3",
+     "claim": "The surface environment was 457 °C with a pressure of 84 Earth atmospheres, and the planned design life was 32 minutes.",
+     "source_url": "https://web.archive.org/web/20130226040742/http:/nssdc.gsfc.nasa.gov/nmc/masterCatalog.do?sc=1981-106D",
+     "quote": "The lander survived for 127 minutes (the planned design life was 32 minutes) in an environment with a temperature of 457 degrees C and a pressure of 84 Earth atmospheres.",
+     "fetch_error": "<urlopen error Tunnel connection failed: 403 Forbidden (agent proxy: no rule or network setting allows this host)>",
+     "verified": false,
+     "why": "page could not be fetched"
+    },
+    {
+     "id": "f4",
+     "claim": "Venera 13's record beat the 110-minute record of Venera 12 and the 57-minute run of its twin, Venera 14.",
+     "source_url": "https://www.guinnessworldrecords.com/world-records/78367-longest-time-survived-on-venus-by-a-spacecraft",
+     "quote": "easily exceeded the 57-minute endurance of its twin lander, Venera 14.",
+     "verified": false,
+     "why": "page could not be fetched"
+    },
+    {
+     "id": "f5",
+     "claim": "The lander more closely resembled a deep-sea submarine than a Mars or Moon lander.",
+     "source_url": "https://www.guinnessworldrecords.com/world-records/78367-longest-time-survived-on-venus-by-a-spacecraft",
+     "quote": "it more closely resembled a deep-sea submarine than it did the landers that have been sent to Mars or the Moon",
+     "verified": false,
+     "why": "page could not be fetched"
+    }
+   ],
+   "verified": []
+  },
+  {
+   "working_title": "The Spacecraft That Nudged an Asteroid Moon by 32 Minutes",
+   "pillar": "Mission Minute",
+   "format": "F3",
+   "hook": "H5",
+   "angle": "NASA's DART test aimed for a 73-second change in an asteroid moon's orbit and got a 32-minute change, more than 25 times the minimum goal.",
+   "why_it_works": "It's a real mission with a clear, calm 'goal vs result' number that is easy to repeat to friends. It frames planetary defense as a test, not a threat. The ruler can show 73 seconds against 32 minutes, and the orbit going from 11 h 55 min to 11 h 23 min.",
+   "facts": [
+    {
+     "id": "f1",
+     "claim": "Before impact, Dimorphos took 11 hours and 55 minutes to orbit its parent asteroid Didymos.",
+     "source_url": "https://www.nasa.gov/news-release/nasa-confirms-dart-mission-impact-changed-asteroids-motion-in-space/",
+     "quote": "it took Dimorphos 11 hours and 55 minutes to orbit its larger parent asteroid, Didymos.",
+     "verified": true,
+     "why": "quote found on the page"
+    },
+    {
+     "id": "f2",
+     "claim": "The impact shortened the orbit by 32 minutes, to 11 hours and 23 minutes.",
+     "source_url": "https://www.nasa.gov/news-release/nasa-confirms-dart-mission-impact-changed-asteroids-motion-in-space/",
+     "quote": "by 32 minutes, shortening the 11 hour and 55-minute orbit to 11 hours and 23 minutes.",
+     "verified": true,
+     "why": "quote found on the page"
+    },
+    {
+     "id": "f3",
+     "claim": "NASA's minimum success threshold was a change of 73 seconds, and DART beat it by more than 25 times.",
+     "source_url": "https://www.nasa.gov/news-release/nasa-confirms-dart-mission-impact-changed-asteroids-motion-in-space/",
+     "quote": "DART surpassed this minimum benchmark by more than 25 times.",
+     "verified": false,
+     "why": "claim numbers ['73'] not in the quote"
+    },
+    {
+     "id": "f4",
+     "claim": "NASA had defined a minimum successful orbit period change of 73 seconds or more.",
+     "source_url": "https://www.nasa.gov/news-release/nasa-confirms-dart-mission-impact-changed-asteroids-motion-in-space/",
+     "quote": "NASA had defined a minimum successful orbit period change of Dimorphos as change of 73 seconds or more.",
+     "verified": true,
+     "why": "quote found on the page"
+    },
+    {
+     "id": "f5",
+     "claim": "This was the first full-scale demonstration of asteroid deflection technology.",
+     "source_url": "https://www.nasa.gov/news-release/nasa-confirms-dart-mission-impact-changed-asteroids-motion-in-space/",
+     "quote": "first full-scale demonstration of asteroid deflection technology.",
+     "verified": true,
+     "why": "quote found on the page"
+    },
+    {
+     "id": "f6",
+     "claim": "With later observations the measured change was refined to about 33 minutes (-33.24 min).",
+     "source_url": "https://ntrs.nasa.gov/citations/20230015804",
+     "quote": "the accuracy of this measurement improved to a –33.24 min ± 1.4 s orbital period change",
+     "fetch_error": "<urlopen error Tunnel connection failed: 403 Forbidden (agent proxy: no rule or network setting allows this host)>",
+     "verified": false,
+     "why": "page could not be fetched"
+    }
+   ],
+   "verified": [
+    {
+     "id": "f1",
+     "claim": "Before impact, Dimorphos took 11 hours and 55 minutes to orbit its parent asteroid Didymos.",
+     "source_url": "https://www.nasa.gov/news-release/nasa-confirms-dart-mission-impact-changed-asteroids-motion-in-space/",
+     "quote": "it took Dimorphos 11 hours and 55 minutes to orbit its larger parent asteroid, Didymos.",
+     "verified": true,
+     "why": "quote found on the page"
+    },
+    {
+     "id": "f2",
+     "claim": "The impact shortened the orbit by 32 minutes, to 11 hours and 23 minutes.",
+     "source_url": "https://www.nasa.gov/news-release/nasa-confirms-dart-mission-impact-changed-asteroids-motion-in-space/",
+     "quote": "by 32 minutes, shortening the 11 hour and 55-minute orbit to 11 hours and 23 minutes.",
+     "verified": true,
+     "why": "quote found on the page"
+    },
+    {
+     "id": "f4",
+     "claim": "NASA had defined a minimum successful orbit period change of 73 seconds or more.",
+     "source_url": "https://www.nasa.gov/news-release/nasa-confirms-dart-mission-impact-changed-asteroids-motion-in-space/",
+     "quote": "NASA had defined a minimum successful orbit period change of Dimorphos as change of 73 seconds or more.",
+     "verified": true,
+     "why": "quote found on the page"
+    },
+    {
+     "id": "f5",
+     "claim": "This was the first full-scale demonstration of asteroid deflection technology.",
+     "source_url": "https://www.nasa.gov/news-release/nasa-confirms-dart-mission-impact-changed-asteroids-motion-in-space/",
+     "quote": "first full-scale demonstration of asteroid deflection technology.",
+     "verified": true,
+     "why": "quote found on the page"
+    }
+   ]
+  },
+  {
+   "working_title": "Saturn Weighs 95 Earths. Why Would It Float?",
+   "pillar": "Space Myths",
+   "format": "F4",
+   "hook": "H3",
+   "angle": "Saturn has about 95 times Earth's mass, yet it is the only planet less dense than water. In a big enough bathtub it would float.",
+   "why_it_works": "It contradicts the instinct that a huge, heavy planet must sink. The visual of a planet floating beside a bathtub is memorable and easy to repeat to friends, and the density physics is simple to explain.",
+   "facts": [
+    {
+     "id": "f1",
+     "claim": "Saturn is the only planet in the solar system with an average density below that of water.",
+     "source_url": "https://science.nasa.gov/saturn/facts/",
+     "quote": "Saturn is the only planet in our solar system with an average density that is less than water.",
+     "verified": true,
+     "why": "quote found on the page"
+    },
+    {
+     "id": "f2",
+     "claim": "NASA says the gas giant could float in a bathtub if such a colossal thing existed.",
+     "source_url": "https://science.nasa.gov/saturn/facts/",
+     "quote": "The giant gas planet could float in a bathtub if such a colossal thing existed.",
+     "verified": true,
+     "why": "quote found on the page"
+    },
+    {
+     "id": "f3",
+     "claim": "Saturn is made mostly of hydrogen and helium.",
+     "source_url": "https://science.nasa.gov/saturn/facts/",
+     "quote": "Like Jupiter, Saturn is made mostly of hydrogen and helium.",
+     "verified": true,
+     "why": "quote found on the page"
+    },
+    {
+     "id": "f4",
+     "claim": "Saturn's mass is 95 times Earth's.",
+     "source_url": "https://science.gsfc.nasa.gov/attic/huygensgcms/Saturn.htm",
+     "quote": "The mass of Saturn is 95 times the mass of Earth.",
+     "fetch_error": "<urlopen error Tunnel connection failed: 403 Forbidden (agent proxy: no rule or network setting allows this host)>",
+     "verified": false,
+     "why": "page could not be fetched"
+    },
+    {
+     "id": "f5",
+     "claim": "A 100 lb object on Earth would weigh 108 lbs on Saturn, so gravity is similar despite the planet's size.",
+     "source_url": "https://science.gsfc.nasa.gov/attic/huygensgcms/Saturn.htm",
+     "quote": "An object weighing 100 lbs on Earth would weigh 108 lbs on Saturn.",
+     "verified": false,
+     "why": "page could not be fetched"
+    },
+    {
+     "id": "f6",
+     "claim": "Saturn would float on water large enough to hold it, and no other planet has this property.",
+     "source_url": "https://science.gsfc.nasa.gov/attic/huygensgcms/Saturn.htm",
+     "quote": "If there were a body of water large enough to hold Saturn, it would float!",
+     "verified": false,
+     "why": "page could not be fetched"
+    }
+   ],
+   "verified": [
+    {
+     "id": "f1",
+     "claim": "Saturn is the only planet in the solar system with an average density below that of water.",
+     "source_url": "https://science.nasa.gov/saturn/facts/",
+     "quote": "Saturn is the only planet in our solar system with an average density that is less than water.",
+     "verified": true,
+     "why": "quote found on the page"
+    },
+    {
+     "id": "f2",
+     "claim": "NASA says the gas giant could float in a bathtub if such a colossal thing existed.",
+     "source_url": "https://science.nasa.gov/saturn/facts/",
+     "quote": "The giant gas planet could float in a bathtub if such a colossal thing existed.",
+     "verified": true,
+     "why": "quote found on the page"
+    },
+    {
+     "id": "f3",
+     "claim": "Saturn is made mostly of hydrogen and helium.",
+     "source_url": "https://science.nasa.gov/saturn/facts/",
+     "quote": "Like Jupiter, Saturn is made mostly of hydrogen and helium.",
+     "verified": true,
+     "why": "quote found on the page"
+    }
+   ]
+  }
+ ],
+ "drafts": [
+  {
+   "topic": "The Spacecraft That Nudged an Asteroid Moon by 32 Minutes",
+   "attempt": 1,
+   "draft": {
+    "title": "NASA Aimed for a 73-Second Nudge and Got 32 Minutes",
+    "format": "F3",
+    "hook": "H5",
+    "pillar": "Mission Minute",
+    "unique_insight": "A planetary defense test that set a goal of 73 seconds changed an asteroid moon's orbit by 32 minutes, roughly 26 times that goal.",
+    "description": "NASA hit the small moon of an asteroid on purpose to test asteroid deflection. Here is how its 73-second goal turned into a 32-minute change in that moon's orbit.",
+    "tags": [
+     "DART",
+     "Dimorphos",
+     "Didymos",
+     "asteroid",
+     "planetary defense",
+     "NASA",
+     "space",
+     "astronomy",
+     "asteroid deflection",
+     "Astroruler"
+    ],
+    "fact_ids": [
+     "f1",
+     "f2",
+     "f4",
+     "f5"
+    ],
+    "scenes": [
+     {
+      "direction": "[hook: An asteroid with a moon ; icon=moon]",
+      "narration": "This is an asteroid with a moon of its own. And NASA hit that moon on purpose."
+     },
+     {
+      "direction": "[icon: orbit | Dimorphos circles Didymos ; also=clock]",
+      "narration": "The little moon is called Dimorphos. It circles its parent asteroid, Didymos. One lap took 11 hours and 55 minutes."
+     },
+     {
+      "direction": "[icon: target | First deflection test ; also=rocket]",
+      "narration": "This was the first full-scale test of asteroid deflection technology. Not a rescue. A rehearsal."
+     },
+     {
+      "direction": "[number: 73 | seconds, the minimum goal]",
+      "narration": "The minimum goal? Change that lap by 73 seconds or more. Barely over a minute."
+     },
+     {
+      "direction": "[number: 32 | minutes shorter]",
+      "narration": "But that's nothing compared to the result. The orbit got 32 minutes shorter."
+     },
+     {
+      "direction": "[steps: 11 hours 55 minutes | 11 hours 23 minutes]",
+      "narration": "One lap went from 11 hours 55 minutes, down to 11 hours 23 minutes."
+     },
+     {
+      "direction": "[reveal: About 26 times the goal ; icon=trophy]",
+      "narration": "They hoped for 73 seconds. They got about 26 times the goal. So next time you see our Moon, remember the smaller one out there. It now finishes every lap around its asteroid 32 minutes sooner."
+     }
+    ]
+   },
+   "problems": [],
+   "review": {
+    "verdict": "revise",
+    "scores": {
+     "accuracy": 8,
+     "originality": 7,
+     "hook": 7,
+     "clarity": 6,
+     "brand_fit": 6,
+     "policy": 8,
+     "visuals": 5
+    },
+    "issues": [
+     "The 73 seconds is a defined minimum success threshold (f4), not what NASA 'aimed for' or 'hoped for'. The title ('Aimed for a 73-Second Nudge') and the line 'They hoped for 73 seconds' overstate it.",
+     "'About 26 times the goal' is derived arithmetic (1,920 s / 73 s ≈ 26.3), not a verified fact. It is fine only if it is framed as a comparison to the minimum threshold, not as the goal itself.",
+     "The ending is confusing. 'Next time you see our Moon, remember the smaller one out there' invites the viewer to confuse Dimorphos with Earth's Moon. 'The smaller one' is ambiguous, and the line does not loop cleanly back to the opening image of the asteroid and its moon.",
+     "'Not a rescue. A rehearsal.' implies the asteroid was never a threat. That is not in the verified facts and is editorial framing, so it should be tied to f5 or rephrased as the first full-scale demonstration.",
+     "The narration never names the DART mission or the spacecraft that hit the moon, and does not say how the image was captured. Format F3 requires 'how it was captured', and the facts only support a general 'NASA hit it' framing.",
+     "The Scale Shock device is missing. 32 minutes is never turned into a familiar comparison, and the on-screen ruler is not used. The only translation is the '26 times' ratio.",
+     "The visuals are mostly abstract icons (moon, orbit, target, trophy). F3 and the channel promise real NASA/ESA mission imagery, and the hook scene is meant to show the 'most striking real image' but uses a generic moon icon. There is no image credit or attribution cue.",
+     "The scene 6 steps (11 h 55 m to 11 h 23 m) repeat the numbers already spoken in scenes 2 and 5, which is mildly redundant. The final scene also packs the reveal, the loop and a new claim into one long narration block.",
+     "'It now finishes every lap 32 minutes sooner' is a present-tense, ongoing claim. The source only supports that the orbit period was changed from 11 h 55 m to 11 h 23 m."
+    ],
+    "required_changes": [
+     "Retitle to something accurate, e.g. 'NASA's Minimum Goal Was 73 Seconds. The Asteroid Moon Moved 32 Minutes.' Change 'hoped for 73 seconds' to 'the minimum goal was 73 seconds'.",
+     "Name the DART mission or spacecraft in the narration, and state only what the verified facts support (NASA deliberately impacted Dimorphos). Add a short 'how we see it' beat only if it is backed by a verified fact.",
+     "Add a Scale Shock translation of 32 minutes (for example a lunch break or a TV episode) and 73 seconds (a short phone call), with the ruler counter shown on screen.",
+     "Rewrite the ending to loop back to the opening asteroid-and-moon image. Name Dimorphos explicitly and drop the 'our Moon' comparison, e.g. 'That small moon, Dimorphos, now circles Didymos in 11 hours 23 minutes.' Phrase the 26x figure as 'about 26 times the minimum goal'.",
+     "Replace 'Not a rescue. A rehearsal.' with wording backed by f5, e.g. 'the first full-scale demonstration of asteroid deflection technology.'",
+     "Specify real NASA mission imagery (public domain) for the hook and the key scenes instead of generic icons, add an on-screen NASA credit with no logos, and note any synthetic or illustrative visuals so containsSyntheticMedia is set correctly. Update the description with the credit."
+    ]
+   }
+  },
+  {
+   "topic": "The Spacecraft That Nudged an Asteroid Moon by 32 Minutes",
+   "attempt": 2,
+   "draft": {
+    "title": "Minimum Goal: 73 Seconds. Result: An Orbit 32 Minutes Shorter",
+    "format": "F3",
+    "hook": "H5",
+    "pillar": "Mission Minute",
+    "unique_insight": "NASA's minimum success bar for DART was the length of a short phone call, and the orbit change it got was about a whole TV episode.",
+    "description": "NASA's DART spacecraft hit Dimorphos, the small moon of asteroid Didymos, in the first full-scale demonstration of asteroid deflection technology. The minimum goal was a 73-second orbit change and the result was 32 minutes. Imagery: NASA (public domain), used for factual purposes with no endorsement implied; source: nasa.gov DART impact news release.",
+    "tags": [
+     "DART",
+     "Dimorphos",
+     "Didymos",
+     "asteroid",
+     "planetary defense",
+     "NASA",
+     "asteroid deflection",
+     "space",
+     "astronomy",
+     "Astroruler"
+    ],
+    "fact_ids": [
+     "f1",
+     "f2",
+     "f4",
+     "f5"
+    ],
+    "containsSyntheticMedia": false,
+    "visual_notes": "Real NASA public-domain mission imagery is used for the hook, scene 2 and the reveal, with the persistent on-screen credit 'Image: NASA' and no agency logos. Orbit lines, the ruler and the icons are flat 2D motion graphics. No realistic AI renders are used.",
+    "scenes": [
+     {
+      "direction": "[hook: This isn't a painting ; icon=camera]",
+      "narration": "This isn't a painting. It's an asteroid with a small moon of its own. And NASA's DART spacecraft hit that moon on purpose."
+     },
+     {
+      "direction": "[icon: orbit | Dimorphos circles Didymos ; also=clock]",
+      "narration": "The small moon is Dimorphos. Dimorphos circles its parent asteroid, Didymos. Before impact, one lap took 11 hours and 55 minutes."
+     },
+     {
+      "direction": "[icon: rocket | First full-scale demonstration ; also=target]",
+      "narration": "This was the first full-scale demonstration of asteroid deflection technology. Here's the bar it had to clear."
+     },
+     {
+      "direction": "[number: 73 | seconds, the minimum goal]",
+      "narration": "NASA's minimum goal for success? Change that lap by 73 seconds or more. About the length of a short phone call."
+     },
+     {
+      "direction": "[number: 32 | minutes shorter]",
+      "narration": "But that's nothing compared to the result. The orbit got 32 minutes shorter. That's about one TV episode."
+     },
+     {
+      "direction": "[icon: ruler | 26 times the minimum goal ; also=phone-call,tv]",
+      "narration": "Put them on the ruler. A short phone call, next to a whole TV episode. That's about 26 times the minimum goal."
+     },
+     {
+      "direction": "[reveal: 11 hours 23 minutes ; icon=orbit]",
+      "narration": "So look again at that first image. After the impact, that small moon, Dimorphos, circled Didymos in 11 hours 23 minutes."
+     }
+    ]
+   },
+   "problems": [],
+   "review": {
+    "verdict": "pass",
+    "scores": {
+     "accuracy": 9,
+     "originality": 8,
+     "hook": 7,
+     "clarity": 9,
+     "brand_fit": 9,
+     "policy": 10,
+     "visuals": 8
+    },
+    "issues": [
+     "The hook 'This isn't a painting' is only moderately strong. It sets up a mystery image, but the stake (a spacecraft hit a moon on purpose) only arrives in the next sentence.",
+     "'On purpose' and 'hit' are not literal quotes from the verified facts, but they follow directly from the sourced 'impact' and 'first full-scale demonstration of asteroid deflection', so they are acceptable.",
+     "The derived '26 times' is correct (32 min = 1,920 s; 1,920 / 73 ≈ 26.3), and 'about' is used. The phone-call and TV-episode comparisons are loose everyday analogies, not sourced facts, and are phrased as approximations.",
+     "The re-hook comes at about 60% of the narration, slightly later than the ~50% target. This is minor."
+    ],
+    "required_changes": []
+   }
+  }
+ ],
+ "signals": [
+  "THE END?🥺☝️",
+  "The 2011 Jupiter Incident Is Fake. What Really Hit Jupiter Isn&#39;t #shorts #jupiterincident",
+  "13 December: 100+ shooting stars an hour (Geminids 2026)",
+  "Jupiter &amp; Its Moons Caught in the Night Sky! #shorts",
+  "NASA Just Proved We Can Defend Earth",
+  "The Dinosaur-Killing Asteroid Looks Tiny Here 💀 | Size Comparison",
+  "Biggest Sky Events Of 2027 💀🌌 #shorts #space #astronomy #2027 #eclipse #nightsky #supermoon",
+  "Don&#39;t Miss the December 13 Sky!",
+  "Today, The New Moon Is Here! 🤩💀 #space #shorts #earth #astronomy #science",
+  "🌌✨DONT MISS Decembers 5 INSANE space events!🪐💫#fyp #viral #astronomy #space #universe #shorts",
+  "NEWS: NASA released the first images from the Roman Space Telescope #science #space #astronomy",
+  "December&#39;s Sky Is About To Go Crazy ?? #shorts #space #astronomy #geminids #supermoon",
+  "December Month Space Events 😱🌌 #shorts #space #astronomy #fyp #viral #december",
+  "13-28 December: Aasman Mein Hone Wale 4 Chamatkar 🔥#shorts#universe #meteorwatch",
+  "Langit Desember penuh kejutan! 🌌 Jangan sampai terlewat! #Astronomi #FenomenaLangit #Shorts #Semesta"
+ ],
+ "scripts": [
+  "channels/ch01-space/scripts/auto/2026-12-16-1-minimum-goal-73-seconds-result-an-orbit-32-minutes-shorter.md"
+ ],
+ "dropped": [],
+ "error": "",
+ "calls": [
+  {
+   "role": "researcher",
+   "model": "anthropic/claude-sonnet-5.5",
+   "prompt_tokens": 26403,
+   "completion_tokens": 7016,
+   "cost": 0.1285595,
+   "finish": "stop",
+   "citations": [
+    "https://www.jpl.nasa.gov/news/nasas-voyager-1-makes-history-reaching-one-light-day-from-earth/",
+    "https://science.nasa.gov/mission/voyager/voyager-1/voyager-1-what-is-a-light-day/",
+    "https://science.nasa.gov/svs/how-far-away-is-voyager-1-one-light-day-explained/",
+    "https://spaceflightnow.com/2026/11/18/nasas-voyager-1-is-one-light-day-from-earth/",
+    "https://nssdc.gsfc.nasa.gov/imgcat/html/object_page/v13_yg06847.html",
+    "https://www.guinnessworldrecords.com/world-records/78367-longest-time-survived-on-venus-by-a-spacecraft",
+    "https://www.lpi.usra.edu/vexag/russian_plan_miss.pdf",
+    "https://web.archive.org/web/20130226040742/http:/nssdc.gsfc.nasa.gov/nmc/masterCatalog.do?sc=1981-106D",
+    "https://www.nasa.gov/news-release/nasa-confirms-dart-mission-impact-changed-asteroids-motion-in-space/",
+    "https://ntrs.nasa.gov/citations/20230015804",
+    "https://physics.aps.org/articles/v15/156",
+    "https://www.nasa.gov/science-research/planetary-science/from-impact-to-innovation-a-year-of-science-and-triumph-for-historic-dart-mission/",
+    "https://science.nasa.gov/saturn/facts/",
+    "https://starchild.gsfc.nasa.gov/docs/StarChild/solar%5Fsystem%5Flevel2/saturn.html",
+    "https://science.gsfc.nasa.gov/attic/huygensgcms/Saturn.htm",
+    "https://coolcosmos.ipac.caltech.edu/ask/113-Can-Saturn-really-float-on-water-"
+   ]
+  },
+  {
+   "role": "writer",
+   "model": "anthropic/claude-opus-5.5",
+   "prompt_tokens": 4940,
+   "completion_tokens": 2672,
+   "cost": 0.0732,
+   "finish": "stop",
+   "citations": []
+  },
+  {
+   "role": "reviewer",
+   "model": "anthropic/claude-sonnet-5.5",
+   "prompt_tokens": 4039,
+   "completion_tokens": 2386,
+   "cost": 0.031938,
+   "finish": "stop",
+   "citations": []
+  },
+  {
+   "role": "writer",
+   "model": "anthropic/claude-opus-5.5",
+   "prompt_tokens": 7001,
+   "completion_tokens": 5275,
+   "cost": 0.133504,
+   "finish": "stop",
+   "citations": []
+  },
+  {
+   "role": "reviewer",
+   "model": "anthropic/claude-sonnet-5.5",
+   "prompt_tokens": 4259,
+   "completion_tokens": 2340,
+   "cost": 0.031918,
+   "finish": "stop",
+   "citations": []
+  }
+ ],
+ "cost_usd": 0.39912
+}
