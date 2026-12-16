@@ -1,0 +1,738 @@
+{
+ "model": "elevenlabs/eleven-v4",
+ "voice": "river",
+ "timing_source": "speech",
+ "words": [
+  {
+   "text": "Fusion",
+   "start": 0,
+   "end": 0.4
+  },
+  {
+   "text": "got",
+   "start": 0.48,
+   "end": 0.64
+  },
+  {
+   "text": "more",
+   "start": 0.72,
+   "end": 0.96
+  },
+  {
+   "text": "energy",
+   "start": 1.04,
+   "end": 1.36
+  },
+  {
+   "text": "out",
+   "start": 1.52,
+   "end": 1.76
+  },
+  {
+   "text": "than",
+   "start": 1.84,
+   "end": 1.92
+  },
+  {
+   "text": "the",
+   "start": 1.96,
+   "end": 2
+  },
+  {
+   "text": "laser",
+   "start": 2.08,
+   "end": 2.32
+  },
+  {
+   "text": "light",
+   "start": 2.4,
+   "end": 2.64
+  },
+  {
+   "text": "put",
+   "start": 2.72,
+   "end": 2.8
+  },
+  {
+   "text": "in.",
+   "start": 2.88,
+   "end": 3.36
+  },
+  {
+   "text": "Our",
+   "start": 3.6,
+   "end": 3.68
+  },
+  {
+   "text": "Readiness",
+   "start": 3.76,
+   "end": 4.16
+  },
+  {
+   "text": "Meter",
+   "start": 4.28,
+   "end": 4.4
+  },
+  {
+   "text": "says:",
+   "start": 4.48,
+   "end": 5.08
+  },
+  {
+   "text": "not",
+   "start": 5.28,
+   "end": 5.44
+  },
+  {
+   "text": "yet.",
+   "start": 5.52,
+   "end": 6.16
+  },
+  {
+   "text": "In",
+   "start": 6.48,
+   "end": 6.56
+  },
+  {
+   "text": "2010,",
+   "start": 6.64,
+   "end": 7.44
+  },
+  {
+   "text": "Scientific",
+   "start": 7.6,
+   "end": 8
+  },
+  {
+   "text": "American",
+   "start": 8.08,
+   "end": 8.56
+  },
+  {
+   "text": "wrote:",
+   "start": 8.6,
+   "end": 9.08
+  },
+  {
+   "text": "ignition",
+   "start": 9.28,
+   "end": 9.76
+  },
+  {
+   "text": "is",
+   "start": 9.84,
+   "end": 9.92
+  },
+  {
+   "text": "close",
+   "start": 10.08,
+   "end": 10.4
+  },
+  {
+   "text": "now,",
+   "start": 10.52,
+   "end": 10.88
+  },
+  {
+   "text": "within",
+   "start": 11,
+   "end": 11.12
+  },
+  {
+   "text": "a",
+   "start": 11.2,
+   "end": 11.24
+  },
+  {
+   "text": "year",
+   "start": 11.28,
+   "end": 11.44
+  },
+  {
+   "text": "or",
+   "start": 11.52,
+   "end": 11.6
+  },
+  {
+   "text": "two.",
+   "start": 11.72,
+   "end": 12.12
+  },
+  {
+   "text": "It",
+   "start": 12.4,
+   "end": 12.48
+  },
+  {
+   "text": "took",
+   "start": 12.6,
+   "end": 12.72
+  },
+  {
+   "text": "until",
+   "start": 12.84,
+   "end": 12.96
+  },
+  {
+   "text": "December",
+   "start": 13.04,
+   "end": 13.44
+  },
+  {
+   "text": "5,",
+   "start": 13.6,
+   "end": 13.92
+  },
+  {
+   "text": "2022,",
+   "start": 14,
+   "end": 15.04
+  },
+  {
+   "text": "when",
+   "start": 15.12,
+   "end": 15.28
+  },
+  {
+   "text": "NIF,",
+   "start": 15.36,
+   "end": 16.08
+  },
+  {
+   "text": "the",
+   "start": 16.16,
+   "end": 16.2
+  },
+  {
+   "text": "National",
+   "start": 16.24,
+   "end": 16.56
+  },
+  {
+   "text": "Ignition",
+   "start": 16.64,
+   "end": 17.04
+  },
+  {
+   "text": "Facility,",
+   "start": 17.12,
+   "end": 17.84
+  },
+  {
+   "text": "reached",
+   "start": 17.92,
+   "end": 18.24
+  },
+  {
+   "text": "scientific",
+   "start": 18.32,
+   "end": 18.88
+  },
+  {
+   "text": "breakeven.",
+   "start": 18.96,
+   "end": 19.84
+  },
+  {
+   "text": "The",
+   "start": 20.08,
+   "end": 20.12
+  },
+  {
+   "text": "count:",
+   "start": 20.16,
+   "end": 20.76
+  },
+  {
+   "text": "laser",
+   "start": 20.96,
+   "end": 21.28
+  },
+  {
+   "text": "light",
+   "start": 21.36,
+   "end": 21.52
+  },
+  {
+   "text": "in,",
+   "start": 21.6,
+   "end": 22.16
+  },
+  {
+   "text": "2.05",
+   "start": 22.24,
+   "end": 22.64
+  },
+  {
+   "text": "megajoules.",
+   "start": 22.72,
+   "end": 24.28
+  },
+  {
+   "text": "Fusion",
+   "start": 24.48,
+   "end": 24.8
+  },
+  {
+   "text": "out,",
+   "start": 24.88,
+   "end": 25.52
+  },
+  {
+   "text": "3.15.",
+   "start": 25.6,
+   "end": 27.2
+  },
+  {
+   "text": "A",
+   "start": 27.28,
+   "end": 27.32
+  },
+  {
+   "text": "gain",
+   "start": 27.36,
+   "end": 27.68
+  },
+  {
+   "text": "of",
+   "start": 27.76,
+   "end": 27.8
+  },
+  {
+   "text": "about",
+   "start": 27.84,
+   "end": 28.16
+  },
+  {
+   "text": "1.5.",
+   "start": 28.24,
+   "end": 29.6
+  },
+  {
+   "text": "Now",
+   "start": 29.68,
+   "end": 29.84
+  },
+  {
+   "text": "the",
+   "start": 29.88,
+   "end": 29.92
+  },
+  {
+   "text": "fine",
+   "start": 30,
+   "end": 30.24
+  },
+  {
+   "text": "print.",
+   "start": 30.4,
+   "end": 30.76
+  },
+  {
+   "text": "Count",
+   "start": 30.96,
+   "end": 31.2
+  },
+  {
+   "text": "the",
+   "start": 31.28,
+   "end": 31.36
+  },
+  {
+   "text": "whole",
+   "start": 31.44,
+   "end": 31.6
+  },
+  {
+   "text": "facility,",
+   "start": 31.68,
+   "end": 32.32
+  },
+  {
+   "text": "and",
+   "start": 32.36,
+   "end": 32.4
+  },
+  {
+   "text": "the",
+   "start": 32.48,
+   "end": 32.52
+  },
+  {
+   "text": "experiment",
+   "start": 32.56,
+   "end": 33.12
+  },
+  {
+   "text": "produced",
+   "start": 33.24,
+   "end": 33.6
+  },
+  {
+   "text": "less",
+   "start": 33.68,
+   "end": 33.84
+  },
+  {
+   "text": "than",
+   "start": 33.92,
+   "end": 34.16
+  },
+  {
+   "text": "1%",
+   "start": 34.24,
+   "end": 34.32
+  },
+  {
+   "text": "of",
+   "start": 34.48,
+   "end": 34.96
+  },
+  {
+   "text": "the",
+   "start": 35.04,
+   "end": 35.12
+  },
+  {
+   "text": "energy",
+   "start": 35.32,
+   "end": 35.52
+  },
+  {
+   "text": "used",
+   "start": 35.6,
+   "end": 35.76
+  },
+  {
+   "text": "to",
+   "start": 35.8,
+   "end": 35.84
+  },
+  {
+   "text": "create",
+   "start": 35.92,
+   "end": 36.24
+  },
+  {
+   "text": "it.",
+   "start": 36.32,
+   "end": 36.8
+  },
+  {
+   "text": "Powering",
+   "start": 36.92,
+   "end": 37.2
+  },
+  {
+   "text": "the",
+   "start": 37.24,
+   "end": 37.28
+  },
+  {
+   "text": "laser",
+   "start": 37.36,
+   "end": 37.6
+  },
+  {
+   "text": "amplifiers",
+   "start": 37.68,
+   "end": 38.4
+  },
+  {
+   "text": "took",
+   "start": 38.56,
+   "end": 38.72
+  },
+  {
+   "text": "400",
+   "start": 38.8,
+   "end": 38.88
+  },
+  {
+   "text": "megajoules.",
+   "start": 39.04,
+   "end": 40.48
+  },
+  {
+   "text": "To",
+   "start": 40.52,
+   "end": 40.56
+  },
+  {
+   "text": "be",
+   "start": 40.64,
+   "end": 40.72
+  },
+  {
+   "text": "useful,",
+   "start": 40.8,
+   "end": 41.44
+  },
+  {
+   "text": "fusion",
+   "start": 41.52,
+   "end": 41.84
+  },
+  {
+   "text": "output",
+   "start": 41.92,
+   "end": 42.32
+  },
+  {
+   "text": "must",
+   "start": 42.48,
+   "end": 42.72
+  },
+  {
+   "text": "beat",
+   "start": 42.8,
+   "end": 42.96
+  },
+  {
+   "text": "that",
+   "start": 43.04,
+   "end": 43.2
+  },
+  {
+   "text": "by",
+   "start": 43.28,
+   "end": 43.36
+  },
+  {
+   "text": "at",
+   "start": 43.48,
+   "end": 43.6
+  },
+  {
+   "text": "least",
+   "start": 43.72,
+   "end": 43.84
+  },
+  {
+   "text": "an",
+   "start": 43.92,
+   "end": 44.08
+  },
+  {
+   "text": "order",
+   "start": 44.16,
+   "end": 44.4
+  },
+  {
+   "text": "of",
+   "start": 44.48,
+   "end": 44.56
+  },
+  {
+   "text": "magnitude.",
+   "start": 44.88,
+   "end": 45.68
+  },
+  {
+   "text": "Progress",
+   "start": 45.76,
+   "end": 46.24
+  },
+  {
+   "text": "is",
+   "start": 46.4,
+   "end": 46.48
+  },
+  {
+   "text": "real.",
+   "start": 46.64,
+   "end": 47.36
+  },
+  {
+   "text": "A",
+   "start": 47.44,
+   "end": 47.52
+  },
+  {
+   "text": "February",
+   "start": 47.76,
+   "end": 48
+  },
+  {
+   "text": "2024",
+   "start": 48.08,
+   "end": 48.32
+  },
+  {
+   "text": "experiment",
+   "start": 48.44,
+   "end": 49.44
+  },
+  {
+   "text": "yielded",
+   "start": 49.52,
+   "end": 49.92
+  },
+  {
+   "text": "5.2",
+   "start": 50,
+   "end": 50.08
+  },
+  {
+   "text": "megajoules",
+   "start": 50.24,
+   "end": 51.36
+  },
+  {
+   "text": "from",
+   "start": 51.44,
+   "end": 51.68
+  },
+  {
+   "text": "2.2",
+   "start": 51.72,
+   "end": 52.32
+  },
+  {
+   "text": "of",
+   "start": 52.4,
+   "end": 52.48
+  },
+  {
+   "text": "laser",
+   "start": 52.56,
+   "end": 52.8
+  },
+  {
+   "text": "input.",
+   "start": 52.88,
+   "end": 53.76
+  },
+  {
+   "text": "Our",
+   "start": 53.84,
+   "end": 53.92
+  },
+  {
+   "text": "Readiness",
+   "start": 54,
+   "end": 54.4
+  },
+  {
+   "text": "Meter",
+   "start": 54.52,
+   "end": 54.64
+  },
+  {
+   "text": "reads:",
+   "start": 54.72,
+   "end": 55.32
+  },
+  {
+   "text": "Lab.",
+   "start": 55.52,
+   "end": 56.16
+  },
+  {
+   "text": "It",
+   "start": 56.4,
+   "end": 56.48
+  },
+  {
+   "text": "moves",
+   "start": 56.64,
+   "end": 56.88
+  },
+  {
+   "text": "when",
+   "start": 56.96,
+   "end": 57.04
+  },
+  {
+   "text": "fusion",
+   "start": 57.12,
+   "end": 57.44
+  },
+  {
+   "text": "output",
+   "start": 57.6,
+   "end": 57.92
+  },
+  {
+   "text": "beats",
+   "start": 58.08,
+   "end": 58.32
+  },
+  {
+   "text": "the",
+   "start": 58.4,
+   "end": 58.44
+  },
+  {
+   "text": "energy",
+   "start": 58.48,
+   "end": 58.8
+  },
+  {
+   "text": "powering",
+   "start": 58.88,
+   "end": 59.28
+  },
+  {
+   "text": "the",
+   "start": 59.36,
+   "end": 59.4
+  },
+  {
+   "text": "lasers",
+   "start": 59.44,
+   "end": 59.92
+  },
+  {
+   "text": "by",
+   "start": 60.04,
+   "end": 60.16
+  },
+  {
+   "text": "ten",
+   "start": 60.28,
+   "end": 60.4
+  },
+  {
+   "text": "times",
+   "start": 60.48,
+   "end": 60.8
+  },
+  {
+   "text": "or",
+   "start": 60.84,
+   "end": 60.88
+  },
+  {
+   "text": "more,",
+   "start": 60.96,
+   "end": 61.6
+  },
+  {
+   "text": "not",
+   "start": 61.72,
+   "end": 61.84
+  },
+  {
+   "text": "just",
+   "start": 61.92,
+   "end": 62.08
+  },
+  {
+   "text": "the",
+   "start": 62.16,
+   "end": 62.2
+  },
+  {
+   "text": "laser",
+   "start": 62.24,
+   "end": 62.48
+  },
+  {
+   "text": "light.",
+   "start": 62.56,
+   "end": 63.12
+  }
+ ],
+ "characters": 852
+}

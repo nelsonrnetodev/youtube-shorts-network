@@ -1,0 +1,14 @@
+{
+ "source": "OpenRouter elevenlabs/eleven-v4, stock voice 'river'",
+ "provider": "openrouter",
+ "model": "elevenlabs/eleven-v4",
+ "voice": "river",
+ "timing_source": "speech",
+ "characters": 852,
+ "cache": "data/narration/63b4e617168687f4.raw.mp3",
+ "kind": "ai_voice",
+ "script": "/home/runner/work/youtube-shorts-network/youtube-shorts-network/channels/ch04-futuretech/scripts/auto/2026-12-16-1-fusion-beat-its-laser-input-the-wall-plug-disagrees.md",
+ "duration_s": 64.53,
+ "engine": "OpenMotion native (HyperFrames 0.9.7 + GSAP 3.15.0)",
+ "inputs_sha": "1d6d46e15049cd8cdbf750e85d0842d95b32febe7d6e130a38705d05d434a2cd"
+}

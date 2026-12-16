@@ -1076,3 +1076,62 @@
 - ch08-words: 13 scripts to reach the buffer; next ideas: 'Nice' Used to Mean Foolish; Were Romans Really Paid in Salt?; The Number Hidden in 'Quarantine'
 - ch09-horror: 13 scripts to reach the buffer; next ideas: Missed Call From My Own Number; Floor Zero; The Lighthouse Keeper's Last Log
 - ch10-psychology: 13 scripts to reach the buffer; next ideas: Why People Gave the Wrong Answer on Purpose; The Smoke-Filled Room; The Marshmallow Test, Revisited
+
+---
+
+## Step at 16:49 UTC
+
+# Autopilot run — 2026-12-16
+
+## Intake
+
+- no new script files
+
+## Agents
+
+- no new drafts from the agents
+- Shorts still to write (free slots today + tomorrow, minus those in hand): ch01-space 0, ch02-engineering 0, ch03-business 2, ch04-futuretech 0, ch05-history 1, ch06-food 2, ch07-maps 1, ch08-words 1, ch09-horror 2, ch10-psychology 2
+
+## Produce
+
+- video 27 (ch04-futuretech): rendered renders/ch04-futuretech/2026-12-16-1-fusion-beat-its-laser-input-the-wall-plug-disagrees.mp4 ($0.068)
+- render limit (1) reached; 2 left for tomorrow
+
+## QA
+
+- video 27: passed — waiting for your sign-off
+- video 27: approved automatically — automated (P-26): reviewer agent claude-code (opus) + QA gate
+
+## Schedule
+
+- ch04-futuretech video 27 -> 2026-12-16T23:00:00Z Fusion Beat Its Laser Input. The Wall Plug Disagrees
+
+## Publish
+
+- OK live video 27 ch04-futuretech 2026-12-16T23:00:00Z
+
+## Buffer
+
+- ch01-space: 0/14 banked · published 3, qa_failed 3 · launch 2026-12-16 (0 days)
+- ch02-engineering: 0/14 banked · published 3 · launch 2026-12-16 (0 days)
+- ch03-business: 0/14 banked · published 1 · launch 2026-12-16 (0 days)
+- ch04-futuretech: 0/14 banked · published 1, scripted 2 · launch 2026-12-16 (0 days)
+- ch05-history: 0/14 banked · published 2, qa_failed 1 · launch 2026-12-16 (0 days)
+- ch06-food: 0/14 banked · published 1, qa_failed 1 · launch 2026-12-16 (0 days)
+- ch07-maps: 0/14 banked · published 2, qa_failed 1 · launch 2026-12-16 (0 days)
+- ch08-words: 0/14 banked · published 2, qa_failed 1 · launch 2026-12-16 (0 days)
+- ch09-horror: 0/14 banked · published 2, qa_failed 1 · launch 2026-12-16 (0 days)
+- ch10-psychology: 0/14 banked · published 1, qa_failed 1 · launch 2026-12-16 (0 days)
+
+## Write next
+
+- ch01-space: 11 scripts to reach the buffer; next ideas: If the Sun Were a Basketball; A Day on Venus Is Longer Than Its Year; Why There Are No Stars in Moon Landing Photos
+- ch02-engineering: 14 scripts to reach the buffer; next ideas: How a Pin Tumbler Lock Works; How a Zipper Actually Works; Inside a Mechanical Watch: the Escapement
+- ch03-business: 14 scripts to reach the buffer; next ideas: The $50 Million Netflix Deal Blockbuster Turned Down; How Apple Survived 1997; Why Costco's Hot Dog Is Still $1.50
+- ch04-futuretech: 12 scripts to reach the buffer; next ideas: Bits vs Qubits in 40 Seconds; Why Fusion Is So Hard; Solid-State Batteries: What's Actually Different
+- ch05-history: 13 scripts to reach the buffer; next ideas: The Wrong Turn in Sarajevo; The Great Emu War; The Submarine Officer Who Said No
+- ch06-food: 13 scripts to reach the buffer; next ideas: Why Onions Make You Cry; Why Popcorn Pops; The Maillard Reaction, Explained
+- ch07-maps: 13 scripts to reach the buffer; next ideas: The Town Where the Border Runs Through Houses; Half the World Lives Inside This Circle; Why Most Canadians Live Near the US Border
+- ch08-words: 13 scripts to reach the buffer; next ideas: 'Nice' Used to Mean Foolish; Were Romans Really Paid in Salt?; The Number Hidden in 'Quarantine'
+- ch09-horror: 13 scripts to reach the buffer; next ideas: Missed Call From My Own Number; Floor Zero; The Lighthouse Keeper's Last Log
+- ch10-psychology: 13 scripts to reach the buffer; next ideas: Why People Gave the Wrong Answer on Purpose; The Smoke-Filled Room; The Marshmallow Test, Revisited
