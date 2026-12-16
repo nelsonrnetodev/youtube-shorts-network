@@ -187,5 +187,59 @@
     "narration": "Readiness Meter: threat, Lab. New lock, standard finalized."
    }
   ]
+ },
+ "facts_checked": [
+  {
+   "id": "f1",
+   "claim": "Conventional encryption multiplies two very large prime numbers; reversing that is very hard for a normal computer.",
+   "source_url": "https://www.nist.gov/cybersecurity/what-post-quantum-cryptography",
+   "quote": "While multiplying the prime numbers is easy and fast, it’s far more difficult and time-consuming to reverse the process and figure out which two prime numbers were multiplied together",
+   "verified": true,
+   "why": "quote found on the page"
+  },
+  {
+   "id": "f2",
+   "claim": "A capable quantum computer might solve that puzzle in days or hours instead of billions of years.",
+   "source_url": "https://www.nist.gov/cybersecurity/what-post-quantum-cryptography",
+   "quote": "Instead of billions of years, it’s possible a quantum computer could solve this puzzle in days or even hours, putting everything from state secrets to bank account information at risk.",
+   "verified": true,
+   "why": "quote found on the page"
+  },
+  {
+   "id": "f3",
+   "claim": "Qubits are fragile: tiny disturbances corrupt them before an operation can finish.",
+   "source_url": "https://www.nist.gov/cybersecurity/what-post-quantum-cryptography",
+   "quote": "There is a fundamental problem: Qubits are fragile. The slightest disturbances can corrupt them and create errors before a quantum computer can successfully complete an operation, such as breaking an encryption code.",
+   "verified": true,
+   "why": "quote found on the page"
+  },
+  {
+   "id": "f4",
+   "claim": "No one knows when a code-breaking quantum computer will exist; expert estimates range from a few years to a few decades.",
+   "source_url": "https://www.nist.gov/cybersecurity/what-post-quantum-cryptography",
+   "quote": "No one knows. Researchers need to surmount many technical challenges before this can happen. Experts’ estimates range from a few years to a few decades.",
+   "verified": true,
+   "why": "quote found on the page"
+  },
+  {
+   "id": "f5",
+   "claim": "'Harvest now, decrypt later': adversaries can capture encrypted data today and wait for a future quantum computer.",
+   "source_url": "https://www.nist.gov/cybersecurity/what-post-quantum-cryptography",
+   "quote": "it could still be beneficial to capture encrypted data and hold onto it, in the hopes that a quantum computer will break the encryption down the road.",
+   "verified": true,
+   "why": "quote found on the page"
+  },
+  {
+   "id": "f6",
+   "claim": "NIST's finalized standard FIPS 203 is the primary standard for general encryption, with small keys and fast operation.",
+   "source_url": "https://www.nist.gov/news-events/news/2024/08/nist-releases-first-3-finalized-post-quantum-encryption-standards",
+   "quote": "Federal Information Processing Standard (FIPS) 203 , intended as the primary standard for general encryption. Among its advantages are comparatively small encryption keys that two parties can exchange easily, as well as its speed of operation.",
+   "verified": true,
+   "why": "quote found on the page"
+  }
+ ],
+ "result": {
+  "script": "channels/ch04-futuretech/scripts/auto/2026-12-16-2-quantum-can-t-break-encryption-yet-nist-finalized-the-new-lo.md",
+  "problems": []
  }
 }

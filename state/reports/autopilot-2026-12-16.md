@@ -653,3 +653,72 @@
 - ch08-words: 12 scripts to reach the buffer; next ideas: 'Nice' Used to Mean Foolish; Were Romans Really Paid in Salt?; The Number Hidden in 'Quarantine'
 - ch09-horror: 12 scripts to reach the buffer; next ideas: Missed Call From My Own Number; Floor Zero; The Lighthouse Keeper's Last Log
 - ch10-psychology: 12 scripts to reach the buffer; next ideas: Why People Gave the Wrong Answer on Purpose; The Smoke-Filled Room; The Marshmallow Test, Revisited
+
+---
+
+## Step at 16:25 UTC
+
+# Autopilot run — 2026-12-16
+
+## Intake
+
+- video 24 channels/ch02-engineering/scripts/auto/2026-12-16-1-cut-a-lock-in-half-the-invisible-line-inside-your-door.md: script QA passed
+- video 25 channels/ch02-engineering/scripts/auto/2026-12-16-2-the-one-part-that-stops-an-elevator-if-its-rope-breaks.md: script QA passed
+- video 26 channels/ch02-engineering/scripts/auto/2026-12-16-3-the-hidden-y-inside-every-zipper-and-the-version-that-jammed.md: script QA passed
+- video 27 channels/ch04-futuretech/scripts/auto/2026-12-16-1-fusion-beat-its-laser-input-the-wall-plug-disagrees.md: script QA passed
+- video 28 channels/ch04-futuretech/scripts/auto/2026-12-16-2-quantum-can-t-break-encryption-yet-nist-finalized-the-new-lo.md: script QA passed
+- video 29 channels/ch04-futuretech/scripts/auto/2026-12-16-3-euv-chip-light-loses-96-to-mirrors-it-still-works.md: script QA passed
+
+## Agents
+
+- ch02-engineering 2026-12-16-1.json: script channels/ch02-engineering/scripts/auto/2026-12-16-1-cut-a-lock-in-half-the-invisible-line-inside-your-door.md
+- ch02-engineering 2026-12-16-2.json: script channels/ch02-engineering/scripts/auto/2026-12-16-2-the-one-part-that-stops-an-elevator-if-its-rope-breaks.md
+- ch02-engineering 2026-12-16-3.json: script channels/ch02-engineering/scripts/auto/2026-12-16-3-the-hidden-y-inside-every-zipper-and-the-version-that-jammed.md
+- ch04-futuretech 2026-12-16-1.json: script channels/ch04-futuretech/scripts/auto/2026-12-16-1-fusion-beat-its-laser-input-the-wall-plug-disagrees.md
+- ch04-futuretech 2026-12-16-2.json: script channels/ch04-futuretech/scripts/auto/2026-12-16-2-quantum-can-t-break-encryption-yet-nist-finalized-the-new-lo.md
+- ch04-futuretech 2026-12-16-3.json: script channels/ch04-futuretech/scripts/auto/2026-12-16-3-euv-chip-light-loses-96-to-mirrors-it-still-works.md
+- Shorts still to write (free slots today + tomorrow, minus those in hand): ch01-space 0, ch02-engineering 0, ch03-business 2, ch04-futuretech 0, ch05-history 1, ch06-food 2, ch07-maps 1, ch08-words 1, ch09-horror 2, ch10-psychology 2
+
+## Produce
+
+- video 20 (ch07-maps): rendered renders/ch07-maps/2026-12-16-1r-the-town-where-belgium-hides-inside-the-netherlands.mp4 ($0.000)
+- render limit (1) reached; 9 left for tomorrow
+
+## QA
+
+- video 20: passed — waiting for your sign-off
+- video 20: approved automatically — automated (P-26): reviewer agent claude-code subagent (opus) + QA gate
+
+## Schedule
+
+- ch07-maps video 20 -> 2026-12-17T14:00:00Z The Town Where Belgium Hides Inside the Netherlands
+
+## Publish
+
+- OK live video 20 ch07-maps 2026-12-17T14:00:00Z
+
+## Buffer
+
+- ch01-space: 0/14 banked · published 3, qa_failed 3 · launch 2026-12-16 (0 days)
+- ch02-engineering: 0/14 banked · scripted 3 · launch 2026-12-16 (0 days)
+- ch03-business: 0/14 banked · published 1 · launch 2026-12-16 (0 days)
+- ch04-futuretech: 0/14 banked · scripted 3 · launch 2026-12-16 (0 days)
+- ch05-history: 0/14 banked · published 2, qa_failed 1 · launch 2026-12-16 (0 days)
+- ch06-food: 0/14 banked · published 1, qa_failed 1 · launch 2026-12-16 (0 days)
+- ch07-maps: 0/14 banked · published 2, qa_failed 1 · launch 2026-12-16 (0 days)
+- ch08-words: 0/14 banked · published 1, qa_failed 1, scripted 1 · launch 2026-12-16 (0 days)
+- ch09-horror: 0/14 banked · published 1, qa_failed 1, scripted 1 · launch 2026-12-16 (0 days)
+- ch10-psychology: 0/14 banked · qa_failed 1, scripted 1 · launch 2026-12-16 (0 days)
+
+## Write next
+
+- ch01-space: 11 scripts to reach the buffer; next ideas: If the Sun Were a Basketball; A Day on Venus Is Longer Than Its Year; Why There Are No Stars in Moon Landing Photos
+- ch02-engineering: 11 scripts to reach the buffer; next ideas: How a Pin Tumbler Lock Works; How a Zipper Actually Works; Inside a Mechanical Watch: the Escapement
+- ch03-business: 14 scripts to reach the buffer; next ideas: The $50 Million Netflix Deal Blockbuster Turned Down; How Apple Survived 1997; Why Costco's Hot Dog Is Still $1.50
+- ch04-futuretech: 11 scripts to reach the buffer; next ideas: Bits vs Qubits in 40 Seconds; Why Fusion Is So Hard; Solid-State Batteries: What's Actually Different
+- ch05-history: 13 scripts to reach the buffer; next ideas: The Wrong Turn in Sarajevo; The Great Emu War; The Submarine Officer Who Said No
+- ch06-food: 13 scripts to reach the buffer; next ideas: Why Onions Make You Cry; Why Popcorn Pops; The Maillard Reaction, Explained
+- ch07-maps: 13 scripts to reach the buffer; next ideas: The Town Where the Border Runs Through Houses; Half the World Lives Inside This Circle; Why Most Canadians Live Near the US Border
+- ch08-words: 12 scripts to reach the buffer; next ideas: 'Nice' Used to Mean Foolish; Were Romans Really Paid in Salt?; The Number Hidden in 'Quarantine'
+- ch09-horror: 12 scripts to reach the buffer; next ideas: Missed Call From My Own Number; Floor Zero; The Lighthouse Keeper's Last Log
+- ch10-psychology: 12 scripts to reach the buffer; next ideas: Why People Gave the Wrong Answer on Purpose; The Smoke-Filled Room; The Marshmallow Test, Revisited

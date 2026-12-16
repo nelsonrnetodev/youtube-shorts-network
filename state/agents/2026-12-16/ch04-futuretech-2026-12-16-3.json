@@ -173,5 +173,59 @@
     "narration": "Readiness Meter: Product. Light of 13.5 nanometers, tamed by mirrors."
    }
   ]
+ },
+ "facts_checked": [
+  {
+   "id": "f1",
+   "claim": "EUV lithography uses 13.5 nm extreme ultraviolet light to pattern chips.",
+   "source_url": "https://en.wikipedia.org/wiki/Extreme_ultraviolet_lithography",
+   "quote": "It is a type of photolithography that uses 13.5 nm extreme ultraviolet (EUV) light to create intricate patterns on semiconductor substrates.",
+   "verified": true,
+   "why": "quote found on the page"
+  },
+  {
+   "id": "f2",
+   "claim": "EUV light is absorbed by glass and air, so lenses are replaced by mirrors in a vacuum.",
+   "source_url": "https://en.wikipedia.org/wiki/Extreme_ultraviolet_lithography",
+   "quote": "EUV light is absorbed by glass and air, so instead of using lenses to focus the beams of light as done previously, mirrors in vacuum would be needed.",
+   "verified": true,
+   "why": "quote found on the page"
+  },
+  {
+   "id": "f3",
+   "claim": "The light source fires molten tin droplets about 25 micrometers wide at about 70 m/s through a vacuum chamber.",
+   "source_url": "https://en.wikipedia.org/wiki/Extreme_ultraviolet_lithography",
+   "quote": "The source architecture centers on a droplet generator that ejects ~25 μm diameter molten tin droplets at ~70 m/s through a vacuum chamber.",
+   "verified": true,
+   "why": "quote found on the page"
+  },
+  {
+   "id": "f4",
+   "claim": "The source runs at about 50 kHz with roughly 5-6% conversion efficiency.",
+   "source_url": "https://en.wikipedia.org/wiki/Extreme_ultraviolet_lithography",
+   "quote": "The source operates at a repetition rate of ~50 kHz and conversion efficiency of ~5–6%.",
+   "verified": true,
+   "why": "quote found on the page"
+  },
+  {
+   "id": "f5",
+   "claim": "The mirrors absorb 96% of the EUV light, so the source must be extremely bright.",
+   "source_url": "https://en.wikipedia.org/wiki/Extreme_ultraviolet_lithography",
+   "quote": "Since the mirrors absorb 96% of the EUV light, the ideal EUV source needs to be much brighter than its predecessors.",
+   "verified": true,
+   "why": "quote found on the page"
+  },
+  {
+   "id": "f6",
+   "claim": "ASML's first prototype in 2006 produced one wafer in 23 hours; by 2022 a scanner produced up to 200 wafers per hour.",
+   "source_url": "https://en.wikipedia.org/wiki/Extreme_ultraviolet_lithography",
+   "quote": "Their first prototype in 2006 produced one wafer in 23 hours. As of 2022, a step-and-scan system (scanner) produces up to 200 wafers per hour.",
+   "verified": true,
+   "why": "quote found on the page"
+  }
+ ],
+ "result": {
+  "script": "channels/ch04-futuretech/scripts/auto/2026-12-16-3-euv-chip-light-loses-96-to-mirrors-it-still-works.md",
+  "problems": []
  }
 }

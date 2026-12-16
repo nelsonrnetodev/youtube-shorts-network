@@ -179,5 +179,51 @@
     "narration": "One Y, two jobs. Zip up, zip down, same channel. Next episode: the new problem the zipper created."
    }
   ]
+ },
+ "facts_checked": [
+  {
+   "id": "f1",
+   "claim": "Whitcomb Judson's clasp locker was shown at the 1893 Chicago World's Fair but drew little attention.",
+   "source_url": "https://en.wikipedia.org/wiki/Zipper",
+   "quote": "He exhibited his clasp-locker at the World's Fair in Chicago of 1893 but the invention received minimal public attention.",
+   "verified": true,
+   "why": "quote found on the page"
+  },
+  {
+   "id": "f2",
+   "claim": "Judson's first prototype worked but had mechanical problems that caused jamming.",
+   "source_url": "https://en.wikipedia.org/wiki/Zipper",
+   "quote": "The initial prototype functioned despite having mechanical problems that resulted in jamming occurrences.",
+   "verified": true,
+   "why": "quote found on the page"
+  },
+  {
+   "id": "f3",
+   "claim": "Sundback raised the number of fastening elements from four per inch to ten or eleven.",
+   "source_url": "https://en.wikipedia.org/wiki/Zipper",
+   "quote": "Sundbäck increased the number of fastening elements from four per inch (about one every 6.4 mm) to ten or eleven (around every 2.5 mm)",
+   "verified": true,
+   "why": "quote found on the page"
+  },
+  {
+   "id": "f4",
+   "claim": "Sundback's more durable redesign went on sale in 1913.",
+   "source_url": "https://en.wikipedia.org/wiki/Zipper",
+   "quote": "Sundbäck redesigned the Judson fastener to create a more durable design, and the zipper first went on sale in 1913.",
+   "verified": true,
+   "why": "quote found on the page"
+  },
+  {
+   "id": "f5",
+   "claim": "The slider contains a Y-shaped channel that meshes or separates the teeth depending on its direction.",
+   "source_url": "https://en.wikipedia.org/wiki/Zipper",
+   "quote": "The slider, usually operated by hand, contains a Y-shaped channel that, by moving along the rows of teeth, meshes or separates them, depending on the direction of the slider's movement.",
+   "verified": true,
+   "why": "quote found on the page"
+  }
+ ],
+ "result": {
+  "script": "channels/ch02-engineering/scripts/auto/2026-12-16-3-the-hidden-y-inside-every-zipper-and-the-version-that-jammed.md",
+  "problems": []
  }
 }
