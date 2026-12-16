@@ -378,6 +378,19 @@ def cmd_agents(a):
         print(_json.dumps({"draft": a.target, "ok": not hard, "blocking": hard}, indent=1))
 
 
+def cmd_remove(a):
+    """Delete every uploaded video of the network's channels (owner order). Narration takes are kept."""
+    from core import storage
+    from core.youtube import remove
+    storage.load()
+    con = _con()
+    sync_channels(con)
+    for line in remove.remove_all(con, live=a.live):
+        print(line)
+    if a.live:
+        print("state save:", storage.save())
+
+
 def cmd_state(a):
     from core import storage
     print(storage.save() if a.action == "save" else storage.load())
@@ -447,6 +460,9 @@ def main(argv=None):
     s.add_argument("--local", action="store_true", help="do not load/save state/")
     s.add_argument("--max-renders", type=int, help="render at most this many Shorts in this step (one-at-a-time runs)")
     s.set_defaults(f=cmd_autopilot)
+    s = sub.add_parser("remove-uploads", help="delete every uploaded video of all channels from YouTube (keeps narration)")
+    s.add_argument("--live", action="store_true", help="really delete (default: list what would be deleted)")
+    s.set_defaults(f=cmd_remove)
     s = sub.add_parser("agents", help="daily agents: needs, draft (OpenAI), brief, apply-review, accept, check, finalize")
     s.add_argument("action", choices=["needs", "brief", "check", "finalize", "draft", "accept", "apply-review"])
     s.add_argument("target", nargs="?", help="brief/draft: channel id; check/apply-review: draft json")

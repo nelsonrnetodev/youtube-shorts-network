@@ -60,7 +60,9 @@ def _same(a: Path, b: Path) -> bool:
 
 def _published_takes() -> set[str]:
     """Narration takes whose video is already on YouTube: no rebuild will need them again, so
-    they are not kept in git (20 Shorts a day would add ~20 MB a day otherwise)."""
+    they are not kept in git (20 Shorts a day would add ~20 MB a day otherwise).
+    OWNER ORDER 2026-12-16: keep every narration take, so nothing is pruned."""
+    return set()
     import json
     db = db_path()
     if not Path(db).exists():
