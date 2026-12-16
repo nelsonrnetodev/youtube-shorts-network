@@ -12,7 +12,7 @@ name: daily
 on:
   push:
     branches: [main]
-    paths: ["channels/*/scripts/drafts/**"]
+    paths: ["channels/*/scripts/drafts/**", "channels/*/scripts/auto/**"]   # drafts, or scripts narrated in the session
   schedule:
     - cron: "30 13 * * *"     # 13:30 UTC = 10:30 in Brasília (UTC-3, no daylight saving)
   workflow_dispatch:
