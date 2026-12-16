@@ -38,7 +38,8 @@ from core.agents import roles, sources
 from core.channels.channel_config import ROOT, channel_dirs, load
 
 LOGS = ROOT / "state" / "agents"
-DEFAULT_MODELS = {"researcher": "claude-code subagent", "writer": "claude-code subagent", "reviewer": "claude-code subagent"}
+DEFAULT_MODELS = {"researcher": "claude-code subagent (haiku)", "writer": "claude-code subagent (sonnet)",
+                  "reviewer": "claude-code subagent (opus)"}  # P-29
 MIN_FACTS = 3
 
 

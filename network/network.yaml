@@ -118,9 +118,10 @@ publishing:
 # OpenRouter is used for narration only (owner, 2026-12-16). See docs/production/agents.md.
 agents:
   models:
-    researcher: claude-code subagent   # web search + reading the source pages
-    writer: claude-code subagent
-    reviewer: claude-code subagent     # a separate subagent from the writer: an independent read
+    # P-29: the cheapest model where code checks the output, the best where judgement decides.
+    researcher: claude-code subagent (haiku)   # web search + reading the source pages; quotes re-verified by code
+    writer: claude-code subagent (sonnet)      # also the revision round
+    reviewer: claude-code subagent (opus)      # a separate subagent from the writer: an independent read
   max_topics: 4                    # topics proposed per channel (at least count + 2); only those with 3+ verified facts are written
   signals: true                    # top recent niche Shorts titles (YouTube Data API) as pattern signals, when a key is set
   min_minutes_before_slot: 75      # a slot closer than this is not written for (render + upload time)

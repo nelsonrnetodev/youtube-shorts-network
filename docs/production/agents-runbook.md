@@ -4,13 +4,20 @@ This is what the scheduled Claude Code session does every day at 08:30 America/S
 the owner's Claude plan. **Never call OpenRouter or any other paid model API from this session.**
 OpenRouter is for narration only, and narration runs later in GitHub Actions.
 
-Each channel has three agents, run as separate subagents with the Agent tool:
+Each channel has three agents, run as separate subagents with the Agent tool. Each role has its own
+model (P-29), passed as the Agent tool's `model` parameter. The heavy, checkable work goes to the
+cheaper models; judgement goes to the strongest one:
 
-| Agent | Job | Output |
-|---|---|---|
-| researcher | Finds topics and facts on the web, with verbatim quotes | `topics.json` |
-| writer | Writes the narration and the scene directions | a draft file |
-| reviewer | Scores the draft and decides pass / revise / reject | the draft file, with its review |
+| Agent | Model | Job | Output |
+|---|---|---|---|
+| researcher | `haiku` | Finds topics and facts on the web, with verbatim quotes | `topics.json` |
+| writer (and revision) | `sonnet` | Writes the narration and the scene directions | a draft file |
+| reviewer | `opus` | Scores the draft and decides pass / revise / reject | the draft file, with its review |
+
+The researcher can use the cheapest model because its output is checked by code: every quote is
+fetched again and must be on the page (`sources.verify`), so a weak fact is dropped, not published.
+The reviewer is the last check before publication, so it gets the best model. Never give a role a
+stronger model than this table says: the plan's 5-hour limit is shared by all 30 agents.
 
 The session itself only orchestrates them. It does not research, write or review.
 
@@ -30,7 +37,7 @@ Skip every channel whose number is 0. If all are 0, stop: there is nothing to wr
 
 Here `CH` is the channel id, `N` is its number from step 0 and `W=/tmp/agents/CH`.
 
-**Researcher.** Give a subagent the output of
+**Researcher** (`model: haiku`). Give a subagent the output of
 `python -m core.cli agents brief CH --role researcher --count N`, plus this instruction:
 
 > Use WebSearch to find pages and WebFetch to read them. Copy each quote verbatim from the page you
@@ -39,7 +46,7 @@ Here `CH` is the channel id, `N` is its number from step 0 and `W=/tmp/agents/CH
 
 For ch09 (fiction), there are premises instead of facts.
 
-**Writer.** Use one subagent per channel; it writes all of the channel's drafts. Pick the N best
+**Writer** (`model: sonnet`). Use one subagent per channel; it writes all of the channel's drafts. Pick the N best
 topics: a topic needs at least 4 facts, fiction needs none. Write each topic object to
 `W/topic-k.json` for k = 1..N. Give the subagent the output of
 `python -m core.cli agents brief CH --role writer --topic W/topic-k.json` for each k, plus this
@@ -49,7 +56,7 @@ instruction:
 > "draft": <your JSON>, "review": {}}`. Then run `python -m core.cli agents check W/draft-k.json`
 > and fix every blocking problem except "reviewer did not pass" (no review yet).
 
-**Reviewer.** Use one NEW subagent per channel, never the writer. Give it the output of
+**Reviewer** (`model: opus`). Use one NEW subagent per channel, never the writer. Give it the output of
 `python -m core.cli agents brief CH --role reviewer --draft W/draft-k.json` for each k, plus this
 instruction:
 
@@ -58,9 +65,9 @@ instruction:
 
 **Revision.** One round at most, only for the drafts marked "revise":
 
-1. A writer subagent gets `python -m core.cli agents brief --role writer --draft W/draft-k.json`,
+1. A writer subagent (`model: sonnet`) gets `python -m core.cli agents brief --role writer --draft W/draft-k.json`,
    which carries the reviewer's notes. It rewrites the draft and clears "review".
-2. A new reviewer subagent reviews it again.
+2. A new reviewer subagent (`model: opus`) reviews it again.
 
 If a draft still does not pass, or its verdict is "reject", drop it. An empty slot is better than a
 weak Short.

@@ -14,6 +14,8 @@ No human reviews the Shorts. The owner chose this on 2026-12-16 (P-26).
 
 ## 1. The three agents (Claude Code subagents)
 
+Each role runs on its own model (P-29): researcher on Haiku, writer on Sonnet, reviewer on Opus.
+
 | Agent | Job |
 |---|---|
 | Researcher | Proposes topics that fit the channel's brief and pillars (count + 2, at least 4). Each topic has 4–6 facts, and each fact has its source URL and a verbatim quote copied from the page it read. For fiction (ch09), the researcher proposes original premises instead, never a franchise. |
