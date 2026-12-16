@@ -113,15 +113,15 @@ publishing:
   max_uploads_per_day: 40
   min_lead_minutes: 20         # publishAt must be at least this far in the future
 
-# Daily agents (P-26): one researcher, one writer and one reviewer per channel, through OpenRouter.
+# Daily agents (P-26, P-28): one researcher, one writer and one reviewer per channel, as Claude Code
+# subagents of a scheduled Claude Code session at 08:30 America/Sao_Paulo (owner's Claude plan).
+# OpenRouter is used for narration only (owner, 2026-12-16). See docs/production/agents.md.
 agents:
   models:
-    researcher: anthropic/claude-sonnet-5.5   # web search through OpenRouter's web plugin
-    writer: anthropic/claude-opus-5.5
-    reviewer: anthropic/claude-sonnet-5.5     # a different model from the writer: an independent read
-  budget_per_channel_usd: 1.00     # hard stop per channel per run (estimate: $0.25-0.45)
-  max_topics: 4                    # topics proposed per run; only those with 3+ verified facts are written
-  parallel: 5                      # channels worked on at the same time
-  signals: true                    # top recent niche Shorts titles (YouTube Data API) as pattern signals
+    researcher: claude-code subagent   # web search + reading the source pages
+    writer: claude-code subagent
+    reviewer: claude-code subagent     # a separate subagent from the writer: an independent read
+  max_topics: 4                    # topics proposed per channel (at least count + 2); only those with 3+ verified facts are written
+  signals: true                    # top recent niche Shorts titles (YouTube Data API) as pattern signals, when a key is set
   min_minutes_before_slot: 75      # a slot closer than this is not written for (render + upload time)
   days_ahead: 1                    # write for today's remaining slots and tomorrow's: each day's Shorts are uploaded the day before

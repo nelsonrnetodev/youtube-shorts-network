@@ -1,8 +1,9 @@
-"""The three agents of a channel's daily run (P-26): researcher, writer, reviewer.
+"""The three agents of a channel's daily run (P-26, P-28): researcher, writer, reviewer.
 
-Each is one model call with a fixed brief built from the channel's own config (niche, audience,
-tone, pillars, formats, hooks, guardrails) and the network rules. Answers are JSON. Rules the
-code can check are checked by code (sources.py, validate()); the reviewer judges the rest.
+Each is a Claude Code subagent of the daily agents session, given a fixed brief built from the
+channel's own config (niche, audience, tone, pillars, formats, hooks, guardrails) and the network
+rules (`python -m core.cli agents brief`). Answers are JSON. Rules the code can check are checked
+by code (sources.py, validate()); the reviewer judges the rest.
 """
 from __future__ import annotations
 
@@ -80,7 +81,7 @@ Reply with JSON only:
 Today is {today}. Find {n} strong topics for this channel's Shorts, each built on facts from reliable pages.
 - Prefer primary and official sources (government agencies, space agencies, museums, universities, peer-reviewed
   journals, official company filings) and major reference works. Never social media, video sites, forums or content farms.
-- For each topic give 3 to 6 facts. Each fact: a short claim, the exact URL of the page, and a VERBATIM quote of
+- For each topic give 4 to 6 facts (at least 3 must survive the page check). Each fact: a short claim, the exact URL of the page, and a VERBATIM quote of
   20-300 characters copied from that page that proves the claim (it will be checked against the page text, so copy it
   exactly, including numbers). Numbers in the claim must appear in the quote.
 - Topics must fit the channel's pillars and formats and deliver its value proposition.

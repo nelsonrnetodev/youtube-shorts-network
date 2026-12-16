@@ -1,0 +1,102 @@
+# Agents runbook: the daily Claude Code session (P-28)
+
+This is what the scheduled Claude Code session does every day at 08:30 America/Sao_Paulo. It uses
+the owner's Claude plan. **Never call OpenRouter or any other paid model API from this session.**
+OpenRouter is for narration only, and narration runs later in GitHub Actions.
+
+Each channel has three agents, run as separate subagents with the Agent tool:
+
+| Agent | Job | Output |
+|---|---|---|
+| researcher | Finds topics and facts on the web, with verbatim quotes | `topics.json` |
+| writer | Writes the narration and the scene directions | a draft file |
+| reviewer | Scores the draft and decides pass / revise / reject | the draft file, with its review |
+
+The session itself only orchestrates them. It does not research, write or review.
+
+## 0. Setup
+
+```bash
+cd youtube-shorts-network && git pull -q origin main
+pip install -q -r requirements.txt
+(cd motion && npm ci --no-audit --no-fund)    # the icon list comes from lucide-static
+mkdir -p /tmp/agents
+python -m core.cli agents needs               # JSON: channel -> Shorts to write
+```
+
+Skip every channel whose number is 0. If all are 0, stop: there is nothing to write today.
+
+## 1. Per channel: run up to 5 channels at a time
+
+Here `CH` is the channel id, `N` is its number from step 0 and `W=/tmp/agents/CH`.
+
+**Researcher.** Give a subagent the output of
+`python -m core.cli agents brief CH --role researcher --count N`, plus this instruction:
+
+> Use WebSearch to find pages and WebFetch to read them. Copy each quote verbatim from the page you
+> read: it will be checked word for word against the live page. Prefer official and primary sources.
+> Write only the JSON object to `W/topics.json`.
+
+For ch09 (fiction), there are premises instead of facts.
+
+**Writer.** Pick the N best topics. A topic needs at least 4 facts; fiction needs none. For each
+topic `k`:
+
+1. Write the topic object to `W/topic-k.json`.
+2. Give a subagent the output of `python -m core.cli agents brief CH --role writer --topic W/topic-k.json`,
+   plus this instruction:
+
+   > Write `W/draft-k.json` as `{"channel": "CH", "date": "<today>", "topic": <the topic>,
+   > "draft": <your JSON>, "review": {}}`. Then run `python -m core.cli agents check W/draft-k.json`
+   > and fix every blocking problem except "reviewer did not pass" (no review yet).
+
+**Reviewer.** Use a NEW subagent, never the writer's. Give it the output of
+`python -m core.cli agents brief CH --role reviewer --draft W/draft-k.json`, plus this instruction:
+
+> Put your JSON answer in the "review" field of `W/draft-k.json`. Judge the draft strictly. You are
+> the last check before publication.
+
+**Revision.** One round at most. If the verdict is "revise":
+
+1. A writer subagent gets `python -m core.cli agents brief --role writer --draft W/draft-k.json`
+   (it carries the reviewer's notes) and rewrites the draft.
+2. A new reviewer subagent reviews it again.
+
+If it still does not pass, or the verdict is "reject", drop the draft. An empty slot is better than
+a weak Short.
+
+**Accept.** When `python -m core.cli agents check W/draft-k.json` exits 0, copy the file to
+`channels/CH/scripts/drafts/<today>-<n>.json`. Here `n` is 1, 2, … and must not be in use yet in
+that folder for today.
+
+## 2. Hand-off: one push
+
+```bash
+git add channels/*/scripts/drafts && git commit -m "agents: drafts <today>" && git push origin main
+```
+
+Use one commit and one push at the end. The push starts the `daily` workflow. On the runner, where
+the network is open, the workflow:
+
+1. checks every quote against its page;
+2. drops facts that fail;
+3. runs the checks again;
+4. narrates (OpenRouter), renders, runs QA and uploads.
+
+## 3. Report
+
+End with a short summary:
+
+- the drafts per channel;
+- what was dropped and why;
+- the link to the workflow run (`gh api repos/nelsonrnetodev/youtube-shorts-network/actions/runs?per_page=1`).
+
+## Rules the agents must keep
+
+These are network rules 1–12 (README) and the brief:
+
+- Facts and numbers come only from pages the researcher actually read. A number of 10 or more, or with
+  decimals, must be written in a verified fact. No computed ratios.
+- The video is motion graphics only: there are no photos, footage or images to mention or credit.
+- Work must be original: never copy another creator's video, script, title or story.
+- Everything is in English.

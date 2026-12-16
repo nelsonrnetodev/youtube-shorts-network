@@ -308,10 +308,41 @@ def cmd_autopilot(a):
 
 
 def cmd_agents(a):
+    """The hand-off for the agents' Claude Code session (P-28). No model is called from here."""
+    import json as _json
     from core.agents import run as agents
-    chans = [a.channel] if a.channel else agents.all_channels()
-    for r in agents.run_all({c: a.count for c in chans}, con=_con()):
-        print(f"{r.channel}: {r.scripts} ${r.cost:.3f} dropped={r.dropped} {('ERROR ' + r.error) if r.error else ''}")
+    if a.action == "needs":
+        from core import storage
+        from core.pipeline import autopilot
+        from core.pipeline.schedule import network
+        storage.load()
+        con = _con()
+        sync_channels(con)
+        print(_json.dumps(autopilot.needs(con, network(), datetime.now(timezone.utc)), indent=1))
+    elif a.action == "brief":
+        topic = _json.loads(Path(a.topic).read_text(encoding="utf-8")) if a.topic else None
+        draft = None
+        if a.draft:
+            d = _json.loads(Path(a.draft).read_text(encoding="utf-8"))
+            topic, draft = d.get("topic", topic), d.get("draft", d)
+            if a.role == "writer":   # a revision: the reviewer's notes and the code's findings, plus the previous draft
+                _, problems, _, _ = agents.check(Path(a.draft))
+                rv = d.get("review") or {}
+                notes = [*(rv.get("required_changes") or []), *(rv.get("issues") or []),
+                         *[p for p in problems if not p.startswith("reviewer did not pass")]]
+                draft = {"feedback": notes, "previous": d.get("draft")}
+        print(agents.brief(a.target or (d.get("channel") if a.draft else None), a.role, count=a.count, topic=topic,
+                           draft=draft, con=_con()))
+    elif a.action == "check":
+        d, problems, _, _ = agents.check(Path(a.target), verify=a.verify)
+        hard = agents.blocking(problems)
+        print(_json.dumps({"draft": a.target, "ok": not hard, "blocking": hard,
+                           "notes": [p for p in problems if p not in hard]}, indent=1))
+        if hard:
+            raise SystemExit(1)
+    elif a.action == "finalize":
+        for r in agents.finalize_all():
+            print(f"{r.channel} {r.draft}: {r.script or 'REJECTED ' + '; '.join(agents.blocking(r.problems))}")
 
 
 def cmd_state(a):
@@ -382,8 +413,15 @@ def main(argv=None):
     s.add_argument("--scheduled", action="store_true", help="started by the schedule (respects production.scheduled_runs_from)")
     s.add_argument("--local", action="store_true", help="do not load/save state/")
     s.set_defaults(f=cmd_autopilot)
-    s = sub.add_parser("agents", help="run the research/write/review agents only")
-    s.add_argument("--channel"); s.add_argument("--count", type=int, default=1); s.set_defaults(f=cmd_agents)
+    s = sub.add_parser("agents", help="hand-off for the agents' Claude Code session: needs, brief, check, finalize")
+    s.add_argument("action", choices=["needs", "brief", "check", "finalize"])
+    s.add_argument("target", nargs="?", help="brief: channel id; check: draft json")
+    s.add_argument("--role", choices=["researcher", "writer", "reviewer"])
+    s.add_argument("--count", type=int, default=1, help="brief researcher: Shorts to find topics for")
+    s.add_argument("--topic", help="brief writer: a json file with one topic")
+    s.add_argument("--draft", help="brief writer/reviewer: a draft json file")
+    s.add_argument("--verify", action="store_true", help="check: fetch every source (needs open network)")
+    s.set_defaults(f=cmd_agents)
     s = sub.add_parser("daily", help="the daily production run (intake, narrate+render, QA, schedule, publish, report)")
     s.add_argument("--plan", action="store_true", help="report what would happen; change nothing, spend nothing")
     s.add_argument("--no-publish", action="store_true")

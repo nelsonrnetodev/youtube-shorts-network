@@ -1,14 +1,15 @@
 """The network's unattended day (P-26, P-27): agents write, the engine renders, the gate checks,
-the official API schedules. One command, run once a day at 08:30 America/Sao_Paulo.
+the official API schedules. Run by the daily workflow when the agents push their drafts.
 
     python -m core.cli autopilot              # plan only: nothing is spent, nothing is sent
     python -m core.cli autopilot --live       # what the daily workflow runs
 
 Order:
- 1. catch up   sync, rebuild missing renders, intake, produce, QA, automatic approval
- 2. needs      free publish slots today and tomorrow per channel minus the Shorts already in hand
- 3. agents     researcher -> writer -> reviewer per channel, in parallel (core/agents/run.py)
- 4. produce    the new scripts are narrated, rendered, gated and approved automatically
+ 1. drafts     the agents' drafts (Claude Code session, 08:30) are verified against their sources
+                and become scripts (core/agents/run.py: finalize)
+ 2. catch up   sync, rebuild missing renders, intake, narrate (OpenRouter: narration only),
+                render, QA, automatic approval
+ 3. needs      reported: free slots today and tomorrow minus Shorts in hand (what the agents write)
  5. schedule   approved Shorts take the next free 11:00 / 20:00 slots (private + publishAt)
  6. publish    uploads through the YouTube Data API (only with --live and production.live_publish)
  7. report     state/reports/autopilot-YYYY-MM-DD.md
@@ -49,8 +50,24 @@ def needs(con: sqlite3.Connection, net: dict, now: datetime) -> dict[str, int]:
                 if s.iso not in taken and s.at_utc >= now + lead + work]
         in_hand = con.execute(f"SELECT COUNT(*) FROM videos WHERE channel_id=? AND status IN ({','.join('?' * len(SUPPLY))})",
                               (ch["id"], *SUPPLY)).fetchone()[0]
+        in_hand += len(list((ROOT / "channels" / ch["id"] / "scripts" / "drafts").glob("*.json")))   # written, not yet verified
         out[ch["id"]] = max(0, len(free) - in_hand)
     return out
+
+
+def _drafts(rep, *, dry: bool, fetch=None, today: str | None = None) -> None:
+    """Drafts pushed by the agents' Claude Code session become scripts once their facts are verified."""
+    from core.agents import run as agents
+    pending = agents.pending_drafts()
+    if not pending:
+        rep.add("Agents", "no new drafts from the agents")
+        return
+    if dry:
+        rep.add("Agents", f"plan only: {len(pending)} draft(s) waiting to be verified")
+        return
+    for r in agents.finalize_all(fetch=fetch, today=today):
+        hard = agents.blocking(r.problems)
+        rep.add("Agents", f"{r.channel} {r.draft}: " + (f"script {r.script}" if r.script else "REJECTED: " + "; ".join(hard)[:300]))
 
 
 def _catch_up(con, rep, cfg, *, dry: bool) -> None:
@@ -63,8 +80,7 @@ def _catch_up(con, rep, cfg, *, dry: bool) -> None:
 
 
 def run(con: sqlite3.Connection, *, live: bool = False, now: datetime | None = None, net: dict | None = None,
-        transport=None, fetch=None, scheduled: bool = False) -> daily.Report:
-    from core.agents import run as agents
+        fetch=None, scheduled: bool = False) -> daily.Report:
     net = net or network()
     cfg = daily.settings(net)
     now = now or datetime.now(timezone.utc)
@@ -81,28 +97,12 @@ def run(con: sqlite3.Connection, *, live: bool = False, now: datetime | None = N
         mem.row_factory = sqlite3.Row
         con = mem
     sync_channels(con)
+    _drafts(rep, dry=dry, fetch=fetch, today=today.isoformat())
     _catch_up(con, rep, cfg, dry=dry)
 
     want = needs(con, net, now)
-    rep.add("Agents", "Shorts to write (free slots today + tomorrow, minus those in hand): " + ", ".join(f"{k} {v}" for k, v in want.items()))
-    if dry:
-        rep.add("Agents", "plan only: agents not called (no spend)")
-    elif any(want.values()):
-        balance = daily.balance_usd()
-        floor = cfg["min_balance_usd"] + (net.get("agents") or {}).get("budget_per_channel_usd", 1.0) * sum(1 for v in want.values() if v)
-        if balance is None or balance < floor:
-            rep.add("Agents", f"not run: OpenRouter balance {balance if balance is None else round(balance, 2)} "
-                              f"is below what today's run may need (${floor:.2f})")
-        else:
-            results = agents.run_all({k: v for k, v in want.items() if v}, con=con, today=today.isoformat(),
-                                     transport=transport, fetch=fetch)
-            for r in results:
-                rep.add("Agents", f"{r.channel}: {len(r.scripts)} script(s) ${r.cost:.3f}"
-                                  + (f" · dropped: {'; '.join(r.dropped)}" if r.dropped else "")
-                                  + (f" · ERROR {r.error}" if r.error else ""))
-            log(con, "agents_run", json.dumps({r.channel: {"scripts": len(r.scripts), "cost": r.cost} for r in results}))
-            _catch_up(con, rep, cfg, dry=dry)
-
+    rep.add("Agents", "Shorts still to write (free slots today + tomorrow, minus those in hand): "
+            + ", ".join(f"{k} {v}" for k, v in want.items()))
     daily.schedule_all(con, rep, {**cfg, "schedule_horizon_days": cfg.get("schedule_days_ahead", 3)}, today, apply=not dry)
     daily.publish_step(con, rep, cfg, dry=dry)
     daily.buffer_report(con, rep, net, today)

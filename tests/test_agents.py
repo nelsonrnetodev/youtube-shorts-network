@@ -4,7 +4,6 @@ from datetime import datetime, timezone
 import pytest
 
 from core.agents import roles, run as agents, sources
-from core.agents.llm import Ledger, LLMError, ask, extract_json
 from core.channels.channel_config import ROOT, load
 from core.db import connect, sync_channels
 from core.pipeline import autopilot, qa
@@ -54,20 +53,6 @@ def draft(**over):
 REVIEW_PASS = {"verdict": "pass", "scores": {k: 9 for k in roles.PASS_MIN}, "issues": [], "required_changes": []}
 
 
-def fake_transport(script):
-    """script: list of JSON replies in call order."""
-    replies = list(script)
-    calls = []
-
-    def send(body):
-        calls.append(body)
-        reply = replies.pop(0)
-        return {"model": body["model"], "choices": [{"message": {"content": json.dumps(reply)}}],
-                "usage": {"prompt_tokens": 100, "completion_tokens": 50, "cost": 0.01}}
-    send.calls = calls
-    return send
-
-
 def test_verify_keeps_only_facts_found_on_the_page():
     out = {f["id"]: f for f in sources.verify(FACTS, fetch=lambda url: PAGE)}
     assert out["f1"]["verified"] and out["f2"]["verified"] and out["f3"]["verified"]
@@ -75,21 +60,6 @@ def test_verify_keeps_only_facts_found_on_the_page():
     assert not out["f5"]["verified"] and "not found" in out["f5"]["why"]
     blocked = sources.verify([{**FACTS[0], "source_url": "https://www.youtube.com/watch?v=x"}], fetch=lambda u: PAGE)
     assert not blocked[0]["verified"]
-
-
-def test_extract_json_tolerates_prose_and_fences():
-    assert extract_json('Sure!\n```json\n{"a": {"b": "}"}}\n```') == {"a": {"b": "}"}}
-    with pytest.raises(LLMError):
-        extract_json("no json here")
-
-
-def test_ledger_stops_at_budget():
-    led = Ledger(0.015)
-    send = fake_transport([{"x": 1}, {"x": 2}, {"x": 3}])
-    ask("m", "s", "u", ledger=led, role="r", transport=send)
-    ask("m", "s", "u", ledger=led, role="r", transport=send)
-    with pytest.raises(LLMError):
-        ask("m", "s", "u", ledger=led, role="r", transport=send)
 
 
 @pytest.mark.skipif(not roles.icon_choices(), reason="Lucide icons missing (cd motion && npm ci)")
@@ -106,38 +76,54 @@ def test_validate_flags_unverified_numbers_and_fixes_icons():
     assert problems == [], problems
 
 
-def test_run_channel_writes_a_script_that_passes_script_qa(tmp_path):
-    send = fake_transport([
-        {"topics": [{"working_title": "True size of Greenland", "pillar": "True Size", "format": "F1", "hook": "H1",
-                     "angle": "...", "facts": FACTS}]},
-        draft(),                                        # writer
-        {"verdict": "revise", "scores": {k: 6 for k in roles.PASS_MIN}, "issues": ["hook weak"], "required_changes": ["stronger hook"]},
-        draft(),                                        # writer, second attempt
-        REVIEW_PASS,
-    ])
-    res = agents.run_channel("ch07-maps", 1, recent=[], today="2026-12-16", transport=send, fetch=lambda u: PAGE,
-                             out_dir=tmp_path / "auto", log_dir=tmp_path / "logs")
-    assert res.error == "" and len(res.scripts) == 1, res
-    files = list((tmp_path / "auto").glob("*.md"))
-    assert len(files) == 1, (res, files)
-    s = parse(files[0])
+def _draft_file(tmp_path, *, facts=FACTS, review=REVIEW_PASS, d=None, name="2026-12-16-1.json"):
+    f = tmp_path / "drafts" / name
+    f.parent.mkdir(parents=True, exist_ok=True)
+    f.write_text(json.dumps({"channel": "ch07-maps", "date": "2026-12-16",
+                             "topic": {"working_title": "True size of Greenland", "format": "F1", "hook": "H1", "facts": facts},
+                             "draft": d or draft(), "review": review, "revisions": 1}), encoding="utf-8")
+    return f
+
+
+def test_finalize_verifies_sources_and_writes_a_script_that_passes_script_qa(tmp_path):
+    f = _draft_file(tmp_path)
+    res = agents.finalize(f, fetch=lambda u: PAGE, today="2026-12-16", out_dir=tmp_path / "auto", log_dir=tmp_path / "logs")
+    assert res.script and not agents.blocking(res.problems), res
+    assert not f.exists()                                            # consumed; the record is in the log
+    s = parse(next((tmp_path / "auto").glob("*.md")))
     assert s.meta["auto"] is True and s.meta["design"] == "explainer" and s.meta["sources"] == ["https://example.org/a"]
     assert s.meta["agents"]["review"]["verdict"] == "pass"
+    assert s.meta["agents"]["models"]["writer"] == "claude-code subagent"
+    assert [x["claim"] for x in s.meta["agents"]["facts"]] == [FACTS[0]["claim"], FACTS[1]["claim"], FACTS[2]["claim"]]
     cfg = load(ROOT / "channels" / "ch07-maps")
     checks = qa.check_script(s, cfg, recent_scripts=[])
     assert all(c.ok for c in checks if c.blocking and c.id in {"1", "2", "4", "5", "6", "7", "8", "S2", "S3", "S4", "S5", "S6"}), \
         [(c.id, c.detail) for c in checks if not c.ok]
-    log = json.loads((tmp_path / "logs" / "2026-12-16" / "ch07-maps.json").read_text())
-    assert log["cost_usd"] == pytest.approx(0.05) and len(log["drafts"]) == 2
-    # the researcher used web search; writer and reviewer did not
-    assert "tools" in send.calls[0] and all("tools" not in c for c in send.calls[1:])
+    log = json.loads((tmp_path / "logs" / "2026-12-16" / "ch07-maps-2026-12-16-1.json").read_text())
+    assert log["result"]["script"] and len(log["facts_checked"]) == 5
 
 
-def test_run_channel_drops_unverifiable_topics(tmp_path):
-    send = fake_transport([{"topics": [{"working_title": "x", "format": "F1", "hook": "H1", "facts": FACTS[3:]}]}])
-    res = agents.run_channel("ch07-maps", 1, recent=[], today="2026-12-16", transport=send, fetch=lambda u: PAGE,
-                             out_dir=tmp_path / "auto", log_dir=tmp_path / "logs")
-    assert res.scripts == [] and "verified facts" in res.dropped[0] and len(send.calls) == 1
+def test_finalize_rejects_unverifiable_facts_and_failed_reviews(tmp_path):
+    a = agents.finalize(_draft_file(tmp_path, facts=FACTS[3:], d=draft(fact_ids=["f4", "f5"])), fetch=lambda u: PAGE,
+                        out_dir=tmp_path / "auto", log_dir=tmp_path / "logs")
+    assert not a.script and any("no verified fact" in p for p in agents.blocking(a.problems))
+    weak = {"verdict": "pass", "scores": {**REVIEW_PASS["scores"], "accuracy": 7}}
+    b = agents.finalize(_draft_file(tmp_path, review=weak, name="2026-12-16-2.json"), fetch=lambda u: PAGE,
+                        out_dir=tmp_path / "auto", log_dir=tmp_path / "logs")
+    assert not b.script and any("reviewer did not pass" in p for p in b.problems)
+    assert not list((tmp_path / "auto").glob("*.md"))
+
+
+def test_brief_gives_each_role_its_instructions(tmp_path):
+    r = agents.brief("ch07-maps", "researcher", count=3, today="2026-12-16")
+    assert "# ROLE" in r and "VERBATIM quote" in r and "5 strong topics" in r
+    topic = {"format": "F1", "hook": "H1", "facts": FACTS[:3]}
+    w = agents.brief("ch07-maps", "writer", topic=topic)
+    assert "motion graphics" in w and "Reply with JSON only" in w
+    v = agents.brief("ch07-maps", "reviewer", topic=topic, draft=draft())
+    assert '"verdict": "pass|revise|reject"' in v
+    h = agents.brief("ch09-horror", "researcher", count=2)
+    assert "ORIGINAL one-minute horror stories" in h
 
 
 def test_needs_counts_free_slots_minus_videos_in_hand(tmp_path):
@@ -154,12 +140,20 @@ def test_needs_counts_free_slots_minus_videos_in_hand(tmp_path):
     assert set(autopilot.needs(con, same_day, at_1000).values()) == {1}
 
 
-def test_autopilot_plan_only_spends_nothing(tmp_path, monkeypatch):
+def test_autopilot_plan_only_finalizes_nothing(tmp_path, monkeypatch):
     con = connect(tmp_path / "p.db")
     called = []
-    monkeypatch.setattr(agents, "run_all", lambda *a, **k: called.append(1) or [])
+    monkeypatch.setattr(agents, "pending_drafts", lambda: [tmp_path / "x.json"])
+    monkeypatch.setattr(agents, "finalize_all", lambda **k: called.append(1) or [])
     rep = autopilot.run(con, live=False, now=datetime(2026, 12, 17, 11, 30, tzinfo=timezone.utc))
-    assert called == [] and any("plan only" in x for x in rep.lines["Agents"])
+    assert called == [] and any("plan only: 1 draft" in x for x in rep.lines["Agents"])
+
+
+def test_no_openrouter_model_calls_left_in_the_agents():
+    """Owner (2026-12-16): OpenRouter is for narration only. The agents run in Claude Code."""
+    for f in (ROOT / "core" / "agents").glob("*.py"):
+        text = f.read_text(encoding="utf-8")
+        assert "openrouter.ai" not in text and "chat/completions" not in text, f.name
 
 
 def test_scheduled_run_waits_for_the_start_date(tmp_path):

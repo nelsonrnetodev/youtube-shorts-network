@@ -1,19 +1,24 @@
 name: daily
-# The network's unattended day (P-26, P-27): at 08:30 America/Sao_Paulo the agents of every
-# channel research, write and review the Shorts for the next free slots (today's that are still far
-# enough ahead, and tomorrow's); the engine renders them, the QA gate checks them, and approved Shorts
-# go up to YouTube as private + publishAt for their 11:00 and 20:00 slots. Each day's Shorts are
-# uploaded the day before, so a slow or failed run never empties a slot.
+# The network's unattended day (P-26, P-27, P-28).
+# 08:30 America/Sao_Paulo: a scheduled Claude Code session runs the three agents of every channel
+# (researcher, writer, reviewer) and pushes one draft per Short to channels/*/scripts/drafts/.
+# That push starts this workflow. It verifies every fact against its source page, turns passing
+# drafts into scripts, narrates them (OpenRouter: narration only), renders, runs the QA gate and
+# uploads approved Shorts as private + publishAt for their 11:00 and 20:00 slots, one day ahead.
+# The 10:30 schedule is the fallback if the push did not start a run.
 #
-# Scheduled runs respect production.scheduled_runs_from (network/network.yaml): on 2026-12-16 the
-# owner starts the first run by hand. A manual run is a plan (no spend, no upload) unless mode=live.
+# Scheduled runs respect production.scheduled_runs_from (network/network.yaml). A manual run is a
+# plan (no spend, no upload) unless mode=live.
 on:
+  push:
+    branches: [main]
+    paths: ["channels/*/scripts/drafts/**"]
   schedule:
-    - cron: "30 11 * * *"     # 11:30 UTC = 08:30 in Brasília (UTC-3, no daylight saving)
+    - cron: "30 13 * * *"     # 13:30 UTC = 10:30 in Brasília (UTC-3, no daylight saving)
   workflow_dispatch:
     inputs:
       mode:
-        description: "plan = report only, spends nothing; live = agents, narration, render and upload; smoke = one silent preview render (free)"
+        description: "plan = report only, spends nothing; live = verify drafts, narrate, render and upload; smoke = one silent preview render (free)"
         type: choice
         options: [plan, live, smoke]
         default: plan
@@ -44,6 +49,8 @@ jobs:
       YT_CH10_PSYCHOLOGY_REFRESH_TOKEN: ${{ secrets.YT_CH10_PSYCHOLOGY_REFRESH_TOKEN }}
     steps:
       - uses: actions/checkout@v4
+        with:
+          ref: main     # always the latest state, even for a run queued behind another one
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
@@ -71,9 +78,10 @@ jobs:
         id: mode
         run: |
           if [ "${{ github.event_name }}" = "schedule" ]; then echo "args=--live --scheduled" >> "$GITHUB_OUTPUT";
+          elif [ "${{ github.event_name }}" = "push" ]; then echo "args=--live" >> "$GITHUB_OUTPUT";
           elif [ "${{ inputs.mode }}" = "live" ]; then echo "args=--live" >> "$GITHUB_OUTPUT";
           else echo "args=" >> "$GITHUB_OUTPUT"; fi
-          [ -n "$OPENROUTER_API_KEY" ] || echo "::warning::secret OPENROUTER_API_KEY is not set: agents and narration will not run"
+          [ -n "$OPENROUTER_API_KEY" ] || echo "::warning::secret OPENROUTER_API_KEY is not set: narration will not run"
       - name: Smoke render (silent preview, no spend)
         if: inputs.mode == 'smoke'
         run: python -m core.cli produce channels/ch09-horror/scripts/marrow-lake-01-rule-one.md --preview
@@ -87,7 +95,7 @@ jobs:
       - name: Autopilot
         if: inputs.mode != 'smoke'
         run: python -m core.cli autopilot ${{ steps.mode.outputs.args }}
-      - name: Save state (database, scripts, narration takes, reports, agent logs)
+      - name: Save state (database, scripts, consumed drafts, narration takes, reports, agent logs)
         if: always() && steps.mode.outputs.args != ''
         run: |
           git config user.name "github-actions[bot]"
