@@ -1,5 +1,5 @@
 channel: ch01-space
-status: approved 2026-12-15 (P-16); handles not yet claimed in Studio
+status: approved 2026-12-15 (P-16); channel created and handle claimed 2026-12-16
 name: Astroruler
 tagline: The universe, in sizes you can feel.
 rationale: 'A ruler for the cosmos in one coined word: the name is the format (scale comparisons) and matches the
@@ -26,3 +26,8 @@ about_description: |
 
   New Shorts every week.
 channel_keywords: [Astroruler, space, astronomy, space facts, universe, planets, solar system, NASA missions, space exploration, cosmic scale, science explained]
+youtube:
+  channel_id: UCyG4MhopR7c4IIvgC3z096Q
+  handle: '@astroruler'
+  created: '2026-12-16'
+  verified: '2026-12-16 via channels.list forHandle (title, description, keywords and banner present)'

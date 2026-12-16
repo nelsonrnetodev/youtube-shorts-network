@@ -1,7 +1,7 @@
 id: ch06-food
 codename: food
 working_name: "Flavor Molecule"   # approved 2026-12-15 (P-16), see brand/brand.yaml
-handle: null
+handle: "@flavormolecule"           # claimed 2026-12-16; channel id in brand/brand.yaml
 status: strategy-approved
 wave: 2
 role: hybrid

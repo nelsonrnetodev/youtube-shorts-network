@@ -1,5 +1,5 @@
 channel: ch03-business
-status: approved 2026-12-15 (P-16); handles not yet claimed in Studio
+status: approved 2026-12-15 (P-16); channel created and handle claimed 2026-12-16
 name: Fork Ledger
 tagline: One decision. What it cost. What it earned.
 rationale: The fork in the road (the decision, drawn in the symbol) and the ledger (what it cost and earned). Replaces
@@ -26,3 +26,8 @@ about_description: |
 
   New Shorts every week.
 channel_keywords: [Fork Ledger, business, business history, business story, company history, business decisions, entrepreneurship, success story, brand history, case study]
+youtube:
+  channel_id: UCo_hJ7gxHFvc130s1y8VETQ
+  handle: '@forkledger'
+  created: '2026-12-16'
+  verified: '2026-12-16 via channels.list forHandle (title, description, keywords and banner present)'

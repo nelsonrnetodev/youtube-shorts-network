@@ -1,5 +1,5 @@
 channel: ch06-food
-status: approved 2026-12-15 (P-16); handles not yet claimed in Studio
+status: approved 2026-12-15 (P-16); channel created and handle claimed 2026-12-16
 name: Flavor Molecule
 tagline: Why food does what it does.
 rationale: Food science in two friendly words, and the molecule mascot is the symbol. Replaces 'Molecule Kitchen'
@@ -26,3 +26,8 @@ about_description: |
 
   New Shorts every week.
 channel_keywords: [Flavor Molecule, food science, food chemistry, science facts, cooking science, kitchen science, why food works, flavor, food facts]
+youtube:
+  channel_id: UCf5Y1uyg4R7r_HJYcJcFDWQ
+  handle: '@flavormolecule'
+  created: '2026-12-16'
+  verified: '2026-12-16 via channels.list forHandle (title, description, keywords and banner present)'

@@ -1,0 +1,31 @@
+name: auth-check
+# Proves that every YouTube refresh token in the repository secrets belongs to the right
+# channel (channels.list mine=true, 1 quota unit each). Prints channel ids only, never a secret.
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -r requirements.txt
+      - name: Check the 10 tokens
+        env:
+          YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
+          YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
+          YT_CH01_SPACE_REFRESH_TOKEN: ${{ secrets.YT_CH01_SPACE_REFRESH_TOKEN }}
+          YT_CH02_ENGINEERING_REFRESH_TOKEN: ${{ secrets.YT_CH02_ENGINEERING_REFRESH_TOKEN }}
+          YT_CH03_BUSINESS_REFRESH_TOKEN: ${{ secrets.YT_CH03_BUSINESS_REFRESH_TOKEN }}
+          YT_CH04_FUTURETECH_REFRESH_TOKEN: ${{ secrets.YT_CH04_FUTURETECH_REFRESH_TOKEN }}
+          YT_CH05_HISTORY_REFRESH_TOKEN: ${{ secrets.YT_CH05_HISTORY_REFRESH_TOKEN }}
+          YT_CH06_FOOD_REFRESH_TOKEN: ${{ secrets.YT_CH06_FOOD_REFRESH_TOKEN }}
+          YT_CH07_MAPS_REFRESH_TOKEN: ${{ secrets.YT_CH07_MAPS_REFRESH_TOKEN }}
+          YT_CH08_WORDS_REFRESH_TOKEN: ${{ secrets.YT_CH08_WORDS_REFRESH_TOKEN }}
+          YT_CH09_HORROR_REFRESH_TOKEN: ${{ secrets.YT_CH09_HORROR_REFRESH_TOKEN }}
+          YT_CH10_PSYCHOLOGY_REFRESH_TOKEN: ${{ secrets.YT_CH10_PSYCHOLOGY_REFRESH_TOKEN }}
+        run: python -m core.cli auth-check

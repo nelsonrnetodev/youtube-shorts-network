@@ -1,7 +1,7 @@
 id: ch03-business
 codename: business
 working_name: "Fork Ledger"   # approved 2026-12-15 (P-16), see brand/brand.yaml
-handle: null
+handle: "@forkledger"           # claimed 2026-12-16; channel id in brand/brand.yaml
 status: strategy-approved
 wave: 1
 role: revenue

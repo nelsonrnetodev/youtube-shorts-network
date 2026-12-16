@@ -1,5 +1,5 @@
 channel: ch09-horror
-status: approved 2026-12-15 (P-16); handles not yet claimed in Studio
+status: approved 2026-12-15 (P-16); channel created and handle claimed 2026-12-16
 name: After Three Twelve
 tagline: Original horror, recovered after midnight.
 rationale: 'Keeps the in-world anchor (3:12 a.m.) and its symbol: every story happens after 3:12. Replaces ''The
@@ -26,3 +26,8 @@ about_description: |
 
   New chapters every week. Watch in order.
 channel_keywords: [After Three Twelve, horror stories, scary stories, horror, original horror, horror fiction, horror series, creepy stories, short horror story, analog horror]
+youtube:
+  channel_id: UCBaiVG-G_0UGicjfq0OJJOA
+  handle: '@afterthreetwelve'
+  created: '2026-12-16'
+  verified: '2026-12-16 via channels.list forHandle (title, description, keywords and banner present)'

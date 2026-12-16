@@ -174,6 +174,21 @@ def cmd_auth(a):
         print(f"Store this as the secret {name} (do not commit it):\n{token}")
 
 
+def cmd_auth_check(a):
+    import yaml
+    from core.youtube import auth
+    bad = 0
+    for d in sorted((ROOT / "channels").glob("ch*")):
+        if a.channel and d.name != a.channel:
+            continue
+        brand = yaml.safe_load((d / "brand" / "brand.yaml").read_text(encoding="utf-8"))
+        expected = (brand.get("youtube") or {}).get("channel_id")
+        status, detail = auth.check(d.name, expected)
+        bad += status != "ok"
+        print(f"{d.name:18} {brand.get('name', ''):20} {status.upper():9} {detail}")
+    sys.exit(1 if bad else 0)
+
+
 def cmd_metrics(a):
     from core.analytics.ingest import ingest_channel
     from core.youtube import auth
@@ -318,6 +333,8 @@ def main(argv=None):
     s.add_argument("--horizon", type=int, default=48, help="upload videos due within N hours"); s.add_argument("--show", action="store_true")
     s.set_defaults(f=cmd_publish)
     s = sub.add_parser("auth"); s.add_argument("channel"); s.add_argument("--write-to"); s.set_defaults(f=cmd_auth)
+    s = sub.add_parser("auth-check", help="prove each refresh token belongs to its channel")
+    s.add_argument("--channel"); s.set_defaults(f=cmd_auth_check)
     s = sub.add_parser("metrics"); s.add_argument("--channel"); s.add_argument("--days", type=int, default=7)
     s.add_argument("--revenue", action="store_true"); s.set_defaults(f=cmd_metrics)
     s = sub.add_parser("import-studio"); s.add_argument("csv"); s.add_argument("--channel", required=True)

@@ -1,7 +1,7 @@
 id: ch01-space
 codename: space
 working_name: "Astroruler"   # approved 2026-12-15 (P-16), see brand/brand.yaml            # defined in Phase 3 (branding)
-handle: null                  # defined in Phase 3
+handle: "@astroruler"           # claimed 2026-12-16; channel id in brand/brand.yaml
 status: strategy-approved
 wave: 2
 role: revenue+reach

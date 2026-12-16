@@ -1,5 +1,5 @@
 channel: ch10-psychology
-status: approved 2026-12-15 (P-16); handles not yet claimed in Studio
+status: approved 2026-12-15 (P-16); channel created and handle claimed 2026-12-16
 name: Buggy Brain Lab
 tagline: One real experiment — and what it says about you.
 rationale: A 'brain bug' is the playful name for a cognitive bias; 'lab' signals real studies. Keeps the brain-with-antennae
@@ -26,3 +26,8 @@ about_description: |
 
   New Shorts every week.
 channel_keywords: [Buggy Brain Lab, psychology, psychology facts, human behavior, cognitive bias, psychology experiments, brain facts, behavioral science, social psychology]
+youtube:
+  channel_id: UCCziuB8yeHpC09G0Ci1luXQ
+  handle: '@buggybrainlab'
+  created: '2026-12-16'
+  verified: '2026-12-16 via channels.list forHandle (title, description, keywords and banner present)'

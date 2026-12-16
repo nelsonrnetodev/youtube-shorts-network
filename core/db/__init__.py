@@ -184,12 +184,14 @@ def sync_channels(con: sqlite3.Connection) -> int:
         brand_file = d / "brand" / "brand.yaml"
         brand = yaml.safe_load(brand_file.read_text(encoding="utf-8")) if brand_file.exists() else {}
         name = brand.get("name") or cfg.get("working_name") or cfg["codename"]
-        handle = (brand.get("handle") or {}).get("preferred") or cfg.get("handle")
+        yt = brand.get("youtube") or {}
+        handle = yt.get("handle") or (brand.get("handle") or {}).get("preferred") or cfg.get("handle")
         con.execute(
-            """INSERT INTO channels(id, name, handle, wave) VALUES (?,?,?,?)
+            """INSERT INTO channels(id, name, handle, youtube_channel_id, wave) VALUES (?,?,?,?,?)
                ON CONFLICT(id) DO UPDATE SET name=excluded.name, handle=excluded.handle,
+               youtube_channel_id=COALESCE(excluded.youtube_channel_id, channels.youtube_channel_id),
                wave=excluded.wave, updated_at=datetime('now')""",
-            (cfg["id"], name, handle, cfg["wave"]),
+            (cfg["id"], name, handle, yt.get("channel_id"), cfg["wave"]),
         )
         for idea in cfg["ideas"]:
             con.execute(

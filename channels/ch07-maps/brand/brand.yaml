@@ -1,5 +1,5 @@
 channel: ch07-maps
-status: approved 2026-12-15 (P-16); handles not yet claimed in Studio
+status: approved 2026-12-15 (P-16); channel created and handle claimed 2026-12-16
 name: Pin & Reveal
 tagline: The world, one map at a time.
 rationale: Every Short drops a pin and ends in a map reveal, as in the symbol. Replaces 'Reveal Atlas' (an active
@@ -26,3 +26,8 @@ about_description: |
 
   New Shorts every week.
 channel_keywords: [Pin & Reveal, geography, maps, geography facts, map facts, world map, borders, data maps, map animation, countries]
+youtube:
+  channel_id: UCREP1JUXHPzrv88PKUt0Y5g
+  handle: '@pinandreveal'
+  created: '2026-12-16'
+  verified: '2026-12-16 via channels.list forHandle (title, description, keywords and banner present)'

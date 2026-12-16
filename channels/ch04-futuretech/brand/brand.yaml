@@ -1,5 +1,5 @@
 channel: ch04-futuretech
-status: approved 2026-12-15 (P-16); handles not yet claimed in Studio
+status: approved 2026-12-15 (P-16); channel created and handle claimed 2026-12-16
 name: Readiness Meter
 tagline: How tomorrow's tech works — and how ready it really is.
 rationale: Names the honest differentiator, the readiness meter in the symbol, instead of promising hype. Replaces
@@ -26,3 +26,8 @@ about_description: |
 
   New Shorts every week.
 channel_keywords: [Readiness Meter, future technology, emerging technology, innovation, technology explained, artificial intelligence, AI, inventions, prototypes, future tech]
+youtube:
+  channel_id: UC65QW7Ft0HqruWoq5zmtD-A
+  handle: '@readinessmeter'
+  created: '2026-12-16'
+  verified: '2026-12-16 via channels.list forHandle (title, description, keywords and banner present)'

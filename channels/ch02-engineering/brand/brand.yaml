@@ -1,5 +1,5 @@
 channel: ch02-engineering
-status: approved 2026-12-15 (P-16); handles not yet claimed in Studio
+status: approved 2026-12-15 (P-16); channel created and handle claimed 2026-12-16
 name: Three Layer View
 tagline: See inside the things you use every day.
 rationale: 'Names the signature move: every object shown in three exploding layers, as in the symbol. Replaces ''Exploded
@@ -26,3 +26,8 @@ about_description: |
 
   New Shorts every week.
 channel_keywords: [Three Layer View, engineering, how it works, engineering explained, how things work, inventions, mechanisms, everyday objects, cutaway, 3D animation, science explained]
+youtube:
+  channel_id: UCVfCjyghdzSZm3gLqtyb8Vw
+  handle: '@threelayerview'
+  created: '2026-12-16'
+  verified: '2026-12-16 via channels.list forHandle (title, description, keywords and banner present)'

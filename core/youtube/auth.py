@@ -1,8 +1,12 @@
 """OAuth 2.0 for the YouTube Data and Analytics APIs (standard library only).
 
-One Google Cloud project (one OAuth client) and one refresh token PER CHANNEL. Each
-channel owner signs in once with `python -m core.cli auth <channel>`, which prints a
-consent URL; the resulting refresh token goes into a secret, never into the repository:
+One Google Cloud project (one OAuth client) and one refresh token PER CHANNEL. Two ways to
+get a refresh token (it goes into a secret, never into the repository or a chat):
+- Google OAuth 2.0 Playground (developers.google.com/oauthplayground) with "Use your own OAuth
+  credentials": client type "Web application", redirect URI https://developers.google.com/oauthplayground.
+  This is the owner's path (no terminal); see docs/architecture/oauth-setup.md.
+- `python -m core.cli auth <channel>` (loopback redirect, needs a "Desktop app" client).
+`python -m core.cli auth-check` then proves that each token belongs to the right channel.
 
     YT_CLIENT_ID, YT_CLIENT_SECRET          shared OAuth client ("Desktop app" type)
     YT_<CHANNEL>_REFRESH_TOKEN              e.g. YT_CH09_HORROR_REFRESH_TOKEN
@@ -82,3 +86,31 @@ def access_token(channel_id: str) -> str:
         raise AuthError(f"{env_name(channel_id)} is not set; run `python -m core.cli auth {channel_id}`")
     cid, sec = client()
     return _post({"refresh_token": rt, "client_id": cid, "client_secret": sec, "grant_type": "refresh_token"})["access_token"]
+
+
+def whoami(token: str, get=None) -> list[str]:
+    """Channel ids the access token can act for (channels.list mine=true, 1 quota unit)."""
+    url = "https://www.googleapis.com/youtube/v3/channels?part=id&mine=true"
+    if get is None:
+        def get(u):
+            req = urllib.request.Request(u, headers={"Authorization": f"Bearer {token}"})
+            try:
+                with urllib.request.urlopen(req, timeout=30) as r:
+                    return json.loads(r.read())
+            except urllib.error.HTTPError as e:
+                raise AuthError(f"channels.list {e.code}: {e.read().decode(errors='replace')[:200]}") from None
+    return [i["id"] for i in get(url).get("items", [])]
+
+
+def check(channel_id: str, expected: str | None, token_for=None, who=None) -> tuple[str, str]:
+    """('ok'|'missing'|'mismatch'|'error', detail). Never returns or prints a secret."""
+    if not has_token(channel_id):
+        return "missing", f"{env_name(channel_id)} not set"
+    try:
+        tok = (token_for or access_token)(channel_id)
+        ids = (who or whoami)(tok)
+    except AuthError as e:
+        return "error", str(e)
+    if expected and expected in ids:
+        return "ok", expected
+    return "mismatch", f"token is for {ids or 'no channel'}, expected {expected}"

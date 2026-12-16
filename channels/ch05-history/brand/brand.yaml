@@ -1,5 +1,5 @@
 channel: ch05-history
-status: approved 2026-12-15 (P-16); handles not yet claimed in Studio
+status: approved 2026-12-15 (P-16); channel created and handle claimed 2026-12-16
 name: Pivotal Minute
 tagline: Small details. Giant consequences.
 rationale: 'A hinge is a pivot: one small detail, one minute, one turning point. Keeps the hinge symbol. Replaces
@@ -26,3 +26,8 @@ about_description: |
 
   New Shorts every week.
 channel_keywords: [Pivotal Minute, history, history facts, forgotten history, turning points, historical events, world history, history stories, small details big consequences]
+youtube:
+  channel_id: UC0C5daEKy8ow9sc4C_mOzIQ
+  handle: '@pivotalminute'
+  created: '2026-12-16'
+  verified: '2026-12-16 via channels.list forHandle (title, description, keywords and banner present)'

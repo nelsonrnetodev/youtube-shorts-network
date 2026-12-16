@@ -1,5 +1,5 @@
 channel: ch08-words
-status: approved 2026-12-15 (P-16); handles not yet claimed in Studio
+status: approved 2026-12-15 (P-16); channel created and handle claimed 2026-12-16
 name: Word Wayfarer
 tagline: Every word is a time machine.
 rationale: A word travelling through languages and centuries; the dotted route in the symbol is its trail. Replaces
@@ -26,3 +26,8 @@ about_description: |
 
   New Shorts every week.
 channel_keywords: [Word Wayfarer, etymology, word origins, English words, language, word history, learn English, English vocabulary, linguistics, where words come from]
+youtube:
+  channel_id: UCQf449OoauY5gtm6I3Siafw
+  handle: '@wordwayfarer'
+  created: '2026-12-16'
+  verified: '2026-12-16 via channels.list forHandle (title, description, keywords and banner present)'
