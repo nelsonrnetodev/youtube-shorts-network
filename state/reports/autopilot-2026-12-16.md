@@ -1247,3 +1247,13 @@
 - ch08-words: 13 scripts to reach the buffer; next ideas: 'Nice' Used to Mean Foolish; Were Romans Really Paid in Salt?; The Number Hidden in 'Quarantine'
 - ch09-horror: 13 scripts to reach the buffer; next ideas: Missed Call From My Own Number; Floor Zero; The Lighthouse Keeper's Last Log
 - ch10-psychology: 13 scripts to reach the buffer; next ideas: Why People Gave the Wrong Answer on Purpose; The Smoke-Filled Room; The Marshmallow Test, Revisited
+
+---
+
+## Step at 21:54 UTC
+
+# Autopilot run — 2026-12-16
+
+## Intake
+
+- scheduled run skipped: scheduled runs start on 2099-01-01 (owner decision)
