@@ -12,6 +12,7 @@ Safety rails (doc 05, D-06):
 from __future__ import annotations
 
 import json
+import re
 import mimetypes
 import sqlite3
 import urllib.error
@@ -48,6 +49,52 @@ PROCESS_NOTE = {
 }
 
 
+# Owner rule (2026-12-16): no links anywhere in the published metadata. Links in a Short's description
+# get the upload held or restricted, so sources are cited by name only ("Wikipedia: Mars Climate Orbiter").
+PUBLISHERS = {
+    "wikipedia.org": "Wikipedia", "nasa.gov": "NASA", "science.nasa.gov": "NASA Science", "nist.gov": "NIST",
+    "merriam-webster.com": "Merriam-Webster", "britannica.com": "Encyclopaedia Britannica", "etymonline.com": "Online Etymology Dictionary",
+    "noaa.gov": "NOAA", "esa.int": "European Space Agency", "nih.gov": "US National Institutes of Health",
+    "ncbi.nlm.nih.gov": "PubMed Central", "si.edu": "Smithsonian", "loc.gov": "Library of Congress", "archives.gov": "US National Archives",
+    "bbc.co.uk": "BBC", "bbc.com": "BBC", "nature.com": "Nature", "science.org": "Science", "sec.gov": "US SEC",
+    "usda.gov": "USDA", "fda.gov": "US FDA", "cdc.gov": "CDC", "who.int": "World Health Organization", "un.org": "United Nations",
+    "nationalgeographic.com": "National Geographic", "history.com": "History.com", "oed.com": "Oxford English Dictionary",
+}
+URL_RE = re.compile(r"(?i)\b(?:https?://|www\.)[^\s)\]]+")
+DOMAIN_RE = re.compile(r"(?i)\b(?:[a-z0-9-]+\.)+(?:com|org|net|gov|edu|int|io|co|uk|de|fr|info|ly|gl|be|me|tv|us|ca|au|app|dev|ai)\b(?:/\S*)?")
+GENERIC_SEGMENTS = {"facts", "index", "overview", "about", "home", "main", "en", "wiki", "mission", "dictionary"}
+
+
+def has_link(text: str) -> bool:
+    return bool(URL_RE.search(text or "") or DOMAIN_RE.search(text or ""))
+
+
+def strip_links(text: str) -> str:
+    text = URL_RE.sub("", text or "")
+    text = DOMAIN_RE.sub(lambda m: m.group(0).split(".")[0].capitalize() if "/" not in m.group(0) else "", text)
+    return re.sub(r"[ \t]{2,}", " ", re.sub(r"\(\s*\)", "", text)).strip()
+
+
+def reference(url: str) -> str:
+    """A source as a written reference, never a link: 'Publisher: Page title'."""
+    u = urllib.parse.urlparse(str(url).strip())
+    host = (u.hostname or "").lower().removeprefix("www.").removeprefix("en.").removeprefix("m.")
+    pub = PUBLISHERS.get(host) or next((v for k, v in PUBLISHERS.items() if host.endswith("." + k)), None)
+    if not pub:
+        parts = [x for x in host.split(".") if x]
+        core = parts[-3] if len(parts) >= 3 and parts[-2] in {"co", "com", "org", "gov", "ac"} else (parts[-2] if len(parts) >= 2 else host)
+        pub = core.replace("-", " ").title()
+    segs = [urllib.parse.unquote(x) for x in u.path.split("/") if x]
+    segs = [x for x in segs if x.lower() not in GENERIC_SEGMENTS and not re.fullmatch(r"\d{1,4}", x)]
+    title = segs[-1] if segs else ""
+    title = re.sub(r"\.(html?|php|aspx?)$", "", title)
+    title = re.sub(r"[_-]+", " ", title).strip()
+    if title and title.islower():
+        title = title[:1].upper() + title[1:]
+    out = f"{pub}: {title}" if title else pub
+    return strip_links(out)
+
+
 class PublishError(RuntimeError):
     pass
 
@@ -55,7 +102,7 @@ class PublishError(RuntimeError):
 # --- request building (pure; tested) -------------------------------------------------
 
 def description(v: sqlite3.Row, s, cfg: dict, assets: list[sqlite3.Row]) -> str:
-    parts = [str(s.meta.get("description") or "").strip() or s.meta.get("unique_insight", "")]
+    parts = [strip_links(str(s.meta.get("description") or "").strip() or s.meta.get("unique_insight", ""))]
     series = s.meta.get("series") or {}
     if series:
         of = f" of {series['of']}" if series.get("of") else ""
@@ -65,11 +112,14 @@ def description(v: sqlite3.Row, s, cfg: dict, assets: list[sqlite3.Row]) -> str:
     name = cfg.get("working_name") or cfg.get("id", "")
     parts.append(PROCESS_NOTE[s.meta.get("fiction") is True].format(name=name))
     if s.meta.get("sources"):
-        parts.append("Sources:\n" + "\n".join(f"- {u}" for u in s.meta["sources"]))
+        refs = list(dict.fromkeys(reference(u) for u in s.meta["sources"]))
+        parts.append("Sources:\n" + "\n".join(f"- {r}" for r in refs if r))
     credits = [a["attribution"] for a in assets if (a["attribution"] or "").strip()]
     if credits:
-        parts.append("Credits:\n" + "\n".join(f"- {c}" for c in credits))
+        parts.append("Credits:\n" + "\n".join(f"- {strip_links(c)}" for c in credits))
     text = "\n\n".join(p for p in parts if p)
+    if has_link(text):
+        raise PublishError("the description still holds a link (owner rule: no links in descriptions)")
     return text[:5000]
 
 

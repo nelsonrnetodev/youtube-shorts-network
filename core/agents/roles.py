@@ -20,7 +20,8 @@ NETWORK_RULES = """Network rules (non-negotiable):
 - No medical, financial, legal or political advice. No gore, no profanity, no sexual content, nothing aimed at children.
 - No real person depicted saying or doing something they did not. Living private people are never the subject.
 - Disputed topics use neutral wording and say what is uncertain.
-- One clear idea per Short; a viewer should learn or feel one specific thing."""
+- One clear idea per Short; a viewer should learn or feel one specific thing.
+- No links, URLs or website addresses in the title, description or tags: a source is cited by name only."""
 
 # Icons the writer may use (Lucide names). Filtered against the installed set at runtime.
 ICON_CHOICES = """sun moon star sparkles rocket satellite orbit telescope earth globe globe-2 map map-pin compass mountain
@@ -244,7 +245,7 @@ Write one Short.
 Reply with JSON only:
 {{"title": "...", "format": "{topic.get('format', 'F1')}", "hook": "{topic.get('hook', 'H1')}", "pillar": "...",
   "unique_insight": "the one idea only this video has, in one sentence of 8+ words",
-  "description": "...", "tags": ["...", "..."], "fact_ids": ["f1"],
+  "description": "1-2 sentences, NO links, URLs or website addresses (sources are added by name later)", "tags": ["...", "..."], "fact_ids": ["f1"],
   "scenes": [{{"direction": "[{'kind' if film(cfg) else 'hook'}: ...]", "narration": "..."}}]}}{fix}"""
     return system, user
 
@@ -393,6 +394,12 @@ def validate(draft: dict, cfg: dict, topic: dict, words: tuple[int, int]) -> tup
         used = [i for i in draft.get("fact_ids") or [] if i in facts]
         if not used:
             problems.append("no verified fact ids cited")
+    from core.youtube.publish import has_link, strip_links   # owner rule 2026-12-16: no links in metadata
+    for k in ("title", "description"):
+        if has_link(str(draft.get(k) or "")):
+            draft[k] = strip_links(str(draft[k]))
+            problems.append(f"{k} had a link; removed (sources are cited by name in the description)")
+    draft["tags"] = [t for t in (draft.get("tags") or []) if not has_link(str(t))]
     said = (" ".join(s["narration"] for s in fixed) + " " + " ".join(s["direction"] for s in fixed)).lower()
     # in fiction a photo or a clip is part of the story, not a claim about the video's imagery
     if (NO_IMAGERY.search(said) and not fiction(cfg)) or re.search(r"\b(imagery|image|photo|footage)\b", str(draft.get("description", "")), re.I):

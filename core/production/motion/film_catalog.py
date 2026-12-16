@@ -34,7 +34,7 @@ CATALOG: dict[str, dict[str, tuple[str, str]]] = {
     "ch02-engineering": {
         "view": ("Part | short label ; state=idle|engaged ; obj=any machine ; parts=rotor,motor,gear,wheel,rod,tank,coil,panel,valve,block",
                  "the camera travels across the one model of the film to frame a part; a numbered callout names it"),
-        "cut": ("Part | short label ; state=snap ; obj=elevator",
+        "cut": ("Part | short label ; state=snap ; obj=elevator or a machine id from the library",
                 "the section plane opens the model to show the part; state=snap breaks the cables first (a hook)"),
         "load": ("number of cables or members | what each carries",
                  "every load member gets a capacity bar that fills against the rated-load line"),
@@ -154,8 +154,8 @@ CATALOG: dict[str, dict[str, tuple[str, str]]] = {
                    "the last place: the lights fail three times, the figure is closer each time, then the closing line and the end title AFTER THREE TWELVE, as a film closes"),
     },
     "ch10-psychology": {
-        "test": ("short label ; item=the treat (a prop id)",
-                 "the experiment acted out: a blob child at a table with the treat and a timer (hook)"),
+        "test": ("short label ; item=the object of the experiment (a prop id) ; timer=no (only if the test is not timed)",
+                 "the experiment acted out: a blob subject at a table with its object and, unless timer=no, a timer (hook)"),
         "date": ("year | what happened ; from=earlier year",
                  "the lab wall calendar flips to the year while the researcher walks in"),
         "link": ("x-axis thing | y-axis thing ; year=1990 ; note=illustration",
@@ -377,6 +377,15 @@ def review(channel: str, kind: str, body: str) -> tuple[str, list[str], list[str
 # every later video. ch02 (machines are built from part kinds) and ch07 (maps of real countries) take none.
 PROPS_DIR = Path(__file__).resolve().parents[3] / "motion" / "lib" / "film" / "props"
 PROP_API = {
+    "ch02-engineering": {
+        "key": "obj", "shots": "every shot (the film's one machine: put obj=<id> on the first shot)",
+        "signature": "(api) => ({ parts: [{ name: 'Plug', kind: 'rod', draw(g, x, y, t, st, api) { ... } }, ... 2 to 6 parts] }) — "
+                     "each part is drawn around its anchor (x, y) of the model with api.box/prism/disc in true axonometric 3D "
+                     "(about ±200 wide, ±130 tall); st = {base (fill colour), hl, fail, xray, spin, style}",
+        "api": "C (palette: load amber, motion teal, safe blue, fail red), FONT, TAU, F, E, P(x, y, z), prism(g, poly, z0, z1, style), "
+               "box(g, x0, y0, z0, x1, y1, z1, style), disc(cx, cy, r, n), gearPoly(cx, cy, r, teeth, rot), line3(g, a, b, col, lw, dash), rect",
+        "study": "const assembly = and its const shape = (the part primitives), const elevator = (a hand-built model)",
+        "native": ["elevator"]},
     "ch01-space": {
         "key": "type", "shots": "body, orbit, lineup, fill, reveal (any world slot)",
         "signature": "(g, r, t, api) — draw centred on 0,0 so it fits a circle of radius r (r can be 20 or 600)",

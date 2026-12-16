@@ -66,3 +66,49 @@ def test_description_explains_how_the_short_was_made():
     assert d.index("synthetic voice") < d.index("Sources:")            # "below" is true
     f = description(None, SimpleNamespace(meta={"description": "x", "fiction": True}), load(ROOT / "channels" / "ch09-horror"), [])
     assert FICTION_NOTE in f and "original story" in f and "Sources:" not in f
+
+
+def test_no_links_anywhere_in_published_metadata():
+    from types import SimpleNamespace
+
+    from core.channels.channel_config import load
+    from core.youtube.publish import description, has_link, reference, strip_links
+
+    assert reference("https://en.wikipedia.org/wiki/Mars_Climate_Orbiter") == "Wikipedia: Mars Climate Orbiter"
+    assert reference("https://www.merriam-webster.com/dictionary/quarantine") == "Merriam-Webster: Quarantine"
+    assert not has_link(reference("https://somesite.example.com/a/b.html"))
+    for s in ("see https://x.org/a", "www.nasa.gov", "nasa.gov/sun", "visit example.com today"):
+        assert has_link(s) and not has_link(strip_links(s))
+    assert not has_link("e.g. 3.14 metres, 1.5 km and Node")
+    s = SimpleNamespace(meta={"description": "More at science.nasa.gov/mission (https://science.nasa.gov/x).", "fiction": False,
+                              "sources": ["https://science.nasa.gov/mission/mars-climate-orbiter/", "https://en.wikipedia.org/wiki/Mars_Climate_Orbiter"]})
+    d = description(None, s, load(ROOT / "channels" / "ch05-history"), [])
+    assert not has_link(d) and "NASA Science: Mars climate orbiter" in d and "Wikipedia: Mars Climate Orbiter" in d
+
+
+def test_qa_blocks_links_in_metadata():
+    from core.pipeline import qa
+    from core.pipeline.scripts import parse
+    from core.channels.channel_config import load
+
+    path = ROOT / "channels" / "ch05-history" / "scripts" / "the-man-who-didnt-start-a-nuclear-war.md"
+    s = parse(path)
+    cfg = load(ROOT / "channels" / "ch05-history")
+    ok = {c.id: c.ok for c in qa.check_script(s, cfg, require_render=False)}
+    assert ok["S10"]
+    s.meta["description"] = "Full story at https://en.wikipedia.org/wiki/Stanislav_Petrov"
+    assert not {c.id: c.ok for c in qa.check_script(s, cfg, require_render=False)}["S10"]
+
+
+def test_thin_kits_have_a_developer_path_and_a_wider_library():
+    """ch02 could only draw the elevator and had no developer path; ch08 had 3 drawings, ch10 one treat."""
+    from core.agents import developer
+    assert "ch02-engineering" in film_catalog.PROP_API
+    lib = {ch: film_catalog.library(ch) for ch in ("ch02-engineering", "ch08-words", "ch10-psychology")}
+    assert {"pin-tumbler-lock", "zipper"} <= set(lib["ch02-engineering"])
+    assert {"mouse", "crown", "key", "book", "jester-cap", "salt-sack"} <= set(lib["ch08-words"])
+    assert {"line-cards", "smoke-vent", "cookie", "bell", "phone"} <= set(lib["ch10-psychology"])
+    for ch, ids in lib.items():
+        for pid in ids:
+            if (film_catalog.PROPS_DIR / ch / f"{pid}.js").exists():
+                assert developer.lint(ch, pid) == [], (ch, pid)

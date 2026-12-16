@@ -1,7 +1,7 @@
 ---
 channel: ch02-engineering
 title: The Hidden Y Inside Every Zipper, and the Version That Jammed
-design: explainer
+design: film
 format: F5
 hook: H1
 unique_insight: The zipper's slider works because one Y-shaped channel meshes the teeth in one direction and separates them in the other.
@@ -61,19 +61,19 @@ agents:
     source_url: https://en.wikipedia.org/wiki/Zipper
     quote: The slider, usually operated by hand, contains a Y-shaped channel that, by moving along the rows of teeth, meshes or separates them, depending on the direction of the slider's movement.
 ---
-[hook: Inside the slider ; icon=search]
+[cut: Slider | What hides inside ; state=idle ; obj=zipper]
 You pull a zipper every day without ever seeing what's inside the slider. Its inventor's first prototype worked, but it jammed.
-[date: 1893 | The clasp locker at the fair]
+[plate: 1893 | Judson's clasp locker at the fair]
 In 1893, Whitcomb Judson showed his clasp locker at the World's Fair in Chicago. It drew little attention.
-[icon: wrench | Mechanical problems ; also=settings]
+[view: Left teeth | The prototype jammed]
 Mechanical problems made his prototype jam.
-[icon: gauge | Ten or eleven teeth per inch ; also=settings]
+[explode: Ten or eleven teeth per inch ; part=right teeth]
 Then Sundback redesigned Judson's fastener to be more durable. He raised the number of teeth from four per inch to ten or eleven.
-[date: 1913 | The zipper goes on sale]
+[plate: 1913 | The zipper goes on sale]
 In 1913, the zipper first went on sale.
-[icon: target | The Y-shaped channel ; also=settings]
+[view: Y channel | The Y-shaped channel]
 Now the clever part. Inside the slider is a Y-shaped channel.
 [steps: Slide one way | Teeth mesh | Slide back | Teeth separate]
 Slide one way, and the channel meshes the teeth. Slide back, and it separates them.
-[reveal: One Y, two jobs ; icon=sparkles]
+[reveal: One Y, two jobs ; part=y channel]
 One Y, two jobs. Zip up, zip down, same channel. Next episode: the new problem the zipper created.

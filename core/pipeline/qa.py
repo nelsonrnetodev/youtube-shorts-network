@@ -135,6 +135,10 @@ def check_script(s: Script, cfg: dict, *, recent_scripts: list[str] | None = Non
     non_ascii = sum(1 for ch in title + s.narration if ord(ch) > 127 and ch.isalpha())
     out.append(Check("S4", "Published content in English", non_ascii <= 3,
                      detail=f"{non_ascii} non-ASCII letters"))
+    from core.youtube.publish import has_link   # owner rule 2026-12-16: links hold or restrict a Short
+    linked = [k for k, v in (("title", title), ("description", desc), ("tags", " ".join(tags))) if has_link(v)]
+    out.append(Check("S10", "No links in title, description or tags (sources cited by name)", not linked,
+                     detail=f"link in {', '.join(linked)}" if linked else "no links"))
     out.append(Check("S5", "Paid product placement declared (true/false)", _bool_declared(m, "paid_product_placement"),
                      detail=f"paid_product_placement: {m.get('paid_product_placement')!r}"))
     claims_true = re.search(r"\btrue story\b|\bbased on real events\b", f"{title} {desc}", re.I)

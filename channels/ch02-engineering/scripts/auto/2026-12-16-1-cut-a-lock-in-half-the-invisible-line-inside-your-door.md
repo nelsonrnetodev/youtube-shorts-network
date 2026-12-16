@@ -1,7 +1,7 @@
 ---
 channel: ch02-engineering
 title: 'Cut a Lock in Half: The Invisible Line Inside Your Door'
-design: explainer
+design: film
 format: F1
 hook: H2
 unique_insight: A key never forces a lock open; its only job is to lift every pin to one invisible line so the plug can turn.
@@ -61,17 +61,17 @@ agents:
     source_url: https://en.wikipedia.org/wiki/Pin_tumbler_lock
     quote: Later, in 1861, his son Linus Yale Jr. invented and patented a smaller flat key with serrated edges, as well as pins of varying lengths within the lock itself, the same design of the pin-tumbler lock in use today.
 ---
-[hook: Cut a lock in half ; icon=lock]
+[cut: Key pins | One row of tiny pins ; state=idle ; obj=pin-tumbler-lock]
 Cut a lock in half and you'll find a row of tiny pins deciding if your door opens. How does one key move them all?
-[date: 2000 BC | Pin tumbler idea in Egypt]
+[plate: 2000 BC | Idea traced to Egypt]
 The pin tumbler idea may date to about 2000 BC, in Egypt.
-[date: 1861 | Yale patented a flat key]
+[plate: 1861 | Yale patents the flat key]
 In 1861, Linus Yale Jr. patented a flat serrated key and pins of varying lengths. That design is still in use.
-[icon: lock | Layer one, the plug ; also=key]
+[view: Plug | Layer one, the plug]
 Layer one, the plug. The part your key turns is drilled with a row of pin holes, typically 5 or 6.
 [steps: No key | Pins straddle | Plug blocked]
 Layer two, the mechanism. With no key, the pins straddle the shear point. Plug blocked.
-[icon: target | Layer three, the shear point ; also=key]
+[view: Shear line | Layer three, the shear point]
 Layer three, the clever trick. The right key's cuts push every pin up until they all align... exactly at the shear point.
-[reveal: Line them up, then turn ; icon=key]
+[reveal: Line them up, then turn ; part=shear line]
 Tiny pins, one invisible line. Line them up, then turn, and your door opens.

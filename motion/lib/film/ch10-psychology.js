@@ -69,7 +69,7 @@
     const wob = Math.sin(t * 5) * 0.06 * F.seg(t, sp0 + 0.8, sp1);
     blob(g, 380, 960, 120, C.sky, t, { look: 0.9 + Math.sin(t * 3) * 0.1, tilt: wob, seed: 1, mouth: -1 });
     treat(g, 700, 960, 1.4, t);
-    timerDial(g, 830, 560, 90, F.tw(t, sp0, sp1, E.lin) * 0.6, t);
+    if (String(F.kv(s, "timer", "yes")).toLowerCase() !== "no") timerDial(g, 830, 560, 90, F.tw(t, sp0, sp1, E.lin) * 0.6, t);   // timer=no: not every test is timed
     g.restore();
     pill(g, F.arg(s, 0, ""), W / 2, 340, F.seg(t, sp0 + 0.3, sp0 + 0.8), C.butter, 64);
     // a dotted thought from the child to the treat

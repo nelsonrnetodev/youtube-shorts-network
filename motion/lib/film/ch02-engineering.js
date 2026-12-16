@@ -126,15 +126,21 @@
     if (/panel|plate|deck|wing|blade|sail|screen|board|chip|mirror|lens|filter|membrane/.test(n)) return "panel";
     if (/valve|switch|sensor|lock|latch|brake|clutch|clamp|bolt|nozzle|seal|fuse|governor/.test(n)) return "valve";
     return "block"; };
-  const assembly = (names) => {
-    const list = names.length ? names.slice(0, 6) : ["Input", "Mechanism", "Output"], n = list.length, gap = 300, top = -((n - 1) * gap) / 2 - 650;
-    const parts = {}, items = list.map((nm, k) => { const it = { name: nm, key: nm.toLowerCase(), kind: KIND(nm), x: (k % 2 ? 1 : -1) * 70, y: top + k * gap }; parts[it.key] = [it.x, it.y, 0, 1.7]; return it; });
+  /** def (optional) = a machine the developer drew (MACHINES): its parts keep their own drawing and kind */
+  const assembly = (names, def) => {
+    const own = def ? def.parts.slice(0, 6) : null;
+    const list = own ? own.map((p) => p.name) : names.length ? names.slice(0, 6) : ["Input", "Mechanism", "Output"], n = list.length, gap = 300, top = -((n - 1) * gap) / 2 - 650;
+    const parts = {}, items = list.map((nm, k) => { const d = own ? own[k] : {}; const it = { name: nm, key: nm.toLowerCase(), kind: d.kind || KIND(nm), draw: typeof d.draw === "function" ? d.draw : null, x: (k % 2 ? 1 : -1) * 70, y: top + k * gap }; parts[it.key] = [it.x, it.y, 0, 1.7]; return it; });
     const mid = top + ((n - 1) * gap) / 2;
     parts.whole = [0, mid, 0, Math.min(0.95, 2.6 / n)]; parts.car = parts[items[0].key]; parts.platform = parts.whole; parts.cables = parts.whole;
     const shape = (g, it, t, st, y) => {
       const x = it.x, fail = st.fail === it.key, hl = st.hl === it.key, xr = (st.xray || "").includes(it.key);
       const base = fail ? C.fail : hl ? C.load : { rotor: "#C9D4E0", motor: "#D3D7DE", gear: C.motion, wheel: "#C9CED6", rod: "#BFC6D0", tank: "#E2DED4", coil: "#D9A441", panel: "#C8D3E6", valve: C.safe, block: C.face }[it.kind];
       const S = xr ? { xray: true } : { fill: base }, spin = t * (st.spin == null ? 1 : st.spin);
+      if (it.draw) {   // the developer's own drawing of this part, centred on its anchor (x, y) of the model
+        try { it.draw(g, x, y, t, { base, hl, fail, xray: xr, spin, style: S }, API); return; }
+        catch (e) { F.fail("prop part " + it.key, e); }
+      }
       switch (it.kind) {
         case "motor": prism(g, disc(x, y, 92), -90, 90, S); box(g, x - 120, y + 70, -70, x + 120, y + 96, 70, { fill: "#C4CAD3" });
           for (let k = -3; k <= 3; k++) line3(g, [x + k * 22, y - 92, 92], [x + k * 22, y + 70, 92], "rgba(38,41,46,0.35)", 1.5); prism(g, disc(x, y, 24), -110, 110, { fill: "#9EA6B2" }); break;
@@ -168,6 +174,16 @@
       } };
   };
   const MODELS = { elevator };
+  /** machines the developer agent added (motion/lib/film/props/ch02-engineering/<id>.js, P-35):
+   *  F.prop("ch02-engineering", id, (api) => ({ parts: [{ name, kind, draw(g, x, y, t, st, api) }, ...] })) */
+  const MACHINES = {};
+  const API = { C, FONT, TAU, F, E, P, prism, box, disc, gearPoly, line3, rect };
+  const adopt = (n, fn) => {
+    const d = fn(API) || {};
+    if (!Array.isArray(d.parts) || d.parts.length < 2 || d.parts.length > 6 || d.parts.some((p) => !p || typeof p.name !== "string" || !p.name.trim()))
+      throw new Error("a machine prop returns { parts: [2 to 6 { name, kind, draw }] }");
+    MACHINES[n] = d;
+  };
 
   // ---------------------------------------------------------------- paper, tags, dimension lines
   const paper = (g, t, cam) => {
@@ -211,6 +227,7 @@
   const prepare = (D) => {
     const k = D.shots.map((s) => s.kv.obj).find(Boolean);
     if (MODELS[k]) { MODEL = MODELS[k]; return; }
+    if (MACHINES[k]) { MODEL = assembly([], MACHINES[k]); return; }
     // any other machine: parts= on any shot, else the parts the view/cut/steps shots name, in order
     const listed = D.shots.map((s) => s.kv.parts).find(Boolean);
     let names = listed ? String(listed).split(",").map((x) => x.trim()).filter(Boolean) : [];
@@ -440,5 +457,5 @@
     F.grain(g, t, 0.035, 5);
   };
 
-  F.kits["ch02-engineering"] = { shots, transition, overlay, prepare, fallback: "view", xfade: 0.55, ground: C.paper };
+  F.kits["ch02-engineering"] = { shots, transition, overlay, prepare, adopt, api: API, fallback: "view", xfade: 0.55, ground: C.paper };
 })();
