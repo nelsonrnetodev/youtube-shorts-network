@@ -19,3 +19,9 @@ trademark_check: 'pending: search USPTO and EUIPO before the name is public'
 rejected_names:
 - name: Molecule Kitchen
   reason: handle or same-name channel already exists (2026-12-15 API check)
+about_description: |
+  Why food does what it does.
+
+  Flavor Molecule shows the chemistry and physics inside everyday food: why onions make you cry, why bread browns, why ice cream is smooth. One bite-sized minute at a time.
+
+  New Shorts every week.

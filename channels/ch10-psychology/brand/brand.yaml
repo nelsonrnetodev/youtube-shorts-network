@@ -19,3 +19,9 @@ trademark_check: 'pending: search USPTO and EUIPO before the name is public'
 rejected_names:
 - name: Brain Bug Lab
   reason: handle or same-name channel already exists (2026-12-15 API check)
+about_description: |
+  One real experiment, and what it says about you.
+
+  Buggy Brain Lab explains one real psychology study per Short: what was tested, what was found, and what science still doesn't know.
+
+  New Shorts every week.

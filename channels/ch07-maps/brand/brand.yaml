@@ -19,3 +19,9 @@ trademark_check: 'pending: search USPTO and EUIPO before the name is public'
 rejected_names:
 - name: Reveal Atlas
   reason: handle or same-name channel already exists (2026-12-15 API check)
+about_description: |
+  The world, one map at a time.
+
+  Pin & Reveal shows one map and one surprising number per Short. These are the facts that make you say "wait, really?", built from real geographic data.
+
+  New Shorts every week.

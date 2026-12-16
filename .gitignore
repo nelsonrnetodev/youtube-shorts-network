@@ -11,3 +11,4 @@ channels/*/scripts/.pytest/
 production/public/fonts/
 production/public/audio/
 production/.jobs/
+deliverables/

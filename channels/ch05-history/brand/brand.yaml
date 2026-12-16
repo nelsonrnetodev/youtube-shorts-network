@@ -19,3 +19,9 @@ trademark_check: 'pending: search USPTO and EUIPO before the name is public'
 rejected_names:
 - name: Small Hinges
   reason: handle or same-name channel already exists (2026-12-15 API check)
+about_description: |
+  Small details. Giant consequences.
+
+  Pivotal Minute finds the tiny moment behind a big outcome: a delay, a mistake, a note. Each one is told in about a minute, vividly and accurately.
+
+  New Shorts every week.

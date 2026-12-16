@@ -19,3 +19,9 @@ trademark_check: 'pending: search USPTO and EUIPO before the name is public'
 rejected_names:
 - name: Root & Route
   reason: handle or same-name channel already exists (2026-12-15 API check)
+about_description: |
+  Every word is a time machine.
+
+  Word Wayfarer follows an everyday English word back through the languages and centuries it travelled. Each journey takes about 40 seconds and ends with a twist.
+
+  New Shorts every week.

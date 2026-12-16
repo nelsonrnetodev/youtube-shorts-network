@@ -19,3 +19,9 @@ trademark_check: 'pending: search USPTO and EUIPO before the name is public'
 rejected_names:
 - name: Readiness Lab
   reason: handle or same-name channel already exists (2026-12-15 API check)
+about_description: |
+  How tomorrow's tech works, and how ready it really is.
+
+  Readiness Meter explains the real mechanism behind an emerging technology and gives it an honest readiness score, from lab demo to on the shelf. Fewer hype words, more fine print.
+
+  New Shorts every week.

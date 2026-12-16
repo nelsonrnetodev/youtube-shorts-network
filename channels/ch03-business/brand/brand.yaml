@@ -19,3 +19,9 @@ trademark_check: 'pending: search USPTO and EUIPO before the name is public'
 rejected_names:
 - name: The Case Ledger
   reason: handle or same-name channel already exists (2026-12-15 API check)
+about_description: |
+  One decision. What it cost. What it earned.
+
+  Fork Ledger tells the story of the single call that made or broke a company: the fork in the road, the numbers behind it, and the lesson. Every story is sourced.
+
+  New Shorts every week.

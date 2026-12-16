@@ -19,3 +19,9 @@ trademark_check: 'pending: search USPTO and EUIPO before the name is public'
 rejected_names:
 - name: Exploded View
   reason: handle or same-name channel already exists (2026-12-15 API check)
+about_description: |
+  See inside the things you use every day.
+
+  Three Layer View opens up one everyday object or machine per Short, layer by layer, until the clever part clicks. Clear, accurate and quick.
+
+  New Shorts every week.
