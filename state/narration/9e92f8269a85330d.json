@@ -1,0 +1,678 @@
+{
+ "model": "elevenlabs/eleven-v4",
+ "voice": "callum",
+ "timing_source": "speech",
+ "words": [
+  {
+   "text": "The",
+   "start": 0,
+   "end": 0.08
+  },
+  {
+   "text": "manager",
+   "start": 0.16,
+   "end": 0.48
+  },
+  {
+   "text": "gave",
+   "start": 0.56,
+   "end": 0.8
+  },
+  {
+   "text": "me",
+   "start": 0.88,
+   "end": 0.96
+  },
+  {
+   "text": "a",
+   "start": 1.04,
+   "end": 1.12
+  },
+  {
+   "text": "laminated",
+   "start": 1.16,
+   "end": 1.68
+  },
+  {
+   "text": "card",
+   "start": 1.76,
+   "end": 2.16
+  },
+  {
+   "text": "on",
+   "start": 2.2,
+   "end": 2.24
+  },
+  {
+   "text": "my",
+   "start": 2.32,
+   "end": 2.48
+  },
+  {
+   "text": "first",
+   "start": 2.56,
+   "end": 2.8
+  },
+  {
+   "text": "night.",
+   "start": 2.88,
+   "end": 3.52
+  },
+  {
+   "text": "Seven",
+   "start": 3.84,
+   "end": 4.16
+  },
+  {
+   "text": "rules.",
+   "start": 4.32,
+   "end": 5.08
+  },
+  {
+   "text": "He",
+   "start": 5.36,
+   "end": 5.44
+  },
+  {
+   "text": "said",
+   "start": 5.52,
+   "end": 5.6
+  },
+  {
+   "text": "I",
+   "start": 5.68,
+   "end": 5.84
+  },
+  {
+   "text": "only",
+   "start": 5.96,
+   "end": 6.08
+  },
+  {
+   "text": "had",
+   "start": 6.16,
+   "end": 6.32
+  },
+  {
+   "text": "to",
+   "start": 6.36,
+   "end": 6.4
+  },
+  {
+   "text": "remember",
+   "start": 6.48,
+   "end": 6.8
+  },
+  {
+   "text": "the",
+   "start": 6.88,
+   "end": 6.96
+  },
+  {
+   "text": "first",
+   "start": 7.04,
+   "end": 7.28
+  },
+  {
+   "text": "one.",
+   "start": 7.36,
+   "end": 7.68
+  },
+  {
+   "text": "Rule",
+   "start": 8.64,
+   "end": 8.8
+  },
+  {
+   "text": "one.",
+   "start": 9.12,
+   "end": 9.76
+  },
+  {
+   "text": "Never",
+   "start": 10.08,
+   "end": 10.16
+  },
+  {
+   "text": "answer",
+   "start": 10.48,
+   "end": 10.52
+  },
+  {
+   "text": "the",
+   "start": 10.56,
+   "end": 10.64
+  },
+  {
+   "text": "lobby",
+   "start": 10.96,
+   "end": 11.04
+  },
+  {
+   "text": "phone",
+   "start": 11.36,
+   "end": 11.44
+  },
+  {
+   "text": "after",
+   "start": 11.76,
+   "end": 11.84
+  },
+  {
+   "text": "midnight.",
+   "start": 12.08,
+   "end": 13.04
+  },
+  {
+   "text": "At",
+   "start": 13.2,
+   "end": 13.28
+  },
+  {
+   "text": "midnight,",
+   "start": 13.44,
+   "end": 14
+  },
+  {
+   "text": "the",
+   "start": 14.08,
+   "end": 14.2
+  },
+  {
+   "text": "parking",
+   "start": 14.32,
+   "end": 14.6
+  },
+  {
+   "text": "lot",
+   "start": 14.72,
+   "end": 14.8
+  },
+  {
+   "text": "lights",
+   "start": 15.12,
+   "end": 15.2
+  },
+  {
+   "text": "clicked",
+   "start": 15.52,
+   "end": 15.6
+  },
+  {
+   "text": "off,",
+   "start": 15.92,
+   "end": 16.28
+  },
+  {
+   "text": "the",
+   "start": 16.32,
+   "end": 16.4
+  },
+  {
+   "text": "way",
+   "start": 16.48,
+   "end": 16.56
+  },
+  {
+   "text": "he",
+   "start": 16.72,
+   "end": 16.8
+  },
+  {
+   "text": "said",
+   "start": 16.88,
+   "end": 16.96
+  },
+  {
+   "text": "they",
+   "start": 17.12,
+   "end": 17.24
+  },
+  {
+   "text": "would.",
+   "start": 17.36,
+   "end": 18.08
+  },
+  {
+   "text": "The",
+   "start": 18.16,
+   "end": 18.24
+  },
+  {
+   "text": "only",
+   "start": 18.4,
+   "end": 18.48
+  },
+  {
+   "text": "sound",
+   "start": 18.8,
+   "end": 18.88
+  },
+  {
+   "text": "left",
+   "start": 19.2,
+   "end": 19.32
+  },
+  {
+   "text": "was",
+   "start": 19.44,
+   "end": 19.48
+  },
+  {
+   "text": "the",
+   "start": 19.52,
+   "end": 19.6
+  },
+  {
+   "text": "ice",
+   "start": 19.84,
+   "end": 19.92
+  },
+  {
+   "text": "machine",
+   "start": 20.32,
+   "end": 20.4
+  },
+  {
+   "text": "humming",
+   "start": 20.56,
+   "end": 20.84
+  },
+  {
+   "text": "down",
+   "start": 20.96,
+   "end": 21
+  },
+  {
+   "text": "the",
+   "start": 21.04,
+   "end": 21.12
+  },
+  {
+   "text": "hall.",
+   "start": 21.44,
+   "end": 22.16
+  },
+  {
+   "text": "At",
+   "start": 22.32,
+   "end": 22.4
+  },
+  {
+   "text": "twelve",
+   "start": 22.48,
+   "end": 22.72
+  },
+  {
+   "text": "forty-one,",
+   "start": 22.88,
+   "end": 23.64
+  },
+  {
+   "text": "the",
+   "start": 23.68,
+   "end": 23.76
+  },
+  {
+   "text": "lobby",
+   "start": 24.08,
+   "end": 24.16
+  },
+  {
+   "text": "phone",
+   "start": 24.4,
+   "end": 24.48
+  },
+  {
+   "text": "rang.",
+   "start": 24.8,
+   "end": 25.52
+  },
+  {
+   "text": "I",
+   "start": 25.68,
+   "end": 25.76
+  },
+  {
+   "text": "didn't",
+   "start": 25.84,
+   "end": 26.12
+  },
+  {
+   "text": "touch",
+   "start": 26.24,
+   "end": 26.32
+  },
+  {
+   "text": "it.",
+   "start": 26.4,
+   "end": 27.12
+  },
+  {
+   "text": "It",
+   "start": 27.2,
+   "end": 27.28
+  },
+  {
+   "text": "rang",
+   "start": 27.6,
+   "end": 27.68
+  },
+  {
+   "text": "eleven",
+   "start": 28,
+   "end": 28.24
+  },
+  {
+   "text": "times.",
+   "start": 28.8,
+   "end": 29.6
+  },
+  {
+   "text": "Then",
+   "start": 29.76,
+   "end": 29.8
+  },
+  {
+   "text": "it",
+   "start": 29.84,
+   "end": 30
+  },
+  {
+   "text": "stopped.",
+   "start": 30.4,
+   "end": 31.12
+  },
+  {
+   "text": "And",
+   "start": 31.28,
+   "end": 31.44
+  },
+  {
+   "text": "then",
+   "start": 31.6,
+   "end": 31.92
+  },
+  {
+   "text": "the",
+   "start": 32,
+   "end": 32.08
+  },
+  {
+   "text": "ice",
+   "start": 32.32,
+   "end": 32.4
+  },
+  {
+   "text": "machine",
+   "start": 32.72,
+   "end": 32.8
+  },
+  {
+   "text": "stopped",
+   "start": 33.12,
+   "end": 33.28
+  },
+  {
+   "text": "too.",
+   "start": 33.52,
+   "end": 34.32
+  },
+  {
+   "text": "In",
+   "start": 34.4,
+   "end": 34.44
+  },
+  {
+   "text": "the",
+   "start": 34.48,
+   "end": 34.56
+  },
+  {
+   "text": "silence,",
+   "start": 34.8,
+   "end": 35.48
+  },
+  {
+   "text": "the",
+   "start": 35.52,
+   "end": 35.6
+  },
+  {
+   "text": "phone",
+   "start": 35.84,
+   "end": 35.92
+  },
+  {
+   "text": "rang",
+   "start": 36.24,
+   "end": 36.4
+  },
+  {
+   "text": "one",
+   "start": 36.56,
+   "end": 36.64
+  },
+  {
+   "text": "more",
+   "start": 36.8,
+   "end": 36.88
+  },
+  {
+   "text": "time.",
+   "start": 37.28,
+   "end": 38.08
+  },
+  {
+   "text": "And",
+   "start": 38.16,
+   "end": 38.24
+  },
+  {
+   "text": "I",
+   "start": 38.32,
+   "end": 38.4
+  },
+  {
+   "text": "picked",
+   "start": 38.56,
+   "end": 38.64
+  },
+  {
+   "text": "it",
+   "start": 38.68,
+   "end": 38.72
+  },
+  {
+   "text": "up.",
+   "start": 38.96,
+   "end": 39.6
+  },
+  {
+   "text": "The",
+   "start": 39.68,
+   "end": 39.84
+  },
+  {
+   "text": "voice",
+   "start": 40,
+   "end": 40.08
+  },
+  {
+   "text": "on",
+   "start": 40.16,
+   "end": 40.2
+  },
+  {
+   "text": "the",
+   "start": 40.24,
+   "end": 40.32
+  },
+  {
+   "text": "line",
+   "start": 40.64,
+   "end": 40.76
+  },
+  {
+   "text": "was",
+   "start": 40.88,
+   "end": 40.96
+  },
+  {
+   "text": "calm",
+   "start": 41.28,
+   "end": 41.6
+  },
+  {
+   "text": "and",
+   "start": 41.76,
+   "end": 41.84
+  },
+  {
+   "text": "tired.",
+   "start": 41.92,
+   "end": 42.96
+  },
+  {
+   "text": "It",
+   "start": 43.12,
+   "end": 43.2
+  },
+  {
+   "text": "said:",
+   "start": 43.44,
+   "end": 44.16
+  },
+  {
+   "text": "don't",
+   "start": 44.24,
+   "end": 44.48
+  },
+  {
+   "text": "go",
+   "start": 44.56,
+   "end": 44.64
+  },
+  {
+   "text": "to",
+   "start": 44.8,
+   "end": 44.92
+  },
+  {
+   "text": "room",
+   "start": 45.04,
+   "end": 45.2
+  },
+  {
+   "text": "six,",
+   "start": 45.6,
+   "end": 46.16
+  },
+  {
+   "text": "no",
+   "start": 46.24,
+   "end": 46.32
+  },
+  {
+   "text": "matter",
+   "start": 46.56,
+   "end": 46.64
+  },
+  {
+   "text": "what",
+   "start": 46.8,
+   "end": 46.88
+  },
+  {
+   "text": "you",
+   "start": 47.04,
+   "end": 47.12
+  },
+  {
+   "text": "hear.",
+   "start": 47.44,
+   "end": 48.16
+  },
+  {
+   "text": "I",
+   "start": 48.32,
+   "end": 48.4
+  },
+  {
+   "text": "knew",
+   "start": 48.48,
+   "end": 48.64
+  },
+  {
+   "text": "that",
+   "start": 48.8,
+   "end": 48.88
+  },
+  {
+   "text": "voice.",
+   "start": 49.28,
+   "end": 50
+  },
+  {
+   "text": "It",
+   "start": 50.08,
+   "end": 50.16
+  },
+  {
+   "text": "was",
+   "start": 50.32,
+   "end": 50.4
+  },
+  {
+   "text": "mine.",
+   "start": 50.8,
+   "end": 51.6
+  },
+  {
+   "text": "Then,",
+   "start": 51.92,
+   "end": 52.24
+  },
+  {
+   "text": "from",
+   "start": 52.4,
+   "end": 52.48
+  },
+  {
+   "text": "room",
+   "start": 52.64,
+   "end": 52.8
+  },
+  {
+   "text": "six,",
+   "start": 53.2,
+   "end": 53.6
+  },
+  {
+   "text": "someone",
+   "start": 53.92,
+   "end": 54
+  },
+  {
+   "text": "knocked.",
+   "start": 54.08,
+   "end": 54.96
+  },
+  {
+   "text": "From",
+   "start": 55.12,
+   "end": 55.16
+  },
+  {
+   "text": "the",
+   "start": 55.2,
+   "end": 55.28
+  },
+  {
+   "text": "inside.",
+   "start": 55.92,
+   "end": 56.24
+  }
+ ],
+ "characters": 707
+}
