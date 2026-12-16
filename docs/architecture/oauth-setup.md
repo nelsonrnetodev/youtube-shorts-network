@@ -1,6 +1,6 @@
 # Conectar os 10 canais à API oficial do YouTube (OAuth)
 
-Status: canais criados e conferidos pela API em 16/12/2026. Este guia é para o dono da conta Google e não exige terminal.
+Status: canais criados e conferidos pela API em 16/12/2026. Os 10 tokens foram conferidos pelo auth-check em 16/12/2026: todos OK. Este guia é para o dono da conta Google e não exige terminal.
 Fontes oficiais lidas em 16/12/2026:
 - Google Cloud Help, "Manage OAuth Clients" (support.google.com/cloud/answer/15549257) e "Manage App Audience" (…/15549945)
 - YouTube Data API Overview (developers.google.com/youtube/v3/getting-started)
