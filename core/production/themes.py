@@ -150,8 +150,8 @@ FILM: dict[str, list[tuple]] = {
     "ch06-food": [("Fredoka", "Fredoka-700.ttf", "700"), ("Nunito", "Nunito-800.ttf", "800")],
     "ch07-maps": [("Archivo", "Archivo-900.ttf", "900"), ("Archivo", "Archivo-800.ttf", "800"), ("Inter Tight", "InterTight-600.ttf", "600")],
     "ch08-words": [("Fraunces", "Fraunces-900.ttf", "900"), ("Fraunces", "Fraunces-600i.ttf", "600", "italic"), ("DM Mono", "DMMono-500.ttf", "500")],
-    "ch09-horror": [("Cormorant Garamond", "CormorantGaramond-500.ttf", "500"), ("Cormorant Garamond", "CormorantGaramond-400i.ttf", "400", "italic"),
-                    ("VT323", "VT323-400.ttf", "400")],
+    "ch09-horror": [("Cormorant Garamond", "CormorantGaramond-700.ttf", "700"), ("Cormorant Garamond", "CormorantGaramond-500.ttf", "500"),
+                    ("Cormorant Garamond", "CormorantGaramond-400i.ttf", "400", "italic"), ("Inter", "Inter-600.ttf", "600")],
     "ch10-psychology": [("Baloo 2", "Baloo2-800.ttf", "800"), ("Nunito", "Nunito-800.ttf", "800"), ("Nunito", "Nunito-700.ttf", "700")],
     "ch04-futuretech": [("Sora", "Sora-700.ttf", "700"), ("Orbitron", "Orbitron-700.ttf", "700")],
 }

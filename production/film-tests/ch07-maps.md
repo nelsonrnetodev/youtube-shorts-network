@@ -68,7 +68,7 @@ agents:
 In this town, the border runs right through some restaurants. It's Baarle-Hertog, and it's Belgian.
 [count: 22 | Belgian exclaves in the Netherlands]
 But it's not in one piece. There are 22 Belgian exclaves in the Netherlands, fully surrounded by Dutch land.
-[count: 7 | Dutch counter-enclaves ; mode=inner]
+[count: 7 | Dutch counter-enclaves ; mode=inner ; a=Netherlands ; b=Belgium]
 It gets weirder. Inside those sit 7 Dutch counter-enclaves. The Netherlands, inside Belgium, inside the Netherlands.
 [swap: Medieval treaties | Land swaps | Sales]
 Why? Medieval treaties, land swaps and sales between the Lords of Breda and the Dukes of Brabant.
@@ -76,5 +76,5 @@ Why? Medieval treaties, land swaps and sales between the Lords of Breda and the 
 In 1843, the Treaty of Maastricht made it official.
 [border: Move to the Belgian side ; a=Netherlands ; b=Belgium]
 Daily life gets funny. When Dutch restaurants had to close early, diners at some border restaurants simply moved to a table on the Belgian side.
-[reveal: 26 pieces, one town ; n=26]
+[reveal: 26 pieces, one town ; n=26 ; home=Belgium]
 Altogether, the municipality of Baarle-Hertog is made of 26 separate parcels of land. 26 pieces, one town. What's your country's weirdest border?

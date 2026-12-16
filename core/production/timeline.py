@@ -69,6 +69,8 @@ def scenes_of(s: Script) -> list[Scene]:
             args, kv = parse_direction(m.group(2))
             scenes.append(Scene(m.group(1), args, kv, ""))
             continue
+        if m:   # a direction no kit draws: dropping it would silently merge its lines into the shot before
+            raise ValueError(f"unknown shot kind [{m.group(1)}: ...]; known kinds: {', '.join(sorted(SCENE_TYPES))}")
         text = " ".join(INLINE_NOTE.sub(" ", line).split())
         if not text:
             continue
