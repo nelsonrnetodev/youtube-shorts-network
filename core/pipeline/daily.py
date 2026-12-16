@@ -12,7 +12,7 @@ Steps (each one safe to repeat; a step that cannot run says why in the report):
  4. QA           every new render goes through the full gate -> qa_passed = waiting for a human
  5. schedule     approved videos get slots (never before the channel's launch date)
  6. publish      dry run unless network.yaml production.live_publish is true (owner decision)
- 7. report       data/reports/daily-YYYY-MM-DD.md: sign-offs waiting, buffer per channel,
+ 7. report       state/reports/daily-YYYY-MM-DD.md: sign-offs waiting, buffer per channel,
                  how many scripts each channel still needs and the next ideas to write
 
 Human steps stay human: writing/fact-checking scripts and `approve` after watching the render.
@@ -32,7 +32,7 @@ from core.db import log, sync_channels
 from core.pipeline import flow, qa
 from core.pipeline.schedule import launch_date, network, plan
 
-REPORTS = ROOT / "data" / "reports"
+REPORTS = ROOT / "state" / "reports"   # committed: the run history
 DEFAULTS = {"daily_render_limit": 10, "daily_narration_budget_usd": 1.0, "min_balance_usd": 0.5,
             "schedule_horizon_days": 75, "publish_horizon_hours": 48, "live_publish": False,
             "fallback_price_per_char": 0.0001}
@@ -128,6 +128,10 @@ def produce(con: sqlite3.Connection, rep: Report, cfg: dict, *, dry: bool, rende
         if v["channel_id"] not in THEMES:
             rep.add("Produce", f"video {v['id']}: {v['channel_id']} has no editing template yet (wave 2)")
             continue
+        from core.pipeline.scripts import parse as _parse
+        if _parse(ROOT / v["script_path"]).meta.get("draft") is True:
+            rep.add("Produce", f"video {v['id']}: draft — waiting for a fact-check (remove `draft: true` when done)")
+            continue
         ok, checks = qa.run(con, v["id"], require_render=False)
         if not ok:
             rep.add("Produce", f"video {v['id']}: script QA fails ({', '.join(c.id for c in checks if c.blocking and not c.ok)})")
@@ -176,6 +180,46 @@ def produce(con: sqlite3.Connection, rep: Report, cfg: dict, *, dry: bool, rende
         done.append(v["id"])
         rep.add("Produce", f"video {v['id']} ({v['channel_id']}): rendered {Path(out).relative_to(ROOT)} (${cost:.3f})")
     return done
+
+
+def rebuild_renders(con: sqlite3.Connection, rep: Report, *, dry: bool, render_fn=None) -> None:
+    """A new machine has no renders (they are not stored). Rebuild every render a video in
+    qa_passed/approved/scheduled needs, from its cached narration take (free). A rebuilt render
+    keeps its sign-off only if its inputs are unchanged (flow.fingerprint)."""
+    from core.production import narrate
+    from core.production.themes import THEMES
+    from core.pipeline.scripts import parse
+    rows = [v for v in con.execute("SELECT * FROM videos WHERE status IN ('qa_passed','approved','scheduled') "
+                                   "AND render_path IS NOT NULL ORDER BY id")
+            if not (ROOT / v["render_path"]).exists()]
+    if not rows:
+        return
+    if render_fn is None:
+        from core.production.render import render as render_fn
+    for v in rows:
+        s = parse(ROOT / v["script_path"])
+        voice = THEMES.get(v["channel_id"], {}).get("voice", {})
+        cached = voice.get("provider") == "openrouter" and (
+            narrate.CACHE / f"{narrate.cache_key(narrate.narration_text(s), voice)}.raw.mp3").exists()
+        if not cached:
+            rep.add("Produce", f"video {v['id']}: render missing and its narration take is not in state/ — not rebuilt")
+            continue
+        if dry:
+            rep.add("Produce", f"video {v['id']}: would rebuild its render from the cached take (free)")
+            continue
+        try:
+            render_fn(ROOT / v["script_path"], tts=True)
+        except Exception as e:  # noqa: BLE001
+            rep.add("Produce", f"video {v['id']}: rebuild failed: {str(e)[-300:]}")
+            continue
+        if v["status"] in ("approved", "scheduled") and flow.fingerprint(v) != v["approved_sha"]:
+            con.execute("UPDATE videos SET status='qa_passed', publish_at=NULL, qa_signed_by=NULL, approved_sha=NULL,"
+                        " updated_at=datetime('now') WHERE id=?", (v["id"],))
+            log(con, "signoff_voided", "rebuilt render differs from the signed-off inputs", v["channel_id"], v["id"])
+            rep.add("Produce", f"video {v['id']}: rebuilt, but its inputs changed since sign-off — needs a new sign-off")
+        else:
+            rep.add("Produce", f"video {v['id']}: render rebuilt from the cached take (sign-off kept)")
+    con.commit()
 
 
 def run_qa(con: sqlite3.Connection, rep: Report, ids: list[int]) -> None:
@@ -236,8 +280,14 @@ def waiting(con: sqlite3.Connection, rep: Report) -> None:
     for v in rows:
         rep.add("Waiting for you", f"video {v['id']} {v['channel_id']} “{v['title']}” — watch {v['render_path']}, then "
                                    f"`python -m core.cli approve {v['id']} --reviewer \"Your Name\"` or `reject {v['id']} --reason ...`")
-    if not rows:
-        rep.add("Waiting for you", "no sign-offs pending")
+    from core.pipeline.scripts import parse
+    drafts = [v for v in con.execute("SELECT id, channel_id, script_path FROM videos WHERE status='scripted' ORDER BY id")
+              if (ROOT / v["script_path"]).exists() and parse(ROOT / v["script_path"]).meta.get("draft") is True]
+    for v in drafts:
+        rep.add("Waiting for you", f"fact-check video {v['id']} {v['channel_id']} {v['script_path']} against its sources, "
+                                   f"then remove `draft: true`")
+    if not rows and not drafts:
+        rep.add("Waiting for you", "nothing pending")
 
 
 def run(con: sqlite3.Connection, *, dry: bool = False, today: date | None = None, net: dict | None = None,
@@ -252,6 +302,7 @@ def run(con: sqlite3.Connection, *, dry: bool = False, today: date | None = None
         mem.row_factory = sqlite3.Row
         con = mem
     sync_channels(con)
+    rebuild_renders(con, rep, dry=dry, render_fn=render_fn)
     intake(con, rep)
     produced = produce(con, rep, cfg, dry=dry, render_fn=render_fn, balance_fn=balance_fn, price_fn=price_fn)
     if not dry:

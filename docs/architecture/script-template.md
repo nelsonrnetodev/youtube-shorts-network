@@ -15,6 +15,7 @@ unique_insight: "The caller is the narrator from a later night, warning himself 
 original: true            # we wrote it; not read from a site, Reddit or the news
 fiction: true             # true only on the horror channel; adds a fiction note to the description
 sources: []               # source URLs; required on every nonfiction channel
+draft: true              # set by machine-written scripts; remove after a human fact-check (nothing is narrated before)
 synthetic_media: false    # realistic AI depiction of a real person, place or event? -> containsSyntheticMedia
 sensitive_advice: false   # health, finance, legal or political advice blocks publication
 paid_product_placement: false

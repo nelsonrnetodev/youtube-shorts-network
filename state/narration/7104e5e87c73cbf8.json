@@ -1,0 +1,523 @@
+{
+ "model": "elevenlabs/eleven-v3",
+ "voice": "lily",
+ "timing_source": "speech",
+ "words": [
+  {
+   "text": "Flex",
+   "start": 0,
+   "end": 0.32
+  },
+  {
+   "text": "your",
+   "start": 0.352,
+   "end": 0.48
+  },
+  {
+   "text": "arm.",
+   "start": 0.58,
+   "end": 0.96
+  },
+  {
+   "text": "Now",
+   "start": 1.3,
+   "end": 2.32
+  },
+  {
+   "text": "look",
+   "start": 2.368,
+   "end": 2.56
+  },
+  {
+   "text": "at",
+   "start": 2.613,
+   "end": 2.72
+  },
+  {
+   "text": "it.",
+   "start": 2.8,
+   "end": 3.12
+  },
+  {
+   "text": "That",
+   "start": 3.376,
+   "end": 4.4
+  },
+  {
+   "text": "little",
+   "start": 4.434,
+   "end": 4.64
+  },
+  {
+   "text": "bump",
+   "start": 4.736,
+   "end": 5.12
+  },
+  {
+   "text": "moving",
+   "start": 5.177,
+   "end": 5.52
+  },
+  {
+   "text": "under",
+   "start": 5.56,
+   "end": 5.76
+  },
+  {
+   "text": "the",
+   "start": 5.78,
+   "end": 5.84
+  },
+  {
+   "text": "skin?",
+   "start": 5.936,
+   "end": 6.36
+  },
+  {
+   "text": "The",
+   "start": 6.64,
+   "end": 7.36
+  },
+  {
+   "text": "Romans",
+   "start": 7.463,
+   "end": 8.08
+  },
+  {
+   "text": "called",
+   "start": 8.126,
+   "end": 8.4
+  },
+  {
+   "text": "it",
+   "start": 8.453,
+   "end": 8.56
+  },
+  {
+   "text": "a",
+   "start": 8.68,
+   "end": 8.8
+  },
+  {
+   "text": "mouse.",
+   "start": 8.893,
+   "end": 9.44
+  },
+  {
+   "text": "In",
+   "start": 10.027,
+   "end": 10.32
+  },
+  {
+   "text": "Latin,",
+   "start": 10.4,
+   "end": 10.88
+  },
+  {
+   "text": "mus",
+   "start": 11.12,
+   "end": 11.84
+  },
+  {
+   "text": "meant",
+   "start": 11.947,
+   "end": 12.48
+  },
+  {
+   "text": "mouse,",
+   "start": 12.6,
+   "end": 13.28
+  },
+  {
+   "text": "and",
+   "start": 13.48,
+   "end": 14.08
+  },
+  {
+   "text": "musculus",
+   "start": 14.18,
+   "end": 15.04
+  },
+  {
+   "text": "meant",
+   "start": 15.147,
+   "end": 15.68
+  },
+  {
+   "text": "little",
+   "start": 15.771,
+   "end": 16.32
+  },
+  {
+   "text": "mouse.",
+   "start": 16.413,
+   "end": 16.96
+  },
+  {
+   "text": "To",
+   "start": 17.253,
+   "end": 17.84
+  },
+  {
+   "text": "Roman",
+   "start": 17.933,
+   "end": 18.4
+  },
+  {
+   "text": "eyes,",
+   "start": 18.528,
+   "end": 19.28
+  },
+  {
+   "text": "a",
+   "start": 19.36,
+   "end": 19.44
+  },
+  {
+   "text": "flexed",
+   "start": 19.536,
+   "end": 20
+  },
+  {
+   "text": "biceps",
+   "start": 20.08,
+   "end": 20.72
+  },
+  {
+   "text": "looked",
+   "start": 20.777,
+   "end": 21.12
+  },
+  {
+   "text": "like",
+   "start": 21.152,
+   "end": 21.28
+  },
+  {
+   "text": "the",
+   "start": 21.34,
+   "end": 21.52
+  },
+  {
+   "text": "back",
+   "start": 21.584,
+   "end": 21.84
+  },
+  {
+   "text": "of",
+   "start": 21.92,
+   "end": 22.08
+  },
+  {
+   "text": "a",
+   "start": 22.16,
+   "end": 22.24
+  },
+  {
+   "text": "little",
+   "start": 22.263,
+   "end": 22.4
+  },
+  {
+   "text": "mouse,",
+   "start": 22.48,
+   "end": 23.28
+  },
+  {
+   "text": "moving",
+   "start": 23.36,
+   "end": 23.84
+  },
+  {
+   "text": "under",
+   "start": 23.893,
+   "end": 24.16
+  },
+  {
+   "text": "the",
+   "start": 24.18,
+   "end": 24.24
+  },
+  {
+   "text": "skin.",
+   "start": 24.336,
+   "end": 24.88
+  },
+  {
+   "text": "And",
+   "start": 25.48,
+   "end": 25.84
+  },
+  {
+   "text": "here",
+   "start": 25.92,
+   "end": 26.24
+  },
+  {
+   "text": "is",
+   "start": 26.32,
+   "end": 26.48
+  },
+  {
+   "text": "the",
+   "start": 26.5,
+   "end": 26.56
+  },
+  {
+   "text": "strange",
+   "start": 26.63,
+   "end": 27.12
+  },
+  {
+   "text": "part.",
+   "start": 27.216,
+   "end": 27.68
+  },
+  {
+   "text": "Greek",
+   "start": 27.867,
+   "end": 28.8
+  },
+  {
+   "text": "did",
+   "start": 28.88,
+   "end": 29.12
+  },
+  {
+   "text": "the",
+   "start": 29.16,
+   "end": 29.28
+  },
+  {
+   "text": "same",
+   "start": 29.36,
+   "end": 29.68
+  },
+  {
+   "text": "thing.",
+   "start": 29.747,
+   "end": 30.16
+  },
+  {
+   "text": "The",
+   "start": 30.42,
+   "end": 31.2
+  },
+  {
+   "text": "Greek",
+   "start": 31.28,
+   "end": 31.68
+  },
+  {
+   "text": "word",
+   "start": 31.776,
+   "end": 32.16
+  },
+  {
+   "text": "mys",
+   "start": 32.38,
+   "end": 33.04
+  },
+  {
+   "text": "means",
+   "start": 33.147,
+   "end": 33.68
+  },
+  {
+   "text": "both",
+   "start": 33.76,
+   "end": 34.08
+  },
+  {
+   "text": "mouse",
+   "start": 34.187,
+   "end": 34.72
+  },
+  {
+   "text": "and",
+   "start": 34.96,
+   "end": 35.68
+  },
+  {
+   "text": "muscle.",
+   "start": 35.771,
+   "end": 36.48
+  },
+  {
+   "text": "Two",
+   "start": 36.68,
+   "end": 37.28
+  },
+  {
+   "text": "languages,",
+   "start": 37.352,
+   "end": 38.001
+  },
+  {
+   "text": "one",
+   "start": 38.18,
+   "end": 38.72
+  },
+  {
+   "text": "joke.",
+   "start": 38.816,
+   "end": 39.24
+  },
+  {
+   "text": "So",
+   "start": 39.627,
+   "end": 40.32
+  },
+  {
+   "text": "the",
+   "start": 40.36,
+   "end": 40.48
+  },
+  {
+   "text": "word",
+   "start": 40.576,
+   "end": 40.96
+  },
+  {
+   "text": "travelled",
+   "start": 41.008,
+   "end": 41.44
+  },
+  {
+   "text": "from",
+   "start": 41.472,
+   "end": 41.6
+  },
+  {
+   "text": "a",
+   "start": 41.68,
+   "end": 41.76
+  },
+  {
+   "text": "Latin",
+   "start": 41.84,
+   "end": 42.24
+  },
+  {
+   "text": "mouse",
+   "start": 42.347,
+   "end": 42.88
+  },
+  {
+   "text": "to",
+   "start": 42.987,
+   "end": 43.2
+  },
+  {
+   "text": "the",
+   "start": 43.22,
+   "end": 43.28
+  },
+  {
+   "text": "muscle",
+   "start": 43.349,
+   "end": 43.76
+  },
+  {
+   "text": "you",
+   "start": 43.84,
+   "end": 44.08
+  },
+  {
+   "text": "use",
+   "start": 44.18,
+   "end": 44.48
+  },
+  {
+   "text": "every",
+   "start": 44.56,
+   "end": 44.96
+  },
+  {
+   "text": "day.",
+   "start": 45.06,
+   "end": 45.4
+  },
+  {
+   "text": "Which",
+   "start": 45.56,
+   "end": 46.16
+  },
+  {
+   "text": "means",
+   "start": 46.227,
+   "end": 46.56
+  },
+  {
+   "text": "every",
+   "start": 46.64,
+   "end": 47.04
+  },
+  {
+   "text": "time",
+   "start": 47.104,
+   "end": 47.36
+  },
+  {
+   "text": "someone",
+   "start": 47.4,
+   "end": 47.68
+  },
+  {
+   "text": "shows",
+   "start": 47.747,
+   "end": 48.08
+  },
+  {
+   "text": "you",
+   "start": 48.12,
+   "end": 48.24
+  },
+  {
+   "text": "their",
+   "start": 48.28,
+   "end": 48.48
+  },
+  {
+   "text": "muscles,",
+   "start": 48.56,
+   "end": 49.28
+  },
+  {
+   "text": "they",
+   "start": 49.392,
+   "end": 49.84
+  },
+  {
+   "text": "are",
+   "start": 49.92,
+   "end": 50.16
+  },
+  {
+   "text": "really",
+   "start": 50.217,
+   "end": 50.56
+  },
+  {
+   "text": "showing",
+   "start": 50.62,
+   "end": 51.04
+  },
+  {
+   "text": "you",
+   "start": 51.12,
+   "end": 51.36
+  },
+  {
+   "text": "their",
+   "start": 51.467,
+   "end": 52
+  },
+  {
+   "text": "mice.",
+   "start": 52.112,
+   "end": 52.64
+  }
+ ],
+ "characters": 558
+}

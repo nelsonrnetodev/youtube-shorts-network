@@ -16,6 +16,7 @@ Commands:
 ```bash
 python -m core.cli produce channels/ch08-words/scripts/muscle-means-little-mouse.md --preview   # silent preview
 python -m core.cli produce <script> --tts --register        # AI narration with the channel's voice (P-22)
+python -m core.cli daily                                    # the whole daily cycle (P-23, docs/production/daily-run.md)
 python -m core.cli produce <script> --audio take1.wav --register   # recorded narration
 ```
 Setup: `pip install -r requirements.txt`, `python core/brand/fetch_fonts.py`, `cd production && npm ci`.

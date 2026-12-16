@@ -13,6 +13,7 @@ Location: channels/<id>/scripts/<slug>.md  (template: docs/architecture/script-t
     original: true              # written by us, not read from a site, Reddit or the news (QA 2)
     fiction: true               # true only for the horror channel (stories labelled fiction)
     sources: ["https://..."]    # required for factual channels (QA 8)
+    draft: true                 # scripts written by the scheduled run; nothing is narrated until a person fact-checks and removes it
     synthetic_media: false      # realistic AI depiction of a real person, place or event? (QA 5)
     sensitive_advice: false     # gives health/finance/legal/political advice? (QA 6, blocks)
     paid_product_placement: false
