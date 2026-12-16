@@ -1,0 +1,14 @@
+{
+ "source": "OpenRouter elevenlabs/eleven-v4, stock voice 'brian'",
+ "provider": "openrouter",
+ "model": "elevenlabs/eleven-v4",
+ "voice": "brian",
+ "timing_source": "speech",
+ "characters": 556,
+ "cache": "data/narration/375e6b5c1cf30389.raw.mp3",
+ "kind": "ai_voice",
+ "script": "/home/runner/work/youtube-shorts-network/youtube-shorts-network/channels/ch01-space/scripts/auto/2026-12-16-3r-if-earth-were-a-pea-how-big-would-the-sun-be.md",
+ "duration_s": 42.43,
+ "engine": "OpenMotion native (HyperFrames 0.9.7 + GSAP 3.15.0)",
+ "inputs_sha": "cbc5d1487a855d5c578ecf7410bc4d68bedf2f43211d69aaf0566f3744ab704e"
+}
