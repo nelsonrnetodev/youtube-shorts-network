@@ -1,0 +1,14 @@
+{
+ "source": "OpenRouter elevenlabs/eleven-v4, stock voice 'lily'",
+ "provider": "openrouter",
+ "model": "elevenlabs/eleven-v4",
+ "voice": "lily",
+ "timing_source": "speech",
+ "characters": 687,
+ "cache": "data/narration/a574929155f47840.raw.mp3",
+ "kind": "ai_voice",
+ "script": "/home/runner/work/youtube-shorts-network/youtube-shorts-network/channels/ch08-words/scripts/auto/2026-12-16-1r-the-number-hiding-inside-the-word-quarantine.md",
+ "duration_s": 56.37,
+ "engine": "OpenMotion native (HyperFrames 0.9.7 + GSAP 3.15.0)",
+ "inputs_sha": "e217e2e4a03bc287f50c164bdd8bfad27ab12c6f7a2c6921a2ac723e3f1de492"
+}
