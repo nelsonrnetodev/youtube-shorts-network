@@ -299,8 +299,9 @@ def cmd_autopilot(a):
     from core.pipeline import autopilot
     if not a.local:
         print("state load:", storage.load())
-    rep = autopilot.run(_con(), live=a.live, scheduled=a.scheduled)
+    rep = autopilot.run(_con(), live=a.live, scheduled=a.scheduled, max_renders=a.max_renders)
     print(rep.markdown())
+    print(f"rendered: {getattr(rep, 'rendered', 0)}")
     if a.live:
         print(f"report: {autopilot.write(rep)}")
         if not a.local:
@@ -444,6 +445,7 @@ def main(argv=None):
     s.add_argument("--live", action="store_true", help="spend and upload (default: plan only)")
     s.add_argument("--scheduled", action="store_true", help="started by the schedule (respects production.scheduled_runs_from)")
     s.add_argument("--local", action="store_true", help="do not load/save state/")
+    s.add_argument("--max-renders", type=int, help="render at most this many Shorts in this step (one-at-a-time runs)")
     s.set_defaults(f=cmd_autopilot)
     s = sub.add_parser("agents", help="daily agents: needs, draft (OpenAI), brief, apply-review, accept, check, finalize")
     s.add_argument("action", choices=["needs", "brief", "check", "finalize", "draft", "accept", "apply-review"])

@@ -78,6 +78,7 @@ def price_per_char(model: str, fallback: float) -> float:
 class Report:
     day: str
     lines: dict[str, list[str]] = field(default_factory=dict)
+    rendered: int = 0
 
     def add(self, section: str, line: str) -> None:
         self.lines.setdefault(section, []).append(line)
@@ -191,7 +192,7 @@ def produce(con: sqlite3.Connection, rep: Report, cfg: dict, *, dry: bool, rende
     return done
 
 
-def rebuild_renders(con: sqlite3.Connection, rep: Report, *, dry: bool, render_fn=None) -> None:
+def rebuild_renders(con: sqlite3.Connection, rep: Report, *, dry: bool, render_fn=None, limit: int | None = None) -> int:
     """A new machine has no renders (they are not stored). Rebuild every render a video in
     qa_passed/approved/scheduled needs, from its cached narration take (free). A rebuilt render
     keeps its sign-off only if its inputs are unchanged (flow.fingerprint)."""
@@ -202,10 +203,13 @@ def rebuild_renders(con: sqlite3.Connection, rep: Report, *, dry: bool, render_f
                                    "AND render_path IS NOT NULL ORDER BY id")
             if not (ROOT / v["render_path"]).exists()]
     if not rows:
-        return
+        return 0
     if render_fn is None:
         from core.production.render import render as render_fn
+    done = 0
     for v in rows:
+        if limit is not None and done >= limit:
+            break
         s = parse(ROOT / v["script_path"])
         voice = THEMES.get(v["channel_id"], {}).get("voice", {})
         cached = voice.get("provider") == "openrouter" and (
@@ -216,6 +220,7 @@ def rebuild_renders(con: sqlite3.Connection, rep: Report, *, dry: bool, render_f
         if dry:
             rep.add("Produce", f"video {v['id']}: would rebuild its render from the cached take (free)")
             continue
+        done += 1
         try:
             render_fn(ROOT / v["script_path"], tts=True)
         except Exception as e:  # noqa: BLE001
@@ -229,6 +234,7 @@ def rebuild_renders(con: sqlite3.Connection, rep: Report, *, dry: bool, render_f
         else:
             rep.add("Produce", f"video {v['id']}: render rebuilt from the cached take (sign-off kept)")
     con.commit()
+    return done
 
 
 def run_qa(con: sqlite3.Connection, rep: Report, ids: list[int]) -> None:

@@ -72,17 +72,22 @@ def _drafts(rep, *, dry: bool, fetch=None, today: str | None = None) -> None:
         rep.add("Agents", f"{r.channel} {r.draft}: " + (f"script {r.script}" if r.script else "REJECTED: " + "; ".join(hard)[:300]))
 
 
-def _catch_up(con, rep, cfg, *, dry: bool) -> None:
-    daily.rebuild_renders(con, rep, dry=dry)
+def _catch_up(con, rep, cfg, *, dry: bool, limit: int | None = None) -> int:
+    """Rebuild, take in, narrate + render, QA and approve. With `limit`, at most that many renders,
+    so a run can go one Short at a time and upload each as soon as it is ready."""
+    rebuilt = daily.rebuild_renders(con, rep, dry=dry, limit=limit) or 0
     daily.intake(con, rep)
-    produced = daily.produce(con, rep, cfg, dry=dry)
+    produced = []
+    if limit is None or rebuilt < limit:
+        produced = daily.produce(con, rep, cfg if limit is None else {**cfg, "daily_render_limit": limit - rebuilt}, dry=dry)
     if not dry:
         daily.run_qa(con, rep, produced)
         daily.auto_approve(con, rep, cfg)
+    return rebuilt + len(produced)
 
 
 def run(con: sqlite3.Connection, *, live: bool = False, now: datetime | None = None, net: dict | None = None,
-        fetch=None, scheduled: bool = False) -> daily.Report:
+        fetch=None, scheduled: bool = False, max_renders: int | None = None) -> daily.Report:
     net = net or network()
     cfg = daily.settings(net)
     now = now or datetime.now(timezone.utc)
@@ -100,7 +105,7 @@ def run(con: sqlite3.Connection, *, live: bool = False, now: datetime | None = N
         con = mem
     sync_channels(con)
     _drafts(rep, dry=dry, fetch=fetch, today=today.isoformat())
-    _catch_up(con, rep, cfg, dry=dry)
+    rep.rendered = _catch_up(con, rep, cfg, dry=dry, limit=max_renders)
 
     want = needs(con, net, now)
     rep.add("Agents", "Shorts still to write (free slots today + tomorrow, minus those in hand): "
@@ -117,5 +122,8 @@ def run(con: sqlite3.Connection, *, live: bool = False, now: datetime | None = N
 def write(rep: daily.Report) -> str:
     daily.REPORTS.mkdir(parents=True, exist_ok=True)
     p = daily.REPORTS / f"autopilot-{rep.day.split()[0]}.md"
-    p.write_text(rep.markdown().replace("# Daily production run", "# Autopilot run"), encoding="utf-8")
+    text = rep.markdown().replace("# Daily production run", "# Autopilot run")
+    if p.exists():   # one-Short-at-a-time runs add a section per step, so the day's report keeps every result
+        text = p.read_text(encoding="utf-8").rstrip() + f"\n\n---\n\n## Step at {datetime.now(timezone.utc):%H:%M} UTC\n\n" + text
+    p.write_text(text, encoding="utf-8")
     return p.relative_to(ROOT).as_posix()

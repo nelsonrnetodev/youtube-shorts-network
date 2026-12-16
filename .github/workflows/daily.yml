@@ -92,9 +92,23 @@ jobs:
           name: smoke-preview
           path: renders/previews/*.mp4
           retention-days: 2
-      - name: Autopilot
+      - name: Autopilot, one Short at a time (narrate, render, QA, approve, schedule, upload, save)
         if: inputs.mode != 'smoke'
-        run: python -m core.cli autopilot ${{ steps.mode.outputs.args }}
+        run: |
+          ARGS="${{ steps.mode.outputs.args }}"
+          if [ -z "$ARGS" ]; then python -m core.cli autopilot; exit 0; fi     # plan: one report, nothing spent
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          for step in $(seq 1 45); do
+            python -m core.cli autopilot $ARGS --max-renders 1 | tee step.txt
+            # every finished Short is saved and pushed at once, with its upload result in the day's report
+            git add state channels/*/scripts
+            if ! git diff --cached --quiet; then
+              git commit -q -m "daily: step $step $(date +%F\ %H:%M) ($(grep -m1 -oE 'uploaded[^)]*|scheduled[^,]*' step.txt || echo 'no upload'))"
+              for i in 1 2 3 4; do git pull -q --rebase origin main && git push -q origin HEAD:main && break; sleep $((i * 10)); done
+            fi
+            grep -q '^rendered: 0$' step.txt && break
+          done
       - name: Save state (database, scripts, consumed drafts, narration takes, reports, agent logs)
         if: always() && steps.mode.outputs.args != ''
         run: |
