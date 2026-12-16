@@ -1,0 +1,14 @@
+{
+ "source": "OpenRouter elevenlabs/eleven-v4, stock voice 'george'",
+ "provider": "openrouter",
+ "model": "elevenlabs/eleven-v4",
+ "voice": "george",
+ "timing_source": "speech",
+ "characters": 832,
+ "cache": "data/narration/ab4d9bb3b7af527c.raw.mp3",
+ "kind": "ai_voice",
+ "script": "/home/runner/work/youtube-shorts-network/youtube-shorts-network/channels/ch05-history/scripts/the-man-who-didnt-start-a-nuclear-war.md",
+ "duration_s": 59.87,
+ "engine": "OpenMotion native (HyperFrames 0.9.7 + GSAP 3.15.0)",
+ "inputs_sha": "d634ae949ec883fb5193703a09567f59e9be543c24fb7d82ecd10f66c71212f5"
+}
