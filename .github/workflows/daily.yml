@@ -1,7 +1,9 @@
 name: daily
 # The network's unattended day (P-26, P-27): at 08:30 America/Sao_Paulo the agents of every
-# channel research, write and review today's Shorts; the engine renders them, the QA gate checks
-# them, and approved Shorts go up to YouTube as private + publishAt for the 11:00 and 20:00 slots.
+# channel research, write and review the Shorts for the next free slots (today's that are still far
+# enough ahead, and tomorrow's); the engine renders them, the QA gate checks them, and approved Shorts
+# go up to YouTube as private + publishAt for their 11:00 and 20:00 slots. Each day's Shorts are
+# uploaded the day before, so a slow or failed run never empties a slot.
 #
 # Scheduled runs respect production.scheduled_runs_from (network/network.yaml): on 2026-12-16 the
 # owner starts the first run by hand. A manual run is a plan (no spend, no upload) unless mode=live.
@@ -23,7 +25,7 @@ concurrency:
 jobs:
   run:
     runs-on: ubuntu-latest
-    timeout-minutes: 180
+    timeout-minutes: 330   # ~20 renders at 3-7 min each on a 2-core runner, plus agents and uploads
     env:
       TZ: America/Sao_Paulo
       OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}

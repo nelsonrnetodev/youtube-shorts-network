@@ -124,6 +124,8 @@ def render(project: Path, out: Path, *, total: float, quality: str = "delivery",
     lint(project)
     out.parent.mkdir(parents=True, exist_ok=True)
     args = ["render", str(project), "-o", str(out), "--quality", quality, "--fps", "30", "--quiet"]
+    if quality == "delivery":   # YouTube re-encodes anyway; 12 Mb/s peak keeps grain-heavy Shorts under ~60 MB
+        args += ["--max-bitrate", "12M"]
     if start is not None:
         args += ["--start", str(start)]
     if end is not None:

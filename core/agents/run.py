@@ -125,7 +125,7 @@ def run_channel(channel: str, count: int, *, con: sqlite3.Connection | None = No
         recent = recent if recent is not None else recent_titles(con, channel)
         signals = market_signals(cfg) if st["signals"] and not roles.fiction(cfg) else []
         record["signals"] = signals
-        sys_, user = roles.researcher_prompt(cfg, brand, recent, signals, st["max_topics"], today)
+        sys_, user = roles.researcher_prompt(cfg, brand, recent, signals, max(st["max_topics"], count + 2), today)
         found, _ = ask(models["researcher"], sys_, user, ledger=ledger, role="researcher", web=not roles.fiction(cfg),
                        transport=transport, temperature=0.7)
         topics = [t for t in found.get("topics") or [] if isinstance(t, dict)]

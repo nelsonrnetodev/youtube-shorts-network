@@ -146,9 +146,12 @@ def test_needs_counts_free_slots_minus_videos_in_hand(tmp_path):
     net = network()
     at_0830 = datetime(2026, 12, 17, 11, 30, tzinfo=timezone.utc)     # 08:30 in Brasília
     want = autopilot.needs(con, net, at_0830)
-    assert set(want) == {d for d in agents.all_channels()} and set(want.values()) == {2}
+    assert set(want) == {d for d in agents.all_channels()} and set(want.values()) == {4}   # today 2 + tomorrow 2
     at_1000 = datetime(2026, 12, 17, 13, 0, tzinfo=timezone.utc)      # 10:00: the 11:00 slot is too close to write for
-    assert set(autopilot.needs(con, net, at_1000).values()) == {1}
+    assert set(autopilot.needs(con, net, at_1000).values()) == {3}
+    same_day = {**net, "agents": {**net["agents"], "days_ahead": 0}}
+    assert set(autopilot.needs(con, same_day, at_0830).values()) == {2}
+    assert set(autopilot.needs(con, same_day, at_1000).values()) == {1}
 
 
 def test_autopilot_plan_only_spends_nothing(tmp_path, monkeypatch):

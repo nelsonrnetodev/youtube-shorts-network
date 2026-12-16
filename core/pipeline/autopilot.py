@@ -6,10 +6,10 @@ the official API schedules. One command, run once a day at 08:30 America/Sao_Pau
 
 Order:
  1. catch up   sync, rebuild missing renders, intake, produce, QA, automatic approval
- 2. needs      free publish slots today per channel minus the Shorts already in hand
+ 2. needs      free publish slots today and tomorrow per channel minus the Shorts already in hand
  3. agents     researcher -> writer -> reviewer per channel, in parallel (core/agents/run.py)
  4. produce    the new scripts are narrated, rendered, gated and approved automatically
- 5. schedule   approved Shorts take today's 11:00 / 20:00 slots (private + publishAt)
+ 5. schedule   approved Shorts take the next free 11:00 / 20:00 slots (private + publishAt)
  6. publish    uploads through the YouTube Data API (only with --live and production.live_publish)
  7. report     state/reports/autopilot-YYYY-MM-DD.md
 """
@@ -33,15 +33,20 @@ def local_today(net: dict, now: datetime) -> date:
 
 
 def needs(con: sqlite3.Connection, net: dict, now: datetime) -> dict[str, int]:
-    """Per channel: today's free slots (still ahead of the upload lead time) minus Shorts in hand."""
+    """Per channel: free slots from now to the end of day +`agents.days_ahead` (still ahead of the
+    upload lead time) minus Shorts in hand. Writing a day ahead means a slow render or a failed run
+    never empties the next slot: tomorrow's Shorts are uploaded (private + publishAt) today."""
+    ag = net.get("agents") or {}
     lead = timedelta(minutes=net.get("publishing", {}).get("min_lead_minutes", 20))
     # producing, gating and uploading take time: a slot must be this far ahead to be worth writing for
-    work = timedelta(minutes=(net.get("agents") or {}).get("min_minutes_before_slot", 75))
+    work = timedelta(minutes=ag.get("min_minutes_before_slot", 75))
     today = local_today(net, now)
+    days = [today + timedelta(days=k) for k in range(int(ag.get("days_ahead", 1)) + 1)]
     out = {}
     for ch in con.execute("SELECT id, tier FROM channels ORDER BY id").fetchall():
         taken = _taken(con, ch["id"])
-        free = [s for s in day_slots(ch["id"], ch["tier"], today, net) if s.iso not in taken and s.at_utc >= now + lead + work]
+        free = [s for d in days for s in day_slots(ch["id"], ch["tier"], d, net)
+                if s.iso not in taken and s.at_utc >= now + lead + work]
         in_hand = con.execute(f"SELECT COUNT(*) FROM videos WHERE channel_id=? AND status IN ({','.join('?' * len(SUPPLY))})",
                               (ch["id"], *SUPPLY)).fetchone()[0]
         out[ch["id"]] = max(0, len(free) - in_hand)
@@ -79,7 +84,7 @@ def run(con: sqlite3.Connection, *, live: bool = False, now: datetime | None = N
     _catch_up(con, rep, cfg, dry=dry)
 
     want = needs(con, net, now)
-    rep.add("Agents", "needs today: " + ", ".join(f"{k} {v}" for k, v in want.items()))
+    rep.add("Agents", "Shorts to write (free slots today + tomorrow, minus those in hand): " + ", ".join(f"{k} {v}" for k, v in want.items()))
     if dry:
         rep.add("Agents", "plan only: agents not called (no spend)")
     elif any(want.values()):

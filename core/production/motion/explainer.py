@@ -128,7 +128,7 @@ def design(plan: dict) -> Comp:
     c.css.append(f"""
     .bg {{ background: {p['bg']}; }}
     #root, #root * {{ font-variant-numeric: lining-nums; }}  /* old-style figures (Cormorant) read 1 as I */
-    .tex {{ position: absolute; inset: -200px; }}
+    .tex {{ position: absolute; inset: -200px; will-change: transform; }}
     .stage {{ position: absolute; left: 0; top: {STAGE_TOP}px; width: {W}px; height: {STAGE_H}px; }}
     .center {{ position: absolute; left: 60px; right: {RIGHT_SAFE - 30}px; text-align: center; }}
     .hl {{ font-family: '{disp}'; font-weight: 800; color: {p['fg']}; line-height: 1.02; letter-spacing: -0.01em; }}
@@ -224,7 +224,7 @@ def _texture(pattern: str, p: dict) -> str:
 def _analog(c: Comp, p: dict, mono: str) -> None:
     """Found-footage furniture: grain, scanlines, a vignette and a running VHS timecode."""
     c.css.append(f"""
-    #grain {{ position: absolute; inset: -60px; opacity: .16; background-image:
+    #grain {{ position: absolute; inset: -60px; opacity: .10; will-change: transform; background-image:
       repeating-radial-gradient(circle at 17% 32%, #fff 0 1px, transparent 1px 3px),
       repeating-radial-gradient(circle at 73% 61%, #fff 0 1px, transparent 1px 4px); }}
     #scan {{ position: absolute; inset: 0; background: repeating-linear-gradient(0deg, rgba(0,0,0,.22) 0 2px, transparent 2px 5px); }}
@@ -235,7 +235,7 @@ def _analog(c: Comp, p: dict, mono: str) -> None:
     """)
     c.clip('<div id="grain"></div><div id="scan"></div><div id="vig"></div>', 0, c.total, track=8, role="furniture",
            style="z-index:35;pointer-events:none")
-    steps = max(1, int(c.total / 0.09))
+    steps = max(1, int(c.total / 0.12))   # grain jumps ~8x a second: film-like, and the encoder can keep up
     c.fromTo("#grain", 0, c.total, {"x": 0, "y": 0}, {"x": 37, "y": -23, "ease": f"steps({steps})"}, "none", note="grain")
     c.clip('<div id="tc"><b>&#9679;</b> PLAY <span id="tcv">03:12:00</span></div>', 0, c.total, track=7,
            role="furniture", style="z-index:36")

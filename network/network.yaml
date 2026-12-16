@@ -99,8 +99,8 @@ qa:
 # per Google Cloud project (doc 05); we stop well below it.
 # Daily production run (python -m core.cli daily; core/pipeline/daily.py)
 production:
-  daily_render_limit: 30           # renders per run (20 Shorts a day + rebuilds)
-  daily_narration_budget_usd: 2.50 # AI narration spend cap per run (about $0.05-0.07 per Short with Eleven v4)
+  daily_render_limit: 40           # renders per run (20 a day; up to 40 on the first day: today + tomorrow)
+  daily_narration_budget_usd: 3.00 # AI narration spend cap per run (about $0.05-0.07 per Short with Eleven v4)
   min_balance_usd: 0.50            # never narrate if it would take the OpenRouter balance below this
   schedule_horizon_days: 75        # approved videos get slots this far ahead (never before the launch date)
   publish_horizon_hours: 48        # uploads go up (private + publishAt) when due within this window
@@ -124,3 +124,4 @@ agents:
   parallel: 5                      # channels worked on at the same time
   signals: true                    # top recent niche Shorts titles (YouTube Data API) as pattern signals
   min_minutes_before_slot: 75      # a slot closer than this is not written for (render + upload time)
+  days_ahead: 1                    # write for today's remaining slots and tomorrow's: each day's Shorts are uploaded the day before

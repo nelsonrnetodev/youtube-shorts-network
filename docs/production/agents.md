@@ -7,9 +7,13 @@ Every day at **08:30 America/Sao_Paulo** the workflow `.github/workflows/daily.y
 ## 1. The day, step by step (`core/pipeline/autopilot.py`)
 
 1. **Catch up.** Rebuild renders from `state/`, take in scripts, produce, run QA, auto-approve.
-2. **Needs.** Count each channel's free slots today. A slot counts only if it is at least
+2. **Needs.** Count each channel's free slots from now to the end of tomorrow
+   (`agents.days_ahead: 1`). A slot counts only if it is at least
    `publishing.min_lead_minutes` + `agents.min_minutes_before_slot` (20 + 75 min) away.
    Videos already in hand (scripted, produced, QA-passed or approved) are subtracted.
+   - **Steady state:** today's Shorts went up yesterday, so the 08:30 run writes tomorrow's 2.
+     A render on a 2-core runner takes 3–7 min, so the run never races the 11:00 slot.
+   - **First run (2026-12-16):** today's 20:00 slot plus tomorrow's two, so 3 per channel.
 3. **Balance check.** The agents run only if the OpenRouter balance covers
    `min_balance_usd` plus `budget_per_channel_usd` for every channel that needs a Short.
 4. **Agents** (below). They run 5 channels at a time; each channel has its own budget.
@@ -67,7 +71,7 @@ tokens (input/output). Eleven v4 narration was $0.00008 a character.
 | Agents, per channel per day | $0.25–0.45 (hard cap $1.00) |
 | Agents, network per day | $2.5–4.5 |
 | Narration, 20 Shorts per day | $0.9–1.3 a day ($27–40 a month) |
-| GitHub Actions (private repo, ~60–90 min a day) | ~$10–15 a month beyond the free 2,000 min |
+| GitHub Actions (private repo, ~1.5–2.5 h a day) | ~$15–25 a month beyond the free 2,000 min (check GitHub billing) |
 
 The real figures come from the run logs. Each report has the actual cost of every call.
 
