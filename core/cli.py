@@ -320,6 +320,21 @@ def cmd_agents(a):
         con = _con()
         sync_channels(con)
         print(_json.dumps(autopilot.needs(con, network(), datetime.now(timezone.utc)), indent=1))
+    elif a.action == "brief" and a.role == "developer":
+        from core.agents import developer
+        if not a.draft:
+            raise SystemExit("the developer needs --draft")
+        print(developer.brief(Path(a.draft)))
+    elif a.action == "apply-dev":   # P-35: lint the developer's props, preflight the film, save the contact sheet
+        from core.agents import developer
+        dev = developer.apply(Path(a.target))
+        print(_json.dumps({"draft": a.target, **dev}, indent=1))
+        if not dev["ok"]:
+            raise SystemExit(1)
+    elif a.action == "dev-all":   # P-35: free pass over today's drafts; lists the ones the developer must draw for
+        from core.agents import developer, openai_drafts
+        for line in developer.apply_all(openai_drafts.pending_reviews()):
+            print(line)
     elif a.action == "brief":
         topic = _json.loads(Path(a.topic).read_text(encoding="utf-8")) if a.topic else None
         draft = None
@@ -333,7 +348,7 @@ def cmd_agents(a):
                          *[p for p in problems if not p.startswith("reviewer did not pass")]]
                 draft = {"feedback": notes, "previous": d.get("draft")}
         print(agents.brief(a.target or (d.get("channel") if a.draft else None), a.role, count=a.count, topic=topic,
-                           draft=draft, con=_con()))
+                           draft=draft, con=_con(), preview=((d.get("dev") or {}).get("preview") if a.draft else None)))
     elif a.action == "check":
         d, problems, _, _ = agents.check(Path(a.target), verify=a.verify)
         hard = agents.blocking(problems)
@@ -373,6 +388,9 @@ def cmd_agents(a):
             d["draft"] = rv["draft"]
         d["review"] = {k: v for k, v in rv.items() if k != "draft"}
         path.write_text(_json.dumps(d, indent=1, ensure_ascii=False), encoding="utf-8")
+        from core.agents import developer
+        if d.get("dev") and d["dev"].get("directions") != developer.directions_sha(d):
+            developer.apply(path)   # the reviewer changed a shot: rebuild the preview (free, no narration)
         _, problems, _, _ = agents.check(path)
         hard = agents.blocking(problems)
         print(_json.dumps({"draft": a.target, "ok": not hard, "blocking": hard}, indent=1))
@@ -463,13 +481,13 @@ def main(argv=None):
     s = sub.add_parser("remove-uploads", help="delete every uploaded video of all channels from YouTube (keeps narration)")
     s.add_argument("--live", action="store_true", help="really delete (default: list what would be deleted)")
     s.set_defaults(f=cmd_remove)
-    s = sub.add_parser("agents", help="daily agents: needs, draft (OpenAI), brief, apply-review, accept, check, finalize")
-    s.add_argument("action", choices=["needs", "brief", "check", "finalize", "draft", "accept", "apply-review"])
+    s = sub.add_parser("agents", help="daily agents: needs, draft (OpenAI), brief, apply-dev, apply-review, accept, check, finalize")
+    s.add_argument("action", choices=["needs", "brief", "check", "finalize", "draft", "accept", "apply-review", "apply-dev", "dev-all"])
     s.add_argument("target", nargs="?", help="brief/draft: channel id; check/apply-review: draft json")
     s.add_argument("--live", action="store_true", help="draft: call the OpenAI API (default: plan only)")
     s.add_argument("--budget", type=float, help="draft: USD cap for this run (default: agents.openai.budget_usd)")
     s.add_argument("--review", help="apply-review: the reviewer's JSON answer")
-    s.add_argument("--role", choices=["researcher", "writer", "reviewer"])
+    s.add_argument("--role", choices=["researcher", "writer", "developer", "reviewer"])
     s.add_argument("--count", type=int, default=1, help="brief researcher: Shorts to find topics for")
     s.add_argument("--topic", help="brief writer: a json file with one topic")
     s.add_argument("--draft", help="brief writer/reviewer: a draft json file")

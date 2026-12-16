@@ -393,5 +393,7 @@
     F.captions(g, t, { family: FONT.d, size: 50, weight: 700, color: C.ink, hi: C.red, y: 1500, maxWords: 4, maxChars: 24, enter: "rise", box: 0.82, boxColor: "rgba(244,236,216,0.9)", radius: 2, pad: 20 });
     F.grain(g, t, 0.05, 15);
   };
-  F.kits["ch05-history"] = { shots, transition, overlay, fallback: "plate", xfade: 0.6, ground: C.parch };
+  const API = { C, FONT, solid, ink, hatch, cross };
+  const adopt = (n, fn) => { PLATES[n] = (g, p, t, o) => fn(g, p, t, API, o); };
+  F.kits["ch05-history"] = { shots, transition, overlay, adopt, api: API, fallback: "plate", xfade: 0.6, ground: C.parch };
 })();

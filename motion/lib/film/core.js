@@ -371,6 +371,20 @@
   F.errors = (window.__FILM_ERRORS = window.__FILM_ERRORS || []);
   F.warns = (window.__FILM_WARNS = window.__FILM_WARNS || []);
   F.watch = !!window.__FILM_WATCH;
+  // ------------------------------------------------------------------ props (developer agent, P-35)
+  F.props = {};
+  /** F.prop("ch03-business", "lighthouse", fn): a drawing in the channel's own idiom (see film_catalog.PROP_API) */
+  F.prop = (ch, name, fn) => {
+    const n = String(name == null ? "" : name).toLowerCase().trim();
+    if (!/^[a-z][a-z0-9-]{1,31}$/.test(n) || typeof fn !== "function") { F.fail("prop " + n, "needs a lowercase id and a function"); return; }
+    (F.props[ch] = F.props[ch] || {})[n] = fn;
+  };
+  /** a prop never breaks its shot: its canvas state is isolated and an error is logged (preflight then fails) */
+  F.guardProp = (n, fn) => (...a) => {
+    const g = a[0] && typeof a[0].save === "function" ? a[0] : null;
+    if (g) g.save();
+    try { return fn(...a); } catch (e) { F.fail("prop " + n, e); return undefined; } finally { if (g) g.restore(); }
+  };
   F.fail = (where, err) => {
     const msg = where + ": " + (err && err.message ? err.message : String(err));
     if (!F.errors.includes(msg)) { F.errors.push(msg); console.error(msg); }
@@ -379,6 +393,13 @@
     const kit = F.kits[D.channel];
     if (!kit || !g) return;
     t = F.clamp(t, 0, D.total - 0.001); F.now = t;
+    if (!kit._adopted) {   // drawings the developer agent added for this channel join the kit's own library
+      kit._adopted = true;
+      for (const [n, fn] of Object.entries(F.props[D.channel] || {})) {
+        if (!kit.adopt) { F.fail("prop " + n, "this channel takes no props"); break; }
+        try { kit.adopt(n, F.guardProp(n, fn), kit.api || {}); } catch (e) { F.fail("prop " + n, e); }
+      }
+    }
     if (kit.prepare && !kit._prepared) { kit.prepare(D); kit._prepared = true; }
     const i = shotIndex(t), s = D.shots[i], X = kit.xfade == null ? 0.6 : kit.xfade;
     const nx = D.shots[i + 1], pv = D.shots[i - 1];

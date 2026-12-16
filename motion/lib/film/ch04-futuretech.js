@@ -71,13 +71,19 @@
     [/screen|display|headset|phone|glasses|vr|ar\b/, "screen"], [/car|vehicle|truck|ev\b/, "car"], [/drone|aircraft|air taxi|plane/, "drone"], [/robot|humanoid|android/, "robot"], [/sphere|planet|globe/, "sphere"]];
   const KNOWN_SHAPES = new Set(["torus", "chip", "qubit", "sphere", "chamber", "lock", "battery", "rocket", "panel", "dna", "brain", "screen", "car", "drone", "robot"]);
   /** obj= or the device's own name picks the shape; anything else is the generic lattice */
+  const PTS = {};   // props: (P, R, ring, api) push [x, y, z] points (about ±300) into P
   const shapeOf = (obj, name) => { const o = String(obj || "").toLowerCase().trim(); if (KNOWN_SHAPES.has(o)) return o;
     const n = (o + " " + String(name || "")).toLowerCase(); for (const [re, k] of SHAPE_ALIAS) if (re.test(n)) return k; return "generic"; };
   const shape = (name) => {
     if (SHAPES[name]) return SHAPES[name];
     const P = [], R = F.rng(F.hash(name));
     const ring = (n, fn) => { for (let k = 0; k < n; k++) P.push(fn(k / n * TAU)); };
-    if (name === "torus") {
+    if (PTS[name]) {
+      PTS[name](P, R, ring, API);
+      for (let k = P.length - 1; k >= 0; k--) if (!Array.isArray(P[k]) || !P[k].every((v) => isFinite(v))) P.splice(k, 1);
+      if (P.length > 6000) P.length = 6000;
+      if (!P.length) for (let k = 0; k < 400; k++) P.push([(R() - 0.5) * 400, (R() - 0.5) * 400, (R() - 0.5) * 400]);
+    } else if (name === "torus") {
       for (let i = 0; i < 18; i++) { const u = i / 18 * TAU; ring(40, (v) => [(240 + 90 * Math.cos(v)) * Math.cos(u), 90 * Math.sin(v), (240 + 90 * Math.cos(v)) * Math.sin(u)]); }
       for (let j = 0; j < 6; j++) { const v = j / 6 * TAU; ring(110, (u) => [(240 + 90 * Math.cos(v)) * Math.cos(u), 90 * Math.sin(v), (240 + 90 * Math.cos(v)) * Math.sin(u)]); }
     } else if (name === "chip") {
@@ -346,5 +352,7 @@
     F.captions(g, t, { family: FONT.d, size: 54, weight: 700, color: C.lav, hi: C.mint, y: 1500, maxWords: 4, maxChars: 24, enter: "rise", shadow: "rgba(0,0,0,0.95)", blur: 18 });
     F.grain(g, t, 0.04, 21);
   };
-  F.kits["ch04-futuretech"] = { shots, transition, overlay, fallback: "device", xfade: 0.4, ground: C.night };
+  const API = { C, FONT, TAU };
+  const adopt = (n, fn) => { KNOWN_SHAPES.add(n); PTS[n] = fn; };
+  F.kits["ch04-futuretech"] = { shots, transition, overlay, adopt, api: API, fallback: "device", xfade: 0.4, ground: C.night };
 })();

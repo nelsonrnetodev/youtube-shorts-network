@@ -305,5 +305,7 @@
     F.captions(g, t, { family: FONT.t, size: 52, weight: 700, color: C.ivory, hi: C.gilt, y: 1500, maxWords: 4, maxChars: 24, enter: "rise", shadow: "rgba(0,0,0,0.9)", blur: 16 });
     F.grain(g, t, 0.06, 11);
   };
-  F.kits["ch03-business"] = { shots, transition, overlay, prepare, fallback: "object", xfade: 0.5, ground: C.wood };
+  const API = { C, FONT, shadow, motif, card };
+  const adopt = (n, fn) => { OBJ[n] = (g, p, t) => fn(g, p, t, API); };
+  F.kits["ch03-business"] = { shots, transition, overlay, prepare, adopt, api: API, fallback: "object", xfade: 0.5, ground: C.wood };
 })();

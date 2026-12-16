@@ -24,8 +24,10 @@
     [/astronaut|crew|person|you\b/, "astronaut"],
   ];
   const KNOWN = new Set(["earth", "moon", "mars", "venus", "jupiter", "saturn", "neptune", "rocky", "sun", "pea", "craft", "comet", "blackhole", "reddwarf", "redgiant", "bluegiant", "astronaut"]);
+  const BODY = {};   // props: (g, r, t, api) drawn centred on 0,0 inside radius r
   const typeOf = (name, hint) => {
-    if (hint) { const h = String(hint).toLowerCase().trim(); if (KNOWN.has(h)) return h; name = h; }   // an unknown type= reads like a name
+    if (hint) { const h = String(hint).toLowerCase().trim(); if (KNOWN.has(h)) return h; name = h; }
+    if (BODY[String(name).toLowerCase().trim()]) return String(name).toLowerCase().trim();   // an unknown type= reads like a name
     const n = String(name).toLowerCase();
     for (const [re, t] of TYPES) if (re.test(n)) return t;
     return "rocky";
@@ -90,6 +92,7 @@
   /** draw a lit sphere. o: {rot, light (radians, direction of the sun), lit (0..1 terminator sweep), atmos} */
   const sphere = (g, type, x, y, r, t, o = {}) => {
     if (r < 0.6) { F.circle(g, x, y, Math.max(r, 0.6), C.cream); return; }
+    if (BODY[type]) { g.save(); g.translate(x, y); BODY[type](g, r, t, API); g.restore(); return; }
     if (STAR[type]) return star(g, type, x, y, r, t);
     if (type === "blackhole") return blackhole(g, x, y, r, t);
     if (type === "craft") return craft(g, x, y, r, t);
@@ -547,5 +550,7 @@
     F.grain(g, t, 0.05, 3);
   };
 
-  F.kits["ch01-space"] = { shots, transition, overlay, fallback: "body", xfade: 0.7, ground: C.void };
+  const API = { C, FONT, sphere: (g, type, x, y, r, t) => sphere(g, type, x, y, r, t), craft, astronaut };
+  const adopt = (n, fn) => { KNOWN.add(n); BODY[n] = fn; };
+  F.kits["ch01-space"] = { shots, transition, overlay, adopt, api: API, fallback: "body", xfade: 0.7, ground: C.void };
 })();

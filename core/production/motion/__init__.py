@@ -48,7 +48,7 @@ def engine_sha() -> str:
     """Hash of everything in the engine that shapes the picture or the sound."""
     h = hashlib.sha256()
     files = sorted([*Path(__file__).parent.glob("*.py"), ENGINE / "package-lock.json", ENGINE / "lib" / "geo.mjs",
-                    *(ENGINE / "lib" / "film").glob("*.js")])
+                    *(ENGINE / "lib" / "film").rglob("*.js")])
     for f in files:
         if f.is_file():
             h.update(f.relative_to(ROOT).as_posix().encode() + b"\0" + f.read_bytes() + b"\0")

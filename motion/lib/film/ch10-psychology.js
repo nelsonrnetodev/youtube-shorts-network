@@ -40,6 +40,10 @@
   };
   const marsh = (g, x, y, s, t) => { g.save(); g.translate(x, y); shadowEl(g, 0, 4, 40 * s); g.fillStyle = "#FFFFFF"; g.strokeStyle = C.ink; g.lineWidth = 5;
     F.rrect(g, -32 * s, -54 * s, 64 * s, 54 * s, 18 * s); g.fill(); g.stroke(); g.fillStyle = F.rgba(C.blush, 0.8); F.rrect(g, -32 * s, -54 * s, 64 * s, 16 * s, 12 * s); g.fill(); g.restore(); };
+  // the treat of the film: the marshmallow, or a prop (g, t, api) drawn standing on y = 0 inside about 70 × 60 px
+  const TREATS = {}; let treat = marsh;
+  const prepare = (D) => { const k = D.shots.map((x) => x.kv.item || x.kv.treat).find(Boolean), n = String(k || "").toLowerCase().trim();
+    treat = TREATS[n] ? (g, x, y, sc, t) => { g.save(); g.translate(x, y); shadowEl(g, 0, 4, 40 * sc); g.scale(sc, sc); TREATS[n](g, t, API); g.restore(); } : marsh; };
   const pill = (g, txt, x, y, p, col = C.butter, size = 52, rot = -0.03) => {
     if (p <= 0) return; const o = { family: FONT.d, size, weight: 800 }, w = F.measure(g, txt, o) + 70, k = E.back(F.clamp(p));
     g.save(); g.translate(x, y); g.rotate(rot); g.scale(k, k); g.fillStyle = col; g.strokeStyle = C.ink; g.lineWidth = 5;
@@ -64,7 +68,7 @@
     g.fillStyle = C.mint; g.strokeStyle = C.ink; g.lineWidth = 6; F.rrect(g, 200, 960, 680, 60, 24); g.fill(); g.stroke(); g.fillRect(260, 1020, 30, 160); g.fillRect(790, 1020, 30, 160); g.strokeRect(260, 1020, 30, 160); g.strokeRect(790, 1020, 30, 160);
     const wob = Math.sin(t * 5) * 0.06 * F.seg(t, sp0 + 0.8, sp1);
     blob(g, 380, 960, 120, C.sky, t, { look: 0.9 + Math.sin(t * 3) * 0.1, tilt: wob, seed: 1, mouth: -1 });
-    marsh(g, 700, 960, 1.4, t);
+    treat(g, 700, 960, 1.4, t);
     timerDial(g, 830, 560, 90, F.tw(t, sp0, sp1, E.lin) * 0.6, t);
     g.restore();
     pill(g, F.arg(s, 0, ""), W / 2, 340, F.seg(t, sp0 + 0.3, sp0 + 0.8), C.butter, 64);
@@ -88,7 +92,7 @@
     blob(g, F.lerp(-120, 230, arrive), FLOOR, 110, C.butter, t, { coat: true, seed: 3, look: 0.6 });
     // clipboard
     g.save(); g.translate(F.lerp(-120, 230, arrive) + 90, FLOOR - 110); g.rotate(0.2); g.fillStyle = "#FFFFFF"; g.strokeStyle = C.ink; g.lineWidth = 5; F.rrect(g, -30, -45, 60, 80, 8); g.fill(); g.stroke(); g.restore();
-    marsh(g, 700, FLOOR, 1.1 * F.seg(t, cue, cue + 0.3), t); marsh(g, 790, FLOOR, 1.1 * F.seg(t, cue + 0.1, cue + 0.4), t);
+    treat(g, 700, FLOOR, 1.1 * F.seg(t, cue, cue + 0.3), t); treat(g, 790, FLOOR, 1.1 * F.seg(t, cue + 0.1, cue + 0.4), t);
     pill(g, F.arg(s, 1, ""), W / 2, 1300, F.seg(t, cue + 0.2, cue + 0.7), C.mint, 46, 0.02);
   };
   /** [link: Waited longer | Higher scores ; note=illustration] — the children walk into a scatter plot */
@@ -152,7 +156,7 @@
     rows.forEach((r, k) => {
       const done = k === 1 && run >= 1 / ratio;
       blob(g, 200, r.y + 60, 70, r.col, t, { seed: 5 + k, look: done ? -0.5 : 0.6, tilt: done ? -0.15 : Math.sin(t * 4 + k) * 0.04, mouth: done ? 1 : -1 });
-      marsh(g, 330, r.y + 60, done ? 0 : 0.9, t);
+      treat(g, 330, r.y + 60, done ? 0 : 0.9, t);
       g.fillStyle = "#FFFFFF"; g.strokeStyle = C.ink; g.lineWidth = 6; F.rrect(g, 400, r.y - 20, 560, 70, 35); g.fill(); g.stroke();
       g.fillStyle = F.rgba(k ? C.rose : "#3BA77B", 0.9); F.rrect(g, 406, r.y - 14, Math.max(30, 548 * r.frac), 58, 29); g.fill();
       F.text(g, r.lbl.toUpperCase(), 400, r.y - 40, { family: FONT.d, size: 34, weight: 800, color: C.ink });
@@ -175,7 +179,7 @@
         g.strokeStyle = F.rgba(C.butter, 0.6 * rp); g.lineWidth = 8; for (let k = 0; k < 12; k++) { const an = k / 12 * Math.PI * 2 + lt * 0.3, r0 = 190 + 40 * rp; g.beginPath(); g.moveTo(W / 2 + Math.cos(an) * r0, 550 + Math.sin(an) * r0 - 90 * rp + 90); g.lineTo(W / 2 + Math.cos(an) * (r0 + 50), 550 + Math.sin(an) * (r0 + 50) - 90 * rp + 90); g.stroke(); }
         g.fillStyle = F.rgba(C.sky, 0.75); g.beginPath(); g.moveTo(W / 2 - 340 * rp, FLOOR); g.lineTo(W / 2 + 340 * rp, FLOOR); g.lineTo(W / 2 + 22, FLOOR - 560 * rp); g.lineTo(W / 2 - 22, FLOOR - 560 * rp); g.closePath(); g.fill();
         g.strokeStyle = "#FFFFFF"; g.lineWidth = 8; g.setLineDash([40, 40]); g.lineDashOffset = -lt * 120; g.beginPath(); g.moveTo(W / 2, FLOOR); g.lineTo(W / 2, FLOOR - 540 * rp); g.stroke(); g.setLineDash([]); }
-      marsh(g, W / 2, 960 + 8 * Math.sin(t * 2.2), 2.2 + 0.05 * Math.sin(t * 2), t);
+      treat(g, W / 2, 960 + 8 * Math.sin(t * 2.2), 2.2 + 0.05 * Math.sin(t * 2), t);
       // the crowd from the study hops in from both sides, all looking at the treat, then up the road
       PEOPLE.slice(0, 11).forEach((pp, k) => {
         const side = k < 6 ? -1 : 1, hx = 90 + k * 92, enter = E.out3(F.seg(t, s.t0 + 0.15 * (k % 6), s.t0 + 1.1 + 0.15 * (k % 6)));
@@ -203,5 +207,7 @@
     F.captions(g, t, { family: FONT.d, size: 58, weight: 800, color: C.ink, hi: C.rose, y: 1510, maxWords: 3, maxChars: 20, enter: "rise", box: 1, boxColor: "#FFFFFF", radius: 40, pad: 26 });
     F.grain(g, t, 0.035, 2);
   };
-  F.kits["ch10-psychology"] = { shots, transition, overlay, fallback: "test", xfade: 0.5, ground: C.wall };
+  const API = { C, FONT, blob, shadowEl };
+  const adopt = (n, fn) => { TREATS[n] = fn; };
+  F.kits["ch10-psychology"] = { shots, transition, overlay, prepare, adopt, api: API, fallback: "test", xfade: 0.5, ground: C.wall };
 })();

@@ -556,5 +556,7 @@
     F.captions(g, t, { family: FONT.d, size: 64, weight: 700, color: "rgba(233,226,211,0.86)", hi: "#FFFFFF", y: 1520, maxWords: 4, maxChars: 26, enter: "rise", shadow: "rgba(0,0,0,0.95)", blur: 22 });
     F.grain(g, t, 0.07, 19);
   };
-  F.kits["ch09-horror"] = { shots, transition, overlay, fallback: "scene", xfade: 0.5, ground: C.pitch };
+  const API = { C, FONT, LAMP, MOON, glow, paperTex, woodTex };
+  const adopt = (n, fn) => { OBJ[n] = (g, t, o) => fn(g, t, o || {}, API); };
+  F.kits["ch09-horror"] = { shots, transition, overlay, adopt, api: API, fallback: "scene", xfade: 0.5, ground: C.pitch };
 })();

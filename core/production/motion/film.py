@@ -59,8 +59,16 @@ def design(plan: dict) -> Comp:
         src = (MODULES / rel).read_text(encoding="utf-8")
         c.files[name] = f"window.{film_catalog.DATA_VARS[rel]} = {src};\n" if rel in film_catalog.DATA_VARS else src
         extra += f'\n  <script src="{name}"></script>'
-    c.head.append('<script src="data/film.js"></script>' + extra + '\n  <script src="lib/film/core.js"></script>\n'
-                  f'  <script src="lib/film/{ch}.js"></script>')
+    props = ""
+    for f in sorted((LIB / "props" / ch).glob("*.js")):   # drawings the developer agent added (P-35)
+        name = f"lib/film/props/{ch}/{f.name}"
+        c.files[name] = f.read_text(encoding="utf-8")
+        props += f'\n  <script src="{name}"></script>'
+    # generated code draws on the canvas and nothing else: no network, workers, frames or plugins
+    c.head.append('<meta http-equiv="Content-Security-Policy" content="connect-src \'none\'; worker-src \'none\'; '
+                  'frame-src \'none\'; object-src \'none\'; form-action \'none\'">\n  '
+                  '<script src="data/film.js"></script>' + extra + '\n  <script src="lib/film/core.js"></script>\n'
+                  f'  <script src="lib/film/{ch}.js"></script>' + props)
     c.css.append("    #film { position: absolute; left: 0; top: 0; width: %dpx; height: %dpx; }\n"
                  "    .fontwarm { position: absolute; left: -9999px; top: 0; opacity: 0; }" % (W, H))
     warm = "".join(f'<span class="fontwarm" style="font-family:\'{f}\'">Aa1</span>' for f in families)

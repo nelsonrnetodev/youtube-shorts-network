@@ -3,7 +3,7 @@ from datetime import datetime, timezone
 
 import pytest
 
-from core.agents import roles, run as agents, sources
+from core.agents import developer, roles, run as agents, sources
 from core.channels.channel_config import ROOT, load
 from core.db import connect, sync_channels
 from core.pipeline import autopilot, qa
@@ -102,9 +102,11 @@ def test_validate_film_shots_of_the_channel():
 def _draft_file(tmp_path, *, facts=FACTS, review=REVIEW_PASS, d=None, name="2026-12-16-1.json"):
     f = tmp_path / "drafts" / name
     f.parent.mkdir(parents=True, exist_ok=True)
-    f.write_text(json.dumps({"channel": "ch07-maps", "date": "2026-12-16",
-                             "topic": {"working_title": "True size of Greenland", "format": "F1", "hook": "H1", "facts": facts},
-                             "draft": d or draft(), "review": review, "revisions": 1}), encoding="utf-8")
+    rec = {"channel": "ch07-maps", "date": "2026-12-16",
+           "topic": {"working_title": "True size of Greenland", "format": "F1", "hook": "H1", "facts": facts},
+           "draft": d or draft(), "review": review, "revisions": 1}
+    rec["dev"] = {"ok": True, "problems": [], "props": [], "directions": developer.directions_sha(rec)}   # the developer built it
+    f.write_text(json.dumps(rec), encoding="utf-8")
     return f
 
 

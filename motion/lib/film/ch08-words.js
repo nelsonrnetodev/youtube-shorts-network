@@ -204,5 +204,7 @@
     F.captions(g, t, { family: FONT.m, size: 48, weight: 500, color: C.ink, hi: C.red, y: 1500, maxWords: 4, maxChars: 26, enter: "type", underline: C.red });
     F.grain(g, t, 0.045, 13);
   };
-  F.kits["ch08-words"] = { shots, transition, overlay, fallback: "word", xfade: 0.5, ground: C.cream };
+  const API = { C, FONT };
+  const adopt = (n, fn) => { LINES[n] = () => { const pts = fn(API); return Array.isArray(pts) && pts.length > 1 && pts.every((q) => q && isFinite(q[0]) && isFinite(q[1])) ? pts : LINES.hourglass(); }; };
+  F.kits["ch08-words"] = { shots, transition, overlay, adopt, api: API, fallback: "word", xfade: 0.5, ground: C.cream };
 })();

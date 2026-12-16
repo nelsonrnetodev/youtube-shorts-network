@@ -52,6 +52,7 @@ def brief(cfg: dict, brand: dict) -> str:
             f"Channel config (JSON):\n{json.dumps(keep, ensure_ascii=False)}")
 
 
+MAX_NEW_PROPS = 3           # new drawings the developer codes for one video (P-35)
 PROTAGONIST = "Ezra Vale"   # the recurring narrator of the horror channel (owner request 2026-12-16)
 
 
@@ -78,11 +79,12 @@ Today is {today}. Propose {n} premises for ORIGINAL one-minute horror stories fo
 - Every premise must be new: not an existing creepypasta, franchise, film, game, SCP, Backrooms or known urban legend
   character. Public-domain folklore may inspire a setting only if retold in a new story of our own.
 - Avoid premises close to these recent titles of ours: {json.dumps(recent[:60])}
+{props_rules(cfg)}
 
 Reply with JSON only:
 {{"topics": [{{"working_title": "...", "pillar": "...", "format": "F2", "hook": "H1", "premise": "2-3 sentences",
   "wrong_detail": "the small detail that is off", "twist": "the ending that recontextualizes the start",
-  "why_it_works": "..."}}]}}"""
+  "why_it_works": "...", "props": [{{"id": "...", "new": false, "what": "...", "look": "...", "moves": "..."}}]}}]}}"""
         return system, user
     user = f"""{brief(cfg, brand)}
 
@@ -103,6 +105,19 @@ Reply with JSON only:
     return system, user
 
 
+def props_rules(cfg: dict) -> str:
+    """What the researcher must hand over for the drawings (P-35): the props each topic needs."""
+    api = film_catalog.PROP_API.get(cfg["id"])
+    if not api:
+        return ""
+    return (f"""- Visuals: for each topic list 2 to 5 "props", the concrete things the video must SHOW (objects, machines,
+  buildings, creatures, food...). The channel already draws: {", ".join(film_catalog.library(cfg["id"]))}.
+  Reuse one of those ids whenever it fits. Otherwise invent a new id (lowercase-hyphen, e.g. "oil-lamp") and
+  describe it so a motion designer can draw it in the channel's style without seeing a picture: "look" = the
+  silhouette, proportions and main parts in 1-2 sentences; "moves" = what moves or changes on screen. At most 2
+  new ids per topic. Never a logo, a brand mark, a real person's face or anything with written text on it.""")
+
+
 def scout_prompt(cfg: dict, brand: dict, recent: list[str], signals: list[str], n: int, today: str,
                  web_search: bool = False) -> tuple[str, str]:
     """Step 1 of the OpenAI research (P-30): topics and the pages that hold their facts. The facts
@@ -120,13 +135,14 @@ Today is {today}. Propose {n} strong topics for this channel's Shorts.
   (https://en.wikipedia.org/wiki/Title) is a fine fallback. Never social media, video sites, forums or content farms.
   {how}
 - Topics must fit the channel's pillars and formats and deliver its value proposition.
+{props_rules(cfg)}
 - Do not repeat or closely resemble these recent titles of ours: {json.dumps(recent[:60])}
 - What is doing well in the niche right now (titles from other channels, for PATTERNS only; never copy a topic's
   angle, title or script): {json.dumps(signals[:15])}
 
 Reply with JSON only:
 {{"topics": [{{"working_title": "...", "pillar": "...", "format": "F1", "hook": "H1", "angle": "the surprising idea in one sentence",
-  "why_it_works": "...", "sources": ["https://...", "https://..."]}}]}}"""
+  "why_it_works": "...", "sources": ["https://...", "https://..."], "props": [{{"id": "...", "new": false, "what": "...", "look": "...", "moves": "..."}}]}}]}}"""
     return system, user
 
 
@@ -179,6 +195,11 @@ def scene_rules(cfg: dict) -> tuple[str, str, str]:
                 "images. Never say \"this image\", \"this photo\", \"look at this\"")
         help_ = ("Shot directions (one per scene, exactly this syntax `[kind: arg | arg ; key=value]`, never \"=\" inside an "
                  "argument; the narration of the scene follows it). Kinds of this channel:\n" + film_catalog.help_text(ch))
+        api = film_catalog.PROP_API.get(ch)
+        if api:
+            help_ += (f"\nProps: the topic's \"props\" are the things this video shows. Put a prop's id in `{api['key']}=` of the "
+                      f"shots that show it ({api['shots']}). Use only ids from the topic's props or from what the channel already "
+                      f"draws ({', '.join(film_catalog.library(ch))}); a new id is drawn by the developer before the review.")
         return order, look, help_
     return ("Scene 1 is a hook scene, the last is a reveal scene",
             "The video is motion graphics made in code: icons, numbers, type, bars and steps. There are NO photos, footage, maps\n"
@@ -342,6 +363,15 @@ def validate(draft: dict, cfg: dict, topic: dict, words: tuple[int, int]) -> tup
             problems.append(f"scene {k + 1}: no narration")
         fixed.append({"direction": d, "narration": narr})
     draft = {**draft, "scenes": fixed}
+    if film(cfg) and film_catalog.PROP_API.get(cfg["id"]):
+        # every drawing the film asks for exists or was described by the researcher (P-35)
+        described = {str(p.get("id", "")).lower().strip() for p in topic.get("props") or [] if isinstance(p, dict)}
+        new = film_catalog.missing_props(cfg["id"], [s["direction"] for s in fixed])
+        for p in new:
+            if p not in described:
+                problems.append(f"prop {p!r} is neither drawn by the channel nor described in the topic's props")
+        if len(new) > MAX_NEW_PROPS:
+            problems.append(f"{len(new)} new props (at most {MAX_NEW_PROPS} per video)")
     n = sum(len(re.findall(r"[A-Za-z0-9']+", s["narration"])) for s in fixed)
     if not words[0] * 0.85 <= n <= words[1] * 1.15:
         problems.append(f"narration is {n} words (target {words[0]}-{words[1]})")

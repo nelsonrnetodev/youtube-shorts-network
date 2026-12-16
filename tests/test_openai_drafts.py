@@ -4,7 +4,7 @@ import json
 import pytest
 
 from core.agents import openai_drafts as od
-from core.agents import run as agents
+from core.agents import developer, run as agents
 from tests.test_agents import FACTS, PAGE, REVIEW_PASS, draft
 
 PAGE4 = PAGE.replace("</body>", "<p>Greenland is the world's largest island that is not a continent.</p></body>")
@@ -84,6 +84,7 @@ def test_apply_review_and_accept(tmp_path, monkeypatch):
     rdir.mkdir(parents=True)
     rec = {"channel": "ch07-maps", "date": "2026-12-17", "topic": {"format": "F1", "facts": FACTS[:3]}, "draft": draft(),
            "review": {}, "revisions": 0}
+    rec["dev"] = {"ok": True, "problems": [], "props": [], "directions": developer.directions_sha(rec)}   # the developer built it
     for k in (1, 2, 3):
         r = dict(rec, review=dict(REVIEW_PASS, scores={**REVIEW_PASS["scores"], "hook": 7 + k}))
         (rdir / f"2026-12-17-{k}.json").write_text(json.dumps(r))

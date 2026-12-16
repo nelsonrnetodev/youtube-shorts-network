@@ -7,6 +7,7 @@ the channel does not have. The drawing code is motion/lib/film/<channel>.js.
 """
 from __future__ import annotations
 import re
+from pathlib import Path
 
 # kind -> (arguments, what the viewer sees). The first kind is the channel's fallback.
 CATALOG: dict[str, dict[str, tuple[str, str]]] = {
@@ -153,7 +154,7 @@ CATALOG: dict[str, dict[str, tuple[str, str]]] = {
                    "the last place: the lights fail three times, the figure is closer each time, then the closing line and the end title AFTER THREE TWELVE, as a film closes"),
     },
     "ch10-psychology": {
-        "test": ("short label",
+        "test": ("short label ; item=the treat (a prop id)",
                  "the experiment acted out: a blob child at a table with the treat and a timer (hook)"),
         "date": ("year | what happened ; from=earlier year",
                  "the lab wall calendar flips to the year while the researcher walks in"),
@@ -367,3 +368,97 @@ def review(channel: str, kind: str, body: str) -> tuple[str, list[str], list[str
         problems.append("[clock] argument 1 must be a time like 3:12")
     body = " | ".join(args) + "".join(f" ; {x}" for x in out_kv)
     return body, notes, problems
+
+
+# ---------------------------------------------------------------- props: drawings the developer agent adds (P-35)
+# Each film kit keeps a library of things it can draw. The researcher names the props a topic needs, the
+# writer puts their ids in the shot's key, and the developer agent (Claude Opus) codes any id the library
+# lacks as motion/lib/film/props/<channel>/<id>.js, in the kit's own idiom. A prop stays in the library for
+# every later video. ch02 (machines are built from part kinds) and ch07 (maps of real countries) take none.
+PROPS_DIR = Path(__file__).resolve().parents[3] / "motion" / "lib" / "film" / "props"
+PROP_API = {
+    "ch01-space": {
+        "key": "type", "shots": "body, orbit, lineup, fill, reveal (any world slot)",
+        "signature": "(g, r, t, api) — draw centred on 0,0 so it fits a circle of radius r (r can be 20 or 600)",
+        "api": "C (palette), FONT, sphere(g, type, x, y, r, t), craft(g, x, y, r, t), astronaut(g, x, y, r, t)",
+        "study": "const sphere = (the shading of worlds), const craft = and const astronaut = (drawn objects)",
+        "native": ["earth", "moon", "mars", "venus", "jupiter", "saturn", "neptune", "rocky", "sun", "pea", "craft", "comet",
+                   "blackhole", "reddwarf", "redgiant", "bluegiant", "astronaut"]},
+    "ch03-business": {
+        "key": "obj", "shots": "object, ledger, flow (to=), span (a=, b=)",
+        "signature": "(g, p, t, api) — p is the build-in progress 0..1; centred on 0,0 inside about 700 × 700 px",
+        "api": "C, FONT, shadow(g, ...), motif(g, ...), card(g, ...)",
+        "study": "const OBJ = { ... } (every entry builds itself as p goes 0→1, flat paper-craft on a wood table)",
+        "native": ["cards", "shop", "press", "console", "club", "coin", "plane", "box", "phone", "bottle", "factory", "car", "tower", "bag"]},
+    "ch04-futuretech": {
+        "key": "obj", "shots": "device, energy",
+        "signature": "(P, R, ring, api) — push [x, y, z] points (within about ±300, 400 to 3000 points) into the array P; "
+                     "R() is a seeded random 0..1, ring(n, a => [x, y, z]) pushes n points around a circle",
+        "api": "C, FONT, TAU",
+        "study": "const shape = (name) => (each shape is a point cloud of rings and lines the hologram assembles)",
+        "native": ["torus", "chip", "qubit", "sphere", "chamber", "lock", "battery", "rocket", "panel", "dna", "brain", "screen",
+                   "car", "drone", "robot"]},
+    "ch05-history": {
+        "key": "draw", "shots": "plate, stamp, telex (draw=), split (a=, b=), measure (obj=), reveal (mark=)",
+        "signature": "(g, p, t, api, o) — p is the etching progress 0..1; centred on 0,0 inside about 760 × 760 px",
+        "api": "C, FONT, solid(g, pathFn, p), ink(g, pts, p, lw, col, seed), hatch(...), cross(...)",
+        "study": "const PLATES = {} and the PLATES.<name> = entries (copperplate engraving: ink lines, then hatching)",
+        "native": ["orbiter", "mars", "trajectory", "burn", "ship", "tower", "crowd", "gear", "document", "city", "portrait",
+                   "crown", "train", "coin", "map", "bridge", "plane"]},
+    "ch06-food": {
+        "key": "food", "shots": "every shot (the film's one ingredient)",
+        "signature": "(api) => ({ path(c, r) { ...build a closed path of size r on c... }, skin: '#hex', flesh: '#hex' })",
+        "api": "C, FONT, TAU",
+        "study": "const FOODS = { ... } (each food is a riso-printed silhouette path with a skin and a flesh colour)",
+        "native": ["kernel", "egg", "bean", "drop", "loaf", "fruit", "cheese", "leaf", "cube"]},
+    "ch08-words": {
+        "key": "draw", "shots": "scene",
+        "signature": "(api) => [[x, y], ...] — ONE continuous pencil line (200 to 900 points) within about ±500 px, "
+                     "drawn as the pencil travels it",
+        "api": "C, FONT",
+        "study": "const LINES = {} and LINES.ship = (a single line that never lifts the pencil)",
+        "native": ["ship", "harbor", "hourglass"]},
+    "ch09-horror": {
+        "key": "obj", "shots": "closer",
+        "signature": "(g, t, o, api) — centred on 0,0 inside about 700 × 500 px, seen from above under the flashlight",
+        "api": "C, FONT, LAMP, MOON, glow(g, x, y, r, rgb, a), paperTex(), woodTex()",
+        "study": "const OBJ = {} and the OBJ.<name> = entries; motion/lib/film/props/ch09-horror/lantern.js is a prop",
+        "native": ["tag", "bag", "photo", "key", "letter", "box", "mirror", "candle", "phone"]},
+    "ch10-psychology": {
+        "key": "item", "shots": "test, crowd and every shot with the treat",
+        "signature": "(g, t, api) — the treat standing on y = 0, about 70 × 60 px (it is scaled up to 2.2×), thick ink outline",
+        "api": "C, FONT, blob(g, x, y, size, col, t, o), shadowEl(g, x, y, w)",
+        "study": "const marsh = (the default treat) and const blob = (the characters)",
+        "native": ["marshmallow"]},
+}
+PROP_KEYS = {"ch03-business": ("to", "a", "b"), "ch05-history": ("a", "b", "obj", "mark"), "ch10-psychology": ("treat",)}
+PROP_ID = re.compile(r"^[a-z][a-z0-9-]{1,31}$")
+
+
+def library(channel: str) -> list[str]:
+    """Every prop id the channel can draw today: the kit's own and the ones the developer added."""
+    api = PROP_API.get(channel)
+    if not api:
+        return []
+    added = sorted(p.stem for p in (PROPS_DIR / channel).glob("*.js")) if (PROPS_DIR / channel).is_dir() else []
+    return api["native"] + [n for n in added if n not in api["native"]]
+
+
+def props_used(channel: str, directions: list[str]) -> list[str]:
+    """Prop ids the directions ask for in the channel's prop key (and the a=/b=/to=/mark= slots of ch03/ch05)."""
+    api = PROP_API.get(channel)
+    if not api:
+        return []
+    keys = {api["key"], *PROP_KEYS.get(channel, ())}
+    out = []
+    for d in directions:
+        for k, v in re.findall(r";\s*([a-z]+)\s*=\s*([^;\]]+)", d):
+            v = v.strip().lower()
+            if k in keys and PROP_ID.match(v) and v not in out:
+                out.append(v)
+    return out
+
+
+def missing_props(channel: str, directions: list[str]) -> list[str]:
+    have = set(library(channel))
+    return [p for p in props_used(channel, directions) if p not in have]

@@ -118,7 +118,11 @@ def script_text(cfg: dict, draft: dict, topic: dict, review: dict, models: dict,
 
 
 HARD = ("not in the verified facts", "bad direction", "non-English", "no verified fact", "motion graphics only",
-        "must be a hook", "must be a reveal", "no narration")
+        "must be a hook", "must be a reveal", "no narration",
+        # film shots and the horror series (P-32, P-34, P-35)
+        "last scene must be", "must be a number", "is not on the map", "on-screen text too long", "is not a valid number",
+        "must be lon,lat", "must be a time", "has no arguments", "neither drawn", "new props",
+        "never says his name", "'my name'", "labels the story", "preview fails")
 
 
 def drafts_dir(channel: str) -> Path:
@@ -158,6 +162,8 @@ def check(path: Path, *, fetch=None, verify: bool = False) -> tuple[dict, list[s
     problems += found
     if not roles.passes(d["review"]):
         problems.append(f"reviewer did not pass it: {d['review'].get('verdict')} {d['review'].get('scores')}")
+    from core.agents import developer
+    problems += developer.status(d)
     return d, problems, topic, draft
 
 
@@ -201,7 +207,7 @@ def finalize_all(*, fetch=None, today: str | None = None) -> list[Result]:
 
 
 def brief(channel: str, role: str, *, count: int = 1, topic: dict | None = None, draft: dict | None = None,
-          con: sqlite3.Connection | None = None, today: str | None = None) -> str:
+          con: sqlite3.Connection | None = None, today: str | None = None, preview: str | None = None) -> str:
     """The exact instructions of one agent, from the same prompts the code checks are built around."""
     cfg = load(ROOT / "channels" / channel)
     brand = yaml.safe_load((ROOT / "channels" / channel / "brand" / "brand.yaml").read_text(encoding="utf-8"))
@@ -222,6 +228,11 @@ def brief(channel: str, role: str, *, count: int = 1, topic: dict | None = None,
         words = roles.word_target(cfg, draft.get("format") or topic.get("format", "F1"))
         fixed, problems = roles.validate(draft, cfg, topic, words)
         system, user = roles.reviewer_prompt(cfg, brand, topic, fixed, problems)
+        if preview:
+            user += (f"\n\nThe developer built the film. Open its contact sheet {preview} (Read the image: one frame per shot) "
+                     "and judge the visuals too: every shot readable on a phone, the props recognisable, nothing cut, "
+                     "nothing that contradicts the narration. If you change a direction, run "
+                     "`python -m core.cli agents apply-dev <draft>` again before applying your review.")
     else:
         raise ValueError(f"unknown role {role!r}")
     return f"# ROLE\n{system}\n\n# TASK\n{user}\n"

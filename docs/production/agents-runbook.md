@@ -1,15 +1,16 @@
-# Agents runbook: the daily Claude review (P-30)
+# Agents runbook: the daily Claude development and review (P-30, P-35)
 
 The day's agents are split by cost (owner, 2026-12-16):
 
 | Step | Who | When | Where |
 |---|---|---|---|
-| Research + writing | OpenAI API, the best-value model the key can use (`agents.openai.models`) | 07:30 BRT | GitHub Actions `agents` workflow |
-| Review + edit, once | Claude (Opus), in the scheduled Claude Code session | 08:30 BRT | this runbook |
+| Research (topic, facts, props to draw) + writing | OpenAI API, the best-value model the key can use (`agents.openai.models`) | 07:30 BRT | GitHub Actions `agents` workflow |
+| Development: code the drawings a film lacks, build and preflight every film | code first (free), then Claude (Opus) only for new props | 08:30 BRT | this runbook, step 1 |
+| Review + edit, once, looking at the film | Claude (Opus), in the scheduled Claude Code session | after step 1 | this runbook, step 2 |
 | Verify, narrate, render, upload | code + OpenRouter (narration only) | after the push | GitHub Actions `daily` workflow |
 
-**This session never calls OpenAI, OpenRouter or any other paid API.** It only reviews the drafts the
-`agents` workflow pushed to `channels/*/scripts/review/`.
+**This session never calls OpenAI, OpenRouter or any other paid API.** It develops and reviews the drafts
+the `agents` workflow pushed to `channels/*/scripts/review/`.
 
 **Why there is no back-and-forth any more.** The reviewer is also the editor: it fixes what can be fixed
 with wording inside the verified facts, then says pass or reject. No draft goes back to a writer.
@@ -27,7 +28,28 @@ ls channels/*/scripts/review/*.json           # today's drafts from the agents w
 
 If there is no file, stop and report "no drafts from the agents workflow" (check its run on GitHub).
 
-## 1. Review: two Opus subagents, nothing else
+## 1. Development: the films, then the drawings only Opus can add
+
+```bash
+python -m core.cli agents dev-all     # free: builds and preflights every film, saves its contact sheet
+```
+
+Each line is `ok`, `PREVIEW FAILS` (a shot breaks; the reviewer fixes the direction in step 2) or
+`NEEDS DEVELOPER <draft>: draw <ids>`: the researcher described a prop the channel cannot draw yet.
+If there is no `NEEDS DEVELOPER` line, go to step 2. Otherwise start **one** subagent with the Agent tool,
+`model: opus`, with the list of those drafts and this instruction:
+
+> You are the motion developer. For each draft F:
+> 1. Run `python -m core.cli agents brief --role developer --draft F` and follow it exactly: write each
+>    prop file it names, in the channel's own drawing idiom, after studying the kit it points to.
+> 2. Run `python -m core.cli agents apply-dev F` until it passes (at most 3 runs), then open the contact
+>    sheet it prints (Read the image) and make sure each prop reads as the thing described.
+> Edit only `motion/lib/film/props/<channel>/<id>.js` files. Never call a paid API.
+> Reply with one line per prop: id, file, what you drew, sheet path.
+
+Every prop it writes stays in the channel's library, so later films reuse it at no cost.
+
+## 2. Review: two Opus subagents, nothing else
 
 Split the files into two lists of about the same size, keeping each channel's files together.
 Start **two** subagents with the Agent tool, `model: opus`, in the background, each with its list and
@@ -44,20 +66,20 @@ this instruction:
 
 Do not review, rewrite or re-run anything yourself, and do not start more subagents.
 
-## 2. Accept and push once
+## 3. Accept and push once
 
 ```bash
 python -m core.cli agents accept      # best reviewed drafts -> scripts/drafts (up to each channel's need); the rest are logged and removed
-git add -A channels/*/scripts state/agents
+git add -A channels/*/scripts state/agents motion/lib/film/props
 git commit -m "agents: reviewed drafts <today>" && git push origin main
 ```
 
 The push starts the `daily` workflow. On the runner, where the network is open, it checks every quote
 against its page again, drops what fails, narrates (OpenRouter), renders, runs QA and uploads.
 
-## 3. Report
+## 4. Report
 
-End with a short summary in Portuguese: accepted drafts per channel, what was rejected and why, and
+End with a short summary in Portuguese: props the developer drew (id and channel), accepted drafts per channel, what was rejected and why, and
 the OpenAI spend of the morning run (`state/agents/<today>/openai-run.json`, field `spent_usd`).
 
 ## Rules the agents must keep

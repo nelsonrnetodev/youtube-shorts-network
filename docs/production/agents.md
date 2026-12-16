@@ -19,13 +19,15 @@ Since P-30, research and writing run on the OpenAI API (`core/agents/openai_draf
 
 | Agent | Job |
 |---|---|
-| Researcher | Proposes topics that fit the channel's brief and pillars (count + 2, at least 4). Each topic has 4–6 facts, and each fact has its source URL and a verbatim quote copied from the page it read. For fiction (ch09), the researcher proposes original premises instead, never a franchise. |
+| Researcher | Proposes topics that fit the channel's brief and pillars (count + 2, at least 4). Each topic has 4–6 facts, and each fact has its source URL and a verbatim quote copied from the page it read. For fiction (ch09), the researcher proposes original premises instead, never a franchise, told by the recurring narrator Ezra Vale (P-34). Each topic also lists its **props**: the things the video must show, reusing the channel's library or describing new ones (look, moves) for the developer (P-35). |
 | Writer | Writes the script: title, hook, 5–8 scenes (visual direction + narration), description, tags, and the ids of the facts it used. It runs the code checks itself and fixes what they find. |
-| Reviewer | A separate subagent. It scores accuracy, originality, hook, clarity, brand fit, policy and visuals, then gives a verdict: pass, revise or reject. One revision round is allowed. |
+| Developer | Claude **Opus** (P-35). Codes every prop the channel cannot draw yet, in the kit's own idiom, as `motion/lib/film/props/<channel>/<id>.js`; `agents apply-dev` lints it, builds the film without narration, preflights every shot and saves a contact sheet. Called only when a topic needs a new drawing (`agents dev-all` builds the rest for free). |
+| Reviewer | A separate subagent. It also opens the developer's contact sheet and judges the film, not only the script. It scores accuracy, originality, hook, clarity, brand fit, policy and visuals, then gives a verdict: pass, revise or reject. One revision round is allowed. |
 
 Their instructions are generated from the channel's own config and the network rules:
 
 - `python -m core.cli agents brief <channel> --role researcher|writer|reviewer`
+- `python -m core.cli agents brief --role developer --draft <draft.json>`, `agents apply-dev <draft.json>`, `agents dev-all`
 - `core/agents/roles.py`
 
 ## 2. Gates (code, not trust)

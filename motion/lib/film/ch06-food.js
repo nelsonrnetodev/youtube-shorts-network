@@ -257,5 +257,8 @@
     F.captions(g, t, { family: FONT.d, size: 58, weight: 700, color: "#FFFFFF", hi: C.mustard, y: 1500, maxWords: 3, maxChars: 20, enter: "rise", box: 1, boxColor: C.grape, radius: 26, pad: 24 });
     F.grain(g, t, 0.07, 6);
   };
-  F.kits["ch06-food"] = { shots, transition, overlay, prepare, fallback: "hero", xfade: 0.45, ground: C.cream };
+  const API = { C, FONT, TAU };
+  const adopt = (n, fn) => { const d = fn(API) || {}; if (typeof d.path !== "function") throw new Error("a food prop returns { path(c, r), skin, flesh }");
+    FOODS[n] = { skin: C.hull, flesh: C.starch, ...d }; };
+  F.kits["ch06-food"] = { shots, transition, overlay, prepare, adopt, api: API, fallback: "hero", xfade: 0.45, ground: C.cream };
 })();
