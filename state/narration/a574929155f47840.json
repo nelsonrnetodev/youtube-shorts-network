@@ -1,0 +1,578 @@
+{
+ "model": "elevenlabs/eleven-v4",
+ "voice": "lily",
+ "timing_source": "speech",
+ "words": [
+  {
+   "text": "There's",
+   "start": 0,
+   "end": 0.24
+  },
+  {
+   "text": "a",
+   "start": 0.28,
+   "end": 0.32
+  },
+  {
+   "text": "number",
+   "start": 0.4,
+   "end": 0.8
+  },
+  {
+   "text": "hiding",
+   "start": 0.96,
+   "end": 1.36
+  },
+  {
+   "text": "in",
+   "start": 1.4,
+   "end": 1.44
+  },
+  {
+   "text": "the",
+   "start": 1.48,
+   "end": 1.52
+  },
+  {
+   "text": "word",
+   "start": 1.6,
+   "end": 1.92
+  },
+  {
+   "text": "'quarantine'.",
+   "start": 2,
+   "end": 2.88
+  },
+  {
+   "text": "A",
+   "start": 3.28,
+   "end": 3.36
+  },
+  {
+   "text": "number",
+   "start": 3.44,
+   "end": 3.76
+  },
+  {
+   "text": "in",
+   "start": 3.84,
+   "end": 3.92
+  },
+  {
+   "text": "disguise,",
+   "start": 4,
+   "end": 4.96
+  },
+  {
+   "text": "and",
+   "start": 5.04,
+   "end": 5.12
+  },
+  {
+   "text": "you",
+   "start": 5.2,
+   "end": 5.36
+  },
+  {
+   "text": "say",
+   "start": 5.44,
+   "end": 5.6
+  },
+  {
+   "text": "it",
+   "start": 5.72,
+   "end": 5.84
+  },
+  {
+   "text": "every",
+   "start": 5.92,
+   "end": 6.24
+  },
+  {
+   "text": "time.",
+   "start": 6.32,
+   "end": 7.04
+  },
+  {
+   "text": "Imagine",
+   "start": 7.36,
+   "end": 7.76
+  },
+  {
+   "text": "a",
+   "start": 7.84,
+   "end": 7.92
+  },
+  {
+   "text": "ship",
+   "start": 8,
+   "end": 8.32
+  },
+  {
+   "text": "suspected",
+   "start": 8.4,
+   "end": 8.96
+  },
+  {
+   "text": "of",
+   "start": 9.04,
+   "end": 9.12
+  },
+  {
+   "text": "carrying",
+   "start": 9.2,
+   "end": 9.52
+  },
+  {
+   "text": "disease.",
+   "start": 9.6,
+   "end": 10.44
+  },
+  {
+   "text": "It",
+   "start": 10.64,
+   "end": 10.8
+  },
+  {
+   "text": "had",
+   "start": 10.88,
+   "end": 10.96
+  },
+  {
+   "text": "to",
+   "start": 11.04,
+   "end": 11.12
+  },
+  {
+   "text": "wait",
+   "start": 11.2,
+   "end": 11.52
+  },
+  {
+   "text": "before",
+   "start": 11.6,
+   "end": 11.84
+  },
+  {
+   "text": "docking.",
+   "start": 11.92,
+   "end": 12.64
+  },
+  {
+   "text": "But",
+   "start": 12.88,
+   "end": 12.96
+  },
+  {
+   "text": "for",
+   "start": 13.04,
+   "end": 13.12
+  },
+  {
+   "text": "how",
+   "start": 13.24,
+   "end": 13.36
+  },
+  {
+   "text": "long?",
+   "start": 13.44,
+   "end": 14.12
+  },
+  {
+   "text": "In",
+   "start": 14.48,
+   "end": 14.64
+  },
+  {
+   "text": "1377,",
+   "start": 14.72,
+   "end": 16.24
+  },
+  {
+   "text": "the",
+   "start": 16.32,
+   "end": 16.48
+  },
+  {
+   "text": "city",
+   "start": 16.6,
+   "end": 16.72
+  },
+  {
+   "text": "of",
+   "start": 16.8,
+   "end": 16.88
+  },
+  {
+   "text": "Ragusa,",
+   "start": 16.92,
+   "end": 17.68
+  },
+  {
+   "text": "today's",
+   "start": 17.84,
+   "end": 18.08
+  },
+  {
+   "text": "Dubrovnik,",
+   "start": 18.2,
+   "end": 19.04
+  },
+  {
+   "text": "made",
+   "start": 19.12,
+   "end": 19.36
+  },
+  {
+   "text": "newcomers",
+   "start": 19.44,
+   "end": 19.92
+  },
+  {
+   "text": "wait",
+   "start": 20.08,
+   "end": 20.24
+  },
+  {
+   "text": "30",
+   "start": 20.4,
+   "end": 20.72
+  },
+  {
+   "text": "days",
+   "start": 20.88,
+   "end": 21.28
+  },
+  {
+   "text": "first.",
+   "start": 21.36,
+   "end": 21.84
+  },
+  {
+   "text": "They",
+   "start": 22.32,
+   "end": 22.48
+  },
+  {
+   "text": "called",
+   "start": 22.6,
+   "end": 22.72
+  },
+  {
+   "text": "it",
+   "start": 22.8,
+   "end": 22.88
+  },
+  {
+   "text": "a",
+   "start": 23.12,
+   "end": 23.2
+  },
+  {
+   "text": "'trentine'.",
+   "start": 23.28,
+   "end": 24.08
+  },
+  {
+   "text": "Then,",
+   "start": 24.72,
+   "end": 25.12
+  },
+  {
+   "text": "in",
+   "start": 25.2,
+   "end": 25.28
+  },
+  {
+   "text": "1448,",
+   "start": 25.36,
+   "end": 26.72
+  },
+  {
+   "text": "the",
+   "start": 26.8,
+   "end": 26.84
+  },
+  {
+   "text": "Venetian",
+   "start": 26.88,
+   "end": 27.36
+  },
+  {
+   "text": "Senate",
+   "start": 27.44,
+   "end": 27.84
+  },
+  {
+   "text": "stretched",
+   "start": 27.92,
+   "end": 28.4
+  },
+  {
+   "text": "the",
+   "start": 28.48,
+   "end": 28.52
+  },
+  {
+   "text": "wait.",
+   "start": 28.56,
+   "end": 29.16
+  },
+  {
+   "text": "Venice:",
+   "start": 29.44,
+   "end": 30.4
+  },
+  {
+   "text": "40",
+   "start": 30.48,
+   "end": 30.76
+  },
+  {
+   "text": "days.",
+   "start": 30.8,
+   "end": 31.28
+  },
+  {
+   "text": "And",
+   "start": 31.76,
+   "end": 31.92
+  },
+  {
+   "text": "that",
+   "start": 32,
+   "end": 32.16
+  },
+  {
+   "text": "number",
+   "start": 32.24,
+   "end": 32.48
+  },
+  {
+   "text": "gave",
+   "start": 32.64,
+   "end": 32.88
+  },
+  {
+   "text": "the",
+   "start": 32.96,
+   "end": 33
+  },
+  {
+   "text": "word",
+   "start": 33.04,
+   "end": 33.28
+  },
+  {
+   "text": "its",
+   "start": 33.36,
+   "end": 33.44
+  },
+  {
+   "text": "name.",
+   "start": 33.52,
+   "end": 33.92
+  },
+  {
+   "text": "Early",
+   "start": 34.56,
+   "end": 34.8
+  },
+  {
+   "text": "French",
+   "start": 34.96,
+   "end": 35.36
+  },
+  {
+   "text": "probably",
+   "start": 35.44,
+   "end": 35.84
+  },
+  {
+   "text": "had",
+   "start": 35.92,
+   "end": 36.08
+  },
+  {
+   "text": "'quarantaine'.",
+   "start": 36.32,
+   "end": 37.2
+  },
+  {
+   "text": "Italian",
+   "start": 37.68,
+   "end": 38.24
+  },
+  {
+   "text": "made",
+   "start": 38.32,
+   "end": 38.48
+  },
+  {
+   "text": "it",
+   "start": 38.56,
+   "end": 38.64
+  },
+  {
+   "text": "'quarantena'.",
+   "start": 38.88,
+   "end": 39.76
+  },
+  {
+   "text": "Then,",
+   "start": 40.32,
+   "end": 40.72
+  },
+  {
+   "text": "in",
+   "start": 40.76,
+   "end": 40.8
+  },
+  {
+   "text": "the",
+   "start": 40.88,
+   "end": 40.96
+  },
+  {
+   "text": "17th",
+   "start": 41,
+   "end": 41.44
+  },
+  {
+   "text": "century,",
+   "start": 41.52,
+   "end": 42.24
+  },
+  {
+   "text": "English",
+   "start": 42.32,
+   "end": 42.72
+  },
+  {
+   "text": "took",
+   "start": 42.88,
+   "end": 43.04
+  },
+  {
+   "text": "the",
+   "start": 43.12,
+   "end": 43.2
+  },
+  {
+   "text": "Italian",
+   "start": 43.44,
+   "end": 43.68
+  },
+  {
+   "text": "word:",
+   "start": 43.76,
+   "end": 44.48
+  },
+  {
+   "text": "'quarantine'.",
+   "start": 44.52,
+   "end": 45.6
+  },
+  {
+   "text": "Italian",
+   "start": 45.92,
+   "end": 46.4
+  },
+  {
+   "text": "'quarantena'",
+   "start": 46.56,
+   "end": 47.52
+  },
+  {
+   "text": "meant",
+   "start": 47.68,
+   "end": 47.84
+  },
+  {
+   "text": "a",
+   "start": 47.92,
+   "end": 48
+  },
+  {
+   "text": "period",
+   "start": 48.08,
+   "end": 48.4
+  },
+  {
+   "text": "of",
+   "start": 48.48,
+   "end": 48.56
+  },
+  {
+   "text": "forty",
+   "start": 48.64,
+   "end": 48.96
+  },
+  {
+   "text": "days.",
+   "start": 49.04,
+   "end": 49.76
+  },
+  {
+   "text": "So",
+   "start": 50,
+   "end": 50.16
+  },
+  {
+   "text": "every",
+   "start": 50.24,
+   "end": 50.48
+  },
+  {
+   "text": "time",
+   "start": 50.56,
+   "end": 50.8
+  },
+  {
+   "text": "you",
+   "start": 50.88,
+   "end": 50.96
+  },
+  {
+   "text": "say",
+   "start": 51.04,
+   "end": 51.12
+  },
+  {
+   "text": "'quarantine',",
+   "start": 51.2,
+   "end": 52.24
+  },
+  {
+   "text": "you",
+   "start": 52.32,
+   "end": 52.36
+  },
+  {
+   "text": "are",
+   "start": 52.4,
+   "end": 52.56
+  },
+  {
+   "text": "really",
+   "start": 52.72,
+   "end": 52.88
+  },
+  {
+   "text": "saying:",
+   "start": 52.96,
+   "end": 53.68
+  },
+  {
+   "text": "forty",
+   "start": 53.76,
+   "end": 54.08
+  },
+  {
+   "text": "days.",
+   "start": 54.16,
+   "end": 54.96
+  }
+ ],
+ "characters": 687
+}

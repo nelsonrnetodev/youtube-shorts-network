@@ -1,0 +1,718 @@
+{
+ "model": "elevenlabs/eleven-v4",
+ "voice": "matilda",
+ "timing_source": "speech",
+ "words": [
+  {
+   "text": "A",
+   "start": 0,
+   "end": 0.08
+  },
+  {
+   "text": "famous",
+   "start": 0.16,
+   "end": 0.528
+  },
+  {
+   "text": "test",
+   "start": 0.56,
+   "end": 0.94
+  },
+  {
+   "text": "linked",
+   "start": 1.04,
+   "end": 1.44
+  },
+  {
+   "text": "waiting",
+   "start": 1.52,
+   "end": 1.76
+  },
+  {
+   "text": "for",
+   "start": 1.92,
+   "end": 2
+  },
+  {
+   "text": "a",
+   "start": 2.04,
+   "end": 2.08
+  },
+  {
+   "text": "treat",
+   "start": 2.16,
+   "end": 2.56
+  },
+  {
+   "text": "to",
+   "start": 2.64,
+   "end": 2.72
+  },
+  {
+   "text": "higher",
+   "start": 2.88,
+   "end": 3.2
+  },
+  {
+   "text": "SAT",
+   "start": 3.36,
+   "end": 3.84
+  },
+  {
+   "text": "scores.",
+   "start": 3.92,
+   "end": 4.48
+  },
+  {
+   "text": "Then",
+   "start": 5.04,
+   "end": 5.36
+  },
+  {
+   "text": "scientists",
+   "start": 5.68,
+   "end": 6.32
+  },
+  {
+   "text": "tried",
+   "start": 6.4,
+   "end": 6.64
+  },
+  {
+   "text": "it",
+   "start": 6.68,
+   "end": 6.72
+  },
+  {
+   "text": "again.",
+   "start": 6.8,
+   "end": 7.28
+  },
+  {
+   "text": "Walter",
+   "start": 7.84,
+   "end": 8.16
+  },
+  {
+   "text": "Mischel's",
+   "start": 8.24,
+   "end": 8.72
+  },
+  {
+   "text": "team",
+   "start": 8.84,
+   "end": 8.96
+  },
+  {
+   "text": "at",
+   "start": 9,
+   "end": 9.04
+  },
+  {
+   "text": "Stanford",
+   "start": 9.2,
+   "end": 9.76
+  },
+  {
+   "text": "began",
+   "start": 9.84,
+   "end": 10.16
+  },
+  {
+   "text": "these",
+   "start": 10.24,
+   "end": 10.4
+  },
+  {
+   "text": "studies",
+   "start": 10.48,
+   "end": 10.88
+  },
+  {
+   "text": "in",
+   "start": 10.92,
+   "end": 10.96
+  },
+  {
+   "text": "the",
+   "start": 11.04,
+   "end": 11.12
+  },
+  {
+   "text": "late",
+   "start": 11.2,
+   "end": 11.36
+  },
+  {
+   "text": "1960s.",
+   "start": 11.44,
+   "end": 12.56
+  },
+  {
+   "text": "In",
+   "start": 13.12,
+   "end": 13.2
+  },
+  {
+   "text": "1972,",
+   "start": 13.28,
+   "end": 14.8
+  },
+  {
+   "text": "marshmallows",
+   "start": 14.88,
+   "end": 15.44
+  },
+  {
+   "text": "became",
+   "start": 15.52,
+   "end": 15.84
+  },
+  {
+   "text": "the",
+   "start": 15.88,
+   "end": 15.92
+  },
+  {
+   "text": "reward.",
+   "start": 16,
+   "end": 16.8
+  },
+  {
+   "text": "Then",
+   "start": 17.12,
+   "end": 17.36
+  },
+  {
+   "text": "came",
+   "start": 17.44,
+   "end": 17.68
+  },
+  {
+   "text": "the",
+   "start": 17.72,
+   "end": 17.76
+  },
+  {
+   "text": "headline.",
+   "start": 17.84,
+   "end": 18.64
+  },
+  {
+   "text": "In",
+   "start": 18.88,
+   "end": 19.04
+  },
+  {
+   "text": "1990,",
+   "start": 19.12,
+   "end": 20.16
+  },
+  {
+   "text": "a",
+   "start": 20.24,
+   "end": 20.32
+  },
+  {
+   "text": "follow-up",
+   "start": 20.48,
+   "end": 20.88
+  },
+  {
+   "text": "found",
+   "start": 20.96,
+   "end": 21.2
+  },
+  {
+   "text": "that",
+   "start": 21.28,
+   "end": 21.36
+  },
+  {
+   "text": "longer",
+   "start": 21.52,
+   "end": 21.84
+  },
+  {
+   "text": "waiting",
+   "start": 21.92,
+   "end": 22.32
+  },
+  {
+   "text": "correlated",
+   "start": 22.48,
+   "end": 23.04
+  },
+  {
+   "text": "with",
+   "start": 23.12,
+   "end": 23.2
+  },
+  {
+   "text": "higher",
+   "start": 23.36,
+   "end": 23.68
+  },
+  {
+   "text": "SAT",
+   "start": 23.76,
+   "end": 24.16
+  },
+  {
+   "text": "scores.",
+   "start": 24.32,
+   "end": 25.08
+  },
+  {
+   "text": "Later,",
+   "start": 25.36,
+   "end": 25.92
+  },
+  {
+   "text": "a",
+   "start": 26,
+   "end": 26.08
+  },
+  {
+   "text": "replication",
+   "start": 26.16,
+   "end": 26.8
+  },
+  {
+   "text": "used",
+   "start": 26.88,
+   "end": 27.12
+  },
+  {
+   "text": "a",
+   "start": 27.2,
+   "end": 27.28
+  },
+  {
+   "text": "bigger",
+   "start": 27.36,
+   "end": 27.6
+  },
+  {
+   "text": "sample,",
+   "start": 27.68,
+   "end": 28.4
+  },
+  {
+   "text": "over",
+   "start": 28.48,
+   "end": 28.72
+  },
+  {
+   "text": "10",
+   "start": 28.8,
+   "end": 29.04
+  },
+  {
+   "text": "times",
+   "start": 29.12,
+   "end": 29.44
+  },
+  {
+   "text": "larger,",
+   "start": 29.52,
+   "end": 30.24
+  },
+  {
+   "text": "and",
+   "start": 30.32,
+   "end": 30.48
+  },
+  {
+   "text": "more",
+   "start": 30.56,
+   "end": 30.72
+  },
+  {
+   "text": "diverse.",
+   "start": 30.8,
+   "end": 31.44
+  },
+  {
+   "text": "It",
+   "start": 31.92,
+   "end": 32
+  },
+  {
+   "text": "found",
+   "start": 32.16,
+   "end": 32.4
+  },
+  {
+   "text": "only",
+   "start": 32.48,
+   "end": 32.72
+  },
+  {
+   "text": "half",
+   "start": 32.88,
+   "end": 33.12
+  },
+  {
+   "text": "the",
+   "start": 33.2,
+   "end": 33.24
+  },
+  {
+   "text": "effect.",
+   "start": 33.28,
+   "end": 34.04
+  },
+  {
+   "text": "And",
+   "start": 34.32,
+   "end": 34.4
+  },
+  {
+   "text": "the",
+   "start": 34.44,
+   "end": 34.48
+  },
+  {
+   "text": "other",
+   "start": 34.56,
+   "end": 34.72
+  },
+  {
+   "text": "half?",
+   "start": 34.8,
+   "end": 35.2
+  },
+  {
+   "text": "The",
+   "start": 35.68,
+   "end": 35.76
+  },
+  {
+   "text": "replication",
+   "start": 35.84,
+   "end": 36.48
+  },
+  {
+   "text": "pointed",
+   "start": 36.56,
+   "end": 36.88
+  },
+  {
+   "text": "to",
+   "start": 36.96,
+   "end": 37.04
+  },
+  {
+   "text": "economic",
+   "start": 37.12,
+   "end": 37.6
+  },
+  {
+   "text": "background,",
+   "start": 37.68,
+   "end": 38.48
+  },
+  {
+   "text": "not",
+   "start": 38.56,
+   "end": 38.8
+  },
+  {
+   "text": "willpower.",
+   "start": 38.88,
+   "end": 39.52
+  },
+  {
+   "text": "In",
+   "start": 40.08,
+   "end": 40.16
+  },
+  {
+   "text": "a",
+   "start": 40.24,
+   "end": 40.28
+  },
+  {
+   "text": "later",
+   "start": 40.32,
+   "end": 40.56
+  },
+  {
+   "text": "study,",
+   "start": 40.64,
+   "end": 41.36
+  },
+  {
+   "text": "children",
+   "start": 41.44,
+   "end": 41.76
+  },
+  {
+   "text": "whose",
+   "start": 41.84,
+   "end": 42
+  },
+  {
+   "text": "tester",
+   "start": 42.08,
+   "end": 42.4
+  },
+  {
+   "text": "had",
+   "start": 42.48,
+   "end": 42.64
+  },
+  {
+   "text": "kept",
+   "start": 42.76,
+   "end": 42.88
+  },
+  {
+   "text": "an",
+   "start": 42.96,
+   "end": 43.04
+  },
+  {
+   "text": "earlier",
+   "start": 43.12,
+   "end": 43.44
+  },
+  {
+   "text": "promise",
+   "start": 43.52,
+   "end": 44
+  },
+  {
+   "text": "waited",
+   "start": 44.16,
+   "end": 44.48
+  },
+  {
+   "text": "up",
+   "start": 44.56,
+   "end": 44.64
+  },
+  {
+   "text": "to",
+   "start": 44.72,
+   "end": 44.88
+  },
+  {
+   "text": "four",
+   "start": 44.96,
+   "end": 45.2
+  },
+  {
+   "text": "times",
+   "start": 45.36,
+   "end": 45.52
+  },
+  {
+   "text": "longer",
+   "start": 45.68,
+   "end": 46.16
+  },
+  {
+   "text": "than",
+   "start": 46.24,
+   "end": 46.4
+  },
+  {
+   "text": "children",
+   "start": 46.48,
+   "end": 46.8
+  },
+  {
+   "text": "whose",
+   "start": 46.92,
+   "end": 47.04
+  },
+  {
+   "text": "tester",
+   "start": 47.2,
+   "end": 47.36
+  },
+  {
+   "text": "had",
+   "start": 47.44,
+   "end": 47.6
+  },
+  {
+   "text": "not.",
+   "start": 47.76,
+   "end": 48
+  },
+  {
+   "text": "That",
+   "start": 48.56,
+   "end": 48.64
+  },
+  {
+   "text": "was",
+   "start": 48.72,
+   "end": 48.96
+  },
+  {
+   "text": "12",
+   "start": 49.08,
+   "end": 49.44
+  },
+  {
+   "text": "minutes.",
+   "start": 49.52,
+   "end": 50
+  },
+  {
+   "text": "So,",
+   "start": 50.64,
+   "end": 51.08
+  },
+  {
+   "text": "did",
+   "start": 51.28,
+   "end": 51.36
+  },
+  {
+   "text": "it",
+   "start": 51.4,
+   "end": 51.44
+  },
+  {
+   "text": "replicate?",
+   "start": 51.52,
+   "end": 52.36
+  },
+  {
+   "text": "Partly",
+   "start": 52.64,
+   "end": 52.96
+  },
+  {
+   "text": "replicated.",
+   "start": 53.04,
+   "end": 53.96
+  },
+  {
+   "text": "Waiting",
+   "start": 54.24,
+   "end": 54.64
+  },
+  {
+   "text": "still",
+   "start": 54.72,
+   "end": 54.96
+  },
+  {
+   "text": "mattered,",
+   "start": 55.04,
+   "end": 55.84
+  },
+  {
+   "text": "half",
+   "start": 55.96,
+   "end": 56.08
+  },
+  {
+   "text": "as",
+   "start": 56.16,
+   "end": 56.24
+  },
+  {
+   "text": "much.",
+   "start": 56.32,
+   "end": 56.92
+  },
+  {
+   "text": "What",
+   "start": 57.2,
+   "end": 57.36
+  },
+  {
+   "text": "it",
+   "start": 57.48,
+   "end": 57.6
+  },
+  {
+   "text": "never",
+   "start": 57.76,
+   "end": 57.92
+  },
+  {
+   "text": "showed",
+   "start": 58,
+   "end": 58.4
+  },
+  {
+   "text": "is",
+   "start": 58.48,
+   "end": 58.56
+  },
+  {
+   "text": "that",
+   "start": 58.64,
+   "end": 58.72
+  },
+  {
+   "text": "one",
+   "start": 58.96,
+   "end": 59.12
+  },
+  {
+   "text": "marshmallow",
+   "start": 59.2,
+   "end": 59.76
+  },
+  {
+   "text": "decides",
+   "start": 59.88,
+   "end": 60.24
+  },
+  {
+   "text": "a",
+   "start": 60.32,
+   "end": 60.4
+  },
+  {
+   "text": "future.",
+   "start": 60.64,
+   "end": 61.44
+  },
+  {
+   "text": "The",
+   "start": 61.52,
+   "end": 61.6
+  },
+  {
+   "text": "promise",
+   "start": 61.92,
+   "end": 62.24
+  },
+  {
+   "text": "was",
+   "start": 62.32,
+   "end": 62.56
+  },
+  {
+   "text": "bigger",
+   "start": 62.6,
+   "end": 62.88
+  },
+  {
+   "text": "than",
+   "start": 62.96,
+   "end": 63.04
+  },
+  {
+   "text": "the",
+   "start": 63.12,
+   "end": 63.2
+  },
+  {
+   "text": "proof.",
+   "start": 63.44,
+   "end": 63.92
+  }
+ ],
+ "characters": 854
+}

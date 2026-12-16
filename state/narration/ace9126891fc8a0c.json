@@ -1,0 +1,443 @@
+{
+ "model": "elevenlabs/eleven-v4",
+ "voice": "brian",
+ "timing_source": "speech",
+ "words": [
+  {
+   "text": "Astronauts",
+   "start": 0,
+   "end": 0.64
+  },
+  {
+   "text": "float,",
+   "start": 0.72,
+   "end": 1.44
+  },
+  {
+   "text": "yet",
+   "start": 1.56,
+   "end": 1.68
+  },
+  {
+   "text": "gravity",
+   "start": 1.92,
+   "end": 2.16
+  },
+  {
+   "text": "never",
+   "start": 2.32,
+   "end": 2.48
+  },
+  {
+   "text": "left",
+   "start": 2.56,
+   "end": 2.8
+  },
+  {
+   "text": "them.",
+   "start": 2.92,
+   "end": 3.24
+  },
+  {
+   "text": "It's",
+   "start": 3.44,
+   "end": 3.6
+  },
+  {
+   "text": "called",
+   "start": 3.76,
+   "end": 3.92
+  },
+  {
+   "text": "zero",
+   "start": 4.08,
+   "end": 4.32
+  },
+  {
+   "text": "gravity.",
+   "start": 4.48,
+   "end": 4.96
+  },
+  {
+   "text": "That",
+   "start": 5.6,
+   "end": 5.76
+  },
+  {
+   "text": "is",
+   "start": 5.84,
+   "end": 5.92
+  },
+  {
+   "text": "a",
+   "start": 5.96,
+   "end": 6
+  },
+  {
+   "text": "myth,",
+   "start": 6.16,
+   "end": 6.72
+  },
+  {
+   "text": "and",
+   "start": 6.8,
+   "end": 6.88
+  },
+  {
+   "text": "NASA",
+   "start": 6.92,
+   "end": 7.28
+  },
+  {
+   "text": "calls",
+   "start": 7.44,
+   "end": 7.6
+  },
+  {
+   "text": "the",
+   "start": 7.64,
+   "end": 7.68
+  },
+  {
+   "text": "name",
+   "start": 7.76,
+   "end": 7.92
+  },
+  {
+   "text": "misleading.",
+   "start": 8,
+   "end": 8.92
+  },
+  {
+   "text": "At",
+   "start": 9.2,
+   "end": 9.36
+  },
+  {
+   "text": "the",
+   "start": 9.4,
+   "end": 9.44
+  },
+  {
+   "text": "Space",
+   "start": 9.52,
+   "end": 9.76
+  },
+  {
+   "text": "Station,",
+   "start": 9.84,
+   "end": 10.48
+  },
+  {
+   "text": "gravity",
+   "start": 10.56,
+   "end": 10.96
+  },
+  {
+   "text": "is",
+   "start": 11.04,
+   "end": 11.12
+  },
+  {
+   "text": "still",
+   "start": 11.24,
+   "end": 11.36
+  },
+  {
+   "text": "about",
+   "start": 11.44,
+   "end": 11.68
+  },
+  {
+   "text": "90",
+   "start": 11.84,
+   "end": 12
+  },
+  {
+   "text": "percent",
+   "start": 12.16,
+   "end": 12.48
+  },
+  {
+   "text": "of",
+   "start": 12.52,
+   "end": 12.56
+  },
+  {
+   "text": "surface",
+   "start": 12.64,
+   "end": 12.96
+  },
+  {
+   "text": "strength.",
+   "start": 13.16,
+   "end": 13.44
+  },
+  {
+   "text": "Someone",
+   "start": 14,
+   "end": 14.32
+  },
+  {
+   "text": "weighing",
+   "start": 14.4,
+   "end": 14.72
+  },
+  {
+   "text": "100",
+   "start": 14.8,
+   "end": 14.88
+  },
+  {
+   "text": "pounds",
+   "start": 14.96,
+   "end": 15.52
+  },
+  {
+   "text": "on",
+   "start": 15.56,
+   "end": 15.6
+  },
+  {
+   "text": "the",
+   "start": 15.68,
+   "end": 15.72
+  },
+  {
+   "text": "ground",
+   "start": 15.76,
+   "end": 16.16
+  },
+  {
+   "text": "would",
+   "start": 16.32,
+   "end": 16.48
+  },
+  {
+   "text": "weigh",
+   "start": 16.56,
+   "end": 16.64
+  },
+  {
+   "text": "90",
+   "start": 16.8,
+   "end": 17.04
+  },
+  {
+   "text": "pounds",
+   "start": 17.2,
+   "end": 17.52
+  },
+  {
+   "text": "at",
+   "start": 17.56,
+   "end": 17.6
+  },
+  {
+   "text": "the",
+   "start": 17.68,
+   "end": 17.76
+  },
+  {
+   "text": "top",
+   "start": 17.88,
+   "end": 18
+  },
+  {
+   "text": "of",
+   "start": 18.04,
+   "end": 18.08
+  },
+  {
+   "text": "a",
+   "start": 18.16,
+   "end": 18.2
+  },
+  {
+   "text": "ladder",
+   "start": 18.24,
+   "end": 18.48
+  },
+  {
+   "text": "to",
+   "start": 18.56,
+   "end": 18.64
+  },
+  {
+   "text": "the",
+   "start": 18.68,
+   "end": 18.72
+  },
+  {
+   "text": "station.",
+   "start": 18.96,
+   "end": 19.56
+  },
+  {
+   "text": "So",
+   "start": 19.92,
+   "end": 20.08
+  },
+  {
+   "text": "why",
+   "start": 20.16,
+   "end": 20.32
+  },
+  {
+   "text": "float?",
+   "start": 20.48,
+   "end": 20.96
+  },
+  {
+   "text": "The",
+   "start": 21.36,
+   "end": 21.44
+  },
+  {
+   "text": "station",
+   "start": 21.52,
+   "end": 22
+  },
+  {
+   "text": "and",
+   "start": 22.04,
+   "end": 22.08
+  },
+  {
+   "text": "its",
+   "start": 22.16,
+   "end": 22.24
+  },
+  {
+   "text": "crew",
+   "start": 22.32,
+   "end": 22.64
+  },
+  {
+   "text": "are",
+   "start": 22.72,
+   "end": 22.8
+  },
+  {
+   "text": "falling",
+   "start": 22.96,
+   "end": 23.2
+  },
+  {
+   "text": "around",
+   "start": 23.28,
+   "end": 23.52
+  },
+  {
+   "text": "Earth",
+   "start": 23.6,
+   "end": 23.76
+  },
+  {
+   "text": "together.",
+   "start": 23.84,
+   "end": 24.32
+  },
+  {
+   "text": "At",
+   "start": 24.8,
+   "end": 24.96
+  },
+  {
+   "text": "17,500",
+   "start": 25.04,
+   "end": 26.72
+  },
+  {
+   "text": "miles",
+   "start": 26.8,
+   "end": 27.04
+  },
+  {
+   "text": "per",
+   "start": 27.12,
+   "end": 27.2
+  },
+  {
+   "text": "hour,",
+   "start": 27.28,
+   "end": 28
+  },
+  {
+   "text": "they",
+   "start": 28.04,
+   "end": 28.08
+  },
+  {
+   "text": "keep",
+   "start": 28.24,
+   "end": 28.48
+  },
+  {
+   "text": "falling",
+   "start": 28.56,
+   "end": 28.96
+  },
+  {
+   "text": "but",
+   "start": 29.12,
+   "end": 29.28
+  },
+  {
+   "text": "never",
+   "start": 29.44,
+   "end": 29.6
+  },
+  {
+   "text": "hit",
+   "start": 29.68,
+   "end": 29.84
+  },
+  {
+   "text": "Earth.",
+   "start": 29.92,
+   "end": 30.32
+  },
+  {
+   "text": "They",
+   "start": 30.72,
+   "end": 30.8
+  },
+  {
+   "text": "are",
+   "start": 30.84,
+   "end": 30.88
+  },
+  {
+   "text": "not",
+   "start": 31.04,
+   "end": 31.2
+  },
+  {
+   "text": "floating.",
+   "start": 31.28,
+   "end": 31.92
+  },
+  {
+   "text": "They",
+   "start": 32.08,
+   "end": 32.16
+  },
+  {
+   "text": "are",
+   "start": 32.2,
+   "end": 32.24
+  },
+  {
+   "text": "falling,",
+   "start": 32.48,
+   "end": 33.2
+  },
+  {
+   "text": "nonstop.",
+   "start": 33.36,
+   "end": 34.4
+  }
+ ],
+ "characters": 499
+}
