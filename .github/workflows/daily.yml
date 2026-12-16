@@ -104,7 +104,7 @@ jobs:
             # every finished Short is saved and pushed at once, with its upload result in the day's report
             git add state channels/*/scripts
             if ! git diff --cached --quiet; then
-              git commit -q -m "daily: step $step $(date +%F\ %H:%M) ($(grep -m1 -oE 'uploaded[^)]*|scheduled[^,]*' step.txt || echo 'no upload'))"
+              git commit -q -m "daily: step $step $(date +%F\ %H:%M) ($(grep -oE 'OK live video [0-9]+ [a-z0-9-]+' step.txt | sed 's/OK live //' | paste -sd, - | grep . || echo 'nothing uploaded'))"
               for i in 1 2 3 4; do git pull -q --rebase origin main && git push -q origin HEAD:main && break; sleep $((i * 10)); done
             fi
             grep -q '^rendered: 0$' step.txt && break
