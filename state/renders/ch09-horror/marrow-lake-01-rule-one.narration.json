@@ -1,0 +1,14 @@
+{
+ "source": "OpenRouter elevenlabs/eleven-v4, stock voice 'callum'",
+ "provider": "openrouter",
+ "model": "elevenlabs/eleven-v4",
+ "voice": "callum",
+ "timing_source": "speech",
+ "characters": 707,
+ "cache": "data/narration/9e92f8269a85330d.raw.mp3",
+ "kind": "ai_voice",
+ "script": "/home/runner/work/youtube-shorts-network/youtube-shorts-network/channels/ch09-horror/scripts/marrow-lake-01-rule-one.md",
+ "duration_s": 57.63,
+ "engine": "OpenMotion native (HyperFrames 0.9.7 + GSAP 3.15.0)",
+ "inputs_sha": "4652a2f5ce4ba75d93db0b3c03469503910ca86f91fad16529b5b21b91bdcced"
+}
