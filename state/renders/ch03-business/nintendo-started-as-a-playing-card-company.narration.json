@@ -1,0 +1,14 @@
+{
+ "source": "OpenRouter elevenlabs/eleven-v4, stock voice 'daniel'",
+ "provider": "openrouter",
+ "model": "elevenlabs/eleven-v4",
+ "voice": "daniel",
+ "timing_source": "speech",
+ "characters": 633,
+ "cache": "data/narration/1d2cc1f852a3a2c7.raw.mp3",
+ "kind": "ai_voice",
+ "script": "/home/runner/work/youtube-shorts-network/youtube-shorts-network/channels/ch03-business/scripts/nintendo-started-as-a-playing-card-company.md",
+ "duration_s": 47.97,
+ "engine": "OpenMotion native (HyperFrames 0.9.7 + GSAP 3.15.0)",
+ "inputs_sha": "0491cf2d2df23816d867df4d53f4743a21d3fc45a7a43d678d225c64904b63ca"
+}
