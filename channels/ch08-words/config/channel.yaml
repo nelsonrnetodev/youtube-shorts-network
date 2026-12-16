@@ -123,7 +123,7 @@ story_engine:
   truth: "Nonfiction; folk etymologies labelled as myths, with dictionary sources"
 
 narration:
-  voice: "Premium licensed synthetic voice with strong personality, or contracted narrator if budget allows"
+  voice: "AI stock voice 'lily' (ElevenLabs Eleven v4 via OpenRouter, P-22/P-24; never a cloned or imitated real voice); strong personality, playful"
   pace_wpm: "155-165"
   direction:
     - Pronounce foreign forms carefully (pronunciation check in QA)

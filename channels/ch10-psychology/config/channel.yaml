@@ -125,7 +125,7 @@ story_engine:
   truth: "Nonfiction; studies cited; failed replications stated; no diagnosis or therapy advice"
 
 narration:
-  voice: "Contracted human narrator (recommended in D-03); warm, curious"
+  voice: "AI stock voice 'matilda' (ElevenLabs Eleven v4 via OpenRouter, P-22/P-24; never a cloned or imitated real voice); warm, curious"
   pace_wpm: "150-160"
   direction:
     - Name the researchers and year once

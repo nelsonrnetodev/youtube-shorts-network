@@ -2,7 +2,7 @@
 
 # ch06-food — Food science
 
-**Nome:** Flavor Molecule (aprovado em 2026-12-15, P-16) · **Handle:** a verificar (proposta em brand/brand.yaml) · **Onda:** 2 · **Papel:** hybrid
+**Nome:** Flavor Molecule (aprovado em 2026-12-15, P-16) · **Handle:** @flavormolecule · **Onda:** 2 · **Papel:** hybrid
 
 ## 1. Posicionamento
 | Campo | Definição |
@@ -108,7 +108,7 @@ The perfect result first → One science step per episode → The common mistake
 | 10 | The Science of the Perfect Steak | Kitchen Chemistry | F5 | 3-episode Series: Maillard, resting, salt |
 
 ## 7. Direção de narração
-- **Voz:** Premium licensed synthetic voice with a bright, friendly character
+- **Voz:** AI stock voice 'jessica' (ElevenLabs Eleven v4 via OpenRouter, P-22/P-24; never a cloned or imitated real voice); bright, friendly
 - **Ritmo:** 165-175 palavras/min
 - Smile in the voice; playful verbs
 - Name molecules once, then use the mascot nickname

@@ -21,6 +21,10 @@ def con(tmp_path, monkeypatch):
     monkeypatch.setattr(narrate, "CACHE", tmp_path / "cache")  # nothing cached -> every narration has a cost
     monkeypatch.setattr(motion, "has_design", lambda template: True)  # the run's logic, whatever the designs
     monkeypatch.setattr(daily, "SCRIPTS_GLOB", "channels/*/scripts/*.md")  # the 5 pilots, not the daily scripts
+    # The tests exercise the run's logic, not today's operating switches: an owner stop in
+    # network.yaml (render limit 0, no narration budget) must not make them fail.
+    live = schedule.network()
+    monkeypatch.setattr(daily, "network", lambda: {**live, "production": dict(daily.DEFAULTS)})
     c = connect(tmp_path / "t.db")
     sync_channels(c)
     yield c

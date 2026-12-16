@@ -125,7 +125,7 @@ story_engine:
   truth: "Nonfiction; disputed borders shown as disputed"
 
 narration:
-  voice: "Premium licensed synthetic voice, clear and energetic"
+  voice: "AI stock voice 'eric' (ElevenLabs Eleven v4 via OpenRouter, P-22/P-24; never a cloned or imitated real voice); clear and energetic"
   pace_wpm: "160-170"
   direction:
     - State the number twice (spoken + on map)

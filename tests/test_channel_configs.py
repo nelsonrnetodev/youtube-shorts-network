@@ -12,7 +12,7 @@ def configs():
 
 
 def test_ten_channels(configs):
-    assert len(configs) == 10
+    assert len(configs) == len(channel_dirs()) >= 10   # the network grows by adding folders
 
 
 @pytest.mark.parametrize("channel_dir", channel_dirs(), ids=lambda p: p.name)

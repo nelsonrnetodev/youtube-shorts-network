@@ -9,7 +9,7 @@ from pathlib import Path
 
 import pytest
 
-from core.channels.channel_config import ROOT, load
+from core.channels.channel_config import ROOT, channel_dirs, load
 from core.pipeline.scripts import parse
 from core.production import motion, timeline
 from core.production.motion import kit, sfx, words
@@ -98,7 +98,7 @@ def test_sound_cues_are_synthesised_and_mixed_to_target(tmp_path):
 def test_channels_without_a_design_are_listed():
     missing = sorted(t["template"] for t in THEMES.values() if not motion.has_design(t["template"]))
     assert missing == []                                   # P-27: every channel renders (explainer design)
-    assert len(THEMES) == 10
+    assert set(THEMES) == {d.name for d in channel_dirs()}
 
 
 def test_film_catalog_matches_the_kits():

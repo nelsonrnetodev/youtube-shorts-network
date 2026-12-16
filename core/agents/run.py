@@ -62,7 +62,7 @@ def slugify(s: str) -> str:
     return re.sub(r"-+", "-", re.sub(r"[^a-z0-9]+", "-", s.lower())).strip("-")[:60] or "short"
 
 
-def recent_titles(con: sqlite3.Connection | None, channel: str) -> list[str]:
+def _own_titles(con: sqlite3.Connection | None, channel: str) -> list[str]:
     titles = []
     if con is not None:
         titles += [r[0] for r in con.execute("SELECT title FROM videos WHERE channel_id=? ORDER BY id DESC LIMIT 80", (channel,))]
@@ -71,6 +71,17 @@ def recent_titles(con: sqlite3.Connection | None, channel: str) -> list[str]:
         if m and m.group(1) not in titles:
             titles.append(m.group(1))
     return titles
+
+
+def recent_titles(con: sqlite3.Connection | None, channel: str, sisters: int = 15) -> list[str]:
+    """The channel's own recent titles first, then the latest of its sister channels: two channels of one
+    network covering the same story (the Mars orbiter on history AND engineering) reads as mass production."""
+    own = _own_titles(con, channel)[:45]
+    others: list[str] = []
+    for d in sorted((ROOT / "channels").iterdir()):
+        if d.is_dir() and d.name != channel:
+            others += _own_titles(con, d.name)[:3]
+    return own + [t for t in others if t not in own][:sisters]
 
 
 def market_signals(cfg: dict, days: int = 14) -> list[str]:

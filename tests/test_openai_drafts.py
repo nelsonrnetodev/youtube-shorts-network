@@ -108,3 +108,14 @@ def test_reviewer_prompt_is_an_editor_without_a_second_round():
     brand = yaml.safe_load((ROOT / "channels" / "ch07-maps" / "brand" / "brand.yaml").read_text())
     _, user = roles.reviewer_prompt(cfg, brand, {"facts": FACTS[:3]}, draft(), [])
     assert "pass|reject" in user and "fix it yourself" in user and "revise" not in user.split("Reply with")[1]
+
+
+def test_budget_order_rotates_daily_so_no_channel_always_starves():
+    from core.agents.openai_drafts import channel_order
+    need = {f"ch{i:02d}-x": 2 for i in range(1, 11)} | {"ch11-x": 0}
+    firsts = {channel_order(need, f"2027-01-{d:02d}")[0] for d in range(1, 11)}
+    assert len(firsts) == 10                                   # every channel leads one day in ten
+    day = channel_order(need, "2027-01-05")
+    assert sorted(day) == sorted(c for c, n in need.items() if n > 0)   # all with a need, once each
+    assert channel_order(need, "2027-01-05", only="ch03-x") == ["ch03-x"]
+    assert channel_order({"a": 0}, "2027-01-05") == []

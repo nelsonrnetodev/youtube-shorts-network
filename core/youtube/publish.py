@@ -38,6 +38,14 @@ CATEGORY = {"ch01-space": "28", "ch02-engineering": "28", "ch03-business": "27",
             "ch05-history": "27", "ch06-food": "26", "ch07-maps": "27", "ch08-words": "27",
             "ch09-horror": "24", "ch10-psychology": "27"}
 FICTION_NOTE = "This is an original work of fiction. Any resemblance to real people or events is coincidental."
+# How the Short was made, in every description (doc 02 §1.2 action: explain the editorial process; the
+# YPP review reads channels as a whole, and "the creator's original insight" is what separates a channel
+# from mass-produced content). Honest: the voice is synthetic, the visuals are drawn, the research is sourced.
+PROCESS_NOTE = {
+    False: "{name}: original script researched from the sources below; every visual is drawn and animated for this "
+           "channel. Narrated with a synthetic voice.",
+    True: "{name}: an original story written and animated for this channel. Narrated with a synthetic voice.",
+}
 
 
 class PublishError(RuntimeError):
@@ -54,6 +62,8 @@ def description(v: sqlite3.Row, s, cfg: dict, assets: list[sqlite3.Row]) -> str:
         parts.append(f"{series['name']}, Part {series['episode']}{of}.")
     if s.meta.get("fiction") is True:
         parts.append(FICTION_NOTE)
+    name = cfg.get("working_name") or cfg.get("id", "")
+    parts.append(PROCESS_NOTE[s.meta.get("fiction") is True].format(name=name))
     if s.meta.get("sources"):
         parts.append("Sources:\n" + "\n".join(f"- {u}" for u in s.meta["sources"]))
     credits = [a["attribution"] for a in assets if (a["attribution"] or "").strip()]

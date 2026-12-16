@@ -2,7 +2,7 @@
 
 # ch04-futuretech — Future technology & AI
 
-**Nome:** Readiness Meter (aprovado em 2026-12-15, P-16) · **Handle:** a verificar (proposta em brand/brand.yaml) · **Onda:** 2 · **Papel:** revenue
+**Nome:** Readiness Meter (aprovado em 2026-12-15, P-16) · **Handle:** @readinessmeter · **Onda:** 2 · **Papel:** revenue
 
 ## 1. Posicionamento
 | Campo | Definição |
@@ -107,7 +107,7 @@ Episode N of 5: one technology → The boldest claim (quoted, sourced) → Who i
 | 10 | Beaming Solar Power From Space | Energy | F1 | Caltech's 2023 in-space power transmission demo; meter |
 
 ## 7. Direção de narração
-- **Voz:** Premium licensed synthetic voice, crisp and neutral
+- **Voz:** AI stock voice 'river' (ElevenLabs Eleven v4 via OpenRouter, P-22/P-24; never a cloned or imitated real voice); crisp and neutral
 - **Ritmo:** 160-170 palavras/min
 - State the claim, then the evidence, then the verdict
 - Use "public evidence shows" language; no predictions as facts

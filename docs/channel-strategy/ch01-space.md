@@ -2,7 +2,7 @@
 
 # ch01-space — Space & astronomy
 
-**Nome:** Astroruler (aprovado em 2026-12-15, P-16) · **Handle:** a verificar (proposta em brand/brand.yaml) · **Onda:** 2 · **Papel:** revenue+reach
+**Nome:** Astroruler (aprovado em 2026-12-15, P-16) · **Handle:** @astroruler · **Onda:** 2 · **Papel:** revenue+reach
 
 ## 1. Posicionamento
 | Campo | Definição |
@@ -109,7 +109,7 @@ Episode tag + mission date → The crew or probe and the problem → The decisio
 | 10 | Apollo 13: A Square Filter in a Round Hole | Mission Minute | F5 | 3-episode Series: the oxygen tank, the CO2 fix, the re-entry wait |
 
 ## 7. Direção de narração
-- **Voz:** Premium licensed synthetic voice OR contracted narrator; mid-low register, consistent across all videos
+- **Voz:** AI stock voice 'brian' (ElevenLabs Eleven v4 via OpenRouter, P-22/P-24; never a cloned or imitated real voice); mid-low register, consistent across all videos
 - **Ritmo:** 145-160 palavras/min
 - Pause half a beat before every scale reveal
 - Numbers spoken as comparisons first, exact figures second

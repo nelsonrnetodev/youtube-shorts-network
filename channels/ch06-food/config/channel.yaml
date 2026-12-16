@@ -125,7 +125,7 @@ story_engine:
   truth: "Nonfiction; health claims avoided; science sourced"
 
 narration:
-  voice: "Premium licensed synthetic voice with a bright, friendly character"
+  voice: "AI stock voice 'jessica' (ElevenLabs Eleven v4 via OpenRouter, P-22/P-24; never a cloned or imitated real voice); bright, friendly"
   pace_wpm: "165-175"
   direction:
     - Smile in the voice; playful verbs

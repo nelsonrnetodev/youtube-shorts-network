@@ -255,6 +255,16 @@ def draft_channel(channel: str, wanted: int, client: Client, *, con: sqlite3.Con
     return run
 
 
+def channel_order(need: dict[str, int], today: str, only: str | None = None) -> list[str]:
+    """Channels to draft for, in the order the budget is spent. The start rotates every day, so when
+    the budget runs out it is never the same channels (ch09, ch10...) that are left without a draft."""
+    chans = sorted(ch for ch, n in need.items() if n > 0 and (not only or ch == only))
+    if not chans:
+        return []
+    k = date.fromisoformat(today).toordinal() % len(chans)
+    return chans[k:] + chans[:k]
+
+
 def draft_all(need: dict[str, int], *, budget: float | None = None, con=None, today: str | None = None,
               transport: Transport = _http, fetch=None, only: str | None = None) -> dict:
     st = settings()
@@ -263,14 +273,15 @@ def draft_all(need: dict[str, int], *, budget: float | None = None, con=None, to
     model = pick_model(st["models"], transport)
     client = Client(model, b, reasoning=st["reasoning"], transport=transport)
     report = {"date": today, "model": model, "budget_usd": b.limit, "channels": {}}
-    for ch, n in sorted(need.items()):
-        if n <= 0 or (only and ch != only):
-            continue
+    order = channel_order(need, today, only)
+    for i, ch in enumerate(order):
+        n = need[ch]
         try:
             r = draft_channel(ch, n, client, con=con, today=today, fetch=fetch, web_search=st["web_search"], spare=st["spare"])
             report["channels"][ch] = {"wanted": n, "written": r.written, "notes": r.notes}
         except BudgetExceeded as e:
-            report["channels"][ch] = {"wanted": n, "written": [], "notes": [str(e)]}
+            for rest in order[i:]:
+                report["channels"][rest] = {"wanted": need[rest], "written": [], "notes": [str(e)]}
             break
         except (RuntimeError, ValueError, KeyError, json.JSONDecodeError) as e:
             report["channels"][ch] = {"wanted": n, "written": [], "notes": [f"error: {str(e)[:300]}"]}

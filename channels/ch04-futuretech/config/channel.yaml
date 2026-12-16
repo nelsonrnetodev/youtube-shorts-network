@@ -124,7 +124,7 @@ story_engine:
   truth: "Nonfiction; hype labelled as claims, with sources"
 
 narration:
-  voice: "Premium licensed synthetic voice, crisp and neutral"
+  voice: "AI stock voice 'river' (ElevenLabs Eleven v4 via OpenRouter, P-22/P-24; never a cloned or imitated real voice); crisp and neutral"
   pace_wpm: "160-170"
   direction:
     - State the claim, then the evidence, then the verdict

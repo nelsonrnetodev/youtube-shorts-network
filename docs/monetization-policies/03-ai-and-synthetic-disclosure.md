@@ -1,6 +1,6 @@
 # 03 — Uso de IA e divulgação de conteúdo sintético
 
-> **Data da verificação:** 2026-12-15 · **Fontes:** *Disclosing use of GenAI content* (answer/14328491) e *Monetization policies* (answer/1311392).
+> **Data da verificação:** 2026-12-15 · **reverificado 2026-12-16** (páginas oficiais relidas, sem mudança) · **Fontes:** *Disclosing use of GenAI content* (answer/14328491) e *Monetization policies* (answer/1311392).
 
 ## 1. A IA é proibida? Não. ✅
 O YouTube incentiva *"creators' innovative and responsible use of content editing or generation tools"*. O que **não monetiza** é IA usada para **produzir em massa, sem visão criativa** (doc 02, §1.1 e §1.3), e **personas de IA dando conselhos sensíveis** (doc 02, §1.4).

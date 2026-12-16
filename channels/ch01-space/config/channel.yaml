@@ -128,7 +128,7 @@ story_engine:
   truth: "Nonfiction; any dramatized scene is labelled as a reconstruction"
 
 narration:
-  voice: "Premium licensed synthetic voice OR contracted narrator; mid-low register, consistent across all videos"
+  voice: "AI stock voice 'brian' (ElevenLabs Eleven v4 via OpenRouter, P-22/P-24; never a cloned or imitated real voice); mid-low register, consistent across all videos"
   pace_wpm: "145-160"
   direction:
     - Pause half a beat before every scale reveal

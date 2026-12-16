@@ -133,7 +133,7 @@ story_engine:
   truth: "Original fiction, labelled as fiction in the description and About section; never 'true story'. The film itself ends on the AFTER THREE TWELVE end title, not a spoken disclaimer (owner decision 2026-12-16)"
 
 narration:
-  voice: "Contracted human narrator (required by D-03 recommendation); low, intimate, unhurried"
+  voice: "AI stock voice 'callum' (ElevenLabs Eleven v4 via OpenRouter, P-22/P-24; never a cloned or imitated real voice); low, intimate, unhurried (Ezra Vale, P-34)"
   pace_wpm: "125-140"
   direction:
     - Silence is a tool: 1-2 s pauses before reveals

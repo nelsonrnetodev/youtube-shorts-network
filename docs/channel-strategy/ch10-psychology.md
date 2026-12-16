@@ -2,7 +2,7 @@
 
 # ch10-psychology — Psychology & behavior
 
-**Nome:** Buggy Brain Lab (aprovado em 2026-12-15, P-16) · **Handle:** a verificar (proposta em brand/brand.yaml) · **Onda:** 2 · **Papel:** reach
+**Nome:** Buggy Brain Lab (aprovado em 2026-12-15, P-16) · **Handle:** @buggybrainlab · **Onda:** 2 · **Papel:** reach
 
 ## 1. Posicionamento
 | Campo | Definição |
@@ -107,7 +107,7 @@ The everyday situation, told as a scene → One study per episode (sourced) → 
 | 10 | How False Memories Are Made | Memory & Perception | F5 | 3-episode Series: Loftus's car-crash wording study, the 'lost in the mall' study, how recall rebuilds a memory |
 
 ## 7. Direção de narração
-- **Voz:** Contracted human narrator (recommended in D-03); warm, curious
+- **Voz:** AI stock voice 'matilda' (ElevenLabs Eleven v4 via OpenRouter, P-22/P-24; never a cloned or imitated real voice); warm, curious
 - **Ritmo:** 150-160 palavras/min
 - Name the researchers and year once
 - Always say what the study did NOT show

@@ -1,6 +1,6 @@
 # 02 — Originalidade, conteúdo reutilizado e conteúdo inautêntico
 
-> **Data da verificação:** 2026-12-15 · **Fonte:** *YouTube channel monetization policies* (answer/1311392) e *Advertiser-friendly content guidelines* (answer/6162278).
+> **Data da verificação:** 2026-12-15 · **reverificado 2026-12-16** (páginas oficiais relidas, sem mudança) · **Fonte:** *YouTube channel monetization policies* (answer/1311392) e *Advertiser-friendly content guidelines* (answer/6162278).
 > Trechos entre aspas são citações literais da documentação oficial.
 
 ## 1. Princípio geral ✅

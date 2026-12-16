@@ -2,7 +2,7 @@
 
 # ch08-words — Language & etymology
 
-**Nome:** Word Wayfarer (aprovado em 2026-12-15, P-16) · **Handle:** a verificar (proposta em brand/brand.yaml) · **Onda:** 1 · **Papel:** reach
+**Nome:** Word Wayfarer (aprovado em 2026-12-15, P-16) · **Handle:** @wordwayfarer · **Onda:** 1 · **Papel:** reach
 
 ## 1. Posicionamento
 | Campo | Definição |
@@ -106,7 +106,7 @@ The wildest origin first → One word per episode, travelling through time → T
 | 10 | Why English Spelling Makes No Sense | English Is Weird | F5 | 3-episode Series: the printing press, the Great Vowel Shift, borrowed spellings |
 
 ## 7. Direção de narração
-- **Voz:** Premium licensed synthetic voice with strong personality, or contracted narrator if budget allows
+- **Voz:** AI stock voice 'lily' (ElevenLabs Eleven v4 via OpenRouter, P-22/P-24; never a cloned or imitated real voice); strong personality, playful
 - **Ritmo:** 155-165 palavras/min
 - Pronounce foreign forms carefully (pronunciation check in QA)
 - Theatrical emphasis on the reveal word

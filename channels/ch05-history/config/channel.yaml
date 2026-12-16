@@ -126,7 +126,7 @@ story_engine:
   truth: "Nonfiction; dramatized scenes labelled; contested facts stated as contested"
 
 narration:
-  voice: "Contracted human narrator (recommended in D-03); warm documentary storyteller"
+  voice: "AI stock voice 'george' (ElevenLabs Eleven v4 via OpenRouter, P-22/P-24; never a cloned or imitated real voice); warm documentary storyteller"
   pace_wpm: "150-160"
   direction:
     - Open on the moment, present tense

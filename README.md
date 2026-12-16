@@ -2,7 +2,7 @@
 
 A data-driven media operation of **10 English-language YouTube channels**, **Shorts-only and built on short stories** (decision D-06), built to be produced, published, measured and optimized from one central system.
 
-> **Current phase: 5 — Production (templates and pilots built, awaiting owner review).** Editing templates, pilot scripts and previews: [`docs/production/README.md`](docs/production/README.md). Pipeline: [`docs/architecture/README.md`](docs/architecture/README.md). Branding: [`docs/brand/README.md`](docs/brand/README.md).
+> **Current phase: 5/6 — operation paused by the owner (2026-12-16 stop: no renders, narration, uploads or scheduled runs).** The 10 film languages (P-31…P-35) replaced the shared explainer; latest review: [`docs/reviews/2026-12-16-revisao-geral.md`](docs/reviews/2026-12-16-revisao-geral.md). Pipeline: [`docs/architecture/README.md`](docs/architecture/README.md) · adding channels: [`docs/architecture/add-a-channel.md`](docs/architecture/add-a-channel.md).
 > Start here: [`docs/channel-strategy/00-network-strategy.md`](docs/channel-strategy/00-network-strategy.md) · Phase 1: [`docs/opportunity-report.md`](docs/opportunity-report.md)
 
 ## Phase status

@@ -2,7 +2,7 @@
 
 # ch02-engineering — Engineering & technology
 
-**Nome:** Three Layer View (aprovado em 2026-12-15, P-16) · **Handle:** a verificar (proposta em brand/brand.yaml) · **Onda:** 2 · **Papel:** revenue
+**Nome:** Three Layer View (aprovado em 2026-12-15, P-16) · **Handle:** @threelayerview · **Onda:** 2 · **Papel:** revenue
 
 ## 1. Posicionamento
 | Campo | Definição |
@@ -108,7 +108,7 @@ The problem people had before it existed → One failed attempt → The insight 
 | 10 | How a Microwave Heats Your Food | Everyday Objects | F1 | Magnetron, standing waves, why the plate spins |
 
 ## 7. Direção de narração
-- **Voz:** Premium licensed synthetic voice with consistent character, or contracted narrator
+- **Voz:** AI stock voice 'chris' (ElevenLabs Eleven v4 via OpenRouter, P-22/P-24; never a cloned or imitated real voice); consistent, precise technical character
 - **Ritmo:** 160-170 palavras/min
 - Name each layer explicitly ("Layer one... layer two...")
 - Emphasize the clever trick word with a micro-pause

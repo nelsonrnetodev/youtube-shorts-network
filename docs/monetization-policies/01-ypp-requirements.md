@@ -1,6 +1,6 @@
 # 01 — Requisitos do YouTube Partner Program (YPP) — validação oficial
 
-> **Data da verificação:** 2026-12-15
+> **Data da verificação:** 2026-12-15 · **reverificado 2026-12-16** (páginas oficiais relidas, sem mudança)
 > **Fontes:** apenas documentação oficial do YouTube (Help Center, Google Developers). Links na seção "Fontes".
 > **Legenda:** ✅ = observado na fonte oficial · 📐 = cálculo nosso a partir de dados · 🔮 = hipótese/estimativa
 

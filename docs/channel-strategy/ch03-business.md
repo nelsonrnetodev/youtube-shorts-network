@@ -2,7 +2,7 @@
 
 # ch03-business — Business & brands
 
-**Nome:** Fork Ledger (aprovado em 2026-12-15, P-16) · **Handle:** a verificar (proposta em brand/brand.yaml) · **Onda:** 1 · **Papel:** revenue
+**Nome:** Fork Ledger (aprovado em 2026-12-15, P-16) · **Handle:** @forkledger · **Onda:** 1 · **Papel:** revenue
 
 ## 1. Posicionamento
 | Campo | Definição |
@@ -107,7 +107,7 @@ Episode 1 opens at the crisis → Context in one line → One decision point per
 | 10 | Printers Are Cheap Because Ink Isn't | Hidden Business Models | F2 | Razor-and-blades model |
 
 ## 7. Direção de narração
-- **Voz:** Contracted human narrator (recommended in D-03); consistent, warm-authoritative
+- **Voz:** AI stock voice 'daniel' (ElevenLabs Eleven v4 via OpenRouter, P-22/P-24; never a cloned or imitated real voice); warm-authoritative, wry
 - **Ritmo:** 155-165 palavras/min
 - Numbers spoken slowly and repeated on screen
 - Wry understatement over exclamation

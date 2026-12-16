@@ -2,7 +2,7 @@
 
 # ch09-horror — Horror fiction
 
-**Nome:** After Three Twelve (aprovado em 2026-12-15, P-16) · **Handle:** a verificar (proposta em brand/brand.yaml) · **Onda:** 1 · **Papel:** reach+serial-retention
+**Nome:** After Three Twelve (aprovado em 2026-12-15, P-16) · **Handle:** @afterthreetwelve · **Onda:** 1 · **Papel:** reach+serial-retention
 
 ## 1. Posicionamento
 | Campo | Definição |
@@ -80,10 +80,10 @@ Timecode + label → Mundane recording → Anomaly → Cut to static → Final t
 Line 1: a normal moment → A beat of silence → Line 2: the turn → The wrong detail confirmed on screen → Hard cut that loops to frame 1
 
 ### Motor de história (todo Short é uma história curta completa)
-- **Protagonista:** An ordinary person, or 'you', who notices one wrong detail
+- **Protagonista:** Ezra Vale, the recurring narrator of every story (owner decision 2026-12-16, name checked against known horror characters by web search the same day). A quiet man in his thirties who takes night shifts nobody else wants: a station desk, a motel, a toll booth, a hospital archive. He tells each story in first person, says his name at least once, and his name is what appears on tags, notes and messages. He notices one wrong detail, and never fully escapes it.
 - **Arco:** Hook: the wrong detail in frame 1 → Normal: the routine that should be safe → Escalation: the detail returns, worse → Turn: the discovery that changes the start → Ending: twist or cliffhanger, never a story without an arc
 - **Serialização:** Season of Fear: 5-8 episodes in a Shorts Series; tales and Two-Line Horror between seasons
-- **Verdade/ficção:** Original fiction, always labelled as fiction; never 'true story'
+- **Verdade/ficção:** Original fiction, labelled as fiction in the description and About section; never 'true story'. The film itself ends on the AFTER THREE TWELVE end title, not a spoken disclaimer (owner decision 2026-12-16)
 
 ## 5. Modelos de gancho (EN)
 | ID | Padrão | Exemplo |
@@ -109,7 +109,7 @@ Line 1: a normal moment → A beat of silence → Line 2: the turn → The wrong
 | 10 | The Ice Machine on Floor Two | Liminal Places | F5 | Two lines and one shot: every ice machine hums, and this one stops when you walk past |
 
 ## 7. Direção de narração
-- **Voz:** Contracted human narrator (required by D-03 recommendation); low, intimate, unhurried
+- **Voz:** AI stock voice 'callum' (ElevenLabs Eleven v4 via OpenRouter, P-22/P-24; never a cloned or imitated real voice); low, intimate, unhurried (Ezra Vale, P-34)
 - **Ritmo:** 125-140 palavras/min
 - {'Silence is a tool': '1-2 s pauses before reveals'}
 - Never shout; dread comes from restraint
@@ -118,7 +118,8 @@ Line 1: a normal moment → A beat of silence → Line 2: the turn → The wrong
 ## 8. Direção de edição
 - Frame 1 = the wrong detail (a figure, a door ajar, a timestamp), never a logo
 - Long holds (4-6 s) broken by sudden micro-glitches; avoid loud jump-scare volume spikes
-- Captions in VT323 timecode style; red only for the 'wrong' element
+- Captions in Cormorant Garamond (lantern noir); red only for the 'wrong' element
+- Every film ends on the end title AFTER THREE TWELVE, as a film closes
 - Season episodes added to a Shorts Series playlist in order
 
 ## 9. Estratégia de retenção

@@ -2,7 +2,7 @@
 
 # ch05-history — History
 
-**Nome:** Pivotal Minute (aprovado em 2026-12-15, P-16) · **Handle:** a verificar (proposta em brand/brand.yaml) · **Onda:** 1 · **Papel:** revenue+reach
+**Nome:** Pivotal Minute (aprovado em 2026-12-15, P-16) · **Handle:** @pivotalminute · **Onda:** 1 · **Papel:** revenue+reach
 
 ## 1. Posicionamento
 | Campo | Definição |
@@ -109,7 +109,7 @@ Episode N of M + date stamp → The person and the moment → The choice → The
 | 10 | Close Calls of the Cold War | Close Calls | F5 | 4-episode Series: Arkhipov (1962), Petrov (1983) and two more |
 
 ## 7. Direção de narração
-- **Voz:** Contracted human narrator (recommended in D-03); warm documentary storyteller
+- **Voz:** AI stock voice 'george' (ElevenLabs Eleven v4 via OpenRouter, P-22/P-24; never a cloned or imitated real voice); warm documentary storyteller
 - **Ritmo:** 150-160 palavras/min
 - Open on the moment, present tense
 - Dates and names said clearly once, then on screen

@@ -219,3 +219,11 @@ def test_horror_story_is_told_by_its_recurring_narrator():
     assert any("labels the story" in p for p in problems)
     _, user = roles.writer_prompt(cfg, {}, {"format": "F3"}, (100, 140), None, None)
     assert roles.PROTAGONIST in user and "this is fiction" in user.lower()
+
+
+def test_recent_titles_include_sister_channels_after_own():
+    from core.agents.run import _own_titles, recent_titles
+    own = _own_titles(None, "ch05-history")
+    got = recent_titles(None, "ch05-history")
+    assert got[:len(own[:45])] == own[:45]                         # own titles come first
+    assert any(t in _own_titles(None, "ch02-engineering") for t in got[len(own[:45]):])   # then the sisters'

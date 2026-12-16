@@ -2,7 +2,7 @@
 
 # ch07-maps — Geography & maps
 
-**Nome:** Pin & Reveal (aprovado em 2026-12-15, P-16) · **Handle:** a verificar (proposta em brand/brand.yaml) · **Onda:** 1 · **Papel:** hybrid
+**Nome:** Pin & Reveal (aprovado em 2026-12-15, P-16) · **Handle:** @pinandreveal · **Onda:** 1 · **Papel:** hybrid
 
 ## 1. Posicionamento
 | Campo | Definição |
@@ -108,7 +108,7 @@ The surprising map first → The story of why (people, rivers, wars) → A secon
 | 10 | Why Chile Is So Long and Thin | Geography Explains | F5 | Episode 1 of the 'Countries Shaped by Mountains' Series |
 
 ## 7. Direção de narração
-- **Voz:** Premium licensed synthetic voice, clear and energetic
+- **Voz:** AI stock voice 'eric' (ElevenLabs Eleven v4 via OpenRouter, P-22/P-24; never a cloned or imitated real voice); clear and energetic
 - **Ritmo:** 160-170 palavras/min
 - State the number twice (spoken + on map)
 - Neutral terms for disputed regions ("administered by", "claimed by")
