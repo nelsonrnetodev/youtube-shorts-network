@@ -1,0 +1,94 @@
+name: daily
+# The network's unattended day (P-26, P-27): at 08:30 America/Sao_Paulo the agents of every
+# channel research, write and review today's Shorts; the engine renders them, the QA gate checks
+# them, and approved Shorts go up to YouTube as private + publishAt for the 11:00 and 20:00 slots.
+#
+# Scheduled runs respect production.scheduled_runs_from (network/network.yaml): on 2026-12-16 the
+# owner starts the first run by hand. A manual run is a plan (no spend, no upload) unless mode=live.
+on:
+  schedule:
+    - cron: "30 11 * * *"     # 11:30 UTC = 08:30 in Brasília (UTC-3, no daylight saving)
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: "plan = report only, spends nothing; live = agents, narration, render and upload"
+        type: choice
+        options: [plan, live]
+        default: plan
+permissions:
+  contents: write
+concurrency:
+  group: daily
+  cancel-in-progress: false
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+    env:
+      TZ: America/Sao_Paulo
+      OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
+      YOUTUBE_API_KEY: ${{ secrets.YOUTUBE_API_KEY }}
+      YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
+      YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
+      YT_CH01_SPACE_REFRESH_TOKEN: ${{ secrets.YT_CH01_SPACE_REFRESH_TOKEN }}
+      YT_CH02_ENGINEERING_REFRESH_TOKEN: ${{ secrets.YT_CH02_ENGINEERING_REFRESH_TOKEN }}
+      YT_CH03_BUSINESS_REFRESH_TOKEN: ${{ secrets.YT_CH03_BUSINESS_REFRESH_TOKEN }}
+      YT_CH04_FUTURETECH_REFRESH_TOKEN: ${{ secrets.YT_CH04_FUTURETECH_REFRESH_TOKEN }}
+      YT_CH05_HISTORY_REFRESH_TOKEN: ${{ secrets.YT_CH05_HISTORY_REFRESH_TOKEN }}
+      YT_CH06_FOOD_REFRESH_TOKEN: ${{ secrets.YT_CH06_FOOD_REFRESH_TOKEN }}
+      YT_CH07_MAPS_REFRESH_TOKEN: ${{ secrets.YT_CH07_MAPS_REFRESH_TOKEN }}
+      YT_CH08_WORDS_REFRESH_TOKEN: ${{ secrets.YT_CH08_WORDS_REFRESH_TOKEN }}
+      YT_CH09_HORROR_REFRESH_TOKEN: ${{ secrets.YT_CH09_HORROR_REFRESH_TOKEN }}
+      YT_CH10_PSYCHOLOGY_REFRESH_TOKEN: ${{ secrets.YT_CH10_PSYCHOLOGY_REFRESH_TOKEN }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: npm
+          cache-dependency-path: motion/package-lock.json
+      - name: System tools
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
+      - name: Python packages
+        run: pip install -r requirements.txt
+      - name: Fonts (Google Fonts API, OFL/Apache)
+        run: python core/brand/fetch_fonts.py
+      - name: Engine (HyperFrames + GSAP + Lucide, pinned by the lockfile)
+        working-directory: motion
+        run: npm ci --no-audit --no-fund
+      - name: Cache the engine's headless Chrome
+        uses: actions/cache@v4
+        with:
+          path: ~/.cache/hyperframes
+          key: hyperframes-chrome-${{ hashFiles('motion/package-lock.json') }}
+      - name: Mode
+        id: mode
+        run: |
+          if [ "${{ github.event_name }}" = "schedule" ]; then echo "args=--live --scheduled" >> "$GITHUB_OUTPUT";
+          elif [ "${{ inputs.mode }}" = "live" ]; then echo "args=--live" >> "$GITHUB_OUTPUT";
+          else echo "args=" >> "$GITHUB_OUTPUT"; fi
+          [ -n "$OPENROUTER_API_KEY" ] || echo "::warning::secret OPENROUTER_API_KEY is not set: agents and narration will not run"
+      - name: Autopilot
+        run: python -m core.cli autopilot ${{ steps.mode.outputs.args }}
+      - name: Save state (database, scripts, narration takes, reports, agent logs)
+        if: always() && steps.mode.outputs.args != ''
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add state channels/*/scripts
+          if git diff --cached --quiet; then echo "nothing to save"; exit 0; fi
+          git commit -q -m "daily: state $(date +%F) (${{ github.event_name }})"
+          for i in 1 2 3 4; do
+            git pull -q --rebase origin main && git push -q origin HEAD:main && exit 0
+            sleep $((i * 10))
+          done
+          echo "::error::could not push state"; exit 1
+      - name: Report
+        if: always()
+        run: |
+          f="state/reports/autopilot-$(date +%F).md"
+          [ -f "$f" ] && cat "$f" >> "$GITHUB_STEP_SUMMARY" || echo "no report written (plan mode prints it in the Autopilot step)" >> "$GITHUB_STEP_SUMMARY"

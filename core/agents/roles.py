@@ -1,0 +1,289 @@
+"""The three agents of a channel's daily run (P-26): researcher, writer, reviewer.
+
+Each is one model call with a fixed brief built from the channel's own config (niche, audience,
+tone, pillars, formats, hooks, guardrails) and the network rules. Answers are JSON. Rules the
+code can check are checked by code (sources.py, validate()); the reviewer judges the rest.
+"""
+from __future__ import annotations
+
+import json
+import re
+
+from core.production.motion import explainer
+
+NETWORK_RULES = """Network rules (non-negotiable):
+- Everything published is in English.
+- Never invent facts, statistics, quotes, dates or sources. Every factual statement must come from the verified facts you are given.
+- Original work only: never copy or closely paraphrase another creator's video, script, title or story. Patterns are fine, content is not.
+- No clickbait that the video does not deliver; the title must be true to the video.
+- No medical, financial, legal or political advice. No gore, no profanity, no sexual content, nothing aimed at children.
+- No real person depicted saying or doing something they did not. Living private people are never the subject.
+- Disputed topics use neutral wording and say what is uncertain.
+- One clear idea per Short; a viewer should learn or feel one specific thing."""
+
+# Icons the writer may use (Lucide names). Filtered against the installed set at runtime.
+ICON_CHOICES = """sun moon star sparkles rocket satellite orbit telescope earth globe globe-2 map map-pin compass mountain
+waves droplet flame snowflake cloud cloud-rain wind zap atom flask-conical microscope dna brain eye heart
+lightbulb cpu bot battery-charging plug wifi radio radar smartphone monitor gauge settings cog wrench hammer
+ruler scale timer clock hourglass calendar history book-open scroll landmark castle crown sword shield flag
+anchor ship plane car train-front bike footprints building building-2 factory house store warehouse
+coins dollar-sign banknote piggy-bank chart-line chart-column trending-up trending-down briefcase handshake
+users user baby graduation-cap school apple carrot cookie egg fish pizza soup wheat grape cherry candy
+coffee wine milk utensils chef-hat leaf tree-pine flower sprout bug bird cat dog rabbit turtle
+music mic headphones message-circle quote languages type pen-tool feather text book key lock door-open
+skull ghost moon-star candle phone-call phone-missed tv video cassette-tape film camera radio-tower siren
+footprints search fingerprint puzzle target trophy medal award gem diamond package gift"""
+
+
+def icon_choices() -> list[str]:
+    names = []
+    for n in ICON_CHOICES.split():
+        if explainer.has_icon(n) and n not in names:
+            names.append(n)
+    return names
+
+
+def brief(cfg: dict, brand: dict) -> str:
+    keep = {k: cfg.get(k) for k in ("niche", "subniche", "audience", "value_proposition", "positioning", "personality",
+                                     "tone", "differentiator", "pillars", "formats", "hooks", "story_engine", "narration",
+                                     "retention", "policy_guardrails")}
+    return (f"Channel: {brand.get('name')} ({cfg['id']}), tagline: {brand.get('tagline')}\n"
+            f"Channel config (JSON):\n{json.dumps(keep, ensure_ascii=False)}")
+
+
+def fiction(cfg: dict) -> bool:
+    """Only the horror channel tells fiction (its niche says so); "Nonfiction" elsewhere must not match."""
+    return bool(re.search(r"(?<!non)(?<!non-)\bfiction\b", str(cfg.get("niche", "")).lower()))
+
+
+# ---------------------------------------------------------------- researcher
+
+def researcher_prompt(cfg: dict, brand: dict, recent: list[str], signals: list[str], n: int, today: str) -> tuple[str, str]:
+    system = ("You are the research lead of an original YouTube Shorts channel. You find topics that this channel's "
+              "audience will love and you back every fact with a source page that you actually read.\n\n" + NETWORK_RULES)
+    if fiction(cfg):
+        user = f"""{brief(cfg, brand)}
+
+Today is {today}. Propose {n} premises for ORIGINAL one-minute horror stories for this channel.
+- Use the channel's pillars and formats F2-F5 (standalone stories, no multi-episode series).
+- Every premise must be new: not an existing creepypasta, franchise, film, game, SCP, Backrooms or known urban legend
+  character. Public-domain folklore may inspire a setting only if retold in a new story of our own.
+- Avoid premises close to these recent titles of ours: {json.dumps(recent[:60])}
+
+Reply with JSON only:
+{{"topics": [{{"working_title": "...", "pillar": "...", "format": "F2", "hook": "H1", "premise": "2-3 sentences",
+  "wrong_detail": "the small detail that is off", "twist": "the ending that recontextualizes the start",
+  "why_it_works": "..."}}]}}"""
+        return system, user
+    user = f"""{brief(cfg, brand)}
+
+Today is {today}. Find {n} strong topics for this channel's Shorts, each built on facts from reliable pages.
+- Prefer primary and official sources (government agencies, space agencies, museums, universities, peer-reviewed
+  journals, official company filings) and major reference works. Never social media, video sites, forums or content farms.
+- For each topic give 3 to 6 facts. Each fact: a short claim, the exact URL of the page, and a VERBATIM quote of
+  20-300 characters copied from that page that proves the claim (it will be checked against the page text, so copy it
+  exactly, including numbers). Numbers in the claim must appear in the quote.
+- Topics must fit the channel's pillars and formats and deliver its value proposition.
+- Do not repeat or closely resemble these recent titles of ours: {json.dumps(recent[:60])}
+- What is doing well in the niche right now (titles from other channels, for PATTERNS only; never copy a topic's
+  angle, title or script): {json.dumps(signals[:15])}
+
+Reply with JSON only:
+{{"topics": [{{"working_title": "...", "pillar": "...", "format": "F1", "hook": "H1", "angle": "the surprising idea in one sentence",
+  "why_it_works": "...", "facts": [{{"id": "f1", "claim": "...", "source_url": "https://...", "quote": "..."}}]}}]}}"""
+    return system, user
+
+
+# ---------------------------------------------------------------- writer
+
+SCENE_HELP = """Scene directions (one per scene, exactly this syntax; the narration of the scene follows it):
+  [hook: Headline of 2-5 words ; icon=NAME]            first scene, always
+  [icon: NAME | Short label of 1-5 words ; also=NAME,NAME]
+  [number: 1,300,000 | what the number counts ; prefix=$ ; suffix=%]   the value must be a verified number
+  [compare: Label A | value A | Label B | value B ; unit=km]           values must be verified numbers
+  [steps: Item one | Item two | Item three]            2-4 items of 1-4 words
+  [date: 1912 | what happened]                         a year or short date
+  [quote: Words on screen | who said or wrote it]      only verbatim quotes from the facts (or story lines for fiction)
+  [reveal: Payoff in 2-5 words ; icon=NAME]            last scene, always
+NAME must be one of: {icons}"""
+
+
+def writer_prompt(cfg: dict, brand: dict, topic: dict, words: tuple[int, int], feedback: list[str] | None,
+                  previous: dict | None) -> tuple[str, str]:
+    is_fic = fiction(cfg)
+    system = ("You are the head writer of an original YouTube Shorts channel. You write narration that sounds great read "
+              "aloud by one narrator, and you direct the on-screen motion graphics scene by scene.\n\n" + NETWORK_RULES)
+    facts = "" if is_fic else ("Verified facts (the ONLY facts you may state; cite their ids):\n" +
+                               json.dumps([{k: f[k] for k in ("id", "claim", "quote", "source_url")} for f in topic["facts"]],
+                                          ensure_ascii=False))
+    fix = ""
+    if feedback:
+        fix = ("\n\nThe reviewer sent the previous draft back. Fix every point, keep what worked:\n- " + "\n- ".join(feedback) +
+               "\nPrevious draft:\n" + json.dumps(previous, ensure_ascii=False))
+    user = f"""{brief(cfg, brand)}
+
+Topic (from the researcher): {json.dumps({k: v for k, v in topic.items() if k != 'facts'}, ensure_ascii=False)}
+{facts}
+
+Write one Short.
+- Narration: {words[0]}-{words[1]} words in total, in the channel's tone and narration direction. First sentence is the hook
+  (use the channel hook template named in "hook"). Short spoken sentences. Write numbers as digits ("1.3 million", "109").
+  End with a line that pays off the hook{' and labels nothing as true: this is fiction' if is_fic else ''}.
+- 5 to 8 scenes. Scene 1 is a hook scene, the last is a reveal scene. Pick the scene type that SHOWS what the narration
+  says at that moment. Every on-screen word or number must also be spoken in that scene's narration.
+- {'No facts are needed: it is an original story. No real people, brands or places presented as real events.' if is_fic else 'Every factual sentence must be supported by the verified facts; list the fact ids you used.'}
+- Title: under 70 characters, curiosity without deceit, no hashtags, no all-caps words.
+- Description: 1-2 sentences in English describing the video.
+
+{SCENE_HELP.format(icons=", ".join(icon_choices()))}
+
+Reply with JSON only:
+{{"title": "...", "format": "{topic.get('format', 'F1')}", "hook": "{topic.get('hook', 'H1')}", "pillar": "...",
+  "unique_insight": "the one idea only this video has, in one sentence of 8+ words",
+  "description": "...", "tags": ["...", "..."], "fact_ids": ["f1"],
+  "scenes": [{{"direction": "[hook: ... ; icon=...]", "narration": "..."}}]}}{fix}"""
+    return system, user
+
+
+# ---------------------------------------------------------------- reviewer
+
+def reviewer_prompt(cfg: dict, brand: dict, topic: dict, draft: dict, problems: list[str]) -> tuple[str, str]:
+    is_fic = fiction(cfg)
+    system = ("You are the strict final reviewer of an original YouTube Shorts channel. Nothing is published unless you "
+              "pass it. You protect the audience, the channel's identity and its eligibility for monetization.\n\n" + NETWORK_RULES)
+    facts = "Fiction: there are no facts to check; check originality instead (no existing story, franchise or legend copied)." \
+        if is_fic else "Verified facts:\n" + json.dumps(topic["facts"], ensure_ascii=False)
+    user = f"""{brief(cfg, brand)}
+
+{facts}
+
+Draft (JSON): {json.dumps(draft, ensure_ascii=False)}
+Problems found by the automatic checks: {json.dumps(problems)}
+
+Score each 1-10 and decide:
+- accuracy: every factual statement is supported by the verified facts (fiction: nothing presented as a real event)
+- originality: our own angle and words, not a copy of a known video or story; not mass-produced filler
+- hook: the first sentence makes this audience stay
+- clarity: one idea, easy to follow when heard once; numbers make sense
+- brand_fit: tone, pillar, format and value proposition of THIS channel
+- policy: YouTube policies and the network rules (title true to the video, no advice, no gore/profanity)
+- visuals: each scene direction shows what is being said at that moment; on-screen words are spoken
+verdict "pass" only if the Short is ready to publish as is; "revise" if fixable; "reject" if the topic itself is wrong.
+
+Reply with JSON only:
+{{"verdict": "pass|revise|reject", "scores": {{"accuracy": 0, "originality": 0, "hook": 0, "clarity": 0, "brand_fit": 0,
+  "policy": 0, "visuals": 0}}, "issues": ["..."], "required_changes": ["..."]}}"""
+    return system, user
+
+
+PASS_MIN = {"accuracy": 8, "policy": 9, "originality": 7, "hook": 7, "clarity": 7, "brand_fit": 7, "visuals": 7}
+
+
+def passes(review: dict) -> bool:
+    sc = review.get("scores") or {}
+    return review.get("verdict") == "pass" and all(float(sc.get(k, 0)) >= v for k, v in PASS_MIN.items())
+
+
+# ---------------------------------------------------------------- mechanical checks
+
+DIRECTION = re.compile(r"^\[([a-z]+):\s*(.*?)\]$")
+ALLOWED = {"hook", "icon", "number", "compare", "steps", "date", "quote", "reveal"}
+
+
+def validate(draft: dict, cfg: dict, topic: dict, words: tuple[int, int]) -> tuple[dict, list[str]]:
+    """Repairs what is safe to repair (unknown icon -> a known one) and lists what is not."""
+    problems: list[str] = []
+    scenes = draft.get("scenes") or []
+    if not 4 <= len(scenes) <= 10:
+        problems.append(f"{len(scenes)} scenes (need 5-8)")
+    icons = set(icon_choices())
+    facts = {f["id"]: f for f in topic.get("facts", [])}
+    fact_numbers = set()
+    for f in facts.values():
+        fact_numbers |= {n.replace(",", "") for n in re.findall(r"\d+(?:[.,]\d+)*", f["quote"] + " " + f["claim"])}
+    fixed = []
+    for k, sc in enumerate(scenes):
+        d = str(sc.get("direction", "")).strip()
+        narr = " ".join(str(sc.get("narration", "")).split())
+        m = DIRECTION.match(d)
+        if not m or m.group(1) not in ALLOWED:
+            problems.append(f"scene {k + 1}: bad direction {d[:60]!r}")
+        else:
+            kind, body = m.group(1), m.group(2)
+            if k == 0 and kind != "hook":
+                problems.append("scene 1 must be a hook scene")
+            if k == len(scenes) - 1 and kind != "reveal":
+                problems.append("last scene must be a reveal scene")
+
+            def fix_icon(name: str) -> str:
+                name = name.strip()
+                if name in icons:
+                    return name
+                problems.append(f"scene {k + 1}: icon {name!r} not available (replaced)")
+                return "sparkles"
+            body = re.sub(r"(icon=)([a-z0-9-]+)", lambda mm: mm.group(1) + fix_icon(mm.group(2)), body)
+            body = re.sub(r"(also=)([a-z0-9,\- ]+)", lambda mm: mm.group(1) + ",".join(fix_icon(x) for x in mm.group(2).split(",") if x.strip()), body)
+            if kind == "icon":
+                first = body.split("|")[0].split(";")[0].strip()
+                body = body.replace(first, fix_icon(first), 1) if first else body
+            if kind in ("number", "compare") and not fiction(cfg):
+                shown = {n.replace(",", "") for n in re.findall(r"\d+(?:[.,]\d+)*", body.split(";")[0])}
+                missing = {n for n in shown if not supported(n, fact_numbers)}
+                if missing:
+                    problems.append(f"scene {k + 1}: numbers {sorted(missing)} are not in the verified facts")
+            d = f"[{kind}: {body}]"
+        if not narr:
+            problems.append(f"scene {k + 1}: no narration")
+        fixed.append({"direction": d, "narration": narr})
+    draft = {**draft, "scenes": fixed}
+    n = sum(len(re.findall(r"[A-Za-z0-9']+", s["narration"])) for s in fixed)
+    if not words[0] * 0.85 <= n <= words[1] * 1.15:
+        problems.append(f"narration is {n} words (target {words[0]}-{words[1]})")
+    title = str(draft.get("title", ""))
+    if not 10 <= len(title) <= 90 or "#" in title:
+        problems.append(f"title length/characters not allowed: {title!r}")
+    text = title + " " + " ".join(s["narration"] for s in fixed)
+    if sum(1 for ch in text if ord(ch) > 127 and ch not in "’‘“”—–…×°") > 3:
+        problems.append("non-English characters in title or narration")
+    if not fiction(cfg):
+        used = [i for i in draft.get("fact_ids") or [] if i in facts]
+        if not used:
+            problems.append("no verified fact ids cited")
+    fmt_ids = {f["id"] for f in cfg.get("formats", [])}
+    hook_ids = {h["id"] for h in cfg.get("hooks", [])}
+    if draft.get("format") not in fmt_ids:
+        draft["format"] = topic.get("format") if topic.get("format") in fmt_ids else sorted(fmt_ids)[0]
+    if draft.get("hook") not in hook_ids:
+        draft["hook"] = topic.get("hook") if topic.get("hook") in hook_ids else sorted(hook_ids)[0]
+    return draft, problems
+
+
+def supported(shown: str, fact_numbers: set[str]) -> bool:
+    """A number on screen is supported if a verified fact has it, possibly rounded (1%) and/or
+    written in thousands, millions or billions (2,166,086 km² -> "2.17 million")."""
+    try:
+        n = float(shown)
+    except ValueError:
+        return False
+    for f in fact_numbers:
+        try:
+            v = float(f)
+        except ValueError:
+            continue
+        for scale in (1, 1e3, 1e6, 1e9, 1e12):
+            target = n * scale
+            if v == target or (v and abs(target - v) / abs(v) <= 0.01):
+                return True
+    return False
+
+
+def word_target(cfg: dict, fmt_id: str) -> tuple[int, int]:
+    """Words for the format's duration at the channel's pace, capped to 40-65 s (cost and retention)."""
+    pace = [float(x) for x in re.findall(r"\d+", str((cfg.get("narration") or {}).get("pace_wpm", "150")))] or [150.0]
+    wpm = sum(pace) / len(pace)
+    fmt = next((f for f in cfg.get("formats", []) if f["id"] == fmt_id), {})
+    secs = [float(x) for x in re.findall(r"\d+", str(fmt.get("duration", "40-55s")))] or [40.0, 55.0]
+    lo, hi = max(35.0, min(secs)), min(65.0, max(secs))
+    if lo > hi:
+        lo = hi - 10
+    return int(wpm * lo / 60), int(wpm * hi / 60)

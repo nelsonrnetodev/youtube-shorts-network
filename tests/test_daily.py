@@ -47,11 +47,13 @@ def run(con, calls, balance=10.0, dry=False, **kw):
 def test_launch_date_blocks_early_slots(con):
     vid = flow.add_script(con, ROOT / "channels/ch08-words/scripts/muscle-means-little-mouse.md")
     con.execute("UPDATE videos SET status='approved' WHERE id=?", (vid,))
-    early = schedule.plan(con, "ch08-words", TODAY, 10, now=datetime(2026, 12, 16, tzinfo=timezone.utc))
-    assert early == []  # wave 1 launches 2027-02-01
-    got = schedule.plan(con, "ch08-words", TODAY, 60, now=datetime(2026, 12, 16, tzinfo=timezone.utc))
+    net = schedule.network()
+    net["launch"]["wave_1"]["date"] = "2027-02-01"
+    now = datetime(2026, 12, 16, tzinfo=timezone.utc)
+    assert schedule.plan(con, "ch08-words", TODAY, 10, now=now, net=net) == []   # before launch: nothing
+    got = schedule.plan(con, "ch08-words", TODAY, 60, now=now, net=net)
     assert got and got[0][2] >= "2027-02-01"
-    assert schedule.plan(con, "ch08-words", TODAY, 3, now=datetime(2026, 12, 16, tzinfo=timezone.utc), before_launch=True)
+    assert schedule.plan(con, "ch08-words", TODAY, 3, now=now, net=net, before_launch=True)
 
 
 def test_daily_waits_for_credit_and_spends_nothing(con):

@@ -21,7 +21,7 @@ import subprocess
 from pathlib import Path
 
 from core.channels.channel_config import ROOT
-from core.production.motion import maps, sfx, words
+from core.production.motion import explainer, maps, sfx, words
 from core.production.motion.kit import Comp
 
 ENGINE = ROOT / "motion"
@@ -30,7 +30,7 @@ FONT_DIR = ROOT / "brand" / "fonts"
 DEAD_ZONE_S = 1.0
 DURATION_TOLERANCE_S = 0.15
 
-DESIGNS = {"words": words.design, "maps": maps.design}
+DESIGNS = {"words": words.design, "maps": maps.design, "explainer": explainer.design}
 LIBS = {"gsap": "node_modules/gsap/dist/gsap.min.js",
         "d3-array": "node_modules/d3-array/dist/d3-array.min.js",
         "d3-geo": "node_modules/d3-geo/dist/d3-geo.min.js"}

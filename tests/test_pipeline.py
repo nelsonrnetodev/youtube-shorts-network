@@ -170,13 +170,14 @@ def test_editing_script_resets_signoff(con):
 
 # --- scheduler -----------------------------------------------------------------------
 
-def test_slots_are_et_converted_to_utc():
-    slots = schedule.day_slots(CH, "test", date(2027, 2, 5))     # Friday, EST (UTC-5)
-    assert [s.iso for s in slots] == ["2027-02-06T02:00:00Z"] and slots[0].series
-    jul = schedule.day_slots(CH, "test", date(2027, 7, 2))       # Friday, EDT (UTC-4)
-    assert jul[0].iso == "2027-07-03T01:00:00Z"
+def test_slots_are_brasilia_converted_to_utc():
+    slots = schedule.day_slots(CH, "test", date(2027, 2, 5))     # Friday; Brasília is UTC-3 all year
+    assert [s.iso for s in slots] == ["2027-02-05T14:00:00Z", "2027-02-05T23:00:00Z"] and slots[0].series
+    assert not slots[1].series
+    jul = schedule.day_slots(CH, "test", date(2027, 7, 2))
+    assert jul[0].iso == "2027-07-02T14:00:00Z"
     grow = schedule.day_slots("ch03-business", "scale", date(2027, 2, 2))
-    assert len(grow) == 3                                         # 07:30, 13:30, 19:30 ET
+    assert len(grow) == 2                                         # 11:00, 20:00; a third (05:00) would spill into the next day
     assert schedule.series_weekdays("Fri", 3) == [2, 4, 6]          # Wed, Fri, Sun
     assert schedule.day_slots(CH, "paused", date(2027, 2, 5)) == []
 
@@ -210,9 +211,9 @@ def test_schedule_keeps_episode_order_on_series_days(con):
     now = datetime(2027, 2, 1, 12, tzinfo=timezone.utc)
     out = schedule.plan(con, CH, date(2027, 2, 1), 14, now=now, apply=True)
     when = {vid: at for vid, _t, at in out}
-    assert when[single] == "2027-02-02T02:00:00Z"                 # Mon 21:00 ET, first free slot
-    assert when[ids[1]] == "2027-02-06T02:00:00Z"                 # Fri 21:00 ET
-    assert when[ids[2]] == "2027-02-13T02:00:00Z"                 # next Friday
+    assert when[single] == "2027-02-01T14:00:00Z"                 # Mon 11:00 BRT, first free slot
+    assert when[ids[1]] == "2027-02-05T14:00:00Z"                 # Fri 11:00 BRT (series slot)
+    assert when[ids[2]] == "2027-02-12T14:00:00Z"                 # next Friday
     assert con.execute("SELECT COUNT(*) FROM videos WHERE status='scheduled'").fetchone()[0] == 3
 
 
@@ -252,7 +253,7 @@ def test_publish_refuses_changed_render(con):
 
 def test_publish_refuses_past_slot(con):
     from core.youtube.publish import publish
-    scheduled_video(con, at="2027-02-01T12:30:00Z")
+    scheduled_video(con, at="2027-02-01T12:10:00Z")             # 10 min ahead: under the 20 min lead
     [r] = publish(con, now=NOW)
     assert not r["ok"] and any("reschedule" in p for p in r["problems"])
 

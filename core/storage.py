@@ -58,17 +58,46 @@ def _same(a: Path, b: Path) -> bool:
     return b.exists() and a.stat().st_size == b.stat().st_size and a.read_bytes() == b.read_bytes()
 
 
+def _published_takes() -> set[str]:
+    """Narration takes whose video is already on YouTube: no rebuild will need them again, so
+    they are not kept in git (20 Shorts a day would add ~20 MB a day otherwise)."""
+    import json
+    db = db_path()
+    if not Path(db).exists():
+        return set()
+    con = sqlite3.connect(db)
+    scripts = {r[0] for r in con.execute("SELECT script_path FROM videos WHERE status='published'")}
+    con.close()
+    out = set()
+    for side in ROOT.glob("renders/ch*/*.narration.json"):
+        try:
+            d = json.loads(side.read_text(encoding="utf-8"))
+        except ValueError:
+            continue
+        if d.get("script") in scripts and d.get("cache"):
+            out.add(Path(d["cache"]).name)
+    return out
+
+
 def save() -> dict:
     dump_db()
-    copied = 0
+    copied, pruned = 0, 0
+    done = _published_takes()
+    for name in done:
+        st = STATE / "narration" / name
+        if st.exists():
+            st.unlink()
+            pruned += 1
     for pattern, state_dir, local_dir in MIRRORS:
         for p in ROOT.glob(pattern):
+            if p.name in done:
+                continue
             dest = ROOT / state_dir / p.relative_to(ROOT / local_dir)
             if not _same(p, dest):
                 dest.parent.mkdir(parents=True, exist_ok=True)
                 shutil.copy2(p, dest)
                 copied += 1
-    return {"db": SQL.relative_to(ROOT).as_posix(), "files_copied": copied}
+    return {"db": SQL.relative_to(ROOT).as_posix(), "files_copied": copied, "takes_pruned": pruned}
 
 
 def load(*, force: bool = False) -> dict:

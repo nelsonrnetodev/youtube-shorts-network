@@ -97,4 +97,5 @@ def test_sound_cues_are_synthesised_and_mixed_to_target(tmp_path):
 
 def test_channels_without_a_design_are_listed():
     missing = sorted(t["template"] for t in THEMES.values() if not motion.has_design(t["template"]))
-    assert missing == ["business", "history", "horror"]   # P-24: designs pending, not rendered by daily
+    assert missing == []                                   # P-27: every channel renders (explainer design)
+    assert len(THEMES) == 10

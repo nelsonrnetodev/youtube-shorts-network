@@ -65,6 +65,9 @@ Gaps found and fixed:
 
 ## To switch production on (owner)
 
+> **Superseded on 2026-12-16 by P-26/P-27.** The agents write, review and approve. The daily workflow
+> publishes at 11:00 and 20:00 BRT. See [agents.md](agents.md). The list below is kept as history.
+
 1. **OpenRouter credit.** Audio stops at the $0.50 reserve; about $0.05 per Short.
 2. **Voices.** `narrate audition <script> --voices a,b,c`, then pick one per channel in
    `core/production/themes.py`.

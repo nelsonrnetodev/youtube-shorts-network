@@ -44,6 +44,28 @@ Setup: `cd motion && npm ci` (HyperFrames 0.9.7, GSAP 3.15.0, d3-geo 3.1.2, worl
   the label shows the script's sourced 2.17M / 30.3M).
 - *fourteen*: 14 true-size Greenlands stamp onto Africa while the counter runs 1→14.
 
+### explainer (every channel's daily Shorts, P-27)
+`core/production/motion/explainer.py` is a single grammar that each channel themes in `themes.EXPLAINER`. A theme sets:
+- the mood (`light`, `dark` or `analog`);
+- the background texture (grid, blueprint, stars, molecules, paper, noise or dots);
+- the colours (by palette name) and the fonts.
+
+| Scene direction | What it shows |
+|---|---|
+| `[hook: headline ; icon=X]` | The headline words, timed to the speech |
+| `[icon: name \| label ; also=a,b]` | Lucide icons that draw on |
+| `[number: value \| label ; prefix ; suffix ; from]` | A counter in a ring |
+| `[compare: A \| vA \| B \| vB ; unit=]` | Bars, with each value counted as it grows |
+| `[steps: a \| b \| c]` | Numbered steps |
+| `[date: 1912 \| label]` | A date with a ticking ruler |
+| `[quote: text \| who]` | A quote |
+| `[reveal: payoff ; icon=X]` | The payoff |
+
+- **Icons** come from `lucide-static@1.84.0` (ISC). They are inlined and drawn on with a stroke offset.
+- **Analog mood** (ch09) adds grain, scanlines, a vignette, a VHS timecode, a REC dot and glitch cuts.
+- **Transitions** are a wipe, an iris or a lift, with a whoosh.
+- **Numbers** always use lining figures.
+
 ### Shared furniture (kit.py)
 Kinetic captions from the word timestamps (the spoken word lights in the accent colour), a progress bar over the
 film, ambient drift on the background, wipes at scene changes that are not match cuts.
@@ -63,6 +85,6 @@ check it with `tests/test_motion.py` (no dead zones, deterministic output, cues 
 channel palette and fonts (P-15) and original drawings; never copy another channel's look (rule 5).
 
 ## 6. Licences
-HyperFrames (Apache-2.0), OpenMotion skills (Apache-2.0), d3-geo / world-atlas (ISC), Natural Earth (public domain),
+HyperFrames (Apache-2.0), OpenMotion skills (Apache-2.0), d3-geo / world-atlas (ISC), Lucide icons `lucide-static` 1.84.0 (ISC), Natural Earth (public domain),
 GSAP 3.15 (GreenSock "no charge" standard licence, https://gsap.com/standard-license — free including commercial
 use; its terms are not restated here: re-read them before any change of use). Fonts are the OFL/Apache files from P-15. Sound cues are synthesised by `sfx.py`.

@@ -8,14 +8,15 @@ import pytest
 from core.channels.channel_config import ROOT, load
 from core.pipeline.scripts import parse
 from core.production import timeline
-from core.production.themes import THEMES, theme
+from core.production.themes import EXPLAINER, THEMES, theme
 from core.production.tts import ssml
 
 PILOTS = sorted(ROOT.glob("channels/*/scripts/*.md"))
 
 
 def test_pilots_exist_for_every_wave1_channel():
-    assert {p.parts[-3] for p in PILOTS} >= set(THEMES)
+    from core.production.themes import WAVE2_VOICES
+    assert {p.parts[-3] for p in PILOTS} >= set(THEMES) - set(WAVE2_VOICES)
 
 
 @pytest.mark.parametrize("path", PILOTS, ids=lambda p: p.stem)
@@ -64,7 +65,8 @@ def test_themes_use_channel_palette_and_known_fonts():
     for ch in THEMES:
         th = theme(ch)
         hexes = {p["hex"] for p in load(ROOT / "channels" / ch)["aesthetic"]["palette"]}
-        assert set(th["colors"].values()) <= hexes
+        derived = {v for v in EXPLAINER[ch]["colors"].values() if v.startswith("#")} if th["template"] == "explainer" else set()
+        assert set(th["colors"].values()) <= hexes | derived   # only palette colours, plus declared tints
         assert {th["display"], th["text"], th["mono"]} <= {f["family"] for f in th["fonts"]}
 
 

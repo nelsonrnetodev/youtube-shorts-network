@@ -294,6 +294,26 @@ def cmd_daily(a):
             print("state save:", storage.save())
 
 
+def cmd_autopilot(a):
+    from core import storage
+    from core.pipeline import autopilot
+    if not a.local:
+        print("state load:", storage.load())
+    rep = autopilot.run(_con(), live=a.live, scheduled=a.scheduled)
+    print(rep.markdown())
+    if a.live:
+        print(f"report: {autopilot.write(rep)}")
+        if not a.local:
+            print("state save:", storage.save())
+
+
+def cmd_agents(a):
+    from core.agents import run as agents
+    chans = [a.channel] if a.channel else agents.all_channels()
+    for r in agents.run_all({c: a.count for c in chans}, con=_con()):
+        print(f"{r.channel}: {r.scripts} ${r.cost:.3f} dropped={r.dropped} {('ERROR ' + r.error) if r.error else ''}")
+
+
 def cmd_state(a):
     from core import storage
     print(storage.save() if a.action == "save" else storage.load())
@@ -357,6 +377,13 @@ def main(argv=None):
     s.add_argument("--model"); s.add_argument("--voice"); s.add_argument("--speed", type=float)
     s.add_argument("--refresh", action="store_true", help="synth: ignore the cache (pays again)")
     s.set_defaults(f=cmd_narrate)
+    s = sub.add_parser("autopilot", help="the unattended day: agents write, render, QA, auto-approve, schedule, publish")
+    s.add_argument("--live", action="store_true", help="spend and upload (default: plan only)")
+    s.add_argument("--scheduled", action="store_true", help="started by the schedule (respects production.scheduled_runs_from)")
+    s.add_argument("--local", action="store_true", help="do not load/save state/")
+    s.set_defaults(f=cmd_autopilot)
+    s = sub.add_parser("agents", help="run the research/write/review agents only")
+    s.add_argument("--channel"); s.add_argument("--count", type=int, default=1); s.set_defaults(f=cmd_agents)
     s = sub.add_parser("daily", help="the daily production run (intake, narrate+render, QA, schedule, publish, report)")
     s.add_argument("--plan", action="store_true", help="report what would happen; change nothing, spend nothing")
     s.add_argument("--no-publish", action="store_true")

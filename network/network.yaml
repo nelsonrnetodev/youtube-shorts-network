@@ -1,36 +1,35 @@
 # Network-level operating config (machine-readable; read by Phase 4 scheduler and analytics).
 # Values marked `hypothesis: true` must be replaced by observed data after 28 days.
 
-timezone: America/New_York
+timezone: America/Sao_Paulo   # P-27 (owner, 2026-12-16): slots are set in Brasília time
 language: en
 
 content_mode: shorts_only   # D-06 (2026-12-15): no long-form; every video is a Short (<= 3 min) told as a short story
 
 launch:
-  # Proposed dates (D-04 default: two waves). Depend on Phases 3-5 finishing on time.
-  wave_1: {date: "2027-02-01", channels: [ch03-business, ch05-history, ch07-maps, ch08-words, ch09-horror], pipeline: "2D illustration / motion graphics"}
-  wave_2: {date: "2027-03-01", channels: [ch01-space, ch02-engineering, ch04-futuretech, ch06-food, ch10-psychology], pipeline: "3D / character animation"}
+  # P-27 (owner, 2026-12-16): every channel publishes from 2026-12-16 (replaces the two-wave plan of D-04).
+  wave_1: {date: "2026-12-16", channels: [ch03-business, ch05-history, ch07-maps, ch08-words, ch09-horror], pipeline: "OpenMotion explainer"}
+  wave_2: {date: "2026-12-16", channels: [ch01-space, ch02-engineering, ch04-futuretech, ch06-food, ch10-psychology], pipeline: "OpenMotion explainer"}
   pre_launch_buffer: {shorts: 14, complete_series_seasons: 1}   # banked, QA-approved per channel before day 1
 
-# Daily Short slot per channel (ET). Staggered to spread QA/publishing load.
+# P-27 (owner, 2026-12-16): 2 Shorts a day on every channel, at 11:00 and 20:00 America/Sao_Paulo.
 # series_day: the weekday a new Series episode goes out (fixed day = appointment viewing).
 publish_slots:
-  hypothesis: true
-  ch03-business:    {short: "07:30", series_day: Tue}
+  ch01-space:       {short: "11:00", series_day: Sun}
+  ch02-engineering: {short: "11:00", series_day: Wed}
+  ch03-business:    {short: "11:00", series_day: Tue}
+  ch04-futuretech:  {short: "11:00", series_day: Tue}
   ch05-history:     {short: "11:00", series_day: Sat}
-  ch07-maps:        {short: "13:00", series_day: Thu}
-  ch08-words:       {short: "09:30", series_day: Mon}
-  ch09-horror:      {short: "21:00", series_day: Fri}
-  ch01-space:       {short: "20:00", series_day: Sun}
-  ch02-engineering: {short: "16:00", series_day: Wed}
-  ch04-futuretech:  {short: "12:00", series_day: Tue}
-  ch06-food:        {short: "17:30", series_day: Sun}
-  ch10-psychology:  {short: "19:00", series_day: Thu}
-  next_short_offset_hours: 6   # spacing when a channel publishes 2-3 Shorts/day
+  ch06-food:        {short: "11:00", series_day: Sun}
+  ch07-maps:        {short: "11:00", series_day: Thu}
+  ch08-words:       {short: "11:00", series_day: Mon}
+  ch09-horror:      {short: "11:00", series_day: Fri}
+  ch10-psychology:  {short: "11:00", series_day: Thu}
+  next_short_offset_hours: 9   # 11:00 + 9 h = 20:00
 
 # 3 Shorts/day is a quality ceiling, not a target (rule 6: no mass-produced content).
 cadence_tiers:
-  test:  {shorts_per_day: 1, series_episodes_per_week: 1}
+  test:  {shorts_per_day: 2, series_episodes_per_week: 1}   # P-27: owner set 2/day for every channel from day 1
   grow:  {shorts_per_day: 2, series_episodes_per_week: 2}
   scale: {shorts_per_day: 3, series_episodes_per_week: 3}
 
@@ -100,13 +99,28 @@ qa:
 # per Google Cloud project (doc 05); we stop well below it.
 # Daily production run (python -m core.cli daily; core/pipeline/daily.py)
 production:
-  daily_render_limit: 10           # renders per run (about 1.5 min each on the cloud machine)
-  daily_narration_budget_usd: 1.00 # AI narration spend cap per run (about $0.05 per Short with ElevenLabs v3)
+  daily_render_limit: 30           # renders per run (20 Shorts a day + rebuilds)
+  daily_narration_budget_usd: 2.50 # AI narration spend cap per run (about $0.05-0.07 per Short with Eleven v4)
   min_balance_usd: 0.50            # never narrate if it would take the OpenRouter balance below this
   schedule_horizon_days: 75        # approved videos get slots this far ahead (never before the launch date)
   publish_horizon_hours: 48        # uploads go up (private + publishAt) when due within this window
-  live_publish: false              # OWNER DECISION: true only after OAuth tokens exist and a first upload was checked
+  live_publish: true               # OWNER DECISION P-27 (2026-12-16): tokens verified 10/10 by auth-check
+  auto_approve: true               # P-26: no human review; QA gate + reviewer agent sign off (recorded as automated)
+  scheduled_runs_from: "2026-12-17" # owner: on 2026-12-16 the first run starts only when the owner authorizes it
+  schedule_days_ahead: 3           # autopilot schedules approved Shorts into slots up to this many days ahead
 
 publishing:
   max_uploads_per_day: 40
-  min_lead_minutes: 60         # publishAt must be at least this far in the future
+  min_lead_minutes: 20         # publishAt must be at least this far in the future
+
+# Daily agents (P-26): one researcher, one writer and one reviewer per channel, through OpenRouter.
+agents:
+  models:
+    researcher: anthropic/claude-sonnet-5.5   # web search through OpenRouter's web plugin
+    writer: anthropic/claude-opus-5.5
+    reviewer: anthropic/claude-sonnet-5.5     # a different model from the writer: an independent read
+  budget_per_channel_usd: 1.00     # hard stop per channel per run (estimate: $0.25-0.45)
+  max_topics: 4                    # topics proposed per run; only those with 3+ verified facts are written
+  parallel: 5                      # channels worked on at the same time
+  signals: true                    # top recent niche Shorts titles (YouTube Data API) as pattern signals
+  min_minutes_before_slot: 75      # a slot closer than this is not written for (render + upload time)

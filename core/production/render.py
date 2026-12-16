@@ -56,7 +56,7 @@ def plan(script_path: Path, *, tts: bool = False, audio: Path | None = None, pre
          voice: dict | None = None) -> tuple[dict, Path]:
     s = parse(script_path)
     cfg = load(ROOT / "channels" / s.channel)
-    th = theme(s.channel)
+    th = theme(s.channel, s.meta.get("design"))
     slug = Path(script_path).stem
     timings, audio_rel, audio_dur, provenance = None, None, None, None
     if tts:

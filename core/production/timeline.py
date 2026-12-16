@@ -21,7 +21,8 @@ from dataclasses import dataclass, field
 
 from core.pipeline.scripts import Script, wpm_for
 
-SCENE_TYPES = {"title", "word", "route", "number", "date", "card", "tape", "map"}
+SCENE_TYPES = {"title", "word", "route", "number", "date", "card", "tape", "map",
+               "hook", "icon", "compare", "steps", "quote", "reveal"}   # last row: explainer design (P-27)
 DIRECTION_LINE = re.compile(r"^\s*\[([a-z]+):\s*(.*?)\]\s*$")
 INLINE_NOTE = re.compile(r"\[[^\]]*\]")
 WORD = re.compile(r"\S+")

@@ -32,7 +32,8 @@ docs/
   brand/                        Phase 3 summary: names, assets, how to rebuild
   architecture/                 Phase 4: how the pipeline works, script template
   production/                   Phase 5: templates, visual directions, pilots, fact-check, what is missing;
-                                narration.md (AI voices, P-22), daily-run.md (daily cycle, P-23), skills.md
+                                narration.md (AI voices, P-22), daily-run.md (daily cycle, P-23), skills.md,
+                                agents.md (daily agents + unattended day, P-26/P-27)
 research/
   niche_candidates.yaml         scored niche matrix (analyst estimates)
   reference_channels.yaml       competitor list to verify via the official API
@@ -81,6 +82,7 @@ python core/brand/check_handles.py --proxy-key
 python -m core.cli sync && python -m core.cli dashboard   # pipeline + dashboard (see docs/architecture)
 (cd production && npm ci) && python -m core.cli produce channels/ch08-words/scripts/*.md --preview   # Phase 5
 bash scripts/daily.sh --plan                                         # daily production run (P-23)
+python -m core.cli autopilot                                         # the unattended day, plan only (P-26/P-27)
 ```
 
 ## Claude skills

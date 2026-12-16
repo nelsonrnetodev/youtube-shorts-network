@@ -13,6 +13,14 @@ jobs:
         with:
           python-version: "3.12"
       - run: pip install -r requirements.txt
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: npm
+          cache-dependency-path: motion/package-lock.json
+      - name: Engine packages (icons, maps)
+        working-directory: motion
+        run: npm ci --no-audit --no-fund
       - name: Validate channel configs
         run: python -m core.channels.channel_config
       - name: Tests

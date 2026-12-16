@@ -84,7 +84,7 @@ class Report:
 
     def markdown(self) -> str:
         out = [f"# Daily production run — {self.day}", ""]
-        for sec in ("Intake", "Produce", "QA", "Schedule", "Publish", "Waiting for you", "Buffer", "Write next"):
+        for sec in ("Intake", "Agents", "Produce", "QA", "Schedule", "Publish", "Waiting for you", "Buffer", "Write next"):
             if sec in self.lines:
                 out += [f"## {sec}", "", *[f"- {x}" for x in self.lines[sec]], ""]
         return "\n".join(out)
@@ -93,7 +93,7 @@ class Report:
 def intake(con: sqlite3.Connection, rep: Report) -> list[int]:
     known = {r["script_path"] for r in con.execute("SELECT script_path FROM videos")}
     new = []
-    for p in sorted(ROOT.glob("channels/*/scripts/*.md")):
+    for p in sorted(ROOT.glob("channels/*/scripts/**/*.md")):
         rel = p.relative_to(ROOT).as_posix()
         if rel in known:
             continue
@@ -129,7 +129,9 @@ def produce(con: sqlite3.Connection, rep: Report, cfg: dict, *, dry: bool, rende
             rep.add("Produce", f"video {v['id']}: {v['channel_id']} has no editing template yet (wave 2)")
             continue
         from core.production import motion
-        if not motion.has_design(THEMES[v["channel_id"]]["template"]):
+        from core.pipeline.scripts import parse as _p
+        _design = (_p(ROOT / v["script_path"]).meta.get("design") if (ROOT / v["script_path"]).exists() else None)
+        if not motion.has_design(_design or THEMES[v["channel_id"]]["template"]):
             rep.add("Produce", f"video {v['id']}: {v['channel_id']} has no OpenMotion design yet (P-24) — not rendered")
             continue
         from core.pipeline.scripts import parse as _parse
@@ -230,6 +232,37 @@ def run_qa(con: sqlite3.Connection, rep: Report, ids: list[int]) -> None:
     for vid in ids + [r["id"] for r in con.execute("SELECT id FROM videos WHERE status='produced'") if r["id"] not in ids]:
         ok, checks = qa.run(con, vid)
         rep.add("QA", f"video {vid}: {'passed — waiting for your sign-off' if ok else 'FAILED ' + ', '.join(c.id for c in checks if c.blocking and not c.ok)}")
+
+
+def auto_approve(con: sqlite3.Connection, rep: Report, cfg: dict) -> list[int]:
+    """P-26: no human review. A video that passed the full QA gate is approved automatically,
+    and an agent-written one only if its reviewer agent passed it. The sign-off is recorded as
+    automated, never as a person's."""
+    if not cfg.get("auto_approve"):
+        return []
+    from core.agents.roles import passes
+    from core.pipeline.scripts import parse
+    done = []
+    for v in con.execute("SELECT * FROM videos WHERE status='qa_passed' ORDER BY id").fetchall():
+        path = ROOT / v["script_path"]
+        if not path.exists():
+            continue
+        m = parse(path).meta
+        if m.get("draft") is True:
+            continue
+        if m.get("auto"):
+            review = (m.get("agents") or {}).get("review") or {}
+            if not passes(review):
+                rep.add("QA", f"video {v['id']}: reviewer agent did not pass it — not approved")
+                continue
+            who = f"automated (P-26): reviewer agent {(m.get('agents') or {}).get('models', {}).get('reviewer', '?')} + QA gate"
+        else:
+            who = "automated (P-26): QA gate (script written and fact-checked before P-26)"
+        flow.approve(con, v["id"], reviewer=who)
+        rep.add("QA", f"video {v['id']}: approved automatically — {who}")
+        done.append(v["id"])
+    con.commit()
+    return done
 
 
 def schedule_all(con: sqlite3.Connection, rep: Report, cfg: dict, today: date, *, apply: bool) -> None:
