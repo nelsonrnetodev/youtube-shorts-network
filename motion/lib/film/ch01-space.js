@@ -497,7 +497,7 @@
     const type = typeOf(s.kv.body || "earth"), [sp0, sp1] = F.spoken(s);
     const pz = F.tw(t, s.t0 + 0.2, sp1, E.io5), r = Math.exp(F.lerp(Math.log(420), Math.log(3), pz));
     const after = Math.max(0, t - sp1);   // once it is a point, the sky keeps receding and the marker keeps breathing
-    sky(g, t, { x: after * 130 + pz * 60, y: after * 40, z: F.lerp(1.4, 1, pz) / (1 + after * 0.12) });
+    sky(g, t, { x: after * 320 + pz * 60, y: after * 90, z: F.lerp(1.4, 1, pz) / (1 + after * 0.12) });
     sphere(g, type, W / 2, CY, r, t, { lit: 1 });
     if (pz > 0.85) {
       const a = F.seg(pz, 0.85, 1); F.circle(g, W / 2, CY, 26, null, F.rgba(C.amber, a), 3); leader(g, W / 2 + 18, CY + 18, 330, CY + 260, a);
