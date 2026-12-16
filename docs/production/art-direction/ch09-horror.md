@@ -1,14 +1,16 @@
-# ch09 Horror — "Night Desk Tapes" (fiction)
+# ch09 Horror — "Lantern Noir" (fiction)
 
-1. **Main style and references.** Recovered footage. Fixed security cameras alternate with a handheld camcorder lit by a flashlight. The references combine CCTV feeds, VHS tape damage and found-footage inserts. Every image is drawn by code. There is no stock footage and no real people.
-2. **Palette.** Pitch `#070707`, grey-green CCTV grade (Swamp/Fog), Bone for paper, and one Signal Red for the single wrong thing (REC, the matching tag, the crossed-out rule).
-3. **Typography.** VT323 for the on-screen display and captions (white on black boxes); Cormorant Garamond italic for handwritten rules.
-4. **Materials and textures.** Scenes rendered at a quarter of the resolution and upscaled without smoothing (real CCTV pixels), noise, scanlines, a rolling bar, tracking tears, flashlight falloff and flicker.
-5. **Animation language.** Stillness broken by small wrong events: a figure for one second, the clock reaching 3:12, the tape tearing. The camcorder breathes and shakes.
-6. **Camera.** Fixed cameras with slow digital zooms; stepped "enhance" zooms into pixels; a handheld drift on the card; a final push onto the desk.
-7. **Transitions.** A signal switch: a vertical roll through static.
-8. **Text.** Timestamps and CAM labels (diegetic), handwritten rules on the card, very short red notes. Every film ends on "THIS IS FICTION".
-9. **Recurring elements.** The OSD clock, REC, the rule card, the night desk, SIGNAL LOST.
-10. **Composition.** OSD at the top left inside the safe zone; subjects off-centre, as security cameras frame them; dark edges.
-11. **Combined techniques.** Low-res procedural rendering + tape degradation + two diegetic camera sources + a horror rhythm of quiet → glitch.
-12. **What sets it apart.** It is the only channel that looks like evidence instead of design. It is diegetic, degraded and colourless except for one red.
+Replaces "Night Desk Tapes" (CCTV pixels, VHS damage, stick figures), which the owner rejected on 2026-12-16 (P-33, approved the same day).
+
+1. **Main style and references.** Cinematic night. Each story happens in a 3D set drawn by code (hallway, stairs, room, door, forest, road, house, window, desk, shelves, platform) lit by one source: a lamp, the moon or a flashlight. Fog sits between depth layers. A tall silhouette is seen only when the light fails. No stock footage, no real people, no copied characters.
+2. **Palette.** Pitch `#050607`, Bone `#E9E2D3` for paper and type, warm lamp light `#FFD49A`, cold moonlight `#8FA6C8`, and one red `#C4202F` for the single wrong thing (the name on the tag, the crossed-out rule, the second hand at 3:12).
+3. **Typography.** Cormorant Garamond for captions, titles and the handwritten notes (italic); Inter only for small labels. VT323 removed.
+4. **Materials and textures.** Surfaces lit per corner with distance falloff and depth fog, wood and paper grain, a flashlight pool with dust in it, fine film grain. Nothing low-res or glitched.
+5. **Animation language.** Long, quiet holds broken by small wrong events: the light dips, the figure is suddenly there, the pendulum stops, the flashlight finds the object.
+6. **Camera.** Slow dolly pushes into each set; a searching flashlight in close-ups; a final pull toward the figure before the cut to black.
+7. **Transitions.** The light dies between shots: a dip to black with a flicker.
+8. **Text.** Place plaques (bottom left), handwritten rules, short red notes. No disclaimer on screen: the description and About section carry "All stories are original fiction" (P-34).
+9. **Recurring elements.** The narrator **Ezra Vale** (first person, says his name; his name is what tags, notes and messages show), 3:12 a.m., the rule card, the silhouette, the end title.
+10. **Composition.** Vanishing point centred in corridors, subjects in thirds in rooms; captions low (y 1520) inside the Shorts safe zone; dark vignette.
+11. **Combined techniques.** Painter-sorted 3D projection + per-cell lighting + volumetric lamp cones + fog banks + handwritten paper inserts + a horror rhythm of quiet → light failure.
+12. **What sets it apart.** Every film closes like a film: the closing line in italics, then the end title **AFTER THREE TWELVE** with a red rule and the episode line (`series=Ezra Vale · …`), held 3.2 s after the last word.
