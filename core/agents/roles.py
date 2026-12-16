@@ -10,7 +10,7 @@ from __future__ import annotations
 import json
 import re
 
-from core.production.motion import explainer
+from core.production.motion import explainer, film_catalog
 
 NETWORK_RULES = """Network rules (non-negotiable):
 - Everything published is in English.
@@ -154,9 +154,35 @@ SCENE_HELP = """Scene directions (one per scene, exactly this syntax; the narrat
 NAME must be one of: {icons}"""
 
 
+def film(cfg: dict) -> bool:
+    """The channel has its own film language (P-31): its own shots instead of the shared explainer scenes."""
+    return film_catalog.has_kit(cfg["id"])
+
+
+def scene_rules(cfg: dict) -> tuple[str, str, str]:
+    """(scene order rule, what the picture is, the scene list) for the writer and the reviewer."""
+    if film(cfg):
+        ch, close = cfg["id"], film_catalog.closing(cfg["id"])
+        order = (f"Scene 1 is the hook: open on the most striking shot for the first sentence. The last scene is a [{close}: ...] "
+                 f"shot (the payoff). Never use the same shot kind more than twice in a row")
+        look = (f"The video is drawn in code in this channel's own film language: {film_catalog.LOOK[ch]}. Each shot is a "
+                "moving scene, not a slide: choose the shot that SHOWS the action of the sentence, and keep on-screen text to "
+                "a few words (the narration carries the explanation). There are NO photos, real footage or third-party "
+                "images. Never say \"this image\", \"this photo\", \"look at this\"")
+        help_ = ("Shot directions (one per scene, exactly this syntax `[kind: arg | arg ; key=value]`, never \"=\" inside an "
+                 "argument; the narration of the scene follows it). Kinds of this channel:\n" + film_catalog.help_text(ch))
+        return order, look, help_
+    return ("Scene 1 is a hook scene, the last is a reveal scene",
+            "The video is motion graphics made in code: icons, numbers, type, bars and steps. There are NO photos, footage, maps\n"
+            "  or third-party images, whatever the channel brief says about imagery. Never say \"this image\", \"this photo\",\n"
+            "  \"look at this\"; describe things in words, and let the scene types show them",
+            SCENE_HELP.format(icons=", ".join(icon_choices())))
+
+
 def writer_prompt(cfg: dict, brand: dict, topic: dict, words: tuple[int, int], feedback: list[str] | None,
                   previous: dict | None) -> tuple[str, str]:
     is_fic = fiction(cfg)
+    order, look, scene_help = scene_rules(cfg)
     system = ("You are the head writer of an original YouTube Shorts channel. You write narration that sounds great read "
               "aloud by one narrator, and you direct the on-screen motion graphics scene by scene.\n\n" + NETWORK_RULES)
     facts = "" if is_fic else ("Verified facts (the ONLY facts you may state; cite their ids):\n" +
@@ -175,24 +201,22 @@ Write one Short.
 - Narration: {words[0]}-{words[1]} words in total, in the channel's tone and narration direction. First sentence is the hook
   (use the channel hook template named in "hook"). Short spoken sentences. Write numbers as digits ("1.3 million", "109").
   End with a line that pays off the hook{' and labels nothing as true: this is fiction' if is_fic else ''}.
-- 5 to 8 scenes. Scene 1 is a hook scene, the last is a reveal scene. Pick the scene type that SHOWS what the narration
+- 5 to 8 scenes. {order}. Pick the scene type that SHOWS what the narration
   says at that moment. Every on-screen word or number must also be spoken in that scene's narration.
 - {'No facts are needed: it is an original story. No real people, brands or places presented as real events.' if is_fic else 'Every factual sentence must be supported by the verified facts; list the fact ids you used.'}
 - Title: under 70 characters, curiosity without deceit, no hashtags, no all-caps words.
 - Description: 1-2 sentences in English describing the video. Credit nothing: there is no third-party material.
-- The video is motion graphics made in code: icons, numbers, type, bars and steps. There are NO photos, footage, maps
-  or third-party images, whatever the channel brief says about imagery. Never say "this image", "this photo",
-  "look at this"; describe things in words, and let the scene types show them.
+- {look}.
 - Every number of 10 or more (or with decimals) that you show or say must appear in a verified fact, as written there
   or rounded. Do not compute new figures (ratios, "26 times", differences): unverifiable arithmetic is not allowed.
 
-{SCENE_HELP.format(icons=", ".join(icon_choices()))}
+{scene_help}
 
 Reply with JSON only:
 {{"title": "...", "format": "{topic.get('format', 'F1')}", "hook": "{topic.get('hook', 'H1')}", "pillar": "...",
   "unique_insight": "the one idea only this video has, in one sentence of 8+ words",
   "description": "...", "tags": ["...", "..."], "fact_ids": ["f1"],
-  "scenes": [{{"direction": "[hook: ... ; icon=...]", "narration": "..."}}]}}{fix}"""
+  "scenes": [{{"direction": "[{'kind' if film(cfg) else 'hook'}: ...]", "narration": "..."}}]}}{fix}"""
     return system, user
 
 
@@ -208,6 +232,8 @@ def reviewer_prompt(cfg: dict, brand: dict, topic: dict, draft: dict, problems: 
 
 {facts}
 
+{scene_rules(cfg)[2] if film(cfg) else ""}
+
 Draft (JSON): {json.dumps(draft, ensure_ascii=False)}
 Problems found by the automatic checks: {json.dumps(problems)}
 
@@ -218,7 +244,8 @@ Score each 1-10 and decide:
 - clarity: one idea, easy to follow when heard once; numbers make sense
 - brand_fit: tone, pillar, format and value proposition of THIS channel
 - policy: YouTube policies and the network rules (title true to the video, no advice, no gore/profanity)
-- visuals: each scene direction shows what is being said at that moment; on-screen words are spoken
+- visuals: each scene direction shows what is being said at that moment; on-screen words are spoken; shots vary and
+  tell the story with action, not slides of text
 You are also the editor, and there is no second round (P-30): if a problem can be fixed by rewording within the
 verified facts (an overstated line, an unspoken on-screen word, a weak hook, a line that is too long), fix it yourself
 in the draft with the smallest edit that works, keep the writer's voice, then score the FIXED draft. Never add a fact,
@@ -261,14 +288,21 @@ def validate(draft: dict, cfg: dict, topic: dict, words: tuple[int, int]) -> tup
         d = str(sc.get("direction", "")).strip()
         narr = " ".join(str(sc.get("narration", "")).split())
         m = DIRECTION.match(d)
-        if not m or m.group(1) not in ALLOWED:
-            problems.append(f"scene {k + 1}: bad direction {d[:60]!r}")
+        bad = (not m) or (film_catalog.check(cfg["id"], m.group(1)) if film(cfg) else (None if m.group(1) in ALLOWED else "x"))
+        if bad:
+            problems.append(f"scene {k + 1}: bad direction {d[:60]!r}" + (f" ({bad})" if film(cfg) and m else ""))
         else:
             kind, body = m.group(1), m.group(2)
-            if k == 0 and kind != "hook":
-                problems.append("scene 1 must be a hook scene")
-            if k == len(scenes) - 1 and kind != "reveal":
-                problems.append("last scene must be a reveal scene")
+            if film(cfg):
+                if "=" in body.split(";")[0]:
+                    problems.append(f"scene {k + 1}: '=' inside an argument (use ; key=value)")
+                if k == len(scenes) - 1 and kind != film_catalog.closing(cfg["id"]):
+                    problems.append(f"last scene must be a {film_catalog.closing(cfg['id'])} shot")
+            else:
+                if k == 0 and kind != "hook":
+                    problems.append("scene 1 must be a hook scene")
+                if k == len(scenes) - 1 and kind != "reveal":
+                    problems.append("last scene must be a reveal scene")
 
             def fix_icon(name: str) -> str:
                 name = name.strip()
@@ -276,15 +310,18 @@ def validate(draft: dict, cfg: dict, topic: dict, words: tuple[int, int]) -> tup
                     return name
                 problems.append(f"scene {k + 1}: icon {name!r} not available (replaced)")
                 return "sparkles"
-            body = re.sub(r"(icon=)([a-z0-9-]+)", lambda mm: mm.group(1) + fix_icon(mm.group(2)), body)
-            body = re.sub(r"(also=)([a-z0-9,\- ]+)", lambda mm: mm.group(1) + ",".join(fix_icon(x) for x in mm.group(2).split(",") if x.strip()), body)
-            if kind == "icon":
+            if not film(cfg):
+                body = re.sub(r"(icon=)([a-z0-9-]+)", lambda mm: mm.group(1) + fix_icon(mm.group(2)), body)
+                body = re.sub(r"(also=)([a-z0-9,\- ]+)", lambda mm: mm.group(1) + ",".join(fix_icon(x) for x in mm.group(2).split(",") if x.strip()), body)
+            if kind == "icon" and not film(cfg):
                 first = body.split("|")[0].split(";")[0].strip()
                 body = body.replace(first, fix_icon(first), 1) if first else body
             if not fiction(cfg):
                 # every figure on screen or spoken must come from a verified fact (rule 2): counts under 10
                 # ("3 steps") are free, anything else (even correct arithmetic) needs a fact that states it
-                spoken = body.split(";")[0] + " " + narr
+                # film shots also print key=value text (ratio=, gain=, from=), so every part of the direction counts
+                spoken = (" ".join(re.sub(r"^[a-z]+=", "", x.strip()) for x in re.split(r"[;|]", body)
+                                   if x.strip().split("=")[0] not in film_catalog.UNSHOWN) if film(cfg) else body.split(";")[0]) + " " + narr
                 shown = {n.replace(",", "") for n in re.findall(r"\d+(?:[.,]\d+)*", spoken)}
                 missing = {n for n in shown if _counts(n) and not supported(n, fact_numbers)}
                 if missing:

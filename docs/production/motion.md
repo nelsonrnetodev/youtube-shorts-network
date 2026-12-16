@@ -44,7 +44,23 @@ Setup: `cd motion && npm ci` (HyperFrames 0.9.7, GSAP 3.15.0, d3-geo 3.1.2, worl
   the label shows the script's sourced 2.17M / 30.3M).
 - *fourteen*: 14 true-size Greenlands stamp onto Africa while the counter runs 1→14.
 
-### explainer (every channel's daily Shorts, P-27)
+### film (every channel, P-31)
+One canvas per video, drawn as a pure function of time. `core/production/motion/film.py` builds the composition; it writes
+`data/film.js` (shots, words, timing), copies `motion/lib/film/core.js` and the channel kit, vendors the kit's libraries
+(`film_catalog.LIBS`, e.g. d3-geo and the Natural Earth atlas for ch07) and adds the kit's sound cues (`film_catalog.SOUND`).
+
+- **Shared mechanics** (`core.js`): clock, seeded random and noise, easing, camera (`F.cam`, `F.path`, `F.drift`), drawing
+  helpers, cached textures and shadows, word-timed captions, cue lookup (`F.cueText`, `F.spoken`).
+- **Per-channel language** (`motion/lib/film/<channel>.js`): shots, transition, overlay (captions), fallback shot, ground
+  colour. The manual for each language is in `docs/production/art-direction/<channel>.md`.
+- **Directions**: `[kind: arg | arg ; key=value]`; the kinds of each channel are in `film_catalog.CATALOG` and are what the
+  writer agent is offered. A kind of another channel is refused by `roles.validate`; the last scene must be the channel's
+  closing shot (`film_catalog.closing`).
+- **Speed**: never use `ctx.filter` blur per frame (it made ch03 take 10+ min); use a cached blurred texture.
+- **Review**: `film_snap.py`-style stills at chosen times and a full render with a motion-per-second trace; any stretch of
+  1.5 s or more with almost no motion is fixed before a film is accepted.
+
+### explainer (fallback for a channel without a film kit; daily design under P-27)
 `core/production/motion/explainer.py` is a single grammar that each channel themes in `themes.EXPLAINER`. A theme sets:
 - the mood (`light`, `dark` or `analog`);
 - the background texture (grid, blueprint, stars, molecules, paper, noise or dots);

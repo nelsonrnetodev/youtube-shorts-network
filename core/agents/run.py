@@ -35,6 +35,7 @@ from pathlib import Path
 import yaml
 
 from core.agents import roles, sources
+from core.production.motion import film_catalog
 from core.channels.channel_config import ROOT, channel_dirs, load
 
 LOGS = ROOT / "state" / "agents"
@@ -101,10 +102,11 @@ def script_text(cfg: dict, draft: dict, topic: dict, review: dict, models: dict,
     fic = roles.fiction(cfg)
     used = [f for f in topic.get("facts", []) if f["id"] in (draft.get("fact_ids") or [])]
     meta = {
-        "channel": cfg["id"], "title": draft["title"].strip(), "design": "explainer", "format": draft["format"],
+        "channel": cfg["id"], "title": draft["title"].strip(), "design": "film" if roles.film(cfg) else "explainer",
+        "format": draft["format"],
         "hook": draft["hook"], "unique_insight": draft.get("unique_insight", ""), "original": True, "fiction": fic,
         "sources": sorted({f["source_url"] for f in used}) if not fic else [],
-        "assets": explainer_assets(cfg["id"]),
+        "assets": film_catalog.assets(cfg["id"]) if roles.film(cfg) else explainer_assets(cfg["id"]),
         "synthetic_media": False, "sensitive_advice": False, "paid_product_placement": False,
         "description": draft.get("description", "").strip(), "tags": [str(t) for t in (draft.get("tags") or [])][:10],
         "auto": True,

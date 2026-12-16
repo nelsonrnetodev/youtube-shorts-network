@@ -99,3 +99,16 @@ def test_channels_without_a_design_are_listed():
     missing = sorted(t["template"] for t in THEMES.values() if not motion.has_design(t["template"]))
     assert missing == []                                   # P-27: every channel renders (explainer design)
     assert len(THEMES) == 10
+
+
+def test_film_catalog_matches_the_kits():
+    """P-31: every shot the writer is offered is drawn by the channel's kit, and every channel can close its film."""
+    import re
+    from core.production.motion import film_catalog
+    lib = ROOT / "motion" / "lib" / "film"
+    for ch, shots in film_catalog.CATALOG.items():
+        js = (lib / f"{ch}.js").read_text(encoding="utf-8")
+        drawn = set(re.findall(r"shots\.([a-z]+)\s*=", js))
+        assert set(shots) <= drawn, (ch, set(shots) - drawn)
+        assert film_catalog.closing(ch) in shots and ch in film_catalog.LOOK
+        assert f'F.kits["{ch}"]' in js

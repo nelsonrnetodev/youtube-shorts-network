@@ -136,6 +136,26 @@ EXPLAINER: dict[str, dict] = {
                                   ("Nunito", "Nunito-800.ttf", "800"), ("Nunito", "Nunito-700.ttf", "700")]},
 }
 
+# Film look per channel (P-31): the fonts each kit draws with (motion/lib/film/<channel>.js holds
+# the palette, materials and motion; docs/production/art-direction/<channel>.md explains them).
+FILM: dict[str, list[tuple]] = {
+    "ch01-space": [("Space Grotesk", "SpaceGrotesk-700.ttf", "700"), ("Space Grotesk", "SpaceGrotesk-500.ttf", "500"),
+                   ("Inter", "Inter-600.ttf", "600")],
+    "ch02-engineering": [("IBM Plex Sans Condensed", "IBMPlexSansCondensed-700.ttf", "700"),
+                         ("IBM Plex Sans Condensed", "IBMPlexSansCondensed-600.ttf", "600"), ("IBM Plex Mono", "IBMPlexMono-600.ttf", "600"),
+                         ("IBM Plex Mono", "IBMPlexMono-500.ttf", "500")],
+    "ch03-business": [("Playfair Display", "PlayfairDisplay-900.ttf", "900"), ("Inter", "Inter-700.ttf", "700"), ("Inter", "Inter-500.ttf", "500")],
+    "ch05-history": [("Libre Baskerville", "LibreBaskerville-700.ttf", "700"), ("Libre Baskerville", "LibreBaskerville-400i.ttf", "400", "italic"),
+                     ("Special Elite", "SpecialElite-400.ttf", "400")],
+    "ch06-food": [("Fredoka", "Fredoka-700.ttf", "700"), ("Nunito", "Nunito-800.ttf", "800")],
+    "ch07-maps": [("Archivo", "Archivo-900.ttf", "900"), ("Archivo", "Archivo-800.ttf", "800"), ("Inter Tight", "InterTight-600.ttf", "600")],
+    "ch08-words": [("Fraunces", "Fraunces-900.ttf", "900"), ("Fraunces", "Fraunces-600i.ttf", "600", "italic"), ("DM Mono", "DMMono-500.ttf", "500")],
+    "ch09-horror": [("Cormorant Garamond", "CormorantGaramond-500.ttf", "500"), ("Cormorant Garamond", "CormorantGaramond-400i.ttf", "400", "italic"),
+                    ("VT323", "VT323-400.ttf", "400")],
+    "ch10-psychology": [("Baloo 2", "Baloo2-800.ttf", "800"), ("Nunito", "Nunito-800.ttf", "800"), ("Nunito", "Nunito-700.ttf", "700")],
+    "ch04-futuretech": [("Sora", "Sora-700.ttf", "700"), ("Orbitron", "Orbitron-700.ttf", "700")],
+}
+
 # Voices for the wave-2 channels (P-27): stock Eleven v4 voices listed by OpenRouter as
 # supported_voices for elevenlabs/eleven-v4 (checked 2026-12-16); one distinct voice per channel.
 WAVE2_VOICES = {"ch01-space": ("brian", "en-US-Neural2-A"), "ch02-engineering": ("chris", "en-GB-Neural2-D"),
@@ -162,6 +182,8 @@ def theme(channel_id: str, design: str | None = None) -> dict:
     template = design or t["template"]
     cfg = load(ROOT / "channels" / channel_id)
     by_name = {p["name"]: p["hex"] for p in cfg["aesthetic"]["palette"]}
+    if template == "film":
+        return {"template": "film", "colors": {}, "fonts": _fonts(FILM[channel_id])}
     if template == "explainer":
         e = EXPLAINER[channel_id]
         colors = {role: (name if name.startswith("#") else by_name[name]) for role, name in e["colors"].items()}

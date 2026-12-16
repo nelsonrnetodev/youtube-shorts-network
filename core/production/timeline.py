@@ -20,9 +20,11 @@ import re
 from dataclasses import dataclass, field
 
 from core.pipeline.scripts import Script, wpm_for
+from core.production.motion import film_catalog
 
 SCENE_TYPES = {"title", "word", "route", "number", "date", "card", "tape", "map",
                "hook", "icon", "compare", "steps", "quote", "reveal"}   # last row: explainer design (P-27)
+SCENE_TYPES |= film_catalog.kinds()   # film design (P-31): each channel's own shot kinds
 DIRECTION_LINE = re.compile(r"^\s*\[([a-z]+):\s*(.*?)\]\s*$")
 INLINE_NOTE = re.compile(r"\[[^\]]*\]")
 WORD = re.compile(r"\S+")

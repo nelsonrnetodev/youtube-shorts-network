@@ -1,0 +1,237 @@
+/* ch07-maps — "Folded Plotter Atlas" (docs/production/art-direction/ch07-maps.md)
+ * Real borders (Natural Earth via world-atlas, projected with d3-geo) are pen-plotted on map
+ * paper: lines draw themselves, land is filled with plotter hatching, sea glass water sits
+ * under a graticule. Where real data has no detail (enclaves, parcels) the film switches to a
+ * clearly labelled schematic in the same ink. The camera flies globe → region → street, and
+ * every cut is the map itself being folded to the next panel.
+ */
+(function () {
+  const F = window.F, E = F.ease, W = F.W, H = F.H, TAU = F.TAU;
+  const C = { paper: "#F4F1EA", navy: "#1D3557", red: "#E63946", glass: "#A8DADC", harbor: "#457B9D", sand: "#E9E1CF" };
+  const FONT = { d: "Archivo", t: "Inter Tight" };
+  const CY = 860;
+  const d3 = window.d3, topo = window.topojson;
+  let FEATS = null;
+  const feats = () => {
+    if (!FEATS && window.WORLD && topo) FEATS = topo.feature(window.WORLD, window.WORLD.objects.countries).features;
+    return FEATS || [];
+  };
+  const byName = (n) => feats().find((f) => f.properties && f.properties.name === n);
+
+  // ---------------------------------------------------------------- paper and plotter primitives
+  const paper = (g, t) => {
+    g.fillStyle = C.paper; g.fillRect(0, 0, W, H);
+    // fold creases from the folded sheet (the map has been folded in 3 x 4 panels)
+    for (const x of [W / 3, (2 * W) / 3]) { const gr = g.createLinearGradient(x - 18, 0, x + 18, 0); gr.addColorStop(0, "rgba(0,0,0,0)"); gr.addColorStop(0.5, "rgba(40,50,70,0.10)"); gr.addColorStop(1, "rgba(255,255,255,0)"); g.fillStyle = gr; g.fillRect(x - 18, 0, 36, H); }
+    for (const y of [H / 4, H / 2, (3 * H) / 4]) { const gr = g.createLinearGradient(0, y - 14, 0, y + 14); gr.addColorStop(0, "rgba(0,0,0,0)"); gr.addColorStop(0.5, "rgba(40,50,70,0.08)"); gr.addColorStop(1, "rgba(255,255,255,0)"); g.fillStyle = gr; g.fillRect(0, y - 14, W, 28); }
+  };
+  const hatchClip = (g, clip, col, gap = 10, ang = 0.7, lw = 2, p = 1) => {
+    if (p <= 0) return; g.save(); g.beginPath(); clip(g); g.clip(); g.translate(W / 2, H / 2); g.rotate(ang);
+    g.strokeStyle = col; g.lineWidth = lw; const L = 2400, n = Math.floor((L * 2) / gap);
+    g.beginPath(); for (let k = 0; k < n * p; k++) { const y = -L + k * gap; g.moveTo(-L, y); g.lineTo(L, y); } g.stroke(); g.restore();
+  };
+  /** collect projected polylines of a geo object (cached by key) */
+  const RINGS = {};
+  const rings = (key, obj, proj) => {
+    if (RINGS[key]) return RINGS[key];
+    const out = []; let cur = null;
+    const ctx = { moveTo: (x, y) => { cur = [[x, y]]; out.push(cur); }, lineTo: (x, y) => cur && cur.push([x, y]), closePath: () => cur && cur.length && cur.push(cur[0]), arc: () => {}, beginPath: () => {} };
+    d3.geoPath(proj, ctx)(obj); RINGS[key] = out.filter((r) => r.length > 2); return RINGS[key];
+  };
+  const ringsPath = (rs) => (g) => { for (const r of rs) { g.moveTo(r[0][0], r[0][1]); for (let k = 1; k < r.length; k++) g.lineTo(r[k][0], r[k][1]); g.closePath(); } };
+  const plot = (g, rs, col, lw, p) => { const tot = rs.reduce((a, r) => a + r.length, 0); let acc = 0;
+    for (const r of rs) { const q = F.clamp((p * tot - acc) / r.length); acc += r.length; if (q > 0) F.stroke(g, r, col, lw, q); } };
+  const pin = (g, x, y, p, t, label, size = 64) => {
+    if (p <= 0) return; const drop = (1 - E.out3(F.clamp(p * 2))) * 240;
+    for (let k = 0; k < 2; k++) { const ph = ((t * 0.8 + k * 0.5) % 1); g.strokeStyle = F.rgba(C.red, (1 - ph) * 0.8); g.lineWidth = 4; g.beginPath(); g.ellipse(x, y, 30 + ph * 110, (30 + ph * 110) * 0.45, 0, 0, TAU); g.stroke(); }
+    g.save(); g.translate(x, y - drop); g.fillStyle = C.red; g.beginPath(); g.moveTo(0, 0); g.bezierCurveTo(-40, -50, -40, -100, 0, -100); g.bezierCurveTo(40, -100, 40, -50, 0, 0); g.fill(); F.circle(g, 0, -68, 14, C.paper); g.restore();
+    if (label) { const a = F.seg(p, 0.5, 1); F.text(g, label.toUpperCase(), x, y + 90, { family: FONT.d, size, weight: 900, color: C.navy, align: "center", ls: 4, alpha: a, stroke: C.paper, lw: 14 }); }
+  };
+  const tag = (g, txt, x, y, p, col = C.navy, size = 30, align = "center") => { if (p <= 0) return; const o = { family: FONT.d, size, weight: 800, ls: 5 }, z = F.fit(g, txt.toUpperCase(), W - 160, o);
+    F.text(g, F.typed(txt.toUpperCase(), p), x, y, { ...o, size: z, color: col, align, stroke: C.paper, lw: 10 }); };
+  const legend = (g, p) => tag(g, "schematic · not to scale", W - 140, 1340, p, C.harbor, 22, "right");
+  const compass = (g, x, y, t, a = 1) => { g.save(); g.globalAlpha = a; g.translate(x, y); g.rotate(Math.sin(t * 0.4) * 0.05);
+    F.circle(g, 0, 0, 52, null, C.navy, 2); g.fillStyle = C.navy; g.beginPath(); g.moveTo(0, -60); g.lineTo(12, 0); g.lineTo(0, 60); g.lineTo(-12, 0); g.closePath(); g.fill();
+    g.fillStyle = C.red; g.beginPath(); g.moveTo(0, -60); g.lineTo(12, 0); g.lineTo(-12, 0); g.closePath(); g.fill(); F.text(g, "N", 0, -72, { family: FONT.d, size: 26, weight: 900, color: C.navy, align: "center" }); g.restore(); };
+
+  // ---------------------------------------------------------------- real maps
+  const globe = (g, t, lon, lat, rot, scale, p, focus) => {
+    const proj = d3.geoOrthographic().rotate([-lon - rot, -lat]).scale(scale).translate([W / 2, CY]).clipAngle(90);
+    const path = d3.geoPath(proj, g);
+    g.fillStyle = C.glass; g.beginPath(); path({ type: "Sphere" }); g.fill();
+    g.strokeStyle = F.rgba(C.harbor, 0.35); g.lineWidth = 1.5; g.beginPath(); path(d3.geoGraticule10()); g.stroke();
+    g.fillStyle = C.sand; g.beginPath(); path({ type: "FeatureCollection", features: feats() }); g.fill();
+    g.strokeStyle = F.rgba(C.navy, 0.7); g.lineWidth = 1.4; g.stroke();
+    for (const [n, col] of focus) { const f = byName(n); if (!f) continue; g.beginPath(); path(f); g.fillStyle = col; g.fill(); }
+    g.strokeStyle = C.navy; g.lineWidth = 4; g.beginPath(); path({ type: "Sphere" }); g.stroke();
+    return proj;
+  };
+  // fit a window around the place, not the whole countries (some include far-away islands)
+  const region = (key, names, lon, lat, span = 2.2) => {
+    const fs = names.map(byName).filter(Boolean), box = { type: "MultiPoint", coordinates: [[lon - span, lat - span * 0.62], [lon + span, lat + span * 0.62]] };
+    const proj = d3.geoMercator().fitExtent([[60, 300], [W - 60, 1380]], box);
+    return { proj, fs, key };
+  };
+
+  // ---------------------------------------------------------------- schematic enclaves (same layout in every shot)
+  const blob = (cx, cy, r, seed, n = 12) => { const pts = []; for (let k = 0; k < n; k++) { const a = (k / n) * TAU, rr = r * (0.72 + 0.4 * F.noise(k * 0.9, seed)); pts.push([cx + Math.cos(a) * rr, cy + Math.sin(a) * rr * 0.9]); } return pts; };
+  const LAYOUT = (() => { const R = F.rng(1843), out = [];
+    for (let k = 0; out.length < 30 && k < 900; k++) { const a = R() * TAU, d = Math.sqrt(R()) * 290, x = W / 2 + Math.cos(a) * d, y = CY + Math.sin(a) * d * 1.15, r = 22 + R() * 34;
+      if (out.every((o) => Math.hypot(o.x - x, o.y - y) > o.r + r + 16)) out.push({ x, y, r, seed: k, inner: R() < 0.4 }); }
+    out.forEach((o, k) => (o.inner = k < 22 && k % 3 === 0 && k <= 18));   // exactly 7 counter-enclaves among the 22
+    return out; })();
+  const host = blob(W / 2, CY, 410, 3, 22);
+  const schematic = (g, t, o) => {
+    const hp = o.host == null ? 1 : o.host;
+    hatchClip(g, (c) => F.spline(c, host, true), F.rgba(C.harbor, 0.45), 11, -0.7, 2, hp);
+    F.stroke(g, F.spline ? host.concat([host[0]]) : host, C.navy, 4, hp);
+    const n = o.n || 0, show = o.show == null ? 1 : o.show;
+    LAYOUT.slice(0, n).forEach((b, k) => {
+      const q = F.clamp(show * n - k); if (q <= 0) return; const pts = blob(b.x, b.y, b.r * (0.6 + 0.4 * E.back(q)), b.seed);
+      g.save(); g.beginPath(); F.spline(g, pts, true); g.fillStyle = o.lit ? F.mix(C.red, C.paper, 0.15) : C.paper; g.fill(); g.restore();
+      hatchClip(g, (c) => F.spline(c, pts, true), F.rgba(C.red, 0.8), 7, 0.7, 2, q);
+      g.strokeStyle = C.red; g.lineWidth = 3; g.beginPath(); F.spline(g, pts, true); g.stroke();
+      if (o.inner && b.inner) { const ip = F.clamp(o.inner * 8 - k * 0.3); if (ip > 0) { const ipts = blob(b.x + 3, b.y - 2, b.r * 0.42 * E.back(ip), b.seed + 9, 9);
+        g.fillStyle = C.paper; g.beginPath(); F.spline(g, ipts, true); g.fill(); hatchClip(g, (c) => F.spline(c, ipts, true), F.rgba(C.harbor, 0.9), 5, -0.7, 2, ip);
+        g.strokeStyle = C.navy; g.lineWidth = 2.5; g.beginPath(); F.spline(g, ipts, true); g.stroke(); } }
+    });
+  };
+  const innerList = () => LAYOUT.slice(0, 22).filter((b) => b.inner);
+  const counter = (g, v, label, x, y, col, p) => { if (p <= 0) return; g.save(); g.globalAlpha = F.clamp(p * 2);
+    F.text(g, String(v), x, y, { family: FONT.d, size: 170, weight: 900, color: col, align: "center", stroke: C.paper, lw: 18 });
+    tag(g, label, x, y + 60, F.seg(p, 0.3, 1), C.navy, 30); g.restore(); };
+
+  // ---------------------------------------------------------------- shots
+  const shots = {};
+  /** [locate: Baarle-Hertog | Belgian town ; lon=4.93 ; lat=51.44 ; focus=Belgium,Netherlands] */
+  shots.locate = (g, s, t, e) => {
+    const [sp0, sp1] = F.spoken(s), lon = parseFloat(F.kv(s, "lon", "0")), lat = parseFloat(F.kv(s, "lat", "0"));
+    const focus = F.kv(s, "focus", "").split(",").map((x) => x.trim()).filter(Boolean), cols = [F.mix(C.red, C.paper, 0.3), C.harbor];
+    paper(g, t); if (!d3 || !feats().length) return;
+    const cut = F.lerp(s.t0, sp1, 0.42), phase = t < cut ? 0 : 1;
+    if (!phase) {
+      const p = F.seg(t, s.t0, cut), sc = F.lerp(420, 1500, E.in3(p)), rot = F.lerp(70, 0, E.out3(p));
+      g.save(); globe(g, t, lon, lat, rot, sc, p, focus.map((n, k) => [n, cols[k % 2]])); g.restore();
+      compass(g, W - 150, 360, t, 1 - p);
+    } else {
+      const R = region(s.i + ":" + focus.join(), focus.length ? focus : ["Belgium"], lon, lat, parseFloat(F.kv(s, "span", "2.2"))), p = F.seg(t, cut, sp1), z = F.lerp(1.35, 1.0, E.out3(F.seg(t, cut, cut + 0.9)));
+      const [px, py] = R.proj([lon, lat]);
+      g.save(); g.translate(px, py); g.scale(z * (1 + 0.15 * p), z * (1 + 0.15 * p)); g.translate(-px, -py);
+      g.fillStyle = C.glass; g.fillRect(-200, 0, W + 400, H);
+      R.fs.forEach((f, k) => { const rs = rings(`${R.key}:${k}`, f, R.proj); g.save(); g.beginPath(); ringsPath(rs)(g); g.fillStyle = C.paper; g.fill(); g.restore();
+        hatchClip(g, ringsPath(rs), F.rgba(k ? C.harbor : C.red, 0.4), 12, k ? -0.7 : 0.7, 2, F.seg(t, cut + 0.3, cut + 1.4)); plot(g, rs, C.navy, 4, F.seg(t, cut, cut + 1.3)); });
+      R.fs.forEach((f, k) => { const [cx, cy] = R.proj(d3.geoCentroid(f)); tag(g, f.properties.name, cx, cy, F.seg(t, cut + 0.8, cut + 1.6), k ? C.harbor : C.red, 34); });
+      g.restore();
+      const [sx, sy] = [px, py]; pin(g, sx, sy, F.seg(t, F.cueText(s, F.arg(s, 0, "").split(/[ -]/)[0], cut + 0.8), F.cueText(s, F.arg(s, 0, "").split(/[ -]/)[0], cut + 0.8) + 0.7), t, F.arg(s, 0, ""), 58);
+      compass(g, W - 150, 360, t);
+    }
+    if (s.i === 0) tag(g, F.arg(s, 1, ""), W / 2, 300, F.seg(t, s.t0 + 0.2, s.t0 + 1.2), C.navy, 40);
+  };
+  /** [count: 22 | Belgian exclaves in the Netherlands ; mode=inner] — pieces of one country inside another */
+  shots.count = (g, s, t, e) => {
+    const [sp0, sp1] = F.spoken(s), n = parseInt(F.arg(s, 0, "1")), inner = F.kv(s, "mode", "") === "inner";
+    paper(g, t);
+    const show = inner ? 1 : F.tw(t, sp0 + 0.3, F.lerp(sp0, sp1, 0.75), E.lin), ip = inner ? F.tw(t, sp0 + 0.4, F.lerp(sp0, sp1, 0.55), E.lin) : 0;
+    // inner mode: zoom into one enclave until the nesting fills the frame
+    const target = innerList()[0] || LAYOUT[0], zp = inner ? F.tw(t, F.lerp(sp0, sp1, 0.55), sp1, E.io3) : 0, z = Math.exp(F.lerp(0, Math.log(5.2), zp)) * F.lerp(1, 1.05, e.p);
+    g.save(); g.translate(W / 2, CY); g.scale(z, z); g.translate(-F.lerp(W / 2, target.x, zp), -F.lerp(CY, target.y, zp));
+    schematic(g, t, { n: 22, show: inner ? 1 : show, inner: ip });
+    g.restore();
+    const shown = inner ? Math.min(n, Math.round(ip * n * 1.05)) : Math.min(n, Math.round(show * n));
+    counter(g, shown, F.arg(s, 1, ""), W / 2, 380, inner ? C.harbor : C.red, F.seg(t, sp0, sp0 + 0.4) * (1 - zp * 0.0));
+    if (inner && zp > 0.6) { const a = F.seg(zp, 0.6, 1); ["Netherlands", "Belgium", "Netherlands"].forEach((x, k) => tag(g, x, W / 2, 1120 + k * 52 - 0, F.seg(a, k * 0.3, k * 0.3 + 0.4), k === 1 ? C.red : C.harbor, 30)); }
+    legend(g, F.seg(t, s.t0 + 0.5, s.t0 + 1.2));
+  };
+  /** [swap: Medieval treaties | Land swaps | Sales] — parcels change hands one step at a time */
+  shots.swap = (g, s, t, e) => {
+    const [sp0, sp1] = F.spoken(s), steps = s.args.filter(Boolean), cues = steps.map((x, k) => F.cueText(s, x.split(" ")[0], F.lerp(sp0, sp1, k / steps.length)));
+    paper(g, t);
+    const cols = 6, rows = 8, cw = 136, ch = 118, x0 = W / 2 - (cols * cw) / 2, y0 = 360, R = F.rng(77);
+    const cells = []; for (let r = 0; r < rows; r++) for (let c = 0; c < cols; c++) cells.push({ c, r, j: [R() * 26 - 13, R() * 20 - 10], step: Math.floor(R() * steps.length), flip: R() < 0.45 });
+    const z = F.lerp(1.0, 1.06, e.p); g.save(); g.translate(W / 2, CY); g.scale(z, z); g.translate(-W / 2, -CY);
+    for (const k of cells) {
+      const x = x0 + k.c * cw + k.j[0] * 0.4, y = y0 + k.r * ch + k.j[1] * 0.4, quad = [[x + k.j[0] * 0.2, y], [x + cw, y + k.j[1] * 0.2], [x + cw - k.j[1] * 0.2, y + ch], [x, y + ch + k.j[0] * 0.15]];
+      const turned = k.flip && t > cues[k.step] + 0.2 + ((k.c + k.r) % 4) * 0.08, pulse = k.flip ? F.env(t, cues[k.step], cues[k.step] + 0.8, 0.15, 0.4) : 0;
+      g.save(); g.beginPath(); F.poly(g, quad); g.fillStyle = pulse > 0 ? F.rgba(C.red, 0.15 * pulse) : C.paper; g.fill(); g.restore();
+      hatchClip(g, (c) => F.poly(c, quad), F.rgba(turned ? C.red : C.harbor, 0.55), turned ? 8 : 12, turned ? 0.7 : -0.7, 2);
+      g.strokeStyle = C.navy; g.lineWidth = 2.5; g.beginPath(); F.poly(g, quad); g.stroke();
+    }
+    g.restore();
+    steps.forEach((st, k) => { const p = F.seg(t, cues[k], cues[k] + 0.4), y = 1430 - (steps.length - 1 - k) * 0; if (p <= 0) return;
+      const yy = 300 - 0; g.save(); g.globalAlpha = p; const bx = 160 + k * 270; F.rrect(g, bx - 10, 232, 250, 84, 6); g.fillStyle = C.paper; g.fill(); g.strokeStyle = C.navy; g.lineWidth = 3; g.stroke();
+      F.text(g, String(k + 1), bx + 20, 290, { family: FONT.d, size: 44, weight: 900, color: C.red }); const o = { family: FONT.d, size: 24, weight: 800, ls: 2 };
+      F.text(g, st.toUpperCase(), bx + 62, 284, { ...o, size: F.fit(g, st.toUpperCase(), 170, o), color: C.navy }); g.restore(); });
+  };
+  /** [seal: 1843 | Treaty of Maastricht] — the dashed border is inked solid and sealed */
+  shots.seal = (g, s, t, e) => {
+    const [sp0, sp1] = F.spoken(s); paper(g, t);
+    const z = F.lerp(1.15, 1.0, E.io2(e.p)); g.save(); g.translate(W / 2, CY); g.scale(z, z); g.translate(-W / 2, -CY);
+    schematic(g, t, { n: 22, show: 1, inner: 1 });
+    // the treaty line: every enclave outline gets inked over in navy, one after another
+    const ink = F.tw(t, sp0 + 0.3, sp1, E.lin);
+    LAYOUT.slice(0, 22).forEach((b, k) => { const q = F.clamp(ink * 22 - k); if (q > 0) F.stroke(g, blob(b.x, b.y, b.r, b.seed).concat([blob(b.x, b.y, b.r, b.seed)[0]]), C.navy, 6, q); });
+    g.restore();
+    const sp = F.seg(t, F.cueText(s, F.arg(s, 0, ""), sp0), F.cueText(s, F.arg(s, 0, ""), sp0) + 0.3);
+    if (sp > 0) { g.save(); g.translate(W / 2 + 230, 450); g.rotate(-0.2); const k = F.lerp(1.8, 1, E.out3(sp)); g.scale(k, k);
+      const pts = blob(0, 0, 150, 5, 18); g.fillStyle = C.red; g.beginPath(); F.spline(g, pts, true); g.fill(); F.circle(g, 0, 0, 112, null, F.rgba(C.paper, 0.7), 4);
+      F.text(g, F.arg(s, 0, ""), 0, 22, { family: FONT.d, size: 72, weight: 900, color: C.paper, align: "center" }); g.restore(); }
+    tag(g, F.arg(s, 1, ""), W / 2, 1330, F.seg(t, sp0 + 0.8, sp0 + 2.0), C.navy, 40);
+    legend(g, 1);
+  };
+  /** [border: Move to the Belgian side ; a=Netherlands ; b=Belgium] — a border line through a restaurant, seen from above */
+  shots.border = (g, s, t, e) => {
+    const [sp0, sp1] = F.spoken(s), A = F.kv(s, "a", "Netherlands"), B = F.kv(s, "b", "Belgium"); paper(g, t);
+    const z = F.lerp(1.25, 1.0, E.io3(F.tw(t, s.t0, sp0 + 1.2))); g.save(); g.translate(W / 2, CY); g.scale(z, z); g.rotate(-0.05); g.translate(-W / 2, -CY);
+    // floor tiles
+    for (let y = 300; y < 1400; y += 90) for (let x = 60; x < W - 60; x += 90) { g.strokeStyle = F.rgba(C.navy, 0.12); g.lineWidth = 2; g.strokeRect(x, y, 90, 90); }
+    const bx = W / 2 + 40, wig = (y) => bx + Math.sin(y * 0.01) * 30;
+    hatchClip(g, (c) => c.rect(0, 280, bx, 1140), F.rgba(C.harbor, 0.18), 18, -0.7, 2); hatchClip(g, (c) => c.rect(bx, 280, W, 1140), F.rgba(C.red, 0.16), 18, 0.7, 2);
+    // tables: the border cuts straight through them
+    const tables = [[W / 2 - 10, 560], [W / 2 + 80, 980]];
+    for (const [tx, ty] of tables) { F.circle(g, tx, ty, 150, "#FFFFFF", C.navy, 5); F.each(6, tx, (i) => { const a = (i / 6) * TAU; F.circle(g, tx + Math.cos(a) * 95, ty + Math.sin(a) * 95, 30, C.sand, C.navy, 3); }); }
+    const bl = []; for (let y = 280; y <= 1420; y += 20) bl.push([wig(y), y]);
+    F.stroke(g, bl, C.red, 8, F.tw(t, s.t0, s.t0 + 1.2), { dash: [26, 16] });
+    // diners: heads seen from above, shuffle across the line at the cue
+    const mv = F.tw(t, F.cueText(s, "moved", F.lerp(sp0, sp1, 0.55)), F.cueText(s, "moved", F.lerp(sp0, sp1, 0.55)) + 1.6, E.io3);
+    F.each(7, 5, (i, a, b) => { const y = 470 + i * 110 + (b - 0.5) * 40, x0 = 210 + a * 150, x1 = bx + 120 + a * 200; const x = F.lerp(x0, x1, F.clamp(mv * 1.4 - i * 0.06));
+      F.circle(g, x + 6, y + 6, 34, F.rgba(C.navy, 0.2)); F.circle(g, x, y, 34, i % 2 ? C.navy : C.harbor); F.circle(g, x - 8, y - 8, 10, F.rgba("#fff", 0.35)); });
+    g.restore();
+    tag(g, A, 230, 330, F.seg(t, s.t0 + 0.5, s.t0 + 1.2), C.harbor, 34); tag(g, B, W - 230, 330, F.seg(t, s.t0 + 0.7, s.t0 + 1.4), C.red, 34);
+    // closing-time clock
+    const cp = F.seg(t, sp0 + 0.8, sp0 + 1.4); if (cp > 0) { g.save(); g.globalAlpha = cp; g.translate(W - 180, 1270); F.circle(g, 0, 0, 74, C.paper, C.navy, 5);
+      const hh = (t * 0.6) % TAU; F.stroke(g, [[0, 0], [Math.cos(hh - 1.6) * 52, Math.sin(hh - 1.6) * 52]], C.red, 6); F.stroke(g, [[0, 0], [Math.cos(-0.6) * 36, Math.sin(-0.6) * 36]], C.navy, 7); g.restore(); }
+  };
+  /** [reveal: 26 Pieces, One Town ; n=26] — every piece lights up, then the map pulls back to the region */
+  shots.reveal = (g, s, t, e) => {
+    const [sp0, sp1] = F.spoken(s), n = parseInt(F.kv(s, "n", "22")); paper(g, t);
+    const lit = F.tw(t, sp0 + 0.2, F.lerp(sp0, sp1, 0.6), E.lin), back = F.tw(t, F.lerp(sp0, sp1, 0.6), s.t1, E.io2);
+    const z = F.lerp(1.0, 0.55, back); g.save(); g.translate(W / 2, CY); g.scale(z, z); g.rotate(back * 0.08); g.translate(-W / 2, -CY);
+    schematic(g, t, { n: Math.min(n, 22), show: Math.min(1, lit * n / 22), inner: 1, lit: true });
+    // the rest of the parcels sit across the border, in the home country
+    const extra = Math.max(0, n - 22), home = F.kv(s, "home", "Belgium");
+    if (extra) { hatchClip(g, (c) => c.rect(120, CY + 440, W - 240, 170), F.rgba(C.red, 0.25), 12, 0.7, 2); F.stroke(g, [[120, CY + 440], [W - 120, CY + 440]], C.navy, 4);
+      tag(g, home, 150, CY + 480, 1, C.red, 26, "left");
+      for (let k = 0; k < extra; k++) { const q = F.clamp(lit * n - 22 - k); if (q <= 0) continue; const pts = blob(300 + k * (480 / Math.max(1, extra - 1)), CY + 540, 50 * E.back(q), 50 + k);
+        g.fillStyle = F.mix(C.red, C.paper, 0.15); g.beginPath(); F.spline(g, pts, true); g.fill(); g.strokeStyle = C.red; g.lineWidth = 4; g.stroke(); } }
+    g.restore();
+    counter(g, Math.round(lit * n), F.arg(s, 0, ""), W / 2, 380, C.red, F.seg(t, sp0, sp0 + 0.4));
+    compass(g, W - 150, 1260, t, back);
+    legend(g, 1 - back);
+  };
+  shots.title = shots.locate;
+
+  // ---------------------------------------------------------------- the map folds to the next panel
+  const transition = (g, A, B, p) => {
+    const hw = W / 2, c = Math.cos(Math.PI * p);
+    g.drawImage(B, hw, 0, hw, H, hw, 0, hw, H);
+    g.drawImage(A, 0, 0, hw, H, 0, 0, hw, H);
+    if (c > 0) { const w = hw * c; g.drawImage(A, hw, 0, hw, H, hw, 0, w, H); g.fillStyle = `rgba(29,53,87,${0.35 * (1 - c)})`; g.fillRect(hw, 0, w, H); }
+    else { const w = hw * -c; g.drawImage(B, 0, 0, hw, H, hw - w, 0, w, H); g.fillStyle = `rgba(29,53,87,${0.35 * (1 + c)})`; g.fillRect(hw - w, 0, w, H); }
+    const gr = g.createLinearGradient(hw - 30, 0, hw + 30, 0); gr.addColorStop(0, "rgba(0,0,0,0)"); gr.addColorStop(0.5, `rgba(0,0,0,${0.25 * Math.sin(Math.PI * p)})`); gr.addColorStop(1, "rgba(0,0,0,0)"); g.fillStyle = gr; g.fillRect(hw - 30, 0, 60, H);
+  };
+  const overlay = (g, t) => {
+    F.captions(g, t, { family: FONT.d, size: 50, weight: 900, color: C.navy, hi: C.red, y: 1520, maxWords: 3, maxChars: 18, enter: "rise", upper: true, ls: 1, stroke: C.paper, lw: 14 });
+    F.grain(g, t, 0.04, 17);
+  };
+  F.kits["ch07-maps"] = { shots, transition, overlay, fallback: "locate", xfade: 0.55, ground: C.paper };
+})();

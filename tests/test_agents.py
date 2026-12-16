@@ -39,13 +39,18 @@ NARR = [
 DIRS = ["[hook: Greenland is lying ; icon=map]", "[number: 14 | times bigger: Africa]",
         "[compare: Africa | 30.37 | Greenland | 2.17 ; unit=million km²]", "[icon: compass | Mercator stretches the poles ; also=ship]",
         "[steps: Near the equator | Far from it | Near the poles]", "[reveal: Maps distort size ; icon=earth]"]
+# the same story in ch07's own film language (P-31)
+FILM_DIRS = ["[locate: Greenland | as big as Africa? ; lon=-42 ; lat=72 ; focus=Greenland]", "[count: 14 | times bigger: Africa]",
+             "[locate: Africa | 30.37 million km² ; lon=20 ; lat=5 ; focus=Greenland]",
+             "[swap: Keeps shapes | Stretches the poles]", "[border: Near the poles ; a=Greenland ; b=Canada]",
+             "[reveal: Maps distort size]"]
 
 
-def draft(**over):
+def draft(film=True, **over):
     d = {"title": "Greenland Is Not As Big As You Think", "format": "F1", "hook": "H1", "pillar": "True Size",
          "unique_insight": "Africa is about 14 times bigger than Greenland, the map just hides it.",
          "description": "Why Greenland looks huge on maps.", "tags": ["maps", "geography"], "fact_ids": ["f1", "f2", "f3"],
-         "scenes": [{"direction": d, "narration": n} for d, n in zip(DIRS, NARR)]}
+         "scenes": [{"direction": d, "narration": n} for d, n in zip(FILM_DIRS if film else DIRS, NARR)]}
     d.update(over)
     return d
 
@@ -63,17 +68,35 @@ def test_verify_keeps_only_facts_found_on_the_page():
 
 
 @pytest.mark.skipif(not roles.icon_choices(), reason="Lucide icons missing (cd motion && npm ci)")
-def test_validate_flags_unverified_numbers_and_fixes_icons():
+def test_validate_flags_unverified_numbers_and_fixes_icons(monkeypatch):
+    monkeypatch.setattr(roles, "film", lambda cfg: False)           # the shared explainer path (channels without a kit)
     cfg = load(ROOT / "channels" / "ch07-maps")
     topic = {"facts": [f for f in sources.verify(FACTS, fetch=lambda u: PAGE) if f["verified"]], "format": "F1", "hook": "H1"}
-    bad = draft()
+    bad = draft(film=False)
     bad["scenes"][1]["direction"] = "[number: 22 | times bigger]"
     bad["scenes"][3]["direction"] = "[icon: unicorn-wizard | Mercator]"
     d, problems = roles.validate(bad, cfg, topic, roles.word_target(cfg, "F1"))
     assert any("not in the verified facts" in p for p in problems)
     assert d["scenes"][3]["direction"].startswith("[icon: sparkles")
+    good, problems = roles.validate(draft(film=False), cfg, topic, roles.word_target(cfg, "F1"))
+    assert problems == [], problems
+
+
+def test_validate_film_shots_of_the_channel():
+    cfg = load(ROOT / "channels" / "ch07-maps")
+    topic = {"facts": [f for f in sources.verify(FACTS, fetch=lambda u: PAGE) if f["verified"]], "format": "F1", "hook": "H1"}
     good, problems = roles.validate(draft(), cfg, topic, roles.word_target(cfg, "F1"))
     assert problems == [], problems
+    bad = draft()
+    bad["scenes"][1]["direction"] = "[orbit: Earth | Moon | short]"                  # a ch01 shot: not in this channel's language
+    bad["scenes"][2]["direction"] = "[seal: 1843 | Treaty ; gain=22 times]"          # numbers in key=value text are checked too
+    bad["scenes"][5]["direction"] = "[border: The end ; a=Greenland ; b=Canada]"     # the film must close on its payoff shot
+    _, problems = roles.validate(bad, cfg, topic, roles.word_target(cfg, "F1"))
+    assert any("not a ch07-maps shot" in p for p in problems)
+    assert any("not in the verified facts" in p and "22" in p for p in problems)
+    assert any("last scene must be a reveal shot" in p for p in problems)
+    _, user = roles.writer_prompt(cfg, {}, topic, (100, 140), None, None)
+    assert "[locate:" in user and "pen-plotted" in user and "[icon:" not in user
 
 
 def _draft_file(tmp_path, *, facts=FACTS, review=REVIEW_PASS, d=None, name="2026-12-16-1.json"):
@@ -91,7 +114,7 @@ def test_finalize_verifies_sources_and_writes_a_script_that_passes_script_qa(tmp
     assert res.script and not agents.blocking(res.problems), res
     assert not f.exists()                                            # consumed; the record is in the log
     s = parse(next((tmp_path / "auto").glob("*.md")))
-    assert s.meta["auto"] is True and s.meta["design"] == "explainer" and s.meta["sources"] == ["https://example.org/a"]
+    assert s.meta["auto"] is True and s.meta["design"] == "film" and s.meta["sources"] == ["https://example.org/a"]
     assert s.meta["agents"]["review"]["verdict"] == "pass"
     assert s.meta["agents"]["models"]["writer"].startswith("openai")
     assert [x["claim"] for x in s.meta["agents"]["facts"]] == [FACTS[0]["claim"], FACTS[1]["claim"], FACTS[2]["claim"]]
@@ -164,7 +187,8 @@ def test_scheduled_run_waits_for_the_start_date(tmp_path):
     assert "skipped" in rep.lines["Intake"][0]
 
 
-def test_validate_refuses_imagery_and_computed_figures():
+def test_validate_refuses_imagery_and_computed_figures(monkeypatch):
+    monkeypatch.setattr(roles, "film", lambda cfg: False)
     cfg = load(ROOT / "channels" / "ch01-space")
     topic = {"facts": [{"id": "f1", "claim": "The orbit got 32 minutes shorter.", "quote": "by 32 minutes", "verified": True}]}
     draft = {"title": "An orbit 32 minutes shorter", "fact_ids": ["f1"], "description": "Imagery: NASA.",

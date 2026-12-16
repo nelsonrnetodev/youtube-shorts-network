@@ -1,0 +1,311 @@
+/* ch05-history — "Engraved Chronicle" (docs/production/art-direction/ch05-history.md)
+ * History is told as a living copperplate chronicle: each beat is an engraving that etches
+ * itself line by line on parchment, then the hatching floods in like ink. Archival paper
+ * (telex strips, typed sheets, registry stamps) arrives on top of the engravings, and a brass
+ * loupe inspects the detail that matters. Cuts roll the scroll down to the next plate. The
+ * film ends on a broadsheet that holds every plate of the story.
+ */
+(function () {
+  const F = window.F, E = F.ease, W = F.W, H = F.H, TAU = F.TAU;
+  const C = { parch: "#E8DCC2", parch2: "#D9C9A6", ink: "#2E2418", red: "#8C1C13", brass: "#B8860B", dust: "#5C5346" };
+  const FONT = { d: "Libre Baskerville", t: "Special Elite" };
+  const CY = 800;
+
+  // ---------------------------------------------------------------- paper
+  const parchTex = () => F.texture("parch", 540, 960, (g, w, h) => {
+    const img = g.createImageData(w, h);
+    for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) {
+      const n = F.fbm(x / 90, y / 90, 2, 4), f = F.fbm(x / 3, y / 40, 5, 2), k = (y * w + x) * 4, v = 0.95 + n * 0.05 + f * 0.035;
+      img.data[k] = 232 * v; img.data[k + 1] = 220 * v; img.data[k + 2] = 194 * v; img.data[k + 3] = 255;
+    }
+    g.putImageData(img, 0, 0);
+  });
+  const paper = (g, t, o = {}) => {
+    g.drawImage(parchTex(), 0, 0, W, H);
+    // foxing stains and a ruled chronicle margin
+    F.each(9, 31, (i, a, b, c) => { const gr = g.createRadialGradient(a * W, b * H, 0, a * W, b * H, 60 + c * 140); gr.addColorStop(0, "rgba(120,80,30,0.10)"); gr.addColorStop(1, "rgba(0,0,0,0)"); g.fillStyle = gr; g.fillRect(0, 0, W, H); });
+    g.strokeStyle = F.rgba(C.red, 0.35); g.lineWidth = 2; g.beginPath(); g.moveTo(92, 0); g.lineTo(92, H); g.moveTo(100, 0); g.lineTo(100, H); g.stroke();
+    if (o.page != null) F.text(g, `— ${["I", "II", "III", "IV", "V", "VI", "VII", "VIII", "IX", "X", "XI", "XII"][o.page % 12]} —`, W / 2, 250, { family: FONT.d, size: 30, weight: 400, style: "italic", color: F.rgba(C.ink, 0.6), align: "center" });
+  };
+  const vign = (g) => F.vignette(g, 0.42, "#3A2A14", 0.5);
+  /** the engraved plate: double rule, corner ornaments and a sky of fine horizontal lines */
+  const frame = (g, t, p, o = {}) => {
+    const x0 = 120, y0 = o.y0 || 300, x1 = W - 120, y1 = o.y1 || 1330;
+    g.save(); g.beginPath(); g.rect(x0, y0, x1 - x0, (y1 - y0) * F.clamp(p * 1.3)); g.clip();
+    for (let y = y0 + 8; y < y1; y += 7) { g.strokeStyle = F.rgba(C.ink, 0.13 + 0.1 * F.noise(y * 0.01, 2)); g.lineWidth = 1.3; g.beginPath(); g.moveTo(x0, y); g.lineTo(x1, y); g.stroke(); }
+    g.restore();
+    const r = [[x0, y0], [x1, y0], [x1, y1], [x0, y1], [x0, y0]];
+    ink(g, r, p, 4, C.ink, 21); ink(g, [[x0 - 14, y0 - 14], [x1 + 14, y0 - 14], [x1 + 14, y1 + 14], [x0 - 14, y1 + 14], [x0 - 14, y0 - 14]], p, 1.6, C.ink, 22);
+    for (const [cx, cy] of [[x0, y0], [x1, y0], [x1, y1], [x0, y1]]) { const a = F.seg(p, 0.7, 1); if (a > 0) { F.circle(g, cx, cy, 16 * a, C.parch, C.ink, 3); F.circle(g, cx, cy, 6 * a, C.red); } }
+  };
+  /** knock the sky out under a shape so the engraving reads as solid */
+  const solid = (g, path, a = 1) => { if (a <= 0) return; g.save(); g.globalAlpha *= F.clamp(a); g.fillStyle = "#EADFC6"; g.beginPath(); path(g); g.fill(); g.restore(); };
+  const SIZE = { trajectory: 0.66, burn: 0.8, ship: 0.85, crowd: 0.85, tower: 0.95, gear: 0.95 };
+
+  // ---------------------------------------------------------------- engraving primitives
+  const ink = (g, pts, p, lw = 3, col = C.ink, seed = 1) => F.stroke(g, F.wobble(pts, 1.6, seed), col, lw, p, { cap: "round" });
+  const ring = (cx, cy, r, a0 = 0, a1 = TAU, n = 90) => F.arcPts(cx, cy, r, a0, a1, n);
+  /** parallel hatching inside clip(), revealed by a sweep p; dense where shade(x, y) is high */
+  const hatch = (g, clip, p, o = {}) => {
+    if (p <= 0) return;
+    const ang = o.ang == null ? -0.8 : o.ang, gap = o.gap || 9, R = o.r || 520, col = o.col || C.ink;
+    g.save(); g.beginPath(); clip(g); g.clip();
+    g.rotate(ang); g.strokeStyle = F.rgba(col, o.a || 0.75); g.lineWidth = o.lw || 1.6;
+    const n = Math.floor(R * 2 / gap);
+    for (let k = 0; k < n * p; k++) {
+      const y = -R + k * gap; g.beginPath();
+      for (let x = -R; x <= R; x += 30) { const yy = y + Math.sin(x * 0.02 + k) * 1.2; x === -R ? g.moveTo(x, yy) : g.lineTo(x, yy); }
+      g.stroke();
+    }
+    g.restore();
+  };
+  const cross = (g, clip, p, o = {}) => { hatch(g, clip, p, o); hatch(g, clip, F.seg(p, 0.3, 1), { ...o, ang: (o.ang == null ? -0.8 : o.ang) + 1.5, gap: (o.gap || 9) * 1.4, a: 0.5 }); };
+
+  // ---------------------------------------------------------------- the plates (local coords, about ±450)
+  const PLATES = {};
+  PLATES.orbiter = (g, p, t) => {
+    const e1 = F.seg(p, 0, 0.5), e2 = F.seg(p, 0.35, 1);
+    solid(g, (c) => { c.rect(-90, -110, 180, 220); c.moveTo(90, -30); c.lineTo(420, -70); c.lineTo(420, 50); c.lineTo(90, 30); c.closePath(); }, F.seg(p, 0.25, 0.55));
+    // body
+    ink(g, [[-90, -110], [90, -110], [90, 110], [-90, 110], [-90, -110]], e1, 4, C.ink, 2);
+    cross(g, (c) => c.rect(-90, -110, 180, 220), e2, { gap: 10 });
+    // solar wing with cell grid
+    ink(g, [[90, -30], [420, -70], [420, 50], [90, 30]], e1, 3, C.ink, 3);
+    for (let k = 1; k < 6; k++) { const x = 90 + k * 55; ink(g, [[x, -30 - k * 6.7], [x, 30 + k * 3.3]], F.seg(p, 0.2 + k * 0.05, 0.5 + k * 0.05), 1.6); }
+    hatch(g, (c) => { c.moveTo(90, -30); c.lineTo(420, -70); c.lineTo(420, 50); c.lineTo(90, 30); c.closePath(); }, e2, { ang: 0.2, gap: 12, a: 0.5 });
+    // dish
+    ink(g, ring(-170, -150, 110, Math.PI * 0.6, Math.PI * 1.9), e1, 4, C.ink, 4);
+    ink(g, [[-170, -150], [-60, -60]], e1, 3); ink(g, [[0, 110], [0, 190], [-40, 230], [40, 230]], e1, 3);
+  };
+  PLATES.mars = (g, p, t, o = {}) => {
+    const r = o.r || 330, e1 = F.seg(p, 0, 0.45), e2 = F.seg(p, 0.3, 1);
+    solid(g, (c) => c.arc(0, 0, r, 0, TAU), e1 * 2 - 0.5);
+    ink(g, ring(0, 0, r), e1, 4, C.ink, 5);
+    // shadow side: cross-hatch masked to a crescent
+    cross(g, (c) => { c.arc(0, 0, r, 0, TAU); }, e2 * 0.35, { gap: 8, ang: -0.6 });
+    g.save(); g.beginPath(); g.arc(0, 0, r, 0, TAU); g.clip();
+    hatch(g, (c) => { c.arc(r * 0.45, r * 0.25, r * 0.95, 0, TAU); }, e2, { gap: 7, ang: -0.6, a: 0.85 });
+    g.restore();
+    F.each(9, 41, (i, a, b, c) => { const ang = a * TAU, d = Math.sqrt(b) * r * 0.8; ink(g, ring(Math.cos(ang) * d, Math.sin(ang) * d, 12 + c * 34, 0, TAU, 30), F.seg(p, 0.4 + i * 0.05, 0.7 + i * 0.05), 2); });
+  };
+  PLATES.trajectory = (g, p, t, o = {}) => {
+    const e1 = F.seg(p, 0, 0.4);
+    solid(g, (c) => c.arc(-330, 300, 80, 0, TAU)); ink(g, ring(-330, 300, 80), e1, 4); hatch(g, (c) => c.arc(-330, 300, 80, 0, TAU), F.seg(p, 0.2, 0.6), { gap: 7 });
+    F.text(g, "Earth", -330, 430, { family: FONT.d, size: 34, weight: 400, style: "italic", color: C.ink, align: "center", alpha: e1 });
+    g.save(); g.translate(300, -300); g.scale(0.36, 0.36); PLATES.mars(g, F.seg(p, 0.15, 0.7), t); g.restore();
+    F.text(g, "Mars", 300, -150, { family: FONT.d, size: 34, weight: 400, style: "italic", color: C.ink, align: "center", alpha: e1 });
+    const arc = []; for (let k = 0; k <= 80; k++) { const u = k / 80; arc.push([F.lerp(-330, 300, u) + Math.sin(u * Math.PI) * 260, F.lerp(300, -300, u) + Math.sin(u * Math.PI) * 120]); }
+    ink(g, arc, F.seg(p, 0.3, 0.8), 2.4, C.ink, 7);
+    const fly = o.fly == null ? F.seg(p, 0.4, 1) : o.fly, [cx, cy] = F.along(arc, fly);
+    if (fly > 0) { g.save(); g.translate(cx, cy); g.scale(0.16, 0.16); PLATES.orbiter(g, 1, t); g.restore(); }
+    // dated waypoints along the path
+    for (let k = 1; k < 9; k++) { const [x, y] = F.along(arc, k / 9); if (k / 9 < fly) F.circle(g, x, y, 5, C.red); }
+  };
+  PLATES.burn = (g, p, t) => {
+    g.save(); g.translate(0, 900); PLATES.mars(g, p, t, { r: 800 }); g.restore();
+    const e = F.seg(p, 0.3, 1), cx = -120 + e * 160, cy = -40 + e * 90;
+    g.save(); g.translate(cx, cy); g.rotate(0.5); g.scale(0.36, 0.36); PLATES.orbiter(g, 1, t); g.restore();
+    // flame streaks: engraved lines trailing behind
+    F.each(26, 8, (i, a, b, c) => { const L = 120 + a * 340, off = (b - 0.5) * 120;
+      ink(g, [[cx + 40 + off * 0.3, cy + off], [cx + 40 + L, cy + off - L * 0.55]], F.seg(e, c * 0.4, 0.6 + c * 0.4), 2 + c * 2, i % 4 ? C.ink : C.red, i); });
+    F.each(30, 9, (i, a, b) => { const k = (a + t * 0.6) % 1; F.circle(g, cx + 60 + k * 420, cy - k * 260 + (b - 0.5) * 140, 3 + (1 - k) * 4, F.rgba(i % 3 ? C.ink : C.red, (1 - k) * e)); });
+  };
+  PLATES.ship = (g, p) => {
+    const e1 = F.seg(p, 0, 0.5), e2 = F.seg(p, 0.3, 1);
+    const hull = [[-380, 60], [380, 60], [300, 180], [-300, 180], [-380, 60]]; ink(g, hull, e1, 4); cross(g, (c) => F.poly(c, hull), e2, { gap: 9 });
+    for (const x of [-180, 30, 230]) { ink(g, [[x, 60], [x, -360]], e1, 4); const sail = [[x - 130, -320], [x + 130, -320], [x + 150, 0], [x - 150, 0]]; ink(g, [...sail, sail[0]], e1, 3); hatch(g, (c) => F.poly(c, sail), e2 * 0.6, { gap: 14, ang: 1.4, a: 0.4 }); }
+    for (let k = 0; k < 7; k++) ink(g, [[-450, 220 + k * 22], [450, 220 + k * 22]].map(([x, y], j) => [x, y + Math.sin(j * 3 + k) * 6]), F.seg(p, 0.2 + k * 0.05, 0.7 + k * 0.05), 1.6);
+  };
+  PLATES.tower = (g, p) => {
+    const e1 = F.seg(p, 0, 0.5), e2 = F.seg(p, 0.3, 1);
+    for (let k = 0; k < 6; k++) { const w = 260 - k * 30, y = 300 - k * 110, box = [[-w / 2, y], [w / 2, y], [w / 2, y - 110], [-w / 2, y - 110], [-w / 2, y]]; ink(g, box, F.seg(e1, k * 0.1, 0.5 + k * 0.1), 3); hatch(g, (c) => c.rect(0, y - 110, w / 2, 110), e2, { gap: 8, ang: 1.57 }); }
+    ink(g, [[-420, 300], [420, 300]], e1, 4);
+  };
+  PLATES.crowd = (g, p) => {
+    F.each(22, 3, (i, a, b) => { const x = -420 + i * 40 + (a - 0.5) * 20, y = 200 + (i % 3) * 30, h = 150 + b * 60, e = F.seg(p, i * 0.025, 0.4 + i * 0.025);
+      ink(g, ring(x, y - h, 20, 0, TAU, 24), e, 2.5); ink(g, [[x - 26, y], [x - 20, y - h + 24], [x + 20, y - h + 24], [x + 26, y]], e, 2.5);
+      hatch(g, (c) => { c.moveTo(x - 26, y); c.lineTo(x - 20, y - h + 24); c.lineTo(x + 20, y - h + 24); c.lineTo(x + 26, y); c.closePath(); }, F.seg(p, 0.4, 1), { gap: 6 }); });
+  };
+  PLATES.gear = (g, p, t) => {
+    const e1 = F.seg(p, 0, 0.5);
+    for (const [x, y, r, sp] of [[-140, 0, 200, 1], [190, -150, 130, -1.5]]) {
+      const pts = []; for (let k = 0; k <= 240; k++) { const a = k / 240 * TAU + t * 0.2 * sp, rr = r + (Math.sin(a * (r / 12)) > 0 ? 18 : 0); pts.push([x + Math.cos(a) * rr, y + Math.sin(a) * rr]); }
+      ink(g, pts, e1, 3); cross(g, (c) => c.arc(x, y, r * 0.8, 0, TAU), F.seg(p, 0.3, 1), { gap: 9 });
+    }
+  };
+  const plate = (g, name, p, t, o) => (PLATES[name] || PLATES.gear)(g, p, t, o);
+
+  // ---------------------------------------------------------------- archival paper
+  const sheet = (g, x, y, w, h, rot, fn) => {
+    g.save(); g.translate(x, y); g.rotate(rot);
+    g.shadowColor = "rgba(40,25,5,0.35)"; g.shadowBlur = 24; g.shadowOffsetY = 10; g.fillStyle = "#F4ECD8"; g.fillRect(-w / 2, -h / 2, w, h); g.shadowColor = "transparent";
+    g.strokeStyle = F.rgba(C.dust, 0.25); g.lineWidth = 1; for (let yy = -h / 2 + 60; yy < h / 2; yy += 44) { g.beginPath(); g.moveTo(-w / 2 + 30, yy); g.lineTo(w / 2 - 30, yy); g.stroke(); }
+    fn(g, w, h); g.restore();
+  };
+  const typed = (g, s, x, y, p, size = 44, col = C.ink, align = "left") => F.text(g, F.typed(s, p), x, y, { family: FONT.t, size, weight: 400, color: col, align });
+  const stamp = (g, txt, sub, x, y, p, rot = -0.14) => {
+    if (p <= 0) return; g.save(); g.translate(x, y); g.rotate(rot); const k = F.lerp(1.7, 1, E.out3(p)); g.scale(k, k); g.globalAlpha = F.clamp(p * 1.4) * 0.92;
+    const o = { family: FONT.t, size: 64, weight: 400 }, w = Math.max(F.measure(g, txt, o), F.measure(g, sub, { ...o, size: 34 })) + 70;
+    g.strokeStyle = C.red; g.lineWidth = 7; F.rrect(g, -w / 2, -80, w, sub ? 160 : 110, 10); g.stroke(); g.lineWidth = 2; F.rrect(g, -w / 2 + 10, -70, w - 20, sub ? 140 : 90, 6); g.stroke();
+    F.text(g, txt, 0, 2, { ...o, color: C.red, align: "center" }); if (sub) F.text(g, sub.toUpperCase(), 0, 56, { ...o, size: 34, color: C.red, align: "center" });
+    // ink voids
+    g.globalCompositeOperation = "destination-out"; F.each(40, 5, (i, a, b, c) => F.circle(g, (a - 0.5) * w, (b - 0.5) * 150, 2 + c * 5, "rgba(0,0,0,0.6)")); g.restore();
+  };
+  const cartouche = (g, txt, y, p, size = 66) => {
+    if (p <= 0) return; const o = { family: FONT.d, size, weight: 700 }, w = Math.min(900, F.measure(g, txt, o) + 120), z = F.fit(g, txt, 840, o);
+    g.save(); g.globalAlpha = F.clamp(p * 2);
+    const half = (w / 2) * E.out3(p);
+    g.fillStyle = "#F1E6CC"; g.beginPath(); g.moveTo(W / 2 - half - 40, y - 60); g.lineTo(W / 2 + half + 40, y - 60); g.lineTo(W / 2 + half + 10, y + 1); g.lineTo(W / 2 + half + 40, y + 50); g.lineTo(W / 2 - half - 40, y + 50); g.lineTo(W / 2 - half - 10, y + 1); g.closePath(); g.fill();
+    g.strokeStyle = C.ink; g.lineWidth = 3; g.stroke();
+    g.beginPath(); g.rect(W / 2 - half, y - 70, half * 2, 130); g.clip();
+    F.text(g, txt, W / 2, y + 20, { ...o, size: z, color: C.ink, align: "center" }); g.restore();
+  };
+  /** brass loupe: magnifies whatever draw(g) paints, around screen point (lx, ly) */
+  const loupe = (g, lx, ly, r, mag, draw) => {
+    g.save(); g.beginPath(); g.arc(lx, ly, r, 0, TAU); g.clip();
+    g.fillStyle = "#EFE3C8"; g.fillRect(lx - r, ly - r, r * 2, r * 2);
+    g.translate(lx, ly); g.scale(mag, mag); g.translate(-lx, -ly); draw(g);
+    g.restore();
+    const gl = g.createRadialGradient(lx - r * 0.4, ly - r * 0.4, 0, lx, ly, r); gl.addColorStop(0, "rgba(255,255,255,0.25)"); gl.addColorStop(0.7, "rgba(255,255,255,0)"); gl.addColorStop(1, "rgba(60,40,10,0.25)");
+    g.fillStyle = gl; F.circle(g, lx, ly, r, gl);
+    F.circle(g, lx, ly, r + 8, null, C.brass, 16); F.circle(g, lx, ly, r + 16, null, "#7A5A0A", 3);
+    g.save(); g.translate(lx, ly); g.rotate(0.8); g.fillStyle = "#4A3218"; F.rrect(g, r + 14, -22, 230, 44, 18); g.fill(); g.fillStyle = C.brass; g.fillRect(r + 14, -24, 30, 48); g.restore();
+  };
+
+  // ---------------------------------------------------------------- shots
+  const shots = {};
+  const camPlate = (g, t, s, e, name, o = {}) => {
+    const [sp0, sp1] = F.spoken(s), p = F.tw(t, s.t0 - 0.2, F.lerp(sp0, sp1, o.etch || 0.6), E.io2);
+    frame(g, t, F.tw(t, s.t0 - 0.3, s.t0 + 0.9, E.out2));
+    g.save(); g.beginPath(); g.rect(120, 300, W - 240, 1030); g.clip();
+    const z = 1.3 * (SIZE[name] || 1) * F.lerp(o.z0 || 1.0, o.z1 || 1.12, E.io2(e.p)), d = F.drift(t, 8, s.i + 3);
+    g.save(); g.translate(W / 2 + d.x + (o.dx || 0), CY + d.y + (o.dy || 0)); g.rotate(d.r); g.scale(z, z); plate(g, name, p, t, o); g.restore();
+    g.restore(); return p;
+  };
+  /** [stamp: Sept. 23, 1999 | Last contact ; draw=orbiter] */
+  shots.stamp = (g, s, t, e) => {
+    const [sp0, sp1] = F.spoken(s); paper(g, t, { page: s.i });
+    const name = F.kv(s, "draw", "orbiter"); camPlate(g, t, s, e, name, { z0: s.i ? 1.0 : 1.25, z1: 1.05, etch: 0.45 });
+    // signal rings leaving the craft until the line goes quiet
+    const quiet = F.cueText(s, "silence", sp1 - 0.6);
+    if (name === "orbiter") F.each(5, 2, (i) => { const k = ((t * 0.7 + i / 5) % 1); if (t > quiet + k * 0.6) return; ink(g, ring(W / 2 - 170, CY - 150, 130 + k * 420, Math.PI * 0.9, Math.PI * 1.5, 40), 1, 3 * (1 - k), F.rgba(C.ink, 1 - k)); });
+    stamp(g, F.arg(s, 0, ""), F.arg(s, 1, ""), W / 2 + 60, 1210, F.seg(t, F.cueText(s, F.arg(s, 0, "").split(" ")[0], sp0), F.cueText(s, F.arg(s, 0, "").split(" ")[0], sp0) + 0.3));
+    if (t > quiet) typed(g, "— SIGNAL LOST —", W / 2, 420, F.seg(t, quiet, quiet + 0.8), 46, C.red, "center");
+    vign(g);
+  };
+  /** [plate: Title | label ; draw=trajectory|orbiter|mars|burn|ship|tower|crowd|gear] */
+  shots.plate = (g, s, t, e) => {
+    const [sp0] = F.spoken(s); paper(g, t, { page: s.i });
+    camPlate(g, t, s, e, F.kv(s, "draw", "gear"), { z0: 1.12, z1: 0.96, etch: 0.75 });
+    cartouche(g, F.arg(s, 0, ""), 300, F.seg(t, sp0 + 0.2, sp0 + 1.0));
+    const l = F.arg(s, 1, ""); if (l) F.text(g, F.typed(l, F.seg(t, sp0 + 1.0, sp0 + 2.2)), W / 2, 1300, { family: FONT.d, size: 42, weight: 400, style: "italic", color: C.ink, align: "center", stroke: "#EADFC6", lw: 10 });
+    vign(g);
+  };
+  /** [split: Ground | English units | Onboard | Metric] — two archival sheets disagree */
+  shots.split = (g, s, t, e) => {
+    const [sp0, sp1] = F.spoken(s); paper(g, t, { page: s.i });
+    const ta = F.cueText(s, F.arg(s, 0, ""), sp0), tb = F.cueText(s, F.arg(s, 2, ""), F.lerp(sp0, sp1, 0.55));
+    const pa = F.tw(t, s.t0 - 0.1, s.t0 + 0.6, E.out3), pb = F.tw(t, s.t0 + 0.2, s.t0 + 0.9, E.out3), z = F.lerp(1, 1.06, e.p);
+    g.save(); g.translate(W / 2, CY); g.scale(z, z); g.translate(-W / 2, -CY);
+    sheet(g, 300 - (1 - pa) * 700, CY - 60, 440, 640, -0.06, (g2) => {
+      typed(g2, F.arg(s, 0, "").toUpperCase(), -180, -230, F.seg(t, ta, ta + 0.6), 44); typed(g2, F.arg(s, 1, ""), -180, -100, F.seg(t, ta + 0.4, ta + 1.4), 52, C.ink);
+      g2.save(); g2.translate(-20, 120); g2.scale(0.42, 0.42); PLATES.gear(g2, F.seg(t, ta, ta + 2), t); g2.restore(); });
+    sheet(g, 780 + (1 - pb) * 700, CY + 40, 440, 640, 0.05, (g2) => {
+      typed(g2, F.arg(s, 2, "").toUpperCase(), -180, -230, F.seg(t, tb, tb + 0.6), 44); typed(g2, F.arg(s, 3, ""), -180, -100, F.seg(t, tb + 0.4, tb + 1.4), 52, C.ink);
+      g2.save(); g2.translate(0, 120); g2.scale(0.3, 0.3); PLATES.orbiter(g2, F.seg(t, tb, tb + 2), t); g2.restore(); });
+    g.restore();
+    // red-pencil "≠" scribbled between them
+    const ne = F.seg(t, tb + 1.0, tb + 1.8);
+    ink(g, [[480, CY - 40], [600, CY - 40]], ne, 9, C.red, 3); ink(g, [[480, CY + 10], [600, CY + 10]], F.seg(ne, 0.3, 0.7), 9, C.red, 4); ink(g, [[590, CY - 110], [490, CY + 80]], F.seg(ne, 0.6, 1), 9, C.red, 5);
+    vign(g);
+  };
+  /** [telex: Units never translated | GROUND → ORBITER] — a telex strip feeds out and types */
+  shots.telex = (g, s, t, e) => {
+    const [sp0, sp1] = F.spoken(s); paper(g, t, { page: s.i });
+    g.save(); g.globalAlpha = 0.35; g.translate(W / 2, CY); g.scale(0.9, 0.9); PLATES.trajectory(g, 1, t, { fly: 0.55 }); g.restore();
+    const feed = F.tw(t, s.t0, sp1, E.lin), len = 260 + feed * 900, rot = -0.04;
+    g.save(); g.translate(W / 2, 330); g.rotate(rot);
+    g.shadowColor = "rgba(40,25,5,0.3)"; g.shadowBlur = 18; g.fillStyle = "#F7F0DC"; g.fillRect(-330, 0, 660, len); g.shadowColor = "transparent";
+    for (let y = 30; y < len; y += 36) { g.fillStyle = F.rgba(C.dust, 0.25); F.circle(g, -280, y, 5, F.rgba(C.dust, 0.25)); F.circle(g, 280, y, 5, F.rgba(C.dust, 0.25)); }
+    const lines = [F.kv(s, "head", "MCO / NAVIGATION"), F.arg(s, 1, ""), "", F.arg(s, 0, "").toUpperCase()];
+    lines.forEach((l, k) => { const y0 = len - 120 - (lines.length - 1 - k) * 70; if (y0 < 40) return; typed(g, l, -250, y0, F.seg(t, sp0 + k * 0.6, sp0 + k * 0.6 + 1.2), k === 3 ? 58 : 40, k === 3 ? C.red : C.ink); });
+    const ul = F.seg(t, F.cueText(s, "never", sp0 + 2), F.cueText(s, "never", sp0 + 2) + 0.8);
+    ink(g, [[-255, len - 105], [250, len - 112]], ul, 7, C.red, 9);
+    g.restore();
+    vign(g);
+  };
+  /** [measure: 57 | too close to Mars ; suffix= km] — brass dividers walk the gap between path and ground */
+  shots.measure = (g, s, t, e) => {
+    const [sp0, sp1] = F.spoken(s), n = F.parseNum(F.arg(s, 0, "0")), suf = F.kv(s, "suffix", ""); paper(g, t, { page: s.i });
+    const z = F.lerp(0.95, 1.25, E.io2(e.p));
+    g.save(); g.translate(W / 2, CY + 120); g.scale(z, z);
+    g.save(); g.translate(0, 980); PLATES.mars(g, F.tw(t, s.t0 - 0.2, sp0 + 1.2, E.io2), t, { r: 900 }); g.restore();
+    const path = []; for (let k = 0; k <= 60; k++) { const u = k / 60, x = F.lerp(-560, 560, u); path.push([x, -260 + Math.pow(Math.abs(u - 0.5) * 2, 2) * -120 + Math.cos((u - 0.5) * 2.2) * 200 - 120]); }
+    const dp = F.seg(t, sp0, F.lerp(sp0, sp1, 0.45)); F.stroke(g, path, F.rgba(C.ink, 0.9), 3, dp, { dash: [14, 10] });
+    const [cx, cy] = F.along(path, dp); if (dp > 0) { g.save(); g.translate(cx, cy); g.scale(0.14, 0.14); PLATES.orbiter(g, 1, t); g.restore(); }
+    // dividers at the closest point
+    const mp = F.seg(t, F.lerp(sp0, sp1, 0.5), F.lerp(sp0, sp1, 0.75)), top = path[30][1], gy = 980 - 900 + 0;
+    if (mp > 0) {
+      const sw = Math.sin(mp * Math.PI * 3) * 14 * (1 - mp);
+      g.save(); g.translate(0, top - 90); g.rotate(sw * 0.01);
+      g.strokeStyle = C.brass; g.lineWidth = 10; g.lineCap = "round"; const L = (gy - top + 90) * E.out3(mp);
+      g.beginPath(); g.moveTo(0, 0); g.lineTo(-34, 90); g.moveTo(0, 0); g.lineTo(34 * 0.4, L); g.stroke(); F.circle(g, 0, 0, 16, C.brass); g.restore();
+      ink(g, [[60, top], [60, gy]], mp, 3, C.red, 11); ink(g, [[40, top], [80, top]], mp, 3, C.red); ink(g, [[40, gy], [80, gy]], mp, 3, C.red);
+    }
+    g.restore();
+    const np = F.tw(t, F.lerp(sp0, sp1, 0.55), F.lerp(sp0, sp1, 0.8), E.out3);
+    if (np > 0) { F.text(g, `${Math.round(n.v * np)}${suf}`, W / 2 + 170, 470, { family: FONT.d, size: 150, weight: 700, color: C.red, align: "center" });
+      F.text(g, F.arg(s, 1, ""), W / 2 + 170, 540, { family: FONT.d, size: 42, weight: 400, style: "italic", color: C.ink, align: "center", alpha: np }); }
+    vign(g);
+  };
+  /** [loupe: What if someone checked? ; draw=split] — the loupe slides over the evidence */
+  shots.loupe = (g, s, t, e) => {
+    const [sp0, sp1] = F.spoken(s); paper(g, t, { page: s.i });
+    const sp = F.data.shots.find((x) => x.kind === "split"), A = sp ? sp.args : ["Ground", "English units", "Onboard", "Metric"];
+    const desk = (g2) => {
+      sheet(g2, 300, CY - 60, 440, 640, -0.06, (h) => { typed(h, A[0].toUpperCase(), -180, -230, 1, 44); typed(h, A[1], -180, -100, 1, 52); });
+      sheet(g2, 780, CY + 40, 440, 640, 0.05, (h) => { typed(h, A[2].toUpperCase(), -180, -230, 1, 44); typed(h, A[3], -180, -100, 1, 52); });
+    };
+    desk(g);
+    const m = F.tw(t, sp0, sp1, E.io2), lx = F.lerp(260, 760, m), ly = F.lerp(CY - 150, CY - 50, m) + Math.sin(t * 1.3) * 10;
+    loupe(g, lx, ly, 170, 1.9, desk);
+    const q = F.arg(s, 0, ""); F.text(g, F.typed(q, F.seg(t, sp0 + 0.2, sp0 + 1.4)), W / 2, 380, { family: FONT.d, size: 58, weight: 400, style: "italic", color: C.ink, align: "center" });
+    vign(g);
+  };
+  /** [reveal: Lost to a Unit Mix-up] — the broadsheet: every plate of the film on one page */
+  shots.reveal = (g, s, t, e) => {
+    const [sp0] = F.spoken(s); paper(g, t);
+    const names = F.data.shots.map((x) => x.kv.draw || { split: "gear", telex: "trajectory", measure: "mars", loupe: "gear" }[x.kind] || "orbiter").slice(0, 6);
+    const late = F.seg(t, sp0 + 1.4, s.t1), z = F.lerp(1.5, 1.0, E.io3(F.tw(t, s.t0, sp0 + 1.4))) * (1 + 0.12 * E.io2(late));
+    // after the pull-back, the eye travels down the broadsheet to the plate where it ended
+    const bi = Math.max(0, names.indexOf("burn")), bx = 300 + (bi % 2) * 480, by = 560 + Math.floor(bi / 2) * 330;
+    g.save(); g.translate(W / 2, CY + 40); g.scale(z, z); g.translate(-W / 2 - (bx - W / 2) * 0.25 * E.io2(late), -(CY + 40) - (by - CY - 40) * 0.25 * E.io2(late));
+    names.forEach((nm, k) => {
+      const cx = 300 + (k % 2) * 480, cy = 560 + Math.floor(k / 2) * 330;
+      g.strokeStyle = C.ink; g.lineWidth = 3; g.strokeRect(cx - 220, cy - 150, 440, 300);
+      g.save(); g.beginPath(); g.rect(cx - 216, cy - 146, 432, 292); g.clip(); g.translate(cx, cy); g.scale(0.32, 0.32); plate(g, nm, 1, t); g.restore();
+      F.text(g, ["I", "II", "III", "IV", "V", "VI"][k], cx - 200, cy + 136, { family: FONT.d, size: 24, weight: 700, color: C.red });
+    });
+    // red pencil rings the burn plate
+    const rc = F.seg(t, sp0 + 2.2, sp0 + 3.4); if (rc > 0) F.stroke(g, F.wobble(F.arcPts(bx, by, 250, -2.6, -2.6 + F.TAU * 1.05, 60).map(([x, y]) => [x, by + (y - by) * 0.72]), 6, 9, t), C.red, 7, rc);
+    g.restore();
+    cartouche(g, F.arg(s, 0, ""), 330, F.seg(t, sp0 + 0.4, sp0 + 1.2), 60);
+    vign(g);
+  };
+  shots.title = shots.plate;
+
+  // ---------------------------------------------------------------- roll the scroll to the next plate
+  const transition = (g, A, B, p) => {
+    const y = H * (1 - p);
+    g.drawImage(A, 0, -H * p * 0.35);
+    g.save(); g.beginPath(); g.rect(0, y, W, H); g.clip(); g.drawImage(B, 0, y * 0.25); g.restore();
+    const gr = g.createLinearGradient(0, y - 70, 0, y + 30); gr.addColorStop(0, "rgba(0,0,0,0)"); gr.addColorStop(0.6, "rgba(60,40,15,0.45)"); gr.addColorStop(1, "rgba(250,240,215,0.9)");
+    g.fillStyle = gr; g.fillRect(0, y - 70, W, 100);
+    g.fillStyle = "#CDB98E"; g.fillRect(0, y + 22, W, 26); g.fillStyle = "rgba(255,255,255,0.35)"; g.fillRect(0, y + 26, W, 6);
+  };
+  const overlay = (g, t) => {
+    F.captions(g, t, { family: FONT.d, size: 50, weight: 700, color: C.ink, hi: C.red, y: 1500, maxWords: 4, maxChars: 24, enter: "rise", box: 0.82, boxColor: "rgba(244,236,216,0.9)", radius: 2, pad: 20 });
+    F.grain(g, t, 0.05, 15);
+  };
+  F.kits["ch05-history"] = { shots, transition, overlay, fallback: "plate", xfade: 0.6, ground: C.parch };
+})();
