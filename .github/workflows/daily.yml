@@ -11,9 +11,9 @@ on:
   workflow_dispatch:
     inputs:
       mode:
-        description: "plan = report only, spends nothing; live = agents, narration, render and upload"
+        description: "plan = report only, spends nothing; live = agents, narration, render and upload; smoke = one silent preview render (free)"
         type: choice
-        options: [plan, live]
+        options: [plan, live, smoke]
         default: plan
 permissions:
   contents: write
@@ -72,7 +72,18 @@ jobs:
           elif [ "${{ inputs.mode }}" = "live" ]; then echo "args=--live" >> "$GITHUB_OUTPUT";
           else echo "args=" >> "$GITHUB_OUTPUT"; fi
           [ -n "$OPENROUTER_API_KEY" ] || echo "::warning::secret OPENROUTER_API_KEY is not set: agents and narration will not run"
+      - name: Smoke render (silent preview, no spend)
+        if: inputs.mode == 'smoke'
+        run: python -m core.cli produce channels/ch09-horror/scripts/marrow-lake-01-rule-one.md --preview
+      - name: Upload the smoke render
+        if: inputs.mode == 'smoke'
+        uses: actions/upload-artifact@v4
+        with:
+          name: smoke-preview
+          path: renders/previews/*.mp4
+          retention-days: 2
       - name: Autopilot
+        if: inputs.mode != 'smoke'
         run: python -m core.cli autopilot ${{ steps.mode.outputs.args }}
       - name: Save state (database, scripts, narration takes, reports, agent logs)
         if: always() && steps.mode.outputs.args != ''
