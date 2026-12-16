@@ -1,0 +1,179 @@
+{
+ "channel": "ch01-space",
+ "date": "2026-12-16",
+ "topic": {
+  "working_title": "Astronauts Don't Float Because There's No Gravity",
+  "pillar": "Space Myths",
+  "format": "F4",
+  "hook": "H3",
+  "angle": "Earth's gravity at the Space Station is still about 90 percent of what you feel on the ground; astronauts float because they are falling around Earth nonstop.",
+  "why_it_works": "A widely held misconception corrected with simple physics and an everyday comparison (a 100-pound person would still weigh 90 pounds at the top of a ladder to the station).",
+  "facts": [
+   {
+    "id": "f1",
+    "claim": "The International Space Station orbits Earth at an altitude between 200 and 250 miles.",
+    "source_url": "https://www.nasa.gov/learning-resources/for-kids-and-students/what-is-microgravity-grades-5-8/",
+    "quote": "The International Space Station orbits Earth at an altitude between 200 and 250 miles."
+   },
+   {
+    "id": "f2",
+    "claim": "At the station's altitude, Earth's gravity is about 90 percent of its strength at the surface.",
+    "source_url": "https://www.nasa.gov/learning-resources/for-kids-and-students/what-is-microgravity-grades-5-8/",
+    "quote": "At that altitude, Earth’s gravity is about 90 percent of what it is on the planet’s surface."
+   },
+   {
+    "id": "f3",
+    "claim": "A person weighing 100 pounds on Earth's surface would weigh 90 pounds at the top of a ladder reaching the station.",
+    "source_url": "https://www.nasa.gov/learning-resources/for-kids-and-students/what-is-microgravity-grades-5-8/",
+    "quote": "if a person who weighed 100 pounds on Earth’s surface could climb a ladder all the way to the space station, that person would weigh 90 pounds at the top of the ladder."
+   },
+   {
+    "id": "f4",
+    "claim": "Astronauts float because the spacecraft, crew and objects are all falling toward but around Earth together.",
+    "source_url": "https://www.nasa.gov/learning-resources/for-kids-and-students/what-is-microgravity-grades-5-8/",
+    "quote": "The spacecraft, its crew and any objects aboard are all falling toward but around Earth."
+   },
+   {
+    "id": "f5",
+    "claim": "The space station moves at 17,500 miles per hour, so it keeps falling toward Earth but never hits it.",
+    "source_url": "https://www.nasa.gov/learning-resources/for-kids-and-students/what-is-microgravity-grades-5-8/",
+    "quote": "It also is moving at a very fast speed – 17,500 miles per hour."
+   },
+   {
+    "id": "f6",
+    "claim": "Calling microgravity 'zero gravity' is misleading.",
+    "source_url": "https://www.nasa.gov/learning-resources/for-kids-and-students/what-is-microgravity-grades-5-8/",
+    "quote": "Microgravity is sometimes called “zero gravity,” but this is misleading."
+   }
+  ]
+ },
+ "draft": {
+  "title": "Astronauts Float, but Gravity Never Left Them",
+  "format": "F4",
+  "hook": "H3",
+  "pillar": "Space Myths",
+  "unique_insight": "Astronauts float not because gravity is gone, but because the whole station is falling around Earth nonstop.",
+  "description": "Why astronauts float even though Earth's gravity at the Space Station is still about 90 percent as strong as on the ground. Short answer: they are falling, all the time.",
+  "tags": [
+   "space station",
+   "gravity",
+   "microgravity",
+   "astronauts",
+   "space myths",
+   "physics",
+   "orbit",
+   "science shorts"
+  ],
+  "fact_ids": [
+   "f2",
+   "f3",
+   "f4",
+   "f5",
+   "f6"
+  ],
+  "scenes": [
+   {
+    "direction": "[hook: Gravity never left ; icon=satellite]",
+    "narration": "Astronauts float, yet gravity never left them."
+   },
+   {
+    "direction": "[icon: ghost | The zero gravity myth]",
+    "narration": "It's called zero gravity. That is a myth, and NASA calls the name misleading."
+   },
+   {
+    "direction": "[number: 90 | percent of surface gravity ; suffix=%]",
+    "narration": "At the Space Station, gravity is still about 90 percent of surface strength."
+   },
+   {
+    "direction": "[compare: On the ground | 100 | Top of the ladder | 90 ; unit=lb]",
+    "narration": "Someone weighing 100 pounds on the ground would weigh 90 pounds at the top of a ladder to the station."
+   },
+   {
+    "direction": "[icon: orbit | Falling around Earth ; also=earth]",
+    "narration": "So why float? The station and its crew are falling around Earth together."
+   },
+   {
+    "direction": "[number: 17,500 | miles per hour]",
+    "narration": "At 17,500 miles per hour, they keep falling but never hit Earth."
+   },
+   {
+    "direction": "[reveal: Not floating. Falling. ; icon=rocket]",
+    "narration": "They are not floating. They are falling, nonstop."
+   }
+  ]
+ },
+ "review": {
+  "verdict": "pass",
+  "scores": {
+   "accuracy": 9,
+   "originality": 7,
+   "hook": 8,
+   "clarity": 8,
+   "brand_fit": 8,
+   "policy": 9,
+   "visuals": 7
+  },
+  "issues": [
+   "All claims are supported by f2-f6; title is true to the video.",
+   "Scene 2 'That is a myth' is slightly stronger than the source, which calls the name 'zero gravity' misleading; acceptable because the idea that gravity is zero up there is contradicted by f2, and the same line correctly quotes NASA as calling the name misleading.",
+   "Scene 2 opens with an unclear 'It's called zero gravity' (what is 'it'?); 'People call it zero gravity' would be clearer when heard once.",
+   "The 'ghost' icon for the zero-gravity myth is an odd visual metaphor.",
+   "Scene 6 says the speed keeps them from hitting Earth but does not say the motion is sideways, so the physics is slightly under-explained."
+  ],
+  "required_changes": []
+ },
+ "facts_checked": [
+  {
+   "id": "f1",
+   "claim": "The International Space Station orbits Earth at an altitude between 200 and 250 miles.",
+   "source_url": "https://www.nasa.gov/learning-resources/for-kids-and-students/what-is-microgravity-grades-5-8/",
+   "quote": "The International Space Station orbits Earth at an altitude between 200 and 250 miles.",
+   "verified": true,
+   "why": "quote found on the page"
+  },
+  {
+   "id": "f2",
+   "claim": "At the station's altitude, Earth's gravity is about 90 percent of its strength at the surface.",
+   "source_url": "https://www.nasa.gov/learning-resources/for-kids-and-students/what-is-microgravity-grades-5-8/",
+   "quote": "At that altitude, Earth’s gravity is about 90 percent of what it is on the planet’s surface.",
+   "verified": true,
+   "why": "quote found on the page"
+  },
+  {
+   "id": "f3",
+   "claim": "A person weighing 100 pounds on Earth's surface would weigh 90 pounds at the top of a ladder reaching the station.",
+   "source_url": "https://www.nasa.gov/learning-resources/for-kids-and-students/what-is-microgravity-grades-5-8/",
+   "quote": "if a person who weighed 100 pounds on Earth’s surface could climb a ladder all the way to the space station, that person would weigh 90 pounds at the top of the ladder.",
+   "verified": true,
+   "why": "quote found on the page"
+  },
+  {
+   "id": "f4",
+   "claim": "Astronauts float because the spacecraft, crew and objects are all falling toward but around Earth together.",
+   "source_url": "https://www.nasa.gov/learning-resources/for-kids-and-students/what-is-microgravity-grades-5-8/",
+   "quote": "The spacecraft, its crew and any objects aboard are all falling toward but around Earth.",
+   "verified": true,
+   "why": "quote found on the page"
+  },
+  {
+   "id": "f5",
+   "claim": "The space station moves at 17,500 miles per hour, so it keeps falling toward Earth but never hits it.",
+   "source_url": "https://www.nasa.gov/learning-resources/for-kids-and-students/what-is-microgravity-grades-5-8/",
+   "quote": "It also is moving at a very fast speed – 17,500 miles per hour.",
+   "verified": true,
+   "why": "quote found on the page"
+  },
+  {
+   "id": "f6",
+   "claim": "Calling microgravity 'zero gravity' is misleading.",
+   "source_url": "https://www.nasa.gov/learning-resources/for-kids-and-students/what-is-microgravity-grades-5-8/",
+   "quote": "Microgravity is sometimes called “zero gravity,” but this is misleading.",
+   "verified": true,
+   "why": "quote found on the page"
+  }
+ ],
+ "result": {
+  "script": "channels/ch01-space/scripts/auto/2026-12-16-2-astronauts-float-but-gravity-never-left-them.md",
+  "problems": []
+ }
+}

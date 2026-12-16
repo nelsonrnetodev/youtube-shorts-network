@@ -1,0 +1,183 @@
+{
+ "channel": "ch01-space",
+ "date": "2026-12-16",
+ "topic": {
+  "working_title": "You Just Landed on Venus. Here's What Happens Next",
+  "pillar": "Hostile Worlds",
+  "format": "F2",
+  "hook": "H2",
+  "angle": "Venus is sometimes called Earth's twin, yet standing on it means lead-melting heat, deep-ocean pressure and a sunrise in the west.",
+  "why_it_works": "Second-person POV with escalating sensations (heat, pressure, acid sky) and a sourced survival verdict from real Soviet Venera landers; calm, not alarmist.",
+  "facts": [
+   {
+    "id": "f1",
+    "claim": "Venus has surface temperatures of about 872 degrees Fahrenheit (467 Celsius), making it the hottest planet.",
+    "source_url": "https://science.nasa.gov/venus/venus-facts/",
+    "quote": "Venus is the hottest planet in our solar system, with surface temperatures about 872 degrees Fahrenheit (467 Celsius)."
+   },
+   {
+    "id": "f2",
+    "claim": "Surface pressure on Venus is like being more than 3,000 feet (930 meters) underwater on Earth.",
+    "source_url": "https://science.nasa.gov/venus/venus-facts/",
+    "quote": "And atmospheric pressure at the surface squeezes with the same force as being more than 3,000 feet underwater on Earth (930 meters)."
+   },
+   {
+    "id": "f3",
+    "claim": "Venus is hotter than Mercury, the innermost planet.",
+    "source_url": "https://science.nasa.gov/venus/venus-facts/",
+    "quote": "Venus is hotter even than the innermost planet, charbroiled Mercury."
+   },
+   {
+    "id": "f4",
+    "claim": "Venus' atmosphere is mostly carbon dioxide with dense clouds of sulfuric acid.",
+    "source_url": "https://science.nasa.gov/venus/venus-facts/",
+    "quote": "The atmosphere is mostly carbon dioxide — the same gas drives the greenhouse effect on both Venus and Earth — with dense clouds composed of sulfuric acid."
+   },
+   {
+    "id": "f5",
+    "claim": "Ten Soviet probes reached the surface of Venus; the longest survived two hours and the shortest 23 minutes.",
+    "source_url": "https://science.nasa.gov/venus/venus-facts/",
+    "quote": "Ten probes made it to the surface, and a few functioned briefly after landing. The longest survivor lasted two hours; the shortest, 23 minutes."
+   },
+   {
+    "id": "f6",
+    "claim": "On Venus the Sun would rise in the west and set in the east because Venus spins backward compared to Earth.",
+    "source_url": "https://science.nasa.gov/venus/venus-facts/",
+    "quote": "the Sun would rise in the west and set in the east, because Venus spins backward compared to Earth."
+   }
+  ]
+ },
+ "draft": {
+  "title": "You Just Landed on Venus. The Survival Record Is Two Hours",
+  "format": "F2",
+  "hook": "H2",
+  "pillar": "Hostile Worlds",
+  "unique_insight": "Standing on Venus stacks hotter-than-Mercury heat, deep-ocean pressure and acid clouds, and the best machine we ever landed there lasted only two hours.",
+  "description": "A calm second-person walk across the surface of Venus: the heat, the crushing air, the acid clouds and a backward sunrise, ending with how long real Soviet landers survived.",
+  "tags": [
+   "Venus",
+   "space",
+   "astronomy",
+   "planets",
+   "Venera",
+   "solar system",
+   "hottest planet",
+   "science shorts"
+  ],
+  "fact_ids": [
+   "f1",
+   "f2",
+   "f3",
+   "f4",
+   "f5",
+   "f6"
+  ],
+  "scenes": [
+   {
+    "direction": "[hook: You just landed on Venus ; icon=rocket]",
+    "narration": "You just landed on Venus. The longest-lived machine to land here before you lasted two hours."
+   },
+   {
+    "direction": "[number: 872 | degrees Fahrenheit ; suffix=°]",
+    "narration": "First, the heat. The ground sits at about 872 degrees Fahrenheit, or 467 Celsius."
+   },
+   {
+    "direction": "[icon: flame | Hotter than Mercury ; also=sun]",
+    "narration": "Venus is the hottest planet in our solar system, hotter even than Mercury, the innermost planet."
+   },
+   {
+    "direction": "[number: 3,000 | feet underwater ; prefix=> ]",
+    "narration": "Next, the squeeze. The air presses on you like being more than 3,000 feet underwater on Earth. That is 930 meters down."
+   },
+   {
+    "direction": "[steps: Carbon dioxide air | Sulfuric acid clouds]",
+    "narration": "The air is mostly carbon dioxide. Overhead hang dense sulfuric acid clouds."
+   },
+   {
+    "direction": "[icon: sun | Rises in the west ; also=compass]",
+    "narration": "Stay long enough, and the Sun rises in the west and sets in the east. Venus spins backward compared to Earth."
+   },
+   {
+    "direction": "[steps: Ten probes landed | Longest: two hours | Shortest: 23 minutes]",
+    "narration": "So, how long would you last? Ten Soviet probes landed here. The longest lasted two hours. The shortest, just 23 minutes."
+   },
+   {
+    "direction": "[reveal: Two hours, at best ; icon=timer]",
+    "narration": "Welcome to Venus. The survival record down here belongs to a machine. Two hours, at best."
+   }
+  ]
+ },
+ "review": {
+  "verdict": "pass",
+  "scores": {
+   "accuracy": 9,
+   "originality": 7,
+   "hook": 8,
+   "clarity": 8,
+   "brand_fit": 8,
+   "policy": 9,
+   "visuals": 8
+  },
+  "issues": [
+   "Every factual sentence maps to f1-f6; no unsupported numbers, no mention of images or footage.",
+   "The two-hour payoff is given away in the hook and repeated in scenes 7 and 8, so the final reveal lands as a recap rather than a reveal.",
+   "Scene 2 states the exact figure (872 F) before any everyday comparison, against the narration direction 'comparisons first, exact figures second'.",
+   "Scene 7 asks 'how long would you last?' but answers with how long probes lasted; it works only because scene 8 makes the machine-vs-you point."
+  ],
+  "required_changes": []
+ },
+ "facts_checked": [
+  {
+   "id": "f1",
+   "claim": "Venus has surface temperatures of about 872 degrees Fahrenheit (467 Celsius), making it the hottest planet.",
+   "source_url": "https://science.nasa.gov/venus/venus-facts/",
+   "quote": "Venus is the hottest planet in our solar system, with surface temperatures about 872 degrees Fahrenheit (467 Celsius).",
+   "verified": true,
+   "why": "quote found on the page"
+  },
+  {
+   "id": "f2",
+   "claim": "Surface pressure on Venus is like being more than 3,000 feet (930 meters) underwater on Earth.",
+   "source_url": "https://science.nasa.gov/venus/venus-facts/",
+   "quote": "And atmospheric pressure at the surface squeezes with the same force as being more than 3,000 feet underwater on Earth (930 meters).",
+   "verified": true,
+   "why": "quote found on the page"
+  },
+  {
+   "id": "f3",
+   "claim": "Venus is hotter than Mercury, the innermost planet.",
+   "source_url": "https://science.nasa.gov/venus/venus-facts/",
+   "quote": "Venus is hotter even than the innermost planet, charbroiled Mercury.",
+   "verified": true,
+   "why": "quote found on the page"
+  },
+  {
+   "id": "f4",
+   "claim": "Venus' atmosphere is mostly carbon dioxide with dense clouds of sulfuric acid.",
+   "source_url": "https://science.nasa.gov/venus/venus-facts/",
+   "quote": "The atmosphere is mostly carbon dioxide — the same gas drives the greenhouse effect on both Venus and Earth — with dense clouds composed of sulfuric acid.",
+   "verified": true,
+   "why": "quote found on the page"
+  },
+  {
+   "id": "f5",
+   "claim": "Ten Soviet probes reached the surface of Venus; the longest survived two hours and the shortest 23 minutes.",
+   "source_url": "https://science.nasa.gov/venus/venus-facts/",
+   "quote": "Ten probes made it to the surface, and a few functioned briefly after landing. The longest survivor lasted two hours; the shortest, 23 minutes.",
+   "verified": true,
+   "why": "quote found on the page"
+  },
+  {
+   "id": "f6",
+   "claim": "On Venus the Sun would rise in the west and set in the east because Venus spins backward compared to Earth.",
+   "source_url": "https://science.nasa.gov/venus/venus-facts/",
+   "quote": "the Sun would rise in the west and set in the east, because Venus spins backward compared to Earth.",
+   "verified": true,
+   "why": "quote found on the page"
+  }
+ ],
+ "result": {
+  "script": "channels/ch01-space/scripts/auto/2026-12-16-1-you-just-landed-on-venus-the-survival-record-is-two-hours.md",
+  "problems": []
+ }
+}

@@ -1,0 +1,158 @@
+{
+ "channel": "ch08-words",
+ "date": "2026-12-16",
+ "topic": {
+  "working_title": "There's a Number Hiding in 'Quarantine'",
+  "pillar": "Everyday Words",
+  "format": "F1",
+  "hook": "H4",
+  "angle": "'Quarantine' literally means 'forty days', a leftover from plague-era ships made to wait offshore.",
+  "why_it_works": "Universally known word with a concrete hidden number; a map journey from Latin to French/Italian to Venice to English fits the Word Journey format.",
+  "facts": [
+   {
+    "id": "f1",
+    "claim": "Quarantine comes from Italian quarantena, 'period of forty days', probably from early French quarantaine.",
+    "source_url": "https://www.merriam-webster.com/dictionary/quarantine",
+    "quote": "from Italian quarantena \"quarantine, period of forty days,\" probably from early French quarantaine \"period of forty days,\""
+   },
+   {
+    "id": "f3",
+    "claim": "Ships suspected of carrying disease usually had to wait about forty days before docking.",
+    "source_url": "https://www.merriam-webster.com/dictionary/quarantine",
+    "quote": "Usually about forty days had to pass before it was allowed to dock."
+   },
+   {
+    "id": "f4",
+    "claim": "In 1377 Ragusa (modern Dubrovnik) made newcomers wait 30 days, a 'trentine', first.",
+    "source_url": "https://en.wikipedia.org/wiki/Quarantine",
+    "quote": "A document from 1377 states that before entering the city-state of Ragusa in Dalmatia (modern Dubrovnik in Croatia), newcomers had to spend 30 days (a trentine) in a restricted place"
+   },
+   {
+    "id": "f5",
+    "claim": "In 1448 the Venetian Senate extended the wait to 40 days, giving rise to the term.",
+    "source_url": "https://en.wikipedia.org/wiki/Quarantine",
+    "quote": "In 1448 the Venetian Senate prolonged the waiting period to 40 days, thus giving birth to the term \"quarantine\"."
+   },
+   {
+    "id": "f6",
+    "claim": "English took the Italian word in the 17th century.",
+    "source_url": "https://www.merriam-webster.com/dictionary/quarantine",
+    "quote": "It was the Italian word that was taken into English as quarantine in the 17th century."
+   }
+  ]
+ },
+ "draft": {
+  "title": "The Number Hiding Inside the Word 'Quarantine'",
+  "format": "F1",
+  "hook": "H4",
+  "pillar": "Everyday Words",
+  "unique_insight": "The word quarantine is really a number, forty, left behind by ships kept waiting before they could dock.",
+  "description": "The everyday word 'quarantine' hides a number inside it. Follow its journey from a 30-day wait in Ragusa to Venice's 40 days and into English.",
+  "tags": [
+   "quarantine",
+   "etymology",
+   "word origins",
+   "word history",
+   "Venice",
+   "English words",
+   "language"
+  ],
+  "fact_ids": [
+   "f1",
+   "f3",
+   "f4",
+   "f5",
+   "f6"
+  ],
+  "scenes": [
+   {
+    "direction": "[hook: A number in disguise ; icon=search]",
+    "narration": "There's a number hiding in the word 'quarantine'. A number in disguise, and you say it every time."
+   },
+   {
+    "direction": "[icon: ship | Wait before docking ; also=anchor,hourglass]",
+    "narration": "Imagine a ship suspected of carrying disease. It had to wait before docking. But for how long?"
+   },
+   {
+    "direction": "[date: 1377 | Ragusa: 30 days first]",
+    "narration": "In 1377, the city of Ragusa, today's Dubrovnik, made newcomers wait 30 days first. They called it a 'trentine'."
+   },
+   {
+    "direction": "[date: 1448 | Venice: 40 days]",
+    "narration": "Then, in 1448, the Venetian Senate stretched the wait. Venice: 40 days. And that number gave the word its name."
+   },
+   {
+    "direction": "[steps: Quarantaine | Quarantena | Quarantine]",
+    "narration": "Early French probably had 'quarantaine'. Italian made it 'quarantena'. Then, in the 17th century, English took the Italian word: 'quarantine'."
+   },
+   {
+    "direction": "[reveal: Forty days ; icon=calendar]",
+    "narration": "Italian 'quarantena' meant a period of forty days. So every time you say 'quarantine', you are really saying: forty days."
+   }
+  ]
+ },
+ "review": {
+  "verdict": "pass",
+  "scores": {
+   "accuracy": 9,
+   "originality": 8,
+   "hook": 8,
+   "clarity": 8,
+   "brand_fit": 9,
+   "policy": 10,
+   "visuals": 9
+  },
+  "issues": [
+   "Minor narrative tension: scene 4 says Venice's 40 days 'gave the word its name' (f5), then scene 5 says early French 'probably' had quarantaine first (f1). Both are sourced and hedged, but a listener may wonder which came first.",
+   "Scene 1 second sentence ('and you say it every time') is slightly vague filler; acceptable.",
+   "'made newcomers wait 30 days first' - the trailing 'first' reads a little awkwardly when heard."
+  ],
+  "required_changes": []
+ },
+ "facts_checked": [
+  {
+   "id": "f1",
+   "claim": "Quarantine comes from Italian quarantena, 'period of forty days', probably from early French quarantaine.",
+   "source_url": "https://www.merriam-webster.com/dictionary/quarantine",
+   "quote": "from Italian quarantena \"quarantine, period of forty days,\" probably from early French quarantaine \"period of forty days,\"",
+   "verified": true,
+   "why": "quote found on the page"
+  },
+  {
+   "id": "f3",
+   "claim": "Ships suspected of carrying disease usually had to wait about forty days before docking.",
+   "source_url": "https://www.merriam-webster.com/dictionary/quarantine",
+   "quote": "Usually about forty days had to pass before it was allowed to dock.",
+   "verified": true,
+   "why": "quote found on the page"
+  },
+  {
+   "id": "f4",
+   "claim": "In 1377 Ragusa (modern Dubrovnik) made newcomers wait 30 days, a 'trentine', first.",
+   "source_url": "https://en.wikipedia.org/wiki/Quarantine",
+   "quote": "A document from 1377 states that before entering the city-state of Ragusa in Dalmatia (modern Dubrovnik in Croatia), newcomers had to spend 30 days (a trentine) in a restricted place",
+   "verified": true,
+   "why": "quote found on the page"
+  },
+  {
+   "id": "f5",
+   "claim": "In 1448 the Venetian Senate extended the wait to 40 days, giving rise to the term.",
+   "source_url": "https://en.wikipedia.org/wiki/Quarantine",
+   "quote": "In 1448 the Venetian Senate prolonged the waiting period to 40 days, thus giving birth to the term \"quarantine\".",
+   "verified": true,
+   "why": "quote found on the page"
+  },
+  {
+   "id": "f6",
+   "claim": "English took the Italian word in the 17th century.",
+   "source_url": "https://www.merriam-webster.com/dictionary/quarantine",
+   "quote": "It was the Italian word that was taken into English as quarantine in the 17th century.",
+   "verified": true,
+   "why": "quote found on the page"
+  }
+ ],
+ "result": {
+  "script": "channels/ch08-words/scripts/auto/2026-12-16-1-the-number-hiding-inside-the-word-quarantine.md",
+  "problems": []
+ }
+}

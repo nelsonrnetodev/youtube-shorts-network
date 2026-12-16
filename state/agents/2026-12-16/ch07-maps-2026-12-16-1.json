@@ -1,0 +1,181 @@
+{
+ "channel": "ch07-maps",
+ "date": "2026-12-16",
+ "topic": {
+  "working_title": "The Town Where Belgium Is Inside the Netherlands",
+  "pillar": "Weird Borders",
+  "format": "F2",
+  "hook": "H1",
+  "angle": "Baarle-Hertog is a Belgian municipality made of 22 Belgian exclaves inside the Netherlands, with Dutch counter-enclaves inside those, so the border cuts through cafes and everyday life.",
+  "why_it_works": "Classic 'map that looks wrong' border shock for a Dutch/Belgian/European audience; the zoom from country to street-level patchwork is highly visual, has a medieval-treaty backstory and a fun daily-life payoff (restaurant tables, WWI refuge).",
+  "facts": [
+   {
+    "id": "f1",
+    "claim": "Baarle-Hertog includes 22 Belgian exclaves located entirely within the Netherlands.",
+    "source_url": "https://en.wikipedia.org/wiki/Baarle-Hertog",
+    "quote": "In addition to this, there are 22 Belgian exclaves fully within the Netherlands."
+   },
+   {
+    "id": "f2",
+    "claim": "Inside those Belgian exclaves there are seven Dutch counter-enclaves belonging to the Netherlands.",
+    "source_url": "https://en.wikipedia.org/wiki/Baarle-Hertog",
+    "quote": "There are also seven Dutch enclaves within the Belgian exclaves (i.e., counter-exclaves) that are part of the territory of the Netherlands."
+   },
+   {
+    "id": "f3",
+    "claim": "In total the municipality of Baarle-Hertog consists of 26 separate parcels of land.",
+    "source_url": "https://en.wikipedia.org/wiki/Baarle-Hertog",
+    "quote": "In total, the municipality of Baarle-Hertog consists of 26 separate parcels of land."
+   },
+   {
+    "id": "f4",
+    "claim": "The complex border comes from medieval treaties, land swaps and sales between the Lords of Breda and the Dukes of Brabant.",
+    "source_url": "https://en.wikipedia.org/wiki/Baarle-Hertog",
+    "quote": "The border's complexity results from a number of medieval treaties, agreements, land-swaps and sales between the Lords of Breda"
+   },
+   {
+    "id": "f5",
+    "claim": "The arrangement was ratified in the Treaty of Maastricht in 1843.",
+    "source_url": "https://en.wikipedia.org/wiki/Baarle-Hertog",
+    "quote": "These distributions were ratified and clarified as a part of the border settlements agreed under the Treaty of Maastricht in 1843."
+   },
+   {
+    "id": "f6",
+    "claim": "When Dutch restaurants had to close earlier, customers in border restaurants simply moved to a table on the Belgian side.",
+    "source_url": "https://en.wikipedia.org/wiki/Baarle-Hertog",
+    "quote": "For some restaurants directly on the border, this simply meant that customers had to move to a table on the Belgian side."
+   }
+  ]
+ },
+ "draft": {
+  "title": "The Town Where Belgium Hides Inside the Netherlands",
+  "format": "F2",
+  "hook": "H1",
+  "pillar": "Weird Borders",
+  "unique_insight": "Baarle-Hertog is a Belgian town split into 26 parcels, with Dutch land nested inside Belgian land inside the Netherlands.",
+  "description": "Why one Belgian town is scattered in pieces across the Netherlands, with Dutch islands nested inside it, and what that meant for diners at some border restaurants.",
+  "tags": [
+   "Baarle-Hertog",
+   "enclaves",
+   "exclaves",
+   "weird borders",
+   "Belgium",
+   "Netherlands",
+   "geography",
+   "maps"
+  ],
+  "fact_ids": [
+   "f1",
+   "f2",
+   "f3",
+   "f4",
+   "f5",
+   "f6"
+  ],
+  "scenes": [
+   {
+    "direction": "[hook: Border Through Restaurants ; icon=utensils]",
+    "narration": "In this town, the border runs right through some restaurants. It's Baarle-Hertog, and it's Belgian."
+   },
+   {
+    "direction": "[number: 22 | Belgian exclaves in the Netherlands]",
+    "narration": "But it's not in one piece. There are 22 Belgian exclaves in the Netherlands, fully surrounded by Dutch land."
+   },
+   {
+    "direction": "[number: 7 | Dutch counter-enclaves]",
+    "narration": "It gets weirder. Inside those sit 7 Dutch counter-enclaves. The Netherlands, inside Belgium, inside the Netherlands."
+   },
+   {
+    "direction": "[steps: Medieval treaties | Land swaps | Sales]",
+    "narration": "Why? Medieval treaties, land swaps and sales between the Lords of Breda and the Dukes of Brabant."
+   },
+   {
+    "direction": "[date: 1843 | Treaty of Maastricht]",
+    "narration": "In 1843, the Treaty of Maastricht made it official."
+   },
+   {
+    "direction": "[icon: utensils | Move to the Belgian side ; also=clock,flag]",
+    "narration": "Daily life gets funny. When Dutch restaurants had to close early, diners at some border restaurants simply moved to a table on the Belgian side."
+   },
+   {
+    "direction": "[reveal: 26 Pieces, One Town ; icon=map-pin]",
+    "narration": "Altogether, the municipality of Baarle-Hertog is made of 26 separate parcels of land. 26 pieces, one town. What's your country's weirdest border?"
+   }
+  ]
+ },
+ "review": {
+  "verdict": "pass",
+  "scores": {
+   "accuracy": 9,
+   "originality": 8,
+   "hook": 9,
+   "clarity": 8,
+   "brand_fit": 9,
+   "policy": 10,
+   "visuals": 8
+  },
+  "issues": [
+   "Every factual sentence maps to f1-f6; restaurant anecdote correctly avoids giving a reason for the earlier Dutch closing times.",
+   "Minor: narration calls Baarle-Hertog a 'town' while f3 says 'municipality'; acceptable in the hook, and the reveal correctly says 'municipality'.",
+   "Minor: 22 exclaves vs 26 parcels may make a few viewers ask how the numbers relate; not wrong, since f3 counts all parcels.",
+   "Minor: 'Daily life gets funny.' is a filler phrase.",
+   "Minor: no scene direction shows the data source on screen, which the channel differentiator calls for (source can go in the reveal scene or description)."
+  ],
+  "required_changes": []
+ },
+ "revisions": 1,
+ "facts_checked": [
+  {
+   "id": "f1",
+   "claim": "Baarle-Hertog includes 22 Belgian exclaves located entirely within the Netherlands.",
+   "source_url": "https://en.wikipedia.org/wiki/Baarle-Hertog",
+   "quote": "In addition to this, there are 22 Belgian exclaves fully within the Netherlands.",
+   "verified": true,
+   "why": "quote found on the page"
+  },
+  {
+   "id": "f2",
+   "claim": "Inside those Belgian exclaves there are seven Dutch counter-enclaves belonging to the Netherlands.",
+   "source_url": "https://en.wikipedia.org/wiki/Baarle-Hertog",
+   "quote": "There are also seven Dutch enclaves within the Belgian exclaves (i.e., counter-exclaves) that are part of the territory of the Netherlands.",
+   "verified": true,
+   "why": "quote found on the page"
+  },
+  {
+   "id": "f3",
+   "claim": "In total the municipality of Baarle-Hertog consists of 26 separate parcels of land.",
+   "source_url": "https://en.wikipedia.org/wiki/Baarle-Hertog",
+   "quote": "In total, the municipality of Baarle-Hertog consists of 26 separate parcels of land.",
+   "verified": true,
+   "why": "quote found on the page"
+  },
+  {
+   "id": "f4",
+   "claim": "The complex border comes from medieval treaties, land swaps and sales between the Lords of Breda and the Dukes of Brabant.",
+   "source_url": "https://en.wikipedia.org/wiki/Baarle-Hertog",
+   "quote": "The border's complexity results from a number of medieval treaties, agreements, land-swaps and sales between the Lords of Breda",
+   "verified": true,
+   "why": "quote found on the page"
+  },
+  {
+   "id": "f5",
+   "claim": "The arrangement was ratified in the Treaty of Maastricht in 1843.",
+   "source_url": "https://en.wikipedia.org/wiki/Baarle-Hertog",
+   "quote": "These distributions were ratified and clarified as a part of the border settlements agreed under the Treaty of Maastricht in 1843.",
+   "verified": true,
+   "why": "quote found on the page"
+  },
+  {
+   "id": "f6",
+   "claim": "When Dutch restaurants had to close earlier, customers in border restaurants simply moved to a table on the Belgian side.",
+   "source_url": "https://en.wikipedia.org/wiki/Baarle-Hertog",
+   "quote": "For some restaurants directly on the border, this simply meant that customers had to move to a table on the Belgian side.",
+   "verified": true,
+   "why": "quote found on the page"
+  }
+ ],
+ "result": {
+  "script": "channels/ch07-maps/scripts/auto/2026-12-16-1-the-town-where-belgium-hides-inside-the-netherlands.md",
+  "problems": []
+ }
+}

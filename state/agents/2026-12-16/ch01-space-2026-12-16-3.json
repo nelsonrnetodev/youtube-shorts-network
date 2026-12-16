@@ -1,0 +1,164 @@
+{
+ "channel": "ch01-space",
+ "date": "2026-12-16",
+ "topic": {
+  "working_title": "1.3 Million Earths Fit Inside the Sun",
+  "pillar": "Scale Shock",
+  "format": "F1",
+  "hook": "H1",
+  "angle": "If Earth were a single pea, the Sun's volume would swallow about 1.3 million of them, yet the Sun is only an average-sized star.",
+  "why_it_works": "A pure Scale Shock jump the audience can repeat to friends: one familiar object, one huge reveal, then a re-hook that even the Sun is ordinary next to stars 100 times larger.",
+  "facts": [
+   {
+    "id": "f1",
+    "claim": "It would take about 1.3 million Earths to fill the Sun's volume, and more than 330,000 Earths to match its mass.",
+    "source_url": "https://science.nasa.gov/sun/facts/",
+    "quote": "it would take more than 330,000 Earths to match the mass of the Sun, and it would take 1.3 million Earths to fill the Sun's volume."
+   },
+   {
+    "id": "f2",
+    "claim": "The Sun is about 100 times wider than Earth and about 10 times wider than Jupiter.",
+    "source_url": "https://science.nasa.gov/sun/facts/",
+    "quote": "The Sun is about 100 times wider than Earth and about 10 times wider than Jupiter, the biggest planet."
+   },
+   {
+    "id": "f3",
+    "claim": "The Sun's radius is about 435,000 miles (700,000 kilometers).",
+    "source_url": "https://science.nasa.gov/sun/facts/",
+    "quote": "Our Sun is a medium-sized star with a radius of about 435,000 miles (700,000 kilometers)."
+   },
+   {
+    "id": "f4",
+    "claim": "Stars up to 100 times larger than the Sun have been found.",
+    "source_url": "https://science.nasa.gov/sun/facts/",
+    "quote": "it’s only an average star in terms of its size. Stars up to 100 times larger have been found."
+   },
+   {
+    "id": "f5",
+    "claim": "The Sun is about 93 million miles (150 million kilometers) from Earth.",
+    "source_url": "https://science.nasa.gov/sun/facts/",
+    "quote": "It’s about 93 million miles (150 million kilometers) from Earth and it’s our solar system’s only star."
+   }
+  ]
+ },
+ "draft": {
+  "title": "If Earth Were a Pea, How Big Would the Sun Be?",
+  "format": "F1",
+  "hook": "H1",
+  "pillar": "Scale Shock",
+  "unique_insight": "Shrink Earth to one pea and the Sun becomes a ball about 100 peas across, yet it is only an average-sized star.",
+  "description": "Earth shrunk to a single pea, then the Sun measured in peas by volume and by width, before meeting stars far bigger than our own.",
+  "tags": [
+   "Sun",
+   "Earth",
+   "scale",
+   "space",
+   "astronomy",
+   "stars",
+   "solar system",
+   "science shorts"
+  ],
+  "fact_ids": [
+   "f1",
+   "f2",
+   "f4"
+  ],
+  "scenes": [
+   {
+    "direction": "[hook: If Earth were a pea ; icon=earth]",
+    "narration": "If Earth were a pea in your palm, how big would the Sun be?"
+   },
+   {
+    "direction": "[number: 1.3 | million Earths to fill the Sun]",
+    "narration": "To fill the Sun, you would need about 1.3 million Earths. That is 1.3 million peas, packed into one giant ball."
+   },
+   {
+    "direction": "[icon: ruler | 100 peas across ; also=sun,earth]",
+    "narration": "So how wide is that ball? About 100 peas across. Edge to edge, the Sun is about 100 times wider than Earth."
+   },
+   {
+    "direction": "[icon: orbit | 10 times wider than Jupiter ; also=sun]",
+    "narration": "It is also about 10 times wider than Jupiter, the biggest planet."
+   },
+   {
+    "direction": "[icon: star | Average size]",
+    "narration": "Now the twist. Among stars, the Sun is only average in size."
+   },
+   {
+    "direction": "[number: 100 | times larger than the Sun ; suffix=×]",
+    "narration": "Stars up to 100 times larger than the Sun have been found."
+   },
+   {
+    "direction": "[reveal: Just one pea ; icon=sparkles]",
+    "narration": "So hold that pea once more. Your whole world, beside a star that is merely ordinary."
+   }
+  ]
+ },
+ "review": {
+  "verdict": "pass",
+  "scores": {
+   "accuracy": 9,
+   "originality": 7,
+   "hook": 8,
+   "clarity": 8,
+   "brand_fit": 8,
+   "policy": 10,
+   "visuals": 8
+  },
+  "issues": [
+   "Every factual line maps to f1, f2 or f4; 1.3 million by volume and 100x by width are consistent with each other and both are attributed correctly.",
+   "The final reveal (stars up to 100 times larger) drops the pea device just when it should pay off; the climax is stated rather than felt.",
+   "'100 times larger' is ambiguous (width or volume); it follows the width scene so it reads as width, which matches the NASA wording but is not explicit.",
+   "The Jupiter scene leaves the pea comparison for a second reference object and slightly dilutes the single idea.",
+   "The 'Now the twist' re-hook is softer than the channel's 'but that's nothing' pattern."
+  ],
+  "required_changes": []
+ },
+ "revisions": 1,
+ "facts_checked": [
+  {
+   "id": "f1",
+   "claim": "It would take about 1.3 million Earths to fill the Sun's volume, and more than 330,000 Earths to match its mass.",
+   "source_url": "https://science.nasa.gov/sun/facts/",
+   "quote": "it would take more than 330,000 Earths to match the mass of the Sun, and it would take 1.3 million Earths to fill the Sun's volume.",
+   "verified": true,
+   "why": "quote found on the page"
+  },
+  {
+   "id": "f2",
+   "claim": "The Sun is about 100 times wider than Earth and about 10 times wider than Jupiter.",
+   "source_url": "https://science.nasa.gov/sun/facts/",
+   "quote": "The Sun is about 100 times wider than Earth and about 10 times wider than Jupiter, the biggest planet.",
+   "verified": true,
+   "why": "quote found on the page"
+  },
+  {
+   "id": "f3",
+   "claim": "The Sun's radius is about 435,000 miles (700,000 kilometers).",
+   "source_url": "https://science.nasa.gov/sun/facts/",
+   "quote": "Our Sun is a medium-sized star with a radius of about 435,000 miles (700,000 kilometers).",
+   "verified": true,
+   "why": "quote found on the page"
+  },
+  {
+   "id": "f4",
+   "claim": "Stars up to 100 times larger than the Sun have been found.",
+   "source_url": "https://science.nasa.gov/sun/facts/",
+   "quote": "it’s only an average star in terms of its size. Stars up to 100 times larger have been found.",
+   "verified": true,
+   "why": "quote found on the page"
+  },
+  {
+   "id": "f5",
+   "claim": "The Sun is about 93 million miles (150 million kilometers) from Earth.",
+   "source_url": "https://science.nasa.gov/sun/facts/",
+   "quote": "It’s about 93 million miles (150 million kilometers) from Earth and it’s our solar system’s only star.",
+   "verified": true,
+   "why": "quote found on the page"
+  }
+ ],
+ "result": {
+  "script": "channels/ch01-space/scripts/auto/2026-12-16-3-if-earth-were-a-pea-how-big-would-the-sun-be.md",
+  "problems": []
+ }
+}

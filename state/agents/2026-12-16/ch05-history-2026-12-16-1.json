@@ -1,0 +1,151 @@
+{
+ "channel": "ch05-history",
+ "date": "2026-12-16",
+ "topic": {
+  "working_title": "The Spacecraft Lost to Pounds vs. Newtons",
+  "pillar": "Tiny Mistakes",
+  "format": "F1",
+  "hook": "H1",
+  "angle": "A NASA Mars orbiter flew nine months across space and was destroyed because one piece of software spoke in pounds while another expected metric.",
+  "why_it_works": "A relatable, almost comic cause (a units mix-up) with a huge, concrete cost; the 'turning point' seal lands on a single unit label, and the 'what if someone had checked' beat invites comments.",
+  "facts": [
+   {
+    "id": "f1",
+    "claim": "The Mars Climate Orbiter failed because of a navigation error caused by not translating English units to metric.",
+    "source_url": "https://science.nasa.gov/mission/mars-climate-orbiter/",
+    "quote": "the Mars Climate Orbiter was unsuccessful due to a navigation error caused by a failure to translate English units to metric."
+   },
+   {
+    "id": "f2",
+    "claim": "Ground software used English units while the onboard software worked in metric, sending the spacecraft too close to Mars.",
+    "source_url": "https://science.nasa.gov/mission/mars-climate-orbiter/",
+    "quote": "Ground software used English units, while onboard software worked in metric. The discrepancy caused errors in trajectory calculations which sent the spacecraft too close to Mars."
+   },
+   {
+    "id": "f3",
+    "claim": "Last contact was on Sept. 23, 1999, nine months after launch; the spacecraft burned up in Mars' atmosphere.",
+    "source_url": "https://science.nasa.gov/mission/mars-climate-orbiter/",
+    "quote": "Last contact with the spacecraft was on Sept. 23, 1999, nine months after launch, and an investigation found that the spacecraft burned up in Mars' atmosphere."
+   },
+   {
+    "id": "f5",
+    "claim": "The spacecraft's trajectory would have taken it within 57 km (35 mi) of the Martian surface.",
+    "source_url": "https://en.wikipedia.org/wiki/Mars_Climate_Orbiter",
+    "quote": "post-failure calculations showed that the spacecraft's trajectory would have taken it within 57 km (35 mi) of the surface."
+   }
+  ]
+ },
+ "draft": {
+  "title": "The Mars Orbiter That Was Lost to a Unit Mix-up",
+  "format": "F1",
+  "hook": "H1",
+  "pillar": "Tiny Mistakes",
+  "unique_insight": "The Mars Climate Orbiter was not lost to a broken part but to two programs that never agreed on English or metric units.",
+  "description": "On September 23, 1999, the Mars Climate Orbiter made its last contact, nine months after launch. One piece of software used English units, another used metric, and that small mismatch sent the spacecraft too close to Mars.",
+  "tags": [
+   "history",
+   "nasa",
+   "mars climate orbiter",
+   "space history",
+   "metric",
+   "engineering mistakes",
+   "turning point"
+  ],
+  "fact_ids": [
+   "f1",
+   "f2",
+   "f3",
+   "f5"
+  ],
+  "scenes": [
+   {
+    "direction": "[hook: Last Contact ; icon=satellite]",
+    "narration": "September 23, 1999. 9 months after launch, the Mars Climate Orbiter makes its last contact. Then, silence."
+   },
+   {
+    "direction": "[icon: rocket | 9 months to Mars ; also=orbit]",
+    "narration": "Rewind. For 9 months, the spacecraft is guided toward Mars. Its whole path depends on trajectory calculations done by software."
+   },
+   {
+    "direction": "[steps: Ground: English units | Onboard: metric]",
+    "narration": "But two programs disagree. On the ground, the software uses English units. Onboard, the software works in metric."
+   },
+   {
+    "direction": "[icon: ruler | Units never translated ; also=cog]",
+    "narration": "And nobody translates one into the other. Units never translated. That small failure is the turning point."
+   },
+   {
+    "direction": "[number: 57 | too close to Mars ; suffix= km]",
+    "narration": "The trajectory math goes wrong, and the orbiter drifts too close to Mars. Later calculations show its path would take it within 57 kilometers, or 35 miles, of the surface."
+   },
+   {
+    "direction": "[icon: flame | Burned up in the atmosphere]",
+    "narration": "An investigation finds it burned up in the atmosphere of Mars."
+   },
+   {
+    "direction": "[icon: search | What if someone checked? ; also=lightbulb]",
+    "narration": "What if someone checked which units each program used? Would it have made it? Tell me below."
+   },
+   {
+    "direction": "[reveal: Lost to a Unit Mix-up ; icon=ruler]",
+    "narration": "A whole spacecraft, 9 months of flight, lost to a unit mix-up. Small detail. Giant consequence."
+   }
+  ]
+ },
+ "review": {
+  "verdict": "pass",
+  "scores": {
+   "accuracy": 9,
+   "originality": 8,
+   "hook": 8,
+   "clarity": 9,
+   "brand_fit": 8,
+   "policy": 10,
+   "visuals": 9
+  },
+  "issues": [
+   "'the orbiter drifts too close to Mars' is slightly looser than f2, which says the calculation errors sent it too close; 'is sent too close' would be more exact. Minor.",
+   "'Its whole path depends on trajectory calculations done by software' is a mild generalisation of f2 (trajectory calculations); acceptable.",
+   "'9 months' is said three times and 'Units never translated' echoes the line before it; slightly repetitive but not a blocker."
+  ],
+  "required_changes": []
+ },
+ "facts_checked": [
+  {
+   "id": "f1",
+   "claim": "The Mars Climate Orbiter failed because of a navigation error caused by not translating English units to metric.",
+   "source_url": "https://science.nasa.gov/mission/mars-climate-orbiter/",
+   "quote": "the Mars Climate Orbiter was unsuccessful due to a navigation error caused by a failure to translate English units to metric.",
+   "verified": true,
+   "why": "quote found on the page"
+  },
+  {
+   "id": "f2",
+   "claim": "Ground software used English units while the onboard software worked in metric, sending the spacecraft too close to Mars.",
+   "source_url": "https://science.nasa.gov/mission/mars-climate-orbiter/",
+   "quote": "Ground software used English units, while onboard software worked in metric. The discrepancy caused errors in trajectory calculations which sent the spacecraft too close to Mars.",
+   "verified": true,
+   "why": "quote found on the page"
+  },
+  {
+   "id": "f3",
+   "claim": "Last contact was on Sept. 23, 1999, nine months after launch; the spacecraft burned up in Mars' atmosphere.",
+   "source_url": "https://science.nasa.gov/mission/mars-climate-orbiter/",
+   "quote": "Last contact with the spacecraft was on Sept. 23, 1999, nine months after launch, and an investigation found that the spacecraft burned up in Mars' atmosphere.",
+   "verified": true,
+   "why": "quote found on the page"
+  },
+  {
+   "id": "f5",
+   "claim": "The spacecraft's trajectory would have taken it within 57 km (35 mi) of the Martian surface.",
+   "source_url": "https://en.wikipedia.org/wiki/Mars_Climate_Orbiter",
+   "quote": "post-failure calculations showed that the spacecraft's trajectory would have taken it within 57 km (35 mi) of the surface.",
+   "verified": true,
+   "why": "quote found on the page"
+  }
+ ],
+ "result": {
+  "script": "channels/ch05-history/scripts/auto/2026-12-16-1-the-mars-orbiter-that-was-lost-to-a-unit-mix-up.md",
+  "problems": []
+ }
+}

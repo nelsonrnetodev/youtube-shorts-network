@@ -1,0 +1,87 @@
+{
+ "channel": "ch09-horror",
+ "date": "2026-12-16",
+ "topic": {
+  "working_title": "Rules for the Lost-and-Found Desk at Greyhollow Station",
+  "pillar": "Rules Horror",
+  "format": "F3",
+  "hook": "H1",
+  "premise": "A new night clerk at a small regional train station finds a laminated card of rules taped inside the lost-and-found counter. The rules start strange: never open a bag that is tagged with your own name, and hand over a dry umbrella only to someone who walks in out of the rain. Rule four is impossible: do not log any item turned in after 3:12 a.m., even though the desk closes at midnight.",
+  "wrong_detail": "The shelf tag at the end of the bottom row has the clerk's name on it, in the clerk's own handwriting, but the shelf is empty.",
+  "twist": "The last rule is crossed out: 'If someone comes to the counter to claim you, go with them.' At 3:12 a.m. a stranger slides a claim ticket across the desk, and the number on it matches the empty shelf. The clerk was never hired. The clerk was turned in.",
+  "why_it_works": "It uses the rules-list format the audience loves but in a fresh, cozy-mundane setting (a lost-and-found desk, not a motel or gas station). The crossed-out rule turns the whole list around: every rule was written for the clerk as an item, not a worker. It ties in the channel's 3:12 a.m. detail and invites a rewatch to reread rule one, and it stays clear of our recent 'Lobby Phone' title (no phones, no calls)."
+ },
+ "draft": {
+  "title": "Rules for the Lost-and-Found Desk After Midnight",
+  "format": "F3",
+  "hook": "H1",
+  "pillar": "Rules Horror",
+  "unique_insight": "Every rule on the lost-and-found card was written for the clerk as a lost item, not as a worker.",
+  "description": "A new night clerk at a small train station finds a card of rules inside the lost-and-found counter, and the last rule has been crossed out. All stories are original fiction.",
+  "tags": [
+   "horror",
+   "rules horror",
+   "scary story",
+   "original fiction",
+   "night shift",
+   "lost and found",
+   "3:12 am",
+   "after three twelve"
+  ],
+  "fact_ids": [],
+  "scenes": [
+   {
+    "direction": "[hook: Never open a bag ; icon=package]",
+    "narration": "Rule one of the lost-and-found desk: never open a bag tagged with your own name."
+   },
+   {
+    "direction": "[icon: train-front | Greyhollow Station ; also=scroll,key]",
+    "narration": "I found the card my first night at Greyhollow Station. The desk closes at midnight. I don't remember anyone telling me to stay."
+   },
+   {
+    "direction": "[icon: scroll | Return it to the shelf ; also=lock,key]",
+    "narration": "Rule two. If an item knows where it was lost, return it to the shelf, not the owner. Rule three. Never read a claim ticket aloud."
+   },
+   {
+    "direction": "[icon: clock | Rule four: after 3:12]",
+    "narration": "Rule four. Do not log any item turned in after 3:12 a.m."
+   },
+   {
+    "direction": "[icon: warehouse | Bag with my name ; also=package]",
+    "narration": "On the bottom shelf sits a bag. Its tag has my name on it, in my handwriting. I leave it shut."
+   },
+   {
+    "direction": "[quote: If someone comes to the counter to claim you, go with them. | Rule five, crossed out]",
+    "narration": "Rule five is crossed out. If someone comes to the counter to claim you, go with them."
+   },
+   {
+    "direction": "[reveal: I was turned in ; icon=package]",
+    "narration": "At 3:12 a.m., a stranger slides a claim ticket across the desk. The number matches my bag's tag. I was never hired. I was turned in. This is fiction."
+   }
+  ]
+ },
+ "review": {
+  "verdict": "pass",
+  "scores": {
+   "accuracy": 10,
+   "originality": 8,
+   "hook": 8,
+   "clarity": 8,
+   "brand_fit": 9,
+   "policy": 10,
+   "visuals": 8
+  },
+  "issues": [
+   "Rule four (do not log items after 3:12 a.m.) is strange rather than impossible as F3 asks, and it never pays off in the ending.",
+   "Scene 5 on-screen text 'Bag with my name' is not spoken word for word (narration: 'Its tag has my name on it'); the warehouse icon is a weak fit for a bottom shelf.",
+   "The description says 'train station', but the narration only says 'Greyhollow Station'. Only the train icon supports it.",
+   "The spoken 'This is fiction.' right after the twist softens the final beat. The description already carries the fiction label."
+  ],
+  "required_changes": []
+ },
+ "revisions": 1,
+ "result": {
+  "script": "channels/ch09-horror/scripts/auto/2026-12-16-1-rules-for-the-lost-and-found-desk-after-midnight.md",
+  "problems": []
+ }
+}
