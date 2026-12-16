@@ -38,6 +38,27 @@ class Check:
     detail: str = ""
 
 
+def media_seconds(path) -> float | None:
+    """Real duration of a rendered file (ffprobe); None when ffprobe is unavailable."""
+    import subprocess
+    try:
+        out = subprocess.run(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", str(path)],
+                             capture_output=True, text=True, timeout=60)
+        return float(out.stdout.strip())
+    except (OSError, ValueError, subprocess.SubprocessError):
+        return None
+
+
+def narration_record(render_path: str) -> dict | None:
+    """The sidecar produce writes next to a narrated render: renders/<ch>/<slug>.narration.json."""
+    import json
+    p = (ROOT / render_path).with_suffix(".narration.json")
+    try:
+        return json.loads(p.read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        return None
+
+
 def qa_settings() -> dict:
     net = yaml.safe_load(NETWORK.read_text(encoding="utf-8"))
     return {"similarity_threshold": 0.25, "similarity_window": 30, **(net.get("qa") or {})}
@@ -87,7 +108,11 @@ def check_script(s: Script, cfg: dict, *, recent_scripts: list[str] | None = Non
     needs_sources = not fiction_channel
     out.append(Check("8", "Factual sources listed", (not needs_sources) or bool(srcs),
                      detail=f"{len(srcs)} source URLs" if needs_sources else "fiction channel: not required"))
-    dur = s.duration(wpm_for(cfg))
+    dur, dur_src = s.duration(wpm_for(cfg)), "estimate"
+    if render_path and (ROOT / render_path).exists():
+        real = media_seconds(ROOT / render_path)
+        if real:
+            dur, dur_src = real, "render"
     music = [a for a in listed if a in assets and assets[a]["kind"] == "music"]
     claimed = [a for a in music if assets[a]["content_id_claim"]]
     out.append(Check("9", "Music licensed; no Content ID-claimed track in a Short over 60 s",
@@ -96,7 +121,7 @@ def check_script(s: Script, cfg: dict, *, recent_scripts: list[str] | None = Non
 
     # --- Shorts and platform rules ---------------------------------------------------
     out.append(Check("S1", f"Duration within the Shorts limit ({SHORTS_MAX_S} s)", 0 < dur <= SHORTS_MAX_S,
-                     detail=f"{dur:.0f} s ({s.words} words)"))
+                     detail=f"{dur:.0f} s ({dur_src}, {s.words} words)"))
     fmt = next((f for f in cfg["formats"] if f["id"] == m.get("format")), None)
     hook_ok = m.get("hook") in {h["id"] for h in cfg["hooks"]}
     out.append(Check("S2", "Format and hook exist in the channel config", bool(fmt) and hook_ok,
@@ -119,6 +144,9 @@ def check_script(s: Script, cfg: dict, *, recent_scripts: list[str] | None = Non
     if require_render:
         exists = bool(render_path) and (ROOT / render_path).exists()
         out.append(Check("S7", "Rendered video file present", exists, detail=render_path or "no render_path"))
+        prov = narration_record(render_path) if exists else None
+        out.append(Check("S8", "Narration source recorded (AI voice model or recorded file)", bool(prov and prov.get("source")),
+                         detail=(prov or {}).get("source", "no <render>.narration.json: render with produce --tts or --audio")))
     if fmt:
         rng = [int(x) for x in re.findall(r"\d+", fmt["duration"])][:2]
         if len(rng) == 2 and not (rng[0] * 0.8 <= dur <= rng[1] * 1.2):

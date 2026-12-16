@@ -30,6 +30,15 @@ def network() -> dict:
     return yaml.safe_load(NETWORK.read_text(encoding="utf-8"))
 
 
+def launch_date(channel_id: str, net: dict | None = None) -> date | None:
+    """The day a channel's wave launches (network.yaml launch.wave_*); no upload is scheduled before it."""
+    net = net or network()
+    for key, wave in (net.get("launch") or {}).items():
+        if key.startswith("wave_") and channel_id in wave.get("channels", []):
+            return date.fromisoformat(str(wave["date"]))
+    return None
+
+
 @dataclass(frozen=True)
 class Slot:
     at_utc: datetime
@@ -80,12 +89,17 @@ def _last_episode(con: sqlite3.Connection, channel_id: str, series: str) -> tupl
 
 
 def plan(con: sqlite3.Connection, channel_id: str, start: date, days: int = 14, *, now: datetime | None = None,
-         apply: bool = False, net: dict | None = None) -> list[tuple[int, str, str]]:
+         apply: bool = False, net: dict | None = None, before_launch: bool = False) -> list[tuple[int, str, str]]:
     """Assign approved videos to free slots. Returns [(video_id, title, publish_at_utc)].
 
-    With apply=False (default) nothing is written: it is a preview.
+    With apply=False (default) nothing is written: it is a preview. Days before the channel's
+    launch date are skipped unless before_launch=True (an explicit owner decision).
     """
     net = net or network()
+    first = launch_date(channel_id, net)
+    if first and not before_launch and start < first:
+        days -= (first - start).days
+        start = first
     now = now or datetime.now(timezone.utc)
     lead = timedelta(minutes=net.get("publishing", {}).get("min_lead_minutes", 60))
     ch = con.execute("SELECT tier FROM channels WHERE id=?", (channel_id,)).fetchone()

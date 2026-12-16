@@ -54,6 +54,7 @@ def render_file(name="r.mp4"):
     WORK.mkdir(parents=True, exist_ok=True)
     p = WORK / name
     p.write_bytes(b"\x00fake-mp4")
+    p.with_suffix(".narration.json").write_text('{"source": "test voice", "kind": "ai_voice", "provider": "test"}')
     return p
 
 
@@ -307,3 +308,19 @@ def test_dashboard_empty_state_has_no_numbers(con, tmp_path):
     html = build(con, tmp_path / "d.html", today=date(2027, 1, 10)).read_text()
     assert "No Analytics data yet" in html and "No engaged-view data yet" in html
     assert "After Three Twelve" in html and "<script>" in html
+
+
+def test_qa_requires_narration_source_and_links_it(con):
+    vid = produced(con, "nar")
+    v = con.execute("SELECT render_path FROM videos WHERE id=?", (vid,)).fetchone()
+    side = (ROOT / v["render_path"]).with_suffix(".narration.json")
+    side.unlink()
+    passed, checks = qa.run(con, vid)
+    assert not passed and any(c.id == "S8" and not c.ok for c in checks)
+    side.write_text('{"source": "OpenRouter m, stock voice v", "kind": "ai_voice", "provider": "openrouter", "model": "m", '
+                    '"voice": "v", "cache": "data/narration/x.raw.mp3"}')
+    assert flow.link_narration(con, vid, v["render_path"])
+    row = con.execute("SELECT a.kind, a.license FROM assets a JOIN video_assets va ON va.asset_id=a.id WHERE va.video_id=?",
+                      (vid,)).fetchone()
+    assert row["kind"] == "voice" and "stock voice" in row["license"]
+    assert qa.run(con, vid)[0]

@@ -98,6 +98,15 @@ qa:
 
 # Upload safety limits (core/youtube/publish.py). Official default is 100 videos.insert/day
 # per Google Cloud project (doc 05); we stop well below it.
+# Daily production run (python -m core.cli daily; core/pipeline/daily.py)
+production:
+  daily_render_limit: 10           # renders per run (about 1.5 min each on the cloud machine)
+  daily_narration_budget_usd: 1.00 # AI narration spend cap per run (about $0.05 per Short with ElevenLabs v3)
+  min_balance_usd: 0.50            # never narrate if it would take the OpenRouter balance below this
+  schedule_horizon_days: 75        # approved videos get slots this far ahead (never before the launch date)
+  publish_horizon_hours: 48        # uploads go up (private + publishAt) when due within this window
+  live_publish: false              # OWNER DECISION: true only after OAuth tokens exist and a first upload was checked
+
 publishing:
   max_uploads_per_day: 40
   min_lead_minutes: 60         # publishAt must be at least this far in the future

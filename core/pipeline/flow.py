@@ -94,11 +94,28 @@ def set_render(con: sqlite3.Connection, video_id: int, render: Path | str, thumb
 
 
 def fingerprint(v: sqlite3.Row) -> str:
-    """sha256 over the script and render bytes: what the reviewer actually saw."""
+    """sha256 of what the reviewer saw: the script plus the render.
+
+    Renders made by `produce` carry `inputs_sha` in <render>.narration.json (edit plan, narration
+    bytes, fonts, template code), so a render rebuilt from the same inputs on another machine keeps
+    its sign-off. Other renders (no sidecar or no inputs_sha) are fingerprinted by their bytes."""
+    import json
     h = hashlib.sha256()
-    for rel in (v["script_path"], v["render_path"]):
-        h.update((ROOT / rel).read_bytes() if rel and (ROOT / rel).exists() else b"")
-        h.update(b"\0")
+    script, render = v["script_path"], v["render_path"]
+    h.update((ROOT / script).read_bytes() if script and (ROOT / script).exists() else b"")
+    h.update(b"\0")
+    side = (ROOT / render).with_suffix(".narration.json") if render else None
+    inputs = None
+    if side and side.exists():
+        try:
+            inputs = json.loads(side.read_text(encoding="utf-8")).get("inputs_sha")
+        except ValueError:
+            inputs = None
+    if inputs:
+        h.update(b"inputs:" + inputs.encode())
+    else:
+        h.update((ROOT / render).read_bytes() if render and (ROOT / render).exists() else b"")
+    h.update(b"\0")
     return h.hexdigest()
 
 
@@ -127,6 +144,27 @@ def reject(con: sqlite3.Connection, video_id: int, reason: str) -> None:
     con.execute("UPDATE videos SET status='rejected', publish_at=NULL, updated_at=datetime('now') WHERE id=?", (video_id,))
     log(con, "rejected", reason, v["channel_id"], video_id)
     con.commit()
+
+
+def link_narration(con: sqlite3.Connection, video_id: int, render: Path | str) -> bool:
+    """Record the narration of a render (sidecar <render>.narration.json) as an asset of the video."""
+    import json
+    side = (ROOT / _rel(render)).with_suffix(".narration.json")
+    if not side.exists():
+        return False
+    p = json.loads(side.read_text(encoding="utf-8"))
+    v = _video(con, video_id)
+    if p.get("kind") == "ai_voice":
+        lic = (f"AI-generated narration ({p.get('model') or p['provider']}); stock voice, no cloned person; "
+               "commercial use per the provider's terms")
+        path = p.get("cache") or f"ai-voice:{video_id}"
+    else:
+        lic, path = "Original recording made for this network", f"recordings/{p.get('file')}"
+    aid = register_asset(con, path, "voice", p["source"], lic, channel_id=v["channel_id"],
+                         notes=f"timing: {p.get('timing_source', 'n/a')}; {p.get('characters', '?')} characters")
+    con.execute("INSERT OR IGNORE INTO video_assets(video_id, asset_id) VALUES (?, ?)", (video_id, aid))
+    con.commit()
+    return True
 
 
 def register_asset(con: sqlite3.Connection, path: str, kind: str, source: str, license: str, *,

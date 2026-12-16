@@ -1,6 +1,9 @@
 """Command line for the whole pipeline.  python -m core.cli <command> --help
 
-Typical day:
+Every day (or on a schedule):
+    daily                                  the whole run below in one command; report in data/reports/
+
+Step by step:
     sync                                   load channels and config ideas into the database
     new-script ch09-horror --idea "..."    write a script skeleton from an idea
     add-script channels/ch09-horror/scripts/<slug>.md
@@ -130,7 +133,7 @@ def cmd_schedule(a):
     con = _con()
     chans = [a.channel] if a.channel != "all" else [r["id"] for r in con.execute("SELECT id FROM channels ORDER BY id")]
     for ch in chans:
-        for vid, title, at in plan(con, ch, start, a.days, apply=a.apply):
+        for vid, title, at in plan(con, ch, start, a.days, apply=a.apply, before_launch=a.before_launch):
             print(f"{ch}  video {vid}  {at}  {title}")
     if not a.apply:
         print("(preview; add --apply to save)")
@@ -228,10 +231,13 @@ def cmd_produce(a):
                      voice=_voice_override(a))
         print(out.relative_to(ROOT))
         if a.register and not out.parent.name == "previews":
-            from core.pipeline.flow import add_script, set_render
+            from core.pipeline.flow import add_script, link_narration, set_render
             con = _con()
-            set_render(con, add_script(con, p), out)
-            print("  registered as the video's render")
+            vid = add_script(con, p)
+            set_render(con, vid, out)
+            print(f"  registered as the render of video {vid}")
+            if link_narration(con, vid, out):
+                print("  narration source recorded in the asset register")
 
 
 def cmd_narrate(a):
@@ -258,6 +264,24 @@ def cmd_narrate(a):
             out = ROOT / "renders" / "narration" / f"{Path(p).stem}.mp3"
             t = narrate.synthesize(s, v, out, refresh=a.refresh)
             print(f"{out.relative_to(ROOT)}  {len(t)} words, {narrate.audio_seconds(out):.1f}s")
+
+
+def cmd_daily(a):
+    from core import storage
+    from core.pipeline import daily
+    if not a.local:
+        print("state load:", storage.load())
+    rep = daily.run(_con(), dry=a.plan, publish=not a.no_publish)
+    print(rep.markdown())
+    if not a.plan:
+        print(f"report: {daily.write(rep).relative_to(ROOT)}")
+        if not a.local:
+            print("state save:", storage.save())
+
+
+def cmd_state(a):
+    from core import storage
+    print(storage.save() if a.action == "save" else storage.load())
 
 
 def cmd_status(a):
@@ -287,7 +311,9 @@ def main(argv=None):
     s = sub.add_parser("approve"); s.add_argument("video", type=int); s.add_argument("--reviewer", required=True); s.set_defaults(f=cmd_approve)
     s = sub.add_parser("reject"); s.add_argument("video", type=int); s.add_argument("--reason", required=True); s.set_defaults(f=cmd_reject)
     s = sub.add_parser("schedule"); s.add_argument("channel", help="channel id or 'all'"); s.add_argument("--days", type=int, default=14)
-    s.add_argument("--start"); s.add_argument("--apply", action="store_true"); s.set_defaults(f=cmd_schedule)
+    s.add_argument("--start"); s.add_argument("--apply", action="store_true")
+    s.add_argument("--before-launch", action="store_true", help="allow slots before the channel's launch date (owner decision)")
+    s.set_defaults(f=cmd_schedule)
     s = sub.add_parser("publish"); s.add_argument("--live", action="store_true"); s.add_argument("--channel")
     s.add_argument("--horizon", type=int, default=48, help="upload videos due within N hours"); s.add_argument("--show", action="store_true")
     s.set_defaults(f=cmd_publish)
@@ -312,6 +338,13 @@ def main(argv=None):
     s.add_argument("--model"); s.add_argument("--voice"); s.add_argument("--speed", type=float)
     s.add_argument("--refresh", action="store_true", help="synth: ignore the cache (pays again)")
     s.set_defaults(f=cmd_narrate)
+    s = sub.add_parser("daily", help="the daily production run (intake, narrate+render, QA, schedule, publish, report)")
+    s.add_argument("--plan", action="store_true", help="report what would happen; change nothing, spend nothing")
+    s.add_argument("--no-publish", action="store_true")
+    s.add_argument("--local", action="store_true", help="do not load/save state (state/ + GitHub Release store)")
+    s.set_defaults(f=cmd_daily)
+    s = sub.add_parser("state", help="save/load the DB snapshot and binary store (renders, narration takes)")
+    s.add_argument("action", choices=["save", "load"]); s.set_defaults(f=cmd_state)
     sub.add_parser("dashboard").set_defaults(f=cmd_dashboard)
     sub.add_parser("status").set_defaults(f=cmd_status)
     a = p.parse_args(argv)

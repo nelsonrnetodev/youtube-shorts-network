@@ -217,6 +217,18 @@ def synthesize(s: Script, v: dict, out: Path, *, refresh: bool = False) -> list[
     return align(words, info["words"], audio_seconds(out))
 
 
+def provenance(s: Script, v: dict) -> dict:
+    """What produced the narration of `s` (for the render's sidecar and the asset register)."""
+    if v.get("provider", "openrouter") == "google":
+        return {"source": f"Google Cloud Text-to-Speech, voice {v['voice']}", "provider": "google", "voice": v["voice"],
+                "kind": "ai_voice"}
+    key = cache_key(narration_text(s), v)
+    info = json.loads((CACHE / f"{key}.json").read_text())
+    return {"source": f"OpenRouter {info['model']}, stock voice '{info['voice']}'", "provider": "openrouter",
+            "model": info["model"], "voice": info["voice"], "timing_source": info["timing_source"],
+            "characters": info["characters"], "cache": f"data/narration/{key}.raw.mp3", "kind": "ai_voice"}
+
+
 def audition(s: Script, voices: list[dict], out_dir: Path, scenes: int = 2) -> list[Path]:
     """Narrate the first `scenes` scenes (the hook) with each voice, for picking a channel voice by ear."""
     sc = scenes_of(s)[:scenes]
