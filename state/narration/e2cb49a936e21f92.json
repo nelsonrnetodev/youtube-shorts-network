@@ -1,0 +1,468 @@
+{
+ "model": "elevenlabs/eleven-v4",
+ "voice": "eric",
+ "timing_source": "speech",
+ "words": [
+  {
+   "text": "On",
+   "start": 0,
+   "end": 0.16
+  },
+  {
+   "text": "this",
+   "start": 0.24,
+   "end": 0.4
+  },
+  {
+   "text": "map,",
+   "start": 0.48,
+   "end": 0.96
+  },
+  {
+   "text": "Greenland",
+   "start": 1.04,
+   "end": 1.52
+  },
+  {
+   "text": "and",
+   "start": 1.56,
+   "end": 1.6
+  },
+  {
+   "text": "Africa",
+   "start": 1.76,
+   "end": 2.24
+  },
+  {
+   "text": "look",
+   "start": 2.32,
+   "end": 2.48
+  },
+  {
+   "text": "about",
+   "start": 2.6,
+   "end": 2.72
+  },
+  {
+   "text": "the",
+   "start": 2.76,
+   "end": 2.8
+  },
+  {
+   "text": "same",
+   "start": 2.88,
+   "end": 3.12
+  },
+  {
+   "text": "size.",
+   "start": 3.2,
+   "end": 3.92
+  },
+  {
+   "text": "This",
+   "start": 4.16,
+   "end": 4.4
+  },
+  {
+   "text": "is",
+   "start": 4.56,
+   "end": 4.64
+  },
+  {
+   "text": "the",
+   "start": 4.68,
+   "end": 4.72
+  },
+  {
+   "text": "Mercator",
+   "start": 4.84,
+   "end": 5.2
+  },
+  {
+   "text": "projection,",
+   "start": 5.28,
+   "end": 5.92
+  },
+  {
+   "text": "from",
+   "start": 6,
+   "end": 6.08
+  },
+  {
+   "text": "1569.",
+   "start": 6.16,
+   "end": 7.68
+  },
+  {
+   "text": "It",
+   "start": 7.76,
+   "end": 7.84
+  },
+  {
+   "text": "keeps",
+   "start": 7.92,
+   "end": 8.08
+  },
+  {
+   "text": "compass",
+   "start": 8.16,
+   "end": 8.48
+  },
+  {
+   "text": "directions",
+   "start": 8.56,
+   "end": 9.04
+  },
+  {
+   "text": "straight,",
+   "start": 9.24,
+   "end": 9.68
+  },
+  {
+   "text": "but",
+   "start": 9.8,
+   "end": 9.92
+  },
+  {
+   "text": "it",
+   "start": 10,
+   "end": 10.08
+  },
+  {
+   "text": "stretches",
+   "start": 10.16,
+   "end": 10.64
+  },
+  {
+   "text": "land",
+   "start": 10.72,
+   "end": 11.04
+  },
+  {
+   "text": "the",
+   "start": 11.12,
+   "end": 11.28
+  },
+  {
+   "text": "farther",
+   "start": 11.36,
+   "end": 11.6
+  },
+  {
+   "text": "it",
+   "start": 11.68,
+   "end": 11.76
+  },
+  {
+   "text": "gets",
+   "start": 11.88,
+   "end": 12
+  },
+  {
+   "text": "from",
+   "start": 12.08,
+   "end": 12.16
+  },
+  {
+   "text": "the",
+   "start": 12.2,
+   "end": 12.24
+  },
+  {
+   "text": "equator.",
+   "start": 12.36,
+   "end": 13.2
+  },
+  {
+   "text": "And",
+   "start": 13.28,
+   "end": 13.36
+  },
+  {
+   "text": "Greenland",
+   "start": 13.44,
+   "end": 13.92
+  },
+  {
+   "text": "is",
+   "start": 14,
+   "end": 14.32
+  },
+  {
+   "text": "very",
+   "start": 14.4,
+   "end": 14.72
+  },
+  {
+   "text": "far",
+   "start": 14.84,
+   "end": 14.96
+  },
+  {
+   "text": "north.",
+   "start": 15.16,
+   "end": 15.84
+  },
+  {
+   "text": "So",
+   "start": 16,
+   "end": 16.16
+  },
+  {
+   "text": "let's",
+   "start": 16.24,
+   "end": 16.4
+  },
+  {
+   "text": "slide",
+   "start": 16.48,
+   "end": 16.8
+  },
+  {
+   "text": "Greenland",
+   "start": 16.92,
+   "end": 17.28
+  },
+  {
+   "text": "down",
+   "start": 17.44,
+   "end": 17.6
+  },
+  {
+   "text": "onto",
+   "start": 17.76,
+   "end": 17.92
+  },
+  {
+   "text": "Africa,",
+   "start": 18,
+   "end": 18.56
+  },
+  {
+   "text": "keeping",
+   "start": 18.64,
+   "end": 18.88
+  },
+  {
+   "text": "its",
+   "start": 18.96,
+   "end": 19.04
+  },
+  {
+   "text": "real",
+   "start": 19.12,
+   "end": 19.36
+  },
+  {
+   "text": "size.",
+   "start": 19.56,
+   "end": 20.24
+  },
+  {
+   "text": "Greenland",
+   "start": 20.36,
+   "end": 20.72
+  },
+  {
+   "text": "is",
+   "start": 20.76,
+   "end": 20.8
+  },
+  {
+   "text": "about",
+   "start": 20.88,
+   "end": 21.2
+  },
+  {
+   "text": "two",
+   "start": 21.24,
+   "end": 21.28
+  },
+  {
+   "text": "point",
+   "start": 21.44,
+   "end": 21.76
+  },
+  {
+   "text": "one",
+   "start": 21.8,
+   "end": 21.84
+  },
+  {
+   "text": "seven",
+   "start": 22,
+   "end": 22.24
+  },
+  {
+   "text": "million",
+   "start": 22.48,
+   "end": 22.8
+  },
+  {
+   "text": "square",
+   "start": 22.88,
+   "end": 23.12
+  },
+  {
+   "text": "kilometers.",
+   "start": 23.2,
+   "end": 24.24
+  },
+  {
+   "text": "Africa",
+   "start": 24.32,
+   "end": 24.8
+  },
+  {
+   "text": "is",
+   "start": 24.88,
+   "end": 24.96
+  },
+  {
+   "text": "about",
+   "start": 25.12,
+   "end": 25.28
+  },
+  {
+   "text": "thirty",
+   "start": 25.36,
+   "end": 25.52
+  },
+  {
+   "text": "point",
+   "start": 25.6,
+   "end": 25.92
+  },
+  {
+   "text": "three",
+   "start": 26,
+   "end": 26.08
+  },
+  {
+   "text": "million.",
+   "start": 26.24,
+   "end": 26.96
+  },
+  {
+   "text": "That's",
+   "start": 27.04,
+   "end": 27.36
+  },
+  {
+   "text": "fourteen",
+   "start": 27.52,
+   "end": 27.92
+  },
+  {
+   "text": "Greenlands.",
+   "start": 28.08,
+   "end": 29.04
+  },
+  {
+   "text": "Not",
+   "start": 29.12,
+   "end": 29.36
+  },
+  {
+   "text": "twins.",
+   "start": 29.44,
+   "end": 30.16
+  },
+  {
+   "text": "Not",
+   "start": 30.24,
+   "end": 30.32
+  },
+  {
+   "text": "even",
+   "start": 30.4,
+   "end": 30.64
+  },
+  {
+   "text": "close.",
+   "start": 30.92,
+   "end": 31.68
+  },
+  {
+   "text": "Next",
+   "start": 31.8,
+   "end": 31.92
+  },
+  {
+   "text": "time",
+   "start": 32,
+   "end": 32.08
+  },
+  {
+   "text": "you",
+   "start": 32.16,
+   "end": 32.24
+  },
+  {
+   "text": "see",
+   "start": 32.32,
+   "end": 32.4
+  },
+  {
+   "text": "this",
+   "start": 32.48,
+   "end": 32.56
+  },
+  {
+   "text": "map,",
+   "start": 32.64,
+   "end": 33.12
+  },
+  {
+   "text": "remember:",
+   "start": 33.36,
+   "end": 34
+  },
+  {
+   "text": "the",
+   "start": 34.12,
+   "end": 34.24
+  },
+  {
+   "text": "farther",
+   "start": 34.32,
+   "end": 34.56
+  },
+  {
+   "text": "from",
+   "start": 34.64,
+   "end": 34.72
+  },
+  {
+   "text": "the",
+   "start": 34.76,
+   "end": 34.8
+  },
+  {
+   "text": "equator,",
+   "start": 34.88,
+   "end": 35.68
+  },
+  {
+   "text": "the",
+   "start": 35.76,
+   "end": 35.92
+  },
+  {
+   "text": "bigger",
+   "start": 35.96,
+   "end": 36.16
+  },
+  {
+   "text": "the",
+   "start": 36.24,
+   "end": 36.32
+  },
+  {
+   "text": "lie.",
+   "start": 36.48,
+   "end": 36.88
+  }
+ ],
+ "characters": 557
+}

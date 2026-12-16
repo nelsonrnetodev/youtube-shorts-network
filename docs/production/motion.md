@@ -1,0 +1,68 @@
+# Motion engine (P-24): OpenMotion native / HyperFrames
+
+> **Date:** 2026-12-16 · **Status:** words (ch08) and maps (ch07) designs built and used for the 2 pilots.
+> business (ch03), history (ch05) and horror (ch09) designs are next; until they exist the daily run does not
+> render those channels.
+
+## 1. Why
+The owner's review of the first two Shorts (Remotion templates): "sem nada de motion; o ritmo tá legal e a voz também".
+The fix is not more decoration. It is the rule from OpenMotion's director skill: **motion must carry the meaning**,
+and every key beat needs an action the viewer can see. The engine is the one OpenMotion produces natively,
+HyperFrames (HTML + one paused GSAP timeline), which the faceless-channel engine we studied also uses
+(`docs/research/dark-studies.md`).
+
+## 2. Pipeline
+```
+script ─ timeline.build() ─ plan (scenes + word timestamps from Eleven v4 + channel theme)
+          └─ core/production/motion/<design>.py   the channel's motion design → Comp (clips, tweens, sound cues)
+               ├─ gate: dead zones ≤ 1.0 s (nothing on screen may stand still longer)
+               ├─ sfx.mix(): narration + original cues → mix.m4a, −14 LUFS / −1.5 dBTP
+               └─ motion/build/<ch>/<slug>/index.html (+ fonts/, lib/: everything local)
+                    └─ hyperframes lint → hyperframes render (30 fps, delivery quality) → duration check
+                         └─ renders/<ch>/<slug>.mp4 + .narration.json (voice, engine, inputs_sha)
+```
+Commands are unchanged: `python -m core.cli produce <script> --tts --register`, `python -m core.cli daily`.
+Setup: `cd motion && npm ci` (HyperFrames 0.9.7, GSAP 3.15.0, d3-geo 3.1.2, world-atlas 2.0.2; Chrome or Chromium on the machine).
+`--engine remotion` still renders the old templates, for comparison only: QA check S9 refuses them.
+
+## 3. The designs
+### words (ch08 Word Wayfarer)
+- **The word is the motion.** The hero word is left-aligned at one size for the whole film, so shared letters do not
+  move between scenes: `mus` holds while `culus` slides in; `cle` drops away with a thud.
+- A **language change inverts the page** (cream → ink) on a wipe.
+- **Pictograms act on their words** (original line art): the arm flexes on *flex/bump/biceps/shows*, the mouse draws
+  itself on *mouse* and shrinks on *little*; with both on stage, *biceps* (or *joke*) slides the mouse onto the bump:
+  the picture the etymology describes. *mice* releases five mice.
+- `route` scenes draw the path node by node while the mouse runs along it.
+
+### maps (ch07 Pin & Reveal)
+- **One map, one camera** for the whole film (opens close on Greenland, pulls back on "map").
+- Natural Earth shapes projected with d3-geo (`motion/lib/geo.mjs`); the true-size slide is computed **in the page,
+  frame by frame, with the same projection**: Greenland is rotated across the globe, never scaled by hand.
+- *equator* draws the equator; *stretches* pops equal-area circles (6° radius) that balloon toward the pole.
+- Figures appear as spoken, as bars proportional to the areas d3-geo measures (2.15M vs 30.0M km² on a sphere;
+  the label shows the script's sourced 2.17M / 30.3M).
+- *fourteen*: 14 true-size Greenlands stamp onto Africa while the counter runs 1→14.
+
+### Shared furniture (kit.py)
+Kinetic captions from the word timestamps (the spoken word lights in the accent colour), a progress bar over the
+film, ambient drift on the background, wipes at scene changes that are not match cuts.
+
+## 4. Review before delivery
+1. `npx hyperframes snapshot motion/build/<ch>/<slug> --at <cue times>` and read the sheet: every beat visible,
+   nothing cut by the Shorts UI (keep content in x 60–960, y 100–1700), text readable.
+2. Full render, then `ffprobe` (1080×1920, 30 fps, AAC 48 kHz) and `ebur128` (−14 ±1 LUFS).
+3. Frames from the MP4 itself (not only snapshots).
+
+Results for the pilots (2026-12-16): words 42.2 s, −14.1 LUFS, 427 tweens, 41 sound cues; maps 38.3 s, −14.2 LUFS.
+Both pass QA (S1–S9) and wait for the owner's sign-off.
+
+## 5. Adding a design for a channel
+Write `core/production/motion/<template>.py` with `design(plan) -> Comp`, register it in `motion.DESIGNS`, and
+check it with `tests/test_motion.py` (no dead zones, deterministic output, cues on the right words). Use only the
+channel palette and fonts (P-15) and original drawings; never copy another channel's look (rule 5).
+
+## 6. Licences
+HyperFrames (Apache-2.0), OpenMotion skills (Apache-2.0), d3-geo / world-atlas (ISC), Natural Earth (public domain),
+GSAP 3.15 (GreenSock "no charge" standard licence, https://gsap.com/standard-license — free including commercial
+use; its terms are not restated here: re-read them before any change of use). Fonts are the OFL/Apache files from P-15. Sound cues are synthesised by `sfx.py`.

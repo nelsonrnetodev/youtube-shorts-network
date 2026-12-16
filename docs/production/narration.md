@@ -36,16 +36,22 @@ python -m core.cli produce <script> --tts [--voice X --model Y --speed 1.1] --re
 
 ## Channel voices (`core/production/themes.py`)
 
-Every channel gets a different stock voice (rule 7, test-enforced). These are **defaults until the owner
-auditions them**:
+Every channel gets a different stock voice (rule 7, test-enforced). Model since P-24 (2026-12-16):
+**`elevenlabs/eleven-v4`**, the narration model OpenMotion names ("narrate it with Eleven v4"). v4 takes no
+`speed` parameter, so pace now comes from the script; the v3 speeds are kept below for the record.
+Voices are **defaults until the owner auditions them** (the owner approved lily and eric on the v3 pilots:
+"o ritmo tá legal e a voz também").
 
-| Channel | Model | Voice | Speed | Google fallback |
+| Channel | Model | Voice | v3 speed (before P-24) | Google fallback |
 |---|---|---|---|---|
-| ch03 Fork Ledger (business) | elevenlabs/eleven-v3 | daniel | 1.0 | en-US-Neural2-J |
-| ch05 Pivotal Minute (history) | elevenlabs/eleven-v3 | george | 0.95 | en-US-Neural2-D |
-| ch07 Pin & Reveal (maps) | elevenlabs/eleven-v3 | eric | 1.05 | en-US-Neural2-F |
-| ch08 Word Wayfarer (words) | elevenlabs/eleven-v3 | lily | 1.0 | en-GB-Neural2-B |
-| ch09 After Three Twelve (horror) | elevenlabs/eleven-v3 | callum | 0.9 | en-US-Neural2-I |
+| ch03 Fork Ledger (business) | elevenlabs/eleven-v4 | daniel | 1.0 | en-US-Neural2-J |
+| ch05 Pivotal Minute (history) | elevenlabs/eleven-v4 | george | 0.95 | en-US-Neural2-D |
+| ch07 Pin & Reveal (maps) | elevenlabs/eleven-v4 | eric | 1.05 | en-US-Neural2-F |
+| ch08 Word Wayfarer (words) | elevenlabs/eleven-v4 | lily | 1.0 | en-GB-Neural2-B |
+| ch09 After Three Twelve (horror) | elevenlabs/eleven-v4 | callum | 0.9 | en-US-Neural2-I |
+
+Observed 2026-12-16 (v4, word timestamps from the provider): ch08 558 characters → 40.8 s; ch07 557 → 36.8 s
+(v3 took 54 s and ~42 s for the same text). Both takes cost $0.0892 together (usage 4.89816 → 4.98736).
 
 ## Cost (observed)
 

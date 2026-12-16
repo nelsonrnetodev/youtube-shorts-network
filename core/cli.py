@@ -228,7 +228,7 @@ def cmd_produce(a):
     from core.production.render import render
     for p in a.scripts:
         out = render(Path(p), tts=a.tts, audio=Path(a.audio) if a.audio else None, preview=a.preview, frames=a.frames,
-                     voice=_voice_override(a))
+                     voice=_voice_override(a), engine=a.engine)
         print(out.relative_to(ROOT))
         if a.register and not out.parent.name == "previews":
             from core.pipeline.flow import add_script, link_narration, set_render
@@ -330,6 +330,8 @@ def main(argv=None):
     s.add_argument("--model"); s.add_argument("--voice"); s.add_argument("--speed", type=float)
     s.add_argument("--audio", help="recorded narration file"); s.add_argument("--frames", help="e.g. 0-90 for a quick test")
     s.add_argument("--register", action="store_true", help="attach the render to the video in the database")
+    s.add_argument("--engine", choices=["motion", "remotion"], default="motion",
+                   help="motion = OpenMotion/HyperFrames (P-24, default); remotion = legacy templates, for comparison only")
     s.set_defaults(f=cmd_produce)
     s = sub.add_parser("narrate", help="AI narration: list voices, audition a hook, or synthesise a script")
     s.add_argument("action", choices=["voices", "audition", "synth"]); s.add_argument("scripts", nargs="*")

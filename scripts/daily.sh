@@ -4,7 +4,7 @@
 #   bash scripts/daily.sh            # set up, run `daily`, commit + push state/
 #   bash scripts/daily.sh --plan     # set up and show what would happen; nothing changes, nothing is spent
 #
-# Needs: Python 3.11+, Node 18+, ffmpeg, a Chromium (REMOTION_BROWSER), git push access.
+# Needs: Python 3.11+, Node 22+, ffmpeg, Chrome/Chromium (HyperFrames finds it; REMOTION_BROWSER for legacy), git push access.
 # OpenRouter credit is read and guarded by the run itself (network.yaml production:*).
 set -euo pipefail
 cd "$(dirname "${BASH_SOURCE[0]}")/.."
@@ -12,6 +12,7 @@ cd "$(dirname "${BASH_SOURCE[0]}")/.."
 pip install -q -r requirements.txt
 python core/brand/fetch_fonts.py >/dev/null
 [ -d production/node_modules ] || (cd production && npm ci --no-audit --no-fund --loglevel=error)
+[ -d motion/node_modules ] || (cd motion && npm ci --no-audit --no-fund --loglevel=error)   # P-24 video engine
 if [ -z "${REMOTION_BROWSER:-}" ]; then
   REMOTION_BROWSER="$(find /opt/pw-browsers -type f -name chrome-headless-shell 2>/dev/null | head -1)"
   export REMOTION_BROWSER

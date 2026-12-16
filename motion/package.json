@@ -1,0 +1,15 @@
+{
+  "name": "ysn-motion",
+  "private": true,
+  "version": "0.1.0",
+  "description": "OpenMotion/HyperFrames composition renderer for the network's Shorts",
+  "devDependencies": {
+    "gsap": "3.15.0",
+    "hyperframes": "0.9.7"
+  },
+  "dependencies": {
+    "d3-geo": "3.1.2",
+    "topojson-client": "3.1.0",
+    "world-atlas": "2.0.2"
+  }
+}

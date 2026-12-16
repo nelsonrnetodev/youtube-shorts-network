@@ -58,7 +58,8 @@ core/youtube/                   auth.py (OAuth per channel), publish.py (officia
 core/analytics/                 ingest.py (Analytics API), studio_csv.py (viewed vs swiped)
 core/dashboard/build.py         static operations dashboard
 core/production/                timeline.py (script -> timed scenes), tts.py, render.py, themes.py
-production/                     Remotion editing templates (React), assets.yaml licence register
+motion/                         video engine (P-24): pinned HyperFrames + GSAP + d3-geo; designs in core/production/motion/
+production/                     legacy Remotion templates (comparison only), assets.yaml licence register
 core/cli.py                     python -m core.cli --help
 core/research/
   score_niches.py               reproducible weighted ranking

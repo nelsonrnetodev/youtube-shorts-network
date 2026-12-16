@@ -128,6 +128,10 @@ def produce(con: sqlite3.Connection, rep: Report, cfg: dict, *, dry: bool, rende
         if v["channel_id"] not in THEMES:
             rep.add("Produce", f"video {v['id']}: {v['channel_id']} has no editing template yet (wave 2)")
             continue
+        from core.production import motion
+        if not motion.has_design(THEMES[v["channel_id"]]["template"]):
+            rep.add("Produce", f"video {v['id']}: {v['channel_id']} has no OpenMotion design yet (P-24) — not rendered")
+            continue
         from core.pipeline.scripts import parse as _parse
         if _parse(ROOT / v["script_path"]).meta.get("draft") is True:
             rep.add("Produce", f"video {v['id']}: draft — waiting for a fact-check (remove `draft: true` when done)")

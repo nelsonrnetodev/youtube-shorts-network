@@ -147,6 +147,9 @@ def check_script(s: Script, cfg: dict, *, recent_scripts: list[str] | None = Non
         prov = narration_record(render_path) if exists else None
         out.append(Check("S8", "Narration source recorded (AI voice model or recorded file)", bool(prov and prov.get("source")),
                          detail=(prov or {}).get("source", "no <render>.narration.json: render with produce --tts or --audio")))
+        engine = (prov or {}).get("engine", "")
+        out.append(Check("S9", "Rendered with the network engine (OpenMotion native / HyperFrames, P-24)",
+                         engine.startswith("OpenMotion"), detail=engine or "engine not recorded: re-render with produce"))
     if fmt:
         rng = [int(x) for x in re.findall(r"\d+", fmt["duration"])][:2]
         if len(rng) == 2 and not (rng[0] * 0.8 <= dur <= rng[1] * 1.2):

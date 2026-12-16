@@ -1,4 +1,9 @@
-"""Render a script to a vertical 1080x1920 MP4 with the channel's Remotion template.
+"""Render a script to a vertical 1080x1920 MP4.
+
+Engine (P-24): OpenMotion's native format, HyperFrames (core/production/motion/). The
+channel's motion design turns the edit plan into a HyperFrames composition, which the
+pinned CLI in motion/ renders. The old Remotion templates (production/) are kept only
+for comparison (`--engine remotion`); the QA gate refuses a Remotion render (check S9).
 
     python -m core.cli produce channels/ch08-words/scripts/muscle-means-little-mouse.md --preview
     python -m core.cli produce <script> --tts                 # AI narration with the channel's voice (narrate.py)
@@ -88,7 +93,7 @@ def template_sha() -> str:
     return h.hexdigest()
 
 
-def inputs_sha(props: dict) -> str:
+def inputs_sha(props: dict, engine: str = "motion") -> str:
     """Fingerprint of a render's inputs: the edit plan (script, timings, theme), the narration
     bytes, the template code and the fonts. Same inputs -> the same video, so a render rebuilt
     in a new machine keeps its sign-off; any change voids it."""
@@ -98,14 +103,68 @@ def inputs_sha(props: dict) -> str:
         h.update((PUBLIC / props["audio"]).read_bytes())
     for f in props["theme"]["fonts"]:
         h.update((FONT_DIR / f["file"]).read_bytes())
-    h.update(template_sha().encode())
+    if engine == "motion":
+        from core.production import motion
+        h.update(motion.engine_sha().encode())
+    else:
+        h.update(template_sha().encode())
     return h.hexdigest()
 
 
+ENGINE_LABEL = {"motion": "OpenMotion native (HyperFrames 0.9.7 + GSAP 3.15.0)", "remotion": "Remotion 4 (legacy)"}
+
+
 def render(script_path: Path, *, tts: bool = False, audio: Path | None = None, preview: bool = False,
-           frames: str | None = None, still: int | None = None, voice: dict | None = None) -> Path:
+           frames: str | None = None, still: int | None = None, voice: dict | None = None,
+           engine: str = "motion") -> Path:
     props, out = plan(script_path, tts=tts, audio=audio, preview=preview, voice=voice)
     provenance = props.pop("provenance", None)
+    if engine == "motion":
+        out = _render_motion(script_path, props, out, frames=frames, still=still)
+    else:
+        out = _render_remotion(script_path, props, out, frames=frames, still=still)
+    if provenance and still is None and not frames:
+        provenance["engine"] = ENGINE_LABEL[engine]
+        provenance["inputs_sha"] = inputs_sha(props, engine)
+        out.with_suffix(".narration.json").write_text(json.dumps(provenance, indent=1), encoding="utf-8")
+    return out
+
+
+def _render_motion(script_path: Path, props: dict, out: Path, *, frames: str | None, still: int | None) -> Path:
+    from core.production import motion
+    narration = PUBLIC / props["audio"] if props.get("audio") else None
+    try:
+        project, comp = motion.build(props, Path(script_path).stem, narration)
+        if props["preview"]:
+            _stamp_preview(project)
+        if still is not None:
+            shot = out.with_suffix(f".f{still}.png")
+            r = motion._npx("snapshot", str(project), "--at", f"{still / props['fps']:.3f}", "--no-end", "-o",
+                            str(shot.parent / ".snap"), cwd=motion.ENGINE)
+            if r.returncode != 0:
+                raise RenderError((r.stdout + r.stderr)[-3000:])
+            pngs = sorted((shot.parent / ".snap").glob("frame-*.png"))
+            shutil.move(str(pngs[0]), shot)
+            shutil.rmtree(shot.parent / ".snap", ignore_errors=True)
+            return shot
+        start = end = None
+        if frames:
+            a, _, b = frames.partition("-")
+            start, end = int(a) / props["fps"], (int(b) + 1) / props["fps"] if b else None
+        return motion.render(project, out, total=comp.total, start=start, end=end)
+    except motion.MotionError as e:
+        raise RenderError(str(e)) from e
+
+
+def _stamp_preview(project: Path) -> None:
+    index = project / "index.html"
+    html = index.read_text(encoding="utf-8")
+    stamp = ('<div style="position:absolute;left:0;right:0;top:880px;text-align:center;z-index:99;font:900 150px sans-serif;'
+             'color:rgba(255,0,0,.55);transform:rotate(-24deg)">PREVIEW</div>')
+    index.write_text(html.replace('data-fps="30">', 'data-fps="30">' + stamp, 1), encoding="utf-8")
+
+
+def _render_remotion(script_path: Path, props: dict, out: Path, *, frames: str | None, still: int | None) -> Path:
     _stage_fonts(props["theme"])
     JOBS.mkdir(parents=True, exist_ok=True)
     job = JOBS / f"{Path(script_path).stem}.json"
@@ -123,7 +182,4 @@ def render(script_path: Path, *, tts: bool = False, audio: Path | None = None, p
     r = subprocess.run(cmd, cwd=PROJECT, capture_output=True, text=True)
     if r.returncode != 0:
         raise RenderError((r.stdout + r.stderr)[-3000:])
-    if provenance and still is None and not frames:
-        provenance["inputs_sha"] = inputs_sha(props)
-        out.with_suffix(".narration.json").write_text(json.dumps(provenance, indent=1), encoding="utf-8")
     return out

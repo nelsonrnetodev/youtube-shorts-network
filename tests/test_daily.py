@@ -10,7 +10,7 @@ import pytest
 from core.channels.channel_config import ROOT
 from core.db import connect, sync_channels
 from core.pipeline import daily, flow, schedule
-from core.production import narrate
+from core.production import motion, narrate
 
 OUT = ROOT / "renders" / ".pytest-daily"
 TODAY = date(2026, 12, 16)
@@ -19,6 +19,7 @@ TODAY = date(2026, 12, 16)
 @pytest.fixture()
 def con(tmp_path, monkeypatch):
     monkeypatch.setattr(narrate, "CACHE", tmp_path / "cache")  # nothing cached -> every narration has a cost
+    monkeypatch.setattr(motion, "has_design", lambda template: True)  # the run's logic, whatever the designs
     c = connect(tmp_path / "t.db")
     sync_channels(c)
     yield c
@@ -33,7 +34,7 @@ def fake_render(calls, inputs="same"):
         out.write_bytes(b"fake-" + str(len(calls)).encode())
         out.with_suffix(".narration.json").write_text(json.dumps(
             {"source": "OpenRouter test, stock voice 'x'", "kind": "ai_voice", "provider": "openrouter", "model": "m",
-             "voice": "x", "inputs_sha": inputs if isinstance(inputs, str) else inputs(path)}))
+             "voice": "x", "engine": "OpenMotion native (test)", "inputs_sha": inputs if isinstance(inputs, str) else inputs(path)}))
         return out
     return render
 
@@ -60,6 +61,14 @@ def test_daily_waits_for_credit_and_spends_nothing(con):
     produce = "\n".join(rep.lines["Produce"])
     assert produce.count("waiting for credit") == 5
     assert {r["status"] for r in con.execute("SELECT status FROM videos")} == {"scripted"}
+
+
+def test_daily_renders_only_channels_with_a_motion_design(con, monkeypatch):
+    monkeypatch.setattr(motion, "has_design", lambda template: template in {"words", "maps"})
+    calls = []
+    rep = run(con, calls, balance=10.0)
+    assert sorted(calls) == ["greenland-vs-africa-the-real-size", "muscle-means-little-mouse"]
+    assert "\n".join(rep.lines["Produce"]).count("no OpenMotion design yet") == 3
 
 
 def test_daily_produces_qa_and_reports(con):

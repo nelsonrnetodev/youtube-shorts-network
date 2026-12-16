@@ -54,7 +54,8 @@ def render_file(name="r.mp4"):
     WORK.mkdir(parents=True, exist_ok=True)
     p = WORK / name
     p.write_bytes(b"\x00fake-mp4")
-    p.with_suffix(".narration.json").write_text('{"source": "test voice", "kind": "ai_voice", "provider": "test"}')
+    p.with_suffix(".narration.json").write_text('{"source": "test voice", "kind": "ai_voice", "provider": "test", '
+                                                '"engine": "OpenMotion native (test)"}')
     return p
 
 
@@ -318,7 +319,10 @@ def test_qa_requires_narration_source_and_links_it(con):
     passed, checks = qa.run(con, vid)
     assert not passed and any(c.id == "S8" and not c.ok for c in checks)
     side.write_text('{"source": "OpenRouter m, stock voice v", "kind": "ai_voice", "provider": "openrouter", "model": "m", '
-                    '"voice": "v", "cache": "data/narration/x.raw.mp3"}')
+                    '"voice": "v", "cache": "data/narration/x.raw.mp3", "engine": "Remotion 4 (legacy)"}')
+    passed, checks = qa.run(con, vid)
+    assert not passed and any(c.id == "S9" and not c.ok for c in checks)  # legacy engine refused (P-24)
+    side.write_text(side.read_text().replace("Remotion 4 (legacy)", "OpenMotion native (HyperFrames 0.9.7)"))
     assert flow.link_narration(con, vid, v["render_path"])
     row = con.execute("SELECT a.kind, a.license FROM assets a JOIN video_assets va ON va.asset_id=a.id WHERE va.video_id=?",
                       (vid,)).fetchone()

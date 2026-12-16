@@ -1,5 +1,8 @@
 # Production (Phase 5)
 
+> **Update 2026-12-16 (P-24):** videos are now made by the OpenMotion/HyperFrames engine, see
+> [motion.md](motion.md); the direction grammar below is unchanged.
+>
 > **Date:** 2026-12-15 · **Status:** editing templates for the 5 wave-1 channels are built. The first 5
 > scripts are written and fact-checked, and silent previews are rendered. **Nothing is final:** the
 > previews have no narration or music yet (see §5).
@@ -9,7 +12,7 @@
 script (channels/<id>/scripts/<slug>.md)
   └─ core/production/timeline.py   splits the script into scenes and times every word
        └─ narration: AI voice (core/production/narrate.py, docs/production/narration.md) | a recorded file | estimate (preview)
-            └─ production/ (Remotion)   draws the scenes with the channel's template
+            └─ core/production/motion/ (OpenMotion native, HyperFrames)   the channel's motion design (P-24, motion.md)
                  └─ renders/<channel>/<slug>.mp4  ->  qa  ->  approve  ->  schedule  ->  publish
 ```
 Commands:
@@ -19,8 +22,9 @@ python -m core.cli produce <script> --tts --register        # AI narration with 
 python -m core.cli daily                                    # the whole daily cycle (P-23, docs/production/daily-run.md)
 python -m core.cli produce <script> --audio take1.wav --register   # recorded narration
 ```
-Setup: `pip install -r requirements.txt`, `python core/brand/fetch_fonts.py`, `cd production && npm ci`.
-If the machine cannot download Remotion's browser, set `REMOTION_BROWSER` to a local Chrome or Chromium.
+Setup: `pip install -r requirements.txt`, `python core/brand/fetch_fonts.py`, `cd motion && npm ci` (video engine, P-24).
+The legacy Remotion templates (`production/`, `--engine remotion`) need `cd production && npm ci` and, without a
+downloadable browser, `REMOTION_BROWSER`; they are kept for comparison only.
 
 ## 2. Visual directions (what the editor writes in the script)
 A line `[type: args | args; key=value]` starts a scene; the narration under it plays during that scene.
