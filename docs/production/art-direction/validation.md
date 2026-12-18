@@ -40,7 +40,12 @@ Old version: the same script rendered with the shared `explainer` design (P-27).
   map paper, type on cream, CCTV grey-green and pastel characters (comparison sheet: `renders/film-tests/mosaic.jpg`, not committed).
 
 ## Known limits
-- Each kit draws the subjects of its test film. For example, ch02 has one machine model (the elevator), ch06 one food (the
-  kernel), ch04 a fixed set of particle shapes and ch05 a fixed set of plates. Daily topics outside these need new models
-  or plates first. Until then, the writer can only choose among the existing shots.
+- Each kit started with the subjects of its test film. Since P-35 the developer agent adds props per topic, and on
+  2026-12-18 the three thinnest kits were widened: **ch02** now adopts developer-drawn machines (`obj=<id>`, 2–6
+  parts with their own `draw`; library: elevator, pin-tumbler-lock, zipper), **ch08** draws mouse, crown, key, book,
+  jester-cap and salt-sack in its `scene` shot, and **ch10** has line-cards, smoke-vent, cookie, bell and phone, and its
+  `test` shot no longer forces a timer (`timer=no`). Remaining limit: a ch02 machine is shown as an exploded vertical
+  stack of its parts (the Three Layer View idiom), not as a free 3D assembly.
+- ch01 `readout`: the planet behind the dial lost its left strips under the camera zoom (hard vertical edge); fixed on
+  2026-12-18 by culling with a camera-safe margin.
 - The motion trace measures pixel change. A slow, deliberate hold can still be flagged; each flag was looked at by eye.
