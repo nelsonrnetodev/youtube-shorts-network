@@ -3,3 +3,77 @@
 ## Intake
 
 - scheduled run skipped: scheduled runs start on 2099-01-01 (owner decision)
+
+---
+
+## Step at 23:12 UTC
+
+# Autopilot run — 2026-12-18
+
+## Intake
+
+- video 30 channels/ch03-business/scripts/auto/2026-12-18-film-nintendo-started-as-a-playing-card-company.md: script QA passed
+- video 31 channels/ch05-history/scripts/auto/2026-12-18-film-the-man-who-didnt-start-a-nuclear-war.md: script QA passed
+- video 32 channels/ch07-maps/scripts/auto/2026-12-18-film-greenland-vs-africa-the-real-size.md: script QA passed
+- video 33 channels/ch08-words/scripts/auto/2026-12-18-film-muscle-means-little-mouse.md: script QA passed
+
+## Agents
+
+- no new drafts from the agents
+- Shorts still to write (free slots today + tomorrow, minus those in hand): ch01-space 0, ch02-engineering 0, ch03-business 1, ch04-futuretech 0, ch05-history 0, ch06-food 1, ch07-maps 0, ch08-words 0, ch09-horror 1, ch10-psychology 1
+
+## Produce
+
+- video 15 (ch01-space): preflight fails, not narrated: preflight could not run: No module named 'playwright'
+- video 16 (ch01-space): preflight fails, not narrated: preflight could not run: No module named 'playwright'
+- video 17 (ch01-space): preflight fails, not narrated: preflight could not run: No module named 'playwright'
+- video 18 (ch05-history): preflight fails, not narrated: preflight could not run: No module named 'playwright'
+- video 19 (ch06-food): preflight fails, not narrated: preflight could not run: No module named 'playwright'
+- video 20 (ch07-maps): preflight fails, not narrated: preflight could not run: No module named 'playwright'
+- video 21 (ch08-words): preflight fails, not narrated: preflight could not run: No module named 'playwright'
+- video 22 (ch09-horror): preflight fails, not narrated: preflight could not run: No module named 'playwright'
+- video 23 (ch10-psychology): preflight fails, not narrated: preflight could not run: No module named 'playwright'
+- video 24 (ch02-engineering): preflight fails, not narrated: preflight could not run: No module named 'playwright'
+- video 25 (ch02-engineering): preflight fails, not narrated: preflight could not run: No module named 'playwright'
+- video 26 (ch02-engineering): preflight fails, not narrated: preflight could not run: No module named 'playwright'
+- video 27 (ch04-futuretech): preflight fails, not narrated: preflight could not run: No module named 'playwright'
+- video 28 (ch04-futuretech): preflight fails, not narrated: preflight could not run: No module named 'playwright'
+- video 29 (ch04-futuretech): preflight fails, not narrated: preflight could not run: No module named 'playwright'
+- video 30 (ch03-business): preflight fails, not narrated: preflight could not run: No module named 'playwright'
+- video 31 (ch05-history): preflight fails, not narrated: preflight could not run: No module named 'playwright'
+- video 32 (ch07-maps): preflight fails, not narrated: preflight could not run: No module named 'playwright'
+- video 33 (ch08-words): preflight fails, not narrated: preflight could not run: No module named 'playwright'
+
+## Schedule
+
+- no approved videos to schedule
+
+## Publish
+
+- nothing due in the next 48 h
+
+## Buffer
+
+- ch01-space: 0/14 banked · qa_failed 3, scripted 3 · launch 2026-12-16 (-2 days)
+- ch02-engineering: 0/14 banked · scripted 3 · launch 2026-12-16 (-2 days)
+- ch03-business: 0/14 banked · rejected 1, scripted 1 · launch 2026-12-16 (-2 days)
+- ch04-futuretech: 0/14 banked · scripted 3 · launch 2026-12-16 (-2 days)
+- ch05-history: 0/14 banked · qa_failed 1, rejected 1, scripted 2 · launch 2026-12-16 (-2 days)
+- ch06-food: 0/14 banked · qa_failed 1, scripted 1 · launch 2026-12-16 (-2 days)
+- ch07-maps: 0/14 banked · qa_failed 1, rejected 1, scripted 2 · launch 2026-12-16 (-2 days)
+- ch08-words: 0/14 banked · qa_failed 1, rejected 1, scripted 2 · launch 2026-12-16 (-2 days)
+- ch09-horror: 0/14 banked · qa_failed 1, rejected 1, scripted 1 · launch 2026-12-16 (-2 days)
+- ch10-psychology: 0/14 banked · qa_failed 1, scripted 1 · launch 2026-12-16 (-2 days)
+
+## Write next
+
+- ch01-space: 8 scripts to reach the buffer; next ideas: If the Sun Were a Basketball; A Day on Venus Is Longer Than Its Year; Why There Are No Stars in Moon Landing Photos
+- ch02-engineering: 11 scripts to reach the buffer; next ideas: How a Pin Tumbler Lock Works; How a Zipper Actually Works; Inside a Mechanical Watch: the Escapement
+- ch03-business: 13 scripts to reach the buffer; next ideas: The $50 Million Netflix Deal Blockbuster Turned Down; How Apple Survived 1997; Why Costco's Hot Dog Is Still $1.50
+- ch04-futuretech: 11 scripts to reach the buffer; next ideas: Bits vs Qubits in 40 Seconds; Why Fusion Is So Hard; Solid-State Batteries: What's Actually Different
+- ch05-history: 11 scripts to reach the buffer; next ideas: The Wrong Turn in Sarajevo; The Great Emu War; The Submarine Officer Who Said No
+- ch06-food: 12 scripts to reach the buffer; next ideas: Why Onions Make You Cry; Why Popcorn Pops; The Maillard Reaction, Explained
+- ch07-maps: 11 scripts to reach the buffer; next ideas: The Town Where the Border Runs Through Houses; Half the World Lives Inside This Circle; Why Most Canadians Live Near the US Border
+- ch08-words: 11 scripts to reach the buffer; next ideas: 'Nice' Used to Mean Foolish; Were Romans Really Paid in Salt?; The Number Hidden in 'Quarantine'
+- ch09-horror: 12 scripts to reach the buffer; next ideas: Missed Call From My Own Number; Floor Zero; The Lighthouse Keeper's Last Log
+- ch10-psychology: 12 scripts to reach the buffer; next ideas: Why People Gave the Wrong Answer on Purpose; The Smoke-Filled Room; The Marshmallow Test, Revisited
