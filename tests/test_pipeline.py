@@ -350,3 +350,31 @@ def test_qa_requires_narration_source_and_links_it(con):
                       (vid,)).fetchone()
     assert row["kind"] == "voice" and "stock voice" in row["license"]
     assert qa.run(con, vid)[0]
+
+
+def test_scoreboard_ranks_channels_only_with_a_full_window(tmp_path):
+    from datetime import date, timedelta
+    from core.dashboard import scoreboard
+    from core.db import connect, sync_channels
+    con = connect(tmp_path / "s.db")
+    sync_channels(con)
+    today = date(2027, 1, 31)
+    chans = [r["id"] for r in con.execute("SELECT id FROM channels ORDER BY id")]
+    for k, ch in enumerate(chans):
+        for d in range(30):
+            con.execute("INSERT INTO metrics_daily(channel_id, day, youtube_id, source, views, engaged_views, average_view_pct,"
+                        " subscribers_gained, subscribers_lost, shares) VALUES (?,?,?,?,?,?,?,?,?,?)",
+                        (ch, (today - timedelta(days=d)).isoformat(), "", "analytics_api", 1000 * (k + 1), 900 * (k + 1),
+                         40 + k, 2 * (k + 1), 0, k + 1))
+        for n in range(20 if k else 5):                      # the first channel published too little
+            con.execute("INSERT INTO videos(channel_id, script_path, title, status, publish_at) VALUES (?,?,?,?,?)",
+                        (ch, f"x/{ch}/{n}.md", "t", "published", f"{today - timedelta(days=n)}T14:00:00Z"))
+    con.commit()
+    table = scoreboard.score(scoreboard.rows(con, today))
+    by = {r["id"]: r for r in table}
+    assert by[chans[0]]["verdict"] == "too early"             # 5 Shorts: no verdict, whatever its numbers
+    assert by[chans[-1]]["verdict"] == "winner: double down" and table[0]["id"] == chans[-1]
+    assert sum(r["verdict"].startswith("winner") for r in table) == 3
+    assert abs(by[chans[1]]["shares_1k"] - 2 / 1.8) < 1e-9     # shares per 1,000 engaged views
+    md = scoreboard.markdown(table, today)
+    assert md.count("\n| ") == 11 and "winner" in md

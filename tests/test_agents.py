@@ -156,8 +156,10 @@ def test_brief_gives_each_role_its_instructions(tmp_path):
 def test_needs_counts_free_slots_minus_videos_in_hand(tmp_path):
     con = connect(tmp_path / "n.db")
     sync_channels(con)
-    net = network()
+    live = network()
+    net = {**live, "agents": {**live["agents"], "max_new_per_channel": 99}}
     at_0830 = datetime(2026, 12, 17, 11, 30, tzinfo=timezone.utc)     # 08:30 in Brasília
+    assert set(autopilot.needs(con, live, at_0830).values()) == {2}    # capped at one day's cadence per run
     want = autopilot.needs(con, net, at_0830)
     assert set(want) == {d for d in agents.all_channels()} and set(want.values()) == {4}   # today 2 + tomorrow 2
     at_1000 = datetime(2026, 12, 17, 13, 0, tzinfo=timezone.utc)      # 10:00: the 11:00 slot is too close to write for

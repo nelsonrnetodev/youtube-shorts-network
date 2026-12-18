@@ -16,6 +16,7 @@ Step by step:
     publish --live                         uploads through the official API (private + publishAt)
     metrics                                pull Analytics (needs OAuth tokens)
     dashboard                              build data/dashboard/index.html
+    scoreboard [--days 30]                 30-day winners table -> state/reports/scoreboard.md
     produce <script> --preview             silent preview with the channel's editing template (Phase 5)
     produce <script> --tts                 narrated render with the channel's AI voice (P-22)
     narrate voices | audition <script> | synth <script>   AI narration tools (docs/production/narration.md)
@@ -232,6 +233,13 @@ def cmd_dashboard(a):
     con = _con()
     sync_channels(con)
     print(build(con).relative_to(ROOT))
+
+
+def cmd_scoreboard(a):
+    from core.dashboard.scoreboard import write
+    con = _con()
+    sync_channels(con)
+    print(write(con, days=a.days))
 
 
 def _voice_override(a) -> dict | None:
@@ -501,6 +509,9 @@ def main(argv=None):
     s = sub.add_parser("state", help="save/load the DB snapshot and binary store (renders, narration takes)")
     s.add_argument("action", choices=["save", "load"]); s.set_defaults(f=cmd_state)
     sub.add_parser("dashboard").set_defaults(f=cmd_dashboard)
+    sb = sub.add_parser("scoreboard")
+    sb.add_argument("--days", type=int, default=30)
+    sb.set_defaults(f=cmd_scoreboard)
     sub.add_parser("status").set_defaults(f=cmd_status)
     a = p.parse_args(argv)
     try:

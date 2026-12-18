@@ -119,8 +119,9 @@ def collect(con: sqlite3.Connection, today: date) -> dict:
     events = [dict(r) for r in con.execute(
         "SELECT at, channel_id, video_id, kind, detail FROM events WHERE kind IN ('upload_blocked','upload_failed',"
         "'policy_incident','tier_changed','uploaded') ORDER BY id DESC LIMIT 20")]
+    from core.dashboard import scoreboard
     return {"channels": chans, "upcoming": upcoming, "blocked": blocked, "events": events,
-            "recs": tiers.review(con, today)}
+            "recs": tiers.review(con, today), "score": scoreboard.score(scoreboard.rows(con, today))}
 
 
 def sparkline(series: list[tuple[str, int]]) -> tuple[str, list]:
@@ -159,6 +160,24 @@ def render(data: dict, today: date, tz: str) -> str:
     if not has_metrics:
         o.append('<p class="note">No Analytics data yet: metrics appear after the first channel is connected and '
                  '<code>python -m core.cli metrics</code> runs. Nothing on this page is estimated.</p>')
+    o.append("</section>")
+
+    # 30-day scoreboard: who is winning
+    o.append('<section class="card"><h2>Scoreboard, last 30 days: who is winning</h2>'
+             '<p class="note" style="margin:0 0 12px">Score = mean percentile of engaged views per Short, average view %, '
+             'net subscribers per 1k and shares per 1k. A verdict needs 30 days of rows and 20 Shorts.</p>')
+    if all(r["ev"] is None for r in data.get("score", [])):
+        o.append('<div class="empty">No Analytics rows yet.</div>')
+    else:
+        f = lambda x, fm="{:,.0f}": "—" if x is None else fm.format(x)
+        o.append('<table><thead><tr><th>Channel</th><th class="n">Shorts</th><th class="n">Per Short</th><th class="n">Avg view %</th>'
+                 '<th class="n">Subs /1k</th><th class="n">Shares /1k</th><th class="n">Pace to 3M</th><th class="n">Score</th><th>Verdict</th></tr></thead><tbody>')
+        for r in data["score"]:
+            o.append(f'<tr><td>{esc(r["name"])}</td><td class="n">{r["shorts"]}</td><td class="n">{f(r["ev_per_short"])}</td>'
+                     f'<td class="n">{f(r["avp"], "{:.1f}")}</td><td class="n">{f(r["subs_1k"], "{:.2f}")}</td>'
+                     f'<td class="n">{f(r["shares_1k"], "{:.2f}")}</td><td class="n">{f(r["pace_3m"], "{:.1f}%")}</td>'
+                     f'<td class="n">{f(r["score"])}</td><td>{esc(r["verdict"])}</td></tr>')
+        o.append("</tbody></table>")
     o.append("</section>")
 
     # Milestone meters

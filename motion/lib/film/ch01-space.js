@@ -104,7 +104,8 @@
     const n = Math.max(24, Math.min(1400, Math.round(r / 1.3)));
     for (let k = 0; k < n; k++) {
       const u1 = -1 + (2 * k) / n, u2 = -1 + (2 * (k + 1)) / n, um = (u1 + u2) / 2;
-      if (x + u2 * r < -4 || x + u1 * r > W + 4) continue;
+      // cull in canvas units with a wide margin: a camera (zoom, parallax) can bring these strips on screen
+      if (x + u2 * r < -W * 0.6 || x + u1 * r > W * 1.6) continue;
       const lon1 = Math.asin(F.clamp(u1, -1, 1)), lon2 = Math.asin(F.clamp(u2, -1, 1));
       let c = (((lon1 + rot) / TAU) % 1 + 1) % 1 * half, dc = Math.max(0.5, ((lon2 - lon1) / TAU) * half);
       const hh = r * Math.sqrt(Math.max(0, 1 - um * um)) + 1.5;

@@ -74,6 +74,12 @@ jobs:
         with:
           path: ~/.cache/hyperframes
           key: hyperframes-chrome-${{ hashFiles('motion/package-lock.json') }}
+      - name: Browser for the film preflight (P-32)
+        run: |
+          # preflight prefers the engine's cached headless Chrome; on a cold cache it needs Playwright's own
+          ls ~/.cache/hyperframes/chrome/*/chrome-headless-shell-linux64/chrome-headless-shell >/dev/null 2>&1 \
+            || python -m playwright install --with-deps chromium
+          python -c "from playwright.sync_api import sync_playwright; print('playwright ok')"
       - name: Mode
         id: mode
         run: |
@@ -109,6 +115,21 @@ jobs:
             fi
             grep -q '^rendered: 0$' step.txt && break
           done
+      - name: Metrics and 30-day scoreboard (YouTube Analytics, free quota)
+        if: always() && steps.mode.outputs.args != ''
+        continue-on-error: true
+        run: |
+          python -m core.cli metrics --days 35 || echo "::warning::metrics: some channels failed (see above)"
+          python -m core.cli scoreboard
+          python -m core.cli dashboard
+      - name: Upload the dashboard
+        if: always() && steps.mode.outputs.args != ''
+        continue-on-error: true
+        uses: actions/upload-artifact@v4
+        with:
+          name: dashboard
+          path: data/dashboard/index.html
+          retention-days: 7
       - name: Save state (database, scripts, consumed drafts, narration takes, reports, agent logs)
         if: always() && steps.mode.outputs.args != ''
         run: |

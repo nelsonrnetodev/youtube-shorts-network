@@ -53,7 +53,8 @@ def needs(con: sqlite3.Connection, net: dict, now: datetime, *, count_review: bo
         in_hand += len(list((ROOT / "channels" / ch["id"] / "scripts" / "drafts").glob("*.json")))   # written, not yet verified
         if count_review:   # written by the OpenAI agents, waiting for Claude's review (P-30)
             in_hand += len(list((ROOT / "channels" / ch["id"] / "scripts" / "review").glob("*.json")))
-        out[ch["id"]] = max(0, len(free) - in_hand)
+        # never more than a day's cadence at once (P-27: 2 a day), so a catch-up day cannot blow the budget
+        out[ch["id"]] = min(max(0, len(free) - in_hand), int(ag.get("max_new_per_channel", 2)))
     return out
 
 

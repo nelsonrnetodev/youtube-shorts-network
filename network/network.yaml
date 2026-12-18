@@ -132,4 +132,5 @@ agents:
   max_topics: 4                    # topics proposed per channel (at least count + 2); only those with 3+ verified facts are written
   signals: true                    # top recent niche Shorts titles (YouTube Data API) as pattern signals, when a key is set
   min_minutes_before_slot: 75      # a slot closer than this is not written for (render + upload time)
+  max_new_per_channel: 2           # cap per channel per run: one day's cadence (P-27), so a catch-up day stays in budget
   days_ahead: 1                    # write for today's remaining slots and tomorrow's: each day's Shorts are uploaded the day before
