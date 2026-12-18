@@ -123,12 +123,17 @@ def description(v: sqlite3.Row, s, cfg: dict, assets: list[sqlite3.Row]) -> str:
     return text[:5000]
 
 
-def request_body(v: sqlite3.Row, s, cfg: dict, assets: list[sqlite3.Row]) -> dict:
+def request_body(v: sqlite3.Row, s, cfg: dict, assets: list[sqlite3.Row], *, immediate: bool = False) -> dict:
+    """With `immediate` (owner instruction, production.publish_now_until) the Short goes public at upload;
+    otherwise it is private with a publishAt time."""
     m = s.meta
     if not isinstance(m.get("synthetic_media"), bool) or not isinstance(m.get("paid_product_placement"), bool):
         raise PublishError("synthetic_media and paid_product_placement must be declared true/false")
     if not v["publish_at"]:
         raise PublishError("no publish_at")
+    status = ({"privacyStatus": "public"} if immediate else
+              {"privacyStatus": "private",            # required for publishAt; never left blank (blank = public)
+               "publishAt": v["publish_at"]})
     return {
         "snippet": {
             "title": v["title"][:100],
@@ -139,8 +144,7 @@ def request_body(v: sqlite3.Row, s, cfg: dict, assets: list[sqlite3.Row]) -> dic
             "defaultAudioLanguage": "en",
         },
         "status": {
-            "privacyStatus": "private",            # required for publishAt; never left blank (blank = public)
-            "publishAt": v["publish_at"],
+            **status,
             "selfDeclaredMadeForKids": False,
             "containsSyntheticMedia": m["synthetic_media"],
             "embeddable": True,
@@ -225,7 +229,7 @@ def uploads_today(con: sqlite3.Connection, now: datetime) -> int:
                        (start.strftime("%Y-%m-%d %H:%M:%S"),)).fetchone()["n"]
 
 
-def preflight(con: sqlite3.Connection, v: sqlite3.Row, now: datetime, lead_min: int) -> list[str]:
+def preflight(con: sqlite3.Connection, v: sqlite3.Row, now: datetime, lead_min: int, *, immediate: bool = False) -> list[str]:
     problems = []
     if v["status"] != "scheduled":
         problems.append(f"status is {v['status']}")
@@ -240,7 +244,7 @@ def preflight(con: sqlite3.Connection, v: sqlite3.Row, now: datetime, lead_min: 
         problems.append("script or render changed after sign-off: re-run QA and approve again")
     if v["publish_at"]:
         at = datetime.strptime(v["publish_at"], "%Y-%m-%dT%H:%M:%SZ").replace(tzinfo=timezone.utc)
-        if at < now + timedelta(minutes=lead_min):
+        if not immediate and at < now + timedelta(minutes=lead_min):
             problems.append(f"publish_at {v['publish_at']} is less than {lead_min} min away: reschedule")
     else:
         problems.append("no publish_at")
@@ -258,7 +262,8 @@ def due(con: sqlite3.Connection, now: datetime, horizon_hours: int = 48, channel
 
 
 def publish(con: sqlite3.Connection, *, live: bool = False, now: datetime | None = None, horizon_hours: int = 48,
-            channel: str | None = None, send: Http = http, token_for: Callable[[str], str] = auth.access_token) -> list[dict]:
+            channel: str | None = None, send: Http = http, token_for: Callable[[str], str] = auth.access_token,
+            immediate: bool = False) -> list[dict]:
     now = now or datetime.now(timezone.utc)
     cfg_pub = network().get("publishing", {})
     cap, lead = cfg_pub.get("max_uploads_per_day", 40), cfg_pub.get("min_lead_minutes", 60)
@@ -266,14 +271,14 @@ def publish(con: sqlite3.Connection, *, live: bool = False, now: datetime | None
     for v in due(con, now, horizon_hours, channel):
         res = {"video_id": v["id"], "channel": v["channel_id"], "title": v["title"], "publish_at": v["publish_at"],
                "mode": "live" if live else "dry_run"}
-        problems = preflight(con, v, now, lead)
+        problems = preflight(con, v, now, lead, immediate=immediate)
         if live and uploads_today(con, now) >= cap:
             problems.append(f"daily cap of {cap} uploads reached")
         s = parse(ROOT / v["script_path"])
         cfg = load(ROOT / "channels" / v["channel_id"])
         assets = [a for a in con.execute("SELECT * FROM assets") if a["path"] in (s.meta.get("assets") or [])]
         try:
-            body = request_body(v, s, cfg, assets)
+            body = request_body(v, s, cfg, assets, immediate=immediate)
         except PublishError as e:
             problems.append(str(e))
             body = {}
@@ -295,7 +300,7 @@ def publish(con: sqlite3.Connection, *, live: bool = False, now: datetime | None
             con.execute("UPDATE videos SET status='published', youtube_id=?, updated_at=datetime('now') WHERE id=?", (yid, v["id"]))
             con.execute("INSERT INTO uploads(video_id, mode, request, response, ok) VALUES (?,?,?,?,1)",
                         (v["id"], "live", json.dumps(body), json.dumps(out)))
-            log(con, "uploaded", f"{yid} public at {v['publish_at']}", v["channel_id"], v["id"])
+            log(con, "uploaded", f"{yid} public {'now' if immediate else 'at ' + v['publish_at']}", v["channel_id"], v["id"])
             extras = []
             if v["thumbnail_path"] and (ROOT / v["thumbnail_path"]).exists():
                 try:
@@ -308,6 +313,11 @@ def publish(con: sqlite3.Connection, *, live: bool = False, now: datetime | None
                     add_to_playlist(token, pid, yid, (v["series_episode"] or 1) - 1, send)
                 except PublishError as e:
                     extras.append(f"playlist: {e}")
+            got = (out.get("status") or {}).get("privacyStatus")
+            if immediate and got and got != "public":
+                # YouTube locks API uploads private when the Cloud project has not passed its audit
+                extras.append(f"YouTube kept it {got}: check Studio (API project audit?)")
+                log(con, "upload_not_public", got, v["channel_id"], v["id"])
             res.update(ok=True, youtube_id=yid, warnings=extras)
         except (PublishError, auth.AuthError, OSError) as e:
             con.execute("INSERT INTO uploads(video_id, mode, request, response, ok) VALUES (?,?,?,?,0)",

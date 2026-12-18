@@ -1,7 +1,7 @@
 ---
 channel: ch01-space
 title: Astronauts Float, but Gravity Never Left Them
-design: explainer
+design: film
 format: F4
 hook: H3
 unique_insight: Astronauts float not because gravity is gone, but because the whole station is falling around Earth nonstop.
@@ -61,17 +61,17 @@ agents:
     source_url: https://www.nasa.gov/learning-resources/for-kids-and-students/what-is-microgravity-grades-5-8/
     quote: Microgravity is sometimes called “zero gravity,” but this is misleading.
 ---
-[hook: Gravity never left ; icon=satellite]
+[body: Astronaut | Gravity never left ; type=astronaut]
 Astronauts float, yet gravity never left them.
-[icon: ghost | The zero gravity myth]
+[orbit: Earth | Station | Zero gravity is a myth]
 It's called zero gravity. That is a myth, and NASA calls the name misleading.
-[number: 90 | percent of surface gravity ; suffix=%]
+[readout: 90 | percent of surface gravity ; body=earth ; suffix=%]
 At the Space Station, gravity is still about 90 percent of surface strength.
-[compare: On the ground | 100 | Top of the ladder | 90 ; unit=lb]
+[readout: 90 | pounds at the top of the ladder ; body=earth ; suffix= lb]
 Someone weighing 100 pounds on the ground would weigh 90 pounds at the top of a ladder to the station.
-[icon: orbit | Falling around Earth ; also=earth]
+[orbit: Earth | Station | Falling around Earth]
 So why float? The station and its crew are falling around Earth together.
-[number: 17,500 | miles per hour]
+[readout: 17,500 | miles per hour ; body=earth]
 At 17,500 miles per hour, they keep falling but never hit Earth.
-[reveal: Not floating. Falling. ; icon=rocket]
+[reveal: Not floating. Falling. ; body=earth]
 They are not floating. They are falling, nonstop.

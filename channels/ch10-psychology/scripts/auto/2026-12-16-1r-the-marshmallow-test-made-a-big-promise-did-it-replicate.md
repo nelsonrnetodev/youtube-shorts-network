@@ -1,7 +1,7 @@
 ---
 channel: ch10-psychology
 title: The Marshmallow Test Made a Big Promise. Did It Replicate?
-design: explainer
+design: film
 format: F3
 hook: H4
 unique_insight: A much bigger replication found only half the original marshmallow effect on higher SAT scores, and economic background, not willpower, explained the rest.
@@ -63,17 +63,17 @@ agents:
     source_url: https://en.wikipedia.org/wiki/Stanford_marshmallow_experiment
     quote: The reliable tester group waited up to four times longer (12 min) than the unreliable tester group for the second marshmallow to appear.
 ---
-[hook: A famous promise ; icon=candy]
+[test: The marshmallow test]
 A famous test linked waiting for a treat to higher SAT scores. Then scientists tried it again.
-[date: 1972 | Marshmallows became the reward]
+[date: 1972 | Marshmallows became the reward ; from=1966]
 Walter Mischel's team at Stanford began these studies in the late 1960s. In 1972, marshmallows became the reward.
-[icon: graduation-cap | Higher SAT scores ; also=timer]
+[link: Waited longer | Higher SAT scores ; year=1990 ; note=illustration]
 Then came the headline. In 1990, a follow-up found that longer waiting correlated with higher SAT scores.
-[steps: Bigger sample | More diverse | Half the effect]
+[crowd: Bigger sample | More diverse | Half the effect ; times=10]
 Later, a replication used a bigger sample, over 10 times larger, and more diverse. It found only half the effect.
-[icon: coins | Economic background ; also=brain]
+[scale: Economic background | Willpower ; q=And the other half?]
 And the other half? The replication pointed to economic background, not willpower.
-[number: 12 | minutes waited ; suffix= min]
+[wait: 12 | waited up to 4x longer ; suffix= min ; ratio=4 ; a=Promise kept ; b=Promise broken]
 In a later study, children whose tester had kept an earlier promise waited up to four times longer than children whose tester had not. That was 12 minutes.
-[reveal: Partly replicated ; icon=scale]
+[reveal: Partly replicated ; line=The promise was bigger than the proof]
 So, did it replicate? Partly replicated. Waiting still mattered, half as much. What it never showed is that one marshmallow decides a future. The promise was bigger than the proof.

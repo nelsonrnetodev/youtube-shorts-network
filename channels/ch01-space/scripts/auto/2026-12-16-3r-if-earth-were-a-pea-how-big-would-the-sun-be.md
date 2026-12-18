@@ -1,7 +1,7 @@
 ---
 channel: ch01-space
 title: If Earth Were a Pea, How Big Would the Sun Be?
-design: explainer
+design: film
 format: F1
 hook: H1
 unique_insight: Shrink Earth to one pea and the Sun becomes a ball about 100 peas across, yet it is only an average-sized star.
@@ -55,17 +55,17 @@ agents:
     source_url: https://science.nasa.gov/sun/facts/
     quote: it’s only an average star in terms of its size. Stars up to 100 times larger have been found.
 ---
-[hook: If Earth were a pea ; icon=earth]
+[body: Earth | Shrunk to a pea ; type=earth]
 If Earth were a pea in your palm, how big would the Sun be?
-[number: 1.3 | million Earths to fill the Sun]
+[fill: 1.3 million | Earths to fill the Sun ; small=earth ; big=sun]
 To fill the Sun, you would need about 1.3 million Earths. That is 1.3 million peas, packed into one giant ball.
-[icon: ruler | 100 peas across ; also=sun,earth]
+[scale: Earth | 1 | Sun | 100 ; unit=Earths across]
 So how wide is that ball? About 100 peas across. Edge to edge, the Sun is about 100 times wider than Earth.
-[icon: orbit | 10 times wider than Jupiter ; also=sun]
+[lineup: Earth | 1 | Jupiter | 11 | Sun | 109]
 It is also about 10 times wider than Jupiter, the biggest planet.
-[icon: star | Average size]
+[lineup: Red dwarf | 0.4 | Sun | 1 | Blue giant | 7 ; mark=Sun]
 Now the twist. Among stars, the Sun is only average in size.
-[number: 100 | times larger than the Sun ; suffix=×]
+[scale: Sun | 1 | Largest stars | 100 ; unit=Suns across ; b=redgiant]
 Stars up to 100 times larger than the Sun have been found.
-[reveal: Just one pea ; icon=sparkles]
+[reveal: Just one pea ; body=earth]
 So hold that pea once more. Your whole world, beside a star that is merely ordinary.

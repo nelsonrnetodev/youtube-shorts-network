@@ -1,7 +1,7 @@
 ---
 channel: ch07-maps
 title: The Town Where Belgium Hides Inside the Netherlands
-design: explainer
+design: film
 format: F2
 hook: H1
 unique_insight: Baarle-Hertog is a Belgian town split into 26 parcels, with Dutch land nested inside Belgian land inside the Netherlands.
@@ -64,17 +64,17 @@ agents:
     source_url: https://en.wikipedia.org/wiki/Baarle-Hertog
     quote: For some restaurants directly on the border, this simply meant that customers had to move to a table on the Belgian side.
 ---
-[hook: Border Through Restaurants ; icon=utensils]
+[locate: Baarle-Hertog | The border runs through restaurants ; lon=4.93 ; lat=51.44 ; focus=Belgium,Netherlands]
 In this town, the border runs right through some restaurants. It's Baarle-Hertog, and it's Belgian.
-[number: 22 | Belgian exclaves in the Netherlands]
+[count: 22 | Belgian exclaves in the Netherlands]
 But it's not in one piece. There are 22 Belgian exclaves in the Netherlands, fully surrounded by Dutch land.
-[number: 7 | Dutch counter-enclaves]
+[count: 7 | Dutch counter-enclaves ; mode=inner ; a=Netherlands ; b=Belgium]
 It gets weirder. Inside those sit 7 Dutch counter-enclaves. The Netherlands, inside Belgium, inside the Netherlands.
-[steps: Medieval treaties | Land swaps | Sales]
+[swap: Medieval treaties | Land swaps | Sales]
 Why? Medieval treaties, land swaps and sales between the Lords of Breda and the Dukes of Brabant.
-[date: 1843 | Treaty of Maastricht]
+[seal: 1843 | Treaty of Maastricht]
 In 1843, the Treaty of Maastricht made it official.
-[icon: utensils | Move to the Belgian side ; also=clock,flag]
+[border: Move to the Belgian side ; a=Netherlands ; b=Belgium]
 Daily life gets funny. When Dutch restaurants had to close early, diners at some border restaurants simply moved to a table on the Belgian side.
-[reveal: 26 Pieces, One Town ; icon=map-pin]
+[reveal: 26 pieces, one town ; n=26 ; home=Belgium]
 Altogether, the municipality of Baarle-Hertog is made of 26 separate parcels of land. 26 pieces, one town. What's your country's weirdest border?

@@ -1,7 +1,7 @@
 ---
 channel: ch04-futuretech
 title: Quantum Can't Break Encryption Yet. NIST Finalized the New Lock
-design: explainer
+design: film
 format: F3
 hook: H4
 unique_insight: Because encrypted data can be harvested now and decrypted later, the defense is finalized before the threat exists.
@@ -66,19 +66,19 @@ agents:
     source_url: https://www.nist.gov/news-events/news/2024/08/nist-releases-first-3-finalized-post-quantum-encryption-standards
     quote: Federal Information Processing Standard (FIPS) 203 , intended as the primary standard for general encryption. Among its advantages are comparatively small encryption keys that two parties can exchange easily, as well as its speed of operation.
 ---
-[hook: Stolen today, cracked later ; icon=lock]
+[device: Your data | Stolen today, cracked later ; obj=lock]
 Your data could be stolen today and cracked later. Our Readiness Meter has two readings.
-[steps: Multiply primes: easy | Reverse it: very hard]
+[device: Two large primes | Easy to multiply, hard to reverse ; obj=lock]
 Conventional encryption is a lock of two very large primes, multiplied. Multiplying is easy. Reversing it is very hard.
-[steps: Normal computer: billions of years | Quantum: days or hours]
+[device: Normal computer | Billions of years ; obj=chip]
 A normal computer needs billions of years. A capable quantum computer might need days, or even hours.
-[icon: zap | Qubits are fragile]
+[device: Qubits | Fragile ; obj=qubit]
 The catch: qubits are fragile. Slight disturbances corrupt them.
-[icon: hourglass | A few years to decades]
+[device: When? | A few years to decades ; obj=qubit]
 So when? No one knows. Estimates range from a few years to a few decades.
-[icon: package | Harvest now, decrypt later ; also=lock]
+[device: Harvest now | Decrypt later ; obj=screen]
 The twist: data can be captured now and held for a future quantum computer. Harvest now, decrypt later.
-[icon: shield | FIPS 203 ; also=lock]
+[device: FIPS 203 | The new lock, finalized ; obj=lock]
 So NIST finalized FIPS 203, its primary standard for general encryption.
-[reveal: Threat: Lab. New lock: finalized ; icon=gauge]
+[meter: Lab ; stages=Idea,Lab,Pilot,Scale,Everyday]
 Readiness Meter: threat, Lab. New lock, standard finalized.

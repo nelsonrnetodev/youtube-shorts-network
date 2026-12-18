@@ -1,7 +1,7 @@
 ---
 channel: ch02-engineering
 title: The One Part That Stops an Elevator if Its Rope Breaks
-design: explainer
+design: film
 format: F2
 hook: H3
 unique_insight: Elevator safety rests on a separate brake that clamps the shaft's rails when the car goes too fast, not on cables that never fail.
@@ -62,17 +62,17 @@ agents:
     source_url: https://en.wikipedia.org/wiki/Elevator
     quote: An elevator cab is typically borne by 2 to 6 (up to 12 or more in high rise installations) redundant hoist cables or belts, each of which is capable on its own of supporting the rated load of the elevator plus twenty-five percent more weight.
 ---
-[hook: The brake shoes ; icon=shield]
+[cut: Brake shoes | stop the car ; state=snap ; obj=elevator]
 These brake shoes are the one part that stops an elevator if its rope breaks.
-[icon: user | Elisha Otis ; also=building]
+[view: Car | The safety elevator]
 Elisha Otis invented the safety elevator to do exactly that.
-[icon: cog | Redundant cables ; also=building]
+[load: 4 | Each cable holds the load + 25%]
 Without that brake, only cables hold the car: typically 2 to 6, each able to hold the rated load plus twenty-five percent alone.
 [steps: Car too fast | Shoes clamp rails | Car stops]
 If the car descends faster than its design speed, the shoes clamp the rails. It stops quickly, but not abruptly.
-[date: 1854 | Crystal Palace demonstration]
+[plate: 1854 | Crystal Palace demonstration]
 Otis demonstrated it at New York's Crystal Palace in 1854. Demand rose.
-[date: 1857 | First passenger safety elevator]
+[plate: 1857 | First passenger safety elevator ; state=platform]
 In 1857, the first passenger safety elevator was installed in New York City.
-[reveal: Brake shoes on the rails ; icon=lock]
+[reveal: Brake shoes on the rails ; part=shoes]
 Cables carry you. The brake shoes wait for the moment they don't.

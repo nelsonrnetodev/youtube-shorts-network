@@ -1,7 +1,7 @@
 ---
 channel: ch01-space
 title: You Just Landed on Venus. The Survival Record Is Two Hours
-design: explainer
+design: film
 format: F2
 hook: H2
 unique_insight: Standing on Venus stacks hotter-than-Mercury heat, deep-ocean pressure and acid clouds, and the best machine we ever landed there lasted only two hours.
@@ -64,19 +64,19 @@ agents:
     source_url: https://science.nasa.gov/venus/venus-facts/
     quote: the Sun would rise in the west and set in the east, because Venus spins backward compared to Earth.
 ---
-[hook: You just landed on Venus ; icon=rocket]
+[body: Venus | You just landed ; type=venus]
 You just landed on Venus. The longest-lived machine to land here before you lasted two hours.
-[number: 872 | degrees Fahrenheit ; suffix=°]
+[readout: 467 | degrees Celsius on the ground ; body=venus ; suffix=°C]
 First, the heat. The ground sits at about 872 degrees Fahrenheit, or 467 Celsius.
-[icon: flame | Hotter than Mercury ; also=sun]
+[orbit: Sun | Venus | Hotter than Mercury]
 Venus is the hottest planet in our solar system, hotter even than Mercury, the innermost planet.
-[number: 3,000 | feet underwater ; prefix=> ]
+[surface: Venus | Like 930 meters underwater ; temp=467°C ; pressure=930 m deep]
 Next, the squeeze. The air presses on you like being more than 3,000 feet underwater on Earth. That is 930 meters down.
-[steps: Carbon dioxide air | Sulfuric acid clouds]
+[body: Venus | Acid clouds overhead ; type=venus]
 The air is mostly carbon dioxide. Overhead hang dense sulfuric acid clouds.
-[icon: sun | Rises in the west ; also=compass]
+[body: Venus | Spins backward ; type=venus]
 Stay long enough, and the Sun rises in the west and sets in the east. Venus spins backward compared to Earth.
-[steps: Ten probes landed | Longest: two hours | Shortest: 23 minutes]
+[readout: 23 | minutes, the shortest stay ; body=craft ; suffix= min]
 So, how long would you last? Ten Soviet probes landed here. The longest lasted two hours. The shortest, just 23 minutes.
-[reveal: Two hours, at best ; icon=timer]
+[reveal: Two hours, at best ; body=venus]
 Welcome to Venus. The survival record down here belongs to a machine. Two hours, at best.

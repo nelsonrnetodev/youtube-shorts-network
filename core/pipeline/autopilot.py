@@ -110,8 +110,12 @@ def run(con: sqlite3.Connection, *, live: bool = False, now: datetime | None = N
     want = needs(con, net, now)
     rep.add("Agents", "Shorts still to write (free slots today + tomorrow, minus those in hand): "
             + ", ".join(f"{k} {v}" for k, v in want.items()))
-    daily.schedule_all(con, rep, {**cfg, "schedule_horizon_days": cfg.get("schedule_days_ahead", 3)}, today, apply=not dry)
-    daily.publish_step(con, rep, cfg, dry=dry)
+    now_mode = daily.publish_now(cfg, today)
+    if now_mode:
+        daily.schedule_now(con, rep, now, apply=not dry)
+    else:
+        daily.schedule_all(con, rep, {**cfg, "schedule_horizon_days": cfg.get("schedule_days_ahead", 3)}, today, apply=not dry)
+    daily.publish_step(con, rep, cfg, dry=dry, immediate=now_mode)
     daily.buffer_report(con, rep, net, today)
     if not dry:
         log(con, "autopilot_run", json.dumps({k: len(v) for k, v in rep.lines.items()}))

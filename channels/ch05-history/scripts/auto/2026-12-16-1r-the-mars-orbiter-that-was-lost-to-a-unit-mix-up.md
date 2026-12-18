@@ -1,7 +1,7 @@
 ---
 channel: ch05-history
 title: The Mars Orbiter That Was Lost to a Unit Mix-up
-design: explainer
+design: film
 format: F1
 hook: H1
 unique_insight: The Mars Climate Orbiter was not lost to a broken part but to two programs that never agreed on English or metric units.
@@ -59,19 +59,19 @@ agents:
     source_url: https://en.wikipedia.org/wiki/Mars_Climate_Orbiter
     quote: post-failure calculations showed that the spacecraft's trajectory would have taken it within 57 km (35 mi) of the surface.
 ---
-[hook: Last Contact ; icon=satellite]
+[stamp: Sept. 23, 1999 | Last contact ; draw=orbiter]
 September 23, 1999. 9 months after launch, the Mars Climate Orbiter makes its last contact. Then, silence.
-[icon: rocket | 9 months to Mars ; also=orbit]
+[plate: Nine months to Mars | guided by software ; draw=trajectory]
 Rewind. For 9 months, the spacecraft is guided toward Mars. Its whole path depends on trajectory calculations done by software.
-[steps: Ground: English units | Onboard: metric]
+[split: Ground | English units | Onboard | Metric ; a=gear ; b=orbiter]
 But two programs disagree. On the ground, the software uses English units. Onboard, the software works in metric.
-[icon: ruler | Units never translated ; also=cog]
+[telex: Units never translated | GROUND  →  ORBITER ; draw=trajectory ; head=MCO / NAVIGATION]
 And nobody translates one into the other. Units never translated. That small failure is the turning point.
-[number: 57 | too close to Mars ; suffix= km]
+[measure: 57 | too close to Mars ; suffix= km ; ground=planet ; obj=orbiter]
 The trajectory math goes wrong, and the orbiter drifts too close to Mars. Later calculations show its path would take it within 57 kilometers, or 35 miles, of the surface.
-[icon: flame | Burned up in the atmosphere]
+[plate: Burned up | in the atmosphere of Mars ; draw=burn]
 An investigation finds it burned up in the atmosphere of Mars.
-[icon: search | What if someone checked? ; also=lightbulb]
+[loupe: What if someone checked?]
 What if someone checked which units each program used? Would it have made it? Tell me below.
-[reveal: Lost to a Unit Mix-up ; icon=ruler]
+[reveal: Lost to a Unit Mix-up]
 A whole spacecraft, 9 months of flight, lost to a unit mix-up. Small detail. Giant consequence.

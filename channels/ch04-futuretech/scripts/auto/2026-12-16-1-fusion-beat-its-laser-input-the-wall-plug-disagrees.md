@@ -1,7 +1,7 @@
 ---
 channel: ch04-futuretech
 title: Fusion Beat Its Laser Input. The Wall Plug Disagrees
-design: explainer
+design: film
 format: F1
 hook: H1
 unique_insight: NIF's gain counts only the laser light, while the energy powering the lasers is far larger, so the bar is ten times that.
@@ -62,19 +62,19 @@ agents:
     source_url: https://en.wikipedia.org/wiki/National_Ignition_Facility
     quote: Scientific American opened a 2010 review article with the statement "Ignition is close now. Within a year or two..."
 ---
-[hook: More out than in, not yet ; icon=flame]
+[device: Fusion | More out than in. Not yet ; obj=chamber]
 Fusion got more energy out than the laser light put in. Our Readiness Meter says: not yet.
 [quote: Ignition is close now | Scientific American, 2010]
 In 2010, Scientific American wrote: ignition is close now, within a year or two.
-[date: 2022 | NIF reached scientific breakeven]
+[date: 2022 | NIF reached scientific breakeven ; from=2010]
 It took until December 5, 2022, when NIF, the National Ignition Facility, reached scientific breakeven.
-[compare: Laser light in | 2.05 | Fusion out | 3.15 ; unit=MJ]
+[energy: Laser light in | 2.05 | Fusion out | 3.15 ; unit=MJ ; gain=Gain ≈ 1.5]
 The count: laser light in, 2.05 megajoules. Fusion out, 3.15. A gain of about 1.5.
-[icon: factory | Less than 1% back ; also=plug]
+[device: The whole facility | Less than 1% back ; obj=chamber]
 Now the fine print. Count the whole facility, and the experiment produced less than 1% of the energy used to create it.
-[number: 400 | powering the laser amplifiers ; suffix=MJ]
+[bars: 400 | Powering the lasers | 3.15 | Fusion out ; unit=MJ ; ratio=Beat 400 by 10×]
 Powering the laser amplifiers took 400 megajoules. To be useful, fusion output must beat that by at least an order of magnitude.
-[compare: Fusion out | 5.2 | Laser light in | 2.2 ; unit=MJ]
+[energy: Laser light in | 2.2 | Fusion out | 5.2 ; unit=MJ ; year=February 2024]
 Progress is real. A February 2024 experiment yielded 5.2 megajoules from 2.2 of laser input.
-[reveal: Readiness Meter: Lab ; icon=gauge]
+[meter: Lab ; stages=Idea,Lab,Pilot,Grid,Everyday]
 Our Readiness Meter reads: Lab. It moves when fusion output beats the energy powering the lasers by ten times or more, not just the laser light.

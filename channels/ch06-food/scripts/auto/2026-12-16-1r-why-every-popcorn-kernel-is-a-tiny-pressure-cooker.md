@@ -1,7 +1,7 @@
 ---
 channel: ch06-food
 title: Why Every Popcorn Kernel Is a Tiny Pressure Cooker
-design: explainer
+design: film
 format: F1
 hook: H2
 unique_insight: Popcorn pops because its waterproof hull traps steam until about 930 kPa of pressure bursts it into foam.
@@ -63,19 +63,19 @@ agents:
     source_url: https://en.wikipedia.org/wiki/Popcorn
     quote: these kernels fail to pop because they do not have enough moisture to create enough steam for an explosion
 ---
-[hook: A Tiny Pressure Cooker ; icon=flame]
+[hero: A tiny pressure cooker]
 Why does popcorn pop? Because every kernel is a tiny pressure cooker.
-[icon: droplet | Water hidden inside ; also=wheat]
+[inside: Water hidden inside | 14 to 20% ; part=water]
 Inside sits a hard, starchy filling with water hidden inside: 14 to 20% moisture.
-[icon: shield | A waterproof hull ; also=lock]
+[inside: A waterproof hull ; part=hull]
 Meet the bodyguard: a waterproof hull. Unlike most other grains, popcorn's is strong and keeps moisture in.
-[steps: Heat | Water turns to steam | Pressure builds]
+[heat: Heat | Water turns to steam | Pressure builds]
 Add heat. Water turns to steam. The steam can't escape, so pressure builds and builds.
-[number: 930 | pressure that cracks the hull ; suffix= kPa]
+[gauge: 930 | pressure that cracks the hull ; suffix= kPa]
 Until it hits about 930 kilopascals. That's the pressure that cracks the hull. Pop!
-[icon: cloud | An airy foam ; also=sparkles]
+[puff: An airy foam]
 The pressure drops in a flash, and the steam puffs the starch and proteins into an airy foam.
-[icon: trending-up | 20 to 50 times bigger ; also=sparkles]
+[puff: 20 to 50 times bigger ; ruler=yes]
 The kernel ends up 20 to 50 times bigger than its original size.
-[reveal: Not Enough Steam, No Pop ; icon=droplet]
+[reveal: Not enough steam, no pop]
 Those stubborn kernels left in the bowl? Not enough moisture to make enough steam. Not enough steam, no pop. So every pop you hear is a tiny pressure cooker bursting.

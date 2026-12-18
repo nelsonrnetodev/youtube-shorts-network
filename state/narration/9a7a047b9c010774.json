@@ -1,0 +1,723 @@
+{
+ "model": "elevenlabs/eleven-v4",
+ "voice": "callum",
+ "timing_source": "speech",
+ "words": [
+  {
+   "text": "Rule",
+   "start": 0,
+   "end": 0.32
+  },
+  {
+   "text": "one",
+   "start": 0.48,
+   "end": 0.72
+  },
+  {
+   "text": "of",
+   "start": 0.8,
+   "end": 0.88
+  },
+  {
+   "text": "the",
+   "start": 0.96,
+   "end": 1
+  },
+  {
+   "text": "lost-and-found",
+   "start": 1.04,
+   "end": 1.84
+  },
+  {
+   "text": "desk:",
+   "start": 2.04,
+   "end": 2.72
+  },
+  {
+   "text": "never",
+   "start": 2.88,
+   "end": 3.2
+  },
+  {
+   "text": "open",
+   "start": 3.28,
+   "end": 3.52
+  },
+  {
+   "text": "a",
+   "start": 3.6,
+   "end": 3.68
+  },
+  {
+   "text": "bag",
+   "start": 3.76,
+   "end": 4.08
+  },
+  {
+   "text": "tagged",
+   "start": 4.16,
+   "end": 4.48
+  },
+  {
+   "text": "with",
+   "start": 4.56,
+   "end": 4.72
+  },
+  {
+   "text": "your",
+   "start": 4.84,
+   "end": 4.96
+  },
+  {
+   "text": "own",
+   "start": 5.04,
+   "end": 5.2
+  },
+  {
+   "text": "name.",
+   "start": 5.28,
+   "end": 6.2
+  },
+  {
+   "text": "My",
+   "start": 6.64,
+   "end": 6.8
+  },
+  {
+   "text": "name",
+   "start": 6.88,
+   "end": 7.12
+  },
+  {
+   "text": "is",
+   "start": 7.2,
+   "end": 7.36
+  },
+  {
+   "text": "Ezra",
+   "start": 7.44,
+   "end": 7.76
+  },
+  {
+   "text": "Vale.",
+   "start": 7.84,
+   "end": 8.32
+  },
+  {
+   "text": "I",
+   "start": 8.8,
+   "end": 8.88
+  },
+  {
+   "text": "found",
+   "start": 8.96,
+   "end": 9.12
+  },
+  {
+   "text": "the",
+   "start": 9.16,
+   "end": 9.2
+  },
+  {
+   "text": "card",
+   "start": 9.28,
+   "end": 9.6
+  },
+  {
+   "text": "my",
+   "start": 9.72,
+   "end": 9.84
+  },
+  {
+   "text": "first",
+   "start": 9.96,
+   "end": 10.08
+  },
+  {
+   "text": "night",
+   "start": 10.16,
+   "end": 10.4
+  },
+  {
+   "text": "at",
+   "start": 10.48,
+   "end": 10.56
+  },
+  {
+   "text": "Greyhollow",
+   "start": 10.64,
+   "end": 11.12
+  },
+  {
+   "text": "Station.",
+   "start": 11.2,
+   "end": 11.76
+  },
+  {
+   "text": "The",
+   "start": 12.32,
+   "end": 12.4
+  },
+  {
+   "text": "desk",
+   "start": 12.56,
+   "end": 12.72
+  },
+  {
+   "text": "closes",
+   "start": 12.8,
+   "end": 13.28
+  },
+  {
+   "text": "at",
+   "start": 13.36,
+   "end": 13.44
+  },
+  {
+   "text": "midnight.",
+   "start": 13.52,
+   "end": 14.08
+  },
+  {
+   "text": "I",
+   "start": 14.56,
+   "end": 14.64
+  },
+  {
+   "text": "don't",
+   "start": 14.68,
+   "end": 14.8
+  },
+  {
+   "text": "remember",
+   "start": 14.88,
+   "end": 15.2
+  },
+  {
+   "text": "anyone",
+   "start": 15.32,
+   "end": 15.6
+  },
+  {
+   "text": "telling",
+   "start": 15.64,
+   "end": 15.92
+  },
+  {
+   "text": "me",
+   "start": 16,
+   "end": 16.08
+  },
+  {
+   "text": "to",
+   "start": 16.12,
+   "end": 16.16
+  },
+  {
+   "text": "stay.",
+   "start": 16.32,
+   "end": 16.8
+  },
+  {
+   "text": "Rule",
+   "start": 17.6,
+   "end": 17.76
+  },
+  {
+   "text": "two.",
+   "start": 17.92,
+   "end": 18.32
+  },
+  {
+   "text": "If",
+   "start": 18.8,
+   "end": 18.96
+  },
+  {
+   "text": "an",
+   "start": 19,
+   "end": 19.04
+  },
+  {
+   "text": "item",
+   "start": 19.12,
+   "end": 19.44
+  },
+  {
+   "text": "knows",
+   "start": 19.56,
+   "end": 19.76
+  },
+  {
+   "text": "where",
+   "start": 19.84,
+   "end": 20
+  },
+  {
+   "text": "it",
+   "start": 20.04,
+   "end": 20.08
+  },
+  {
+   "text": "was",
+   "start": 20.16,
+   "end": 20.32
+  },
+  {
+   "text": "lost,",
+   "start": 20.4,
+   "end": 21.12
+  },
+  {
+   "text": "return",
+   "start": 21.32,
+   "end": 21.52
+  },
+  {
+   "text": "it",
+   "start": 21.56,
+   "end": 21.6
+  },
+  {
+   "text": "to",
+   "start": 21.68,
+   "end": 21.76
+  },
+  {
+   "text": "the",
+   "start": 21.8,
+   "end": 21.84
+  },
+  {
+   "text": "shelf,",
+   "start": 22,
+   "end": 22.72
+  },
+  {
+   "text": "not",
+   "start": 22.8,
+   "end": 23.04
+  },
+  {
+   "text": "the",
+   "start": 23.2,
+   "end": 23.28
+  },
+  {
+   "text": "owner.",
+   "start": 23.36,
+   "end": 23.76
+  },
+  {
+   "text": "Rule",
+   "start": 24.4,
+   "end": 24.64
+  },
+  {
+   "text": "three.",
+   "start": 24.72,
+   "end": 25.44
+  },
+  {
+   "text": "Never",
+   "start": 25.76,
+   "end": 26.08
+  },
+  {
+   "text": "read",
+   "start": 26.24,
+   "end": 26.32
+  },
+  {
+   "text": "a",
+   "start": 26.4,
+   "end": 26.48
+  },
+  {
+   "text": "claim",
+   "start": 26.56,
+   "end": 26.8
+  },
+  {
+   "text": "ticket",
+   "start": 26.88,
+   "end": 27.12
+  },
+  {
+   "text": "aloud.",
+   "start": 27.2,
+   "end": 27.76
+  },
+  {
+   "text": "Rule",
+   "start": 28.4,
+   "end": 28.64
+  },
+  {
+   "text": "four.",
+   "start": 28.8,
+   "end": 29.2
+  },
+  {
+   "text": "Do",
+   "start": 29.68,
+   "end": 29.76
+  },
+  {
+   "text": "not",
+   "start": 29.92,
+   "end": 30.16
+  },
+  {
+   "text": "log",
+   "start": 30.24,
+   "end": 30.48
+  },
+  {
+   "text": "any",
+   "start": 30.72,
+   "end": 30.88
+  },
+  {
+   "text": "item",
+   "start": 31.04,
+   "end": 31.28
+  },
+  {
+   "text": "turned",
+   "start": 31.36,
+   "end": 31.68
+  },
+  {
+   "text": "in",
+   "start": 31.76,
+   "end": 31.84
+  },
+  {
+   "text": "after",
+   "start": 31.92,
+   "end": 32.24
+  },
+  {
+   "text": "3:12",
+   "start": 32.32,
+   "end": 32.48
+  },
+  {
+   "text": "a.m.",
+   "start": 32.64,
+   "end": 32.88
+  },
+  {
+   "text": "On",
+   "start": 33.12,
+   "end": 34.48
+  },
+  {
+   "text": "the",
+   "start": 34.56,
+   "end": 34.64
+  },
+  {
+   "text": "bottom",
+   "start": 34.8,
+   "end": 34.96
+  },
+  {
+   "text": "shelf",
+   "start": 35.04,
+   "end": 35.44
+  },
+  {
+   "text": "sits",
+   "start": 35.48,
+   "end": 35.68
+  },
+  {
+   "text": "a",
+   "start": 35.72,
+   "end": 35.76
+  },
+  {
+   "text": "bag.",
+   "start": 35.84,
+   "end": 36.32
+  },
+  {
+   "text": "The",
+   "start": 36.8,
+   "end": 36.88
+  },
+  {
+   "text": "tag",
+   "start": 37.04,
+   "end": 37.2
+  },
+  {
+   "text": "says",
+   "start": 37.28,
+   "end": 37.6
+  },
+  {
+   "text": "Ezra",
+   "start": 37.76,
+   "end": 38.16
+  },
+  {
+   "text": "Vale,",
+   "start": 38.2,
+   "end": 38.8
+  },
+  {
+   "text": "in",
+   "start": 38.88,
+   "end": 38.96
+  },
+  {
+   "text": "my",
+   "start": 39.04,
+   "end": 39.2
+  },
+  {
+   "text": "handwriting.",
+   "start": 39.28,
+   "end": 40
+  },
+  {
+   "text": "I",
+   "start": 40.56,
+   "end": 40.64
+  },
+  {
+   "text": "leave",
+   "start": 40.72,
+   "end": 40.8
+  },
+  {
+   "text": "it",
+   "start": 40.88,
+   "end": 40.96
+  },
+  {
+   "text": "shut.",
+   "start": 41.04,
+   "end": 41.44
+  },
+  {
+   "text": "Rule",
+   "start": 42.08,
+   "end": 42.32
+  },
+  {
+   "text": "five",
+   "start": 42.4,
+   "end": 42.8
+  },
+  {
+   "text": "is",
+   "start": 42.88,
+   "end": 42.96
+  },
+  {
+   "text": "crossed",
+   "start": 43.04,
+   "end": 43.36
+  },
+  {
+   "text": "out.",
+   "start": 43.44,
+   "end": 44.04
+  },
+  {
+   "text": "If",
+   "start": 44.32,
+   "end": 44.48
+  },
+  {
+   "text": "someone",
+   "start": 44.56,
+   "end": 44.88
+  },
+  {
+   "text": "comes",
+   "start": 44.96,
+   "end": 45.2
+  },
+  {
+   "text": "to",
+   "start": 45.24,
+   "end": 45.28
+  },
+  {
+   "text": "the",
+   "start": 45.36,
+   "end": 45.44
+  },
+  {
+   "text": "counter",
+   "start": 45.52,
+   "end": 45.84
+  },
+  {
+   "text": "to",
+   "start": 45.92,
+   "end": 46
+  },
+  {
+   "text": "claim",
+   "start": 46.16,
+   "end": 46.32
+  },
+  {
+   "text": "you,",
+   "start": 46.4,
+   "end": 46.88
+  },
+  {
+   "text": "go",
+   "start": 46.96,
+   "end": 47.12
+  },
+  {
+   "text": "with",
+   "start": 47.2,
+   "end": 47.36
+  },
+  {
+   "text": "them.",
+   "start": 47.48,
+   "end": 47.68
+  },
+  {
+   "text": "At",
+   "start": 48.4,
+   "end": 48.56
+  },
+  {
+   "text": "3:12",
+   "start": 48.64,
+   "end": 48.72
+  },
+  {
+   "text": "a.m.,",
+   "start": 48.88,
+   "end": 49.84
+  },
+  {
+   "text": "a",
+   "start": 49.92,
+   "end": 50
+  },
+  {
+   "text": "stranger",
+   "start": 50.08,
+   "end": 50.56
+  },
+  {
+   "text": "slides",
+   "start": 50.64,
+   "end": 50.96
+  },
+  {
+   "text": "a",
+   "start": 51.04,
+   "end": 51.12
+  },
+  {
+   "text": "claim",
+   "start": 51.24,
+   "end": 51.36
+  },
+  {
+   "text": "ticket",
+   "start": 51.44,
+   "end": 51.68
+  },
+  {
+   "text": "across",
+   "start": 51.76,
+   "end": 52.08
+  },
+  {
+   "text": "the",
+   "start": 52.16,
+   "end": 52.24
+  },
+  {
+   "text": "desk.",
+   "start": 52.32,
+   "end": 52.72
+  },
+  {
+   "text": "The",
+   "start": 53.28,
+   "end": 53.36
+  },
+  {
+   "text": "number",
+   "start": 53.52,
+   "end": 53.68
+  },
+  {
+   "text": "matches",
+   "start": 53.76,
+   "end": 54.16
+  },
+  {
+   "text": "my",
+   "start": 54.24,
+   "end": 54.4
+  },
+  {
+   "text": "bag's",
+   "start": 54.52,
+   "end": 54.8
+  },
+  {
+   "text": "tag.",
+   "start": 55,
+   "end": 55.28
+  },
+  {
+   "text": "I",
+   "start": 55.92,
+   "end": 56
+  },
+  {
+   "text": "was",
+   "start": 56.08,
+   "end": 56.16
+  },
+  {
+   "text": "never",
+   "start": 56.24,
+   "end": 56.48
+  },
+  {
+   "text": "hired.",
+   "start": 56.56,
+   "end": 57.6
+  },
+  {
+   "text": "I",
+   "start": 57.64,
+   "end": 57.68
+  },
+  {
+   "text": "was",
+   "start": 57.76,
+   "end": 57.92
+  },
+  {
+   "text": "turned",
+   "start": 58,
+   "end": 58.24
+  },
+  {
+   "text": "in.",
+   "start": 58.32,
+   "end": 58.88
+  }
+ ],
+ "characters": 734
+}

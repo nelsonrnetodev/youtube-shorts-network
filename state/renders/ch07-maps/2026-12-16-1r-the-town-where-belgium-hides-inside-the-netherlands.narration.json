@@ -7,8 +7,8 @@
  "characters": 772,
  "cache": "data/narration/5e498944b26f2c35.raw.mp3",
  "kind": "ai_voice",
- "script": "/home/runner/work/youtube-shorts-network/youtube-shorts-network/channels/ch07-maps/scripts/auto/2026-12-16-1r-the-town-where-belgium-hides-inside-the-netherlands.md",
+ "script": "channels/ch07-maps/scripts/auto/2026-12-16-1r-the-town-where-belgium-hides-inside-the-netherlands.md",
  "duration_s": 54.43,
  "engine": "OpenMotion native (HyperFrames 0.9.7 + GSAP 3.15.0)",
- "inputs_sha": "7144f31cf0ac4daffa08b487fe0c1bc0dea0ce8837a33610033e3e3f22cffa53"
+ "inputs_sha": "6980903b4c34ee5f352a5883ba0c434aa1b442125f1e63e7c8d0b4a0b7f2039e"
 }

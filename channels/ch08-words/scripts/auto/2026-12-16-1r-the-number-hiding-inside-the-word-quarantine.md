@@ -1,7 +1,7 @@
 ---
 channel: ch08-words
 title: The Number Hiding Inside the Word 'Quarantine'
-design: explainer
+design: film
 format: F1
 hook: H4
 unique_insight: The word quarantine is really a number, forty, left behind by ships kept waiting before they could dock.
@@ -61,15 +61,15 @@ agents:
     source_url: https://www.merriam-webster.com/dictionary/quarantine
     quote: It was the Italian word that was taken into English as quarantine in the 17th century.
 ---
-[hook: A number in disguise ; icon=search]
+[word: quarantine | A number in disguise ; mark=quarant ; gloss=forty?]
 There's a number hiding in the word 'quarantine'. A number in disguise, and you say it every time.
-[icon: ship | Wait before docking ; also=anchor,hourglass]
+[scene: Wait before docking ; draw=ship]
 Imagine a ship suspected of carrying disease. It had to wait before docking. But for how long?
-[date: 1377 | Ragusa: 30 days first]
+[tally: 1377 | Ragusa (Dubrovnik) | 30 ; word=trentine ; mark=trent]
 In 1377, the city of Ragusa, today's Dubrovnik, made newcomers wait 30 days first. They called it a 'trentine'.
-[date: 1448 | Venice: 40 days]
+[tally: 1448 | Venice | 40 ; word=quarantine ; mark=quarant]
 Then, in 1448, the Venetian Senate stretched the wait. Venice: 40 days. And that number gave the word its name.
-[steps: Quarantaine | Quarantena | Quarantine]
+[morph: quarantaine | quarantena | quarantine ; lang=Early French,Italian,English ; century=17th century]
 Early French probably had 'quarantaine'. Italian made it 'quarantena'. Then, in the 17th century, English took the Italian word: 'quarantine'.
-[reveal: Forty days ; icon=calendar]
+[reveal: forty days ; word=quarantena ; mark=quarant]
 Italian 'quarantena' meant a period of forty days. So every time you say 'quarantine', you are really saying: forty days.

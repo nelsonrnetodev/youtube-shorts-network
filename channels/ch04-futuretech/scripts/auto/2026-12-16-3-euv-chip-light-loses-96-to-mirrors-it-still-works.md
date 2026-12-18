@@ -1,7 +1,7 @@
 ---
 channel: ch04-futuretech
 title: EUV Chip Light Loses 96% to Mirrors. It Still Works
-design: explainer
+design: film
 format: F4
 hook: H5
 unique_insight: EUV light is swallowed by glass, air and even mirrors, yet the lithography machine still reached 200 wafers per hour.
@@ -61,17 +61,17 @@ agents:
     source_url: https://en.wikipedia.org/wiki/Extreme_ultraviolet_lithography
     quote: Their first prototype in 2006 produced one wafer in 23 hours. As of 2022, a step-and-scan system (scanner) produces up to 200 wafers per hour.
 ---
-[hook: Light of 13.5 nanometers ; icon=cpu]
+[device: EUV scanner | Light of 13.5 nanometers ; obj=chip]
 EUV machines pattern chips with light of just 13.5 nanometers. Our Readiness Meter reads at the end.
-[icon: wind | Glass and air absorb it ; also=lightbulb]
+[device: No lenses | Mirrors in a vacuum ; obj=chamber]
 Glass and air absorb that light. So lenses are out. Mirrors in a vacuum do the job.
-[number: 96 | of the light absorbed by mirrors ; suffix=%]
+[energy: Light in | 100 | Light out | 4 ; unit=% ; obj=chamber]
 Even then, the mirrors absorb 96% of the EUV light. So the source must be extremely bright.
-[steps: Light source | Molten tin droplets | Through a vacuum]
+[device: Light source | Molten tin droplets ; obj=chamber]
 The light source fires molten tin droplets through a vacuum chamber.
-[date: 2006 | One wafer in 23 hours]
+[date: 2006 | One wafer in 23 hours ; from=2000]
 ASML's first prototype, in 2006, made one wafer in 23 hours.
-[number: 200 | wafers per hour, 2022 ; prefix=up to ]
+[date: 2022 | Up to 200 wafers per hour ; from=2006]
 By 2022, a scanner made up to 200 wafers per hour.
-[reveal: Readiness Meter: Product ; icon=gauge]
+[meter: Product ; stages=Idea,Lab,Pilot,Product,Everyday]
 Readiness Meter: Product. Light of 13.5 nanometers, tamed by mirrors.

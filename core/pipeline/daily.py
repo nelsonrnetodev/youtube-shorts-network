@@ -305,17 +305,40 @@ def schedule_all(con: sqlite3.Connection, rep: Report, cfg: dict, today: date, *
         rep.add("Schedule", "no approved videos to schedule")
 
 
-def publish_step(con: sqlite3.Connection, rep: Report, cfg: dict, *, dry: bool) -> None:
+def publish_now(cfg: dict, today: date) -> bool:
+    """Owner switch production.publish_now_until (a local date): until then every approved Short is
+    uploaded public at once instead of taking an 11:00 / 20:00 slot. It ends by itself."""
+    until = cfg.get("publish_now_until")
+    return bool(until) and today <= date.fromisoformat(str(until))
+
+
+def schedule_now(con: sqlite3.Connection, rep: Report, now: datetime, *, apply: bool) -> None:
+    """publish_now mode: approved Shorts are scheduled for this minute and go public at upload."""
+    at = now.astimezone(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+    rows = con.execute("SELECT id, channel_id, title FROM videos WHERE status='approved' ORDER BY id").fetchall()
+    for v in rows:
+        if apply:
+            con.execute("UPDATE videos SET status='scheduled', publish_at=?, updated_at=datetime('now') WHERE id=?", (at, v["id"]))
+            log(con, "scheduled", f"{at} (publish now)", v["channel_id"], v["id"])
+        rep.add("Schedule", f"{v['channel_id']} video {v['id']} -> public now {v['title']}{'' if apply else ' (plan only)'}")
+    if not rows:
+        rep.add("Schedule", "no approved videos to schedule")
+    con.commit()
+
+
+def publish_step(con: sqlite3.Connection, rep: Report, cfg: dict, *, dry: bool, immediate: bool = False) -> None:
     from core.youtube.publish import publish
     live = bool(cfg["live_publish"]) and not dry
     try:
-        res = publish(con, live=live, horizon_hours=cfg["publish_horizon_hours"])
+        res = publish(con, live=live, horizon_hours=cfg["publish_horizon_hours"], immediate=immediate)
     except Exception as e:  # noqa: BLE001
         rep.add("Publish", f"not run: {e}")
         return
     for r in res:
         rep.add("Publish", f"{'OK' if r['ok'] else 'BLOCKED'} {r['mode']} video {r['video_id']} {r['channel']} {r['publish_at']}"
-                           + (f" — {'; '.join(r.get('problems', []))}" if r.get("problems") else ""))
+                           + (f" {r['youtube_id']}" if r.get("youtube_id") else "")
+                           + (f" — {'; '.join(r.get('problems', []))}" if r.get("problems") else "")
+                           + (f" — {'; '.join(r['warnings'])}" if r.get("warnings") else ""))
     if not res:
         rep.add("Publish", f"nothing due in the next {cfg['publish_horizon_hours']} h"
                            + ("" if live else " (dry-run mode; live_publish is off)"))

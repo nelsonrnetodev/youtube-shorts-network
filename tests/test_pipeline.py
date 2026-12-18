@@ -280,6 +280,27 @@ def test_live_upload_with_mock_http(con):
     assert [c[0] for c in calls] == ["POST", "PUT"]
 
 
+def test_publish_now_uploads_public_without_publish_at(con):
+    from datetime import date
+    from core.pipeline import daily
+    from core.youtube.publish import publish
+    scheduled_video(con, at="2027-02-01T12:00:00Z")               # "now": no lead time needed
+    sent = []
+
+    def send(method, url, headers, data):
+        if "uploadType=resumable" in url:
+            sent.append(json.loads(data)["status"])
+            return 200, {"Location": "https://upload.example/session"}, b""
+        return 200, {}, json.dumps({"id": "nowNOW12345", "status": {"privacyStatus": "private"}}).encode()
+
+    [r] = publish(con, live=True, now=NOW, send=send, token_for=lambda ch: "tok", immediate=True)
+    assert r["ok"] and sent[0]["privacyStatus"] == "public" and "publishAt" not in sent[0]
+    assert any("kept it private" in w for w in r["warnings"])     # a locked-private upload is reported
+    assert daily.publish_now({"publish_now_until": "2026-12-18"}, date(2026, 12, 18))
+    assert not daily.publish_now({"publish_now_until": "2026-12-18"}, date(2026, 12, 19))
+    assert not daily.publish_now({}, date(2026, 12, 18))
+
+
 # --- analytics, tiers, dashboard -----------------------------------------------------
 
 def test_analytics_store_and_tiers_need_data(con):
