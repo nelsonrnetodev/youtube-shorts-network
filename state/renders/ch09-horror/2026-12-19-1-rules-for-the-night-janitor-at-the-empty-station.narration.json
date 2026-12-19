@@ -1,0 +1,14 @@
+{
+ "source": "OpenRouter elevenlabs/eleven-v4, stock voice 'callum'",
+ "provider": "openrouter",
+ "model": "elevenlabs/eleven-v4",
+ "voice": "callum",
+ "timing_source": "speech",
+ "characters": 727,
+ "cache": "data/narration/9e653c1843f19e60.raw.mp3",
+ "kind": "ai_voice",
+ "script": "/home/runner/work/youtube-shorts-network/youtube-shorts-network/channels/ch09-horror/scripts/auto/2026-12-19-1-rules-for-the-night-janitor-at-the-empty-station.md",
+ "duration_s": 64.03,
+ "engine": "OpenMotion native (HyperFrames 0.9.7 + GSAP 3.15.0)",
+ "inputs_sha": "e81962aff4a6bf2c3a2efbba481063550eff80ba40efb8064eaf41ca9198023a"
+}

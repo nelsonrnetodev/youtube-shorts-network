@@ -546,3 +546,62 @@
 - ch08-words: 13 scripts to reach the buffer; next ideas: 'Nice' Used to Mean Foolish; Were Romans Really Paid in Salt?; The Number Hidden in 'Quarantine'
 - ch09-horror: 11 scripts to reach the buffer; next ideas: Missed Call From My Own Number; Floor Zero; The Lighthouse Keeper's Last Log
 - ch10-psychology: 12 scripts to reach the buffer; next ideas: Why People Gave the Wrong Answer on Purpose; The Smoke-Filled Room; The Marshmallow Test, Revisited
+
+---
+
+## Step at 14:40 UTC
+
+# Autopilot run — 2026-12-19
+
+## Intake
+
+- no new script files
+
+## Agents
+
+- no new drafts from the agents
+- Shorts still to write (free slots today + tomorrow, minus those in hand): ch01-space 1, ch02-engineering 0, ch03-business 1, ch04-futuretech 1, ch05-history 1, ch06-food 1, ch07-maps 1, ch08-words 1, ch09-horror 0, ch10-psychology 1
+
+## Produce
+
+- video 43 (ch09-horror): rendered renders/ch09-horror/2026-12-19-1-rules-for-the-night-janitor-at-the-empty-station.mp4 ($0.058)
+- render limit (1) reached; 2 left for tomorrow
+
+## QA
+
+- video 43: passed — waiting for your sign-off
+- video 43: approved automatically — automated (P-26): reviewer agent claude-code (opus) + QA gate
+
+## Schedule
+
+- ch09-horror video 43 -> 2026-12-19T23:00:00Z Rules for the Night Janitor at the Empty Station
+
+## Publish
+
+- OK live video 43 ch09-horror 2026-12-19T23:00:00Z GCtUe0WBK7U
+
+## Buffer
+
+- ch01-space: 0/14 banked · published 4, qa_failed 3 · launch 2026-12-16 (-3 days)
+- ch02-engineering: 0/14 banked · published 5 · launch 2026-12-16 (-3 days)
+- ch03-business: 0/14 banked · published 2, rejected 1 · launch 2026-12-16 (-3 days)
+- ch04-futuretech: 0/14 banked · published 4 · launch 2026-12-16 (-3 days)
+- ch05-history: 0/14 banked · published 3, qa_failed 1, rejected 1 · launch 2026-12-16 (-3 days)
+- ch06-food: 0/14 banked · published 2, qa_failed 1 · launch 2026-12-16 (-3 days)
+- ch07-maps: 0/14 banked · published 3, qa_failed 1, rejected 1 · launch 2026-12-16 (-3 days)
+- ch08-words: 0/14 banked · published 3, qa_failed 1, rejected 1 · launch 2026-12-16 (-3 days)
+- ch09-horror: 0/14 banked · published 2, qa_failed 1, rejected 1, scripted 1 · launch 2026-12-16 (-3 days)
+- ch10-psychology: 0/14 banked · published 1, qa_failed 1, scripted 1 · launch 2026-12-16 (-3 days)
+
+## Write next
+
+- ch01-space: 11 scripts to reach the buffer; next ideas: If the Sun Were a Basketball; A Day on Venus Is Longer Than Its Year; Why There Are No Stars in Moon Landing Photos
+- ch02-engineering: 14 scripts to reach the buffer; next ideas: How a Pin Tumbler Lock Works; How a Zipper Actually Works; Inside a Mechanical Watch: the Escapement
+- ch03-business: 14 scripts to reach the buffer; next ideas: The $50 Million Netflix Deal Blockbuster Turned Down; How Apple Survived 1997; Why Costco's Hot Dog Is Still $1.50
+- ch04-futuretech: 14 scripts to reach the buffer; next ideas: Bits vs Qubits in 40 Seconds; Why Fusion Is So Hard; Solid-State Batteries: What's Actually Different
+- ch05-history: 13 scripts to reach the buffer; next ideas: The Wrong Turn in Sarajevo; The Great Emu War; The Submarine Officer Who Said No
+- ch06-food: 13 scripts to reach the buffer; next ideas: Why Onions Make You Cry; Why Popcorn Pops; The Maillard Reaction, Explained
+- ch07-maps: 13 scripts to reach the buffer; next ideas: The Town Where the Border Runs Through Houses; Half the World Lives Inside This Circle; Why Most Canadians Live Near the US Border
+- ch08-words: 13 scripts to reach the buffer; next ideas: 'Nice' Used to Mean Foolish; Were Romans Really Paid in Salt?; The Number Hidden in 'Quarantine'
+- ch09-horror: 12 scripts to reach the buffer; next ideas: Missed Call From My Own Number; Floor Zero; The Lighthouse Keeper's Last Log
+- ch10-psychology: 12 scripts to reach the buffer; next ideas: Why People Gave the Wrong Answer on Purpose; The Smoke-Filled Room; The Marshmallow Test, Revisited
