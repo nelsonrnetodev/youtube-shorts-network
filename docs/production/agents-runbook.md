@@ -66,10 +66,20 @@ this instruction:
 
 Do not review, rewrite or re-run anything yourself, and do not start more subagents.
 
-## 3. Accept and push once
+## 3. Accept, fill the empty channels, push once
 
 ```bash
 python -m core.cli agents accept      # best reviewed drafts -> scripts/drafts (up to each channel's need); the rest are logged and removed
+python -m core.cli agents needs       # channels still empty: the OpenAI drafts failed the fact check (fewer than 4 quotes on the pages)
+```
+
+For every channel `agents needs` still lists above 0 (at most 1 each), write its Short with Claude before
+pushing: one researcher subagent (`model: sonnet`, `agents brief <channel> --role researcher --count 1`), one
+writer subagent (`model: sonnet`, `agents brief <channel> --role writer --topic <topic json>`, film directions)
+and one reviewer subagent (`model: opus`, `agents brief --role reviewer --draft <draft json>`). Copy the draft
+to `channels/<id>/scripts/drafts/` only if `python -m core.cli agents check <draft>` passes. Then:
+
+```bash
 git add -A channels/*/scripts state/agents motion/lib/film/props
 git commit -m "agents: reviewed drafts <today>" && git push origin main
 ```
