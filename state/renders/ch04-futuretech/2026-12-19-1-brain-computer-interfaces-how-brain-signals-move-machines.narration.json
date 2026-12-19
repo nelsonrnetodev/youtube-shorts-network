@@ -1,0 +1,14 @@
+{
+ "source": "OpenRouter elevenlabs/eleven-v4, stock voice 'river'",
+ "provider": "openrouter",
+ "model": "elevenlabs/eleven-v4",
+ "voice": "river",
+ "timing_source": "speech",
+ "characters": 903,
+ "cache": "data/narration/a2c2ccf0bb2489de.raw.mp3",
+ "kind": "ai_voice",
+ "script": "/home/runner/work/youtube-shorts-network/youtube-shorts-network/channels/ch04-futuretech/scripts/auto/2026-12-19-1-brain-computer-interfaces-how-brain-signals-move-machines.md",
+ "duration_s": 60.2,
+ "engine": "OpenMotion native (HyperFrames 0.9.7 + GSAP 3.15.0)",
+ "inputs_sha": "63fbb6c68e08b0babb84ea470c25b48ff064ceb62b3517488e745cb830336ab2"
+}
