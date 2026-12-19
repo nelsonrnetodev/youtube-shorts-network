@@ -1,0 +1,603 @@
+{
+ "model": "elevenlabs/eleven-v4",
+ "voice": "chris",
+ "timing_source": "speech",
+ "words": [
+  {
+   "text": "How",
+   "start": 0,
+   "end": 0.16
+  },
+  {
+   "text": "do",
+   "start": 0.2,
+   "end": 0.24
+  },
+  {
+   "text": "you",
+   "start": 0.32,
+   "end": 0.4
+  },
+  {
+   "text": "flush",
+   "start": 0.52,
+   "end": 0.64
+  },
+  {
+   "text": "a",
+   "start": 0.72,
+   "end": 0.8
+  },
+  {
+   "text": "toilet",
+   "start": 0.92,
+   "end": 1.28
+  },
+  {
+   "text": "without",
+   "start": 1.36,
+   "end": 1.6
+  },
+  {
+   "text": "a",
+   "start": 1.64,
+   "end": 1.68
+  },
+  {
+   "text": "single",
+   "start": 1.84,
+   "end": 2.16
+  },
+  {
+   "text": "pump?",
+   "start": 2.24,
+   "end": 2.92
+  },
+  {
+   "text": "Physics.",
+   "start": 3.2,
+   "end": 4.04
+  },
+  {
+   "text": "Layer",
+   "start": 4.32,
+   "end": 4.56
+  },
+  {
+   "text": "one,",
+   "start": 4.72,
+   "end": 5.28
+  },
+  {
+   "text": "the",
+   "start": 5.32,
+   "end": 5.36
+  },
+  {
+   "text": "shell:",
+   "start": 5.52,
+   "end": 6.32
+  },
+  {
+   "text": "the",
+   "start": 6.4,
+   "end": 6.44
+  },
+  {
+   "text": "bowl,",
+   "start": 6.48,
+   "end": 6.96
+  },
+  {
+   "text": "and",
+   "start": 7,
+   "end": 7.04
+  },
+  {
+   "text": "the",
+   "start": 7.12,
+   "end": 7.16
+  },
+  {
+   "text": "tank",
+   "start": 7.2,
+   "end": 7.44
+  },
+  {
+   "text": "above",
+   "start": 7.52,
+   "end": 7.76
+  },
+  {
+   "text": "it",
+   "start": 7.84,
+   "end": 7.92
+  },
+  {
+   "text": "that",
+   "start": 8,
+   "end": 8.08
+  },
+  {
+   "text": "holds",
+   "start": 8.16,
+   "end": 8.4
+  },
+  {
+   "text": "the",
+   "start": 8.44,
+   "end": 8.48
+  },
+  {
+   "text": "water.",
+   "start": 8.56,
+   "end": 9.28
+  },
+  {
+   "text": "Layer",
+   "start": 9.36,
+   "end": 9.6
+  },
+  {
+   "text": "two,",
+   "start": 9.76,
+   "end": 10.32
+  },
+  {
+   "text": "the",
+   "start": 10.4,
+   "end": 10.48
+  },
+  {
+   "text": "mechanism:",
+   "start": 10.56,
+   "end": 11.52
+  },
+  {
+   "text": "a",
+   "start": 11.6,
+   "end": 11.68
+  },
+  {
+   "text": "flush",
+   "start": 11.8,
+   "end": 11.92
+  },
+  {
+   "text": "valve",
+   "start": 12,
+   "end": 12.24
+  },
+  {
+   "text": "that",
+   "start": 12.32,
+   "end": 12.4
+  },
+  {
+   "text": "releases",
+   "start": 12.48,
+   "end": 12.88
+  },
+  {
+   "text": "the",
+   "start": 12.96,
+   "end": 13.12
+  },
+  {
+   "text": "6",
+   "start": 13.24,
+   "end": 13.36
+  },
+  {
+   "text": "to",
+   "start": 13.44,
+   "end": 13.52
+  },
+  {
+   "text": "17",
+   "start": 13.6,
+   "end": 13.92
+  },
+  {
+   "text": "liters",
+   "start": 14.08,
+   "end": 14.4
+  },
+  {
+   "text": "a",
+   "start": 14.48,
+   "end": 14.56
+  },
+  {
+   "text": "tank",
+   "start": 14.68,
+   "end": 14.8
+  },
+  {
+   "text": "typically",
+   "start": 14.88,
+   "end": 15.28
+  },
+  {
+   "text": "holds,",
+   "start": 15.36,
+   "end": 16
+  },
+  {
+   "text": "and",
+   "start": 16.04,
+   "end": 16.08
+  },
+  {
+   "text": "a",
+   "start": 16.16,
+   "end": 16.24
+  },
+  {
+   "text": "valve",
+   "start": 16.36,
+   "end": 16.64
+  },
+  {
+   "text": "that",
+   "start": 16.72,
+   "end": 16.8
+  },
+  {
+   "text": "refills",
+   "start": 16.92,
+   "end": 17.28
+  },
+  {
+   "text": "it",
+   "start": 17.36,
+   "end": 17.44
+  },
+  {
+   "text": "automatically.",
+   "start": 17.56,
+   "end": 18.48
+  },
+  {
+   "text": "The",
+   "start": 18.56,
+   "end": 18.64
+  },
+  {
+   "text": "handle",
+   "start": 18.76,
+   "end": 18.88
+  },
+  {
+   "text": "is",
+   "start": 18.96,
+   "end": 19.12
+  },
+  {
+   "text": "pressed,",
+   "start": 19.32,
+   "end": 19.76
+  },
+  {
+   "text": "the",
+   "start": 19.84,
+   "end": 19.92
+  },
+  {
+   "text": "flapper",
+   "start": 19.96,
+   "end": 20.24
+  },
+  {
+   "text": "valve",
+   "start": 20.32,
+   "end": 20.64
+  },
+  {
+   "text": "lifts,",
+   "start": 20.72,
+   "end": 21.36
+  },
+  {
+   "text": "and",
+   "start": 21.4,
+   "end": 21.44
+  },
+  {
+   "text": "the",
+   "start": 21.52,
+   "end": 21.6
+  },
+  {
+   "text": "stored",
+   "start": 21.68,
+   "end": 22
+  },
+  {
+   "text": "water",
+   "start": 22.2,
+   "end": 22.4
+  },
+  {
+   "text": "falls",
+   "start": 22.48,
+   "end": 22.72
+  },
+  {
+   "text": "into",
+   "start": 22.84,
+   "end": 22.96
+  },
+  {
+   "text": "the",
+   "start": 23.04,
+   "end": 23.12
+  },
+  {
+   "text": "bowl",
+   "start": 23.2,
+   "end": 23.36
+  },
+  {
+   "text": "by",
+   "start": 23.44,
+   "end": 23.52
+  },
+  {
+   "text": "gravity.",
+   "start": 23.6,
+   "end": 24.48
+  },
+  {
+   "text": "Layer",
+   "start": 24.56,
+   "end": 24.8
+  },
+  {
+   "text": "three,",
+   "start": 24.96,
+   "end": 25.52
+  },
+  {
+   "text": "the",
+   "start": 25.6,
+   "end": 25.68
+  },
+  {
+   "text": "clever",
+   "start": 25.76,
+   "end": 26.16
+  },
+  {
+   "text": "trick:",
+   "start": 26.24,
+   "end": 26.96
+  },
+  {
+   "text": "gravity",
+   "start": 27.04,
+   "end": 27.52
+  },
+  {
+   "text": "and",
+   "start": 27.56,
+   "end": 27.6
+  },
+  {
+   "text": "the",
+   "start": 27.68,
+   "end": 27.76
+  },
+  {
+   "text": "timing",
+   "start": 27.84,
+   "end": 28.16
+  },
+  {
+   "text": "of",
+   "start": 28.2,
+   "end": 28.24
+  },
+  {
+   "text": "the",
+   "start": 28.32,
+   "end": 28.4
+  },
+  {
+   "text": "flapper",
+   "start": 28.44,
+   "end": 28.88
+  },
+  {
+   "text": "deliver",
+   "start": 29.08,
+   "end": 29.28
+  },
+  {
+   "text": "a",
+   "start": 29.36,
+   "end": 29.44
+  },
+  {
+   "text": "large",
+   "start": 29.52,
+   "end": 29.84
+  },
+  {
+   "text": "flow",
+   "start": 29.92,
+   "end": 30.08
+  },
+  {
+   "text": "of",
+   "start": 30.16,
+   "end": 30.24
+  },
+  {
+   "text": "water",
+   "start": 30.32,
+   "end": 30.56
+  },
+  {
+   "text": "in",
+   "start": 30.64,
+   "end": 30.72
+  },
+  {
+   "text": "a",
+   "start": 30.88,
+   "end": 30.96
+  },
+  {
+   "text": "short",
+   "start": 31.04,
+   "end": 31.12
+  },
+  {
+   "text": "time.",
+   "start": 31.32,
+   "end": 31.92
+  },
+  {
+   "text": "Then",
+   "start": 32.04,
+   "end": 32.16
+  },
+  {
+   "text": "the",
+   "start": 32.24,
+   "end": 32.32
+  },
+  {
+   "text": "flapper",
+   "start": 32.36,
+   "end": 32.72
+  },
+  {
+   "text": "closes,",
+   "start": 32.907,
+   "end": 33.44
+  },
+  {
+   "text": "and",
+   "start": 33.48,
+   "end": 33.52
+  },
+  {
+   "text": "the",
+   "start": 33.6,
+   "end": 33.68
+  },
+  {
+   "text": "tank",
+   "start": 33.8,
+   "end": 33.92
+  },
+  {
+   "text": "refills",
+   "start": 34,
+   "end": 34.48
+  },
+  {
+   "text": "within",
+   "start": 34.64,
+   "end": 34.8
+  },
+  {
+   "text": "seconds,",
+   "start": 34.88,
+   "end": 35.52
+  },
+  {
+   "text": "ready",
+   "start": 35.6,
+   "end": 35.84
+  },
+  {
+   "text": "for",
+   "start": 35.92,
+   "end": 36
+  },
+  {
+   "text": "the",
+   "start": 36.04,
+   "end": 36.08
+  },
+  {
+   "text": "next",
+   "start": 36.16,
+   "end": 36.4
+  },
+  {
+   "text": "flush.",
+   "start": 36.48,
+   "end": 37.44
+  },
+  {
+   "text": "So",
+   "start": 37.52,
+   "end": 37.6
+  },
+  {
+   "text": "how",
+   "start": 37.68,
+   "end": 37.76
+  },
+  {
+   "text": "do",
+   "start": 37.8,
+   "end": 37.84
+  },
+  {
+   "text": "you",
+   "start": 37.92,
+   "end": 38
+  },
+  {
+   "text": "flush",
+   "start": 38.12,
+   "end": 38.24
+  },
+  {
+   "text": "without",
+   "start": 38.36,
+   "end": 38.48
+  },
+  {
+   "text": "a",
+   "start": 38.56,
+   "end": 38.64
+  },
+  {
+   "text": "single",
+   "start": 38.72,
+   "end": 38.96
+  },
+  {
+   "text": "pump?",
+   "start": 39.04,
+   "end": 39.76
+  },
+  {
+   "text": "Just",
+   "start": 39.84,
+   "end": 40.08
+  },
+  {
+   "text": "gravity",
+   "start": 40.16,
+   "end": 40.64
+  },
+  {
+   "text": "and",
+   "start": 40.68,
+   "end": 40.72
+  },
+  {
+   "text": "timing.",
+   "start": 40.8,
+   "end": 41.6
+  }
+ ],
+ "characters": 652
+}

@@ -1,0 +1,14 @@
+{
+ "source": "OpenRouter elevenlabs/eleven-v4, stock voice 'chris'",
+ "provider": "openrouter",
+ "model": "elevenlabs/eleven-v4",
+ "voice": "chris",
+ "timing_source": "speech",
+ "characters": 652,
+ "cache": "data/narration/414461e7de2305d5.raw.mp3",
+ "kind": "ai_voice",
+ "script": "/home/runner/work/youtube-shorts-network/youtube-shorts-network/channels/ch02-engineering/scripts/auto/2026-12-19-1-how-a-gravity-toilet-flushes-without-a-pump.md",
+ "duration_s": 43.0,
+ "engine": "OpenMotion native (HyperFrames 0.9.7 + GSAP 3.15.0)",
+ "inputs_sha": "2aef33602167ec9d639b1aa8965b477ce2341d998b141979f742fa8f29efa0b6"
+}
