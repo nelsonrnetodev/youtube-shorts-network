@@ -159,14 +159,14 @@ def test_needs_counts_free_slots_minus_videos_in_hand(tmp_path):
     live = network()
     net = {**live, "agents": {**live["agents"], "max_new_per_channel": 99}}
     at_0830 = datetime(2026, 12, 17, 11, 30, tzinfo=timezone.utc)     # 08:30 in Brasília
-    assert set(autopilot.needs(con, live, at_0830).values()) == {2}    # capped at one day's cadence per run
+    assert set(autopilot.needs(con, live, at_0830).values()) == {1}    # capped at one day's cadence per run (P-38)
     want = autopilot.needs(con, net, at_0830)
-    assert set(want) == {d for d in agents.all_channels()} and set(want.values()) == {4}   # today 2 + tomorrow 2
-    at_1000 = datetime(2026, 12, 17, 13, 0, tzinfo=timezone.utc)      # 10:00: the 11:00 slot is too close to write for
-    assert set(autopilot.needs(con, net, at_1000).values()) == {3}
+    assert set(want) == {d for d in agents.all_channels()} and set(want.values()) == {2}   # today 20:00 + tomorrow 20:00
+    late = datetime(2026, 12, 17, 21, 30, tzinfo=timezone.utc)        # 18:30: the 20:00 slot is too close to write for
+    assert set(autopilot.needs(con, net, late).values()) == {1}
     same_day = {**net, "agents": {**net["agents"], "days_ahead": 0}}
-    assert set(autopilot.needs(con, same_day, at_0830).values()) == {2}
-    assert set(autopilot.needs(con, same_day, at_1000).values()) == {1}
+    assert set(autopilot.needs(con, same_day, at_0830).values()) == {1}
+    assert set(autopilot.needs(con, same_day, late).values()) == {0}
 
 
 def test_autopilot_plan_only_finalizes_nothing(tmp_path, monkeypatch):

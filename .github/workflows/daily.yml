@@ -4,7 +4,7 @@ name: daily
 # (researcher, writer, reviewer) and pushes one draft per Short to channels/*/scripts/drafts/.
 # That push starts this workflow. It verifies every fact against its source page, turns passing
 # drafts into scripts, narrates them (OpenRouter: narration only), renders, runs the QA gate and
-# uploads approved Shorts as private + publishAt for their 11:00 and 20:00 slots, one day ahead.
+# uploads approved Shorts as private + publishAt for their 20:00 slot (P-38: 1 a day per channel).
 # The 10:30 schedule is the fallback if the push did not start a run.
 #
 # Scheduled runs respect production.scheduled_runs_from (network/network.yaml). A manual run is a

@@ -12,25 +12,25 @@ launch:
   wave_2: {date: "2026-12-16", channels: [ch01-space, ch02-engineering, ch04-futuretech, ch06-food, ch10-psychology], pipeline: "OpenMotion explainer"}
   pre_launch_buffer: {shorts: 14, complete_series_seasons: 1}   # banked, QA-approved per channel before day 1
 
-# P-27 (owner, 2026-12-16): 2 Shorts a day on every channel, at 11:00 and 20:00 America/Sao_Paulo.
+# P-38 (owner, 2026-12-19): 1 Short a day on every channel, at 20:00 America/Sao_Paulo (replaces P-27: 2 a day at 11:00 and 20:00).
 # series_day: the weekday a new Series episode goes out (fixed day = appointment viewing).
 publish_slots:
-  ch01-space:       {short: "11:00", series_day: Sun}
-  ch02-engineering: {short: "11:00", series_day: Wed}
-  ch03-business:    {short: "11:00", series_day: Tue}
-  ch04-futuretech:  {short: "11:00", series_day: Tue}
-  ch05-history:     {short: "11:00", series_day: Sat}
-  ch06-food:        {short: "11:00", series_day: Sun}
-  ch07-maps:        {short: "11:00", series_day: Thu}
-  ch08-words:       {short: "11:00", series_day: Mon}
-  ch09-horror:      {short: "11:00", series_day: Fri}
-  ch10-psychology:  {short: "11:00", series_day: Thu}
-  next_short_offset_hours: 9   # 11:00 + 9 h = 20:00
+  ch01-space:       {short: "20:00", series_day: Sun}
+  ch02-engineering: {short: "20:00", series_day: Wed}
+  ch03-business:    {short: "20:00", series_day: Tue}
+  ch04-futuretech:  {short: "20:00", series_day: Tue}
+  ch05-history:     {short: "20:00", series_day: Sat}
+  ch06-food:        {short: "20:00", series_day: Sun}
+  ch07-maps:        {short: "20:00", series_day: Thu}
+  ch08-words:       {short: "20:00", series_day: Mon}
+  ch09-horror:      {short: "20:00", series_day: Fri}
+  ch10-psychology:  {short: "20:00", series_day: Thu}
+  next_short_offset_hours: 9   # only used by a tier with more than 1 Short a day
 
 # 3 Shorts/day is a quality ceiling, not a target (rule 6: no mass-produced content).
 cadence_tiers:
-  test:  {shorts_per_day: 2, series_episodes_per_week: 1}   # P-27: owner set 2/day for every channel from day 1
-  grow:  {shorts_per_day: 2, series_episodes_per_week: 2}
+  test:  {shorts_per_day: 1, series_episodes_per_week: 1}   # P-38: owner set 1/day at 20:00 for every channel (2026-12-19)
+  grow:  {shorts_per_day: 1, series_episodes_per_week: 1}   # P-38: 1/day until the owner raises it
   scale: {shorts_per_day: 3, series_episodes_per_week: 3}
 
 # Promotion between tiers is evaluated every 30 days against the NETWORK median
@@ -99,8 +99,8 @@ qa:
 # per Google Cloud project (doc 05); we stop well below it.
 # Daily production run (python -m core.cli daily; core/pipeline/daily.py)
 production:
-  daily_render_limit: 22           # owner 2026-12-18: stop lifted; 19 re-renders today, 20 new Shorts a day from 19/12
-  daily_narration_budget_usd: 1.30 # ~ $0.056 per Short (measured): 20 Shorts a day + margin
+  daily_render_limit: 12           # P-38: 10 Shorts a day (1 per channel) + 2 spare
+  daily_narration_budget_usd: 0.70 # ~ $0.056 per Short (measured): 10 Shorts a day + margin
   min_balance_usd: 0.50            # never narrate if it would take the OpenRouter balance below this
   schedule_horizon_days: 75        # approved videos get slots this far ahead (never before the launch date)
   publish_horizon_hours: 48        # uploads go up (private + publishAt) when due within this window
@@ -132,5 +132,5 @@ agents:
   max_topics: 4                    # topics proposed per channel (at least count + 2); only those with 3+ verified facts are written
   signals: true                    # top recent niche Shorts titles (YouTube Data API) as pattern signals, when a key is set
   min_minutes_before_slot: 75      # a slot closer than this is not written for (render + upload time)
-  max_new_per_channel: 2           # cap per channel per run: one day's cadence (P-27), so a catch-up day stays in budget
+  max_new_per_channel: 1           # cap per channel per run: one day's cadence (P-38), so a catch-up day stays in budget
   days_ahead: 1                    # write for today's remaining slots and tomorrow's: each day's Shorts are uploaded the day before
