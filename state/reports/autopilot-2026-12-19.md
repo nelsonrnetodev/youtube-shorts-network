@@ -1,0 +1,76 @@
+# Autopilot run — 2026-12-19
+
+## Intake
+
+- video 34 channels/ch01-space/scripts/auto/2026-12-19-1-you-just-landed-on-titan-and-it-s-about-to-rain.md: script QA passed
+- video 35 channels/ch02-engineering/scripts/auto/2026-12-19-1-how-a-gravity-toilet-flushes-without-a-pump.md: script QA passed
+- video 36 channels/ch02-engineering/scripts/auto/2026-12-19-2-the-hidden-solenoid-that-snaps-every-pinball-flipper.md: script QA passed
+- video 37 channels/ch03-business/scripts/auto/2026-12-19-1-blockbuster-passed-on-netflix-for-50-million.md: script QA passed
+- video 38 channels/ch04-futuretech/scripts/auto/2026-12-19-1-brain-computer-interfaces-how-brain-signals-move-machines.md: script QA passed
+- video 39 channels/ch05-history/scripts/auto/2026-12-19-1-the-wrong-turn-that-stalled-in-front-of-an-assassin.md: script QA passed
+- video 40 channels/ch06-food/scripts/auto/2026-12-19-1-your-onion-is-fighting-back-the-chemistry-behind-the-tears.md: script QA passed
+- video 41 channels/ch07-maps/scripts/auto/2026-12-19-1-why-almost-all-of-egypt-lives-along-one-river.md: script QA passed
+- video 42 channels/ch08-words/scripts/auto/2026-12-19-1-salary-really-comes-from-salt-the-soldier-story-doesn-t.md: script QA passed
+- video 43 channels/ch09-horror/scripts/auto/2026-12-19-1-rules-for-the-night-janitor-at-the-empty-station.md: script QA passed
+- video 44 channels/ch09-horror/scripts/auto/2026-12-19-2-don-t-open-the-toll-booth-window-at-3-12-a-m.md: script QA passed
+- video 45 channels/ch10-psychology/scripts/auto/2026-12-19-1-count-the-passes-half-of-viewers-missed-the-gorilla.md: script QA passed
+
+## Agents
+
+- ch01-space 2026-12-19-1.json: script channels/ch01-space/scripts/auto/2026-12-19-1-you-just-landed-on-titan-and-it-s-about-to-rain.md
+- ch02-engineering 2026-12-19-1.json: script channels/ch02-engineering/scripts/auto/2026-12-19-1-how-a-gravity-toilet-flushes-without-a-pump.md
+- ch02-engineering 2026-12-19-2.json: script channels/ch02-engineering/scripts/auto/2026-12-19-2-the-hidden-solenoid-that-snaps-every-pinball-flipper.md
+- ch03-business 2026-12-19-1.json: script channels/ch03-business/scripts/auto/2026-12-19-1-blockbuster-passed-on-netflix-for-50-million.md
+- ch04-futuretech 2026-12-19-1.json: script channels/ch04-futuretech/scripts/auto/2026-12-19-1-brain-computer-interfaces-how-brain-signals-move-machines.md
+- ch05-history 2026-12-19-1.json: script channels/ch05-history/scripts/auto/2026-12-19-1-the-wrong-turn-that-stalled-in-front-of-an-assassin.md
+- ch06-food 2026-12-19-1.json: script channels/ch06-food/scripts/auto/2026-12-19-1-your-onion-is-fighting-back-the-chemistry-behind-the-tears.md
+- ch07-maps 2026-12-19-1.json: script channels/ch07-maps/scripts/auto/2026-12-19-1-why-almost-all-of-egypt-lives-along-one-river.md
+- ch08-words 2026-12-19-1.json: script channels/ch08-words/scripts/auto/2026-12-19-1-salary-really-comes-from-salt-the-soldier-story-doesn-t.md
+- ch09-horror 2026-12-19-1.json: script channels/ch09-horror/scripts/auto/2026-12-19-1-rules-for-the-night-janitor-at-the-empty-station.md
+- ch09-horror 2026-12-19-2.json: script channels/ch09-horror/scripts/auto/2026-12-19-2-don-t-open-the-toll-booth-window-at-3-12-a-m.md
+- ch10-psychology 2026-12-19-1.json: script channels/ch10-psychology/scripts/auto/2026-12-19-1-count-the-passes-half-of-viewers-missed-the-gorilla.md
+- Shorts still to write (free slots today + tomorrow, minus those in hand): ch01-space 1, ch02-engineering 0, ch03-business 1, ch04-futuretech 1, ch05-history 1, ch06-food 1, ch07-maps 1, ch08-words 1, ch09-horror 0, ch10-psychology 1
+
+## Produce
+
+- video 34 (ch01-space): rendered renders/ch01-space/2026-12-19-1-you-just-landed-on-titan-and-it-s-about-to-rain.mp4 ($0.054)
+- render limit (1) reached; 11 left for tomorrow
+
+## QA
+
+- video 34: passed — waiting for your sign-off
+- video 34: approved automatically — automated (P-26): reviewer agent claude-code (opus) + QA gate
+
+## Schedule
+
+- ch01-space video 34 -> 2026-12-19T23:00:00Z You Just Landed on Titan, and It's About to Rain
+
+## Publish
+
+- OK live video 34 ch01-space 2026-12-19T23:00:00Z 0tkNcdD9_cg
+
+## Buffer
+
+- ch01-space: 0/14 banked · published 4, qa_failed 3 · launch 2026-12-16 (-3 days)
+- ch02-engineering: 0/14 banked · published 3, scripted 2 · launch 2026-12-16 (-3 days)
+- ch03-business: 0/14 banked · published 1, rejected 1, scripted 1 · launch 2026-12-16 (-3 days)
+- ch04-futuretech: 0/14 banked · published 3, scripted 1 · launch 2026-12-16 (-3 days)
+- ch05-history: 0/14 banked · published 2, qa_failed 1, rejected 1, scripted 1 · launch 2026-12-16 (-3 days)
+- ch06-food: 0/14 banked · published 1, qa_failed 1, scripted 1 · launch 2026-12-16 (-3 days)
+- ch07-maps: 0/14 banked · published 2, qa_failed 1, rejected 1, scripted 1 · launch 2026-12-16 (-3 days)
+- ch08-words: 0/14 banked · published 2, qa_failed 1, rejected 1, scripted 1 · launch 2026-12-16 (-3 days)
+- ch09-horror: 0/14 banked · published 1, qa_failed 1, rejected 1, scripted 2 · launch 2026-12-16 (-3 days)
+- ch10-psychology: 0/14 banked · published 1, qa_failed 1, scripted 1 · launch 2026-12-16 (-3 days)
+
+## Write next
+
+- ch01-space: 11 scripts to reach the buffer; next ideas: If the Sun Were a Basketball; A Day on Venus Is Longer Than Its Year; Why There Are No Stars in Moon Landing Photos
+- ch02-engineering: 12 scripts to reach the buffer; next ideas: How a Pin Tumbler Lock Works; How a Zipper Actually Works; Inside a Mechanical Watch: the Escapement
+- ch03-business: 13 scripts to reach the buffer; next ideas: The $50 Million Netflix Deal Blockbuster Turned Down; How Apple Survived 1997; Why Costco's Hot Dog Is Still $1.50
+- ch04-futuretech: 13 scripts to reach the buffer; next ideas: Bits vs Qubits in 40 Seconds; Why Fusion Is So Hard; Solid-State Batteries: What's Actually Different
+- ch05-history: 12 scripts to reach the buffer; next ideas: The Wrong Turn in Sarajevo; The Great Emu War; The Submarine Officer Who Said No
+- ch06-food: 12 scripts to reach the buffer; next ideas: Why Onions Make You Cry; Why Popcorn Pops; The Maillard Reaction, Explained
+- ch07-maps: 12 scripts to reach the buffer; next ideas: The Town Where the Border Runs Through Houses; Half the World Lives Inside This Circle; Why Most Canadians Live Near the US Border
+- ch08-words: 12 scripts to reach the buffer; next ideas: 'Nice' Used to Mean Foolish; Were Romans Really Paid in Salt?; The Number Hidden in 'Quarantine'
+- ch09-horror: 11 scripts to reach the buffer; next ideas: Missed Call From My Own Number; Floor Zero; The Lighthouse Keeper's Last Log
+- ch10-psychology: 12 scripts to reach the buffer; next ideas: Why People Gave the Wrong Answer on Purpose; The Smoke-Filled Room; The Marshmallow Test, Revisited

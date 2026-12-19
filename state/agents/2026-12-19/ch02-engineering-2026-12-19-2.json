@@ -178,5 +178,43 @@
     "narration": "Since the flipper age, every modern pinball machine has these coils. One hidden coil behind every flip."
    }
   ]
+ },
+ "facts_checked": [
+  {
+   "id": "f1",
+   "claim": "The earliest pinball flippers were introduced in 1932 with the Hercules Novelty Company's Double-Shuffle.",
+   "source_url": "https://en.wikipedia.org/wiki/Pinball",
+   "quote": "1932 also saw the earliest version of flippers used on a pinball machine with the Hercules Novelty Company's Double-Shuffle.",
+   "verified": true,
+   "why": "quote found on the page"
+  },
+  {
+   "id": "f2",
+   "claim": "The familiar dual-inward-facing flipper design appeared in January 1950 with Gottlieb's Just 21.",
+   "source_url": "https://en.wikipedia.org/wiki/Pinball",
+   "quote": "The familiar dual-inward-facing-flipper design was Gottlieb's Just 21 released in January 1950.",
+   "verified": true,
+   "why": "quote found on the page"
+  },
+  {
+   "id": "f3",
+   "claim": "Solenoids, electromagnets that cause a metal plunger to move, are found in every modern pinball machine since the flipper age.",
+   "source_url": "https://en.wikipedia.org/wiki/Pinball",
+   "quote": "Solenoids or coils : These are found in every modern pinball machine since the flipper age. They are usually hidden under the playfield, or covered by playfield components.",
+   "verified": true,
+   "why": "quote found on the page"
+  },
+  {
+   "id": "f4",
+   "claim": "By applying power to the solenoid coil, a magnetic field causes a metal plunger to move, enabling the flipper to snap back instantly.",
+   "source_url": "https://en.wikipedia.org/wiki/Pinball",
+   "quote": "By applying power to the coil, the magnetic field created by electromagnetism causes a metal object (usually called a plunger) to move.",
+   "verified": true,
+   "why": "quote found on the page"
+  }
+ ],
+ "result": {
+  "script": "channels/ch02-engineering/scripts/auto/2026-12-19-2-the-hidden-solenoid-that-snaps-every-pinball-flipper.md",
+  "problems": []
  }
 }

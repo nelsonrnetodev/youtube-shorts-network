@@ -184,5 +184,59 @@
     "narration": "So the thin green line is the country. About 99% of Egyptians use about 5.5% of the land. What does your own country's map hide?"
    }
   ]
+ },
+ "facts_checked": [
+  {
+   "id": "f1",
+   "claim": "About 99% of Egyptians use about 5.5% of the land area.",
+   "source_url": "https://en.wikipedia.org/wiki/Egypt",
+   "quote": "population centres are concentrated along the narrow Nile Valley and Delta, meaning that about 99% of the population uses about 5.5% of the total land area.",
+   "verified": true,
+   "why": "quote found on the page"
+  },
+  {
+   "id": "f2",
+   "claim": "Egypt is the 29th largest country, about 1,001,450 square kilometres.",
+   "source_url": "https://en.wikipedia.org/wiki/Egypt",
+   "quote": "At 1,001,450 square kilometres (386,660 sq mi), it is the world's 29th largest country.",
+   "verified": true,
+   "why": "quote found on the page"
+  },
+  {
+   "id": "f3",
+   "claim": "The Nile provides about 90% of Egypt's water.",
+   "source_url": "https://en.wikipedia.org/wiki/Egypt",
+   "quote": "which provides approximately 90% of the country's total water resources, with an annual share of 55 billion cubic metres, unchanged since 1954.",
+   "verified": true,
+   "why": "quote found on the page"
+  },
+  {
+   "id": "f4",
+   "claim": "The Nile banks area where people live is about 40,000 square kilometres and holds the only arable land.",
+   "source_url": "https://en.wikipedia.org/wiki/Egypt",
+   "quote": "The great majority of its people live near the banks of the Nile River, an area of about 40,000 square kilometres (15,000 sq mi), where the only arable land is found.",
+   "verified": true,
+   "why": "quote found on the page"
+  },
+  {
+   "id": "f5",
+   "claim": "Nile regions average over 1,540 people per square kilometre versus 96 for the country overall.",
+   "source_url": "https://en.wikipedia.org/wiki/Demographics_of_Egypt",
+   "quote": "containing an average of over 1,540 people per km 2 , as compared to 96 persons per km 2  for the country as a whole.",
+   "verified": true,
+   "why": "quote found on the page"
+  },
+  {
+   "id": "f6",
+   "claim": "Egypt had about 3 million people when Napoleon invaded in 1798.",
+   "source_url": "https://en.wikipedia.org/wiki/Egypt",
+   "quote": "Egypt's population was estimated at 3 million when Napoleon invaded the country in 1798.",
+   "verified": true,
+   "why": "quote found on the page"
+  }
+ ],
+ "result": {
+  "script": "channels/ch07-maps/scripts/auto/2026-12-19-1-why-almost-all-of-egypt-lives-along-one-river.md",
+  "problems": []
  }
 }

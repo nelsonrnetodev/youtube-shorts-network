@@ -188,5 +188,43 @@
     "narration": "Gravity and careful valve timing do all the work, flushing your toilet clean without a single motor or pump."
    }
   ]
+ },
+ "facts_checked": [
+  {
+   "id": "f1",
+   "claim": "A gravity toilet tank typically holds between 6 and 17 liters of water to flush the bowl quickly.",
+   "source_url": "https://en.wikipedia.org/wiki/Flush_toilet",
+   "quote": "The tank typically collects between 6 and 17 L (1.6 and 4.5 US gallons) of water over a perio …",
+   "verified": true,
+   "why": "quote found on the page"
+  },
+  {
+   "id": "f2",
+   "claim": "The flushing system in gravity toilets uses a mechanical flush valve to release water from the tank and automatically refill it.",
+   "source_url": "https://en.wikipedia.org/wiki/Flush_toilet",
+   "quote": "Flush tanks or cisterns usually incorporate a mechanism to release water from the tank and an automatic valve to allow the cistern to be refilled automatically.",
+   "verified": true,
+   "why": "quote found on the page"
+  },
+  {
+   "id": "f3",
+   "claim": "Flushing starts by the handle being pressed, lifting a flapper valve to release stored water by gravity into the bowl.",
+   "source_url": "https://en.wikipedia.org/wiki/Flush_toilet",
+   "quote": "The handle is pressed and the flush cycle begins. The flapper has closed, and the tank refills within seconds.",
+   "verified": true,
+   "why": "quote found on the page"
+  },
+  {
+   "id": "f4",
+   "claim": "Gravity and the timing of the flapper valve opening provide a large volume of water flow in a short time to flush the toilet without a pump.",
+   "source_url": "https://en.wikipedia.org/wiki/Flush_toilet",
+   "quote": "The flushing system provides a large flow of water into the bowl. They normally take the form of either fixed tanks of water or flush valves.",
+   "verified": true,
+   "why": "quote found on the page"
+  }
+ ],
+ "result": {
+  "script": "channels/ch02-engineering/scripts/auto/2026-12-19-1-how-a-gravity-toilet-flushes-without-a-pump.md",
+  "problems": []
  }
 }

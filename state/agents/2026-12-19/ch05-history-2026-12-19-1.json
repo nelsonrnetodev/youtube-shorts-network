@@ -201,5 +201,67 @@
     "narration": "What if the driver had stayed on the plan? We cannot know. But a wrong turn and a stalled engine may have started it all."
    }
   ]
+ },
+ "facts_checked": [
+  {
+   "id": "f1",
+   "claim": "A bomb thrown at the Archduke's car bounced off the folded-back cover into the street.",
+   "source_url": "https://en.wikipedia.org/wiki/Assassination_of_Archduke_Franz_Ferdinand",
+   "quote": "The bomb bounced off the folded back convertible cover into the street.",
+   "verified": true,
+   "why": "quote found on the page"
+  },
+  {
+   "id": "f2",
+   "claim": "After the bombing, the couple dropped their program to visit the wounded at the hospital.",
+   "source_url": "https://en.wikipedia.org/wiki/Assassination_of_Archduke_Franz_Ferdinand",
+   "quote": "Franz Ferdinand and Sophie gave up their planned program in favour of visiting the wounded from the bombing, at the hospital.",
+   "verified": true,
+   "why": "quote found on the page"
+  },
+  {
+   "id": "f3",
+   "claim": "The driver turned right at the Latin Bridge, as the two cars ahead had done.",
+   "source_url": "https://en.wikipedia.org/wiki/Assassination_of_Archduke_Franz_Ferdinand",
+   "quote": "the Archduke's driver, Leopold Lojka, took a right turn at the Latin Bridge just as the two drivers ahead of him had done.",
+   "verified": false,
+   "why": "quote not found on the page"
+  },
+  {
+   "id": "f4",
+   "claim": "Governor Potiorek shouted that the driver was going the wrong way.",
+   "source_url": "https://en.wikipedia.org/wiki/Assassination_of_Archduke_Franz_Ferdinand",
+   "quote": "Governor Potiorek, who was sharing the third vehicle with the Imperial couple, called out to the driver to stop as he was going the wrong way.",
+   "verified": true,
+   "why": "quote found on the page"
+  },
+  {
+   "id": "f5",
+   "claim": "The driver stalled the engine trying to reverse, near where Princip stood.",
+   "source_url": "https://en.wikipedia.org/wiki/Assassination_of_Archduke_Franz_Ferdinand",
+   "quote": "when he attempted to put the car into reverse gear he accidentally stalled the engine close to where Princip was standing.",
+   "verified": true,
+   "why": "quote found on the page"
+  },
+  {
+   "id": "f6",
+   "claim": "The sandwich story is a myth: no primary sources from the time mention it.",
+   "source_url": "https://en.wikipedia.org/wiki/Assassination_of_Archduke_Franz_Ferdinand",
+   "quote": "There is a myth which states that Princip had eaten a sandwich at Schiller's delicatessen just prior to the shooting, but there are no primary sources from the time which mention this.",
+   "verified": true,
+   "why": "quote found on the page"
+  },
+  {
+   "id": "f7",
+   "claim": "Austria-Hungary declared war on 28 July 1914.",
+   "source_url": "https://en.wikipedia.org/wiki/Assassination_of_Archduke_Franz_Ferdinand",
+   "quote": "Austria-Hungary then declared war and mobilized the portion of its army that would face the (already mobilized) Serbian Army on 28 July 1914.",
+   "verified": true,
+   "why": "quote found on the page"
+  }
+ ],
+ "result": {
+  "script": "channels/ch05-history/scripts/auto/2026-12-19-1-the-wrong-turn-that-stalled-in-front-of-an-assassin.md",
+  "problems": []
  }
 }

@@ -194,5 +194,59 @@
     "narration": "It shows that people busy with a task can miss something big. So if you would have missed it, you are in good company. A busy mind can miss a gorilla."
    }
   ]
+ },
+ "facts_checked": [
+  {
+   "id": "f1",
+   "claim": "The paper by Simons and Chabris appeared in the journal Perception in 1999.",
+   "source_url": "https://en.wikipedia.org/wiki/Inattentional_blindness",
+   "quote": "was published in the journal Perception in 1999.",
+   "verified": true,
+   "why": "quote found on the page"
+  },
+  {
+   "id": "f2",
+   "claim": "Viewers watched a short video of two groups passing a basketball, in black or white T-shirts.",
+   "source_url": "https://en.wikipedia.org/wiki/Inattentional_blindness",
+   "quote": "asked subjects to watch a short video of two groups of people (either wearing black or white T-shirts) passing a basketball around.",
+   "verified": true,
+   "why": "quote found on the page"
+  },
+  {
+   "id": "f3",
+   "claim": "In one version a person in a full gorilla suit walks through the scene.",
+   "source_url": "https://en.wikipedia.org/wiki/Inattentional_blindness",
+   "quote": "In different versions of the video a person walks through the scene carrying an umbrella (as discussed above) or wearing a full gorilla suit.",
+   "verified": true,
+   "why": "quote found on the page"
+  },
+  {
+   "id": "f4",
+   "claim": "In most groups, 50% of subjects did not report seeing the gorilla.",
+   "source_url": "https://en.wikipedia.org/wiki/Inattentional_blindness",
+   "quote": "In most groups, 50% of the subjects did not report seeing the gorilla",
+   "verified": true,
+   "why": "quote found on the page"
+  },
+  {
+   "id": "f5",
+   "claim": "Out of 228 participants, only 194 who counted the passes correctly were used for the statistics.",
+   "source_url": "https://en.wikipedia.org/wiki/Inattentional_blindness",
+   "quote": "Out of 228 participants of the tests, only 194",
+   "verified": true,
+   "why": "quote found on the page"
+  },
+  {
+   "id": "f6",
+   "claim": "In one of the 16 tests the percentage was as low as 8%.",
+   "source_url": "https://en.wikipedia.org/wiki/Inattentional_blindness",
+   "quote": "The percentage was even as low as 8% in one of the 16 tests performed.",
+   "verified": true,
+   "why": "quote found on the page"
+  }
+ ],
+ "result": {
+  "script": "channels/ch10-psychology/scripts/auto/2026-12-19-1-count-the-passes-half-of-viewers-missed-the-gorilla.md",
+  "problems": []
  }
 }

@@ -184,5 +184,43 @@
     "narration": "So salary really does come from pertaining to salt. The soldiers paid in salt? Just a salty myth."
    }
   ]
+ },
+ "facts_checked": [
+  {
+   "id": "f1",
+   "claim": "The word 'salary' comes from Latin salarium 'pertaining to salt', but the connection to soldiers being paid in salt is a myth.",
+   "source_url": "https://en.wikipedia.org/wiki/Salary",
+   "quote": "The word \"salary\" comes from Latin salarium 'pertaining to salt' (sal 'salt'), but the exact connection is not known; a persistent modern claim that the Roman Legions were sometimes paid in salt… is baseless.",
+   "verified": true,
+   "why": "quote found on the page"
+  },
+  {
+   "id": "f2",
+   "claim": "The idea that Roman soldiers were paid directly in salt or given a salt allowance is unsupported by ancient sources.",
+   "source_url": "https://en.wikipedia.org/wiki/Salary",
+   "quote": "It may have been a salt allowance, but even that is not supported by ancient sources.",
+   "verified": true,
+   "why": "quote found on the page"
+  },
+  {
+   "id": "f3",
+   "claim": "By the time of the Hebrew Book of Ezra (550 to 450 BCE), receiving salt from a person was synonymous with drawing sustenance, taking pay, or being in that person's service.",
+   "source_url": "https://en.wikipedia.org/wiki/Salary",
+   "quote": "By the time of the Hebrew Book of Ezra (… 550 to 450 BCE), receiving salt from a person was synonymous with drawing sustenance, taking pay, or being in that person's service.",
+   "verified": true,
+   "why": "quote found on the page"
+  },
+  {
+   "id": "f4",
+   "claim": "The first daily paid salary records include Mesopotamian workers' daily beer rations around 3100 BCE.",
+   "source_url": "https://en.wikipedia.org/wiki/Salary",
+   "quote": "A cuneiform inscribed clay tablet dated about 3100 BCE provides a record of the daily beer rations for workers in Mesopotamia.",
+   "verified": true,
+   "why": "quote found on the page"
+  }
+ ],
+ "result": {
+  "script": "channels/ch08-words/scripts/auto/2026-12-19-1-salary-really-comes-from-salt-the-soldier-story-doesn-t.md",
+  "problems": []
  }
 }

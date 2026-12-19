@@ -1,0 +1,14 @@
+{
+ "source": "OpenRouter elevenlabs/eleven-v4, stock voice 'brian'",
+ "provider": "openrouter",
+ "model": "elevenlabs/eleven-v4",
+ "voice": "brian",
+ "timing_source": "speech",
+ "characters": 671,
+ "cache": "data/narration/220786fbf8cab216.raw.mp3",
+ "kind": "ai_voice",
+ "script": "/home/runner/work/youtube-shorts-network/youtube-shorts-network/channels/ch01-space/scripts/auto/2026-12-19-1-you-just-landed-on-titan-and-it-s-about-to-rain.md",
+ "duration_s": 50.67,
+ "engine": "OpenMotion native (HyperFrames 0.9.7 + GSAP 3.15.0)",
+ "inputs_sha": "abcc4c8baafa5e95263e12e130026e2e87932c11cfd44e21b5681964b3cc7abc"
+}

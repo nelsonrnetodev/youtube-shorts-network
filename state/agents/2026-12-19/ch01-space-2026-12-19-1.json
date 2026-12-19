@@ -213,5 +213,51 @@
     "narration": "And that’s what a thunderstorm feels like on Titan—cold, heavy, and strangely silent beneath its alien sky."
    }
   ]
+ },
+ "facts_checked": [
+  {
+   "id": "f1",
+   "claim": "Titan has a thick atmosphere with a surface pressure about 1.45 times that of Earth.",
+   "source_url": "https://en.wikipedia.org/wiki/Titan_(moon)#Atmosphere",
+   "quote": "Atmosphere Surface pressure 146.7 kPa ( 1.45 atm ) Composition by volume Variable Stratosphere : 98.4% nitrogen ( N 2 ), 1.4% methane ( CH 4 ), 0.2% hydrogen ( H 2 )",
+   "verified": true,
+   "why": "quote found on the page"
+  },
+  {
+   "id": "f2",
+   "claim": "Titan’s atmosphere extends nearly 600 kilometers into space, about ten times higher than Earth's atmosphere.",
+   "source_url": "https://solarsystem.nasa.gov/moons/saturn-moons/titan/in-depth/",
+   "quote": "the atmosphere extends to an altitude 10 times higher than Earth's—nearly 370 miles (600 kilometers) into space.",
+   "verified": true,
+   "why": "quote found on the page"
+  },
+  {
+   "id": "f3",
+   "claim": "Titan’s surface temperature averages around -179 degrees Celsius (-290 degrees Fahrenheit).",
+   "source_url": "https://solarsystem.nasa.gov/moons/saturn-moons/titan/in-depth/",
+   "quote": "Here it is so cold (-290 degrees Fahrenheit or -179 degrees Celsius) that water ice plays the role of rock.",
+   "verified": true,
+   "why": "quote found on the page"
+  },
+  {
+   "id": "f4",
+   "claim": "Titan has rivers, lakes, and seas of liquid methane and ethane on its surface.",
+   "source_url": "https://solarsystem.nasa.gov/moons/saturn-moons/titan/in-depth/",
+   "quote": "It has clouds, rain, rivers, lakes and seas of liquid hydrocarbons like methane and ethane.",
+   "verified": true,
+   "why": "quote found on the page"
+  },
+  {
+   "id": "f5",
+   "claim": "The atmospheric pressure on Titan's surface is about 60 percent greater than on Earth.",
+   "source_url": "https://solarsystem.nasa.gov/moons/saturn-moons/titan/in-depth/",
+   "quote": "At the surface of Titan, the atmospheric pressure is about 60 percent greater than on Earth—roughly the same pressure a person would feel swimming about 50 feet (15 meters) below the surface in the ocean on Earth.",
+   "verified": true,
+   "why": "quote found on the page"
+  }
+ ],
+ "result": {
+  "script": "channels/ch01-space/scripts/auto/2026-12-19-1-you-just-landed-on-titan-and-it-s-about-to-rain.md",
+  "problems": []
  }
 }

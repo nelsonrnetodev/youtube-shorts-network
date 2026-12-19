@@ -155,5 +155,9 @@
     "narration": "Because whoever—or whatever—comes at 3:12... you’re not meant to meet it. I’m Ezra Vale. That call wasn’t a mistake."
    }
   ]
+ },
+ "result": {
+  "script": "channels/ch09-horror/scripts/auto/2026-12-19-2-don-t-open-the-toll-booth-window-at-3-12-a-m.md",
+  "problems": []
  }
 }

@@ -200,5 +200,67 @@
     "narration": "From a 50 million dollar no in 2000 to bankruptcy in 2010, the bill arrived. One decision, one rival, and a very long late fee."
    }
   ]
+ },
+ "facts_checked": [
+  {
+   "id": "f1",
+   "claim": "Blockbuster turned down a chance to buy the fledgling Netflix for $50 million in 2000.",
+   "source_url": "https://en.wikipedia.org/wiki/Blockbuster_(retailer)",
+   "quote": "Also in 2000, Blockbuster turned down a chance to purchase the fledgling Netflix for $50 million",
+   "verified": true,
+   "why": "quote found on the page"
+  },
+  {
+   "id": "f2",
+   "claim": "Blockbuster employed 84,300 people and operated 9,094 stores at its peak.",
+   "source_url": "https://en.wikipedia.org/wiki/Blockbuster_(retailer)",
+   "quote": "Blockbuster employed 84,300 people worldwide and operated 9,094 stores.",
+   "verified": true,
+   "why": "quote found on the page"
+  },
+  {
+   "id": "f3",
+   "claim": "Each free movie under Total Access cost the company two dollars.",
+   "source_url": "https://en.wikipedia.org/wiki/Blockbuster_(retailer)",
+   "quote": "every free movie cost the company two dollars",
+   "verified": true,
+   "why": "quote found on the page"
+  },
+  {
+   "id": "f4",
+   "claim": "Board member Carl Icahn refused to let the company lose more money through Total Access.",
+   "source_url": "https://en.wikipedia.org/wiki/Blockbuster_(retailer)",
+   "quote": "board member Carl Icahn intervened, refusing to let the company lose more money through Total Access.",
+   "verified": true,
+   "why": "quote found on the page"
+  },
+  {
+   "id": "f5",
+   "claim": "Blockbuster filed for bankruptcy protection in 2010.",
+   "source_url": "https://en.wikipedia.org/wiki/Blockbuster_(retailer)",
+   "quote": "the company filed for bankruptcy protection in 2010.",
+   "verified": true,
+   "why": "quote found on the page"
+  },
+  {
+   "id": "f6",
+   "claim": "Total Access launched in 2007 as a billion-dollar campaign against Netflix.",
+   "source_url": "https://en.wikipedia.org/wiki/Blockbuster_(retailer)",
+   "quote": "A billion-dollar campaign called \"Total Access\" was introduced in 2007 as a strategy against Netflix.",
+   "verified": true,
+   "why": "quote found on the page"
+  },
+  {
+   "id": "f7",
+   "claim": "Blockbuster had 9,094 stores in 2004.",
+   "source_url": "https://en.wikipedia.org/wiki/Blockbuster_(retailer)",
+   "quote": "Down from 9,094 in 2004",
+   "verified": true,
+   "why": "quote found on the page"
+  }
+ ],
+ "result": {
+  "script": "channels/ch03-business/scripts/auto/2026-12-19-1-blockbuster-passed-on-netflix-for-50-million.md",
+  "problems": []
  }
 }
