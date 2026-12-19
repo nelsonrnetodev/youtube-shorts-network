@@ -4,15 +4,15 @@ Real YouTube Analytics rows only (Shorts filter). Score = mean percentile of eng
 
 | # | Channel | Shorts | Engaged views | Per Short | Avg view % | Viewed vs swiped % | Subs /1k | Shares /1k | 90-day pace to 3M | Score | Verdict |
 |---|---|--:|--:|--:|--:|--:|--:|--:|--:|--:|---|
-| 1 | Astroruler | 0 | — | — | — | — | — | — | — | — | too early |
-| 2 | Three Layer View | 0 | — | — | — | — | — | — | — | — | too early |
-| 3 | Fork Ledger | 0 | — | — | — | — | — | — | — | — | too early |
-| 4 | Readiness Meter | 0 | — | — | — | — | — | — | — | — | too early |
-| 5 | Pivotal Minute | 0 | — | — | — | — | — | — | — | — | too early |
-| 6 | Flavor Molecule | 0 | — | — | — | — | — | — | — | — | too early |
-| 7 | Pin & Reveal | 0 | — | — | — | — | — | — | — | — | too early |
-| 8 | Word Wayfarer | 0 | — | — | — | — | — | — | — | — | too early |
-| 9 | After Three Twelve | 0 | — | — | — | — | — | — | — | — | too early |
-| 10 | Buggy Brain Lab | 0 | — | — | — | — | — | — | — | — | too early |
+| 1 | Astroruler | 3 | — | — | — | — | — | — | — | — | too early |
+| 2 | Three Layer View | 3 | — | — | — | — | — | — | — | — | too early |
+| 3 | Fork Ledger | 1 | — | — | — | — | — | — | — | — | too early |
+| 4 | Readiness Meter | 3 | — | — | — | — | — | — | — | — | too early |
+| 5 | Pivotal Minute | 2 | — | — | — | — | — | — | — | — | too early |
+| 6 | Flavor Molecule | 1 | — | — | — | — | — | — | — | — | too early |
+| 7 | Pin & Reveal | 2 | — | — | — | — | — | — | — | — | too early |
+| 8 | Word Wayfarer | 2 | — | — | — | — | — | — | — | — | too early |
+| 9 | After Three Twelve | 1 | — | — | — | — | — | — | — | — | too early |
+| 10 | Buggy Brain Lab | 1 | — | — | — | — | — | — | — | — | too early |
 
 No Analytics rows yet: the daily workflow runs `python -m core.cli metrics` after the uploads.
