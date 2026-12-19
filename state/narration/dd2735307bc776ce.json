@@ -1,0 +1,643 @@
+{
+ "model": "elevenlabs/eleven-v4",
+ "voice": "eric",
+ "timing_source": "speech",
+ "words": [
+  {
+   "text": "Almost",
+   "start": 0,
+   "end": 0.48
+  },
+  {
+   "text": "everyone",
+   "start": 0.64,
+   "end": 1.04
+  },
+  {
+   "text": "in",
+   "start": 1.12,
+   "end": 1.2
+  },
+  {
+   "text": "Egypt",
+   "start": 1.28,
+   "end": 1.6
+  },
+  {
+   "text": "lives",
+   "start": 1.76,
+   "end": 1.92
+  },
+  {
+   "text": "along",
+   "start": 2,
+   "end": 2.24
+  },
+  {
+   "text": "one",
+   "start": 2.48,
+   "end": 2.64
+  },
+  {
+   "text": "river.",
+   "start": 2.72,
+   "end": 3.28
+  },
+  {
+   "text": "Here's",
+   "start": 3.52,
+   "end": 3.76
+  },
+  {
+   "text": "why.",
+   "start": 3.84,
+   "end": 4.48
+  },
+  {
+   "text": "Egypt",
+   "start": 4.88,
+   "end": 5.2
+  },
+  {
+   "text": "is",
+   "start": 5.28,
+   "end": 5.36
+  },
+  {
+   "text": "the",
+   "start": 5.44,
+   "end": 5.52
+  },
+  {
+   "text": "world's",
+   "start": 5.64,
+   "end": 5.92
+  },
+  {
+   "text": "29th",
+   "start": 6.08,
+   "end": 6.56
+  },
+  {
+   "text": "largest",
+   "start": 6.64,
+   "end": 7.04
+  },
+  {
+   "text": "country,",
+   "start": 7.12,
+   "end": 7.84
+  },
+  {
+   "text": "about",
+   "start": 8,
+   "end": 8.16
+  },
+  {
+   "text": "1,001,450",
+   "start": 8.24,
+   "end": 8.8
+  },
+  {
+   "text": "square",
+   "start": 8.96,
+   "end": 10.88
+  },
+  {
+   "text": "kilometres.",
+   "start": 10.96,
+   "end": 11.6
+  },
+  {
+   "text": "That",
+   "start": 12.08,
+   "end": 12.32
+  },
+  {
+   "text": "is",
+   "start": 12.4,
+   "end": 12.56
+  },
+  {
+   "text": "a",
+   "start": 12.64,
+   "end": 12.72
+  },
+  {
+   "text": "lot",
+   "start": 12.88,
+   "end": 13.12
+  },
+  {
+   "text": "of",
+   "start": 13.2,
+   "end": 13.28
+  },
+  {
+   "text": "map.",
+   "start": 13.36,
+   "end": 14
+  },
+  {
+   "text": "Very",
+   "start": 14.32,
+   "end": 14.56
+  },
+  {
+   "text": "little",
+   "start": 14.72,
+   "end": 14.88
+  },
+  {
+   "text": "of",
+   "start": 14.96,
+   "end": 15.04
+  },
+  {
+   "text": "it",
+   "start": 15.12,
+   "end": 15.2
+  },
+  {
+   "text": "is",
+   "start": 15.28,
+   "end": 15.36
+  },
+  {
+   "text": "where",
+   "start": 15.44,
+   "end": 15.52
+  },
+  {
+   "text": "people",
+   "start": 15.6,
+   "end": 15.84
+  },
+  {
+   "text": "live.",
+   "start": 15.92,
+   "end": 16.52
+  },
+  {
+   "text": "The",
+   "start": 16.8,
+   "end": 16.88
+  },
+  {
+   "text": "reason",
+   "start": 16.96,
+   "end": 17.36
+  },
+  {
+   "text": "is",
+   "start": 17.52,
+   "end": 17.68
+  },
+  {
+   "text": "the",
+   "start": 17.72,
+   "end": 17.76
+  },
+  {
+   "text": "Nile.",
+   "start": 17.84,
+   "end": 18.48
+  },
+  {
+   "text": "It",
+   "start": 18.72,
+   "end": 18.8
+  },
+  {
+   "text": "provides",
+   "start": 18.88,
+   "end": 19.2
+  },
+  {
+   "text": "about",
+   "start": 19.28,
+   "end": 19.52
+  },
+  {
+   "text": "90%",
+   "start": 19.68,
+   "end": 19.92
+  },
+  {
+   "text": "of",
+   "start": 20,
+   "end": 20.48
+  },
+  {
+   "text": "the",
+   "start": 20.56,
+   "end": 20.6
+  },
+  {
+   "text": "country's",
+   "start": 20.64,
+   "end": 21.04
+  },
+  {
+   "text": "water,",
+   "start": 21.12,
+   "end": 21.68
+  },
+  {
+   "text": "and",
+   "start": 21.72,
+   "end": 21.76
+  },
+  {
+   "text": "the",
+   "start": 21.84,
+   "end": 21.88
+  },
+  {
+   "text": "land",
+   "start": 21.92,
+   "end": 22.16
+  },
+  {
+   "text": "along",
+   "start": 22.28,
+   "end": 22.4
+  },
+  {
+   "text": "its",
+   "start": 22.48,
+   "end": 22.56
+  },
+  {
+   "text": "banks",
+   "start": 22.64,
+   "end": 23.04
+  },
+  {
+   "text": "holds",
+   "start": 23.12,
+   "end": 23.36
+  },
+  {
+   "text": "the",
+   "start": 23.44,
+   "end": 23.6
+  },
+  {
+   "text": "only",
+   "start": 23.68,
+   "end": 23.92
+  },
+  {
+   "text": "arable",
+   "start": 24.08,
+   "end": 24.4
+  },
+  {
+   "text": "land.",
+   "start": 24.48,
+   "end": 25.08
+  },
+  {
+   "text": "The",
+   "start": 25.36,
+   "end": 25.52
+  },
+  {
+   "text": "great",
+   "start": 25.64,
+   "end": 25.76
+  },
+  {
+   "text": "majority",
+   "start": 25.92,
+   "end": 26.24
+  },
+  {
+   "text": "of",
+   "start": 26.28,
+   "end": 26.32
+  },
+  {
+   "text": "Egyptians",
+   "start": 26.4,
+   "end": 26.96
+  },
+  {
+   "text": "live",
+   "start": 27.04,
+   "end": 27.28
+  },
+  {
+   "text": "near",
+   "start": 27.36,
+   "end": 27.44
+  },
+  {
+   "text": "those",
+   "start": 27.52,
+   "end": 27.68
+  },
+  {
+   "text": "banks,",
+   "start": 27.76,
+   "end": 28.32
+  },
+  {
+   "text": "on",
+   "start": 28.36,
+   "end": 28.4
+  },
+  {
+   "text": "about",
+   "start": 28.48,
+   "end": 28.72
+  },
+  {
+   "text": "40,000",
+   "start": 28.88,
+   "end": 29.52
+  },
+  {
+   "text": "square",
+   "start": 29.68,
+   "end": 29.92
+  },
+  {
+   "text": "kilometres.",
+   "start": 30,
+   "end": 30.64
+  },
+  {
+   "text": "A",
+   "start": 31.04,
+   "end": 31.12
+  },
+  {
+   "text": "sliver",
+   "start": 31.28,
+   "end": 31.68
+  },
+  {
+   "text": "of",
+   "start": 31.76,
+   "end": 31.84
+  },
+  {
+   "text": "the",
+   "start": 31.88,
+   "end": 31.92
+  },
+  {
+   "text": "map.",
+   "start": 32,
+   "end": 32.32
+  },
+  {
+   "text": "Along",
+   "start": 32.88,
+   "end": 33.12
+  },
+  {
+   "text": "the",
+   "start": 33.2,
+   "end": 33.24
+  },
+  {
+   "text": "Nile",
+   "start": 33.28,
+   "end": 33.6
+  },
+  {
+   "text": "and",
+   "start": 33.64,
+   "end": 33.68
+  },
+  {
+   "text": "the",
+   "start": 33.76,
+   "end": 33.84
+  },
+  {
+   "text": "Delta,",
+   "start": 33.92,
+   "end": 34.48
+  },
+  {
+   "text": "the",
+   "start": 34.56,
+   "end": 34.64
+  },
+  {
+   "text": "average",
+   "start": 34.72,
+   "end": 35.04
+  },
+  {
+   "text": "tops",
+   "start": 35.12,
+   "end": 35.44
+  },
+  {
+   "text": "1,540",
+   "start": 35.52,
+   "end": 36.08
+  },
+  {
+   "text": "people",
+   "start": 36.24,
+   "end": 37.44
+  },
+  {
+   "text": "per",
+   "start": 37.6,
+   "end": 37.76
+  },
+  {
+   "text": "square",
+   "start": 37.84,
+   "end": 38.08
+  },
+  {
+   "text": "kilometre.",
+   "start": 38.24,
+   "end": 38.72
+  },
+  {
+   "text": "For",
+   "start": 39.2,
+   "end": 39.28
+  },
+  {
+   "text": "the",
+   "start": 39.32,
+   "end": 39.36
+  },
+  {
+   "text": "country",
+   "start": 39.44,
+   "end": 39.68
+  },
+  {
+   "text": "as",
+   "start": 39.72,
+   "end": 39.76
+  },
+  {
+   "text": "a",
+   "start": 39.84,
+   "end": 39.88
+  },
+  {
+   "text": "whole,",
+   "start": 39.92,
+   "end": 40.48
+  },
+  {
+   "text": "it",
+   "start": 40.56,
+   "end": 40.64
+  },
+  {
+   "text": "is",
+   "start": 40.68,
+   "end": 40.72
+  },
+  {
+   "text": "just",
+   "start": 40.8,
+   "end": 40.96
+  },
+  {
+   "text": "96.",
+   "start": 41.04,
+   "end": 42.32
+  },
+  {
+   "text": "So",
+   "start": 42.44,
+   "end": 42.56
+  },
+  {
+   "text": "the",
+   "start": 42.8,
+   "end": 42.88
+  },
+  {
+   "text": "river",
+   "start": 42.96,
+   "end": 43.28
+  },
+  {
+   "text": "is",
+   "start": 43.44,
+   "end": 43.52
+  },
+  {
+   "text": "where",
+   "start": 43.6,
+   "end": 43.68
+  },
+  {
+   "text": "the",
+   "start": 43.76,
+   "end": 43.8
+  },
+  {
+   "text": "country",
+   "start": 43.84,
+   "end": 44.16
+  },
+  {
+   "text": "lives.",
+   "start": 44.24,
+   "end": 44.76
+  },
+  {
+   "text": "About",
+   "start": 44.96,
+   "end": 45.28
+  },
+  {
+   "text": "99%",
+   "start": 45.36,
+   "end": 45.84
+  },
+  {
+   "text": "of",
+   "start": 45.92,
+   "end": 46.32
+  },
+  {
+   "text": "Egyptians",
+   "start": 46.52,
+   "end": 46.96
+  },
+  {
+   "text": "use",
+   "start": 47.04,
+   "end": 47.2
+  },
+  {
+   "text": "about",
+   "start": 47.28,
+   "end": 47.52
+  },
+  {
+   "text": "5.5%",
+   "start": 47.68,
+   "end": 48.88
+  },
+  {
+   "text": "of",
+   "start": 48.92,
+   "end": 48.96
+  },
+  {
+   "text": "the",
+   "start": 49.04,
+   "end": 49.08
+  },
+  {
+   "text": "land.",
+   "start": 49.12,
+   "end": 49.52
+  },
+  {
+   "text": "What",
+   "start": 50.16,
+   "end": 50.24
+  },
+  {
+   "text": "does",
+   "start": 50.32,
+   "end": 50.4
+  },
+  {
+   "text": "your",
+   "start": 50.48,
+   "end": 50.64
+  },
+  {
+   "text": "own",
+   "start": 50.72,
+   "end": 50.88
+  },
+  {
+   "text": "country's",
+   "start": 50.96,
+   "end": 51.28
+  },
+  {
+   "text": "map",
+   "start": 51.36,
+   "end": 51.6
+  },
+  {
+   "text": "hide?",
+   "start": 51.76,
+   "end": 52.24
+  }
+ ],
+ "characters": 698
+}
