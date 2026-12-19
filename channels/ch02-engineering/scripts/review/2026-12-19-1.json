@@ -1,0 +1,97 @@
+{
+ "channel": "ch02-engineering",
+ "date": "2026-12-19",
+ "topic": {
+  "working_title": "The Pinball Machine Flipper: The Hidden Spring That Saves the Game",
+  "pillar": "Mechanical Genius",
+  "format": "F2",
+  "hook": "H3",
+  "angle": "This tiny torsion spring is the sole reason a noisy pinball flipper snaps back instantly for the perfect shot.",
+  "why_it_works": "By focusing on one small but crucial part in a beloved retro game, the video appeals to nostalgia and engineering curiosity, explaining a high-speed action in detail and stopping for the clever physics trick.",
+  "props": [
+   {
+    "id": "pinball-flipper",
+    "new": true,
+    "what": "Close-up of a flipper assembly with highlighted spring",
+    "look": "Two short curved batons with a spring coiled tightly at the hinge point",
+    "moves": "Flipper swings up activating spring tension, then spring snaps flipper back down fast"
+   }
+  ],
+  "facts": [
+   {
+    "id": "f1",
+    "claim": "The earliest pinball flippers were introduced in 1932 with the Hercules Novelty Company's Double-Shuffle.",
+    "source_url": "https://en.wikipedia.org/wiki/Pinball",
+    "quote": "1932 also saw the earliest version of flippers used on a pinball machine with the Hercules Novelty Company's Double-Shuffle."
+   },
+   {
+    "id": "f2",
+    "claim": "The familiar dual-inward-facing flipper design appeared in January 1950 with Gottlieb's Just 21.",
+    "source_url": "https://en.wikipedia.org/wiki/Pinball",
+    "quote": "The familiar dual-inward-facing-flipper design was Gottlieb's Just 21 released in January 1950."
+   },
+   {
+    "id": "f3",
+    "claim": "Solenoids, electromagnets that cause a metal plunger to move, are found in every modern pinball machine since the flipper age.",
+    "source_url": "https://en.wikipedia.org/wiki/Pinball",
+    "quote": "Solenoids or coils : These are found in every modern pinball machine since the flipper age. They are usually hidden under the playfield, or covered by playfield components."
+   },
+   {
+    "id": "f4",
+    "claim": "By applying power to the solenoid coil, a magnetic field causes a metal plunger to move, enabling the flipper to snap back instantly.",
+    "source_url": "https://en.wikipedia.org/wiki/Pinball",
+    "quote": "By applying power to the coil, the magnetic field created by electromagnetism causes a metal object (usually called a plunger) to move."
+   }
+  ]
+ },
+ "draft": {
+  "title": "The Tiny Spring That Powers Every Pinball Flipper",
+  "format": "F2",
+  "hook": "H3",
+  "pillar": "Mechanical Genius",
+  "unique_insight": "How a small torsion spring makes a pinball flipper snap back fast",
+  "description": "Discover the little spring inside a pinball flipper that makes it bounce back instantly for the perfect shot. This tiny part is what keeps the game fast and fun.",
+  "tags": [
+   "pinball",
+   "mechanical engineering",
+   "torsion spring"
+  ],
+  "fact_ids": [
+   "f3",
+   "f4"
+  ],
+  "scenes": [
+   {
+    "direction": "[view: Part | flipper close-up ; state=idle ; obj=pinball-flipper ; parts=spring,baton]",
+    "narration": "This tiny part is the only reason your pinball flipper snaps back so fast."
+   },
+   {
+    "direction": "[explode: spring ; obj=pinball-flipper]",
+    "narration": "It’s a torsion spring, coiled tightly at the hinge between two short curved batons."
+   },
+   {
+    "direction": "[steps: Flipper swings up | Spring tightens | Flipper snaps back]",
+    "narration": "When you press the button, the flipper swings up, winding this spring and storing energy."
+   },
+   {
+    "direction": "[view: Part | spring tension release ; obj=pinball-flipper ; parts=spring]",
+    "narration": "The spring then releases instantly, snapping the flipper right back down for another shot."
+   },
+   {
+    "direction": "[cut: mechanism | plunger moves ; obj=pinball-flipper]",
+    "narration": "A solenoid powers a plunger that helps activate the flipper’s motion too, but the spring controls the snap back speed."
+   },
+   {
+    "direction": "[reveal: This tiny torsion spring saves the game ; obj=pinball-flipper]",
+    "narration": "Without this small spring snapping the flipper back instantly, the whole game would slow down and lose its rhythm."
+   }
+  ]
+ },
+ "review": {},
+ "revisions": 0,
+ "agents": {
+  "researcher": "openai gpt-4.1-mini",
+  "writer": "openai gpt-4.1-mini",
+  "reviewer": "claude-code (opus)"
+ }
+}

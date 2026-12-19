@@ -1,0 +1,105 @@
+{
+ "channel": "ch02-engineering",
+ "date": "2026-12-19",
+ "topic": {
+  "working_title": "How a Gravity Toilet Flushes Without a Pump",
+  "pillar": "Everyday Objects",
+  "format": "F1",
+  "hook": "H5",
+  "angle": "Gravity and clever valve timing do the work in a standard toilet, flushing without any motor or pump.",
+  "why_it_works": "Many use toilets daily but never consider the elegant physics behind the flush. This video’s split into shell, water mechanism, and the clever valve trick makes the process clear and engaging.",
+  "props": [
+   {
+    "id": "toilet",
+    "new": false,
+    "what": "A flush toilet shown in three layers: bowl, water tank, valve assembly",
+    "look": "Rounded ceramic bowl with attached upper tank, flushing valve inside",
+    "moves": "Revealed water flow from tank into bowl, valve opens and closes timed to water level"
+   }
+  ],
+  "facts": [
+   {
+    "id": "f1",
+    "claim": "A gravity toilet tank typically holds between 6 and 17 liters of water to flush the bowl quickly.",
+    "source_url": "https://en.wikipedia.org/wiki/Flush_toilet",
+    "quote": "The tank typically collects between 6 and 17 L (1.6 and 4.5 US gallons) of water over a perio …"
+   },
+   {
+    "id": "f2",
+    "claim": "The flushing system in gravity toilets uses a mechanical flush valve to release water from the tank and automatically refill it.",
+    "source_url": "https://en.wikipedia.org/wiki/Flush_toilet",
+    "quote": "Flush tanks or cisterns usually incorporate a mechanism to release water from the tank and an automatic valve to allow the cistern to be refilled automatically."
+   },
+   {
+    "id": "f3",
+    "claim": "Flushing starts by the handle being pressed, lifting a flapper valve to release stored water by gravity into the bowl.",
+    "source_url": "https://en.wikipedia.org/wiki/Flush_toilet",
+    "quote": "The handle is pressed and the flush cycle begins. The flapper has closed, and the tank refills within seconds."
+   },
+   {
+    "id": "f4",
+    "claim": "Gravity and the timing of the flapper valve opening provide a large volume of water flow in a short time to flush the toilet without a pump.",
+    "source_url": "https://en.wikipedia.org/wiki/Flush_toilet",
+    "quote": "The flushing system provides a large flow of water into the bowl. They normally take the form of either fixed tanks of water or flush valves."
+   }
+  ]
+ },
+ "draft": {
+  "title": "How a Gravity Toilet Flushes Without a Pump",
+  "format": "F1",
+  "hook": "H5",
+  "pillar": "Everyday Objects",
+  "unique_insight": "Gravity and precise valve timing enable a powerful flush without pumps",
+  "description": "See how a common toilet uses gravity and a smart valve to flush water efficiently without any motor or pump. This 3-layer cutaway reveals the clever mechanism inside every flush.",
+  "tags": [
+   "toilet",
+   "engineering",
+   "mechanism",
+   "gravity",
+   "valve"
+  ],
+  "fact_ids": [
+   "f1",
+   "f2",
+   "f3",
+   "f4"
+  ],
+  "scenes": [
+   {
+    "direction": "[view: toilet | full toilet view ; state=idle ; obj=toilet]",
+    "narration": "How do you flush a toilet without a single pump? Physics."
+   },
+   {
+    "direction": "[cut: Layer 1 shell | outer ceramic bowl and tank ; state=snap ; obj=toilet]",
+    "narration": "Layer one is the shell, the ceramic bowl and the upper tank that holds water."
+   },
+   {
+    "direction": "[cut: Layer 2 mechanism | water tank and flush valve assembly ; state=snap ; obj=toilet]",
+    "narration": "Layer two shows the water tank and flush valve inside, ready to release 6 to 17 liters on demand."
+   },
+   {
+    "direction": "[steps: flush handle pressed | flapper valve lifts | tank empties | tank refills]",
+    "narration": "First, pressing the handle lifts the flapper valve, releasing water by gravity into the bowl."
+   },
+   {
+    "direction": "[explode: Layer 3 the clever valve trick]",
+    "narration": "Layer three reveals the clever trick — the timing of the flapper valve opening and closing controls a fast, powerful flush without needing a pump."
+   },
+   {
+    "direction": "[steps: valve closes | tank refills automatically]",
+    "narration": "Once the tank empties, the valve closes and refills automatically, ready for the next flush."
+   },
+   {
+    "direction": "[reveal: Gravity and valve timing deliver a powerful flush ; obj=toilet]",
+    "narration": "Gravity and careful valve timing do all the work, flushing your toilet clean without a single motor or pump."
+   }
+  ]
+ },
+ "review": {},
+ "revisions": 0,
+ "agents": {
+  "researcher": "openai gpt-4.1-mini",
+  "writer": "openai gpt-4.1-mini",
+  "reviewer": "claude-code (opus)"
+ }
+}

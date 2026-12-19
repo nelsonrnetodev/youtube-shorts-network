@@ -1,0 +1,129 @@
+{
+ "channel": "ch01-space",
+ "date": "2026-12-19",
+ "topic": {
+  "working_title": "Standing on Titan: What Would the Thunderstorm Feel Like?",
+  "pillar": "Hostile Worlds",
+  "format": "F2",
+  "hook": "H2",
+  "angle": "Experience the extreme weather and gravity on Saturn’s moon Titan through a second-person POV",
+  "why_it_works": "Titan’s exotic environment and methane storms provide a captivating, immersive description of a hostile world, fitting the channel’s pillar and giving a distinct ‘you are there’ sensation.",
+  "props": [
+   {
+    "id": "titan",
+    "new": false,
+    "what": "Surface of Titan with orange haze and icy landscape",
+    "look": "A rocky, frosty ground with muted orange tint in the atmosphere, thick haze obscuring distant views",
+    "moves": "Slow drifting of haze and occasional lightning flashes in the sky"
+   },
+   {
+    "id": "methane-rain",
+    "new": true,
+    "what": "Methane rain droplets falling during storms on Titan",
+    "look": "Small translucent droplets with a slight blue tint falling steadily",
+    "moves": "Raindrops gently falling and splashing on the icy surface"
+   },
+   {
+    "id": "astronaut",
+    "new": false,
+    "what": "Human figure in space suit standing on Titan to give scale and POV",
+    "look": "Standard astronaut in white suit with helmet visor reflecting the gloomy sky",
+    "moves": "Subtle breathing motions and small footsteps on icy ground"
+   }
+  ],
+  "facts": [
+   {
+    "id": "f1",
+    "claim": "Titan has a thick atmosphere with a surface pressure about 1.45 times that of Earth.",
+    "source_url": "https://en.wikipedia.org/wiki/Titan_(moon)#Atmosphere",
+    "quote": "Atmosphere Surface pressure 146.7 kPa ( 1.45 atm ) Composition by volume Variable Stratosphere : 98.4% nitrogen ( N 2 ), 1.4% methane ( CH 4 ), 0.2% hydrogen ( H 2 )"
+   },
+   {
+    "id": "f2",
+    "claim": "Titan’s atmosphere extends nearly 600 kilometers into space, about ten times higher than Earth's atmosphere.",
+    "source_url": "https://solarsystem.nasa.gov/moons/saturn-moons/titan/in-depth/",
+    "quote": "the atmosphere extends to an altitude 10 times higher than Earth's—nearly 370 miles (600 kilometers) into space."
+   },
+   {
+    "id": "f3",
+    "claim": "Titan’s surface temperature averages around -179 degrees Celsius (-290 degrees Fahrenheit).",
+    "source_url": "https://solarsystem.nasa.gov/moons/saturn-moons/titan/in-depth/",
+    "quote": "Here it is so cold (-290 degrees Fahrenheit or -179 degrees Celsius) that water ice plays the role of rock."
+   },
+   {
+    "id": "f4",
+    "claim": "Titan has rivers, lakes, and seas of liquid methane and ethane on its surface.",
+    "source_url": "https://solarsystem.nasa.gov/moons/saturn-moons/titan/in-depth/",
+    "quote": "It has clouds, rain, rivers, lakes and seas of liquid hydrocarbons like methane and ethane."
+   },
+   {
+    "id": "f5",
+    "claim": "The atmospheric pressure on Titan's surface is about 60 percent greater than on Earth.",
+    "source_url": "https://solarsystem.nasa.gov/moons/saturn-moons/titan/in-depth/",
+    "quote": "At the surface of Titan, the atmospheric pressure is about 60 percent greater than on Earth—roughly the same pressure a person would feel swimming about 50 feet (15 meters) below the surface in the ocean on Earth."
+   }
+  ]
+ },
+ "draft": {
+  "title": "You Just Landed on Titan: What Would the Thunderstorm Feel Like?",
+  "format": "F2",
+  "hook": "H2",
+  "pillar": "Hostile Worlds",
+  "unique_insight": "Titan's methane storms feel cold, heavy, and pressurized unlike Earth rain",
+  "description": "Experience standing on Titan as methane rain falls under a thick, cold atmosphere with greater pressure than Earth. Discover what a thunderstorm actually feels like on this distant moon.",
+  "tags": [
+   "Titan",
+   "Saturn's moon",
+   "methane rain",
+   "space weather",
+   "hostile worlds"
+  ],
+  "fact_ids": [
+   "f1",
+   "f3",
+   "f4",
+   "f5"
+  ],
+  "scenes": [
+   {
+    "direction": "[surface: titan | Surface of Titan with orange haze and icy landscape ; temp=-179°C ; pressure=1.45×earth ; type=titan]",
+    "narration": "You just landed on Titan, Saturn’s largest moon. The sky glows a muted orange, thick haze swirling around you."
+   },
+   {
+    "direction": "[body: astronaut | Astronaut stands in full suit ; type=astronaut]",
+    "narration": "The air around you is dense—Titan’s atmosphere presses about 1.45 times as hard as Earth’s, like being underwater 50 feet deep."
+   },
+   {
+    "direction": "[surface: titan | Surface of Titan with methane rain droplets falling ; temp=-179°C ; pressure=1.45×earth ; type=methane-rain]",
+    "narration": "Drops of methane rain fall silently, colder than any rain you’ve felt—at nearly minus 180 degrees Celsius."
+   },
+   {
+    "direction": "[body: titan | Wide shot of icy, frozen surface with orange mist ; type=titan]",
+    "narration": "Rivers and lakes of liquid methane shape the landscape, replacing water with hydrocarbons in this alien world."
+   },
+   {
+    "direction": "[surface: titan | Close-up of methane raindrops splashing ; temp=-179°C ; pressure=1.45×earth ; type=methane-rain]",
+    "narration": "Each droplet hits ice like tiny bullets, slow and heavy due to the thick atmosphere’s pressure."
+   },
+   {
+    "direction": "[body: astronaut | Astronaut looks up as lightning faintly flashes through haze ; type=astronaut]",
+    "narration": "Occasional lightning cracks through the haze, a thunderstorm unlike any on Earth."
+   },
+   {
+    "direction": "[surface: titan | Landscape panorama with drifting haze and lightning flashes ; temp=-179°C ; pressure=1.45×earth ; type=titan]",
+    "narration": "Despite the storm’s fury, the extreme cold and dense air make it eerily quiet and still."
+   },
+   {
+    "direction": "[reveal: That’s what a thunderstorm feels like on Titan ; body=titan]",
+    "narration": "And that’s what a thunderstorm feels like on Titan—cold, heavy, and strangely silent beneath its alien sky."
+   }
+  ]
+ },
+ "review": {},
+ "revisions": 0,
+ "agents": {
+  "researcher": "openai gpt-4.1-mini",
+  "writer": "openai gpt-4.1-mini",
+  "reviewer": "claude-code (opus)"
+ }
+}
