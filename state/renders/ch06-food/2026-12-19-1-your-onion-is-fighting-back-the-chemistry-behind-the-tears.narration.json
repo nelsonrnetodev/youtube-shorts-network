@@ -1,0 +1,14 @@
+{
+ "source": "OpenRouter elevenlabs/eleven-v4, stock voice 'jessica'",
+ "provider": "openrouter",
+ "model": "elevenlabs/eleven-v4",
+ "voice": "jessica",
+ "timing_source": "speech",
+ "characters": 794,
+ "cache": "data/narration/41cb610b6dd08059.raw.mp3",
+ "kind": "ai_voice",
+ "script": "/home/runner/work/youtube-shorts-network/youtube-shorts-network/channels/ch06-food/scripts/auto/2026-12-19-1-your-onion-is-fighting-back-the-chemistry-behind-the-tears.md",
+ "duration_s": 54.43,
+ "engine": "OpenMotion native (HyperFrames 0.9.7 + GSAP 3.15.0)",
+ "inputs_sha": "e9c8ffbc9df165dee0e37c1621761a724e3b53f2eeda1b0125c302adbd550133"
+}
