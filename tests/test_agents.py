@@ -153,7 +153,8 @@ def test_brief_gives_each_role_its_instructions(tmp_path):
     assert "ORIGINAL one-minute horror stories" in h
 
 
-def test_needs_counts_free_slots_minus_videos_in_hand(tmp_path):
+def test_needs_counts_free_slots_minus_videos_in_hand(tmp_path, monkeypatch):
+    monkeypatch.setattr(autopilot, "ROOT", tmp_path)                 # no real draft files in hand
     con = connect(tmp_path / "n.db")
     sync_channels(con)
     live = network()
