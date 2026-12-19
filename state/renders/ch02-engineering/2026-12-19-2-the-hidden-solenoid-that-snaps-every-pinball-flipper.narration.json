@@ -1,0 +1,14 @@
+{
+ "source": "OpenRouter elevenlabs/eleven-v4, stock voice 'chris'",
+ "provider": "openrouter",
+ "model": "elevenlabs/eleven-v4",
+ "voice": "chris",
+ "timing_source": "speech",
+ "characters": 552,
+ "cache": "data/narration/17de61fb559d1e55.raw.mp3",
+ "kind": "ai_voice",
+ "script": "/home/runner/work/youtube-shorts-network/youtube-shorts-network/channels/ch02-engineering/scripts/auto/2026-12-19-2-the-hidden-solenoid-that-snaps-every-pinball-flipper.md",
+ "duration_s": 37.73,
+ "engine": "OpenMotion native (HyperFrames 0.9.7 + GSAP 3.15.0)",
+ "inputs_sha": "cab3cb8bf162ffca0252257f327c3be23908491796fbe6536861d72921153191"
+}

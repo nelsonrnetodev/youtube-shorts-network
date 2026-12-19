@@ -1,0 +1,453 @@
+{
+ "model": "elevenlabs/eleven-v4",
+ "voice": "chris",
+ "timing_source": "speech",
+ "words": [
+  {
+   "text": "Every",
+   "start": 0,
+   "end": 0.32
+  },
+  {
+   "text": "pinball",
+   "start": 0.4,
+   "end": 0.72
+  },
+  {
+   "text": "flipper",
+   "start": 0.8,
+   "end": 1.12
+  },
+  {
+   "text": "is",
+   "start": 1.2,
+   "end": 1.28
+  },
+  {
+   "text": "driven",
+   "start": 1.36,
+   "end": 1.6
+  },
+  {
+   "text": "by",
+   "start": 1.68,
+   "end": 1.76
+  },
+  {
+   "text": "a",
+   "start": 1.84,
+   "end": 1.92
+  },
+  {
+   "text": "part",
+   "start": 2.08,
+   "end": 2.24
+  },
+  {
+   "text": "you",
+   "start": 2.36,
+   "end": 2.48
+  },
+  {
+   "text": "never",
+   "start": 2.56,
+   "end": 2.88
+  },
+  {
+   "text": "see.",
+   "start": 2.96,
+   "end": 3.6
+  },
+  {
+   "text": "It's",
+   "start": 3.68,
+   "end": 3.84
+  },
+  {
+   "text": "hidden",
+   "start": 4,
+   "end": 4.16
+  },
+  {
+   "text": "under",
+   "start": 4.28,
+   "end": 4.4
+  },
+  {
+   "text": "the",
+   "start": 4.44,
+   "end": 4.48
+  },
+  {
+   "text": "playfield.",
+   "start": 4.56,
+   "end": 5.52
+  },
+  {
+   "text": "Cut",
+   "start": 5.6,
+   "end": 5.68
+  },
+  {
+   "text": "the",
+   "start": 5.72,
+   "end": 5.76
+  },
+  {
+   "text": "machine",
+   "start": 5.92,
+   "end": 6.08
+  },
+  {
+   "text": "open",
+   "start": 6.28,
+   "end": 6.48
+  },
+  {
+   "text": "and",
+   "start": 6.56,
+   "end": 6.8
+  },
+  {
+   "text": "there",
+   "start": 6.88,
+   "end": 7.04
+  },
+  {
+   "text": "it",
+   "start": 7.08,
+   "end": 7.12
+  },
+  {
+   "text": "is:",
+   "start": 7.2,
+   "end": 7.84
+  },
+  {
+   "text": "a",
+   "start": 7.96,
+   "end": 8.08
+  },
+  {
+   "text": "solenoid,",
+   "start": 8.12,
+   "end": 9.04
+  },
+  {
+   "text": "an",
+   "start": 9.12,
+   "end": 9.2
+  },
+  {
+   "text": "electromagnet",
+   "start": 9.36,
+   "end": 10
+  },
+  {
+   "text": "with",
+   "start": 10.08,
+   "end": 10.16
+  },
+  {
+   "text": "a",
+   "start": 10.24,
+   "end": 10.32
+  },
+  {
+   "text": "metal",
+   "start": 10.48,
+   "end": 10.64
+  },
+  {
+   "text": "plunger.",
+   "start": 10.68,
+   "end": 11.653
+  },
+  {
+   "text": "Apply",
+   "start": 11.787,
+   "end": 11.92
+  },
+  {
+   "text": "power",
+   "start": 12.08,
+   "end": 12.24
+  },
+  {
+   "text": "to",
+   "start": 12.28,
+   "end": 12.32
+  },
+  {
+   "text": "the",
+   "start": 12.4,
+   "end": 12.48
+  },
+  {
+   "text": "coil,",
+   "start": 12.56,
+   "end": 13.147
+  },
+  {
+   "text": "and",
+   "start": 13.173,
+   "end": 13.2
+  },
+  {
+   "text": "its",
+   "start": 13.28,
+   "end": 13.36
+  },
+  {
+   "text": "magnetic",
+   "start": 13.44,
+   "end": 13.92
+  },
+  {
+   "text": "field",
+   "start": 14.08,
+   "end": 14.24
+  },
+  {
+   "text": "makes",
+   "start": 14.32,
+   "end": 14.48
+  },
+  {
+   "text": "the",
+   "start": 14.56,
+   "end": 14.64
+  },
+  {
+   "text": "plunger",
+   "start": 14.68,
+   "end": 15.04
+  },
+  {
+   "text": "move.",
+   "start": 15.44,
+   "end": 15.92
+  },
+  {
+   "text": "That's",
+   "start": 16,
+   "end": 16.24
+  },
+  {
+   "text": "what",
+   "start": 16.32,
+   "end": 16.4
+  },
+  {
+   "text": "snaps",
+   "start": 16.48,
+   "end": 16.8
+  },
+  {
+   "text": "the",
+   "start": 16.88,
+   "end": 16.96
+  },
+  {
+   "text": "flipper.",
+   "start": 17.04,
+   "end": 17.92
+  },
+  {
+   "text": "Flippers",
+   "start": 17.96,
+   "end": 18.32
+  },
+  {
+   "text": "first",
+   "start": 18.4,
+   "end": 18.56
+  },
+  {
+   "text": "appeared",
+   "start": 18.64,
+   "end": 18.96
+  },
+  {
+   "text": "in",
+   "start": 19.04,
+   "end": 19.12
+  },
+  {
+   "text": "1932,",
+   "start": 19.2,
+   "end": 20.52
+  },
+  {
+   "text": "on",
+   "start": 20.56,
+   "end": 20.64
+  },
+  {
+   "text": "the",
+   "start": 20.68,
+   "end": 20.72
+  },
+  {
+   "text": "Hercules",
+   "start": 20.8,
+   "end": 21.28
+  },
+  {
+   "text": "Novelty",
+   "start": 21.4,
+   "end": 21.68
+  },
+  {
+   "text": "Company's",
+   "start": 21.76,
+   "end": 22.4
+  },
+  {
+   "text": "Double-Shuffle.",
+   "start": 22.52,
+   "end": 23.6
+  },
+  {
+   "text": "The",
+   "start": 23.68,
+   "end": 23.76
+  },
+  {
+   "text": "familiar",
+   "start": 23.8,
+   "end": 24.32
+  },
+  {
+   "text": "inward-facing",
+   "start": 24.4,
+   "end": 25.12
+  },
+  {
+   "text": "pair",
+   "start": 25.36,
+   "end": 25.6
+  },
+  {
+   "text": "arrived",
+   "start": 25.68,
+   "end": 26
+  },
+  {
+   "text": "in",
+   "start": 26.08,
+   "end": 26.16
+  },
+  {
+   "text": "January",
+   "start": 26.24,
+   "end": 26.64
+  },
+  {
+   "text": "1950,",
+   "start": 26.72,
+   "end": 27.92
+  },
+  {
+   "text": "with",
+   "start": 28,
+   "end": 28.08
+  },
+  {
+   "text": "Gottlieb's",
+   "start": 28.12,
+   "end": 28.72
+  },
+  {
+   "text": "Just",
+   "start": 28.88,
+   "end": 29.04
+  },
+  {
+   "text": "21.",
+   "start": 29.2,
+   "end": 30.16
+  },
+  {
+   "text": "Since",
+   "start": 30.24,
+   "end": 30.32
+  },
+  {
+   "text": "the",
+   "start": 30.4,
+   "end": 30.48
+  },
+  {
+   "text": "flipper",
+   "start": 30.56,
+   "end": 30.8
+  },
+  {
+   "text": "age,",
+   "start": 30.88,
+   "end": 31.4
+  },
+  {
+   "text": "every",
+   "start": 31.44,
+   "end": 31.76
+  },
+  {
+   "text": "modern",
+   "start": 31.96,
+   "end": 32.16
+  },
+  {
+   "text": "pinball",
+   "start": 32.24,
+   "end": 32.48
+  },
+  {
+   "text": "machine",
+   "start": 32.68,
+   "end": 32.88
+  },
+  {
+   "text": "has",
+   "start": 32.96,
+   "end": 33.12
+  },
+  {
+   "text": "them.",
+   "start": 33.2,
+   "end": 33.76
+  },
+  {
+   "text": "One",
+   "start": 33.88,
+   "end": 34
+  },
+  {
+   "text": "hidden",
+   "start": 34.08,
+   "end": 34.4
+  },
+  {
+   "text": "solenoid",
+   "start": 34.44,
+   "end": 34.96
+  },
+  {
+   "text": "behind",
+   "start": 35.04,
+   "end": 35.44
+  },
+  {
+   "text": "every",
+   "start": 35.6,
+   "end": 35.76
+  },
+  {
+   "text": "flip.",
+   "start": 35.84,
+   "end": 36.32
+  }
+ ],
+ "characters": 552
+}
