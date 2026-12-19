@@ -1,0 +1,14 @@
+{
+ "source": "OpenRouter elevenlabs/eleven-v4, stock voice 'matilda'",
+ "provider": "openrouter",
+ "model": "elevenlabs/eleven-v4",
+ "voice": "matilda",
+ "timing_source": "speech",
+ "characters": 825,
+ "cache": "data/narration/2788482d81900c6f.raw.mp3",
+ "kind": "ai_voice",
+ "script": "/home/runner/work/youtube-shorts-network/youtube-shorts-network/channels/ch10-psychology/scripts/auto/2026-12-19-1-count-the-passes-half-of-viewers-missed-the-gorilla.md",
+ "duration_s": 63.57,
+ "engine": "OpenMotion native (HyperFrames 0.9.7 + GSAP 3.15.0)",
+ "inputs_sha": "a8ad66e702a9d317dd18f624851aab46265b44bbfe8011175f376d63c204a52d"
+}
