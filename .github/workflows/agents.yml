@@ -1,12 +1,12 @@
 name: agents
-# P-30: research and writing on the OpenAI API, every day at 07:30 America/Sao_Paulo.
+# P-30: research and writing on the OpenAI API, started each morning by the 08:30 Claude Code session.
 # Writes one draft per Short still needed (plus one spare per channel) to channels/*/scripts/review/.
 # The 08:30 Claude Code session reviews and edits them once, then pushes the passing ones to
 # channels/*/scripts/drafts/, which starts the `daily` workflow (verify, narrate, render, upload).
 # Spend stops at agents.openai.budget_usd (network/network.yaml); the run log is in state/agents/<date>/.
 on:
-  schedule:
-    - cron: "30 10 * * *"     # 10:30 UTC = 07:30 in Brasília (UTC-3, no daylight saving)
+  # No cron: GitHub ran the 07:30 schedule up to 6 h late (17-18/12). The 08:30 Claude Code session
+  # starts this workflow itself (workflow_dispatch, mode=live) and waits for it, so the order holds.
   workflow_dispatch:
     inputs:
       mode:
@@ -81,4 +81,4 @@ jobs:
       - name: Summary
         if: always()
         run: |
-          { echo '### Agents (OpenAI research + writing)'; echo '```json'; cat draft-report.json 2>/dev/null; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
+          { echo '### Agents (OpenAI research + writing)'; echo '```json'; cat draft-report.json 2>/dev/null || echo '{"note": "no draft report (nothing to write, or scheduled runs not started)"}'; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
