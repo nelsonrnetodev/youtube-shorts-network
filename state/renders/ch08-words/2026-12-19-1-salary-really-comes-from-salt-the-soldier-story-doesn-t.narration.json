@@ -1,0 +1,14 @@
+{
+ "source": "OpenRouter elevenlabs/eleven-v4, stock voice 'lily'",
+ "provider": "openrouter",
+ "model": "elevenlabs/eleven-v4",
+ "voice": "lily",
+ "timing_source": "speech",
+ "characters": 644,
+ "cache": "data/narration/bcbd36a426552517.raw.mp3",
+ "kind": "ai_voice",
+ "script": "/home/runner/work/youtube-shorts-network/youtube-shorts-network/channels/ch08-words/scripts/auto/2026-12-19-1-salary-really-comes-from-salt-the-soldier-story-doesn-t.md",
+ "duration_s": 50.03,
+ "engine": "OpenMotion native (HyperFrames 0.9.7 + GSAP 3.15.0)",
+ "inputs_sha": "8dfb57fe1f324601294c1c17fea8d0cc3bc98324c942736cd55c92d59ee9f914"
+}

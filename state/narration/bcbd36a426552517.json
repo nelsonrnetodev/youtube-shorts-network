@@ -1,0 +1,593 @@
+{
+ "model": "elevenlabs/eleven-v4",
+ "voice": "lily",
+ "timing_source": "speech",
+ "words": [
+  {
+   "text": "You've",
+   "start": 0,
+   "end": 0.24
+  },
+  {
+   "text": "heard",
+   "start": 0.36,
+   "end": 0.48
+  },
+  {
+   "text": "it:",
+   "start": 0.6,
+   "end": 1.12
+  },
+  {
+   "text": "Roman",
+   "start": 1.2,
+   "end": 1.52
+  },
+  {
+   "text": "soldiers",
+   "start": 1.6,
+   "end": 2.08
+  },
+  {
+   "text": "were",
+   "start": 2.16,
+   "end": 2.24
+  },
+  {
+   "text": "paid",
+   "start": 2.36,
+   "end": 2.48
+  },
+  {
+   "text": "in",
+   "start": 2.56,
+   "end": 2.72
+  },
+  {
+   "text": "salt,",
+   "start": 2.8,
+   "end": 3.44
+  },
+  {
+   "text": "and",
+   "start": 3.52,
+   "end": 3.6
+  },
+  {
+   "text": "that's",
+   "start": 3.68,
+   "end": 3.84
+  },
+  {
+   "text": "where",
+   "start": 3.92,
+   "end": 4
+  },
+  {
+   "text": "we",
+   "start": 4.08,
+   "end": 4.16
+  },
+  {
+   "text": "got",
+   "start": 4.24,
+   "end": 4.32
+  },
+  {
+   "text": "the",
+   "start": 4.36,
+   "end": 4.4
+  },
+  {
+   "text": "word",
+   "start": 4.48,
+   "end": 4.72
+  },
+  {
+   "text": "salary.",
+   "start": 4.96,
+   "end": 5.72
+  },
+  {
+   "text": "Catchy",
+   "start": 6,
+   "end": 6.4
+  },
+  {
+   "text": "story.",
+   "start": 6.48,
+   "end": 7.24
+  },
+  {
+   "text": "Baseless.",
+   "start": 7.52,
+   "end": 8.44
+  },
+  {
+   "text": "Half",
+   "start": 8.72,
+   "end": 8.96
+  },
+  {
+   "text": "of",
+   "start": 9.04,
+   "end": 9.12
+  },
+  {
+   "text": "it",
+   "start": 9.16,
+   "end": 9.2
+  },
+  {
+   "text": "is",
+   "start": 9.28,
+   "end": 9.36
+  },
+  {
+   "text": "true.",
+   "start": 9.44,
+   "end": 10.04
+  },
+  {
+   "text": "Latin",
+   "start": 10.32,
+   "end": 10.8
+  },
+  {
+   "text": "sal",
+   "start": 10.96,
+   "end": 11.36
+  },
+  {
+   "text": "meant",
+   "start": 11.44,
+   "end": 11.68
+  },
+  {
+   "text": "salt,",
+   "start": 11.84,
+   "end": 12.56
+  },
+  {
+   "text": "salarium",
+   "start": 12.64,
+   "end": 13.36
+  },
+  {
+   "text": "meant",
+   "start": 13.4,
+   "end": 13.6
+  },
+  {
+   "text": "pertaining",
+   "start": 13.68,
+   "end": 14.24
+  },
+  {
+   "text": "to",
+   "start": 14.32,
+   "end": 14.4
+  },
+  {
+   "text": "salt,",
+   "start": 14.48,
+   "end": 15.04
+  },
+  {
+   "text": "and",
+   "start": 15.12,
+   "end": 15.2
+  },
+  {
+   "text": "that",
+   "start": 15.32,
+   "end": 15.44
+  },
+  {
+   "text": "gave",
+   "start": 15.48,
+   "end": 15.68
+  },
+  {
+   "text": "us",
+   "start": 15.8,
+   "end": 15.92
+  },
+  {
+   "text": "salary.",
+   "start": 16.08,
+   "end": 16.8
+  },
+  {
+   "text": "But",
+   "start": 17.04,
+   "end": 17.12
+  },
+  {
+   "text": "the",
+   "start": 17.2,
+   "end": 17.28
+  },
+  {
+   "text": "soldiers?",
+   "start": 17.36,
+   "end": 18.2
+  },
+  {
+   "text": "No",
+   "start": 18.48,
+   "end": 18.72
+  },
+  {
+   "text": "ancient",
+   "start": 18.8,
+   "end": 19.12
+  },
+  {
+   "text": "source",
+   "start": 19.28,
+   "end": 19.52
+  },
+  {
+   "text": "says",
+   "start": 19.6,
+   "end": 19.76
+  },
+  {
+   "text": "they",
+   "start": 19.84,
+   "end": 19.92
+  },
+  {
+   "text": "were",
+   "start": 20,
+   "end": 20.08
+  },
+  {
+   "text": "paid",
+   "start": 20.2,
+   "end": 20.32
+  },
+  {
+   "text": "in",
+   "start": 20.4,
+   "end": 20.48
+  },
+  {
+   "text": "salt.",
+   "start": 20.64,
+   "end": 21.04
+  },
+  {
+   "text": "Even",
+   "start": 21.36,
+   "end": 21.6
+  },
+  {
+   "text": "a",
+   "start": 21.68,
+   "end": 21.76
+  },
+  {
+   "text": "salt",
+   "start": 21.92,
+   "end": 22.08
+  },
+  {
+   "text": "allowance",
+   "start": 22.16,
+   "end": 22.56
+  },
+  {
+   "text": "isn't",
+   "start": 22.64,
+   "end": 22.8
+  },
+  {
+   "text": "supported.",
+   "start": 22.88,
+   "end": 23.72
+  },
+  {
+   "text": "So",
+   "start": 24,
+   "end": 24.16
+  },
+  {
+   "text": "how",
+   "start": 24.24,
+   "end": 24.4
+  },
+  {
+   "text": "did",
+   "start": 24.52,
+   "end": 24.64
+  },
+  {
+   "text": "sal,",
+   "start": 24.8,
+   "end": 25.52
+  },
+  {
+   "text": "salt,",
+   "start": 25.72,
+   "end": 26.16
+  },
+  {
+   "text": "get",
+   "start": 26.24,
+   "end": 26.32
+  },
+  {
+   "text": "into",
+   "start": 26.4,
+   "end": 26.64
+  },
+  {
+   "text": "salary?",
+   "start": 26.72,
+   "end": 27.48
+  },
+  {
+   "text": "The",
+   "start": 27.76,
+   "end": 27.84
+  },
+  {
+   "text": "exact",
+   "start": 27.92,
+   "end": 28.24
+  },
+  {
+   "text": "connection",
+   "start": 28.32,
+   "end": 28.8
+  },
+  {
+   "text": "is",
+   "start": 28.88,
+   "end": 29.04
+  },
+  {
+   "text": "not",
+   "start": 29.12,
+   "end": 29.28
+  },
+  {
+   "text": "known.",
+   "start": 29.36,
+   "end": 29.92
+  },
+  {
+   "text": "Salt",
+   "start": 30.16,
+   "end": 30.48
+  },
+  {
+   "text": "and",
+   "start": 30.56,
+   "end": 30.64
+  },
+  {
+   "text": "pay",
+   "start": 30.72,
+   "end": 31.04
+  },
+  {
+   "text": "did",
+   "start": 31.2,
+   "end": 31.36
+  },
+  {
+   "text": "meet",
+   "start": 31.44,
+   "end": 31.68
+  },
+  {
+   "text": "somewhere",
+   "start": 31.76,
+   "end": 32.08
+  },
+  {
+   "text": "else.",
+   "start": 32.16,
+   "end": 32.68
+  },
+  {
+   "text": "By",
+   "start": 32.88,
+   "end": 33.04
+  },
+  {
+   "text": "the",
+   "start": 33.08,
+   "end": 33.12
+  },
+  {
+   "text": "time",
+   "start": 33.2,
+   "end": 33.44
+  },
+  {
+   "text": "of",
+   "start": 33.48,
+   "end": 33.52
+  },
+  {
+   "text": "the",
+   "start": 33.6,
+   "end": 33.68
+  },
+  {
+   "text": "Hebrew",
+   "start": 33.76,
+   "end": 34.08
+  },
+  {
+   "text": "Book",
+   "start": 34.16,
+   "end": 34.32
+  },
+  {
+   "text": "of",
+   "start": 34.4,
+   "end": 34.48
+  },
+  {
+   "text": "Ezra,",
+   "start": 34.56,
+   "end": 35.28
+  },
+  {
+   "text": "550",
+   "start": 35.36,
+   "end": 35.52
+  },
+  {
+   "text": "to",
+   "start": 35.6,
+   "end": 36.24
+  },
+  {
+   "text": "450",
+   "start": 36.36,
+   "end": 36.48
+  },
+  {
+   "text": "BCE,",
+   "start": 36.56,
+   "end": 37.92
+  },
+  {
+   "text": "receiving",
+   "start": 38,
+   "end": 38.4
+  },
+  {
+   "text": "salt",
+   "start": 38.56,
+   "end": 38.8
+  },
+  {
+   "text": "from",
+   "start": 38.88,
+   "end": 38.96
+  },
+  {
+   "text": "someone",
+   "start": 39.04,
+   "end": 39.44
+  },
+  {
+   "text": "meant",
+   "start": 39.6,
+   "end": 39.84
+  },
+  {
+   "text": "taking",
+   "start": 39.92,
+   "end": 40.32
+  },
+  {
+   "text": "their",
+   "start": 40.4,
+   "end": 40.48
+  },
+  {
+   "text": "pay.",
+   "start": 40.56,
+   "end": 41.36
+  },
+  {
+   "text": "So",
+   "start": 41.44,
+   "end": 41.6
+  },
+  {
+   "text": "salary",
+   "start": 41.84,
+   "end": 42.24
+  },
+  {
+   "text": "really",
+   "start": 42.32,
+   "end": 42.64
+  },
+  {
+   "text": "does",
+   "start": 42.72,
+   "end": 42.96
+  },
+  {
+   "text": "come",
+   "start": 43.04,
+   "end": 43.28
+  },
+  {
+   "text": "from",
+   "start": 43.36,
+   "end": 43.44
+  },
+  {
+   "text": "pertaining",
+   "start": 43.52,
+   "end": 44
+  },
+  {
+   "text": "to",
+   "start": 44.08,
+   "end": 44.16
+  },
+  {
+   "text": "salt.",
+   "start": 44.24,
+   "end": 44.88
+  },
+  {
+   "text": "The",
+   "start": 45.12,
+   "end": 45.2
+  },
+  {
+   "text": "soldiers",
+   "start": 45.28,
+   "end": 45.68
+  },
+  {
+   "text": "paid",
+   "start": 45.76,
+   "end": 45.92
+  },
+  {
+   "text": "in",
+   "start": 46,
+   "end": 46.08
+  },
+  {
+   "text": "salt?",
+   "start": 46.16,
+   "end": 46.8
+  },
+  {
+   "text": "Just",
+   "start": 47.04,
+   "end": 47.28
+  },
+  {
+   "text": "a",
+   "start": 47.36,
+   "end": 47.48
+  },
+  {
+   "text": "salty",
+   "start": 47.6,
+   "end": 47.92
+  },
+  {
+   "text": "myth.",
+   "start": 48,
+   "end": 48.64
+  }
+ ],
+ "characters": 644
+}
