@@ -5,7 +5,7 @@
 | Narração (OpenRouter, ElevenLabs Eleven v4) | **US$ 0,056 por Short** | média de 703 caracteres × US$ 0,00008 por caractere (21 takes em `state/narration`) |
 | Re-render de um Short já narrado | **US$ 0,00** | o take fica em cache por texto + voz; os 19 re-renders de 18/12 custaram US$ 0,04 (1 take novo) |
 | Render (GitHub Actions) | ~4 min por Short no runner | 19 renders em 18/12: 23:29 → 00:45 UTC |
-| Pesquisa + roteiro (OpenAI, 07:30) | teto de **US$ 0,60 por dia** (≈ US$ 0,03 por Short) | `agents.openai.budget_usd`; ainda não medido: o segredo `OPENAI_API_KEY` não existe no GitHub |
+| Pesquisa + roteiro (OpenAI, 07:30) | teto de **US$ 0,60 por dia** (≈ US$ 0,06 por Short) | `agents.openai.budget_usd`; ainda não medido: o segredo `OPENAI_API_KEY` não existe no GitHub |
 | Revisão (Claude, 08:30) | sem cobrança por token | sessão agendada do plano Claude |
 | Upload, métricas (YouTube APIs) | US$ 0,00 | cota gratuita |
 | Minutos do Actions | repositório **privado**: acima da franquia do plano, cerca de US$ 0,006–0,008 por minuto | 10 Shorts × 4 min + 5 min de preparo ≈ 45 min/dia ≈ 1.350 min/mês (dentro da franquia de 2.000) |

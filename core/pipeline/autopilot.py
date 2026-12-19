@@ -10,7 +10,7 @@ Order:
  2. catch up   sync, rebuild missing renders, intake, narrate (OpenRouter: narration only),
                 render, QA, automatic approval
  3. needs      reported: free slots today and tomorrow minus Shorts in hand (what the agents write)
- 5. schedule   approved Shorts take the next free 11:00 / 20:00 slots (private + publishAt)
+ 5. schedule   approved Shorts take the next free 20:00 slot (P-38; private + publishAt)
  6. publish    uploads through the YouTube Data API (only with --live and production.live_publish)
  7. report     state/reports/autopilot-YYYY-MM-DD.md
 """
