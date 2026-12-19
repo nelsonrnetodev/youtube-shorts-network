@@ -77,16 +77,16 @@ CREATE TABLE channels (
     launched_on   TEXT,                      -- YYYY-MM-DD
     updated_at    TEXT NOT NULL DEFAULT (datetime('now'))
 );
-INSERT INTO "channels" VALUES('ch01-space','Astroruler','@astroruler','UCyG4MhopR7c4IIvgC3z096Q',2,'test',NULL,'2026-12-19 00:44:56');
-INSERT INTO "channels" VALUES('ch02-engineering','Three Layer View','@threelayerview','UCVfCjyghdzSZm3gLqtyb8Vw',2,'test',NULL,'2026-12-19 00:44:56');
-INSERT INTO "channels" VALUES('ch03-business','Fork Ledger','@forkledger','UCo_hJ7gxHFvc130s1y8VETQ',1,'test',NULL,'2026-12-19 00:44:56');
-INSERT INTO "channels" VALUES('ch04-futuretech','Readiness Meter','@readinessmeter','UC65QW7Ft0HqruWoq5zmtD-A',2,'test',NULL,'2026-12-19 00:44:56');
-INSERT INTO "channels" VALUES('ch05-history','Pivotal Minute','@pivotalminute','UC0C5daEKy8ow9sc4C_mOzIQ',1,'test',NULL,'2026-12-19 00:44:56');
-INSERT INTO "channels" VALUES('ch06-food','Flavor Molecule','@flavormolecule','UCf5Y1uyg4R7r_HJYcJcFDWQ',2,'test',NULL,'2026-12-19 00:44:56');
-INSERT INTO "channels" VALUES('ch07-maps','Pin & Reveal','@pinandreveal','UCREP1JUXHPzrv88PKUt0Y5g',1,'test',NULL,'2026-12-19 00:44:56');
-INSERT INTO "channels" VALUES('ch08-words','Word Wayfarer','@wordwayfarer','UCQf449OoauY5gtm6I3Siafw',1,'test',NULL,'2026-12-19 00:44:56');
-INSERT INTO "channels" VALUES('ch09-horror','After Three Twelve','@afterthreetwelve','UCBaiVG-G_0UGicjfq0OJJOA',1,'test',NULL,'2026-12-19 00:44:56');
-INSERT INTO "channels" VALUES('ch10-psychology','Buggy Brain Lab','@buggybrainlab','UCCziuB8yeHpC09G0Ci1luXQ',2,'test',NULL,'2026-12-19 00:44:56');
+INSERT INTO "channels" VALUES('ch01-space','Astroruler','@astroruler','UCyG4MhopR7c4IIvgC3z096Q',2,'test',NULL,'2026-12-19 00:46:58');
+INSERT INTO "channels" VALUES('ch02-engineering','Three Layer View','@threelayerview','UCVfCjyghdzSZm3gLqtyb8Vw',2,'test',NULL,'2026-12-19 00:46:58');
+INSERT INTO "channels" VALUES('ch03-business','Fork Ledger','@forkledger','UCo_hJ7gxHFvc130s1y8VETQ',1,'test',NULL,'2026-12-19 00:46:58');
+INSERT INTO "channels" VALUES('ch04-futuretech','Readiness Meter','@readinessmeter','UC65QW7Ft0HqruWoq5zmtD-A',2,'test',NULL,'2026-12-19 00:46:58');
+INSERT INTO "channels" VALUES('ch05-history','Pivotal Minute','@pivotalminute','UC0C5daEKy8ow9sc4C_mOzIQ',1,'test',NULL,'2026-12-19 00:46:58');
+INSERT INTO "channels" VALUES('ch06-food','Flavor Molecule','@flavormolecule','UCf5Y1uyg4R7r_HJYcJcFDWQ',2,'test',NULL,'2026-12-19 00:46:58');
+INSERT INTO "channels" VALUES('ch07-maps','Pin & Reveal','@pinandreveal','UCREP1JUXHPzrv88PKUt0Y5g',1,'test',NULL,'2026-12-19 00:46:58');
+INSERT INTO "channels" VALUES('ch08-words','Word Wayfarer','@wordwayfarer','UCQf449OoauY5gtm6I3Siafw',1,'test',NULL,'2026-12-19 00:46:58');
+INSERT INTO "channels" VALUES('ch09-horror','After Three Twelve','@afterthreetwelve','UCBaiVG-G_0UGicjfq0OJJOA',1,'test',NULL,'2026-12-19 00:46:58');
+INSERT INTO "channels" VALUES('ch10-psychology','Buggy Brain Lab','@buggybrainlab','UCCziuB8yeHpC09G0Ci1luXQ',2,'test',NULL,'2026-12-19 00:46:58');
 CREATE TABLE events (
     id         INTEGER PRIMARY KEY,
     channel_id TEXT,
@@ -437,6 +437,7 @@ INSERT INTO "events" VALUES(339,'ch08-words',33,'approved','signed by automated 
 INSERT INTO "events" VALUES(340,'ch08-words',33,'scheduled','2026-12-19T00:44:56Z (publish now)','2026-12-19 00:46:54');
 INSERT INTO "events" VALUES(341,'ch08-words',33,'uploaded','YjeKhrmM5ZI public now','2026-12-19 00:46:57');
 INSERT INTO "events" VALUES(342,NULL,NULL,'autopilot_run','{"Agents": 2, "Intake": 1, "Produce": 1, "QA": 2, "Schedule": 1, "Publish": 1, "Buffer": 10, "Write next": 10}','2026-12-19 00:46:57');
+INSERT INTO "events" VALUES(343,NULL,NULL,'autopilot_run','{"Agents": 2, "Intake": 1, "Produce": 1, "Schedule": 1, "Publish": 1, "Buffer": 10, "Write next": 10}','2026-12-19 00:46:58');
 CREATE TABLE ideas (
     id         INTEGER PRIMARY KEY,
     channel_id TEXT NOT NULL REFERENCES channels(id),
