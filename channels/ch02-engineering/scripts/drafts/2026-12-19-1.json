@@ -49,6 +49,100 @@
   "format": "F1",
   "hook": "H5",
   "pillar": "Everyday Objects",
+  "unique_insight": "Gravity and the timing of the flapper valve give a large flow of water in a short time, so no pump is needed",
+  "description": "How does a toilet flush without a pump? A 3-layer cutaway: the shell, the valve mechanism, and the clever trick of gravity plus flapper timing. Source: Wikipedia (Flush toilet).",
+  "tags": [
+   "toilet",
+   "engineering",
+   "mechanism",
+   "gravity",
+   "valve"
+  ],
+  "fact_ids": [
+   "f1",
+   "f2",
+   "f3",
+   "f4"
+  ],
+  "scenes": [
+   {
+    "direction": "[view: toilet | without a single pump ; state=idle ; obj=toilet]",
+    "narration": "How do you flush a toilet without a single pump? Physics."
+   },
+   {
+    "direction": "[cut: Layer 1 shell | the bowl ; obj=toilet]",
+    "narration": "Layer one, the shell: the bowl, and the tank above it that holds the water."
+   },
+   {
+    "direction": "[cut: Layer 2 mechanism | the flush valve ; obj=toilet]",
+    "narration": "Layer two, the mechanism: a flush valve that releases the 6 to 17 liters a tank typically holds, and a valve that refills it automatically."
+   },
+   {
+    "direction": "[steps: handle is pressed | flapper valve lifts | into the bowl]",
+    "narration": "The handle is pressed, the flapper valve lifts, and the stored water falls into the bowl by gravity."
+   },
+   {
+    "direction": "[explode: Layer 3 the clever trick]",
+    "narration": "Layer three, the clever trick: gravity and the timing of the flapper deliver a large flow of water in a short time."
+   },
+   {
+    "direction": "[view: Tank | refills within seconds ; state=idle]",
+    "narration": "Then the flapper closes, and the tank refills within seconds, ready for the next flush."
+   },
+   {
+    "direction": "[reveal: Just gravity and timing ; part=Mechanism ; obj=toilet]",
+    "narration": "So how do you flush without a single pump? Just gravity and timing."
+   }
+  ]
+ },
+ "review": {
+  "verdict": "pass",
+  "scores": {
+   "accuracy": 9,
+   "originality": 7,
+   "hook": 8,
+   "clarity": 8,
+   "brand_fit": 9,
+   "policy": 9,
+   "visuals": 8
+  },
+  "issues": [
+   "state=snap on the two layer cuts triggered the kit's failure effect (break offset, sparks) although nothing fails: removed",
+   "'ceramic' and 'motor' are not in the verified facts: removed",
+   "Labels unspoken or cut off on the phone frame ('full toilet view', 'outer ceramic bowl and tank', 'water tank and flush valve assembly', 'Layer 3 the clever valve trick')",
+   "The 4-step sequence named steps the scene never says; the closing 2-step shot put 'tank refills automatically' on the bowl",
+   "Reveal line was three lines long and ran into the model"
+  ],
+  "edits": [
+   "Removed state=snap from the cuts; every label is now words the narrator says",
+   "Steps shot: 'handle is pressed | flapper valve lifts | into the bowl' to match the line",
+   "Scene 6 is now a view on the Tank refilling, with the source's 'refills within seconds'",
+   "Reveal shortened to 'Just gravity and timing', and the last line loops back to the opening question",
+   "Description: 'without any motor or pump' -> 'without a pump'"
+  ]
+ },
+ "revisions": 0,
+ "agents": {
+  "researcher": "openai gpt-4.1-mini",
+  "writer": "openai gpt-4.1-mini",
+  "reviewer": "claude-code (opus)"
+ },
+ "dev": {
+  "date": "2026-12-19",
+  "props": [
+   "toilet"
+  ],
+  "directions": "63d4da4638fafbcb",
+  "ok": true,
+  "problems": [],
+  "preview": "renders/previews/2026-12-19/ch02-engineering-2026-12-19-2/sheet.jpg",
+  "agent": "claude-code (opus)"
+ },
+ "previous_draft": {
+  "title": "How a Gravity Toilet Flushes Without a Pump",
+  "format": "F1",
+  "hook": "H5",
+  "pillar": "Everyday Objects",
   "unique_insight": "Gravity and precise valve timing enable a powerful flush without pumps",
   "description": "See how a common toilet uses gravity and a smart valve to flush water efficiently without any motor or pump. This 3-layer cutaway reveals the clever mechanism inside every flush.",
   "tags": [
@@ -94,12 +188,5 @@
     "narration": "Gravity and careful valve timing do all the work, flushing your toilet clean without a single motor or pump."
    }
   ]
- },
- "review": {},
- "revisions": 0,
- "agents": {
-  "researcher": "openai gpt-4.1-mini",
-  "writer": "openai gpt-4.1-mini",
-  "reviewer": "claude-code (opus)"
  }
 }

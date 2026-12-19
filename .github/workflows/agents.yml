@@ -5,8 +5,12 @@ name: agents
 # channels/*/scripts/drafts/, which starts the `daily` workflow (verify, narrate, render, upload).
 # Spend stops at agents.openai.budget_usd (network/network.yaml); the run log is in state/agents/<date>/.
 on:
-  # No cron: GitHub ran the 07:30 schedule up to 6 h late (17-18/12). The 08:30 Claude Code session
-  # starts this workflow itself (workflow_dispatch, mode=live) and waits for it, so the order holds.
+  # The 08:30 Claude Code session starts this workflow itself (workflow_dispatch, mode=live) and waits
+  # for it. The 00:00 BRT cron is only a safety net: GitHub ran crons up to 6 h late (17-18/12), so it
+  # starts early enough to be done before 08:30 even when late. A second run the same day writes nothing
+  # (the drafts already in review/ count toward each channel's need) and spends nothing.
+  schedule:
+    - cron: "0 3 * * *"
   workflow_dispatch:
     inputs:
       mode:

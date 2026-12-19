@@ -1,0 +1,150 @@
+{
+ "channel": "ch06-food",
+ "date": "2026-12-19",
+ "topic": {
+  "working_title": "Your Onion Is Fighting Back: The Chemical Defense Behind the Tears",
+  "pillar": "Kitchen Chemistry",
+  "format": "F1",
+  "hook": "H2",
+  "angle": "Cutting an onion does not release the tear gas; it mixes enzymes with stored compounds, and a chain of reactions makes the gas in seconds as a plant defense.",
+  "why_it_works": "Everyone has cried over an onion; the reveal that it is a built-in chemical defense chain, and that breeders made a tearless one, is a concrete, visual story.",
+  "facts": [
+   {
+    "id": "f1",
+    "claim": "The tear-inducing chemical is released from onions as they are sliced.",
+    "source_url": "https://en.wikipedia.org/wiki/Syn-Propanethial-S-oxide",
+    "quote": "The chemical is released from onions, Allium cepa, as they are sliced."
+   },
+   {
+    "id": "f2",
+    "claim": "Chopping damages cells and releases enzymes called alliinases, as a defence mechanism.",
+    "source_url": "https://en.wikipedia.org/wiki/Onion",
+    "quote": "chopping an onion causes damage to cells which releases enzymes called alliinases."
+   },
+   {
+    "id": "f3",
+    "claim": "A second enzyme, lachrymatory factor synthase, turns 1-propenesulfenic acid into the gas.",
+    "source_url": "https://en.wikipedia.org/wiki/Onion",
+    "quote": "A specific sulfenic acid, 1-propenesulfenic acid, is rapidly acted on by a second enzyme, the lacrimatory factor synthase (LFS), producing the syn-propanethial-S-oxide."
+   },
+   {
+    "id": "f4",
+    "claim": "The gas reaches the eyes and activates sensory neurons, and tears flush out the irritant.",
+    "source_url": "https://en.wikipedia.org/wiki/Onion",
+    "quote": "This gas diffuses through the air and soon reaches the eyes, where it activates sensory neurons. Lacrimal glands produce tears to dilute and flush out the irritant."
+   },
+   {
+    "id": "f5",
+    "claim": "Cutting onions under running water or submerged in water minimises eye irritation.",
+    "source_url": "https://en.wikipedia.org/wiki/Onion",
+    "quote": "Eye irritation can be minimised by cutting onions under running water or submerged in a basin of water."
+   },
+   {
+    "id": "f6",
+    "claim": "Bayer's tear-reduced Sunions took 30 years of cross-breeding, with no genetic modification.",
+    "source_url": "https://en.wikipedia.org/wiki/Onion",
+    "quote": "They were the product of 30 years of cross-breeding; genetic modification was not employed."
+   }
+  ],
+  "props": [
+   {
+    "id": "onion",
+    "new": true,
+    "what": "A whole brown onion, the film's one ingredient",
+    "look": "A round bulb with papery golden-brown outer skin, a dry pointed top with a short sprout, root hairs at the base; cut open it shows concentric pale cream rings",
+    "moves": "Drops and squashes like the other ingredients; splits open to show the rings"
+   }
+  ]
+ },
+ "draft": {
+  "title": "Your Onion Is Fighting Back: The Chemistry Behind the Tears",
+  "format": "F1",
+  "hook": "H2",
+  "pillar": "Kitchen Chemistry",
+  "unique_insight": "The onion makes its tear gas only after you cut it, through a two-enzyme chain that works as a plant defence.",
+  "description": "Why does cutting an onion make you cry? Follow the two-enzyme chain inside the onion that builds a tear gas the moment you slice it, and meet the onions bred to skip it.",
+  "tags": [
+   "onion",
+   "kitchen chemistry",
+   "food science",
+   "why do onions make you cry",
+   "enzymes",
+   "cooking science"
+  ],
+  "fact_ids": [
+   "f1",
+   "f2",
+   "f3",
+   "f4",
+   "f5",
+   "f6"
+  ],
+  "scenes": [
+   {
+    "direction": "[hero: Onion | Defence ; food=onion]",
+    "narration": "Why does cutting an onion make you cry? Because it is a chemical defence, and your knife just pulled the trigger."
+   },
+   {
+    "direction": "[inside: Cells | Alliinases ; part=water ; food=onion]",
+    "narration": "Slice it, and the cells break open. That frees enzymes called alliinases, and the onion's defence chain begins."
+   },
+   {
+    "direction": "[puff: LFS | Tear gas ; food=onion]",
+    "narration": "A second enzyme, LFS, steps in and builds the gas. Its name is syn-propanethial-S-oxide, so we will call it the tear gas. It is released as the onion is sliced."
+   },
+   {
+    "direction": "[inside: Eye | Neurons ; part=hull ; food=drop]",
+    "narration": "The gas drifts through the air, reaches your eyes, and activates sensory neurons. Your glands answer with tears to flush out the irritant."
+   },
+   {
+    "direction": "[hero: Onion | Water ; food=onion]",
+    "narration": "Cut under running water, or submerged in a basin, and the irritation is minimised."
+   },
+   {
+    "direction": "[puff: Sunions | 30 years ; food=onion]",
+    "narration": "Breeders went further. Bayer's Sunions took 30 years of cross-breeding, with no genetic modification."
+   },
+   {
+    "direction": "[reveal: The onion wins this round ; food=onion]",
+    "narration": "So when the tears come, the onion is not being sad. It is winning this round."
+   }
+  ]
+ },
+ "review": {
+  "verdict": "pass",
+  "scores": {
+   "accuracy": 9,
+   "originality": 8,
+   "hook": 8,
+   "clarity": 8,
+   "brand_fit": 9,
+   "policy": 10,
+   "visuals": 8
+  },
+  "issues": [
+   "Fixed since v1: the new onion prop reads clearly as an onion (bulb, papery stripes, root tuft, sprout) in every food=onion shot, sliced open in the cells shot, and as a bowl of onions with one circled in the reveal",
+   "Minor: four shots (hero, LFS puff, water hero, Sunions puff) use the same whole-onion framing, so the middle of the film varies less than it could; the labels and motion still separate them",
+   "Minor: the 'Eye' shot uses the split red drop prop, which is abstract rather than an eye, but it is labelled and spoken and does not contradict the narration",
+   "Minor: on-screen 'The onion wins this round' is spoken as 'It is winning this round'; close enough to hear as the same line",
+   "All on-screen words are readable on a phone and nothing is cut off; all claims trace to f1-f6"
+  ],
+  "edits": []
+ },
+ "revisions": 0,
+ "agents": {
+  "researcher": "claude-code (sonnet)",
+  "writer": "claude-code (sonnet)",
+  "reviewer": "claude-code (opus)"
+ },
+ "dev": {
+  "date": "2026-12-19",
+  "props": [
+   "onion"
+  ],
+  "directions": "70a7906aceb103d3",
+  "ok": true,
+  "problems": [],
+  "preview": "renders/previews/2026-12-19/ch06-food-2026-12-19-1/sheet.jpg",
+  "agent": "claude-code (opus)"
+ }
+}

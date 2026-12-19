@@ -1,0 +1,204 @@
+{
+ "channel": "ch03-business",
+ "date": "2026-12-19",
+ "topic": {
+  "working_title": "Blockbuster Passed on Netflix for $50 Million",
+  "pillar": "Fatal Decisions",
+  "format": "F1",
+  "hook": "H1",
+  "angle": "Blockbuster refused to buy Netflix for $50 million in 2000, then a later decision to stop bleeding money on its own mail-rental push let Netflix's rival model run free.",
+  "why_it_works": "Status reversal with a concrete number, a clear decision-consequence-number arc and a wry lesson.",
+  "facts": [
+   {
+    "id": "f1",
+    "claim": "Blockbuster turned down a chance to buy the fledgling Netflix for $50 million in 2000.",
+    "source_url": "https://en.wikipedia.org/wiki/Blockbuster_(retailer)",
+    "quote": "Also in 2000, Blockbuster turned down a chance to purchase the fledgling Netflix for $50 million"
+   },
+   {
+    "id": "f2",
+    "claim": "Blockbuster employed 84,300 people and operated 9,094 stores at its peak.",
+    "source_url": "https://en.wikipedia.org/wiki/Blockbuster_(retailer)",
+    "quote": "Blockbuster employed 84,300 people worldwide and operated 9,094 stores."
+   },
+   {
+    "id": "f3",
+    "claim": "Each free movie under Total Access cost the company two dollars.",
+    "source_url": "https://en.wikipedia.org/wiki/Blockbuster_(retailer)",
+    "quote": "every free movie cost the company two dollars"
+   },
+   {
+    "id": "f4",
+    "claim": "Board member Carl Icahn refused to let the company lose more money through Total Access.",
+    "source_url": "https://en.wikipedia.org/wiki/Blockbuster_(retailer)",
+    "quote": "board member Carl Icahn intervened, refusing to let the company lose more money through Total Access."
+   },
+   {
+    "id": "f5",
+    "claim": "Blockbuster filed for bankruptcy protection in 2010.",
+    "source_url": "https://en.wikipedia.org/wiki/Blockbuster_(retailer)",
+    "quote": "the company filed for bankruptcy protection in 2010."
+   },
+   {
+    "id": "f6",
+    "claim": "Total Access launched in 2007 as a billion-dollar campaign against Netflix.",
+    "source_url": "https://en.wikipedia.org/wiki/Blockbuster_(retailer)",
+    "quote": "A billion-dollar campaign called \"Total Access\" was introduced in 2007 as a strategy against Netflix."
+   },
+   {
+    "id": "f7",
+    "claim": "Blockbuster had 9,094 stores in 2004.",
+    "source_url": "https://en.wikipedia.org/wiki/Blockbuster_(retailer)",
+    "quote": "Down from 9,094 in 2004"
+   }
+  ]
+ },
+ "draft": {
+  "title": "Blockbuster Passed on Netflix for $50 Million",
+  "format": "F1",
+  "hook": "H1",
+  "pillar": "Fatal Decisions",
+  "unique_insight": "Blockbuster's own free-movie campaign cost it two dollars per rental, and the board pulled the plug.",
+  "description": "In 2000 Blockbuster turned down a chance to buy Netflix for 50 million dollars. Here is what came next: a billion-dollar free-movie campaign, a board that stopped the losses, and bankruptcy protection in 2010.",
+  "tags": [
+   "blockbuster",
+   "netflix",
+   "business history",
+   "fatal decisions",
+   "case study"
+  ],
+  "fact_ids": [
+   "f1",
+   "f2",
+   "f3",
+   "f4",
+   "f5",
+   "f6",
+   "f7"
+  ],
+  "scenes": [
+   {
+    "direction": "[object: Netflix | 50 million dollars ; obj=box]",
+    "narration": "In 2000, Blockbuster could have bought Netflix for 50 million dollars. It turned the chance down. Politely, one assumes."
+   },
+   {
+    "direction": "[ledger: 2004 | 9,094 stores ; obj=shop]",
+    "narration": "Four years later, in 2004, Blockbuster operated 9,094 stores. At its peak, it employed 84,300 people. On paper, that is a company with nothing to worry about."
+   },
+   {
+    "direction": "[ledger: 2007 | Total Access ; obj=box]",
+    "narration": "Then came 2007, and a billion-dollar campaign against Netflix. It was called Total Access, and it handed customers free movies."
+   },
+   {
+    "direction": "[stack: 2 | per free movie ; unit=$]",
+    "narration": "Here is the wry part. Every free movie cost the company 2 dollars. The more customers loved it, the more it cost."
+   },
+   {
+    "direction": "[flow: Board | Total Access | stop the losses ; to=coin]",
+    "narration": "So board member Carl Icahn stepped in. He refused to let the company lose more money through Total Access. The instinct was simple: stop the losses."
+   },
+   {
+    "direction": "[ledger: 2010 | bankruptcy ; obj=shop]",
+    "narration": "By 2010, Blockbuster filed for bankruptcy protection. The stores that once numbered 9,094 had run out of road."
+   },
+   {
+    "direction": "[span: 2000 | 50 million dollar no | 2010 | bankruptcy ; a=coin ; b=shop ; gap=ten years]",
+    "narration": "Ten years separate a 50 million dollar no in 2000 from bankruptcy in 2010. One decision, one rival, and a very long late fee."
+   }
+  ]
+ },
+ "review": {
+  "verdict": "pass",
+  "scores": {
+   "accuracy": 9,
+   "originality": 8,
+   "hook": 9,
+   "clarity": 8,
+   "brand_fit": 9,
+   "policy": 9,
+   "visuals": 8
+  },
+  "issues": [
+   "Scene 2 tied the 84,300 peak headcount to 2004; the facts only date the 9,094 stores to 2004",
+   "Stack shot showed an invented $1 comparison stack (vs=1)",
+   "Board shot label 'stop the losses' was not spoken; closing lines implied the 2000 decision and Icahn's move caused the bankruptcy, which the facts do not state",
+   "Span gap label 'the bill' was not spoken"
+  ],
+  "edits": [
+   "Scene 2: stores dated to 2004, headcount framed as 'at its peak'; ledger label now '9,094 stores'",
+   "Scene 4: removed vs=1 from the stack",
+   "Scene 5: replaced the causal aside with 'The instinct was simple: stop the losses.' so the label is spoken",
+   "Scene 7: neutral 'Ten years separate...' line; gap label 'ten years'",
+   "Description: removed the implied causation"
+  ]
+ },
+ "revisions": 0,
+ "agents": {
+  "researcher": "claude-code (sonnet)",
+  "writer": "claude-code (sonnet)",
+  "reviewer": "claude-code (opus)"
+ },
+ "dev": {
+  "date": "2026-12-19",
+  "props": [],
+  "directions": "0a6f4eadb5cebb69",
+  "ok": true,
+  "problems": [],
+  "preview": "renders/previews/2026-12-19/ch03-business-2026-12-19-1/sheet.jpg",
+  "agent": "claude-code (opus)"
+ },
+ "previous_draft": {
+  "title": "Blockbuster Passed on Netflix for $50 Million",
+  "format": "F1",
+  "hook": "H1",
+  "pillar": "Fatal Decisions",
+  "unique_insight": "Blockbuster's own free-movie campaign cost it two dollars per rental, and the board pulled the plug.",
+  "description": "In 2000 Blockbuster turned down a chance to buy Netflix for 50 million dollars. Here is how that decision, and a costly campaign, ended in bankruptcy protection by 2010.",
+  "tags": [
+   "blockbuster",
+   "netflix",
+   "business history",
+   "fatal decisions",
+   "case study"
+  ],
+  "fact_ids": [
+   "f1",
+   "f2",
+   "f3",
+   "f4",
+   "f5",
+   "f6",
+   "f7"
+  ],
+  "scenes": [
+   {
+    "direction": "[object: Netflix | 50 million dollars ; obj=box]",
+    "narration": "In 2000, Blockbuster could have bought Netflix for 50 million dollars. It turned the chance down. Politely, one assumes."
+   },
+   {
+    "direction": "[ledger: 2004 | 84,300 people ; obj=shop]",
+    "narration": "Four years later, in 2004, Blockbuster employed 84,300 people and operated 9,094 stores. On paper, that is a company with nothing to worry about."
+   },
+   {
+    "direction": "[ledger: 2007 | Total Access ; obj=box]",
+    "narration": "Then came 2007, and a billion-dollar campaign against Netflix. It was called Total Access, and it handed customers free movies."
+   },
+   {
+    "direction": "[stack: 2 | per free movie ; vs=1 ; unit=$]",
+    "narration": "Here is the wry part. Every free movie cost the company 2 dollars. The more customers loved it, the more it cost."
+   },
+   {
+    "direction": "[flow: Board | Total Access | stop the losses ; to=coin]",
+    "narration": "So board member Carl Icahn stepped in. He refused to let the company lose more money through Total Access. A reasonable instinct, with an expensive side effect."
+   },
+   {
+    "direction": "[ledger: 2010 | bankruptcy ; obj=shop]",
+    "narration": "By 2010, Blockbuster filed for bankruptcy protection. The stores that once numbered 9,094 had run out of road."
+   },
+   {
+    "direction": "[span: 2000 | 50 million dollar no | 2010 | bankruptcy ; a=coin ; b=shop ; gap=the bill]",
+    "narration": "From a 50 million dollar no in 2000 to bankruptcy in 2010, the bill arrived. One decision, one rival, and a very long late fee."
+   }
+  ]
+ }
+}

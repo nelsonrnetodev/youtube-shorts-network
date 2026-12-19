@@ -4,7 +4,7 @@ The day's agents are split by cost (owner, 2026-12-16):
 
 | Step | Who | When | Where |
 |---|---|---|---|
-| Research (topic, facts, props to draw) + writing | OpenAI API, the best-value model the key can use (`agents.openai.models`) | 08:31 BRT, started by the session below (no cron: GitHub ran it up to 6 h late) | GitHub Actions `agents` workflow |
+| Research (topic, facts, props to draw) + writing | OpenAI API, the best-value model the key can use (`agents.openai.models`) | 08:31 BRT, started by the session below; a 00:00 BRT cron is the safety net (GitHub runs crons up to 6 h late; a second run the same day writes nothing) | GitHub Actions `agents` workflow |
 | Development: code the drawings a film lacks, build and preflight every film | code first (free), then Claude (Opus) only for new props | 08:30 BRT | this runbook, step 1 |
 | Review + edit, once, looking at the film | Claude (Opus), in the scheduled Claude Code session | after step 1 | this runbook, step 2 |
 | Verify, narrate, render, upload | code + OpenRouter (narration only) | after the push | GitHub Actions `daily` workflow |

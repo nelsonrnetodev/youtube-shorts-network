@@ -1,0 +1,188 @@
+{
+ "channel": "ch08-words",
+ "date": "2026-12-19",
+ "topic": {
+  "working_title": "Why 'Salary' Has Nothing to Do with Salt",
+  "pillar": "Fake Origins",
+  "format": "F2",
+  "hook": "H3",
+  "angle": "The common belief that 'salary' comes from soldiers paid in salt is a myth; the real root reveals a different story.",
+  "why_it_works": "It busts a widely believed false etymology, strengthening the channel’s credibility and viewer trust.",
+  "props": [
+   {
+    "id": "salt-sack",
+    "new": false,
+    "what": "a sack of salt representing the myth",
+    "look": "a burlap sack with visible salt crystals",
+    "moves": "shakes slightly then fades away when the myth is busted"
+   },
+   {
+    "id": "coin-purse",
+    "new": true,
+    "what": "an old coin purse symbolizing payment in money rather than salt",
+    "look": "leather pouch with coins peeking out",
+    "moves": "coins jingle and scatter briefly to illustrate real salary"
+   }
+  ],
+  "facts": [
+   {
+    "id": "f1",
+    "claim": "The word 'salary' comes from Latin salarium 'pertaining to salt', but the connection to soldiers being paid in salt is a myth.",
+    "source_url": "https://en.wikipedia.org/wiki/Salary",
+    "quote": "The word \"salary\" comes from Latin salarium 'pertaining to salt' (sal 'salt'), but the exact connection is not known; a persistent modern claim that the Roman Legions were sometimes paid in salt… is baseless."
+   },
+   {
+    "id": "f2",
+    "claim": "The idea that Roman soldiers were paid directly in salt or given a salt allowance is unsupported by ancient sources.",
+    "source_url": "https://en.wikipedia.org/wiki/Salary",
+    "quote": "It may have been a salt allowance, but even that is not supported by ancient sources."
+   },
+   {
+    "id": "f3",
+    "claim": "By the time of the Hebrew Book of Ezra (550 to 450 BCE), receiving salt from a person was synonymous with drawing sustenance, taking pay, or being in that person's service.",
+    "source_url": "https://en.wikipedia.org/wiki/Salary",
+    "quote": "By the time of the Hebrew Book of Ezra (… 550 to 450 BCE), receiving salt from a person was synonymous with drawing sustenance, taking pay, or being in that person's service."
+   },
+   {
+    "id": "f4",
+    "claim": "The first daily paid salary records include Mesopotamian workers' daily beer rations around 3100 BCE.",
+    "source_url": "https://en.wikipedia.org/wiki/Salary",
+    "quote": "A cuneiform inscribed clay tablet dated about 3100 BCE provides a record of the daily beer rations for workers in Mesopotamia."
+   }
+  ]
+ },
+ "draft": {
+  "title": "'Salary' Really Comes From Salt. The Soldier Story Doesn't.",
+  "format": "F2",
+  "hook": "H3",
+  "pillar": "Fake Origins",
+  "unique_insight": "Salary does come from Latin for 'pertaining to salt', but the story of Roman soldiers paid in salt is baseless and the exact link is unknown",
+  "description": "You've heard that Roman soldiers were paid in salt. That claim is baseless: no ancient source supports it, not even a salt allowance. 'Salary' does come from Latin salarium, 'pertaining to salt', but the exact connection is not known. Source: Wikipedia (Salary).",
+  "tags": [
+   "salary",
+   "etymology",
+   "fake origins",
+   "word history",
+   "latin"
+  ],
+  "fact_ids": [
+   "f1",
+   "f2",
+   "f3"
+  ],
+  "scenes": [
+   {
+    "direction": "[scene: Paid in salt? ; draw=salt-sack]",
+    "narration": "You've heard it: Roman soldiers were paid in salt, and that's where we got the word salary. Catchy story. Baseless."
+   },
+   {
+    "direction": "[morph: sal | salarium | salary ; lang=Latin,Latin,English]",
+    "narration": "Half of it is true. Latin sal meant salt, salarium meant pertaining to salt, and that gave us salary."
+   },
+   {
+    "direction": "[scene: No ancient source ; draw=book]",
+    "narration": "But the soldiers? No ancient source says they were paid in salt. Even a salt allowance isn't supported."
+   },
+   {
+    "direction": "[word: sal | The exact connection is not known ; mark=sal ; gloss=salt]",
+    "narration": "So how did sal, salt, get into salary? The exact connection is not known."
+   },
+   {
+    "direction": "[scene: Receiving salt ; draw=salt-sack]",
+    "narration": "Salt and pay did meet somewhere else. By the time of the Hebrew Book of Ezra, 550 to 450 BCE, receiving salt from someone meant taking their pay."
+   },
+   {
+    "direction": "[reveal: pertaining to salt ; word=salary ; mark=sal ; ghost=S]",
+    "narration": "So salary really does come from pertaining to salt. The soldiers paid in salt? Just a salty myth."
+   }
+  ]
+ },
+ "review": {
+  "verdict": "pass",
+  "scores": {
+   "accuracy": 9,
+   "originality": 8,
+   "hook": 8,
+   "clarity": 8,
+   "brand_fit": 9,
+   "policy": 9,
+   "visuals": 8
+  },
+  "issues": [
+   "Invented facts removed: 'soldiers were paid in coins', 'the real pay was metal coins jingling in pouches', 'salt was precious and symbolic', 'salarium meant an allowance related to salt' (f2 says even a salt allowance is unsupported)",
+   "'Soldiers were never paid in salt' overstated the sources: they say the claim is baseless and unsupported by ancient sources, and that the exact connection to salt is not known",
+   "On-screen text was the prop ids ('salt-sack', 'coin-purse', 'salt-sack coin-purse'), never spoken; mark 'sal-' is not a substring of 'salary' so nothing lifted; the reveal showed the quarantine film's '40' ghost",
+   "The coin-purse prop illustrated the invented coin story, so it is no longer used",
+   "Tag 'faketales' replaced",
+   "Preview check: the long word 'salarium' ran off the right edge during the word shot's push-in; the shot now sets the short root 'sal'"
+  ],
+  "edits": [
+   "Title: \"'Salary' Really Comes From Salt. The Soldier Story Doesn't.\"",
+   "Rewrote the 6 scenes within f1-f3: the myth (salt-sack), sal -> salarium -> salary (morph), no ancient source (book), exact connection not known (word shot, mark=sal), Book of Ezra: receiving salt meant taking pay (salt-sack), reveal salary = pertaining to salt with mark=sal and ghost=S",
+   "Every on-screen line is spoken; description, tags and fact_ids (f1, f2, f3) updated"
+  ]
+ },
+ "revisions": 0,
+ "agents": {
+  "researcher": "openai gpt-4.1-mini",
+  "writer": "openai gpt-4.1-mini",
+  "reviewer": "claude-code (opus)"
+ },
+ "dev": {
+  "date": "2026-12-19",
+  "props": [
+   "salt-sack"
+  ],
+  "directions": "fc544c324b5a01dc",
+  "ok": true,
+  "problems": [],
+  "preview": "renders/previews/2026-12-19/ch08-words-2026-12-19-1/sheet.jpg",
+  "agent": "claude-code (opus)"
+ },
+ "previous_draft": {
+  "title": "'Salary' Really Comes From Salt. The Soldier Story Doesn't.",
+  "format": "F2",
+  "hook": "H3",
+  "pillar": "Fake Origins",
+  "unique_insight": "Salary does come from Latin for 'pertaining to salt', but the story of Roman soldiers paid in salt is baseless and the exact link is unknown",
+  "description": "You've heard that Roman soldiers were paid in salt. That claim is baseless: no ancient source supports it, not even a salt allowance. 'Salary' does come from Latin salarium, 'pertaining to salt', but the exact connection is not known. Source: Wikipedia (Salary).",
+  "tags": [
+   "salary",
+   "etymology",
+   "fake origins",
+   "word history",
+   "latin"
+  ],
+  "fact_ids": [
+   "f1",
+   "f2",
+   "f3"
+  ],
+  "scenes": [
+   {
+    "direction": "[scene: Paid in salt? ; draw=salt-sack]",
+    "narration": "You've heard it: Roman soldiers were paid in salt, and that's where we got the word salary. Catchy story. Baseless."
+   },
+   {
+    "direction": "[morph: sal | salarium | salary ; lang=Latin,Latin,English]",
+    "narration": "Half of it is true. Latin sal meant salt, salarium meant pertaining to salt, and that gave us salary."
+   },
+   {
+    "direction": "[scene: No ancient source ; draw=book]",
+    "narration": "But the soldiers? No ancient source says they were paid in salt. Even a salt allowance isn't supported."
+   },
+   {
+    "direction": "[word: salarium | The exact connection is not known ; mark=sal ; gloss=salt]",
+    "narration": "So why salt? The exact connection is not known."
+   },
+   {
+    "direction": "[scene: Receiving salt ; draw=salt-sack]",
+    "narration": "Salt and pay did meet somewhere else. By the time of the Hebrew Book of Ezra, 550 to 450 BCE, receiving salt from someone meant taking their pay."
+   },
+   {
+    "direction": "[reveal: pertaining to salt ; word=salary ; mark=sal ; ghost=S]",
+    "narration": "So salary really does come from pertaining to salt. The soldiers paid in salt? Just a salty myth."
+   }
+  ]
+ }
+}

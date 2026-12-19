@@ -1,0 +1,178 @@
+{
+ "channel": "ch09-horror",
+ "date": "2026-12-19",
+ "topic": {
+  "working_title": "Rules for Night Janitor at the Abandoned Station",
+  "pillar": "Rules Horror",
+  "format": "F3",
+  "hook": "H1",
+  "premise": "Ezra takes a night janitor shift at an empty train station with strange rules posted on the break room wall. He discovers rule four is crossed out and tries to ignore it, but the rules start applying in unsettling ways.",
+  "wrong_detail": "Rule four is crossed out but still referenced by noises and events.",
+  "twist": "The crossed-out rule turns out to be the only one keeping something trapped in the station; breaking it means the threat is unleashed.",
+  "why_it_works": "Sets a confined, eerie space with clear rules that escalate the tension; visuals of rule list, empty platform, janitor cart allow atmospheric storytelling.",
+  "props": [
+   {
+    "id": "tag",
+    "new": false,
+    "what": "Janitor ID badge",
+    "look": "small laminated rectangle with a photo area and barcode",
+    "moves": "flickers slightly, held by narrator"
+   },
+   {
+    "id": "letter",
+    "new": false,
+    "what": "List of janitor rules on yellowed paper taped to wall",
+    "look": "aged paper with typed rules, one line crossed out with messy ink",
+    "moves": "slow zoom to text as narrator reads"
+   },
+   {
+    "id": "broom-cart",
+    "new": true,
+    "what": "Pushcart holding janitor tools and bucket",
+    "look": "metal frame with plastic bucket, broom and mop leaning",
+    "moves": "wheels creak rolling along platform floor"
+   }
+  ]
+ },
+ "draft": {
+  "title": "Rules for the Night Janitor at the Empty Station",
+  "format": "F3",
+  "hook": "H1",
+  "pillar": "Rules Horror",
+  "unique_insight": "The line through rule four was never cancelling it: the ink was the lock, and rule one existed to protect it.",
+  "description": "Ezra Vale takes a night janitor shift at an empty train station and finds strange rules on the break room wall. Rule four is crossed out, and rule one says never to touch it. All stories are original fiction.",
+  "tags": [
+   "horror",
+   "rules horror",
+   "scary story",
+   "original fiction",
+   "night shift",
+   "night janitor",
+   "3:12 am",
+   "after three twelve"
+  ],
+  "fact_ids": [],
+  "scenes": [
+   {
+    "direction": "[scene: Break room | the crossed-out rule ; view=room ; figure=none ; at=never ; light=torch]",
+    "narration": "Rule one of the night janitor shift: never touch the crossed-out rule on the break room wall."
+   },
+   {
+    "direction": "[closer: my badge ; obj=tag ; note=Ezra Vale]",
+    "narration": "My name is Ezra Vale, night janitor, says my badge. The rules were typed on yellowed paper. One line, rule four, was slashed out in messy ink."
+   },
+   {
+    "direction": "[note: Janitor rules | Rule two: keep the radio on. | Rule three: report all noises.]",
+    "narration": "Rule two: keep the radio on. Rule three: report all noises."
+   },
+   {
+    "direction": "[crossed: Rule four: do not open the sealed door. | still readable]",
+    "narration": "Rule four was struck out, but still readable. Do not open the sealed door. Crossed out, so it didn't count. I scratched at the ink, just to see."
+   },
+   {
+    "direction": "[clock: 3:12 | the shuffling started]",
+    "narration": "At 3:12 a.m., the shuffling started. Behind the sealed door."
+   },
+   {
+    "direction": "[scene: Platform | the radio died ; view=platform ; figure=far ; at=died ; light=torch]",
+    "narration": "Then the radio died, the lights failed, and far down the platform, something was standing."
+   },
+   {
+    "direction": "[reveal: The ink was the lock. ; view=door ; match=scratched off ; series=Ezra Vale · The Empty Station]",
+    "narration": "The line through rule four was never cancelling it. It was holding the door shut. The ink was the lock. And I scratched it off."
+   }
+  ]
+ },
+ "review": {
+  "verdict": "pass",
+  "scores": {
+   "accuracy": 10,
+   "originality": 7,
+   "hook": 8,
+   "clarity": 8,
+   "brand_fit": 9,
+   "policy": 10,
+   "visuals": 7
+  },
+  "issues": [
+   "Story had no clear turn: Ezra never actually broke a rule, yet the ending said he had",
+   "Directions used the placeholder 'Place' as an on-screen title, cue words (hook, rules, escalation) not in the narration, and the reveal used '|' instead of ';' so its closing line never showed",
+   "The note card printed '~...~ (crossed out)' literally instead of using a crossed shot; rule three was cut off on the card",
+   "Narration repeated 'creaked'; three near-identical platform shots",
+   "No 3:12 detail and no 'All stories are original fiction.' line in the description",
+   "Setup (station night shift, crossed-out rule) is close to the 2026-12-16 lost-and-found story; the twist is different, but the channel should vary its settings",
+   "The 'letter' prop renders as a sealed envelope, which contradicted 'typed on yellowed paper'"
+  ],
+  "edits": [
+   "Tightened the arc: Ezra scratches at the crossed-out ink (breaking rule one), the shuffling starts at 3:12 a.m., and the twist is that the ink was the lock",
+   "Rebuilt the shots: room, closer on the rules paper (letter), note for rules two and three, crossed shot for rule four, clock 3:12, platform with the far figure, reveal at the door",
+   "All on-screen labels are now spoken words; fixed the reveal syntax",
+   "Title 'Empty Station' to match the description; description ends with 'All stories are original fiction.'; tags aligned with the channel",
+   "Scene 2 closer now finds Ezra's badge (tag, note 'Ezra Vale') instead of the envelope-shaped letter prop"
+  ]
+ },
+ "revisions": 0,
+ "agents": {
+  "researcher": "openai gpt-4.1-mini",
+  "writer": "openai gpt-4.1-mini",
+  "reviewer": "claude-code (opus)"
+ },
+ "dev": {
+  "date": "2026-12-19",
+  "props": [],
+  "directions": "8024e77d368b762f",
+  "ok": true,
+  "problems": [],
+  "preview": "renders/previews/2026-12-19/ch09-horror-2026-12-19-1/sheet.jpg",
+  "agent": "claude-code (opus)"
+ },
+ "previous_draft": {
+  "title": "Rules for the Night Janitor at the Empty Station",
+  "format": "F3",
+  "hook": "H1",
+  "pillar": "Rules Horror",
+  "unique_insight": "The line through rule four was never cancelling it: the ink was the lock, and rule one existed to protect it.",
+  "description": "Ezra Vale takes a night janitor shift at an empty train station and finds strange rules on the break room wall. Rule four is crossed out, and rule one says never to touch it. All stories are original fiction.",
+  "tags": [
+   "horror",
+   "rules horror",
+   "scary story",
+   "original fiction",
+   "night shift",
+   "night janitor",
+   "3:12 am",
+   "after three twelve"
+  ],
+  "fact_ids": [],
+  "scenes": [
+   {
+    "direction": "[scene: Break room | the crossed-out rule ; view=room ; figure=none ; at=never ; light=torch]",
+    "narration": "Rule one of the night janitor shift: never touch the crossed-out rule on the break room wall."
+   },
+   {
+    "direction": "[closer: yellowed paper ; obj=letter ; note=rule four]",
+    "narration": "My name is Ezra Vale. The rules were typed on yellowed paper. One line, rule four, was slashed out in messy ink."
+   },
+   {
+    "direction": "[note: Janitor rules | Rule two: keep the radio on. | Rule three: report all noises.]",
+    "narration": "Rule two: keep the radio on. Rule three: report all noises."
+   },
+   {
+    "direction": "[crossed: Rule four: do not open the sealed door. | still readable]",
+    "narration": "Rule four was struck out, but still readable. Do not open the sealed door. Crossed out, so it didn't count. I scratched at the ink, just to see."
+   },
+   {
+    "direction": "[clock: 3:12 | the shuffling started]",
+    "narration": "At 3:12 a.m., the shuffling started. Behind the sealed door."
+   },
+   {
+    "direction": "[scene: Platform | the radio died ; view=platform ; figure=far ; at=died ; light=torch]",
+    "narration": "Then the radio died, the lights failed, and far down the platform, something was standing."
+   },
+   {
+    "direction": "[reveal: The ink was the lock. ; view=door ; match=scratched off ; series=Ezra Vale · The Empty Station]",
+    "narration": "The line through rule four was never cancelling it. It was holding the door shut. The ink was the lock. And I scratched it off."
+   }
+  ]
+ }
+}

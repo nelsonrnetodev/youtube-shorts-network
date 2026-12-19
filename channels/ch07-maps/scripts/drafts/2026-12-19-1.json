@@ -1,0 +1,188 @@
+{
+ "channel": "ch07-maps",
+ "date": "2026-12-19",
+ "topic": {
+  "working_title": "Egypt's Whole Country Fits on One Green Line",
+  "pillar": "Geography Explains",
+  "format": "F4",
+  "hook": "H4",
+  "angle": "Almost all of Egypt's people squeeze onto a sliver of Nile land because the rest of the country is desert.",
+  "why_it_works": "Map of a huge country where the people-filled part is tiny; a clean reveal number and a simple why (Nile and aridity).",
+  "facts": [
+   {
+    "id": "f1",
+    "claim": "About 99% of Egyptians use about 5.5% of the land area.",
+    "source_url": "https://en.wikipedia.org/wiki/Egypt",
+    "quote": "population centres are concentrated along the narrow Nile Valley and Delta, meaning that about 99% of the population uses about 5.5% of the total land area."
+   },
+   {
+    "id": "f2",
+    "claim": "Egypt is the 29th largest country, about 1,001,450 square kilometres.",
+    "source_url": "https://en.wikipedia.org/wiki/Egypt",
+    "quote": "At 1,001,450 square kilometres (386,660 sq mi), it is the world's 29th largest country."
+   },
+   {
+    "id": "f3",
+    "claim": "The Nile provides about 90% of Egypt's water.",
+    "source_url": "https://en.wikipedia.org/wiki/Egypt",
+    "quote": "which provides approximately 90% of the country's total water resources, with an annual share of 55 billion cubic metres, unchanged since 1954."
+   },
+   {
+    "id": "f4",
+    "claim": "The Nile banks area where people live is about 40,000 square kilometres and holds the only arable land.",
+    "source_url": "https://en.wikipedia.org/wiki/Egypt",
+    "quote": "The great majority of its people live near the banks of the Nile River, an area of about 40,000 square kilometres (15,000 sq mi), where the only arable land is found."
+   },
+   {
+    "id": "f5",
+    "claim": "Nile regions average over 1,540 people per square kilometre versus 96 for the country overall.",
+    "source_url": "https://en.wikipedia.org/wiki/Demographics_of_Egypt",
+    "quote": "containing an average of over 1,540 people per km 2 , as compared to 96 persons per km 2  for the country as a whole."
+   },
+   {
+    "id": "f6",
+    "claim": "Egypt had about 3 million people when Napoleon invaded in 1798.",
+    "source_url": "https://en.wikipedia.org/wiki/Egypt",
+    "quote": "Egypt's population was estimated at 3 million when Napoleon invaded the country in 1798."
+   }
+  ]
+ },
+ "draft": {
+  "title": "Why Almost All of Egypt Lives Along One River",
+  "format": "F4",
+  "hook": "H4",
+  "pillar": "Geography Explains",
+  "unique_insight": "Egypt's map is huge, but about 99% of its people use about 5.5% of the land, along the Nile, where the only arable land is.",
+  "description": "Egypt is the world's 29th largest country, yet nearly everyone lives along one river. A quick map tour of why the Nile draws the population in.",
+  "tags": [
+   "geography",
+   "egypt",
+   "nile",
+   "maps",
+   "population",
+   "geography explains"
+  ],
+  "fact_ids": [
+   "f1",
+   "f2",
+   "f3",
+   "f4",
+   "f5"
+  ],
+  "scenes": [
+   {
+    "direction": "[locate: Egypt | one river ; lon=31.2 ; lat=27 ; focus=Egypt]",
+    "narration": "Almost everyone in Egypt lives along one river. Here's why."
+   },
+   {
+    "direction": "[highlight: Egypt | 29th largest ; focus=Egypt]",
+    "narration": "Egypt is the world's 29th largest country, about 1,001,450 square kilometres. That is a lot of map. Very little of it is where people live."
+   },
+   {
+    "direction": "[locate: The Nile | 90% of water ; lon=32.5 ; lat=25.7 ; focus=Egypt]",
+    "narration": "The reason is the Nile. It provides about 90% of the country's water, and the land along its banks holds the only arable land."
+   },
+   {
+    "direction": "[highlight: The Nile banks | 40,000 km2 ; focus=Egypt]",
+    "narration": "The great majority of Egyptians live near those banks, on about 40,000 square kilometres. A sliver of the map."
+   },
+   {
+    "direction": "[locate: Nile and Delta | 1,540 per km2 ; lon=31.2 ; lat=30 ; focus=Egypt]",
+    "narration": "Along the Nile and the Delta, the average tops 1,540 people per square kilometre. For the country as a whole, it is just 96."
+   },
+   {
+    "direction": "[reveal: 99% of people, 5.5% of the land ; focus=Egypt ; home=Egypt]",
+    "narration": "So the river is where the country lives. About 99% of Egyptians use about 5.5% of the land. What does your own country's map hide?"
+   }
+  ]
+ },
+ "review": {
+  "verdict": "pass",
+  "scores": {
+   "accuracy": 9,
+   "originality": 8,
+   "hook": 8,
+   "clarity": 9,
+   "brand_fit": 9,
+   "policy": 10,
+   "visuals": 7
+  },
+  "issues": [
+   "'The climate is extremely dry, and most of that map is desert' (and 'empty desert' in the insight) is not in the verified facts",
+   "The hook and title promised a 'thin green line' but no map in the film draws the Nile or anything green",
+   "The Napoleon 1798 population aside broke the one-idea flow",
+   "Labels 'Nile Valley', 'The green strip' and 'Density' were not spoken"
+  ],
+  "edits": [
+   "Hook and title now 'lives along one river'; removed the desert/climate claim",
+   "Dropped the Napoleon line (f6) to keep one idea",
+   "Renamed shot titles to spoken words (Egypt | one river, The Nile, The Nile banks, Nile and Delta)",
+   "Insight and description reworded to the facts"
+  ]
+ },
+ "revisions": 0,
+ "agents": {
+  "researcher": "claude-code (sonnet)",
+  "writer": "claude-code (sonnet)",
+  "reviewer": "claude-code (opus)"
+ },
+ "dev": {
+  "date": "2026-12-19",
+  "props": [],
+  "directions": "5b621abc4ed1259a",
+  "ok": true,
+  "problems": [],
+  "preview": "renders/previews/2026-12-19/ch07-maps-2026-12-19-1/sheet.jpg",
+  "agent": "claude-code (opus)"
+ },
+ "previous_draft": {
+  "title": "Why Almost All of Egypt Lives on One Green Line",
+  "format": "F4",
+  "hook": "H4",
+  "pillar": "Geography Explains",
+  "unique_insight": "Egypt's huge map is mostly empty desert, so nearly everyone shares a sliver of land along the Nile.",
+  "description": "Egypt is one of the largest countries on Earth, yet nearly everyone lives along one river. A quick map tour of why the Nile draws the whole population in.",
+  "tags": [
+   "geography",
+   "egypt",
+   "nile",
+   "maps",
+   "population",
+   "geography explains"
+  ],
+  "fact_ids": [
+   "f1",
+   "f2",
+   "f3",
+   "f4",
+   "f5",
+   "f6"
+  ],
+  "scenes": [
+   {
+    "direction": "[locate: The Nile | Egypt ; lon=31.2 ; lat=27 ; focus=Egypt]",
+    "narration": "Almost everyone in Egypt lives on this thin green line. Here's why."
+   },
+   {
+    "direction": "[highlight: Egypt | 29th largest ; focus=Egypt]",
+    "narration": "Egypt is the 29th largest country on Earth, about 1,001,450 square kilometres. That is a lot of map. But the climate is extremely dry, and most of that map is desert."
+   },
+   {
+    "direction": "[locate: Nile Valley | 90% of water ; lon=32.5 ; lat=25.7 ; focus=Egypt]",
+    "narration": "So the Nile does the heavy lifting. It provides about 90% of the country's water, and the land beside it holds the only arable land."
+   },
+   {
+    "direction": "[highlight: The green strip | 40,000 km2 ; focus=Egypt]",
+    "narration": "The great majority of Egyptians live near its banks, on about 40,000 square kilometres. When Napoleon invaded in 1798, the whole country was estimated at 3 million people."
+   },
+   {
+    "direction": "[locate: Density | 1,540 per km2 ; lon=31.2 ; lat=30 ; focus=Egypt]",
+    "narration": "Along the Nile and the Delta, the average tops 1,540 people per square kilometre. For the country as a whole, it is just 96."
+   },
+   {
+    "direction": "[reveal: 99% of people, 5.5% of the land ; focus=Egypt ; home=Egypt]",
+    "narration": "So the thin green line is the country. About 99% of Egyptians use about 5.5% of the land. What does your own country's map hide?"
+   }
+  ]
+ }
+}

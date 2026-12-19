@@ -1,0 +1,205 @@
+{
+ "channel": "ch05-history",
+ "date": "2026-12-19",
+ "topic": {
+  "working_title": "The Wrong Turn That Stalled in Front of an Assassin",
+  "pillar": "Tiny Mistakes",
+  "format": "F1",
+  "hook": "H2",
+  "angle": "After a failed bomb attack, one unrelayed route change and a stalled engine put the Archduke's car in front of the one conspirator still nearby.",
+  "why_it_works": "Open loop in medias res, a single tiny cause, a myth corrected (the sandwich), and a big consequence.",
+  "facts": [
+   {
+    "id": "f1",
+    "claim": "A bomb thrown at the Archduke's car bounced off the folded-back cover into the street.",
+    "source_url": "https://en.wikipedia.org/wiki/Assassination_of_Archduke_Franz_Ferdinand",
+    "quote": "The bomb bounced off the folded back convertible cover into the street."
+   },
+   {
+    "id": "f2",
+    "claim": "After the bombing, the couple dropped their program to visit the wounded at the hospital.",
+    "source_url": "https://en.wikipedia.org/wiki/Assassination_of_Archduke_Franz_Ferdinand",
+    "quote": "Franz Ferdinand and Sophie gave up their planned program in favour of visiting the wounded from the bombing, at the hospital."
+   },
+   {
+    "id": "f3",
+    "claim": "The driver turned right at the Latin Bridge, as the two cars ahead had done.",
+    "source_url": "https://en.wikipedia.org/wiki/Assassination_of_Archduke_Franz_Ferdinand",
+    "quote": "the Archduke's driver, Leopold Lojka, took a right turn at the Latin Bridge just as the two drivers ahead of him had done."
+   },
+   {
+    "id": "f4",
+    "claim": "Governor Potiorek shouted that the driver was going the wrong way.",
+    "source_url": "https://en.wikipedia.org/wiki/Assassination_of_Archduke_Franz_Ferdinand",
+    "quote": "Governor Potiorek, who was sharing the third vehicle with the Imperial couple, called out to the driver to stop as he was going the wrong way."
+   },
+   {
+    "id": "f5",
+    "claim": "The driver stalled the engine trying to reverse, near where Princip stood.",
+    "source_url": "https://en.wikipedia.org/wiki/Assassination_of_Archduke_Franz_Ferdinand",
+    "quote": "when he attempted to put the car into reverse gear he accidentally stalled the engine close to where Princip was standing."
+   },
+   {
+    "id": "f6",
+    "claim": "The sandwich story is a myth: no primary sources from the time mention it.",
+    "source_url": "https://en.wikipedia.org/wiki/Assassination_of_Archduke_Franz_Ferdinand",
+    "quote": "There is a myth which states that Princip had eaten a sandwich at Schiller's delicatessen just prior to the shooting, but there are no primary sources from the time which mention this."
+   },
+   {
+    "id": "f7",
+    "claim": "Austria-Hungary declared war on 28 July 1914.",
+    "source_url": "https://en.wikipedia.org/wiki/Assassination_of_Archduke_Franz_Ferdinand",
+    "quote": "Austria-Hungary then declared war and mobilized the portion of its army that would face the (already mobilized) Serbian Army on 28 July 1914."
+   }
+  ]
+ },
+ "draft": {
+  "title": "The Wrong Turn That Stalled in Front of an Assassin",
+  "format": "F1",
+  "hook": "H2",
+  "pillar": "Tiny Mistakes",
+  "unique_insight": "The driver simply followed the two cars ahead, took the wrong way, and stalled the engine close to where Princip stood.",
+  "description": "After a failed bomb attack, one wrong turn and a stalled engine put the Archduke's car close to where Princip stood. We also separate the sandwich myth from the record.",
+  "tags": [
+   "history",
+   "world war one",
+   "sarajevo",
+   "franz ferdinand",
+   "tiny mistakes",
+   "history myths"
+  ],
+  "fact_ids": [
+   "f1",
+   "f2",
+   "f3",
+   "f4",
+   "f5",
+   "f6",
+   "f7"
+  ],
+  "scenes": [
+   {
+    "direction": "[stamp: 28 July 1914 | War declared ; draw=map]",
+    "narration": "World War One may have started because a driver took a wrong turn. On 28 July 1914, Austria-Hungary declared war. Rewind."
+   },
+   {
+    "direction": "[plate: The bomb | into the street ; draw=crowd]",
+    "narration": "A bomb is thrown at the Archduke's car. It bounces off the folded back cover into the street. Franz Ferdinand and Sophie give up their planned program. They will visit the wounded at the hospital."
+   },
+   {
+    "direction": "[telex: Right turn | Latin Bridge ; draw=bridge ; head=THE ROUTE]",
+    "narration": "The plan has changed. At the Latin Bridge, the driver, Leopold Lojka, takes a right turn, just as the two drivers ahead had done."
+   },
+   {
+    "direction": "[plate: The wrong way | Governor Potiorek ; draw=city]",
+    "narration": "Governor Potiorek, sharing the car, calls out to the driver to stop. They are going the wrong way."
+   },
+   {
+    "direction": "[plate: The engine stalls | close to Princip ; draw=portrait]",
+    "narration": "The driver tries to reverse. He accidentally stalls the engine, close to where Princip is standing."
+   },
+   {
+    "direction": "[split: The myth | A sandwich | The record | No sources ; a=portrait ; b=document]",
+    "narration": "You may have heard Princip ate a sandwich at Schiller's delicatessen first. That is a myth. No primary sources from the time mention it."
+   },
+   {
+    "direction": "[reveal: One wrong turn. One stalled engine. ; mark=bridge]",
+    "narration": "What if the driver had stayed on the plan? We cannot know. We only know where the car stopped. One wrong turn. One stalled engine."
+   }
+  ]
+ },
+ "review": {
+  "verdict": "pass",
+  "scores": {
+   "accuracy": 8,
+   "originality": 8,
+   "hook": 9,
+   "clarity": 8,
+   "brand_fit": 9,
+   "policy": 9,
+   "visuals": 7
+  },
+  "issues": [
+   "The loupe shot (scene 5) magnified the sandwich-myth papers while the narration described the stalled engine",
+   "On-screen labels 'Sarajevo', 'Turning point' and the closing card 'A world at war' were not spoken",
+   "Closing line 'may have started it all' overstated a contested causal claim; insight said 'unannounced route', which is not in the facts",
+   "Reveal frame circles plate I (the map) although mark=bridge; worth a developer look"
+  ],
+  "edits": [
+   "Scene 5 is now a plate of the stalled engine (portrait for Princip) instead of the loupe",
+   "Labels changed to spoken words: 'into the street', 'Governor Potiorek'; telex header THE ROUTE instead of SARAJEVO",
+   "Closing narration and card now say only what is known: 'One wrong turn. One stalled engine.'",
+   "Insight and description reworded to the verified facts"
+  ]
+ },
+ "revisions": 0,
+ "agents": {
+  "researcher": "claude-code (sonnet)",
+  "writer": "claude-code (sonnet)",
+  "reviewer": "claude-code (opus)"
+ },
+ "dev": {
+  "date": "2026-12-19",
+  "props": [],
+  "directions": "5a786e1991e2375d",
+  "ok": true,
+  "problems": [],
+  "preview": "renders/previews/2026-12-19/ch05-history-2026-12-19-1/sheet.jpg",
+  "agent": "claude-code (opus)"
+ },
+ "previous_draft": {
+  "title": "The Wrong Turn That Stalled in Front of an Assassin",
+  "format": "F1",
+  "hook": "H2",
+  "pillar": "Tiny Mistakes",
+  "unique_insight": "A driver following the other cars down an unannounced route, then stalling, may have set the stage for World War One.",
+  "description": "After a failed bomb attack in Sarajevo, one wrong turn and a stalled engine put the Archduke's car near an assassin. We separate the sandwich myth from the record.",
+  "tags": [
+   "history",
+   "world war one",
+   "sarajevo",
+   "franz ferdinand",
+   "tiny mistakes",
+   "history myths"
+  ],
+  "fact_ids": [
+   "f1",
+   "f2",
+   "f3",
+   "f4",
+   "f5",
+   "f6",
+   "f7"
+  ],
+  "scenes": [
+   {
+    "direction": "[stamp: 28 July 1914 | War declared ; draw=map]",
+    "narration": "World War One may have started because a driver took a wrong turn. On 28 July 1914, Austria-Hungary declared war. Rewind."
+   },
+   {
+    "direction": "[plate: The bomb | Sarajevo ; draw=crowd]",
+    "narration": "A bomb is thrown at the Archduke's car. It bounces off the folded back cover into the street. Franz Ferdinand and Sophie give up their planned program. They will visit the wounded at the hospital."
+   },
+   {
+    "direction": "[telex: Right turn | Latin Bridge ; draw=bridge ; head=SARAJEVO]",
+    "narration": "The plan has changed. At the Latin Bridge, the driver, Leopold Lojka, takes a right turn, just as the two drivers ahead had done."
+   },
+   {
+    "direction": "[plate: The wrong way | Turning point ; draw=city]",
+    "narration": "Governor Potiorek, sharing the car, calls out to the driver to stop. They are going the wrong way."
+   },
+   {
+    "direction": "[loupe: Where the engine stalled]",
+    "narration": "The driver tries to reverse. He accidentally stalls the engine, close to where Princip is standing."
+   },
+   {
+    "direction": "[split: The myth | A sandwich | The record | No sources ; a=portrait ; b=document]",
+    "narration": "You may have heard Princip ate a sandwich at Schiller's delicatessen first. That is a myth. No primary sources from the time mention it."
+   },
+   {
+    "direction": "[reveal: One wrong turn. A world at war. ; mark=bridge]",
+    "narration": "What if the driver had stayed on the plan? We cannot know. But a wrong turn and a stalled engine may have started it all."
+   }
+  ]
+ }
+}

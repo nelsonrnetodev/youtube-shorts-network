@@ -1,0 +1,182 @@
+{
+ "channel": "ch02-engineering",
+ "date": "2026-12-19",
+ "topic": {
+  "working_title": "The Pinball Machine Flipper: The Hidden Spring That Saves the Game",
+  "pillar": "Mechanical Genius",
+  "format": "F2",
+  "hook": "H3",
+  "angle": "This tiny torsion spring is the sole reason a noisy pinball flipper snaps back instantly for the perfect shot.",
+  "why_it_works": "By focusing on one small but crucial part in a beloved retro game, the video appeals to nostalgia and engineering curiosity, explaining a high-speed action in detail and stopping for the clever physics trick.",
+  "props": [
+   {
+    "id": "pinball-flipper",
+    "new": true,
+    "what": "Close-up of a flipper assembly with highlighted spring",
+    "look": "Two short curved batons with a spring coiled tightly at the hinge point",
+    "moves": "Flipper swings up activating spring tension, then spring snaps flipper back down fast"
+   }
+  ],
+  "facts": [
+   {
+    "id": "f1",
+    "claim": "The earliest pinball flippers were introduced in 1932 with the Hercules Novelty Company's Double-Shuffle.",
+    "source_url": "https://en.wikipedia.org/wiki/Pinball",
+    "quote": "1932 also saw the earliest version of flippers used on a pinball machine with the Hercules Novelty Company's Double-Shuffle."
+   },
+   {
+    "id": "f2",
+    "claim": "The familiar dual-inward-facing flipper design appeared in January 1950 with Gottlieb's Just 21.",
+    "source_url": "https://en.wikipedia.org/wiki/Pinball",
+    "quote": "The familiar dual-inward-facing-flipper design was Gottlieb's Just 21 released in January 1950."
+   },
+   {
+    "id": "f3",
+    "claim": "Solenoids, electromagnets that cause a metal plunger to move, are found in every modern pinball machine since the flipper age.",
+    "source_url": "https://en.wikipedia.org/wiki/Pinball",
+    "quote": "Solenoids or coils : These are found in every modern pinball machine since the flipper age. They are usually hidden under the playfield, or covered by playfield components."
+   },
+   {
+    "id": "f4",
+    "claim": "By applying power to the solenoid coil, a magnetic field causes a metal plunger to move, enabling the flipper to snap back instantly.",
+    "source_url": "https://en.wikipedia.org/wiki/Pinball",
+    "quote": "By applying power to the coil, the magnetic field created by electromagnetism causes a metal object (usually called a plunger) to move."
+   }
+  ]
+ },
+ "draft": {
+  "title": "The Hidden Solenoid That Snaps Every Pinball Flipper",
+  "format": "F2",
+  "hook": "H3",
+  "pillar": "Mechanical Genius",
+  "unique_insight": "A pinball flipper's snap comes from a solenoid: power its coil and the magnetic field moves a metal plunger",
+  "description": "The part that moves a pinball flipper is hidden under the playfield: a solenoid. Power its coil and the magnetic field moves a metal plunger. Plus where flippers began: the Hercules Novelty Company's Double-Shuffle in 1932 and Gottlieb's Just 21 in January 1950. Source: Wikipedia (Pinball).",
+  "tags": [
+   "pinball",
+   "pinball flipper",
+   "solenoid",
+   "electromagnet",
+   "how it works"
+  ],
+  "fact_ids": [
+   "f1",
+   "f2",
+   "f3",
+   "f4"
+  ],
+  "scenes": [
+   {
+    "direction": "[view: Baton | pinball flipper ; state=idle ; obj=pinball-flipper]",
+    "narration": "Every pinball flipper is driven by a part you never see. It's hidden under the playfield."
+   },
+   {
+    "direction": "[cut: Plunger | a solenoid ; obj=pinball-flipper]",
+    "narration": "Cut the machine open and there it is: a solenoid, an electromagnet with a metal plunger."
+   },
+   {
+    "direction": "[view: Plunger | the plunger moves ; state=engaged ; obj=pinball-flipper]",
+    "narration": "Apply power to the coil, and its magnetic field makes the plunger move. That's what snaps the flipper."
+   },
+   {
+    "direction": "[plate: 1932 | Double-Shuffle]",
+    "narration": "Flippers first appeared in 1932, on the Hercules Novelty Company's Double-Shuffle."
+   },
+   {
+    "direction": "[plate: 1950 | Just 21]",
+    "narration": "The familiar inward-facing pair arrived in January 1950, with Gottlieb's Just 21."
+   },
+   {
+    "direction": "[reveal: One hidden solenoid behind every flip ; part=Plunger ; obj=pinball-flipper]",
+    "narration": "Since the flipper age, every modern pinball machine has them. One hidden solenoid behind every flip."
+   }
+  ]
+ },
+ "review": {
+  "verdict": "pass",
+  "scores": {
+   "accuracy": 9,
+   "originality": 8,
+   "hook": 7,
+   "clarity": 8,
+   "brand_fit": 8,
+   "policy": 9,
+   "visuals": 8
+  },
+  "issues": [
+   "The draft's premise (a torsion spring is 'the only reason' the flipper snaps back, and the game would slow down without it) is in none of the verified facts; the facts are about the solenoid and flipper history",
+   "Title 'The Tiny Spring That Powers Every Pinball Flipper' was untrue to the facts: the facts name the solenoid as what moves the plunger",
+   "Shot problems: '[view: Part | spring tension release]' framed the baton, not the spring; explode/view labels unspoken; reveal line not spoken",
+   "Preview check: the torsion spring is still drawn as the biggest coil in the model, so the closing line names the solenoid rather than 'coil'"
+  ],
+  "edits": [
+   "Re-centred the same 'One Part' Short on the part the facts support: the solenoid (coil + metal plunger), hidden under the playfield (f3, f4), plus the 1932 Double-Shuffle and 1950 Just 21 plates (f1, f2)",
+   "Title: 'The Hidden Solenoid That Snaps Every Pinball Flipper' (not 'coil': the model's most visible coil is the torsion spring, which would mislead)",
+   "Shots: view on the baton (hook), cut and view on the plunger mechanism (matched by 'Plunger'), two drafting plates, reveal with part=Plunger; all labels spoken",
+   "Description, tags, unique_insight and fact_ids (f1-f4) updated; spring claims removed"
+  ]
+ },
+ "revisions": 0,
+ "agents": {
+  "researcher": "openai gpt-4.1-mini",
+  "writer": "openai gpt-4.1-mini",
+  "reviewer": "claude-code (opus)"
+ },
+ "dev": {
+  "date": "2026-12-19",
+  "props": [
+   "pinball-flipper"
+  ],
+  "directions": "ef33ac23b2150b0f",
+  "ok": true,
+  "problems": [],
+  "preview": "renders/previews/2026-12-19/ch02-engineering-2026-12-19-1/sheet.jpg",
+  "agent": "claude-code (opus)"
+ },
+ "previous_draft": {
+  "title": "The Hidden Coil That Snaps Every Pinball Flipper",
+  "format": "F2",
+  "hook": "H3",
+  "pillar": "Mechanical Genius",
+  "unique_insight": "A pinball flipper's snap comes from a solenoid: power its coil and the magnetic field moves a metal plunger",
+  "description": "The part that moves a pinball flipper is hidden under the playfield: a solenoid. Power its coil and the magnetic field moves a metal plunger. Plus where flippers began: the Hercules Novelty Company's Double-Shuffle in 1932 and Gottlieb's Just 21 in January 1950. Source: Wikipedia (Pinball).",
+  "tags": [
+   "pinball",
+   "pinball flipper",
+   "solenoid",
+   "electromagnet",
+   "how it works"
+  ],
+  "fact_ids": [
+   "f1",
+   "f2",
+   "f3",
+   "f4"
+  ],
+  "scenes": [
+   {
+    "direction": "[view: Baton | pinball flipper ; state=idle ; obj=pinball-flipper]",
+    "narration": "Every pinball flipper is driven by a part you never see. It's hidden under the playfield."
+   },
+   {
+    "direction": "[cut: Plunger | a solenoid ; obj=pinball-flipper]",
+    "narration": "Cut the machine open and there it is: a solenoid, an electromagnet with a metal plunger."
+   },
+   {
+    "direction": "[view: Plunger | the plunger moves ; state=engaged ; obj=pinball-flipper]",
+    "narration": "Apply power to the coil, and its magnetic field makes the plunger move. That's what snaps the flipper."
+   },
+   {
+    "direction": "[plate: 1932 | Double-Shuffle]",
+    "narration": "Flippers first appeared in 1932, on the Hercules Novelty Company's Double-Shuffle."
+   },
+   {
+    "direction": "[plate: 1950 | Just 21]",
+    "narration": "The familiar inward-facing pair arrived in January 1950, with Gottlieb's Just 21."
+   },
+   {
+    "direction": "[reveal: One hidden coil behind every flip ; part=Plunger ; obj=pinball-flipper]",
+    "narration": "Since the flipper age, every modern pinball machine has these coils. One hidden coil behind every flip."
+   }
+  ]
+ }
+}

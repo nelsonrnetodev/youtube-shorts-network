@@ -1,0 +1,198 @@
+{
+ "channel": "ch10-psychology",
+ "date": "2026-12-19",
+ "topic": {
+  "working_title": "Count the Passes: The Gorilla Half of Viewers Missed",
+  "pillar": "Classic Experiments",
+  "format": "F1",
+  "hook": "H2",
+  "angle": "When your attention is busy counting, you can look straight at a gorilla and not see it.",
+  "why_it_works": "Interactive prompt makes the viewer a participant; relatable and well-sourced.",
+  "facts": [
+   {
+    "id": "f1",
+    "claim": "The paper by Simons and Chabris appeared in the journal Perception in 1999.",
+    "source_url": "https://en.wikipedia.org/wiki/Inattentional_blindness",
+    "quote": "was published in the journal Perception in 1999."
+   },
+   {
+    "id": "f2",
+    "claim": "Viewers watched a short video of two groups passing a basketball, in black or white T-shirts.",
+    "source_url": "https://en.wikipedia.org/wiki/Inattentional_blindness",
+    "quote": "asked subjects to watch a short video of two groups of people (either wearing black or white T-shirts) passing a basketball around."
+   },
+   {
+    "id": "f3",
+    "claim": "In one version a person in a full gorilla suit walks through the scene.",
+    "source_url": "https://en.wikipedia.org/wiki/Inattentional_blindness",
+    "quote": "In different versions of the video a person walks through the scene carrying an umbrella (as discussed above) or wearing a full gorilla suit."
+   },
+   {
+    "id": "f4",
+    "claim": "In most groups, 50% of subjects did not report seeing the gorilla.",
+    "source_url": "https://en.wikipedia.org/wiki/Inattentional_blindness",
+    "quote": "In most groups, 50% of the subjects did not report seeing the gorilla"
+   },
+   {
+    "id": "f5",
+    "claim": "Out of 228 participants, only 194 who counted the passes correctly were used for the statistics.",
+    "source_url": "https://en.wikipedia.org/wiki/Inattentional_blindness",
+    "quote": "Out of 228 participants of the tests, only 194"
+   },
+   {
+    "id": "f6",
+    "claim": "In one of the 16 tests the percentage was as low as 8%.",
+    "source_url": "https://en.wikipedia.org/wiki/Inattentional_blindness",
+    "quote": "The percentage was even as low as 8% in one of the 16 tests performed."
+   }
+  ]
+ },
+ "draft": {
+  "title": "Count the Passes: Half of Viewers Missed the Gorilla",
+  "format": "F1",
+  "hook": "H2",
+  "pillar": "Classic Experiments",
+  "unique_insight": "A busy task can make people miss something huge that walks right through the scene.",
+  "description": "A look at the 1999 Simons and Chabris gorilla study, published in Perception: what volunteers were asked to do, how many missed the gorilla, and what the test does not show.",
+  "tags": [
+   "psychology",
+   "attention",
+   "experiment",
+   "gorilla test",
+   "brain"
+  ],
+  "fact_ids": [
+   "f1",
+   "f2",
+   "f3",
+   "f4",
+   "f5",
+   "f6"
+  ],
+  "scenes": [
+   {
+    "direction": "[test: Count the passes ; item=phone]",
+    "narration": "Your only job: count the passes. So how did half the people miss a gorilla?"
+   },
+   {
+    "direction": "[date: 1999 | Perception paper]",
+    "narration": "This is a real study by Simons and Chabris, published in the journal Perception in 1999."
+   },
+   {
+    "direction": "[test: black or white ; item=bell ; timer=no]",
+    "narration": "Volunteers watched a short video of two teams, in black or white T-shirts, passing a basketball. Their job: count the passes."
+   },
+   {
+    "direction": "[test: Gorilla suit ; item=cookie ; timer=no]",
+    "narration": "In one version of the video, a person in a full gorilla suit walks right through the scene."
+   },
+   {
+    "direction": "[scale: Counting | Noticing ; q=Who noticed?]",
+    "narration": "So who noticed? In most groups, 50% did not report seeing the gorilla. Counting beat noticing. Only the 194 of 228 people who counted correctly were used."
+   },
+   {
+    "direction": "[test: Not a verdict ; item=phone ; timer=no]",
+    "narration": "The honest part: the rate varied. In one of the 16 tests, it was as low as 8%. And this test is not a verdict on you, or a diagnosis."
+   },
+   {
+    "direction": "[reveal: Missed it? ; line=A busy mind can miss a gorilla.]",
+    "narration": "It shows that people busy with a task can miss something big. If you would have missed it, you are in good company. A busy mind can miss a gorilla."
+   }
+  ]
+ },
+ "review": {
+  "verdict": "pass",
+  "scores": {
+   "accuracy": 9,
+   "originality": 8,
+   "hook": 8,
+   "clarity": 8,
+   "brand_fit": 9,
+   "policy": 10,
+   "visuals": 7
+  },
+  "issues": [
+   "First names 'Daniel' and 'Christopher' are not in the verified facts",
+   "The hook asked viewers to count passes in a video the Short never shows, and the ending assumed they had missed the gorilla",
+   "Labels 'Black vs white', 'Noticing' and the closing line 'A busy mind can miss a gorilla' were not spoken",
+   "Scene 6 reused the 1999 calendar shot with an unspoken label",
+   "The caveat skipped the 16-test variation (f6), the one fact that says the result was not fixed",
+   "Narration ran long for a 45-60 s Experiment; trimmed to fit"
+  ],
+  "edits": [
+   "Hook now frames the task without a missing stimulus: 'Your only job: count the passes. So how did half the people miss a gorilla?'",
+   "Researchers named as 'Simons and Chabris' only",
+   "Spoken labels: 'black or white', 'Counting beat noticing', 'Who noticed?', closing line now spoken",
+   "Scene 6 is a 'Not a verdict' test shot and adds the 8%-in-one-of-16-tests caveat (f6)",
+   "Description mentions the journal and 'how many' rather than 'half'"
+  ]
+ },
+ "revisions": 0,
+ "agents": {
+  "researcher": "claude-code (sonnet)",
+  "writer": "claude-code (sonnet)",
+  "reviewer": "claude-code (opus)"
+ },
+ "dev": {
+  "date": "2026-12-19",
+  "props": [],
+  "directions": "aa64f4572986c8c9",
+  "ok": true,
+  "problems": [],
+  "preview": "renders/previews/2026-12-19/ch10-psychology-2026-12-19-1/sheet.jpg",
+  "agent": "claude-code (opus)"
+ },
+ "previous_draft": {
+  "title": "Count the Passes: Half of Viewers Missed the Gorilla",
+  "format": "F1",
+  "hook": "H2",
+  "pillar": "Classic Experiments",
+  "unique_insight": "A busy task can make people miss something huge that walks right through the scene.",
+  "description": "A look at the 1999 Simons and Chabris gorilla study, published in Perception: what volunteers were asked to do, how many missed the gorilla, and what the test does not show.",
+  "tags": [
+   "psychology",
+   "attention",
+   "experiment",
+   "gorilla test",
+   "brain"
+  ],
+  "fact_ids": [
+   "f1",
+   "f2",
+   "f3",
+   "f4",
+   "f5",
+   "f6"
+  ],
+  "scenes": [
+   {
+    "direction": "[test: Count the passes ; item=phone]",
+    "narration": "Your only job: count the passes. So how did half the people miss a gorilla?"
+   },
+   {
+    "direction": "[date: 1999 | Perception paper]",
+    "narration": "This is a real study by Simons and Chabris. Their paper was published in the journal Perception in 1999."
+   },
+   {
+    "direction": "[test: black or white ; item=bell ; timer=no]",
+    "narration": "Volunteers watched a short video of two teams, in black or white T-shirts, passing a basketball. Their job was to count the passes."
+   },
+   {
+    "direction": "[test: Gorilla suit ; item=cookie ; timer=no]",
+    "narration": "In one version of the video, a person in a full gorilla suit walks right through the scene."
+   },
+   {
+    "direction": "[scale: Counting | Noticing ; q=Who noticed?]",
+    "narration": "So who noticed? In most groups, 50% of the people did not report seeing the gorilla. Counting beat noticing. Out of 228 people, only 194 counted the passes correctly, and only those answers were used."
+   },
+   {
+    "direction": "[test: Not a verdict ; item=phone ; timer=no]",
+    "narration": "Here is the honest part. The rate was not fixed: in one of the 16 tests, it was as low as 8%. And this test is not a verdict on you. It does not diagnose anything."
+   },
+   {
+    "direction": "[reveal: Missed it? ; line=A busy mind can miss a gorilla.]",
+    "narration": "It shows that people busy with a task can miss something big. So if you would have missed it, you are in good company. A busy mind can miss a gorilla."
+   }
+  ]
+ }
+}

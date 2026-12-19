@@ -52,6 +52,96 @@
   ]
  },
  "draft": {
+  "title": "Brain-Computer Interfaces: How Brain Signals Move Machines",
+  "format": "F1",
+  "hook": "H1",
+  "pillar": "Human Interfaces",
+  "unique_insight": "The most accurate BCIs need implanted electrodes, and scar tissue from that surgery can obstruct the very signals they read.",
+  "description": "A brain-computer interface measures brain activity and turns it into useful outputs. Here is the mechanism, the hard problem with implanted electrodes, and an honest Readiness Meter verdict.",
+  "tags": [
+   "brain computer interface",
+   "neural decoding",
+   "BCI technology",
+   "human interfaces",
+   "future tech"
+  ],
+  "fact_ids": [
+   "f1",
+   "f2",
+   "f3",
+   "f4"
+  ],
+  "scenes": [
+   {
+    "direction": "[device: brain | change everything ; obj=brain]",
+    "narration": "Everyone says brain-computer interfaces will change everything. Our meter says... not yet. Here is the fine print."
+   },
+   {
+    "direction": "[device: brain | brain activity ; obj=brain]",
+    "narration": "A BCI measures brain activity and translates it into useful outputs, so a person can interact with a computer or a robotic limb."
+   },
+   {
+    "direction": "[device: chip | neural ensembles ; obj=chip]",
+    "narration": "The mechanism: record groups of neurons in the motor cortex, called neural ensembles, then use those signals to control an external device."
+   },
+   {
+    "direction": "[device: robot | robot arm ; obj=robot]",
+    "narration": "The goal is motor neuroprosthetics: restoring movement for people with paralysis, or giving them devices like a computer interface or a robot arm."
+   },
+   {
+    "direction": "[device: brain | under the scalp ; obj=brain]",
+    "narration": "Now the hard problem. The most accurate approach is invasive. It takes surgery to implant electrodes under the scalp."
+   },
+   {
+    "direction": "[device: brain | scar tissue ; obj=brain]",
+    "narration": "And surgery has side effects, including scar tissue that can obstruct the very brain signals the implant is trying to read."
+   },
+   {
+    "direction": "[meter: Lab ; stages=Idea,Lab,Pilot,Scale,Everyday]",
+    "narration": "So the public evidence here shows research groups controlling devices, with a real surgical trade-off. Our meter reads: Lab."
+   }
+  ]
+ },
+ "review": {
+  "verdict": "pass",
+  "scores": {
+   "accuracy": 9,
+   "originality": 8,
+   "hook": 8,
+   "clarity": 8,
+   "brand_fit": 8,
+   "policy": 9,
+   "visuals": 7
+  },
+  "issues": [
+   "The 'noise and limited precision' hard problem (scene 5, title, description, insight) is not in the verified facts",
+   "'Moving a cursor' and the 'Pilot' meter verdict were not supported by the facts; the facts show research groups controlling devices",
+   "Narration was 88 words, under the 110-151 target",
+   "Four of five shots were the same brain hologram; several labels were not spoken"
+  ],
+  "edits": [
+   "Rebuilt the hard problem around the sourced one: invasive electrodes raise accuracy but surgery can leave scar tissue that obstructs signals",
+   "Added the motor-cortex neural-ensemble mechanism and the motor neuroprosthetics goal (both in the facts) to reach about 140 words",
+   "Meter verdict changed from Pilot to Lab to match the evidence given",
+   "Title/description/insight rewritten to match the video; varied shots (brain, chip, robot) with spoken labels"
+  ]
+ },
+ "revisions": 0,
+ "agents": {
+  "researcher": "openai gpt-4.1-mini",
+  "writer": "openai gpt-4.1-mini",
+  "reviewer": "claude-code (opus)"
+ },
+ "dev": {
+  "date": "2026-12-19",
+  "props": [],
+  "directions": "060fed5c209467f4",
+  "ok": true,
+  "problems": [],
+  "preview": "renders/previews/2026-12-19/ch04-futuretech-2026-12-19-1/sheet.jpg",
+  "agent": "claude-code (opus)"
+ },
+ "previous_draft": {
   "title": "Brain-Computer Interfaces: How Thought Moves a Cursor Today",
   "format": "F1",
   "hook": "H1",
@@ -97,12 +187,5 @@
     "narration": "Public evidence shows BCIs are at the pilot stage—promising but not yet everyday reliable."
    }
   ]
- },
- "review": {},
- "revisions": 0,
- "agents": {
-  "researcher": "openai gpt-4.1-mini",
-  "writer": "openai gpt-4.1-mini",
-  "reviewer": "claude-code (opus)"
  }
 }

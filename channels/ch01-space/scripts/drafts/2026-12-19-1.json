@@ -65,6 +65,101 @@
   ]
  },
  "draft": {
+  "title": "You Just Landed on Titan, and It's About to Rain",
+  "format": "F2",
+  "hook": "H2",
+  "pillar": "Hostile Worlds",
+  "unique_insight": "Titan has real rain, but it is liquid methane and ethane falling through air colder and denser than ours",
+  "description": "A second-person landing on Titan: minus 179 degrees Celsius, air with about 60 percent more pressure than Earth's, an atmosphere ten times taller than ours, and rain made of liquid methane and ethane. Source: NASA Science (Titan in depth).",
+  "tags": [
+   "Titan",
+   "Saturn's moon",
+   "methane rain",
+   "space weather",
+   "hostile worlds"
+  ],
+  "fact_ids": [
+   "f2",
+   "f3",
+   "f4",
+   "f5"
+  ],
+  "scenes": [
+   {
+    "direction": "[surface: Titan | ice plays the role of rock ; temp=-179°C]",
+    "narration": "You just landed on Titan, Saturn's moon, and it's about to rain. It's minus 179 degrees Celsius here, so cold that water ice plays the role of rock."
+   },
+   {
+    "direction": "[readout: 60 | more pressure than on Earth ; body=titan ; suffix=%]",
+    "narration": "Then you feel the air. It pushes on you with about 60 percent more pressure than on Earth."
+   },
+   {
+    "direction": "[body: You | 15 meters underwater ; type=astronaut]",
+    "narration": "That's the squeeze you would feel swimming 15 meters underwater in one of our oceans."
+   },
+   {
+    "direction": "[surface: Titan | ten times higher than Earth's]",
+    "narration": "And this air runs deep. Titan's atmosphere reaches nearly 600 kilometers into space, ten times higher than Earth's."
+   },
+   {
+    "direction": "[body: Titan | liquid methane and ethane ; type=methane-rain]",
+    "narration": "Now the rain arrives. Not water: drops of liquid methane and ethane."
+   },
+   {
+    "direction": "[body: Titan | rivers, lakes and seas ; type=titan]",
+    "narration": "Titan even has rivers, lakes and seas of them, under that heavy, frozen sky."
+   },
+   {
+    "direction": "[reveal: It rains on Titan. Just not water. ; body=methane-rain]",
+    "narration": "Freezing ground, heavy air, and real rain. It rains on Titan. Just not water."
+   }
+  ]
+ },
+ "review": {
+  "verdict": "pass",
+  "scores": {
+   "accuracy": 9,
+   "originality": 8,
+   "hook": 8,
+   "clarity": 8,
+   "brand_fit": 8,
+   "policy": 9,
+   "visuals": 8
+  },
+  "issues": [
+   "Thunderstorm and lightning are not in the verified facts (title, scenes 6-8): removed; the Short is now about Titan's rain, which f4 supports",
+   "Unsupported details removed: 'Saturn's largest moon', orange sky, drops 'like tiny bullets, slow and heavy', 'eerily quiet', 'silently'",
+   "Pressure mixed two sources (1.45x from f1 with the 50-feet comparison that belongs to f5's 60 percent): now f5 only, with its own 15-meter comparison",
+   "methane-rain prop was never shown (surface shots ignore type=): now on a body shot and on the closing reveal",
+   "Shot labels were long, unspoken and cut off on the phone frame; four near-identical surface shots; floating astronaut labelled 'stands'",
+   "Developer note: the titan prop flickers lightning in its haze; Titan lightning is not in the facts, so the narration never mentions it"
+  ],
+  "edits": [
+   "Title: 'You Just Landed on Titan, and It's About to Rain'",
+   "Rewrote all 7 scenes within f2-f5: landing at -179 C (ice as rock), 60 percent more pressure (readout), 15 meters underwater (astronaut), atmosphere 600 km / ten times higher, methane and ethane rain (methane-rain prop), rivers/lakes/seas, loop line 'It rains on Titan. Just not water.'",
+   "Shorter spoken labels; shots varied (surface, readout, body x3, surface, reveal)",
+   "Description, tags, unique_insight and fact_ids (f2, f3, f4, f5) updated"
+  ]
+ },
+ "revisions": 0,
+ "agents": {
+  "researcher": "openai gpt-4.1-mini",
+  "writer": "openai gpt-4.1-mini",
+  "reviewer": "claude-code (opus)"
+ },
+ "dev": {
+  "date": "2026-12-19",
+  "props": [
+   "methane-rain",
+   "titan"
+  ],
+  "directions": "c4eae9ef12795e59",
+  "ok": true,
+  "problems": [],
+  "preview": "renders/previews/2026-12-19/ch01-space-2026-12-19-1/sheet.jpg",
+  "agent": "claude-code (opus)"
+ },
+ "previous_draft": {
   "title": "You Just Landed on Titan: What Would the Thunderstorm Feel Like?",
   "format": "F2",
   "hook": "H2",
@@ -118,12 +213,5 @@
     "narration": "And that’s what a thunderstorm feels like on Titan—cold, heavy, and strangely silent beneath its alien sky."
    }
   ]
- },
- "review": {},
- "revisions": 0,
- "agents": {
-  "researcher": "openai gpt-4.1-mini",
-  "writer": "openai gpt-4.1-mini",
-  "reviewer": "claude-code (opus)"
  }
 }

@@ -324,7 +324,7 @@ def cmd_agents(a):
         from core import storage
         from core.pipeline import autopilot
         from core.pipeline.schedule import network
-        storage.load()
+        storage.load(force=True)   # the committed state is the truth: a session's local DB goes stale
         con = _con()
         sync_channels(con)
         print(_json.dumps(autopilot.needs(con, network(), datetime.now(timezone.utc)), indent=1))
@@ -372,7 +372,7 @@ def cmd_agents(a):
         from core.agents import openai_drafts
         from core.pipeline import autopilot
         from core.pipeline.schedule import network
-        storage.load()
+        storage.load(force=True)   # the committed state is the truth: a session's local DB goes stale
         con = _con()
         sync_channels(con)
         need = autopilot.needs(con, network(), datetime.now(timezone.utc), count_review=a.action == "draft")
