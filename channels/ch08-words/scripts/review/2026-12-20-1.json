@@ -1,0 +1,116 @@
+{
+ "channel": "ch08-words",
+ "date": "2026-12-20",
+ "topic": {
+  "working_title": "Your 'Gym' Word Went From a Naked Greek Place to Sweat and Iron",
+  "pillar": "Everyday Words",
+  "format": "F1",
+  "hook": "H1",
+  "angle": "The word 'gym' started as a place for naked exercise in Greece before becoming today's gym with weights and machines.",
+  "why_it_works": "The word 'gym' is widely used yet few know its naked Greek origin, making it a captivating etymology journey to surprise and educate English lovers and learners alike.",
+  "props": [
+   {
+    "id": "key",
+    "new": false,
+    "what": "ancient Greek gymnasium key symbolizing access to the word's origin",
+    "look": "Stylized golden key with classic Greek patterns etched on the handle",
+    "moves": "Spins slowly revealing the Greek patterns"
+   },
+   {
+    "id": "oil-lamp",
+    "new": true,
+    "what": "ancient Greek oil lamp representing the classical period setting",
+    "look": "Small rounded lamp with a handle and a spout, simple elegant silhouette",
+    "moves": "Flickering flame that gently brightens and dims"
+   }
+  ],
+  "facts": [
+   {
+    "id": "f1",
+    "claim": "The gymnasium in Ancient Greece was a training facility for competitors in public games and also a place for socializing and intellectual pursuits.",
+    "source_url": "https://en.wikipedia.org/wiki/Gymnasium_(ancient_Greece)",
+    "quote": "The gymnasium in Ancient Greece functioned as a training facility for competitors in public games. It was also a place for socializing and engaging in intellectual pursuits."
+   },
+   {
+    "id": "f2",
+    "claim": "In Ancient Greece, athletes trained naked, rubbing their bodies with olive oil and cleaning with a strigil.",
+    "source_url": "https://en.wikipedia.org/wiki/Gymnasium_(ancient_Greece)",
+    "quote": "The verb had this meaning because the athletes undressed in changing rooms called apodyteria and trained naked, rubbing their bodies with olive oil and then cleaning with the strigil."
+   },
+   {
+    "id": "f3",
+    "claim": "As the Greek gymnasium evolved, it became associated with education and medicine as well as physical exercise.",
+    "source_url": "https://en.wikipedia.org/wiki/Gymnasium_(ancient_Greece)",
+    "quote": "The ancient Greek gymnasium soon became a place for more than exercise and training. This development arose through recognition by the Greeks of the strong relation between athletics, education and health."
+   },
+   {
+    "id": "f4",
+    "claim": "Philosophers and sophists frequently held talks and lectures at gymnasia, making them hubs of intellectual as well as physical activity.",
+    "source_url": "https://en.wikipedia.org/wiki/Gymnasium_(ancient_Greece)",
+    "quote": "Philosophers and sophists frequently assembled to hold talks and lectures in the gymnasia; thus the institution became a resort for those interested in less structured intellectual pursuits in addition to those using the place for training in physical exercises."
+   }
+  ]
+ },
+ "draft": {
+  "title": "Why Your 'Gym' Started as a Naked Greek Workout Spot",
+  "format": "F1",
+  "hook": "H1",
+  "pillar": "Everyday Words",
+  "unique_insight": "The word gym traces back to naked exercise and intellectual talks in ancient Greece.",
+  "description": "The English word 'gym' began in Ancient Greece as a place where athletes trained naked and thinkers debated. Discover this surprising word journey from sweat and olive oil to modern fitness centers.",
+  "tags": [
+   "gym",
+   "word origin",
+   "etymology",
+   "ancient Greece",
+   "language history"
+  ],
+  "fact_ids": [
+   "f1",
+   "f2",
+   "f3",
+   "f4"
+  ],
+  "scenes": [
+   {
+    "direction": "[scene: key ; draw=key]",
+    "narration": "Your muscles are named after a little mouse? Nope, today it’s a naked Greek gym."
+   },
+   {
+    "direction": "[scene: oil-lamp ; draw=oil-lamp]",
+    "narration": "In Ancient Greece, gymnasia were training spots where athletes worked out completely naked."
+   },
+   {
+    "direction": "[word: gymnasium ; gloss=training facility for public games]",
+    "narration": "The word gymnasium meant a place for public games—sports and sweat."
+   },
+   {
+    "direction": "[word: gymnasium ; gloss=athletes rubbed olive oil]",
+    "narration": "Athletes rubbed their skin with olive oil and cleaned off with a strigil after exercises."
+   },
+   {
+    "direction": "[scene: book ; draw=key]",
+    "narration": "But a gym was also a place for minds — philosophers and sophists held talks and lectures there."
+   },
+   {
+    "direction": "[word: gymnasium ; gloss=exercise, education and health]",
+    "narration": "Gymnasia blended physical training, education, and health in one spot."
+   },
+   {
+    "direction": "[morph: gymnasium | gymnase | gym ; lang=Greek,Latin,English ; century=Ancient to modern]",
+    "narration": "From Greek to Latin, then English: gymnasium slimmed down to 'gym,' keeping its athletic heart."
+   },
+   {
+    "direction": "[reveal: modern gym = workout with weights and machines ; word=gym ; mark=naked]",
+    "narration": "Today’s gym means lifting weights, but it started as a naked Greek training ground. And that’s the full workout!"
+   }
+  ]
+ },
+ "review": {},
+ "revisions": 0,
+ "agents": {
+  "researcher": "openai gpt-4.1-mini",
+  "writer": "openai gpt-4.1-mini",
+  "reviewer": "claude-code (opus)"
+ }
+}
