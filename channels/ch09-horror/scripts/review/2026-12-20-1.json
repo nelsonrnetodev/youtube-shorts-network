@@ -1,0 +1,83 @@
+{
+ "channel": "ch09-horror",
+ "date": "2026-12-20",
+ "topic": {
+  "working_title": "Rule Three of the Night Watcher’s Post",
+  "pillar": "Rules Horror",
+  "format": "F3",
+  "hook": "H1",
+  "premise": "Ezra works the night shift at an isolated forest lookout tower, where the new rulebook lists strange and escalating rules for watching the woods. When a rule is crossed off in the book, the danger it forbids seems to appear just out of sight.",
+  "wrong_detail": "The rulebook's crossed-out rule changes daily and by morning the forest outside looks subtly different.",
+  "twist": "The crossed-out rule was never meant to be broken—instead, breaking it erases the path back to the normal world, trapping Ezra in the tower forever.",
+  "why_it_works": "The solitary tower setting naturally creates atmosphere and tension. The physical rulebook prop enables Ezra to recite rules flatly and show the crossed-out rule visually, building intrigue. The forest setting allows for eerie subtle environmental changes.",
+  "props": [
+   {
+    "id": "rulebook",
+    "new": true,
+    "what": "A worn leather-bound book listing nightwatch rules on aged, yellowed pages",
+    "look": "Slim, vertically oriented with a red ribbon bookmark and scuffed edges",
+    "moves": "Pages flip open to specific rules, with one line crossed out each day in shaky red ink"
+   },
+   {
+    "id": "lookout-tower-window",
+    "new": true,
+    "what": "Tall narrow window overlooking dense dark forest",
+    "look": "Foggy and slightly warped glass with wood framing showing wear",
+    "moves": "Outside shadows subtly shift and trees appear to lean closer over time"
+   }
+  ]
+ },
+ "draft": {
+  "title": "Rule Three of the Night Watcher’s Post",
+  "format": "F3",
+  "hook": "H1",
+  "pillar": "Rules Horror",
+  "unique_insight": "Crossing rule three erases the path back to normal life forever.",
+  "description": "Ezra Vale works the night shift in a lookout tower where the rules are strict—and breaking them changes the forest outside. Tonight, the crossed-out rule has vanished, and so has the way out.",
+  "tags": [
+   "horror",
+   "rules",
+   "nightwatch",
+   "forest",
+   "original fiction"
+  ],
+  "fact_ids": [],
+  "scenes": [
+   {
+    "direction": "[scene: Place | lookout-tower-window ; view=window ; figure=none ; at=hook ; light=moon]",
+    "narration": "Rule three of the night watcher’s post is simple: never cross out a rule in the book."
+   },
+   {
+    "direction": "[note: Rules Book | Rule one: Watch beyond the trees | Rule two: Report any flicker | Rule three: Do not cross out ; obj=rulebook]",
+    "narration": "Every night, I read them from this worn book. Today, rule three is crossed out in shaky red ink."
+   },
+   {
+    "direction": "[scene: Place | lookout-tower-window ; view=forest ; figure=none ; at=escalation ; light=moon]",
+    "narration": "Outside that window, the forest looks… different. Trees lean closer. Shadows creep where none were before."
+   },
+   {
+    "direction": "[note: Crossed Line | Do not cross out this rule | Danger beyond sight ; crossed=the line that is struck out ; obj=rulebook]",
+    "narration": "The crossed-out rule wasn’t meant to be broken. It’s a warning I ignored."
+   },
+   {
+    "direction": "[scene: Place | lookout-tower-window ; view=forest ; figure=far ; at=discovery ; light=moon]",
+    "narration": "Each morning, the rule changes—and so does the forest. But today, the path I came in on has vanished."
+   },
+   {
+    "direction": "[closer: Worn path outside tower ; obj=lookout-tower-window ; note=No way back]",
+    "narration": "I’m Ezra Vale, and by crossing out rule three—I erased my way back to the world I knew."
+   },
+   {
+    "direction": "[reveal: Rule three crossed out. No return. ; view=lookout-tower-window ; match=Danger beyond sight ; series=Ezra Vale · Rule Three of the Night Watcher’s Post]",
+    "narration": "That rule was never for safety. It was the last line between this tower—and forever."
+   }
+  ]
+ },
+ "review": {},
+ "revisions": 0,
+ "agents": {
+  "researcher": "openai gpt-4.1-mini",
+  "writer": "openai gpt-4.1-mini",
+  "reviewer": "claude-code (opus)"
+ }
+}

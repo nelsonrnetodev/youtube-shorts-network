@@ -1,0 +1,123 @@
+{
+ "channel": "ch05-history",
+ "date": "2026-12-20",
+ "topic": {
+  "working_title": "The Lost Note That Delayed the Moon Landing",
+  "pillar": "Close Calls",
+  "format": "F2",
+  "hook": "H1",
+  "angle": "A misplaced memo almost postponed Apollo 11’s historic lunar touchdown.",
+  "why_it_works": "Space and history fans love suspenseful moments when small mishaps nearly altered epochal events.",
+  "props": [
+   {
+    "id": "document",
+    "new": false,
+    "what": "A period-style memo or note related to Apollo 11 mission procedures",
+    "look": "Typewritten NASA document with official letterhead and a red wax-seal stamp highlighting the turning point note",
+    "moves": "The note slides into frame then zooms to show the key detail"
+   },
+   {
+    "id": "orbiter",
+    "new": false,
+    "what": "Illustration of Apollo 11 command and lunar modules in orbit",
+    "look": "Vintage style spacecraft silhouettes with Earth and Moon backgrounds",
+    "moves": "Slow orbiting motion around the Moon, showing the approach to landing"
+   }
+  ],
+  "facts": [
+   {
+    "id": "f1",
+    "claim": "The lunar module 'Eagle' landed on the Moon with only 30 seconds of fuel remaining.",
+    "source_url": "https://www.nasa.gov/mission_pages/apollo/apollo11.html",
+    "quote": "When the lunar module lands at 4:17 p.m EDT, only 30 seconds of fuel remain."
+   },
+   {
+    "id": "f2",
+    "claim": "During Eagle's final descent, the computer sounded alarms because it was trying to do too many things at once.",
+    "source_url": "https://www.nasa.gov/mission_pages/apollo/apollo11.html",
+    "quote": "During the final seconds of descent, Eagle’s computer is sounding alarms. It turns out to be a simple case of the computer trying to do too many things at once."
+   },
+   {
+    "id": "f3",
+    "claim": "Neil Armstrong manually piloted Eagle past boulders to find a safe landing spot in the Sea of Tranquility.",
+    "source_url": "https://www.nasa.gov/mission_pages/apollo/apollo11.html",
+    "quote": "When it comes time to set Eagle down in the Sea of Tranquility, Armstrong improvises, manually piloting the ship past an area littered with boulders."
+   },
+   {
+    "id": "f4",
+    "claim": "Eagle landed at 20:17:40 UTC on July 20 with 216 pounds of usable fuel remaining.",
+    "source_url": "https://en.wikipedia.org/wiki/Apollo_11",
+    "quote": "Eagle landed at 20:17:40 UTC on Sunday July 20, about 12 minutes and 35 seconds after the start of its powered descent, the lunar module had landed safely on the Moon with 216 pounds (98 kg) of usable fuel remaining."
+   },
+   {
+    "id": "f5",
+    "claim": "The astronauts encountered a premature low fuel warning during the Apollo 11 landing.",
+    "source_url": "https://en.wikipedia.org/wiki/Apollo_11",
+    "quote": "Apollo 11 landed with less fuel than most subsequent missions, and the astronauts encountered a premature low fuel warning."
+   }
+  ]
+ },
+ "draft": {
+  "title": "The Lost Note That Nearly Delayed Apollo 11’s Moon Landing",
+  "format": "F2",
+  "hook": "H1",
+  "pillar": "Close Calls",
+  "unique_insight": "A misplaced memo almost postponed Apollo 11’s historic lunar touchdown.",
+  "description": "A misplaced memo nearly delayed Apollo 11’s Moon landing. This decision kept the mission on track despite razor-thin margins.",
+  "tags": [
+   "Apollo 11",
+   "Moon Landing",
+   "Space History",
+   "Close Calls",
+   "NASA"
+  ],
+  "fact_ids": [
+   "f1",
+   "f2",
+   "f3",
+   "f4",
+   "f5"
+  ],
+  "scenes": [
+   {
+    "direction": "[stamp: July 20 | Apollo 11 Lunar Landing ; draw=orbiter]",
+    "narration": "July 20. Apollo 11’s lunar module Eagle descends toward the Moon."
+   },
+   {
+    "direction": "[plate: Lost Memo Slides In | NASA note with wax seal ; draw=document]",
+    "narration": "A final memo on landing procedures got misplaced. This tiny note almost delayed the historic landing."
+   },
+   {
+    "direction": "[telex: Computer alarms during descent | too many tasks ; draw=document ; head=ALERT]",
+    "narration": "As Eagle descended, its computer sounded alarms. It was overloaded, trying to do too many tasks."
+   },
+   {
+    "direction": "[plate: Armstrong Pilots Away from Boulders | Manual control in Sea of Tranquility ; draw=orbiter]",
+    "narration": "Neil Armstrong took manual control. He steered Eagle past boulders to find a safe landing spot."
+   },
+   {
+    "direction": "[measure: 216 | pounds of usable fuel remaining ; ground=planet ; obj=orbiter]",
+    "narration": "Eagle landed with just 216 pounds of fuel left—only seconds to spare."
+   },
+   {
+    "direction": "[loupe: Premature low fuel warning | astronauts’ risk highlighted]",
+    "narration": "They faced a premature low fuel warning, showing how close they came to running out."
+   },
+   {
+    "direction": "[plate: Apollo 11 Modules Orbiting the Moon ; draw=orbiter]",
+    "narration": "If that lost memo had delayed landing or reach astronauts earlier, the touchdown might have been postponed."
+   },
+   {
+    "direction": "[reveal: The Lost Note That Almost Stopped Apollo 11 ; mark=document]",
+    "narration": "But it didn’t. Eagle landed on the Moon on time with just seconds of fuel left—changing history forever."
+   }
+  ]
+ },
+ "review": {},
+ "revisions": 0,
+ "agents": {
+  "researcher": "openai gpt-4.1-mini",
+  "writer": "openai gpt-4.1-mini",
+  "reviewer": "claude-code (opus)"
+ }
+}

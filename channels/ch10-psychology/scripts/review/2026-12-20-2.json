@@ -1,0 +1,112 @@
+{
+ "channel": "ch10-psychology",
+ "date": "2026-12-20",
+ "topic": {
+  "working_title": "The Robbers Cave Experiment: How Groups Become Enemies—and Friends",
+  "pillar": "Social Behavior",
+  "format": "F1",
+  "hook": "H3",
+  "angle": "Two groups of boys at camp turned hostile, then cooperative, showing how intergroup conflict and harmony form, according to Sherif’s 1954 study.",
+  "why_it_works": "Group conflict and teamwork are everyday dynamics; this dramatic, real-world experiment is both visually engaging and insightful for social behavior in a simple story.",
+  "props": [
+   {
+    "id": "summer-camp",
+    "new": true,
+    "what": "a rustic camp scene with cabins and forest",
+    "look": "small wooden cabins, green trees, campfire circle",
+    "moves": "split screen of two separate cabins/teams that gradually come together"
+   },
+   {
+    "id": "group-challenge",
+    "new": true,
+    "what": "teams competing in tug-of-war or obstacle race",
+    "look": "kids pulling a rope or running a relay, casual clothing",
+    "moves": "teams compete fiercely, then cooperate later in a group task"
+   }
+  ],
+  "facts": [
+   {
+    "id": "f1",
+    "claim": "Initially, the two groups of boys were unaware of each other and developed strong in-group bonds during a phase called 'in-group formation'.",
+    "source_url": "https://en.wikipedia.org/wiki/Robbers_Cave_Experiment",
+    "quote": "The experiment was divided into three stages. The first stage being \"in-group formation\", in which upon arrival the boys were housed together in one large bunkhouse. The boys quickly formed particular friendships. After a few days the boys were split randomly into two approximately equal groups. Each group was unaware of the other group's presence."
+   },
+   {
+    "id": "f2",
+    "claim": "When the groups competed in camp games for valued prizes, they developed hostility and negative attitudes toward the other group.",
+    "source_url": "https://en.wikipedia.org/wiki/Robbers_Cave_Experiment",
+    "quote": "The second stage was the \"friction phase\", wherein the groups were entered into competition with one another in various camp games. Valued prizes were awarded to the winners. This caused both groups to develop negative attitudes and behaviors towards the outgroup."
+   },
+   {
+    "id": "f3",
+    "claim": "Hostility and aggressive attitudes emerged between the groups due to competition for limited resources, confirming Sherif's realistic conflict theory.",
+    "source_url": "https://www.simplypsychology.org/robbers-cave.html",
+    "quote": "This study clearly shows that conflict between groups can trigger prejudiced attitudes and discriminatory behavior. This experiment confirmed Sherif’s realistic conflict theory."
+   },
+   {
+    "id": "f4",
+    "claim": "Superordinate goals requiring cooperation between the groups successfully reduced tensions and hostility.",
+    "source_url": "https://en.wikipedia.org/wiki/Robbers_Cave_Experiment",
+    "quote": "The third and final stage was the \"integration stage\". During this stage, tensions between the groups were reduced through teamwork-driven tasks that required intergroup cooperation."
+   }
+  ]
+ },
+ "draft": {
+  "title": "How Groups Become Enemies — and Then Friends Again",
+  "format": "F1",
+  "hook": "H3",
+  "pillar": "Social Behavior",
+  "unique_insight": "Competition causes group hostility, but shared goals rebuild connection.",
+  "description": "This Short explains Sherif's Robbers Cave experiment, showing how competition sparked hostility between two boy scout groups, and teamwork later mended the rift. It reveals key insights about how group conflict and cooperation shape social behavior.",
+  "tags": [
+   "Robbers Cave",
+   "Group Conflict",
+   "Social Psychology",
+   "Sherif",
+   "Realistic Conflict Theory"
+  ],
+  "fact_ids": [
+   "f1",
+   "f2",
+   "f3",
+   "f4"
+  ],
+  "scenes": [
+   {
+    "direction": "[test: summer-camp ; timer=no]",
+    "narration": "Two groups of boys at summer camp live separately, not knowing about the other group."
+   },
+   {
+    "direction": "[crowd: In-group formation | Groups bond ; times=5]",
+    "narration": "Each group quickly forms strong bonds within their own cabins."
+   },
+   {
+    "direction": "[test: group-challenge ; timer=no]",
+    "narration": "Next, these groups compete in games with prizes on the line."
+   },
+   {
+    "direction": "[crowd: Hostility grows | Negative attitudes ; times=5]",
+    "narration": "The competition causes hostility and negative feelings toward the other group."
+   },
+   {
+    "direction": "[test: summer-camp ; timer=no]",
+    "narration": "Then, both groups face tasks requiring teamwork between them."
+   },
+   {
+    "direction": "[crowd: Cooperation | Reduced tension ; times=5]",
+    "narration": "Cooperating on shared goals reduces tensions and builds friendships across groups."
+   },
+   {
+    "direction": "[reveal: Verdict ; line=“Competition sparks conflict, teamwork restores peace”]",
+    "narration": "Sherif’s Robbers Cave experiment shows how rivalry arises from competition — and can heal through cooperation."
+   }
+  ]
+ },
+ "review": {},
+ "revisions": 0,
+ "agents": {
+  "researcher": "openai gpt-4.1-mini",
+  "writer": "openai gpt-4.1-mini",
+  "reviewer": "claude-code (opus)"
+ }
+}

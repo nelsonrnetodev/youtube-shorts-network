@@ -1,0 +1,83 @@
+{
+ "channel": "ch09-horror",
+ "date": "2026-12-20",
+ "topic": {
+  "working_title": "You Hear the Elevator Bell After Hours",
+  "pillar": "POV Nightmares",
+  "format": "F2",
+  "hook": "H3",
+  "premise": "Ezra mans a deserted hospital archive at night. He hears the distant elevator bell ring repeatedly, but the elevator isn’t supposed to run after midnight. When he checks, the elevator has stopped at a floor that isn’t in the building plans.",
+  "wrong_detail": "The elevator shows its doors opening onto an empty hall with peeling walls, but a clock on that floor reads a time hours earlier than current.",
+  "twist": "The elevator isn’t traveling floors but through time loops inside the building — and Ezra is trapped riding it endlessly.",
+  "why_it_works": "Elevator and hospital archive create claustrophobic, liminal night spaces. The out-of-place time on the clock and impossible floor evoke deep unease. It fits the POV pillar well, focusing on Ezra’s direct experience.",
+  "props": [
+   {
+    "id": "hospital-archive-desk",
+    "new": true,
+    "what": "A cluttered metal desk with scattered file folders, an old clock, and a glowing small desk lamp",
+    "look": "Industrial, fluorescent-lit with sharp shadows and dusty surfaces",
+    "moves": "Clock hands tick steadily while files slightly shift as if touched by unseen hands"
+   },
+   {
+    "id": "elevator-door-panel",
+    "new": true,
+    "what": "A rusted elevator panel with numbered buttons, including one unlabelled, glowing red",
+    "look": "Chrome with worn engraving, the red button pulsates softly",
+    "moves": "Button lights flicker slowly, elevator doors creak open onto an impossible corridor"
+   }
+  ]
+ },
+ "draft": {
+  "title": "You Hear the Elevator Bell Ringing After Midnight",
+  "format": "F2",
+  "hook": "H3",
+  "pillar": "POV Nightmares",
+  "unique_insight": "An elevator in a hospital archive travels through time loops inside the building.",
+  "description": "Ezra Vale mans a deserted hospital archive at night and hears an elevator bell ring repeatedly, despite the elevator not running after midnight. When he checks, the elevator opens onto a floor that doesn’t exist in the building plans, revealing a disturbing time anomaly.",
+  "tags": [
+   "Elevator horror",
+   "Time loop",
+   "Liminal space",
+   "Hospital archive",
+   "Night shift"
+  ],
+  "fact_ids": [],
+  "scenes": [
+   {
+    "direction": "[scene: Place | short label ; view=hallway ; figure=none ; at=bell ; light=lamp]",
+    "narration": "You’ve been alone in the hospital archive all night. Then the elevator bell rings — again, and again — but it’s past midnight. It’s not supposed to run."
+   },
+   {
+    "direction": "[scene: Place | short label ; view=room ; figure=none ; at=door ; light=lamp]",
+    "narration": "I’m Ezra Vale. I get up from the metal desk, the scattered folders trembling like they heard it too. The clock ticks steadily."
+   },
+   {
+    "direction": "[closer: elevator-door-panel ; obj=hospital-archive-desk]",
+    "narration": "I reach the rusted elevator panel. One button glows red, unlabelled, pulsing slowly. The doors creak open, revealing a corridor that shouldn’t exist."
+   },
+   {
+    "direction": "[scene: Place | short label ; view=hallway ; figure=none ; at=empty ; light=lamp]",
+    "narration": "The hall looks abandoned, peeling walls, distant shadows. A clock on the wall ticks — but it shows a time hours earlier than now."
+   },
+   {
+    "direction": "[clock: 11:04 | short label]",
+    "narration": "The hands don’t move forward. They’re stuck in another hour. The elevator isn’t moving floors. It’s moving through time."
+   },
+   {
+    "direction": "[scene: Place | short label ; view=hallway ; figure=far ; at=discovery ; light=moon]",
+    "narration": "I feel it then — the endless loop. The elevator, the hospital, this night. I’m trapped riding it, forever lost between hours."
+   },
+   {
+    "direction": "[reveal: The elevator bell rings again — you realize, you're never leaving. ; view=hallway ; match=red button glow ; series=Ezra Vale · You Hear the Elevator Bell After Hours]",
+    "narration": "That’s when it hits me. The elevator bell rings for me still. And I’m still here, stuck in the ride. Forever."
+   }
+  ]
+ },
+ "review": {},
+ "revisions": 0,
+ "agents": {
+  "researcher": "openai gpt-4.1-mini",
+  "writer": "openai gpt-4.1-mini",
+  "reviewer": "claude-code (opus)"
+ }
+}

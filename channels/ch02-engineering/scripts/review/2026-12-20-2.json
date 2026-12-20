@@ -1,0 +1,124 @@
+{
+ "channel": "ch02-engineering",
+ "date": "2026-12-20",
+ "topic": {
+  "working_title": "The Hidden Mechanism That Lets Your Mechanical Pencil Write Smoothly",
+  "pillar": "Everyday Objects",
+  "format": "F1",
+  "hook": "H1",
+  "angle": "The tiny internal clutch inside every mechanical pencil is what controls the lead feed with surprising precision.",
+  "why_it_works": "Viewers are curious about a common tool and its unseen mechanism that solves a long-standing problem of controlled lead advancement, illustrating precision engineering on a tiny scale.",
+  "props": [
+   {
+    "id": "mechanical-pencil",
+    "new": true,
+    "what": "the mechanical pencil itself",
+    "look": "cylindrical body with transparent lower barrel showing lead and clutch mechanism; top push button",
+    "moves": "push button is pressed; layer 1 shows shell; layer 2 reveals clutch holding lead and releasing it slightly; layer 3 highlights the clutch parts snapping open to advance lead"
+   },
+   {
+    "id": "mechanical-pencil-lead",
+    "new": true,
+    "what": "the thin pencil lead rods",
+    "look": "thin cylinder rods inside barrel",
+    "moves": "lead advances steadily as clutch opens and closes"
+   },
+   {
+    "id": "shell",
+    "new": false,
+    "what": "outer casing as layer 1",
+    "look": "same silhouette as mechanical-pencil but solid color",
+    "moves": "slides apart to layer 2"
+   },
+   {
+    "id": "clutch",
+    "new": false,
+    "what": "the clutch mechanism in layer 3",
+    "look": "three small prongs that open and close",
+    "moves": "prongs open to let lead advance and close to grip again"
+   }
+  ],
+  "facts": [
+   {
+    "id": "f1",
+    "claim": "Mechanical pencils have a tiny internal clutch mechanism that controls the lead feed with precision.",
+    "source_url": "https://en.wikipedia.org/wiki/Mechanical_pencil",
+    "quote": "Ratchet-based or \"repeater\" pencils are a variant of the clutch pencil, in which the lead is held in place by two or three small jaws inside a ring at the tip. The jaws are controlled by a button on the end or the side of the pencil."
+   },
+   {
+    "id": "f2",
+    "claim": "The clutch pencil uses internal jaws that open to advance the lead when the eraser cap is pressed.",
+    "source_url": "https://en.wikipedia.org/wiki/Mechanical_pencil",
+    "quote": "A typical clutch pencil is activated by pressing the eraser cap on the top, to open the jaws inside the tip and allow the lead to freely drop through from the barrel (or back into it when retracting)."
+   },
+   {
+    "id": "f3",
+    "claim": "The jaws inside a clutch pencil allow controlled feed of the lead, preventing it from falling freely once engaged.",
+    "source_url": "https://en.wikipedia.org/wiki/Mechanical_pencil",
+    "quote": "In this design, the lead is advanced by a ratchet but only prevented from going back into the pencil, just held from falling by a small amount of friction."
+   },
+   {
+    "id": "f4",
+    "claim": "Some advanced mechanical pencils include a mechanism that rotates the lead slightly with each stroke to distribute wear evenly.",
+    "source_url": "https://en.wikipedia.org/wiki/Mechanical_pencil",
+    "quote": "An advanced ratchet type has a mechanism that rotates the pencil lead 9 degrees counter-clockwise every time the lead is pressed on to the paper (which counts as one stroke), to distribute wear evenly."
+   }
+  ]
+ },
+ "draft": {
+  "title": "The Hidden Clutch Inside Your Mechanical Pencil",
+  "format": "F1",
+  "hook": "H1",
+  "pillar": "Everyday Objects",
+  "unique_insight": "A tiny clutch with jaws controls precise lead feed inside mechanical pencils",
+  "description": "Discover the tiny clutch mechanism inside every mechanical pencil that precisely advances the lead with a clever grip-and-release action. See how this small but essential part solves a big problem.",
+  "tags": [
+   "mechanical pencil",
+   "clutch mechanism",
+   "everyday objects",
+   "engineering"
+  ],
+  "fact_ids": [
+   "f1",
+   "f2",
+   "f3"
+  ],
+  "scenes": [
+   {
+    "direction": "[view: Mechanical pencil | full view ; state=idle ; obj=mechanical-pencil]",
+    "narration": "You use this twenty times a day and have no idea what's inside."
+   },
+   {
+    "direction": "[cut: Shell | outer casing ; state=snap ; obj=mechanical-pencil]",
+    "narration": "Layer one is the shell — the pencil’s solid outer body we hold."
+   },
+   {
+    "direction": "[cut: Mechanism | internal clutch ; state=snap ; obj=mechanical-pencil]",
+    "narration": "Layer two reveals the clutch mechanism holding the lead inside."
+   },
+   {
+    "direction": "[steps: Button press opens clutch | Lead advances | Clutch closes again]",
+    "narration": "Press the button at the top. The clutch jaws open just enough to let the lead move forward."
+   },
+   {
+    "direction": "[explode: Clutch prongs ; obj=mechanical-pencil]",
+    "narration": "Layer three shows the clever trick: three tiny prongs that open and close, gripping the lead with precision."
+   },
+   {
+    "direction": "[view: Mechanical pencil lead | transparent barrel ; state=engaged ; obj=mechanical-pencil-lead]",
+    "narration": "This clutch keeps your lead from falling freely, advancing it only when needed."
+   },
+   {
+    "direction": "[reveal: The tiny clutch inside controls lead feed smoothly ; part=clutch]",
+    "narration": "That hidden clutch inside your pencil is what lets it write smoothly and reliably, every time."
+   }
+  ]
+ },
+ "review": {},
+ "revisions": 0,
+ "agents": {
+  "researcher": "openai gpt-4.1-mini",
+  "writer": "openai gpt-4.1-mini",
+  "reviewer": "claude-code (opus)"
+ }
+}

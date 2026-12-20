@@ -1,0 +1,132 @@
+{
+ "channel": "ch02-engineering",
+ "date": "2026-12-20",
+ "topic": {
+  "working_title": "How an Old-fashioned Mechanical Typewriter Avoids Key Jams",
+  "pillar": "Mechanical Genius",
+  "format": "F1",
+  "hook": "H1",
+  "angle": "The segment shift and escapement mechanism prevent typebars from jamming when you type fast.",
+  "why_it_works": "This classic device’s clever mechanics are still influential and visually satisfying for engineering fans fascinated by movement coordination.",
+  "props": [
+   {
+    "id": "mechanical-typewriter",
+    "new": true,
+    "what": "classic mechanical typewriter with visible keys and typebars",
+    "look": "standard QWERTY keyboard with metal arms (typebars) behind",
+    "moves": "keys are pressed causing typebars to swing toward paper"
+   },
+   {
+    "id": "shell",
+    "new": false,
+    "what": "outer housing of typewriter as layer 1",
+    "look": "boxy shape with curved edges",
+    "moves": "shell lifts showing inner mechanism"
+   },
+   {
+    "id": "escapement-mechanism",
+    "new": true,
+    "what": "the escapement and segment shift inside",
+    "look": "series of ratchets and levers controlling carriage advance",
+    "moves": "ratchets click, carriage moves forward by one letter spacing"
+   },
+   {
+    "id": "typebars",
+    "new": false,
+    "what": "metal arms that strike the paper",
+    "look": "thin metal arms with letterforms at ends",
+    "moves": "typebars swing one at a time, avoiding collision by timing with escapement"
+   }
+  ],
+  "facts": [
+   {
+    "id": "f1",
+    "claim": "By about 1910, mechanical typewriters had a standard design with each key attached to a typebar striking the ribbon and paper to print a character.",
+    "source_url": "https://en.wikipedia.org/wiki/Typewriter",
+    "quote": "By about 1910, the \"manual\" or \"mechanical\" typewriter had reached a somewhat standardized design. There were minor variations from one manufacturer to another, but most typewriters followed the concept that each key was attached to a typebar that had the corresponding letter molded, in reverse, into its striking head."
+   },
+   {
+    "id": "f2",
+    "claim": "Early mechanical typewriter typebars struck upwards against the bottom of the platen, making typed characters invisible until the carriage return.",
+    "source_url": "https://en.wikipedia.org/wiki/Typewriter",
+    "quote": "As with most other early typewriters, because the typebars struck upwards, the typist could not see the characters as they were typed. This arrangement, retronymically known as understrike would eventually give way to so-called frontstrike mechanisms in later, competing machines."
+   },
+   {
+    "id": "f3",
+    "claim": "The difficulty in frontstrike typewriters was ensuring that typebars reliably fell back into place after striking to avoid jamming.",
+    "source_url": "https://en.wikipedia.org/wiki/Typewriter",
+    "quote": "The difficulty with any other arrangement was ensuring the typebars fell back into place reliably when the key was released. This was eventually achieved with various ingenious mechanical designs and so-called \"visible typewriters\" which used frontstriking, in which the typebars struck forward against the front side of the platen, which became standard."
+   },
+   {
+    "id": "f4",
+    "claim": "The shift key introduced in 1878 physically shifted either the basket of typebars or the carriage to allow typing two characters per typebar.",
+    "source_url": "https://en.wikipedia.org/wiki/Typewriter",
+    "quote": "A significant innovation was the shift key , introduced with the Remington No. 2 in 1878. This key physically \"shifted\" either the basket of typebars, in which case the typewriter is described as \"basket shift\", or the paper-holding carriage, in which case the typewriter is described as \"carriage shift\". Either mechanism caused a different portion of the typebar to come in contact with the ribbon/platen."
+   },
+   {
+    "id": "f5",
+    "claim": "A small buildup of erasure detritus in narrow grooves could cause typebars to jam in a mechanical typewriter.",
+    "source_url": "https://en.wikipedia.org/wiki/Typewriter",
+    "quote": "Erasing detritus fell into the typewriter, a small buildup could cause the typebars to jam in their narrow supporting grooves."
+   }
+  ]
+ },
+ "draft": {
+  "title": "How Mechanical Typewriters Avoid Key Jams with Clever Mechanics",
+  "format": "F1",
+  "hook": "H1",
+  "pillar": "Mechanical Genius",
+  "unique_insight": "The escapement and segment shift expertly time typebar strikes to prevent jams.",
+  "description": "Discover how classic mechanical typewriters avoid key jams with a precisely timed escapement and segment shift. This finely tuned mechanism keeps typing smooth and fast, decades before computers.",
+  "tags": [
+   "mechanical typewriter",
+   "typebar mechanism",
+   "escapement",
+   "engineering",
+   "mechanical genius"
+  ],
+  "fact_ids": [
+   "f1",
+   "f3",
+   "f4",
+   "f5"
+  ],
+  "scenes": [
+   {
+    "direction": "[view: keys and typebars | action ; state=idle ; obj=mechanical-typewriter ; parts=typebars,keys]",
+    "narration": "You use this twenty times a day and have no idea what's inside a mechanical typewriter."
+   },
+   {
+    "direction": "[cut: shell open | Layer 1 shell ; state=snap ; obj=mechanical-typewriter]",
+    "narration": "Layer one: the outer boxy shell. It holds everything tightly but hides the magic inside."
+   },
+   {
+    "direction": "[explode: typebars swing | Layer 2 mechanism ; obj=mechanical-typewriter]",
+    "narration": "Layer two: metal typebars swing up, each key linked to a letter molded in reverse."
+   },
+   {
+    "direction": "[view: escapement ratchets | Layer 3 clever trick ; obj=escapement-mechanism ; parts=ratchets,levers]",
+    "narration": "Layer three: the clever trick — an escapement and segment shift time each typebar's strike to prevent jams."
+   },
+   {
+    "direction": "[steps: ratchet clicks | carriage advances]",
+    "narration": "Ratchets click, moving the carriage forward by a letter space after every hit."
+   },
+   {
+    "direction": "[view: typebars striking individually | obj=mechanical-typewriter ; parts=typebars]",
+    "narration": "This avoids two typebars hitting paper at once and keeps keys from jamming, even when you type fast."
+   },
+   {
+    "direction": "[reveal: Mechanical precision inside every keystroke ; obj=mechanical-typewriter]",
+    "narration": "So behind every smooth typed word is a mechanical dance that stops jams before they start."
+   }
+  ]
+ },
+ "review": {},
+ "revisions": 0,
+ "agents": {
+  "researcher": "openai gpt-4.1-mini",
+  "writer": "openai gpt-4.1-mini",
+  "reviewer": "claude-code (opus)"
+ }
+}

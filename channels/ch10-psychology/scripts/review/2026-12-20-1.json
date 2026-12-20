@@ -1,0 +1,111 @@
+{
+ "channel": "ch10-psychology",
+ "date": "2026-12-20",
+ "topic": {
+  "working_title": "Why Do We Conform to the Wrong Answer? The Asch Line Experiment",
+  "pillar": "Social Behavior",
+  "format": "F1",
+  "hook": "H1",
+  "angle": "People often choose a clearly wrong answer just to fit in with a group, as shown in Solomon Asch's 1951 experiment.",
+  "why_it_works": "Conformity is a relatable human behavior; this classic study is iconic and illustrates peer pressure visually and clearly, perfect for a minute breakdown with our characters.",
+  "props": [
+   {
+    "id": "line-cards",
+    "new": false,
+    "what": "cards showing three lines of different lengths and one standard line to match",
+    "look": "three vertical lines of varying heights arranged horizontally, plus one comparison line below",
+    "moves": "highlight one line at a time as 'correct' or 'wrong' answers during participant choice"
+   },
+   {
+    "id": "group-of-people",
+    "new": true,
+    "what": "animated silhouettes of a small group representing confederates vs participant",
+    "look": "five diverse cartoon human figures, one distinct from the others",
+    "moves": "four 'confederates' give the same wrong answer, the fifth hesitates then conforms"
+   }
+  ],
+  "facts": [
+   {
+    "id": "f1",
+    "claim": "Solomon Asch conducted the conformity experiments in 1951 at Swarthmore College.",
+    "source_url": "https://en.wikipedia.org/wiki/Asch_conformity_experiments",
+    "quote": "In 1951, Asch conducted his first conformity laboratory experiments at Swarthmore College , laying the foundation for his remaining conformity studies."
+   },
+   {
+    "id": "f2",
+    "claim": "One-third of all responses were incorrect and often matched the wrong answers of the majority group.",
+    "source_url": "https://en.wikipedia.org/wiki/Asch_conformity_experiments",
+    "quote": "… revealed that one-third of all responses were incorrect. These incorrect responses often matched the incorrect response of the majority group (i.e., actors)."
+   },
+   {
+    "id": "f3",
+    "claim": "Overall, 74% of participants gave at least one incorrect answer out of the 12 critical trials.",
+    "source_url": "https://en.wikipedia.org/wiki/Asch_conformity_experiments",
+    "quote": "Overall, 74% of participants gave at least one incorrect answer out of the 12 critical trials."
+   },
+   {
+    "id": "f4",
+    "claim": "Some participants conformed knowing the correct answer but did not want to seem out of step with the group.",
+    "source_url": "https://en.wikipedia.org/wiki/Asch_conformity_experiments",
+    "quote": "These subjects reported that they knew what the correct answer was, but conformed with the majority group simply because they didn't want to seem out of step by not going along with the rest."
+   }
+  ]
+ },
+ "draft": {
+  "title": "Why Do People Pick the Wrong Answer to Fit In?",
+  "format": "F1",
+  "hook": "H1",
+  "pillar": "Social Behavior",
+  "unique_insight": "People often choose clearly wrong answers to avoid standing out in a group.",
+  "description": "Solomon Asch’s 1951 conformity experiment shows how peer pressure leads most participants to pick wrong answers just to fit in. It reveals social tension, not a lack of judgment.",
+  "tags": [
+   "conformity",
+   "Asch experiment",
+   "social behavior",
+   "peer pressure"
+  ],
+  "fact_ids": [
+   "f1",
+   "f2",
+   "f3",
+   "f4"
+  ],
+  "scenes": [
+   {
+    "direction": "[test: line-cards ; item=line-cards]",
+    "narration": "Only one of these lines matches. So why did most people pick a wrong one at least once?"
+   },
+   {
+    "direction": "[date: 1951 | Asch's laboratory experiment ; from=1950]",
+    "narration": "In 1951, Solomon Asch ran his famous conformity study at Swarthmore College."
+   },
+   {
+    "direction": "[crowd: group of confederates give wrong answer | single participant hesitates | participant conforms ; times=1 ; item=group-of-people]",
+    "narration": "Participants saw a line, then a group giving the wrong answer. Many hesitated — then agreed."
+   },
+   {
+    "direction": "[test: line-cards ; item=line-cards]",
+    "narration": "One-third of all answers were wrong. Almost always matching the group's wrong choice."
+   },
+   {
+    "direction": "[crowd: 4 confederates wrong answer | 1 participant conforming ; times=1 ; item=group-of-people]",
+    "narration": "Overall, 74% gave at least one wrong answer to fit in with the group."
+   },
+   {
+    "direction": "[scale: peer pressure | personal judgment ; q=why conform?]",
+    "narration": "Many said they knew the right answer but didn’t want to seem out of step."
+   },
+   {
+    "direction": "[reveal: Experiment shows social tension | line=People often pick wrong answers to fit in]",
+    "narration": "This doesn’t show we lose judgment, but how powerful social pressure shapes our choices."
+   }
+  ]
+ },
+ "review": {},
+ "revisions": 0,
+ "agents": {
+  "researcher": "openai gpt-4.1-mini",
+  "writer": "openai gpt-4.1-mini",
+  "reviewer": "claude-code (opus)"
+ }
+}
