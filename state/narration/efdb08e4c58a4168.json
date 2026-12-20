@@ -1,0 +1,583 @@
+{
+ "model": "elevenlabs/eleven-v4",
+ "voice": "matilda",
+ "timing_source": "speech",
+ "words": [
+  {
+   "text": "Only",
+   "start": 0,
+   "end": 0.4
+  },
+  {
+   "text": "one",
+   "start": 0.48,
+   "end": 0.64
+  },
+  {
+   "text": "of",
+   "start": 0.72,
+   "end": 0.8
+  },
+  {
+   "text": "these",
+   "start": 0.88,
+   "end": 0.96
+  },
+  {
+   "text": "lines",
+   "start": 1.04,
+   "end": 1.36
+  },
+  {
+   "text": "matches.",
+   "start": 1.44,
+   "end": 2.32
+  },
+  {
+   "text": "So",
+   "start": 2.64,
+   "end": 2.8
+  },
+  {
+   "text": "why",
+   "start": 3.04,
+   "end": 3.2
+  },
+  {
+   "text": "did",
+   "start": 3.28,
+   "end": 3.36
+  },
+  {
+   "text": "most",
+   "start": 3.52,
+   "end": 3.76
+  },
+  {
+   "text": "participants",
+   "start": 4.12,
+   "end": 4.48
+  },
+  {
+   "text": "pick",
+   "start": 4.56,
+   "end": 4.72
+  },
+  {
+   "text": "a",
+   "start": 4.76,
+   "end": 4.8
+  },
+  {
+   "text": "wrong",
+   "start": 4.88,
+   "end": 5.2
+  },
+  {
+   "text": "one",
+   "start": 5.28,
+   "end": 5.44
+  },
+  {
+   "text": "at",
+   "start": 5.52,
+   "end": 5.68
+  },
+  {
+   "text": "least",
+   "start": 5.76,
+   "end": 6
+  },
+  {
+   "text": "once?",
+   "start": 6.08,
+   "end": 7.04
+  },
+  {
+   "text": "In",
+   "start": 7.52,
+   "end": 7.6
+  },
+  {
+   "text": "1951,",
+   "start": 7.68,
+   "end": 9.04
+  },
+  {
+   "text": "Solomon",
+   "start": 9.2,
+   "end": 9.52
+  },
+  {
+   "text": "Asch",
+   "start": 9.76,
+   "end": 10.04
+  },
+  {
+   "text": "ran",
+   "start": 10.16,
+   "end": 10.24
+  },
+  {
+   "text": "his",
+   "start": 10.32,
+   "end": 10.4
+  },
+  {
+   "text": "conformity",
+   "start": 10.56,
+   "end": 11.04
+  },
+  {
+   "text": "experiments",
+   "start": 11.2,
+   "end": 11.76
+  },
+  {
+   "text": "at",
+   "start": 11.84,
+   "end": 11.92
+  },
+  {
+   "text": "Swarthmore",
+   "start": 12,
+   "end": 12.76
+  },
+  {
+   "text": "College.",
+   "start": 13.04,
+   "end": 13.6
+  },
+  {
+   "text": "The",
+   "start": 13.68,
+   "end": 13.76
+  },
+  {
+   "text": "catch:",
+   "start": 14.16,
+   "end": 14.8
+  },
+  {
+   "text": "the",
+   "start": 14.96,
+   "end": 15.08
+  },
+  {
+   "text": "rest",
+   "start": 15.2,
+   "end": 15.28
+  },
+  {
+   "text": "of",
+   "start": 15.36,
+   "end": 15.4
+  },
+  {
+   "text": "the",
+   "start": 15.44,
+   "end": 15.6
+  },
+  {
+   "text": "group",
+   "start": 15.76,
+   "end": 15.92
+  },
+  {
+   "text": "were",
+   "start": 16.16,
+   "end": 16.48
+  },
+  {
+   "text": "actors.",
+   "start": 16.8,
+   "end": 17.44
+  },
+  {
+   "text": "And",
+   "start": 17.6,
+   "end": 17.68
+  },
+  {
+   "text": "sometimes,",
+   "start": 18.32,
+   "end": 18.48
+  },
+  {
+   "text": "the",
+   "start": 18.56,
+   "end": 18.76
+  },
+  {
+   "text": "majority",
+   "start": 18.96,
+   "end": 19.28
+  },
+  {
+   "text": "gave",
+   "start": 19.36,
+   "end": 19.56
+  },
+  {
+   "text": "the",
+   "start": 19.68,
+   "end": 19.84
+  },
+  {
+   "text": "wrong",
+   "start": 20,
+   "end": 20.08
+  },
+  {
+   "text": "answer.",
+   "start": 20.56,
+   "end": 21.28
+  },
+  {
+   "text": "The",
+   "start": 21.36,
+   "end": 21.6
+  },
+  {
+   "text": "result:",
+   "start": 21.84,
+   "end": 22.64
+  },
+  {
+   "text": "one-third",
+   "start": 22.88,
+   "end": 23.36
+  },
+  {
+   "text": "of",
+   "start": 23.6,
+   "end": 23.72
+  },
+  {
+   "text": "all",
+   "start": 23.84,
+   "end": 23.92
+  },
+  {
+   "text": "answers",
+   "start": 24.32,
+   "end": 24.4
+  },
+  {
+   "text": "were",
+   "start": 24.56,
+   "end": 24.8
+  },
+  {
+   "text": "wrong,",
+   "start": 25.04,
+   "end": 25.44
+  },
+  {
+   "text": "and",
+   "start": 25.52,
+   "end": 25.6
+  },
+  {
+   "text": "they",
+   "start": 25.76,
+   "end": 25.84
+  },
+  {
+   "text": "often",
+   "start": 26.16,
+   "end": 26.36
+  },
+  {
+   "text": "matched",
+   "start": 26.56,
+   "end": 26.64
+  },
+  {
+   "text": "the",
+   "start": 26.72,
+   "end": 26.84
+  },
+  {
+   "text": "group's",
+   "start": 26.96,
+   "end": 27.24
+  },
+  {
+   "text": "wrong",
+   "start": 27.36,
+   "end": 27.44
+  },
+  {
+   "text": "choice.",
+   "start": 27.92,
+   "end": 28.72
+  },
+  {
+   "text": "Overall,",
+   "start": 29.6,
+   "end": 29.76
+  },
+  {
+   "text": "74%",
+   "start": 29.84,
+   "end": 30.48
+  },
+  {
+   "text": "of",
+   "start": 30.88,
+   "end": 31.4
+  },
+  {
+   "text": "participants",
+   "start": 31.76,
+   "end": 31.84
+  },
+  {
+   "text": "gave",
+   "start": 31.92,
+   "end": 32.08
+  },
+  {
+   "text": "at",
+   "start": 32.16,
+   "end": 32.36
+  },
+  {
+   "text": "least",
+   "start": 32.56,
+   "end": 32.64
+  },
+  {
+   "text": "one",
+   "start": 32.8,
+   "end": 32.88
+  },
+  {
+   "text": "wrong",
+   "start": 33.2,
+   "end": 33.28
+  },
+  {
+   "text": "answer,",
+   "start": 33.68,
+   "end": 34
+  },
+  {
+   "text": "out",
+   "start": 34.08,
+   "end": 34.16
+  },
+  {
+   "text": "of",
+   "start": 34.24,
+   "end": 34.32
+  },
+  {
+   "text": "12",
+   "start": 34.48,
+   "end": 34.8
+  },
+  {
+   "text": "critical",
+   "start": 35.2,
+   "end": 35.28
+  },
+  {
+   "text": "trials.",
+   "start": 35.36,
+   "end": 36.64
+  },
+  {
+   "text": "Why",
+   "start": 36.88,
+   "end": 36.96
+  },
+  {
+   "text": "go",
+   "start": 37.04,
+   "end": 37.12
+  },
+  {
+   "text": "along?",
+   "start": 37.6,
+   "end": 38.56
+  },
+  {
+   "text": "Some",
+   "start": 38.68,
+   "end": 38.8
+  },
+  {
+   "text": "said",
+   "start": 38.92,
+   "end": 39.04
+  },
+  {
+   "text": "they",
+   "start": 39.12,
+   "end": 39.2
+  },
+  {
+   "text": "knew",
+   "start": 39.28,
+   "end": 39.44
+  },
+  {
+   "text": "the",
+   "start": 39.56,
+   "end": 39.68
+  },
+  {
+   "text": "right",
+   "start": 40,
+   "end": 40.32
+  },
+  {
+   "text": "answer,",
+   "start": 40.36,
+   "end": 40.72
+  },
+  {
+   "text": "but",
+   "start": 40.8,
+   "end": 40.96
+  },
+  {
+   "text": "fitting",
+   "start": 41.12,
+   "end": 41.44
+  },
+  {
+   "text": "in",
+   "start": 41.547,
+   "end": 41.653
+  },
+  {
+   "text": "mattered",
+   "start": 41.76,
+   "end": 42.24
+  },
+  {
+   "text": "more.",
+   "start": 42.52,
+   "end": 42.88
+  },
+  {
+   "text": "They",
+   "start": 42.96,
+   "end": 43.04
+  },
+  {
+   "text": "didn't",
+   "start": 43.12,
+   "end": 43.28
+  },
+  {
+   "text": "want",
+   "start": 43.36,
+   "end": 43.44
+  },
+  {
+   "text": "to",
+   "start": 43.52,
+   "end": 43.6
+  },
+  {
+   "text": "seem",
+   "start": 43.68,
+   "end": 43.92
+  },
+  {
+   "text": "out",
+   "start": 44,
+   "end": 44.08
+  },
+  {
+   "text": "of",
+   "start": 44.16,
+   "end": 44.56
+  },
+  {
+   "text": "step.",
+   "start": 44.92,
+   "end": 45.52
+  },
+  {
+   "text": "So",
+   "start": 45.68,
+   "end": 45.76
+  },
+  {
+   "text": "a",
+   "start": 45.84,
+   "end": 46.08
+  },
+  {
+   "text": "wrong",
+   "start": 46.16,
+   "end": 46.56
+  },
+  {
+   "text": "answer",
+   "start": 46.64,
+   "end": 46.88
+  },
+  {
+   "text": "was",
+   "start": 47.04,
+   "end": 47.2
+  },
+  {
+   "text": "not",
+   "start": 47.28,
+   "end": 47.52
+  },
+  {
+   "text": "always",
+   "start": 47.6,
+   "end": 47.68
+  },
+  {
+   "text": "a",
+   "start": 47.76,
+   "end": 48.16
+  },
+  {
+   "text": "failure",
+   "start": 48.24,
+   "end": 48.32
+  },
+  {
+   "text": "to",
+   "start": 48.4,
+   "end": 48.72
+  },
+  {
+   "text": "see.",
+   "start": 49.04,
+   "end": 50.24
+  },
+  {
+   "text": "Sometimes,",
+   "start": 50.28,
+   "end": 50.48
+  },
+  {
+   "text": "fitting",
+   "start": 50.64,
+   "end": 50.96
+  },
+  {
+   "text": "in",
+   "start": 51.04,
+   "end": 51.36
+  },
+  {
+   "text": "won.",
+   "start": 51.52,
+   "end": 51.6
+  }
+ ],
+ "characters": 656
+}

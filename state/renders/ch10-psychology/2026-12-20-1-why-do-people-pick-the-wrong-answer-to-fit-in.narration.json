@@ -1,0 +1,14 @@
+{
+ "source": "OpenRouter elevenlabs/eleven-v4, stock voice 'matilda'",
+ "provider": "openrouter",
+ "model": "elevenlabs/eleven-v4",
+ "voice": "matilda",
+ "timing_source": "speech",
+ "characters": 656,
+ "cache": "data/narration/efdb08e4c58a4168.raw.mp3",
+ "kind": "ai_voice",
+ "script": "/home/runner/work/youtube-shorts-network/youtube-shorts-network/channels/ch10-psychology/scripts/auto/2026-12-20-1-why-do-people-pick-the-wrong-answer-to-fit-in.md",
+ "duration_s": 53.0,
+ "engine": "OpenMotion native (HyperFrames 0.9.7 + GSAP 3.15.0)",
+ "inputs_sha": "b747687acfc68f2139f3c3a9ef6ab1d3352937bf94655338c0de76d8455b2dae"
+}
