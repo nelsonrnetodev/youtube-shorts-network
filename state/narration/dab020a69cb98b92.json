@@ -1,0 +1,613 @@
+{
+ "model": "elevenlabs/eleven-v4",
+ "voice": "george",
+ "timing_source": "speech",
+ "words": [
+  {
+   "text": "9",
+   "start": 0,
+   "end": 0
+  },
+  {
+   "text": "November",
+   "start": 0,
+   "end": 0.48
+  },
+  {
+   "text": "1989.",
+   "start": 0.56,
+   "end": 2.32
+  },
+  {
+   "text": "At",
+   "start": 3.12,
+   "end": 3.2
+  },
+  {
+   "text": "a",
+   "start": 3.28,
+   "end": 3.32
+  },
+  {
+   "text": "Politburo",
+   "start": 3.36,
+   "end": 4
+  },
+  {
+   "text": "press",
+   "start": 4.08,
+   "end": 4.32
+  },
+  {
+   "text": "conference,",
+   "start": 4.4,
+   "end": 5.12
+  },
+  {
+   "text": "one",
+   "start": 5.2,
+   "end": 5.36
+  },
+  {
+   "text": "announcement",
+   "start": 5.64,
+   "end": 5.92
+  },
+  {
+   "text": "comes",
+   "start": 6,
+   "end": 6.32
+  },
+  {
+   "text": "too",
+   "start": 6.4,
+   "end": 6.48
+  },
+  {
+   "text": "early,",
+   "start": 6.64,
+   "end": 7.28
+  },
+  {
+   "text": "and",
+   "start": 7.36,
+   "end": 7.44
+  },
+  {
+   "text": "the",
+   "start": 7.52,
+   "end": 7.56
+  },
+  {
+   "text": "Berlin",
+   "start": 7.6,
+   "end": 8
+  },
+  {
+   "text": "Wall",
+   "start": 8.08,
+   "end": 8.4
+  },
+  {
+   "text": "will",
+   "start": 8.48,
+   "end": 8.64
+  },
+  {
+   "text": "not",
+   "start": 8.72,
+   "end": 8.88
+  },
+  {
+   "text": "survive",
+   "start": 8.96,
+   "end": 9.36
+  },
+  {
+   "text": "the",
+   "start": 9.44,
+   "end": 9.52
+  },
+  {
+   "text": "night.",
+   "start": 9.6,
+   "end": 10.28
+  },
+  {
+   "text": "The",
+   "start": 10.64,
+   "end": 10.72
+  },
+  {
+   "text": "announcement",
+   "start": 11,
+   "end": 11.28
+  },
+  {
+   "text": "is",
+   "start": 11.36,
+   "end": 11.44
+  },
+  {
+   "text": "made",
+   "start": 11.52,
+   "end": 11.76
+  },
+  {
+   "text": "by",
+   "start": 11.84,
+   "end": 11.92
+  },
+  {
+   "text": "G\u00fcnter",
+   "start": 12,
+   "end": 12.32
+  },
+  {
+   "text": "Schabowski.",
+   "start": 12.36,
+   "end": 13.04
+  },
+  {
+   "text": "East",
+   "start": 13.6,
+   "end": 13.84
+  },
+  {
+   "text": "Germans,",
+   "start": 13.92,
+   "end": 14.48
+  },
+  {
+   "text": "it",
+   "start": 14.56,
+   "end": 14.64
+  },
+  {
+   "text": "says,",
+   "start": 14.72,
+   "end": 15.04
+  },
+  {
+   "text": "can",
+   "start": 15.28,
+   "end": 15.44
+  },
+  {
+   "text": "now",
+   "start": 15.52,
+   "end": 15.6
+  },
+  {
+   "text": "travel",
+   "start": 15.76,
+   "end": 16.08
+  },
+  {
+   "text": "without",
+   "start": 16.16,
+   "end": 16.48
+  },
+  {
+   "text": "restrictions.",
+   "start": 16.72,
+   "end": 17.64
+  },
+  {
+   "text": "But",
+   "start": 18,
+   "end": 18.08
+  },
+  {
+   "text": "the",
+   "start": 18.16,
+   "end": 18.2
+  },
+  {
+   "text": "announcement",
+   "start": 18.24,
+   "end": 18.8
+  },
+  {
+   "text": "is",
+   "start": 18.88,
+   "end": 18.96
+  },
+  {
+   "text": "premature.",
+   "start": 19.04,
+   "end": 20
+  },
+  {
+   "text": "And",
+   "start": 20.24,
+   "end": 20.32
+  },
+  {
+   "text": "the",
+   "start": 20.4,
+   "end": 20.48
+  },
+  {
+   "text": "news",
+   "start": 20.56,
+   "end": 20.8
+  },
+  {
+   "text": "is",
+   "start": 20.88,
+   "end": 21.04
+  },
+  {
+   "text": "already",
+   "start": 21.24,
+   "end": 21.44
+  },
+  {
+   "text": "being",
+   "start": 21.52,
+   "end": 21.76
+  },
+  {
+   "text": "broadcast,",
+   "start": 21.84,
+   "end": 22.8
+  },
+  {
+   "text": "in",
+   "start": 22.84,
+   "end": 22.88
+  },
+  {
+   "text": "the",
+   "start": 22.96,
+   "end": 23.04
+  },
+  {
+   "text": "East",
+   "start": 23.12,
+   "end": 23.44
+  },
+  {
+   "text": "and",
+   "start": 23.6,
+   "end": 23.92
+  },
+  {
+   "text": "in",
+   "start": 23.96,
+   "end": 24
+  },
+  {
+   "text": "the",
+   "start": 24.08,
+   "end": 24.16
+  },
+  {
+   "text": "West.",
+   "start": 24.24,
+   "end": 25.16
+  },
+  {
+   "text": "Soon,",
+   "start": 25.68,
+   "end": 25.84
+  },
+  {
+   "text": "people",
+   "start": 26.16,
+   "end": 26.32
+  },
+  {
+   "text": "gather",
+   "start": 26.48,
+   "end": 26.56
+  },
+  {
+   "text": "at",
+   "start": 26.64,
+   "end": 26.72
+  },
+  {
+   "text": "Berlin's",
+   "start": 27.04,
+   "end": 27.32
+  },
+  {
+   "text": "border",
+   "start": 27.44,
+   "end": 27.52
+  },
+  {
+   "text": "crossings,",
+   "start": 27.76,
+   "end": 28.4
+  },
+  {
+   "text": "citing",
+   "start": 28.56,
+   "end": 28.8
+  },
+  {
+   "text": "the",
+   "start": 28.88,
+   "end": 28.96
+  },
+  {
+   "text": "news",
+   "start": 29.2,
+   "end": 29.28
+  },
+  {
+   "text": "they",
+   "start": 29.36,
+   "end": 29.4
+  },
+  {
+   "text": "have",
+   "start": 29.44,
+   "end": 29.52
+  },
+  {
+   "text": "just",
+   "start": 29.76,
+   "end": 29.96
+  },
+  {
+   "text": "heard.",
+   "start": 30.16,
+   "end": 30.8
+  },
+  {
+   "text": "The",
+   "start": 30.88,
+   "end": 31.04
+  },
+  {
+   "text": "border",
+   "start": 31.2,
+   "end": 31.36
+  },
+  {
+   "text": "guards",
+   "start": 31.52,
+   "end": 31.6
+  },
+  {
+   "text": "are",
+   "start": 31.68,
+   "end": 31.76
+  },
+  {
+   "text": "puzzled.",
+   "start": 31.84,
+   "end": 32.8
+  },
+  {
+   "text": "Late",
+   "start": 32.96,
+   "end": 33.04
+  },
+  {
+   "text": "in",
+   "start": 33.12,
+   "end": 33.16
+  },
+  {
+   "text": "the",
+   "start": 33.2,
+   "end": 33.28
+  },
+  {
+   "text": "evening,",
+   "start": 33.52,
+   "end": 33.947
+  },
+  {
+   "text": "they",
+   "start": 34,
+   "end": 34.16
+  },
+  {
+   "text": "eventually",
+   "start": 34.32,
+   "end": 34.64
+  },
+  {
+   "text": "let",
+   "start": 34.72,
+   "end": 34.8
+  },
+  {
+   "text": "the",
+   "start": 34.88,
+   "end": 35
+  },
+  {
+   "text": "crowds",
+   "start": 35.12,
+   "end": 35.36
+  },
+  {
+   "text": "pass.",
+   "start": 36.32,
+   "end": 36.427
+  },
+  {
+   "text": "And",
+   "start": 36.48,
+   "end": 36.56
+  },
+  {
+   "text": "as",
+   "start": 36.64,
+   "end": 36.72
+  },
+  {
+   "text": "the",
+   "start": 36.8,
+   "end": 36.88
+  },
+  {
+   "text": "crowds",
+   "start": 37.04,
+   "end": 37.48
+  },
+  {
+   "text": "pass,",
+   "start": 37.68,
+   "end": 38.08
+  },
+  {
+   "text": "live",
+   "start": 38.32,
+   "end": 38.4
+  },
+  {
+   "text": "television",
+   "start": 38.48,
+   "end": 38.96
+  },
+  {
+   "text": "broadcasts",
+   "start": 39.6,
+   "end": 39.76
+  },
+  {
+   "text": "the",
+   "start": 39.84,
+   "end": 40.04
+  },
+  {
+   "text": "moment",
+   "start": 40.24,
+   "end": 40.32
+  },
+  {
+   "text": "worldwide.",
+   "start": 40.64,
+   "end": 41.68
+  },
+  {
+   "text": "The",
+   "start": 41.84,
+   "end": 41.96
+  },
+  {
+   "text": "evening",
+   "start": 42.08,
+   "end": 42.28
+  },
+  {
+   "text": "of",
+   "start": 42.32,
+   "end": 42.4
+  },
+  {
+   "text": "9",
+   "start": 42.8,
+   "end": 42.8
+  },
+  {
+   "text": "November",
+   "start": 42.8,
+   "end": 42.88
+  },
+  {
+   "text": "1989",
+   "start": 43.04,
+   "end": 44.56
+  },
+  {
+   "text": "is",
+   "start": 44.72,
+   "end": 44.8
+  },
+  {
+   "text": "now",
+   "start": 45.04,
+   "end": 45.2
+  },
+  {
+   "text": "known",
+   "start": 45.36,
+   "end": 45.44
+  },
+  {
+   "text": "as",
+   "start": 45.52,
+   "end": 45.6
+  },
+  {
+   "text": "the",
+   "start": 45.68,
+   "end": 45.76
+  },
+  {
+   "text": "night",
+   "start": 46,
+   "end": 46.04
+  },
+  {
+   "text": "the",
+   "start": 46.08,
+   "end": 46.16
+  },
+  {
+   "text": "Wall",
+   "start": 46.4,
+   "end": 46.48
+  },
+  {
+   "text": "came",
+   "start": 46.72,
+   "end": 47.16
+  },
+  {
+   "text": "down.",
+   "start": 47.6,
+   "end": 47.76
+  },
+  {
+   "text": "It",
+   "start": 47.84,
+   "end": 47.92
+  },
+  {
+   "text": "began",
+   "start": 48.12,
+   "end": 48.44
+  },
+  {
+   "text": "with",
+   "start": 48.56,
+   "end": 48.64
+  },
+  {
+   "text": "one",
+   "start": 48.72,
+   "end": 49.2
+  },
+  {
+   "text": "announcement,",
+   "start": 49.68,
+   "end": 49.76
+  },
+  {
+   "text": "made",
+   "start": 50.08,
+   "end": 50.2
+  },
+  {
+   "text": "too",
+   "start": 50.32,
+   "end": 50.4
+  },
+  {
+   "text": "early.",
+   "start": 50.72,
+   "end": 51.12
+  }
+ ],
+ "characters": 724
+}

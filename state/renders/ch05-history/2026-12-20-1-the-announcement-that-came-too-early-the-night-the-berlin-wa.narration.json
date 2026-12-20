@@ -1,0 +1,14 @@
+{
+ "source": "OpenRouter elevenlabs/eleven-v4, stock voice 'george'",
+ "provider": "openrouter",
+ "model": "elevenlabs/eleven-v4",
+ "voice": "george",
+ "timing_source": "speech",
+ "characters": 724,
+ "cache": "data/narration/dab020a69cb98b92.raw.mp3",
+ "kind": "ai_voice",
+ "script": "/home/runner/work/youtube-shorts-network/youtube-shorts-network/channels/ch05-history/scripts/auto/2026-12-20-1-the-announcement-that-came-too-early-the-night-the-berlin-wa.md",
+ "duration_s": 52.53,
+ "engine": "OpenMotion native (HyperFrames 0.9.7 + GSAP 3.15.0)",
+ "inputs_sha": "77b1babbdfafc2527728ff2393dc45c3acc48bf3a2fc9cd39ee8eafd8f547c5a"
+}
