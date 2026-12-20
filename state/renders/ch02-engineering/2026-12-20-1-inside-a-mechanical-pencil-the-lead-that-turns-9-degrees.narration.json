@@ -1,0 +1,14 @@
+{
+ "source": "OpenRouter elevenlabs/eleven-v4, stock voice 'chris'",
+ "provider": "openrouter",
+ "model": "elevenlabs/eleven-v4",
+ "voice": "chris",
+ "timing_source": "speech",
+ "characters": 734,
+ "cache": "data/narration/e3f6655850eb00e5.raw.mp3",
+ "kind": "ai_voice",
+ "script": "/home/runner/work/youtube-shorts-network/youtube-shorts-network/channels/ch02-engineering/scripts/auto/2026-12-20-1-inside-a-mechanical-pencil-the-lead-that-turns-9-degrees.md",
+ "duration_s": 50.03,
+ "engine": "OpenMotion native (HyperFrames 0.9.7 + GSAP 3.15.0)",
+ "inputs_sha": "720fb53dea85209f9fe490244646fcb70fe7f10c2b428f6b7d10cbb490aff907"
+}
