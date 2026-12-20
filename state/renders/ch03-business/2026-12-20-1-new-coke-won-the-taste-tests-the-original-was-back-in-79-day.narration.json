@@ -1,0 +1,14 @@
+{
+ "source": "OpenRouter elevenlabs/eleven-v4, stock voice 'daniel'",
+ "provider": "openrouter",
+ "model": "elevenlabs/eleven-v4",
+ "voice": "daniel",
+ "timing_source": "speech",
+ "characters": 754,
+ "cache": "data/narration/6474dd401a5b27e2.raw.mp3",
+ "kind": "ai_voice",
+ "script": "/home/runner/work/youtube-shorts-network/youtube-shorts-network/channels/ch03-business/scripts/auto/2026-12-20-1-new-coke-won-the-taste-tests-the-original-was-back-in-79-day.md",
+ "duration_s": 67.17,
+ "engine": "OpenMotion native (HyperFrames 0.9.7 + GSAP 3.15.0)",
+ "inputs_sha": "8bdf1dc5f87f8db8933390b6e70802b29ff63405aed04936f59fc0dd33ad921d"
+}
