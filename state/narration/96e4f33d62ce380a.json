@@ -1,0 +1,598 @@
+{
+ "model": "elevenlabs/eleven-v4",
+ "voice": "river",
+ "timing_source": "speech",
+ "words": [
+  {
+   "text": "A",
+   "start": 0,
+   "end": 0.08
+  },
+  {
+   "text": "solid-state",
+   "start": 0.16,
+   "end": 0.72
+  },
+  {
+   "text": "battery",
+   "start": 0.8,
+   "end": 1.2
+  },
+  {
+   "text": "could",
+   "start": 1.28,
+   "end": 1.36
+  },
+  {
+   "text": "solve",
+   "start": 1.44,
+   "end": 1.68
+  },
+  {
+   "text": "many",
+   "start": 1.84,
+   "end": 2
+  },
+  {
+   "text": "problems",
+   "start": 2.16,
+   "end": 2.56
+  },
+  {
+   "text": "of",
+   "start": 2.64,
+   "end": 2.72
+  },
+  {
+   "text": "today's",
+   "start": 2.84,
+   "end": 3.04
+  },
+  {
+   "text": "lithium-ion",
+   "start": 3.12,
+   "end": 3.84
+  },
+  {
+   "text": "cells,",
+   "start": 3.92,
+   "end": 4.48
+  },
+  {
+   "text": "including",
+   "start": 4.76,
+   "end": 5.04
+  },
+  {
+   "text": "flammability.",
+   "start": 5.12,
+   "end": 6.16
+  },
+  {
+   "text": "So",
+   "start": 6.48,
+   "end": 6.72
+  },
+  {
+   "text": "why",
+   "start": 6.96,
+   "end": 7.12
+  },
+  {
+   "text": "can't",
+   "start": 7.2,
+   "end": 7.32
+  },
+  {
+   "text": "you",
+   "start": 7.36,
+   "end": 7.44
+  },
+  {
+   "text": "buy",
+   "start": 7.52,
+   "end": 7.68
+  },
+  {
+   "text": "one?",
+   "start": 7.76,
+   "end": 8
+  },
+  {
+   "text": "The",
+   "start": 8.48,
+   "end": 8.56
+  },
+  {
+   "text": "trick",
+   "start": 8.64,
+   "end": 8.96
+  },
+  {
+   "text": "is",
+   "start": 9.12,
+   "end": 9.2
+  },
+  {
+   "text": "the",
+   "start": 9.24,
+   "end": 9.28
+  },
+  {
+   "text": "electrolyte.",
+   "start": 9.36,
+   "end": 10.28
+  },
+  {
+   "text": "Instead",
+   "start": 10.48,
+   "end": 10.8
+  },
+  {
+   "text": "of",
+   "start": 10.84,
+   "end": 10.88
+  },
+  {
+   "text": "a",
+   "start": 10.96,
+   "end": 11
+  },
+  {
+   "text": "liquid,",
+   "start": 11.04,
+   "end": 11.68
+  },
+  {
+   "text": "it",
+   "start": 11.72,
+   "end": 11.76
+  },
+  {
+   "text": "is",
+   "start": 11.84,
+   "end": 11.92
+  },
+  {
+   "text": "solid,",
+   "start": 12,
+   "end": 12.64
+  },
+  {
+   "text": "and",
+   "start": 12.68,
+   "end": 12.72
+  },
+  {
+   "text": "it",
+   "start": 12.8,
+   "end": 12.88
+  },
+  {
+   "text": "lets",
+   "start": 13.04,
+   "end": 13.2
+  },
+  {
+   "text": "only",
+   "start": 13.28,
+   "end": 13.52
+  },
+  {
+   "text": "lithium",
+   "start": 13.6,
+   "end": 13.92
+  },
+  {
+   "text": "ions",
+   "start": 14.08,
+   "end": 14.4
+  },
+  {
+   "text": "pass",
+   "start": 14.48,
+   "end": 14.72
+  },
+  {
+   "text": "through.",
+   "start": 14.88,
+   "end": 15.28
+  },
+  {
+   "text": "It",
+   "start": 15.52,
+   "end": 15.6
+  },
+  {
+   "text": "can",
+   "start": 15.68,
+   "end": 15.76
+  },
+  {
+   "text": "also",
+   "start": 15.92,
+   "end": 16.08
+  },
+  {
+   "text": "use",
+   "start": 16.16,
+   "end": 16.32
+  },
+  {
+   "text": "metallic",
+   "start": 16.52,
+   "end": 16.88
+  },
+  {
+   "text": "lithium",
+   "start": 16.92,
+   "end": 17.28
+  },
+  {
+   "text": "for",
+   "start": 17.36,
+   "end": 17.44
+  },
+  {
+   "text": "the",
+   "start": 17.48,
+   "end": 17.52
+  },
+  {
+   "text": "anode,",
+   "start": 17.6,
+   "end": 18.16
+  },
+  {
+   "text": "and",
+   "start": 18.24,
+   "end": 18.32
+  },
+  {
+   "text": "oxides",
+   "start": 18.4,
+   "end": 18.96
+  },
+  {
+   "text": "or",
+   "start": 19,
+   "end": 19.04
+  },
+  {
+   "text": "sulfides",
+   "start": 19.2,
+   "end": 19.68
+  },
+  {
+   "text": "for",
+   "start": 19.76,
+   "end": 19.84
+  },
+  {
+   "text": "the",
+   "start": 19.88,
+   "end": 19.92
+  },
+  {
+   "text": "cathode,",
+   "start": 20,
+   "end": 20.64
+  },
+  {
+   "text": "improving",
+   "start": 20.76,
+   "end": 21.2
+  },
+  {
+   "text": "energy",
+   "start": 21.28,
+   "end": 21.6
+  },
+  {
+   "text": "density.",
+   "start": 21.8,
+   "end": 22.08
+  },
+  {
+   "text": "The",
+   "start": 22.56,
+   "end": 22.64
+  },
+  {
+   "text": "hard",
+   "start": 22.72,
+   "end": 22.8
+  },
+  {
+   "text": "part:",
+   "start": 22.88,
+   "end": 23.6
+  },
+  {
+   "text": "keeping",
+   "start": 23.76,
+   "end": 23.92
+  },
+  {
+   "text": "the",
+   "start": 23.96,
+   "end": 24
+  },
+  {
+   "text": "interfaces",
+   "start": 24.08,
+   "end": 24.72
+  },
+  {
+   "text": "between",
+   "start": 24.8,
+   "end": 25.04
+  },
+  {
+   "text": "electrode",
+   "start": 25.24,
+   "end": 25.68
+  },
+  {
+   "text": "and",
+   "start": 25.72,
+   "end": 25.76
+  },
+  {
+   "text": "electrolyte",
+   "start": 25.84,
+   "end": 26.48
+  },
+  {
+   "text": "stable,",
+   "start": 26.56,
+   "end": 27.28
+  },
+  {
+   "text": "moving",
+   "start": 27.36,
+   "end": 27.6
+  },
+  {
+   "text": "ions",
+   "start": 27.68,
+   "end": 28
+  },
+  {
+   "text": "well",
+   "start": 28.16,
+   "end": 28.4
+  },
+  {
+   "text": "at",
+   "start": 28.44,
+   "end": 28.48
+  },
+  {
+   "text": "room",
+   "start": 28.56,
+   "end": 28.72
+  },
+  {
+   "text": "temperature,",
+   "start": 28.8,
+   "end": 29.52
+  },
+  {
+   "text": "and",
+   "start": 29.64,
+   "end": 29.76
+  },
+  {
+   "text": "keeping",
+   "start": 29.84,
+   "end": 30.08
+  },
+  {
+   "text": "the",
+   "start": 30.12,
+   "end": 30.16
+  },
+  {
+   "text": "parts",
+   "start": 30.24,
+   "end": 30.48
+  },
+  {
+   "text": "compatible",
+   "start": 30.8,
+   "end": 31.12
+  },
+  {
+   "text": "cycle",
+   "start": 31.28,
+   "end": 31.6
+  },
+  {
+   "text": "after",
+   "start": 31.68,
+   "end": 31.92
+  },
+  {
+   "text": "cycle.",
+   "start": 32.08,
+   "end": 32.68
+  },
+  {
+   "text": "Then",
+   "start": 32.96,
+   "end": 33.2
+  },
+  {
+   "text": "come",
+   "start": 33.28,
+   "end": 33.44
+  },
+  {
+   "text": "manufacturing",
+   "start": 33.52,
+   "end": 34.24
+  },
+  {
+   "text": "at",
+   "start": 34.28,
+   "end": 34.32
+  },
+  {
+   "text": "scale",
+   "start": 34.4,
+   "end": 34.8
+  },
+  {
+   "text": "and",
+   "start": 35.04,
+   "end": 35.12
+  },
+  {
+   "text": "cost.",
+   "start": 35.28,
+   "end": 35.76
+  },
+  {
+   "text": "As",
+   "start": 36.24,
+   "end": 36.32
+  },
+  {
+   "text": "of",
+   "start": 36.4,
+   "end": 36.48
+  },
+  {
+   "text": "2026,",
+   "start": 36.56,
+   "end": 37.68
+  },
+  {
+   "text": "solid-state",
+   "start": 37.84,
+   "end": 38.24
+  },
+  {
+   "text": "batteries",
+   "start": 38.32,
+   "end": 38.72
+  },
+  {
+   "text": "have",
+   "start": 38.8,
+   "end": 38.88
+  },
+  {
+   "text": "yet",
+   "start": 38.96,
+   "end": 39.2
+  },
+  {
+   "text": "to",
+   "start": 39.24,
+   "end": 39.28
+  },
+  {
+   "text": "reach",
+   "start": 39.36,
+   "end": 39.52
+  },
+  {
+   "text": "scale",
+   "start": 39.6,
+   "end": 40
+  },
+  {
+   "text": "or",
+   "start": 40.08,
+   "end": 40.24
+  },
+  {
+   "text": "commercialization.",
+   "start": 40.32,
+   "end": 41.4
+  },
+  {
+   "text": "Our",
+   "start": 41.6,
+   "end": 41.76
+  },
+  {
+   "text": "Readiness",
+   "start": 41.84,
+   "end": 42.16
+  },
+  {
+   "text": "Meter",
+   "start": 42.24,
+   "end": 42.48
+  },
+  {
+   "text": "stops",
+   "start": 42.64,
+   "end": 42.96
+  },
+  {
+   "text": "at",
+   "start": 43.04,
+   "end": 43.12
+  },
+  {
+   "text": "pilot,",
+   "start": 43.2,
+   "end": 44
+  },
+  {
+   "text": "short",
+   "start": 44.08,
+   "end": 44.24
+  },
+  {
+   "text": "of",
+   "start": 44.32,
+   "end": 44.36
+  },
+  {
+   "text": "scale.",
+   "start": 44.4,
+   "end": 44.8
+  },
+  {
+   "text": "Promising,",
+   "start": 45.2,
+   "end": 46
+  },
+  {
+   "text": "but",
+   "start": 46.12,
+   "end": 46.24
+  },
+  {
+   "text": "not",
+   "start": 46.4,
+   "end": 46.56
+  },
+  {
+   "text": "in",
+   "start": 46.64,
+   "end": 46.72
+  },
+  {
+   "text": "everyday",
+   "start": 46.88,
+   "end": 47.12
+  },
+  {
+   "text": "use",
+   "start": 47.2,
+   "end": 47.44
+  },
+  {
+   "text": "yet.",
+   "start": 47.56,
+   "end": 48
+  }
+ ],
+ "characters": 739
+}
