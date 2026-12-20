@@ -1,0 +1,14 @@
+{
+ "source": "OpenRouter elevenlabs/eleven-v4, stock voice 'eric'",
+ "provider": "openrouter",
+ "model": "elevenlabs/eleven-v4",
+ "voice": "eric",
+ "timing_source": "speech",
+ "characters": 741,
+ "cache": "data/narration/d4e45af7f28d3ea5.raw.mp3",
+ "kind": "ai_voice",
+ "script": "/home/runner/work/youtube-shorts-network/youtube-shorts-network/channels/ch07-maps/scripts/auto/2026-12-20-1-only-two-countries-are-landlocked-by-landlocked-neighbours.md",
+ "duration_s": 54.27,
+ "engine": "OpenMotion native (HyperFrames 0.9.7 + GSAP 3.15.0)",
+ "inputs_sha": "f8ca5707fd11af24ae6218a3ac233a0b83dc43aac058c36390db1748ea69b1a7"
+}
