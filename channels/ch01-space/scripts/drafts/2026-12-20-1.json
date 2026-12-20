@@ -1,0 +1,183 @@
+{
+ "channel": "ch01-space",
+ "date": "2026-12-20",
+ "topic": {
+  "working_title": "Voyager 1 Is Now One Light-Day Away: Say Hello and Wait Two Days",
+  "pillar": "Mission Minute",
+  "format": "F1",
+  "hook": "H4",
+  "angle": "Voyager 1 is now so far that light itself needs a full day to reach it, so a hello and its reply take two days.",
+  "why_it_works": "Turns a huge distance into a time you can feel: a whole day for one message.",
+  "facts": [
+   {
+    "id": "f1",
+    "claim": "The spacecraft is 16.094 billion miles from Earth.",
+    "source_url": "https://science.nasa.gov/mission/voyager/where-are-voyager-1-and-voyager-2-now/",
+    "quote": "16.094 billion miles (25.902 billion kilometers)"
+   },
+   {
+    "id": "f2",
+    "claim": "Voyager 1 is the first human-made object to reach one light-day from Earth.",
+    "source_url": "https://science.nasa.gov/mission/voyager/where-are-voyager-1-and-voyager-2-now/",
+    "quote": "Voyager 1 will be the first human-made object to reach this distance from Earth"
+   },
+   {
+    "id": "f3",
+    "claim": "A message to Voyager gets its response after two days.",
+    "source_url": "https://science.nasa.gov/mission/voyager/where-are-voyager-1-and-voyager-2-now/",
+    "quote": "you send your message and then you go home and you wait two days before you finally get a response"
+   },
+   {
+    "id": "f4",
+    "claim": "A radio signal takes an entire day to reach the spacecraft now.",
+    "source_url": "https://science.nasa.gov/mission/voyager/voyager-1/",
+    "quote": "a radio signal takes an entire day to reach the spacecraft now"
+   },
+   {
+    "id": "f5",
+    "claim": "Voyager is the first human-made object to venture into interstellar space.",
+    "source_url": "https://science.nasa.gov/mission/voyager/voyager-1/",
+    "quote": "Voyager 1 is the first human-made object to venture into interstellar space."
+   },
+   {
+    "id": "f6",
+    "claim": "Voyager 1 has been exploring our solar system since 1977.",
+    "source_url": "https://science.nasa.gov/mission/voyager/voyager-1/",
+    "quote": "Voyager 1 has been exploring our solar system since 1977."
+   },
+   {
+    "id": "f7",
+    "claim": "One light-day is the distance light travels in 24 hours.",
+    "source_url": "https://science.nasa.gov/mission/voyager/where-are-voyager-1-and-voyager-2-now/",
+    "quote": "the distance light travels in 24 hours, also known as one light-day"
+   }
+  ]
+ },
+ "draft": {
+  "title": "Voyager 1: Say Hello, Then Wait Two Days for the Reply",
+  "format": "F1",
+  "hook": "H4",
+  "pillar": "Mission Minute",
+  "unique_insight": "Voyager 1 is so far away that light needs a full day to reach it, so a reply takes two days.",
+  "description": "Voyager 1 has reached a distance that light needs 24 hours to cross. Here is what that means for sending it a message.",
+  "tags": [
+   "voyager 1",
+   "light-day",
+   "nasa",
+   "space",
+   "interstellar"
+  ],
+  "fact_ids": [
+   "f1",
+   "f2",
+   "f3",
+   "f4",
+   "f5",
+   "f6",
+   "f7"
+  ],
+  "scenes": [
+   {
+    "direction": "[travel: Earth | Voyager 1 | A full day ; what=light]",
+    "narration": "Say hello to Voyager 1, and you wait two days for the answer. Light itself needs a full day just to get there."
+   },
+   {
+    "direction": "[body: Voyager 1 | Since 1977 ; type=craft]",
+    "narration": "Voyager 1 has been exploring our solar system since 1977. It is the first human-made object to venture into interstellar space."
+   },
+   {
+    "direction": "[travel: Earth | Voyager 1 | 16.094 billion miles ; what=light]",
+    "narration": "Now it is 16.094 billion miles from Earth. That is the distance light travels in 24 hours, also known as 1 light-day. It is the first human-made object to reach that distance."
+   },
+   {
+    "direction": "[body: Earth | Wait two days ; type=earth]",
+    "narration": "A radio signal takes an entire day to reach the spacecraft now. Then you wait two days before you finally get a response."
+   },
+   {
+    "direction": "[reveal: Say hello to Voyager 1. Then wait two days. ; body=earth]",
+    "narration": "So say hello to Voyager 1. Then go home, and wait two days."
+   }
+  ]
+ },
+ "review": {
+  "verdict": "pass",
+  "scores": {
+   "accuracy": 9,
+   "originality": 8,
+   "hook": 8,
+   "clarity": 8,
+   "brand_fit": 8,
+   "policy": 10,
+   "visuals": 7
+  },
+  "issues": [
+   "Scene 4 showed a one-way light pulse labelled 'Two days', contradicting the narration that the signal takes one day to arrive",
+   "Scene 3 readout cropped the craft and repeated the 24 hours already shown in scene 1"
+  ],
+  "edits": [
+   "Scene 3 direction: light travel Earth to Voyager 1 labelled with the spoken distance (16.094 billion miles)",
+   "Scene 4 direction: Earth with the spoken label 'Wait two days', so the round trip is not drawn as a two-day one-way pulse"
+  ]
+ },
+ "revisions": 0,
+ "agents": {
+  "researcher": "claude-code (sonnet)",
+  "writer": "claude-code (sonnet)",
+  "reviewer": "claude-code (opus)"
+ },
+ "dev": {
+  "date": "2026-12-20",
+  "props": [],
+  "directions": "8ba2e811caeb6a1b",
+  "ok": true,
+  "problems": [],
+  "preview": "renders/previews/2026-12-20/ch01-space-2026-12-20-9/sheet.jpg",
+  "agent": "claude-code (opus)"
+ },
+ "previous_draft": {
+  "title": "Voyager 1: Say Hello, Then Wait Two Days for the Reply",
+  "format": "F1",
+  "hook": "H4",
+  "pillar": "Mission Minute",
+  "unique_insight": "Voyager 1 is so far away that light needs a full day to reach it, so a reply takes two days.",
+  "description": "Voyager 1 has reached a distance that light needs 24 hours to cross. Here is what that means for sending it a message.",
+  "tags": [
+   "voyager 1",
+   "light-day",
+   "nasa",
+   "space",
+   "interstellar"
+  ],
+  "fact_ids": [
+   "f1",
+   "f2",
+   "f3",
+   "f4",
+   "f5",
+   "f6",
+   "f7"
+  ],
+  "scenes": [
+   {
+    "direction": "[travel: Earth | Voyager 1 | A full day ; what=light]",
+    "narration": "Say hello to Voyager 1, and you wait two days for the answer. Light itself needs a full day just to get there."
+   },
+   {
+    "direction": "[body: Voyager 1 | Since 1977 ; type=craft]",
+    "narration": "Voyager 1 has been exploring our solar system since 1977. It is the first human-made object to venture into interstellar space."
+   },
+   {
+    "direction": "[travel: Earth | Voyager 1 | 16.094 billion miles ; what=light]",
+    "narration": "Now it is 16.094 billion miles from Earth. That is the distance light travels in 24 hours, also known as 1 light-day. It is the first human-made object to reach that distance."
+   },
+   {
+    "direction": "[readout: 2 | days to get a response ; body=earth]",
+    "narration": "A radio signal takes an entire day to reach the spacecraft now. Then you wait two days before you finally get a response."
+   },
+   {
+    "direction": "[reveal: Say hello to Voyager 1. Then wait two days. ; body=earth]",
+    "narration": "So say hello to Voyager 1. Then go home, and wait two days."
+   }
+  ]
+ }
+}

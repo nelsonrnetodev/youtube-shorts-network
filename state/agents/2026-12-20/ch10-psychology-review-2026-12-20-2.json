@@ -102,11 +102,50 @@
    }
   ]
  },
- "review": {},
+ "review": {
+  "verdict": "reject",
+  "scores": {
+   "accuracy": 6,
+   "originality": 6,
+   "hook": 5,
+   "clarity": 7,
+   "brand_fit": 5,
+   "policy": 8,
+   "visuals": 2
+  },
+  "issues": [
+   "NEEDS PROP summer-camp and group-challenge: the channel has no drawing of a camp, two groups of boys or camp games; the test shots print the raw ids 'summer-camp' / 'group-challenge' as labels (no item=) over a lone blob with the default treat, and the reveal stamps the verdict over a marshmallow-style treat that is not in this story",
+   "Narration is 83 words (target 116-155)",
+   "Facts contradicted or added: f1 says the boys were first housed together and formed friendships, then split randomly into two groups unaware of each other (the draft says they 'live separately' and bond 'within their own cabins'); 'builds friendships across groups' and 'boy scout groups' (description) are not in the facts",
+   "Format F1 needs the year and the researchers, and the channel guardrail needs the replication status / caveat stated; the verified facts give no year, no caveat and no replication status, so this cannot be fixed by rewording",
+   "Crowd shots show the same '2.' step label with an unchanged effect bar for bonding, hostility and reduced tension: they do not show the story"
+  ],
+  "required_changes": [
+   "Researcher: add sourced facts for the study year/researchers and its caveats or replication status",
+   "Developer: draw summer-camp (rustic camp, two cabins, campfire circle) and group-challenge (two teams in a tug-of-war that later cooperate), then use them with item= in every test/crowd/reveal shot",
+   "Writer: follow f1 order (together -> split into two unaware groups -> friction through prize games -> integration through cooperative tasks), reach 116+ words, drop 'cabins', 'friendships across groups' and 'boy scout'"
+  ],
+  "edits": []
+ },
  "revisions": 0,
  "agents": {
   "researcher": "openai gpt-4.1-mini",
   "writer": "openai gpt-4.1-mini",
   "reviewer": "claude-code (opus)"
+ },
+ "dev": {
+  "date": "2026-12-20",
+  "props": [],
+  "directions": "d1b97bb6bb15c92c",
+  "ok": true,
+  "problems": [],
+  "preview": "renders/previews/2026-12-20/ch10-psychology-2026-12-20-2/sheet.jpg",
+  "agent": "claude-code (opus)"
+ },
+ "result": {
+  "script": "",
+  "problems": [
+   "reviewer did not pass it: reject {'accuracy': 6, 'originality': 6, 'hook': 5, 'clarity': 7, 'brand_fit': 5, 'policy': 8, 'visuals': 2}"
+  ]
  }
 }

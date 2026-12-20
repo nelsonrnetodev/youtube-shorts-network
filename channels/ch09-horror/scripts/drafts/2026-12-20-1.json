@@ -1,0 +1,165 @@
+{
+ "channel": "ch09-horror",
+ "date": "2026-12-20",
+ "topic": {
+  "working_title": "Rule Three of the Night Watcher’s Post",
+  "pillar": "Rules Horror",
+  "format": "F3",
+  "hook": "H1",
+  "premise": "Ezra works the night shift at an isolated forest lookout tower, where the new rulebook lists strange and escalating rules for watching the woods. When a rule is crossed off in the book, the danger it forbids seems to appear just out of sight.",
+  "wrong_detail": "The rulebook's crossed-out rule changes daily and by morning the forest outside looks subtly different.",
+  "twist": "The crossed-out rule was never meant to be broken—instead, breaking it erases the path back to the normal world, trapping Ezra in the tower forever.",
+  "why_it_works": "The solitary tower setting naturally creates atmosphere and tension. The physical rulebook prop enables Ezra to recite rules flatly and show the crossed-out rule visually, building intrigue. The forest setting allows for eerie subtle environmental changes.",
+  "props": [
+   {
+    "id": "rulebook",
+    "new": true,
+    "what": "A worn leather-bound book listing nightwatch rules on aged, yellowed pages",
+    "look": "Slim, vertically oriented with a red ribbon bookmark and scuffed edges",
+    "moves": "Pages flip open to specific rules, with one line crossed out each day in shaky red ink"
+   },
+   {
+    "id": "lookout-tower-window",
+    "new": true,
+    "what": "Tall narrow window overlooking dense dark forest",
+    "look": "Foggy and slightly warped glass with wood framing showing wear",
+    "moves": "Outside shadows subtly shift and trees appear to lean closer over time"
+   }
+  ]
+ },
+ "draft": {
+  "title": "Rule Three of the Night Watcher’s Post",
+  "format": "F3",
+  "hook": "H1",
+  "pillar": "Rules Horror",
+  "unique_insight": "A rule book's rule against crossing out rules has been crossed out, and the new rule erases the night watcher himself.",
+  "description": "Ezra Vale keeps the night post in a forest lookout tower, and the post comes with a book of rules. Rule three: never cross out a rule. Tonight, someone has. All stories are original fiction.",
+  "tags": [
+   "horror",
+   "rules horror",
+   "night shift",
+   "lookout tower",
+   "Ezra Vale",
+   "original fiction"
+  ],
+  "fact_ids": [],
+  "scenes": [
+   {
+    "direction": "[scene: Lookout tower | the night post ; view=window ; figure=none]",
+    "narration": "My name is Ezra Vale. I keep the night post in a lookout tower, and the post comes with a book of rules."
+   },
+   {
+    "direction": "[closer: The rule book ; obj=rulebook ; note=every night]",
+    "narration": "The rule book sits on the desk by the window. I read it every night, before the lamp goes on."
+   },
+   {
+    "direction": "[note: Rules | Rule one: watch beyond the trees. | Rule two: report any flicker of light. | Rule three: never cross out a rule.]",
+    "narration": "Rule one: watch beyond the trees. Rule two: report any flicker of light. Rule three: never cross out a rule."
+   },
+   {
+    "direction": "[crossed: Rule three: never cross out a rule. | Not my handwriting ; head=Rules]",
+    "narration": "Tonight, someone has crossed out rule three. It is not my handwriting."
+   },
+   {
+    "direction": "[scene: The forest | the path is gone ; view=forest ; figure=far ; at=gone]",
+    "narration": "Outside, the trees lean closer than they did last night. And the path I walk in on every evening is gone."
+   },
+   {
+    "direction": "[note: Rule four | If the path is gone, | you were never here.]",
+    "narration": "Below it, someone has added a new line. Rule four: if the path is gone, you were never here."
+   },
+   {
+    "direction": "[reveal: Signed by someone else ; view=window ; match=someone else ; series=Ezra Vale · Rule Three]",
+    "narration": "The duty log on the desk holds every shift I have ever worked. Tonight, every one is signed by someone else."
+   }
+  ]
+ },
+ "review": {
+  "verdict": "pass",
+  "scores": {
+   "accuracy": 10,
+   "originality": 8,
+   "hook": 8,
+   "clarity": 8,
+   "brand_fit": 9,
+   "policy": 10,
+   "visuals": 7
+  },
+  "issues": [
+   "story logic contradicted itself: rule three was found crossed out by someone else, yet the narrator 'ignored the warning' and 'crossed it out' himself; 'each morning the rule changes' came from nowhere",
+   "every scene label was the placeholder 'Place | lookout-tower-window'; at=hook/escalation/discovery are not cue words; light=moon is not an option",
+   "the rules on the note were never read aloud, and scene 4 used an invalid 'crossed=' key on a note instead of a crossed shot",
+   "the rulebook never appeared (obj= on note shots is ignored); the closer found a window captioned 'Worn path outside tower'",
+   "reveal line 'Rule three crossed out. No return.' was not spoken; F3 had no rule four"
+  ],
+  "edits": [
+   "rewrote the story in the writer's own elements (lookout tower, rule book, rule three, shaky red ink, trees leaning closer, the vanished path) as a coherent F3: setup, rules 1-3 read flatly, rule three crossed out in another hand (the strike is drawn in black ink, so the line no longer says red ink), rule four (impossible), twist that recontextualizes the opening name",
+   "shot 2 is now [closer: The rule book ; obj=rulebook] so the drawn prop is shown",
+   "real spoken scene labels, cue word at=gone for the figure, crossed shot for the struck rule, reveal closing line spoken",
+   "description states 'All stories are original fiction.'"
+  ]
+ },
+ "revisions": 0,
+ "agents": {
+  "researcher": "openai gpt-4.1-mini",
+  "writer": "openai gpt-4.1-mini",
+  "reviewer": "claude-code (opus)"
+ },
+ "dev": {
+  "date": "2026-12-20",
+  "props": [
+   "rulebook"
+  ],
+  "directions": "46fd27dd6fccbd6c",
+  "ok": true,
+  "problems": [],
+  "preview": "renders/previews/2026-12-20/ch09-horror-2026-12-20-1/sheet.jpg",
+  "agent": "claude-code (opus)"
+ },
+ "previous_draft": {
+  "title": "Rule Three of the Night Watcher’s Post",
+  "format": "F3",
+  "hook": "H1",
+  "pillar": "Rules Horror",
+  "unique_insight": "Crossing rule three erases the path back to normal life forever.",
+  "description": "Ezra Vale works the night shift in a lookout tower where the rules are strict—and breaking them changes the forest outside. Tonight, the crossed-out rule has vanished, and so has the way out.",
+  "tags": [
+   "horror",
+   "rules",
+   "nightwatch",
+   "forest",
+   "original fiction"
+  ],
+  "fact_ids": [],
+  "scenes": [
+   {
+    "direction": "[scene: Place | lookout-tower-window ; view=window ; figure=none ; at=hook ; light=moon]",
+    "narration": "Rule three of the night watcher’s post is simple: never cross out a rule in the book."
+   },
+   {
+    "direction": "[note: Rules Book | Rule one: Watch beyond the trees | Rule two: Report any flicker | Rule three: Do not cross out ; obj=rulebook]",
+    "narration": "Every night, I read them from this worn book. Today, rule three is crossed out in shaky red ink."
+   },
+   {
+    "direction": "[scene: Place | lookout-tower-window ; view=forest ; figure=none ; at=escalation ; light=moon]",
+    "narration": "Outside that window, the forest looks… different. Trees lean closer. Shadows creep where none were before."
+   },
+   {
+    "direction": "[note: Crossed Line | Do not cross out this rule | Danger beyond sight ; crossed=the line that is struck out ; obj=rulebook]",
+    "narration": "The crossed-out rule wasn’t meant to be broken. It’s a warning I ignored."
+   },
+   {
+    "direction": "[scene: Place | lookout-tower-window ; view=forest ; figure=far ; at=discovery ; light=moon]",
+    "narration": "Each morning, the rule changes—and so does the forest. But today, the path I came in on has vanished."
+   },
+   {
+    "direction": "[closer: Worn path outside tower ; obj=lookout-tower-window ; note=No way back]",
+    "narration": "I’m Ezra Vale, and by crossing out rule three—I erased my way back to the world I knew."
+   },
+   {
+    "direction": "[reveal: Rule three crossed out. No return. ; view=lookout-tower-window ; match=Danger beyond sight ; series=Ezra Vale · Rule Three of the Night Watcher’s Post]",
+    "narration": "That rule was never for safety. It was the last line between this tower—and forever."
+   }
+  ]
+ }
+}

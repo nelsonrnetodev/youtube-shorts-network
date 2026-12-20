@@ -1,0 +1,191 @@
+{
+ "channel": "ch08-words",
+ "date": "2026-12-20",
+ "topic": {
+  "working_title": "Candidate Means 'Bright White Toga'",
+  "pillar": "Everyday Words",
+  "format": "F1",
+  "hook": "H2",
+  "angle": "Candidate comes from the chalked, dazzling-white toga that Roman office seekers wore.",
+  "why_it_works": "An everyday election word hides a laundry detail: the original candidates were named for their shining white clothes.",
+  "props": [
+   {
+    "id": "toga",
+    "new": true,
+    "what": "A Roman toga draped on a simple figure, white wool with a curved edge",
+    "look": "flat minimal white cloth shape with soft fold lines on the channel palette",
+    "moves": "gleams brighter as chalk dust is rubbed on, then sits still"
+   }
+  ],
+  "facts": [
+   {
+    "id": "f1",
+    "claim": "In ancient Rome, men seeking political office would usually wear the toga candida, a toga chalked and bleached to be bright white.",
+    "source_url": "https://en.wikipedia.org/wiki/Candidate",
+    "quote": "a toga chalked and bleached to be bright white at speeches"
+   },
+   {
+    "id": "f2",
+    "claim": "The toga candida is the etymological source of the word candidate.",
+    "source_url": "https://en.wikipedia.org/wiki/Toga",
+    "quote": "Toga candida is the etymological source of the word candidate"
+   },
+   {
+    "id": "f3",
+    "claim": "The toga was usually woven from white wool and worn over a tunic.",
+    "source_url": "https://en.wikipedia.org/wiki/Toga",
+    "quote": "It was usually woven from white wool"
+   },
+   {
+    "id": "f4",
+    "claim": "Senators had their togas expensively laundered to an exceptional, snowy white, while lower ranking citizens wore a duller shade.",
+    "source_url": "https://en.wikipedia.org/wiki/Toga",
+    "quote": "Senatorial versions were expensively laundered to an exceptional, snowy white; those of lower ranking citizens were a duller shade, more cheaply laundered."
+   },
+   {
+    "id": "f5",
+    "claim": "Roman candidates campaigned largely on personal virtue, family reputation, or gifts distributed to voters.",
+    "source_url": "https://en.wikipedia.org/wiki/Roman_elections",
+    "quote": "Candidates campaigned largely on their own personal virtue, personal or family reputation, or gifts distributed to voters."
+   }
+  ]
+ },
+ "draft": {
+  "title": "Candidate Comes From a Bright White Toga",
+  "format": "F1",
+  "hook": "H2",
+  "pillar": "Everyday Words",
+  "unique_insight": "The word candidate was named for the chalked white toga that Roman office seekers wore, not for any vote.",
+  "description": "The word candidate began as a piece of laundry: the bright white toga worn by men seeking office in ancient Rome. Follow it from the toga candida to the word we use today.",
+  "tags": [
+   "etymology",
+   "word origins",
+   "candidate",
+   "ancient Rome",
+   "toga",
+   "english words"
+  ],
+  "fact_ids": [
+   "f1",
+   "f2",
+   "f3",
+   "f4",
+   "f5"
+  ],
+  "scenes": [
+   {
+    "direction": "[word: candidate | Named for bright white clothes ; mark=candida ; gloss=bright white]",
+    "narration": "Every candidate is named after a piece of clothing. A bright white one."
+   },
+   {
+    "direction": "[scene: Men seeking office ; draw=toga]",
+    "narration": "In ancient Rome, men seeking political office would usually wear a toga candida. A toga chalked and bleached to be bright white."
+   },
+   {
+    "direction": "[word: snowy white | Senators' togas ; mark=snowy ; gloss=expensively laundered]",
+    "narration": "Togas were usually woven from white wool and worn over a tunic. Senators had theirs expensively laundered to a snowy white. Lower ranking citizens wore a duller shade."
+   },
+   {
+    "direction": "[morph: toga candida | candidate ; lang=Latin,English]",
+    "narration": "The toga candida is the etymological source of the word candidate. The cloth faded. The name stayed."
+   },
+   {
+    "direction": "[scene: Virtue, reputation, gifts ; draw=coin-purse]",
+    "narration": "Those Roman candidates campaigned largely on personal virtue, family reputation, or gifts distributed to voters. Their clothes did the shining."
+   },
+   {
+    "direction": "[reveal: bright white ; word=candidate ; mark=candida]",
+    "narration": "So when you hear candidate, hear bright white. The word began as a toga."
+   }
+  ]
+ },
+ "review": {
+  "verdict": "pass",
+  "scores": {
+   "accuracy": 9,
+   "originality": 8,
+   "hook": 8,
+   "clarity": 9,
+   "brand_fit": 9,
+   "policy": 10,
+   "visuals": 8
+  },
+  "issues": [
+   "mark=cand split the word at a morpheme the facts do not give; the facts support candida (toga candida) as the source",
+   "three scene shots drew the same toga figure (frames 2, 3 and 5 identical)",
+   "closing line 'Every candidate began as a toga' overstated: it is the word that began as a toga"
+  ],
+  "edits": [
+   "word and reveal shots mark 'candida' (from toga candida) instead of 'cand'",
+   "shot 3 is now a word shot 'snowy white' with gloss 'expensively laundered' (both spoken)",
+   "shot 5 draws coin-purse for 'gifts distributed to voters' instead of a third toga",
+   "last line: 'The word began as a toga.'"
+  ]
+ },
+ "revisions": 0,
+ "agents": {
+  "researcher": "claude-code (sonnet)",
+  "writer": "claude-code (sonnet)",
+  "reviewer": "claude-code (opus)"
+ },
+ "dev": {
+  "date": "2026-12-20",
+  "props": [
+   "toga"
+  ],
+  "directions": "b3dfe2d021bd5dac",
+  "ok": true,
+  "problems": [],
+  "preview": "renders/previews/2026-12-20/ch08-words-2026-12-20-9/sheet.jpg",
+  "agent": "claude-code (opus)"
+ },
+ "previous_draft": {
+  "title": "Candidate Comes From a Bright White Toga",
+  "format": "F1",
+  "hook": "H2",
+  "pillar": "Everyday Words",
+  "unique_insight": "The word candidate was named for the chalked white toga that Roman office seekers wore, not for any vote.",
+  "description": "The word candidate began as a piece of laundry: the bright white toga worn by men seeking office in ancient Rome. Follow it from the toga candida to the word we use today.",
+  "tags": [
+   "etymology",
+   "word origins",
+   "candidate",
+   "ancient Rome",
+   "toga",
+   "english words"
+  ],
+  "fact_ids": [
+   "f1",
+   "f2",
+   "f3",
+   "f4",
+   "f5"
+  ],
+  "scenes": [
+   {
+    "direction": "[word: candidate | Named for bright white clothes ; mark=cand ; gloss=bright white]",
+    "narration": "Every candidate is named after a piece of clothing. A bright white one."
+   },
+   {
+    "direction": "[scene: Men seeking office ; draw=toga]",
+    "narration": "In ancient Rome, men seeking political office would usually wear a toga candida. A toga chalked and bleached to be bright white."
+   },
+   {
+    "direction": "[scene: Woven from white wool ; draw=toga]",
+    "narration": "Togas were usually woven from white wool and worn over a tunic. Senators had theirs expensively laundered to a snowy white. Lower ranking citizens wore a duller shade."
+   },
+   {
+    "direction": "[morph: toga candida | candidate ; lang=Latin,English]",
+    "narration": "The toga candida is the etymological source of the word candidate. The cloth faded. The name stayed."
+   },
+   {
+    "direction": "[scene: Virtue, reputation, gifts ; draw=toga]",
+    "narration": "Those Roman candidates campaigned largely on personal virtue, family reputation, or gifts distributed to voters. Their clothes did the shining."
+   },
+   {
+    "direction": "[reveal: bright white ; word=candidate ; mark=cand]",
+    "narration": "So when you hear candidate, hear bright white. Every candidate began as a toga."
+   }
+  ]
+ }
+}

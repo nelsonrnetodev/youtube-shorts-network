@@ -66,6 +66,100 @@
   ]
  },
  "draft": {
+  "title": "Inside a Mechanical Pencil: The Lead That Turns 9 Degrees",
+  "format": "F1",
+  "hook": "H1",
+  "pillar": "Everyday Objects",
+  "unique_insight": "Small jaws in the tip hold a mechanical pencil's lead, and an advanced ratchet type turns the lead 9 degrees every stroke so it wears evenly.",
+  "description": "Inside a mechanical pencil in three layers: the shell, the small jaws of the clutch that open when you press the cap, and an advanced ratchet type that turns the lead 9 degrees counter-clockwise with every stroke to spread the wear evenly. Source: Wikipedia, Mechanical pencil.",
+  "tags": [
+   "mechanical pencil",
+   "clutch pencil",
+   "ratchet",
+   "everyday objects",
+   "engineering",
+   "how it works"
+  ],
+  "fact_ids": [
+   "f1",
+   "f2",
+   "f3",
+   "f4"
+  ],
+  "scenes": [
+   {
+    "direction": "[reveal: What's inside the click? ; part=button ; obj=mechanical-pencil]",
+    "narration": "You click a mechanical pencil without thinking. But some of them turn the lead every time you write. What's inside the click?"
+   },
+   {
+    "direction": "[view: Shell | Layer one ; state=idle ; obj=mechanical-pencil]",
+    "narration": "Layer one: the shell. The lead waits inside the barrel."
+   },
+   {
+    "direction": "[view: Clutch mechanism | small jaws ; state=engaged ; obj=mechanical-pencil]",
+    "narration": "Layer two: the clutch. Small jaws inside the tip hold the lead in place."
+   },
+   {
+    "direction": "[steps: Press the cap | the lead drops | open jaws ; obj=mechanical-pencil]",
+    "narration": "Press the cap on top, and the lead drops through from the barrel, past the open jaws."
+   },
+   {
+    "direction": "[view: Lead | a little friction ; state=idle ; obj=mechanical-pencil]",
+    "narration": "In ratchet pencils, a ratchet advances the lead instead. It only stops the lead going back in. A little friction keeps it from falling out."
+   },
+   {
+    "direction": "[explode: Layer three: the lead ; obj=mechanical-pencil]",
+    "narration": "Layer three, the clever trick: an advanced ratchet type turns the lead 9 degrees counter-clockwise every time it is pressed onto the paper. That spreads the wear evenly."
+   },
+   {
+    "direction": "[reveal: 9 degrees, every stroke ; part=lead ; obj=mechanical-pencil]",
+    "narration": "9 degrees, every stroke. That is how the point wears evenly, line after line."
+   }
+  ]
+ },
+ "review": {
+  "verdict": "pass",
+  "scores": {
+   "accuracy": 9,
+   "originality": 8,
+   "hook": 8,
+   "clarity": 8,
+   "brand_fit": 9,
+   "policy": 10,
+   "visuals": 7
+  },
+  "issues": [
+   "hook 'twenty times a day' is an unsourced number",
+   "'three tiny prongs' (source: two or three small jaws), 'gripping with precision', 'writes smoothly and reliably every time' and 'clutch closes again' are not in the verified quotes",
+   "the best verified fact (f4: the lead turned 9 degrees per stroke) was unused, so layer three had no real clever trick",
+   "state=snap painted shell and clutch red as failures; obj=mechanical-pencil-lead on a later shot is ignored by the kit",
+   "callouts/labels 'full view', 'outer casing', 'transparent barrel' and the long reveal line were not spoken"
+  ],
+  "edits": [
+   "rebuilt on the verified quotes: shell and barrel (f2), small jaws in the tip (f1), press the cap and the lead drops through the open jaws (f2), ratchet advance held by friction (f3), layer three = the 9-degree counter-clockwise turn per stroke that spreads wear (f4)",
+   "new hook teasing the turning lead, paid off in layer three; title 'Inside a Mechanical Pencil: The Lead That Turns 9 Degrees'",
+   "every shot uses the pencil's own parts (Button, Shell, Clutch mechanism, Lead) with spoken labels; snap states removed; steps ordered to light Button, Lead, Clutch",
+   "description, tags and fact_ids updated"
+  ]
+ },
+ "revisions": 0,
+ "agents": {
+  "researcher": "openai gpt-4.1-mini",
+  "writer": "openai gpt-4.1-mini",
+  "reviewer": "claude-code (opus)"
+ },
+ "dev": {
+  "date": "2026-12-20",
+  "props": [
+   "mechanical-pencil"
+  ],
+  "directions": "ef3f6fb26d7b1ef5",
+  "ok": true,
+  "problems": [],
+  "preview": "renders/previews/2026-12-20/ch02-engineering-2026-12-20-2/sheet.jpg",
+  "agent": "claude-code (opus)"
+ },
+ "previous_draft": {
   "title": "The Hidden Clutch Inside Your Mechanical Pencil",
   "format": "F1",
   "hook": "H1",
@@ -113,12 +207,5 @@
     "narration": "That hidden clutch inside your pencil is what lets it write smoothly and reliably, every time."
    }
   ]
- },
- "review": {},
- "revisions": 0,
- "agents": {
-  "researcher": "openai gpt-4.1-mini",
-  "writer": "openai gpt-4.1-mini",
-  "reviewer": "claude-code (opus)"
  }
 }

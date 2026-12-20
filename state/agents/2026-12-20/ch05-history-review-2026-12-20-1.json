@@ -113,11 +113,49 @@
    }
   ]
  },
- "review": {},
+ "review": {
+  "verdict": "reject",
+  "scores": {
+   "accuracy": 2,
+   "originality": 6,
+   "hook": 5,
+   "clarity": 4,
+   "brand_fit": 5,
+   "policy": 3,
+   "visuals": 5
+  },
+  "issues": [
+   "The whole angle (a misplaced/lost memo that nearly delayed the landing) is not in any verified fact: it is an invented event, presented as history; title, description, unique_insight and scenes 2, 7 and 8 depend on it",
+   "'landed on the Moon on time' and 'changing history forever' are unsupported",
+   "'only seconds to spare' attached to 216 pounds mixes f1 (30 seconds of fuel) and f4 without saying so",
+   "Scene 7 narration is ungrammatical ('or reach astronauts earlier'); several on-screen labels are not spoken (e.g. 'NASA note with wax seal', 'astronauts' risk highlighted')"
+  ],
+  "required_changes": [
+   "Drop the lost-memo angle entirely; it cannot be fixed by rewording",
+   "A new angle the facts do support: F2 Close Call on Eagle's descent - computer alarms from doing too many things at once (f2), Armstrong manually piloting past boulders in the Sea of Tranquility (f3), a premature low fuel warning (f5), landing at 4:17 p.m. EDT with only 30 seconds of fuel / 216 pounds of usable fuel (f1, f4)",
+   "Use the document prop only if a real document is in the facts; otherwise orbiter, trajectory and burn plates"
+  ],
+  "edits": []
+ },
  "revisions": 0,
  "agents": {
   "researcher": "openai gpt-4.1-mini",
   "writer": "openai gpt-4.1-mini",
   "reviewer": "claude-code (opus)"
+ },
+ "dev": {
+  "date": "2026-12-20",
+  "props": [],
+  "directions": "2528befb3b64033d",
+  "ok": true,
+  "problems": [],
+  "preview": "renders/previews/2026-12-20/ch05-history-2026-12-20-1/sheet.jpg",
+  "agent": "claude-code (opus)"
+ },
+ "result": {
+  "script": "",
+  "problems": [
+   "reviewer did not pass it: reject {'accuracy': 2, 'originality': 6, 'hook': 5, 'clarity': 4, 'brand_fit': 5, 'policy': 3, 'visuals': 5}"
+  ]
  }
 }

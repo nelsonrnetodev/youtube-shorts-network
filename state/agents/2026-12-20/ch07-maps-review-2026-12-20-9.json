@@ -1,0 +1,142 @@
+{
+ "channel": "ch07-maps",
+ "date": "2026-12-20",
+ "topic": {
+  "working_title": "The Only Place in America Where Four States Meet",
+  "pillar": "Weird Borders",
+  "format": "F2",
+  "hook": "H1",
+  "angle": "One bronze disk in the desert touches four US states at once, and the survey that placed it was off.",
+  "why_it_works": "A single odd point on the map that viewers can picture standing on, with a surprising survey twist and a number.",
+  "facts": [
+   {
+    "id": "f1",
+    "claim": "It is the only location in the United States where four states meet.",
+    "source_url": "https://en.wikipedia.org/wiki/Four_Corners",
+    "quote": "It is the only location in the United States where four states meet."
+   },
+   {
+    "id": "f2",
+    "claim": "The monument is a political boundary that is a tourist destination in its own right.",
+    "source_url": "https://en.wikipedia.org/wiki/Four_Corners_Monument",
+    "quote": "It is an example of a political boundary that is a tourist destination in its own right."
+   },
+   {
+    "id": "f3",
+    "claim": "The monument is a granite disk embedded with a smaller bronze disk.",
+    "source_url": "https://en.wikipedia.org/wiki/Four_Corners_Monument",
+    "quote": "The monument consists of a granite disk embedded with a smaller bronze disk around the point"
+   },
+   {
+    "id": "f4",
+    "claim": "An admission fee is required to view and photograph the monument.",
+    "source_url": "https://en.wikipedia.org/wiki/Four_Corners_Monument",
+    "quote": "An admission fee is required to view and photograph the monument."
+   },
+   {
+    "id": "f5",
+    "claim": "The first survey marker was placed 1,821 feet east of the intended location.",
+    "source_url": "https://en.wikipedia.org/wiki/Four_Corners",
+    "quote": "was unintentionally placed by its initial surveyor 1,821 feet (555 m) east of the intended location."
+   },
+   {
+    "id": "f6",
+    "claim": "The monument is about 40 miles southwest of Cortez, Colorado.",
+    "source_url": "https://en.wikipedia.org/wiki/Four_Corners_Monument",
+    "quote": "approximately 40 miles (64 km) southwest of Cortez, Colorado."
+   }
+  ]
+ },
+ "draft": {
+  "title": "The Only Place in America Where Four States Meet",
+  "format": "F2",
+  "hook": "H1",
+  "pillar": "Weird Borders",
+  "unique_insight": "A single marked point in the desert where four US states meet is both a boundary and a tourist stop.",
+  "description": "One point in the American Southwest touches four states at once. We look at where it is, what marks it and how its first survey marker was misplaced.",
+  "tags": [
+   "maps",
+   "geography",
+   "borders",
+   "Four Corners",
+   "weird borders"
+  ],
+  "fact_ids": [
+   "f1",
+   "f2",
+   "f3",
+   "f4",
+   "f5"
+  ],
+  "scenes": [
+   {
+    "direction": "[locate: Four Corners | One point ; lon=-109.045 ; lat=36.999 ; focus=United States]",
+    "narration": "Zoom in on the desert. Here, four states meet at a single point. Not three. Not five. Four."
+   },
+   {
+    "direction": "[highlight: Only one | Four states ; focus=United States]",
+    "narration": "It is the only location in the United States where four states meet."
+   },
+   {
+    "direction": "[locate: Admission fee | Ticket ; lon=-109.045 ; lat=36.999 ; focus=United States]",
+    "narration": "The monument is a granite disk embedded with a smaller bronze disk. An admission fee is required to view and photograph it."
+   },
+   {
+    "direction": "[highlight: A border you can visit | Tourist stop ; focus=United States]",
+    "narration": "It is a political boundary that is a tourist destination in its own right."
+   },
+   {
+    "direction": "[locate: Survey error | 1,821 feet ; lon=-109.045 ; lat=36.999 ; focus=United States]",
+    "narration": "Here is the twist. The first survey marker was unintentionally placed 1,821 feet east of the intended location."
+   },
+   {
+    "direction": "[reveal: One point. Four states. ; focus=United States ; home=United States]",
+    "narration": "One point. Four states. Which odd corner of your country would you put on this map?"
+   }
+  ]
+ },
+ "review": {
+  "verdict": "reject",
+  "scores": {
+   "accuracy": 8,
+   "originality": 7,
+   "hook": 7,
+   "clarity": 7,
+   "brand_fit": 7,
+   "policy": 10,
+   "visuals": 2
+  },
+  "issues": [
+   "NEEDS PROP us-state-borders: the channel's map data (world-atlas countries-50m/110m) has country borders only, so the film cannot show the four states or the point where they meet; every locate shot zooms into a blank beige United States with only a pin (scene 3 shows nothing at all)",
+   "highlight with focus=United States of America fits the whole world map (Alaska/islands) and highlights nothing readable; its 'F'/'T' tags are cut",
+   "On-screen labels 'Admission fee | Ticket', 'Survey error' are not shown on any map feature; no shot shows the granite and bronze disk",
+   "'Zoom in on the desert' is not in the verified facts; f6 (about 40 miles southwest of Cortez, Colorado) is unused"
+  ],
+  "required_changes": [
+   "Developer: add US state boundaries (admin-1, at least Arizona, Colorado, New Mexico and Utah) to the ch07 map data so a locate/highlight shot can plot the four states meeting at the point, then rebuild",
+   "Writer/reviewer after that: replace the highlight focus=United States of America shots with state-level shots, use a route from Cortez, Colorado (f6), and drop 'the desert'"
+  ],
+  "edits": []
+ },
+ "revisions": 0,
+ "agents": {
+  "researcher": "claude-code (sonnet)",
+  "writer": "claude-code (sonnet)",
+  "reviewer": "claude-code (opus)"
+ },
+ "dev": {
+  "date": "2026-12-20",
+  "props": [],
+  "directions": "32076a82e18637c5",
+  "ok": true,
+  "problems": [],
+  "preview": "renders/previews/2026-12-20/ch07-maps-2026-12-20-9/sheet.jpg",
+  "agent": "claude-code (opus)"
+ },
+ "result": {
+  "script": "",
+  "problems": [
+   "reviewer did not pass it: reject {'accuracy': 8, 'originality': 7, 'hook': 7, 'clarity': 7, 'brand_fit': 7, 'policy': 10, 'visuals': 2}"
+  ]
+ }
+}

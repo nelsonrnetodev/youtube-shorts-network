@@ -1,0 +1,202 @@
+{
+ "channel": "ch03-business",
+ "date": "2026-12-20",
+ "topic": {
+  "working_title": "The Coke Recipe Everyone Said They Loved",
+  "pillar": "Fatal Decisions",
+  "format": "F1",
+  "hook": "H3",
+  "angle": "A new recipe won every taste test, yet the public revolt forced Coca-Cola to bring the original back in 79 days.",
+  "why_it_works": "Clear decision, consequence and numbers; counterintuitive.",
+  "facts": [
+   {
+    "id": "f1",
+    "claim": "The new cola was introduced April 23, 1985",
+    "source_url": "https://en.wikipedia.org/wiki/New_Coke",
+    "quote": "New Coke was introduced on April 23, 1985."
+   },
+   {
+    "id": "f2",
+    "claim": "It took 79 days to bring the original back",
+    "source_url": "https://en.wikipedia.org/wiki/New_Coke",
+    "quote": "On July 11, 1985, Coca-Cola executives held a press conference and announced the return of the original Coca-Cola formula, 79 days after New Coke's introduction."
+   },
+   {
+    "id": "f3",
+    "claim": "Over 40,000 angry calls and letters arrived",
+    "source_url": "https://en.wikipedia.org/wiki/New_Coke",
+    "quote": "The company received over 40,000 calls and letters expressing anger or disappointment"
+   },
+   {
+    "id": "f4",
+    "claim": "The hotline rose from about 400 to over 1,500 calls a day",
+    "source_url": "https://en.wikipedia.org/wiki/New_Coke",
+    "quote": "The company hotline, 1-800-GET-COKE, received over 1,500 calls per day compared to around 400 before the change."
+   },
+   {
+    "id": "f5",
+    "claim": "The hotline took 31,600 calls in two days after the original returned",
+    "source_url": "https://en.wikipedia.org/wiki/New_Coke",
+    "quote": "The company hotline received 31,600 calls in the two days after the announcement."
+   },
+   {
+    "id": "f6",
+    "claim": "The new taste won the tests",
+    "source_url": "https://en.wikipedia.org/wiki/New_Coke",
+    "quote": "The sweeter cola overwhelmingly beat both regular Coke and Pepsi in taste tests, surveys, and focus groups."
+   },
+   {
+    "id": "f7",
+    "claim": "Nobody was fired",
+    "source_url": "https://en.wikipedia.org/wiki/New_Coke",
+    "quote": "No one at Coca-Cola was fired for the change."
+   }
+  ]
+ },
+ "draft": {
+  "title": "New Coke Won the Taste Tests. The Original Was Back in 79 Days.",
+  "format": "F1",
+  "hook": "H3",
+  "pillar": "Fatal Decisions",
+  "unique_insight": "A formula that beat its rivals in taste tests, surveys and focus groups still failed: customers wanted the original back.",
+  "description": "Coca-Cola launched a sweeter formula that beat rivals in taste tests, then reversed course after 79 days. A short look at the decision and its consequences.",
+  "tags": [
+   "business",
+   "Coca-Cola",
+   "New Coke",
+   "case study",
+   "marketing"
+  ],
+  "fact_ids": [
+   "f1",
+   "f2",
+   "f3",
+   "f4",
+   "f5",
+   "f6",
+   "f7"
+  ],
+  "scenes": [
+   {
+    "direction": "[object: Coca-Cola | New Coke ; obj=bottle]",
+    "narration": "In 1985, Coca-Cola changed its formula. It called the result New Coke. It then had 79 days to regret it."
+   },
+   {
+    "direction": "[ledger: 1985 | New Coke ; obj=bottle]",
+    "narration": "New Coke was introduced on April 23, 1985. The sweeter cola overwhelmingly beat both regular Coke and Pepsi in taste tests, surveys, and focus groups. On paper, the decision was perfect."
+   },
+   {
+    "direction": "[flow: Public | Coca-Cola | calls and letters ; to=phone]",
+    "narration": "The public disagreed. The company received over 40,000 calls and letters expressing anger or disappointment."
+   },
+   {
+    "direction": "[stack: 400 | hotline calls a day ; vs=1500]",
+    "narration": "The hotline went from around 400 calls a day to over 1,500."
+   },
+   {
+    "direction": "[ledger: 1985 | Original returns ; obj=bottle]",
+    "narration": "On July 11, 1985, executives held a press conference and announced the return of the original formula."
+   },
+   {
+    "direction": "[object: Hotline | 31,600 calls ; obj=phone]",
+    "narration": "In the two days after the announcement, the hotline took 31,600 calls."
+   },
+   {
+    "direction": "[span: 1985 | New Coke | 1985 | Original returns ; a=bottle ; b=bottle ; gap=79 days ; obj=coin]",
+    "narration": "79 days. No one was fired for the change. The test said sweeter. The customers said no, and the company listened."
+   }
+  ]
+ },
+ "review": {
+  "verdict": "pass",
+  "scores": {
+   "accuracy": 9,
+   "originality": 8,
+   "hook": 8,
+   "clarity": 8,
+   "brand_fit": 9,
+   "policy": 10,
+   "visuals": 7
+  },
+  "issues": [
+   "Title said 'Won Every Taste Test' (facts say it overwhelmingly beat rivals in taste tests, not every one) and 'Then Lost 79 Days' was unclear",
+   "'This time, the callers were happier' is not in the verified facts",
+   "Span shot: the default red box drawn mid-tape hid the '79 days' gap label; both ends are 1985 (the facts give no other year)"
+  ],
+  "edits": [
+   "Title: 'New Coke Won the Taste Tests. The Original Was Back in 79 Days.'",
+   "unique_insight no longer claims 'every blind taste test'",
+   "Removed the unsupported 'callers were happier' line",
+   "Span shot: added obj=coin so the mid-tape object is small and the '79 days' gap label shows; last line trimmed to 'No one was fired for the change.'"
+  ]
+ },
+ "revisions": 0,
+ "agents": {
+  "researcher": "claude-code (sonnet)",
+  "writer": "claude-code (sonnet)",
+  "reviewer": "claude-code (opus)"
+ },
+ "dev": {
+  "date": "2026-12-20",
+  "props": [],
+  "directions": "4ef90d8f911f8635",
+  "ok": true,
+  "problems": [],
+  "preview": "renders/previews/2026-12-20/ch03-business-2026-12-20-9/sheet.jpg",
+  "agent": "claude-code (opus)"
+ },
+ "previous_draft": {
+  "title": "New Coke Won the Taste Tests. The Original Was Back in 79 Days.",
+  "format": "F1",
+  "hook": "H3",
+  "pillar": "Fatal Decisions",
+  "unique_insight": "A formula that beat its rivals in taste tests, surveys and focus groups still failed: customers wanted the original back.",
+  "description": "Coca-Cola launched a sweeter formula that beat rivals in taste tests, then reversed course after 79 days. A short look at the decision and its consequences.",
+  "tags": [
+   "business",
+   "Coca-Cola",
+   "New Coke",
+   "case study",
+   "marketing"
+  ],
+  "fact_ids": [
+   "f1",
+   "f2",
+   "f3",
+   "f4",
+   "f5",
+   "f6",
+   "f7"
+  ],
+  "scenes": [
+   {
+    "direction": "[object: Coca-Cola | New Coke ; obj=bottle]",
+    "narration": "In 1985, Coca-Cola changed its formula. It called the result New Coke. It then had 79 days to regret it."
+   },
+   {
+    "direction": "[ledger: 1985 | New Coke ; obj=bottle]",
+    "narration": "New Coke was introduced on April 23, 1985. The sweeter cola overwhelmingly beat both regular Coke and Pepsi in taste tests, surveys, and focus groups. On paper, the decision was perfect."
+   },
+   {
+    "direction": "[flow: Public | Coca-Cola | calls and letters ; to=phone]",
+    "narration": "The public disagreed. The company received over 40,000 calls and letters expressing anger or disappointment."
+   },
+   {
+    "direction": "[stack: 400 | hotline calls a day ; vs=1500]",
+    "narration": "The hotline went from around 400 calls a day to over 1,500."
+   },
+   {
+    "direction": "[ledger: 1985 | Original returns ; obj=bottle]",
+    "narration": "On July 11, 1985, executives held a press conference and announced the return of the original formula."
+   },
+   {
+    "direction": "[object: Hotline | 31,600 calls ; obj=phone]",
+    "narration": "In the two days after the announcement, the hotline took 31,600 calls."
+   },
+   {
+    "direction": "[span: 1985 | New Coke | 1985 | Original returns ; a=bottle ; b=bottle ; gap=79 days ; obj=coin]",
+    "narration": "79 days. No one was fired for the change. The test said sweeter. The customers said no, and the company listened."
+   }
+  ]
+ }
+}

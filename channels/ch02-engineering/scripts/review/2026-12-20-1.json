@@ -72,6 +72,101 @@
   ]
  },
  "draft": {
+  "title": "One Arm, Two Characters: Inside a Mechanical Typewriter",
+  "format": "F1",
+  "hook": "H5",
+  "pillar": "Mechanical Genius",
+  "unique_insight": "On a mechanical typewriter, the shift key moves the typebar basket or the carriage, so one typebar can print two characters.",
+  "description": "Inside a mechanical typewriter in three layers: the shell, the typebars, and the shift key, introduced in 1878, which moves the basket of typebars or the carriage so one typebar prints two characters. Plus why typebars had to fall back reliably, and how a little erasing dust could jam them. Source: Wikipedia, Typewriter.",
+  "tags": [
+   "mechanical typewriter",
+   "typebar",
+   "shift key",
+   "engineering",
+   "how it works",
+   "mechanical genius"
+  ],
+  "fact_ids": [
+   "f1",
+   "f2",
+   "f3",
+   "f4",
+   "f5"
+  ],
+  "scenes": [
+   {
+    "direction": "[reveal: One arm, two characters? ; part=typebars ; obj=mechanical-typewriter]",
+    "narration": "How does one metal arm type two different characters? Let's open a mechanical typewriter."
+   },
+   {
+    "direction": "[plate: 1910 | Layer one: the shell ; obj=mechanical-typewriter]",
+    "narration": "Layer one: the shell. By about 1910, most mechanical typewriters followed one standard design."
+   },
+   {
+    "direction": "[explode: Layer two: typebars ; obj=mechanical-typewriter]",
+    "narration": "Layer two: the typebars. Each key is attached to one, its letter molded in reverse."
+   },
+   {
+    "direction": "[view: Typebars | struck upwards ; obj=mechanical-typewriter]",
+    "narration": "Early typebars struck upwards, so the typist could not see the characters being typed."
+   },
+   {
+    "direction": "[view: Typebars | fall back ; state=engaged ; obj=mechanical-typewriter]",
+    "narration": "Striking from the front fixed that, but each typebar had to fall back reliably, or the keys jammed. Even a little erasing dust in the grooves could jam them."
+   },
+   {
+    "direction": "[view: Carriage | Layer three: the shift ; state=engaged ; obj=mechanical-typewriter]",
+    "narration": "Layer three, the clever trick: the shift key, from 1878. It shifts the basket of typebars, or the carriage, so a different part of each typebar meets the ribbon."
+   },
+   {
+    "direction": "[reveal: One arm, two characters ; part=typebars ; obj=mechanical-typewriter]",
+    "narration": "One key. One arm. Two characters. And every arm still has to fall back for the next one."
+   }
+  ]
+ },
+ "review": {
+  "verdict": "pass",
+  "scores": {
+   "accuracy": 9,
+   "originality": 8,
+   "hook": 8,
+   "clarity": 8,
+   "brand_fit": 8,
+   "policy": 10,
+   "visuals": 7
+  },
+  "issues": [
+   "the draft's core claim (an escapement and segment shift time each strike to prevent jams; ratchets advance the carriage) is not in the verified facts",
+   "hook 'You use this twenty times a day' is false for a typewriter",
+   "scene 6 had '| obj=' (an '=' inside an argument), so its callout read 'mechanical-typewriter'",
+   "shot 1 callout was the placeholder 'action'; shot 2 state=snap painted the shell red as a failure",
+   "obj=escapement-mechanism on a later shot is ignored by the kit (one machine per film)"
+  ],
+  "edits": [
+   "rebuilt the three layers on the verified facts only: shell + 1910 standard design (f1), typebars with reversed letters (f1), understrike (f2), falling back / jams / erasing dust (f3, f5), layer three = the shift key of 1878 moving the basket or carriage (f4)",
+   "new hook (engineering puzzle, paid off in layer three) and title 'One Arm, Two Characters: Inside a Mechanical Typewriter'",
+   "shot 1 opens on the whole assembly with the question as its heading (loops with the closing shot), shot 2 a drafting plate stamped 1910 titled 'Layer one: the shell' (the callouts of view shots sat over the model there); every shot uses the typewriter's own parts (Shell, Typebars, Carriage) with spoken callouts; no snap state; syntax fixed",
+   "description, tags and fact_ids updated to match"
+  ]
+ },
+ "revisions": 0,
+ "agents": {
+  "researcher": "openai gpt-4.1-mini",
+  "writer": "openai gpt-4.1-mini",
+  "reviewer": "claude-code (opus)"
+ },
+ "dev": {
+  "date": "2026-12-20",
+  "props": [
+   "mechanical-typewriter"
+  ],
+  "directions": "430da6f84ca09f4b",
+  "ok": true,
+  "problems": [],
+  "preview": "renders/previews/2026-12-20/ch02-engineering-2026-12-20-1/sheet.jpg",
+  "agent": "claude-code (opus)"
+ },
+ "previous_draft": {
   "title": "How Mechanical Typewriters Avoid Key Jams with Clever Mechanics",
   "format": "F1",
   "hook": "H1",
@@ -121,12 +216,5 @@
     "narration": "So behind every smooth typed word is a mechanical dance that stops jams before they start."
    }
   ]
- },
- "review": {},
- "revisions": 0,
- "agents": {
-  "researcher": "openai gpt-4.1-mini",
-  "writer": "openai gpt-4.1-mini",
-  "reviewer": "claude-code (opus)"
  }
 }

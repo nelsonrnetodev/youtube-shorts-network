@@ -112,5 +112,26 @@
   "researcher": "openai gpt-4.1-mini",
   "writer": "openai gpt-4.1-mini",
   "reviewer": "claude-code (opus)"
+ },
+ "dev": {
+  "date": "2026-12-20",
+  "props": [
+   "key",
+   "oil-lamp"
+  ],
+  "directions": "7a206c48ae6bddd4",
+  "ok": false,
+  "problems": [
+   "prop 'oil-lamp' was not written (motion/lib/film/props/ch08-words/oil-lamp.js)"
+  ],
+  "preview": null,
+  "agent": "claude-code (opus)"
+ },
+ "result": {
+  "script": "",
+  "problems": [
+   "reviewer did not pass it: None None",
+   "preview fails: prop 'oil-lamp' was not written (motion/lib/film/props/ch08-words/oil-lamp.js)"
+  ]
  }
 }

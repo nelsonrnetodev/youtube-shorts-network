@@ -1,0 +1,207 @@
+{
+ "channel": "ch07-maps",
+ "date": "2026-12-20",
+ "topic": {
+  "working_title": "Only Two Countries Are Two Borders Away From Any Ocean",
+  "pillar": "Weird Borders",
+  "format": "F2",
+  "hook": "H5",
+  "angle": "Only two countries on Earth, Liechtenstein and Uzbekistan, are doubly landlocked: every neighbour is landlocked too, so any route to the sea crosses at least two borders.",
+  "why_it_works": "A clean country-level map reveal with a surprising count of two, plus a neutral caveat about the Caspian Sea.",
+  "facts": [
+   {
+    "id": "f1",
+    "claim": "There are 44 landlocked countries, and two of them are doubly landlocked: Liechtenstein and Uzbekistan.",
+    "source_url": "https://en.wikipedia.org/wiki/Doubly_landlocked_country",
+    "quote": "there are 44 landlocked countries, two of them doubly landlocked due to being surrounded by other landlocked nations (Liechtenstein and Uzbekistan)"
+   },
+   {
+    "id": "f4",
+    "claim": "Uzbekistan gained independence in 1991 and became the second doubly landlocked country.",
+    "source_url": "https://en.wikipedia.org/wiki/Doubly_landlocked_country",
+    "quote": "gained its independence with the dissolution of the latter in 1991 and became the second doubly landlocked country."
+   },
+   {
+    "id": "f5",
+    "claim": "Uzbekistan's doubly landlocked status depends on whether the Caspian Sea is considered a lake or a sea.",
+    "source_url": "https://en.wikipedia.org/wiki/Doubly_landlocked_country",
+    "quote": "However, Uzbekistan's doubly landlocked status depends on whether the Caspian Sea is considered a lake or a sea."
+   },
+   {
+    "id": "f6",
+    "claim": "Liechtenstein has no boat access even though it lies along the Rhine, which is not navigable that far upstream.",
+    "source_url": "https://en.wikipedia.org/wiki/Doubly_landlocked_country",
+    "quote": "Liechtenstein has no boat access, even though it is located along the Rhine, as the Rhine is not navigable that far upstream."
+   },
+   {
+    "id": "f2",
+    "claim": "Uzbekistan borders Turkmenistan and Afghanistan to the southwest, Tajikistan to the southeast and Kyrgyzstan to the northeast.",
+    "source_url": "https://en.wikipedia.org/wiki/Uzbekistan",
+    "quote": "north and northwest, Turkmenistan and Afghanistan to the southwest, Tajikistan to the southeast, and Kyrgyzstan to the northeast"
+   },
+   {
+    "id": "f7",
+    "claim": "Uzbekistan is the only Central Asian state to border all the other four.",
+    "source_url": "https://en.wikipedia.org/wiki/Uzbekistan",
+    "quote": "Uzbekistan is one of the largest Central Asian states and the only Central Asian state to border all the other four."
+   },
+   {
+    "id": "f3",
+    "claim": "Austria-Hungary dissolved in 1918 and an independent, landlocked Austria was created.",
+    "source_url": "https://en.wikipedia.org/wiki/Doubly_landlocked_country",
+    "quote": "dissolution of Austria-Hungary in 1918 and creation of an independent, landlocked"
+   },
+   {
+    "id": "f8",
+    "claim": "Liechtenstein was the sole doubly landlocked country until 1938.",
+    "source_url": "https://en.wikipedia.org/wiki/Doubly_landlocked_country",
+    "quote": "Liechtenstein became the sole doubly landlocked country until 1938."
+   }
+  ],
+  "props": []
+ },
+ "draft": {
+  "title": "Only Two Countries Are Landlocked by Landlocked Neighbours",
+  "format": "F2",
+  "hook": "H5",
+  "pillar": "Weird Borders",
+  "unique_insight": "Only two countries on Earth, Liechtenstein and Uzbekistan, have no coast and no neighbour with one.",
+  "description": "Out of 44 landlocked countries, only two are doubly landlocked. We look at where they are, how the list changed in 1918 and 1991, and one catch about a sea.",
+  "tags": [
+   "maps",
+   "geography",
+   "borders",
+   "landlocked",
+   "weird borders"
+  ],
+  "fact_ids": [
+   "f1",
+   "f2",
+   "f3",
+   "f4",
+   "f5",
+   "f7",
+   "f8"
+  ],
+  "scenes": [
+   {
+    "direction": "[locate: Doubly landlocked | Uzbekistan ; lon=64.5 ; lat=41.4 ; span=10 ; focus=Uzbekistan,Kazakhstan,Kyrgyzstan,Tajikistan,Afghanistan,Turkmenistan]",
+    "narration": "Only two countries on Earth are doubly landlocked, surrounded only by landlocked neighbours. One of them is Uzbekistan."
+   },
+   {
+    "direction": "[highlight: Every neighbour | Landlocked too ; focus=Uzbekistan,Kazakhstan,Kyrgyzstan,Tajikistan,Afghanistan,Turkmenistan]",
+    "narration": "Uzbekistan borders Kazakhstan, Kyrgyzstan, Tajikistan and Turkmenistan, all four other Central Asian states, plus Afghanistan. Every neighbour is landlocked too."
+   },
+   {
+    "direction": "[locate: Liechtenstein | The other one ; lon=9.55 ; lat=47.14 ; span=0.35 ; focus=Liechtenstein,Austria]",
+    "narration": "The other one is Liechtenstein. After Austria-Hungary dissolved in 1918, a landlocked Austria appeared. Until 1938, Liechtenstein was the only one."
+   },
+   {
+    "direction": "[locate: Uzbekistan | 1991 ; lon=64.5 ; lat=41.4 ; span=10 ; focus=Uzbekistan]",
+    "narration": "Then, in 1991, Uzbekistan became independent. The list finally had a second country."
+   },
+   {
+    "direction": "[highlight: One catch | Lake or sea ; lon=57 ; lat=42 ; span=10 ; focus=Uzbekistan]",
+    "narration": "There is one catch. Uzbekistan's status depends on whether the Caspian Sea counts as a lake or a sea."
+   },
+   {
+    "direction": "[reveal: 2 of 44 are landlocked twice over ; focus=Uzbekistan ; home=Uzbekistan]",
+    "narration": "So, 2 of 44 landlocked countries are landlocked twice over. Which odd corner of your country would you put on this map?"
+   }
+  ]
+ },
+ "review": {
+  "verdict": "pass",
+  "scores": {
+   "accuracy": 9,
+   "originality": 8,
+   "hook": 8,
+   "clarity": 8,
+   "brand_fit": 9,
+   "policy": 10,
+   "visuals": 8
+  },
+  "issues": [
+   "Shot 1 (locate Uzbekistan) used the default 2.2-degree window, so the map was a close-up of one border and Uzbekistan could not be recognised; its on-screen 'Doubly landlocked' was never spoken.",
+   "Shot 3: Liechtenstein was invisible (a few pixels hidden under the pin and labels at the default window).",
+   "Shot 3 narration said 'The second is Liechtenstein' and then that it was the only one until 1938, which contradicts itself chronologically (f4: Uzbekistan became the second).",
+   "Shot 4 [seal] drew the generic enclave schematic (pieces inside pieces, 'schematic - not to scale'), which has nothing to do with Uzbekistan's independence and could suggest enclaves; its caption collided with the schematic label.",
+   "Shot 5 hatched Kazakhstan and Turkmenistan without saying why; the big red Kazakhstan read as 'the catch'.",
+   "Shot 2 on-screen 'Landlocked too' was spoken as 'landlocked as well'; Kazakhstan was only named loosely ('and Kazakhstan too'), now tied to f7 (all four other Central Asian states).",
+   "Minor, left as is: in shot 3 the 'Austria' label sits under the compass in the last second; in the reveal Liechtenstein is too small to see on the globe (it is not named there)."
+  ],
+  "edits": [
+   "Shot 1: added span=10 so all of Uzbekistan and its neighbours fit; narration now 'Only two countries on Earth are doubly landlocked, surrounded only by landlocked neighbours. One of them is Uzbekistan.' (f1)",
+   "Shot 2: narration 'Uzbekistan borders Kazakhstan, Kyrgyzstan, Tajikistan and Turkmenistan, all four other Central Asian states, plus Afghanistan. Every neighbour is landlocked too.' (f1, f2, f7)",
+   "Shot 3: added span=0.35 so Liechtenstein is drawn as a clear red-hatched shape beside Austria; label and narration 'The second' -> 'The other one'.",
+   "Shot 4: [seal: 1991 | Uzbekistan independent] -> [locate: Uzbekistan | 1991 ; lon=64.5 ; lat=41.4 ; span=10 ; focus=Uzbekistan] (globe travels back from Liechtenstein to Uzbekistan).",
+   "Shot 5: focus reduced to Uzbekistan with lon=57 ; lat=42 ; span=10 so the whole Caspian Sea sits beside it.",
+   "Re-ran agents apply-dev and checked the new sheet and stills."
+  ]
+ },
+ "revisions": 0,
+ "agents": {
+  "researcher": "claude-code (sonnet)",
+  "writer": "claude-code (sonnet)",
+  "reviewer": "claude-code (opus)"
+ },
+ "dev": {
+  "date": "2026-12-20",
+  "props": [],
+  "directions": "71c6c14c82876c69",
+  "ok": true,
+  "problems": [],
+  "preview": "renders/previews/2026-12-20/ch07-maps-2026-12-20-8/sheet.jpg",
+  "agent": "claude-code (opus)"
+ },
+ "previous_draft": {
+  "title": "Only Two Countries Are Landlocked by Landlocked Neighbours",
+  "format": "F2",
+  "hook": "H5",
+  "pillar": "Weird Borders",
+  "unique_insight": "Only two countries on Earth, Liechtenstein and Uzbekistan, have no coast and no neighbour with one.",
+  "description": "Out of 44 landlocked countries, only two are doubly landlocked. We look at where they are, how the list changed in 1918 and 1991, and one catch about a sea.",
+  "tags": [
+   "maps",
+   "geography",
+   "borders",
+   "landlocked",
+   "weird borders"
+  ],
+  "fact_ids": [
+   "f1",
+   "f2",
+   "f3",
+   "f4",
+   "f5",
+   "f7",
+   "f8"
+  ],
+  "scenes": [
+   {
+    "direction": "[locate: Doubly landlocked | Uzbekistan ; lon=64.5 ; lat=41.4 ; span=10 ; focus=Uzbekistan,Kazakhstan,Kyrgyzstan,Tajikistan,Afghanistan,Turkmenistan]",
+    "narration": "Only two countries on Earth are doubly landlocked, surrounded only by landlocked neighbours. One of them is Uzbekistan."
+   },
+   {
+    "direction": "[highlight: Every neighbour | Landlocked too ; focus=Uzbekistan,Kazakhstan,Kyrgyzstan,Tajikistan,Afghanistan,Turkmenistan]",
+    "narration": "Uzbekistan borders Kazakhstan, Kyrgyzstan, Tajikistan and Turkmenistan, all four other Central Asian states, plus Afghanistan. Every neighbour is landlocked too."
+   },
+   {
+    "direction": "[locate: Liechtenstein | The other one ; lon=9.55 ; lat=47.14 ; span=0.35 ; focus=Liechtenstein,Austria]",
+    "narration": "The other one is Liechtenstein. After Austria-Hungary dissolved in 1918, a landlocked Austria appeared. Until 1938, Liechtenstein was the only one."
+   },
+   {
+    "direction": "[locate: Uzbekistan | 1991 ; lon=64.5 ; lat=41.4 ; span=10 ; focus=Uzbekistan]",
+    "narration": "Then, in 1991, Uzbekistan became independent. The list finally had a second country."
+   },
+   {
+    "direction": "[highlight: One catch | Lake or sea ; lon=57 ; lat=42 ; span=10 ; focus=Uzbekistan]",
+    "narration": "There is one catch. Uzbekistan's status depends on whether the Caspian Sea counts as a lake or a sea."
+   },
+   {
+    "direction": "[reveal: 2 of 44 are landlocked twice over ; focus=Uzbekistan ; home=Uzbekistan]",
+    "narration": "So, 2 of 44 landlocked countries are landlocked twice over. Which odd corner of your country would you put on this map?"
+   }
+  ]
+ }
+}

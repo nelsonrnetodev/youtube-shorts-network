@@ -57,6 +57,102 @@
   "hook": "H1",
   "pillar": "Social Behavior",
   "unique_insight": "People often choose clearly wrong answers to avoid standing out in a group.",
+  "description": "In Solomon Asch's 1951 conformity experiments at Swarthmore College, one-third of all answers were wrong, often matching the group's wrong answer, and 74% of participants gave at least one wrong answer. Some said they knew the right answer but didn't want to seem out of step. Source: Wikipedia, Asch conformity experiments.",
+  "tags": [
+   "conformity",
+   "Asch experiment",
+   "social behavior",
+   "peer pressure"
+  ],
+  "fact_ids": [
+   "f1",
+   "f2",
+   "f3",
+   "f4"
+  ],
+  "scenes": [
+   {
+    "direction": "[test: Only one matches ; item=line-cards ; timer=no]",
+    "narration": "Only one of these lines matches. So why did most participants pick a wrong one at least once?"
+   },
+   {
+    "direction": "[date: 1951 | Asch at Swarthmore College ; from=1945]",
+    "narration": "In 1951, Solomon Asch ran his conformity experiments at Swarthmore College."
+   },
+   {
+    "direction": "[test: The group were actors ; item=line-cards ; timer=no]",
+    "narration": "The catch: the rest of the group were actors. And sometimes, the majority gave the wrong answer."
+   },
+   {
+    "direction": "[test: One-third wrong ; item=line-cards ; timer=no]",
+    "narration": "The result: one-third of all answers were wrong, and they often matched the group's wrong choice."
+   },
+   {
+    "direction": "[test: 74% at least once ; item=line-cards ; timer=no]",
+    "narration": "Overall, 74% of participants gave at least one wrong answer, out of 12 critical trials."
+   },
+   {
+    "direction": "[scale: fitting in | the right answer ; q=Why go along?]",
+    "narration": "Why go along? Some said they knew the right answer, but fitting in mattered more. They didn't want to seem out of step."
+   },
+   {
+    "direction": "[reveal: Fitting in won ; line=Not always a failure to see]",
+    "narration": "So a wrong answer was not always a failure to see. Sometimes, fitting in won."
+   }
+  ]
+ },
+ "review": {
+  "verdict": "pass",
+  "scores": {
+   "accuracy": 9,
+   "originality": 7,
+   "hook": 8,
+   "clarity": 8,
+   "brand_fit": 8,
+   "policy": 10,
+   "visuals": 7
+  },
+  "issues": [
+   "scene 7 had '=' inside an argument (| line=...)",
+   "shot 1 label was the raw prop id 'line-cards'; the Asch task is not timed but a timer was shown",
+   "crowd shots drew a 110-blob growing sample with an EFFECT bar (a sample-size shot), contradicting a small group; group-of-people never appears",
+   "overstatements: 'almost always matching' (fact: often), '74% ... to fit in' (motive not given for all), 'Many hesitated' (not in facts), 'doesn't show we lose judgment'",
+   "scale and reveal labels ('peer pressure', 'why conform?', 'Experiment shows social tension') were not spoken; the verdict stamp overflowed the frame",
+   "description overstated the finding",
+   "no replication note: the verified facts give none, so the video does not claim one"
+  ],
+  "edits": [
+   "shots 1,3,4,5 are line-cards test shots with spoken labels and timer=no (crowd shots removed)",
+   "date label 'Asch at Swarthmore College'",
+   "scene 3/4/5/6/7 narration reworded to match facts f2-f4 exactly ('often matched', 74% without motive, 'some said they knew')",
+   "scale: 'fitting in | the right answer ; q=Why go along?' (all spoken)",
+   "reveal fixed to '; line=' syntax with short spoken verdict 'Fitting in won'",
+   "description rewritten from the facts with the source named"
+  ]
+ },
+ "revisions": 0,
+ "agents": {
+  "researcher": "openai gpt-4.1-mini",
+  "writer": "openai gpt-4.1-mini",
+  "reviewer": "claude-code (opus)"
+ },
+ "dev": {
+  "date": "2026-12-20",
+  "props": [
+   "line-cards"
+  ],
+  "directions": "e0e4e1cfaa53aa19",
+  "ok": true,
+  "problems": [],
+  "preview": "renders/previews/2026-12-20/ch10-psychology-2026-12-20-1/sheet.jpg",
+  "agent": "claude-code (opus)"
+ },
+ "previous_draft": {
+  "title": "Why Do People Pick the Wrong Answer to Fit In?",
+  "format": "F1",
+  "hook": "H1",
+  "pillar": "Social Behavior",
+  "unique_insight": "People often choose clearly wrong answers to avoid standing out in a group.",
   "description": "Solomon Asch’s 1951 conformity experiment shows how peer pressure leads most participants to pick wrong answers just to fit in. It reveals social tension, not a lack of judgment.",
   "tags": [
    "conformity",
@@ -100,12 +196,5 @@
     "narration": "This doesn’t show we lose judgment, but how powerful social pressure shapes our choices."
    }
   ]
- },
- "review": {},
- "revisions": 0,
- "agents": {
-  "researcher": "openai gpt-4.1-mini",
-  "writer": "openai gpt-4.1-mini",
-  "reviewer": "claude-code (opus)"
  }
 }

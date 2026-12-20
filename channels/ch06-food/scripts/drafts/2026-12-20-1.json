@@ -1,0 +1,180 @@
+{
+ "channel": "ch06-food",
+ "date": "2026-12-20",
+ "topic": {
+  "working_title": "Stale Bread Isn't Dry. Its Starch Is Rebuilding",
+  "pillar": "Kitchen Chemistry",
+  "format": "F1",
+  "hook": "H1",
+  "angle": "Bread goes stale not by drying out but because starch molecules realign and recrystallize, which is why heat can partly undo it.",
+  "why_it_works": "Contradicts a common belief, and the fridge twist and the oven fix are surprising and checkable.",
+  "props": [
+   {
+    "id": "loaf"
+   }
+  ],
+  "facts": [
+   {
+    "id": "f1",
+    "claim": "Staling is not simply drying out through evaporation.",
+    "source_url": "https://en.wikipedia.org/wiki/Staling",
+    "quote": "Staling is not simply a drying-out process caused by evaporation."
+   },
+   {
+    "id": "f2",
+    "claim": "Bread goes stale even in a moist environment.",
+    "source_url": "https://en.wikipedia.org/wiki/Staling",
+    "quote": "Bread will stale even in a moist environment and stales most rapidly at temperatures just above freezing."
+   },
+   {
+    "id": "f3",
+    "claim": "The hard texture comes from amylose and amylopectin molecules realigning and recrystallizing.",
+    "source_url": "https://en.wikipedia.org/wiki/Staling",
+    "quote": "stale bread's leathery, hard texture results from the starch amylose and amylopectin molecules realigning and causing recrystallisation."
+   },
+   {
+    "id": "f4",
+    "claim": "Bread kept in a refrigerator stales faster.",
+    "source_url": "https://en.wikipedia.org/wiki/Staling",
+    "quote": "bread stored in a refrigerator will have increased staling rates."
+   },
+   {
+    "id": "f5",
+    "claim": "Heating to 60 degrees Celsius can partly make stale bread fresh again.",
+    "source_url": "https://en.wikipedia.org/wiki/Staling",
+    "quote": "Stale bread can be partially made fresh again by heating to 60 °C (140 °F)"
+   },
+   {
+    "id": "f6",
+    "claim": "Retrogradation is when starch chains realign as cooked starch cools, and it is directly related to bread staling.",
+    "source_url": "https://en.wikipedia.org/wiki/Retrogradation_(starch)",
+    "quote": "Retrogradation is directly related to the staling or aging of bread."
+   }
+  ]
+ },
+ "draft": {
+  "title": "Stale Bread Isn't Dry. Its Starch Is Rearranging",
+  "format": "F1",
+  "hook": "H1",
+  "pillar": "Kitchen Chemistry",
+  "unique_insight": "Bread goes hard because starch chains realign and recrystallize, and gentle heat can partly undo it.",
+  "description": "Why does bread go hard? It is not just drying out. Meet the starch molecules that realign inside every loaf, and the warm trick that partly wakes them up.",
+  "tags": [
+   "food science",
+   "stale bread",
+   "starch",
+   "kitchen chemistry",
+   "bread"
+  ],
+  "fact_ids": [
+   "f1",
+   "f2",
+   "f3",
+   "f4",
+   "f5",
+   "f6"
+  ],
+  "scenes": [
+   {
+    "direction": "[hero: Loaf | Stale bread]",
+    "narration": "Stale bread isn't just dry. It's doing something much weirder. Staling is not simply a drying-out process caused by evaporation. So what is going on inside the loaf?"
+   },
+   {
+    "direction": "[inside: Starch | Realigning ; part=starch ; food=loaf]",
+    "narration": "Zoom in. Meet two starch molecules, amylose and amylopectin. Cooked starch cools, and their chains realign. Then they recrystallize. That is the leathery, hard texture you feel when bread goes stale."
+   },
+   {
+    "direction": "[inside: Moist | Fridge faster ; part=water ; food=loaf]",
+    "narration": "Here is the twist. Bread will stale even in a moist environment. And bread kept in a refrigerator stales faster. So the fridge is no hero here."
+   },
+   {
+    "direction": "[heat: Warm | 60 Celsius | Partly fresh]",
+    "narration": "But the chains can be nudged. Warm the loaf to 60 degrees Celsius, and stale bread can be partly fresh again. Warm, then partly fresh."
+   },
+   {
+    "direction": "[reveal: Stale isn't dry. It's starch, rearranged.]",
+    "narration": "Retrogradation is the name for this starch dance, and it is directly related to staling. So next time your loaf goes hard, remember: stale isn't dry. It's starch, rearranged."
+   }
+  ]
+ },
+ "review": {
+  "verdict": "pass",
+  "scores": {
+   "accuracy": 9,
+   "originality": 8,
+   "hook": 8,
+   "clarity": 8,
+   "brand_fit": 9,
+   "policy": 10,
+   "visuals": 8
+  },
+  "issues": [
+   "Scene 3 sticker 'Moist air' was not spoken",
+   "unique_insight claimed heat works 'because' of the realignment, which the facts do not link"
+  ],
+  "edits": [
+   "Scene 3 sticker 'Moist air' -> 'Moist' (spoken as 'moist environment')",
+   "unique_insight: 'which is why gentle heat' -> 'and gentle heat'"
+  ]
+ },
+ "revisions": 0,
+ "agents": {
+  "researcher": "claude-code (sonnet)",
+  "writer": "claude-code (sonnet)",
+  "reviewer": "claude-code (opus)"
+ },
+ "dev": {
+  "date": "2026-12-20",
+  "props": [],
+  "directions": "9d54d022ad829c7f",
+  "ok": true,
+  "problems": [],
+  "preview": "renders/previews/2026-12-20/ch06-food-2026-12-20-9/sheet.jpg",
+  "agent": "claude-code (opus)"
+ },
+ "previous_draft": {
+  "title": "Stale Bread Isn't Dry. Its Starch Is Rearranging",
+  "format": "F1",
+  "hook": "H1",
+  "pillar": "Kitchen Chemistry",
+  "unique_insight": "Bread goes hard because starch chains realign and recrystallize, which is why gentle heat can partly undo it.",
+  "description": "Why does bread go hard? It is not just drying out. Meet the starch molecules that realign inside every loaf, and the warm trick that partly wakes them up.",
+  "tags": [
+   "food science",
+   "stale bread",
+   "starch",
+   "kitchen chemistry",
+   "bread"
+  ],
+  "fact_ids": [
+   "f1",
+   "f2",
+   "f3",
+   "f4",
+   "f5",
+   "f6"
+  ],
+  "scenes": [
+   {
+    "direction": "[hero: Loaf | Stale bread]",
+    "narration": "Stale bread isn't just dry. It's doing something much weirder. Staling is not simply a drying-out process caused by evaporation. So what is going on inside the loaf?"
+   },
+   {
+    "direction": "[inside: Starch | Realigning ; part=starch ; food=loaf]",
+    "narration": "Zoom in. Meet two starch molecules, amylose and amylopectin. Cooked starch cools, and their chains realign. Then they recrystallize. That is the leathery, hard texture you feel when bread goes stale."
+   },
+   {
+    "direction": "[inside: Moist air | Fridge faster ; part=water ; food=loaf]",
+    "narration": "Here is the twist. Bread will stale even in a moist environment. And bread kept in a refrigerator stales faster. So the fridge is no hero here."
+   },
+   {
+    "direction": "[heat: Warm | 60 Celsius | Partly fresh]",
+    "narration": "But the chains can be nudged. Warm the loaf to 60 degrees Celsius, and stale bread can be partly fresh again. Warm, then partly fresh."
+   },
+   {
+    "direction": "[reveal: Stale isn't dry. It's starch, rearranged.]",
+    "narration": "Retrogradation is the name for this starch dance, and it is directly related to staling. So next time your loaf goes hard, remember: stale isn't dry. It's starch, rearranged."
+   }
+  ]
+ }
+}
