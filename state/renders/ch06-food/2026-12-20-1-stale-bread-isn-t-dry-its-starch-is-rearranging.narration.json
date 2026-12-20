@@ -1,0 +1,14 @@
+{
+ "source": "OpenRouter elevenlabs/eleven-v4, stock voice 'jessica'",
+ "provider": "openrouter",
+ "model": "elevenlabs/eleven-v4",
+ "voice": "jessica",
+ "timing_source": "speech",
+ "characters": 823,
+ "cache": "data/narration/c8836551d6229742.raw.mp3",
+ "kind": "ai_voice",
+ "script": "/home/runner/work/youtube-shorts-network/youtube-shorts-network/channels/ch06-food/scripts/auto/2026-12-20-1-stale-bread-isn-t-dry-its-starch-is-rearranging.md",
+ "duration_s": 60.43,
+ "engine": "OpenMotion native (HyperFrames 0.9.7 + GSAP 3.15.0)",
+ "inputs_sha": "1efe1d3a5d47d25eacd8bf1c86d3308025dc69d5931f788673b5f6a99cf5426e"
+}
