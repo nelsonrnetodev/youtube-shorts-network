@@ -1,0 +1,578 @@
+{
+ "model": "elevenlabs/eleven-v4",
+ "voice": "lily",
+ "timing_source": "speech",
+ "words": [
+  {
+   "text": "Every",
+   "start": 0,
+   "end": 0.32
+  },
+  {
+   "text": "candidate",
+   "start": 0.4,
+   "end": 0.88
+  },
+  {
+   "text": "is",
+   "start": 0.96,
+   "end": 1.12
+  },
+  {
+   "text": "named",
+   "start": 1.28,
+   "end": 1.44
+  },
+  {
+   "text": "after",
+   "start": 1.52,
+   "end": 1.76
+  },
+  {
+   "text": "a",
+   "start": 1.84,
+   "end": 1.88
+  },
+  {
+   "text": "piece",
+   "start": 1.92,
+   "end": 2.16
+  },
+  {
+   "text": "of",
+   "start": 2.2,
+   "end": 2.24
+  },
+  {
+   "text": "clothing.",
+   "start": 2.32,
+   "end": 3.08
+  },
+  {
+   "text": "A",
+   "start": 3.28,
+   "end": 3.36
+  },
+  {
+   "text": "bright",
+   "start": 3.52,
+   "end": 3.84
+  },
+  {
+   "text": "white",
+   "start": 4.08,
+   "end": 4.32
+  },
+  {
+   "text": "one.",
+   "start": 4.4,
+   "end": 5
+  },
+  {
+   "text": "In",
+   "start": 5.36,
+   "end": 5.52
+  },
+  {
+   "text": "ancient",
+   "start": 5.64,
+   "end": 5.92
+  },
+  {
+   "text": "Rome,",
+   "start": 6,
+   "end": 6.56
+  },
+  {
+   "text": "men",
+   "start": 6.64,
+   "end": 6.96
+  },
+  {
+   "text": "seeking",
+   "start": 7.08,
+   "end": 7.36
+  },
+  {
+   "text": "political",
+   "start": 7.6,
+   "end": 7.84
+  },
+  {
+   "text": "office",
+   "start": 8.08,
+   "end": 8.32
+  },
+  {
+   "text": "would",
+   "start": 8.4,
+   "end": 8.56
+  },
+  {
+   "text": "usually",
+   "start": 8.64,
+   "end": 8.96
+  },
+  {
+   "text": "wear",
+   "start": 9.04,
+   "end": 9.36
+  },
+  {
+   "text": "a",
+   "start": 9.44,
+   "end": 9.52
+  },
+  {
+   "text": "toga",
+   "start": 9.6,
+   "end": 10
+  },
+  {
+   "text": "candida.",
+   "start": 10.16,
+   "end": 11.2
+  },
+  {
+   "text": "A",
+   "start": 11.28,
+   "end": 11.36
+  },
+  {
+   "text": "toga",
+   "start": 11.4,
+   "end": 11.84
+  },
+  {
+   "text": "chalked",
+   "start": 12,
+   "end": 12.48
+  },
+  {
+   "text": "and",
+   "start": 12.52,
+   "end": 12.56
+  },
+  {
+   "text": "bleached",
+   "start": 12.64,
+   "end": 13.12
+  },
+  {
+   "text": "to",
+   "start": 13.2,
+   "end": 13.28
+  },
+  {
+   "text": "be",
+   "start": 13.4,
+   "end": 13.52
+  },
+  {
+   "text": "bright",
+   "start": 13.68,
+   "end": 13.84
+  },
+  {
+   "text": "white.",
+   "start": 14,
+   "end": 14.88
+  },
+  {
+   "text": "Togas",
+   "start": 14.92,
+   "end": 15.28
+  },
+  {
+   "text": "were",
+   "start": 15.36,
+   "end": 15.52
+  },
+  {
+   "text": "usually",
+   "start": 15.72,
+   "end": 15.92
+  },
+  {
+   "text": "woven",
+   "start": 16,
+   "end": 16.4
+  },
+  {
+   "text": "from",
+   "start": 16.52,
+   "end": 16.64
+  },
+  {
+   "text": "white",
+   "start": 16.76,
+   "end": 16.88
+  },
+  {
+   "text": "wool",
+   "start": 17.04,
+   "end": 17.44
+  },
+  {
+   "text": "and",
+   "start": 17.52,
+   "end": 17.6
+  },
+  {
+   "text": "worn",
+   "start": 17.68,
+   "end": 18
+  },
+  {
+   "text": "over",
+   "start": 18.12,
+   "end": 18.24
+  },
+  {
+   "text": "a",
+   "start": 18.32,
+   "end": 18.4
+  },
+  {
+   "text": "tunic.",
+   "start": 18.44,
+   "end": 19.36
+  },
+  {
+   "text": "Senators",
+   "start": 19.44,
+   "end": 20
+  },
+  {
+   "text": "had",
+   "start": 20.12,
+   "end": 20.24
+  },
+  {
+   "text": "theirs",
+   "start": 20.28,
+   "end": 20.56
+  },
+  {
+   "text": "expensively",
+   "start": 20.76,
+   "end": 21.44
+  },
+  {
+   "text": "laundered",
+   "start": 21.52,
+   "end": 22
+  },
+  {
+   "text": "to",
+   "start": 22.04,
+   "end": 22.08
+  },
+  {
+   "text": "a",
+   "start": 22.16,
+   "end": 22.32
+  },
+  {
+   "text": "snowy",
+   "start": 22.4,
+   "end": 22.8
+  },
+  {
+   "text": "white.",
+   "start": 22.88,
+   "end": 23.76
+  },
+  {
+   "text": "Lower",
+   "start": 23.84,
+   "end": 24.08
+  },
+  {
+   "text": "ranking",
+   "start": 24.16,
+   "end": 24.48
+  },
+  {
+   "text": "citizens",
+   "start": 24.56,
+   "end": 25.12
+  },
+  {
+   "text": "wore",
+   "start": 25.16,
+   "end": 25.44
+  },
+  {
+   "text": "a",
+   "start": 25.52,
+   "end": 25.6
+  },
+  {
+   "text": "duller",
+   "start": 25.653,
+   "end": 25.84
+  },
+  {
+   "text": "shade.",
+   "start": 25.92,
+   "end": 26.8
+  },
+  {
+   "text": "The",
+   "start": 26.88,
+   "end": 26.96
+  },
+  {
+   "text": "toga",
+   "start": 27,
+   "end": 27.36
+  },
+  {
+   "text": "candida",
+   "start": 27.44,
+   "end": 28.08
+  },
+  {
+   "text": "is",
+   "start": 28.16,
+   "end": 28.24
+  },
+  {
+   "text": "the",
+   "start": 28.32,
+   "end": 28.4
+  },
+  {
+   "text": "etymological",
+   "start": 28.48,
+   "end": 29.12
+  },
+  {
+   "text": "source",
+   "start": 29.28,
+   "end": 29.6
+  },
+  {
+   "text": "of",
+   "start": 29.64,
+   "end": 29.68
+  },
+  {
+   "text": "the",
+   "start": 29.76,
+   "end": 29.84
+  },
+  {
+   "text": "word",
+   "start": 30,
+   "end": 30.16
+  },
+  {
+   "text": "candidate.",
+   "start": 30.32,
+   "end": 31.28
+  },
+  {
+   "text": "The",
+   "start": 31.36,
+   "end": 31.44
+  },
+  {
+   "text": "cloth",
+   "start": 31.52,
+   "end": 31.76
+  },
+  {
+   "text": "faded.",
+   "start": 31.84,
+   "end": 32.56
+  },
+  {
+   "text": "The",
+   "start": 32.64,
+   "end": 32.72
+  },
+  {
+   "text": "name",
+   "start": 32.8,
+   "end": 33.12
+  },
+  {
+   "text": "stayed.",
+   "start": 33.28,
+   "end": 34.24
+  },
+  {
+   "text": "Those",
+   "start": 34.32,
+   "end": 34.56
+  },
+  {
+   "text": "Roman",
+   "start": 34.64,
+   "end": 34.96
+  },
+  {
+   "text": "candidates",
+   "start": 35.04,
+   "end": 35.52
+  },
+  {
+   "text": "campaigned",
+   "start": 35.6,
+   "end": 36.16
+  },
+  {
+   "text": "largely",
+   "start": 36.24,
+   "end": 36.72
+  },
+  {
+   "text": "on",
+   "start": 36.84,
+   "end": 36.96
+  },
+  {
+   "text": "personal",
+   "start": 37.16,
+   "end": 37.36
+  },
+  {
+   "text": "virtue,",
+   "start": 37.44,
+   "end": 38.24
+  },
+  {
+   "text": "family",
+   "start": 38.32,
+   "end": 38.64
+  },
+  {
+   "text": "reputation,",
+   "start": 38.72,
+   "end": 39.68
+  },
+  {
+   "text": "or",
+   "start": 39.76,
+   "end": 39.84
+  },
+  {
+   "text": "gifts",
+   "start": 39.92,
+   "end": 40.32
+  },
+  {
+   "text": "distributed",
+   "start": 40.4,
+   "end": 40.96
+  },
+  {
+   "text": "to",
+   "start": 41.04,
+   "end": 41.12
+  },
+  {
+   "text": "voters.",
+   "start": 41.16,
+   "end": 41.88
+  },
+  {
+   "text": "Their",
+   "start": 42.08,
+   "end": 42.24
+  },
+  {
+   "text": "clothes",
+   "start": 42.32,
+   "end": 42.88
+  },
+  {
+   "text": "did",
+   "start": 42.96,
+   "end": 43.04
+  },
+  {
+   "text": "the",
+   "start": 43.12,
+   "end": 43.2
+  },
+  {
+   "text": "shining.",
+   "start": 43.28,
+   "end": 43.76
+  },
+  {
+   "text": "So",
+   "start": 44.24,
+   "end": 44.32
+  },
+  {
+   "text": "when",
+   "start": 44.4,
+   "end": 44.56
+  },
+  {
+   "text": "you",
+   "start": 44.64,
+   "end": 44.72
+  },
+  {
+   "text": "hear",
+   "start": 44.84,
+   "end": 44.96
+  },
+  {
+   "text": "candidate,",
+   "start": 45.12,
+   "end": 46.08
+  },
+  {
+   "text": "hear",
+   "start": 46.16,
+   "end": 46.4
+  },
+  {
+   "text": "bright",
+   "start": 46.64,
+   "end": 46.96
+  },
+  {
+   "text": "white.",
+   "start": 47.04,
+   "end": 47.44
+  },
+  {
+   "text": "The",
+   "start": 47.84,
+   "end": 48
+  },
+  {
+   "text": "word",
+   "start": 48.08,
+   "end": 48.32
+  },
+  {
+   "text": "began",
+   "start": 48.4,
+   "end": 48.88
+  },
+  {
+   "text": "as",
+   "start": 48.96,
+   "end": 49.04
+  },
+  {
+   "text": "a",
+   "start": 49.08,
+   "end": 49.12
+  },
+  {
+   "text": "toga.",
+   "start": 49.2,
+   "end": 49.92
+  }
+ ],
+ "characters": 691
+}
