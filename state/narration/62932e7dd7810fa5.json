@@ -1,0 +1,688 @@
+{
+ "model": "elevenlabs/eleven-v4",
+ "voice": "callum",
+ "timing_source": "speech",
+ "words": [
+  {
+   "text": "My",
+   "start": 0,
+   "end": 0.24
+  },
+  {
+   "text": "name",
+   "start": 0.4,
+   "end": 0.56
+  },
+  {
+   "text": "is",
+   "start": 0.64,
+   "end": 0.8
+  },
+  {
+   "text": "Ezra",
+   "start": 0.88,
+   "end": 1.28
+  },
+  {
+   "text": "Vale.",
+   "start": 1.36,
+   "end": 1.84
+  },
+  {
+   "text": "I",
+   "start": 2.32,
+   "end": 2.4
+  },
+  {
+   "text": "keep",
+   "start": 2.48,
+   "end": 2.64
+  },
+  {
+   "text": "the",
+   "start": 2.68,
+   "end": 2.72
+  },
+  {
+   "text": "night",
+   "start": 2.8,
+   "end": 3.04
+  },
+  {
+   "text": "post",
+   "start": 3.12,
+   "end": 3.44
+  },
+  {
+   "text": "in",
+   "start": 3.48,
+   "end": 3.52
+  },
+  {
+   "text": "a",
+   "start": 3.6,
+   "end": 3.64
+  },
+  {
+   "text": "lookout",
+   "start": 3.68,
+   "end": 4.08
+  },
+  {
+   "text": "tower,",
+   "start": 4.28,
+   "end": 4.8
+  },
+  {
+   "text": "and",
+   "start": 4.88,
+   "end": 4.96
+  },
+  {
+   "text": "the",
+   "start": 5,
+   "end": 5.04
+  },
+  {
+   "text": "post",
+   "start": 5.12,
+   "end": 5.44
+  },
+  {
+   "text": "comes",
+   "start": 5.52,
+   "end": 5.84
+  },
+  {
+   "text": "with",
+   "start": 5.92,
+   "end": 6
+  },
+  {
+   "text": "a",
+   "start": 6.08,
+   "end": 6.12
+  },
+  {
+   "text": "book",
+   "start": 6.16,
+   "end": 6.32
+  },
+  {
+   "text": "of",
+   "start": 6.4,
+   "end": 6.48
+  },
+  {
+   "text": "rules.",
+   "start": 6.56,
+   "end": 7.12
+  },
+  {
+   "text": "The",
+   "start": 7.6,
+   "end": 7.68
+  },
+  {
+   "text": "rule",
+   "start": 7.76,
+   "end": 7.92
+  },
+  {
+   "text": "book",
+   "start": 8,
+   "end": 8.24
+  },
+  {
+   "text": "sits",
+   "start": 8.28,
+   "end": 8.48
+  },
+  {
+   "text": "on",
+   "start": 8.52,
+   "end": 8.56
+  },
+  {
+   "text": "the",
+   "start": 8.64,
+   "end": 8.72
+  },
+  {
+   "text": "desk",
+   "start": 8.8,
+   "end": 9.12
+  },
+  {
+   "text": "by",
+   "start": 9.2,
+   "end": 9.28
+  },
+  {
+   "text": "the",
+   "start": 9.36,
+   "end": 9.44
+  },
+  {
+   "text": "window.",
+   "start": 9.52,
+   "end": 10
+  },
+  {
+   "text": "I",
+   "start": 10.48,
+   "end": 10.56
+  },
+  {
+   "text": "read",
+   "start": 10.64,
+   "end": 10.8
+  },
+  {
+   "text": "it",
+   "start": 10.88,
+   "end": 10.96
+  },
+  {
+   "text": "every",
+   "start": 11.04,
+   "end": 11.28
+  },
+  {
+   "text": "night,",
+   "start": 11.36,
+   "end": 11.76
+  },
+  {
+   "text": "before",
+   "start": 12,
+   "end": 12.32
+  },
+  {
+   "text": "the",
+   "start": 12.36,
+   "end": 12.4
+  },
+  {
+   "text": "lamp",
+   "start": 12.48,
+   "end": 12.72
+  },
+  {
+   "text": "goes",
+   "start": 12.8,
+   "end": 13.04
+  },
+  {
+   "text": "on.",
+   "start": 13.12,
+   "end": 13.8
+  },
+  {
+   "text": "Rule",
+   "start": 14.24,
+   "end": 14.48
+  },
+  {
+   "text": "one:",
+   "start": 14.64,
+   "end": 15.44
+  },
+  {
+   "text": "watch",
+   "start": 15.52,
+   "end": 15.84
+  },
+  {
+   "text": "beyond",
+   "start": 15.92,
+   "end": 16.32
+  },
+  {
+   "text": "the",
+   "start": 16.4,
+   "end": 16.48
+  },
+  {
+   "text": "trees.",
+   "start": 16.56,
+   "end": 17.2
+  },
+  {
+   "text": "Rule",
+   "start": 17.68,
+   "end": 17.92
+  },
+  {
+   "text": "two:",
+   "start": 18.08,
+   "end": 18.8
+  },
+  {
+   "text": "report",
+   "start": 19.04,
+   "end": 19.28
+  },
+  {
+   "text": "any",
+   "start": 19.44,
+   "end": 19.68
+  },
+  {
+   "text": "flicker",
+   "start": 19.76,
+   "end": 20.08
+  },
+  {
+   "text": "of",
+   "start": 20.16,
+   "end": 20.24
+  },
+  {
+   "text": "light.",
+   "start": 20.32,
+   "end": 21
+  },
+  {
+   "text": "Rule",
+   "start": 21.28,
+   "end": 21.52
+  },
+  {
+   "text": "three:",
+   "start": 21.68,
+   "end": 22.56
+  },
+  {
+   "text": "never",
+   "start": 22.64,
+   "end": 22.96
+  },
+  {
+   "text": "cross",
+   "start": 23.12,
+   "end": 23.44
+  },
+  {
+   "text": "out",
+   "start": 23.56,
+   "end": 23.68
+  },
+  {
+   "text": "a",
+   "start": 23.72,
+   "end": 23.76
+  },
+  {
+   "text": "rule.",
+   "start": 23.84,
+   "end": 24.68
+  },
+  {
+   "text": "Tonight,",
+   "start": 25.12,
+   "end": 25.92
+  },
+  {
+   "text": "someone",
+   "start": 26,
+   "end": 26.4
+  },
+  {
+   "text": "has",
+   "start": 26.48,
+   "end": 26.56
+  },
+  {
+   "text": "crossed",
+   "start": 26.64,
+   "end": 26.96
+  },
+  {
+   "text": "out",
+   "start": 27.04,
+   "end": 27.2
+  },
+  {
+   "text": "rule",
+   "start": 27.36,
+   "end": 27.6
+  },
+  {
+   "text": "three.",
+   "start": 27.76,
+   "end": 28.48
+  },
+  {
+   "text": "It",
+   "start": 28.8,
+   "end": 28.88
+  },
+  {
+   "text": "is",
+   "start": 28.96,
+   "end": 29.04
+  },
+  {
+   "text": "not",
+   "start": 29.12,
+   "end": 29.28
+  },
+  {
+   "text": "my",
+   "start": 29.44,
+   "end": 29.6
+  },
+  {
+   "text": "handwriting.",
+   "start": 29.68,
+   "end": 30.4
+  },
+  {
+   "text": "Outside,",
+   "start": 31.04,
+   "end": 31.92
+  },
+  {
+   "text": "the",
+   "start": 32,
+   "end": 32.08
+  },
+  {
+   "text": "trees",
+   "start": 32.28,
+   "end": 32.48
+  },
+  {
+   "text": "lean",
+   "start": 32.56,
+   "end": 32.8
+  },
+  {
+   "text": "closer",
+   "start": 32.88,
+   "end": 33.28
+  },
+  {
+   "text": "than",
+   "start": 33.36,
+   "end": 33.44
+  },
+  {
+   "text": "they",
+   "start": 33.52,
+   "end": 33.6
+  },
+  {
+   "text": "did",
+   "start": 33.68,
+   "end": 33.76
+  },
+  {
+   "text": "last",
+   "start": 33.84,
+   "end": 34.16
+  },
+  {
+   "text": "night.",
+   "start": 34.24,
+   "end": 34.56
+  },
+  {
+   "text": "And",
+   "start": 35.04,
+   "end": 35.12
+  },
+  {
+   "text": "the",
+   "start": 35.2,
+   "end": 35.28
+  },
+  {
+   "text": "path",
+   "start": 35.36,
+   "end": 35.6
+  },
+  {
+   "text": "I",
+   "start": 35.68,
+   "end": 35.76
+  },
+  {
+   "text": "walk",
+   "start": 35.84,
+   "end": 36.08
+  },
+  {
+   "text": "in",
+   "start": 36.16,
+   "end": 36.24
+  },
+  {
+   "text": "on",
+   "start": 36.32,
+   "end": 36.4
+  },
+  {
+   "text": "every",
+   "start": 36.56,
+   "end": 36.8
+  },
+  {
+   "text": "evening",
+   "start": 36.88,
+   "end": 37.28
+  },
+  {
+   "text": "is",
+   "start": 37.36,
+   "end": 37.44
+  },
+  {
+   "text": "gone.",
+   "start": 37.52,
+   "end": 38
+  },
+  {
+   "text": "Below",
+   "start": 38.64,
+   "end": 38.96
+  },
+  {
+   "text": "it,",
+   "start": 39.04,
+   "end": 39.52
+  },
+  {
+   "text": "someone",
+   "start": 39.6,
+   "end": 39.92
+  },
+  {
+   "text": "has",
+   "start": 40,
+   "end": 40.16
+  },
+  {
+   "text": "added",
+   "start": 40.24,
+   "end": 40.48
+  },
+  {
+   "text": "a",
+   "start": 40.56,
+   "end": 40.64
+  },
+  {
+   "text": "new",
+   "start": 40.72,
+   "end": 40.88
+  },
+  {
+   "text": "line.",
+   "start": 41.04,
+   "end": 41.52
+  },
+  {
+   "text": "Rule",
+   "start": 42.16,
+   "end": 42.4
+  },
+  {
+   "text": "four:",
+   "start": 42.56,
+   "end": 43.44
+  },
+  {
+   "text": "if",
+   "start": 43.52,
+   "end": 43.6
+  },
+  {
+   "text": "the",
+   "start": 43.68,
+   "end": 43.76
+  },
+  {
+   "text": "path",
+   "start": 43.84,
+   "end": 44.08
+  },
+  {
+   "text": "is",
+   "start": 44.16,
+   "end": 44.24
+  },
+  {
+   "text": "gone,",
+   "start": 44.32,
+   "end": 45.12
+  },
+  {
+   "text": "you",
+   "start": 45.2,
+   "end": 45.28
+  },
+  {
+   "text": "were",
+   "start": 45.36,
+   "end": 45.44
+  },
+  {
+   "text": "never",
+   "start": 45.52,
+   "end": 45.76
+  },
+  {
+   "text": "here.",
+   "start": 45.92,
+   "end": 46.32
+  },
+  {
+   "text": "The",
+   "start": 47.04,
+   "end": 47.12
+  },
+  {
+   "text": "duty",
+   "start": 47.16,
+   "end": 47.44
+  },
+  {
+   "text": "log",
+   "start": 47.52,
+   "end": 47.76
+  },
+  {
+   "text": "on",
+   "start": 47.8,
+   "end": 47.84
+  },
+  {
+   "text": "the",
+   "start": 47.92,
+   "end": 48
+  },
+  {
+   "text": "desk",
+   "start": 48.08,
+   "end": 48.4
+  },
+  {
+   "text": "holds",
+   "start": 48.48,
+   "end": 48.8
+  },
+  {
+   "text": "every",
+   "start": 48.88,
+   "end": 49.12
+  },
+  {
+   "text": "shift",
+   "start": 49.28,
+   "end": 49.52
+  },
+  {
+   "text": "I",
+   "start": 49.6,
+   "end": 49.68
+  },
+  {
+   "text": "have",
+   "start": 49.76,
+   "end": 49.84
+  },
+  {
+   "text": "ever",
+   "start": 49.92,
+   "end": 50.08
+  },
+  {
+   "text": "worked.",
+   "start": 50.24,
+   "end": 50.64
+  },
+  {
+   "text": "Tonight,",
+   "start": 51.2,
+   "end": 52.08
+  },
+  {
+   "text": "every",
+   "start": 52.2,
+   "end": 52.32
+  },
+  {
+   "text": "one",
+   "start": 52.48,
+   "end": 52.64
+  },
+  {
+   "text": "is",
+   "start": 52.72,
+   "end": 52.88
+  },
+  {
+   "text": "signed",
+   "start": 53.08,
+   "end": 53.28
+  },
+  {
+   "text": "by",
+   "start": 53.36,
+   "end": 53.44
+  },
+  {
+   "text": "someone",
+   "start": 53.6,
+   "end": 53.92
+  },
+  {
+   "text": "else.",
+   "start": 54.12,
+   "end": 54.64
+  }
+ ],
+ "characters": 692
+}
