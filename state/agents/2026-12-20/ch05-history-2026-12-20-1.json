@@ -204,5 +204,43 @@
     "narration": "The evening of 9 November 1989 is now known as the night the Wall came down. It began with one announcement, made too early."
    }
   ]
+ },
+ "facts_checked": [
+  {
+   "id": "f1",
+   "claim": "A Politburo press conference on 9 November 1989 prematurely announced that East Germans could travel without restrictions.",
+   "source_url": "https://en.wikipedia.org/wiki/Fall_of_the_Berlin_Wall",
+   "quote": "The fall of the Berlin Wall along with the fall of the inner German border occurred after a Politburo press conference on 9 November 1989 prematurely announced that East Germans could travel without restrictions after, in the decades before, hu…",
+   "verified": true,
+   "why": "quote found on the page"
+  },
+  {
+   "id": "f2",
+   "claim": "The announcement was made by Günter Schabowski at an hour-long press conference.",
+   "source_url": "https://en.wikipedia.org/wiki/Fall_of_the_Berlin_Wall",
+   "quote": "The press conference on 9 November 1989 by Günter Schabowski (seated on stage, second from right) and other East German officials which led to the fall of the Wall.",
+   "verified": true,
+   "why": "quote found on the page"
+  },
+  {
+   "id": "f3",
+   "claim": "The misinformation caused crowds to gather at Berlin border crossings, which confused border guards who then eventually let them pass in the late evening.",
+   "source_url": "https://en.wikipedia.org/wiki/Fall_of_the_Berlin_Wall",
+   "quote": "Soon, people gathered at Berlin border crossings , citing the news that were broadcast in East and West, and puzzled border guards eventually let them pass in the late evening hours, with live television broadcasting worldwide.",
+   "verified": true,
+   "why": "quote found on the page"
+  },
+  {
+   "id": "f4",
+   "claim": "The evening of 9 November 1989 is known as the night the Wall came down.",
+   "source_url": "https://en.wikipedia.org/wiki/Fall_of_the_Berlin_Wall",
+   "quote": "The evening of 9 November 1989 is known as the night the Wall came down.",
+   "verified": true,
+   "why": "quote found on the page"
+  }
+ ],
+ "result": {
+  "script": "channels/ch05-history/scripts/auto/2026-12-20-1-the-announcement-that-came-too-early-the-night-the-berlin-wa.md",
+  "problems": []
  }
 }

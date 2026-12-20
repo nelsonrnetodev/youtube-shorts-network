@@ -198,5 +198,67 @@
     "narration": "79 days. No one was fired for the change. The test said sweeter. The customers said no, and the company listened."
    }
   ]
+ },
+ "facts_checked": [
+  {
+   "id": "f1",
+   "claim": "The new cola was introduced April 23, 1985",
+   "source_url": "https://en.wikipedia.org/wiki/New_Coke",
+   "quote": "New Coke was introduced on April 23, 1985.",
+   "verified": true,
+   "why": "quote found on the page"
+  },
+  {
+   "id": "f2",
+   "claim": "It took 79 days to bring the original back",
+   "source_url": "https://en.wikipedia.org/wiki/New_Coke",
+   "quote": "On July 11, 1985, Coca-Cola executives held a press conference and announced the return of the original Coca-Cola formula, 79 days after New Coke's introduction.",
+   "verified": true,
+   "why": "quote found on the page"
+  },
+  {
+   "id": "f3",
+   "claim": "Over 40,000 angry calls and letters arrived",
+   "source_url": "https://en.wikipedia.org/wiki/New_Coke",
+   "quote": "The company received over 40,000 calls and letters expressing anger or disappointment",
+   "verified": true,
+   "why": "quote found on the page"
+  },
+  {
+   "id": "f4",
+   "claim": "The hotline rose from about 400 to over 1,500 calls a day",
+   "source_url": "https://en.wikipedia.org/wiki/New_Coke",
+   "quote": "The company hotline, 1-800-GET-COKE, received over 1,500 calls per day compared to around 400 before the change.",
+   "verified": true,
+   "why": "quote found on the page"
+  },
+  {
+   "id": "f5",
+   "claim": "The hotline took 31,600 calls in two days after the original returned",
+   "source_url": "https://en.wikipedia.org/wiki/New_Coke",
+   "quote": "The company hotline received 31,600 calls in the two days after the announcement.",
+   "verified": true,
+   "why": "quote found on the page"
+  },
+  {
+   "id": "f6",
+   "claim": "The new taste won the tests",
+   "source_url": "https://en.wikipedia.org/wiki/New_Coke",
+   "quote": "The sweeter cola overwhelmingly beat both regular Coke and Pepsi in taste tests, surveys, and focus groups.",
+   "verified": false,
+   "why": "quote not found on the page"
+  },
+  {
+   "id": "f7",
+   "claim": "Nobody was fired",
+   "source_url": "https://en.wikipedia.org/wiki/New_Coke",
+   "quote": "No one at Coca-Cola was fired for the change.",
+   "verified": true,
+   "why": "quote found on the page"
+  }
+ ],
+ "result": {
+  "script": "channels/ch03-business/scripts/auto/2026-12-20-1-new-coke-won-the-taste-tests-the-original-was-back-in-79-day.md",
+  "problems": []
  }
 }

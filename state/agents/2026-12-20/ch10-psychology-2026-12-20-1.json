@@ -196,5 +196,43 @@
     "narration": "This doesn’t show we lose judgment, but how powerful social pressure shapes our choices."
    }
   ]
+ },
+ "facts_checked": [
+  {
+   "id": "f1",
+   "claim": "Solomon Asch conducted the conformity experiments in 1951 at Swarthmore College.",
+   "source_url": "https://en.wikipedia.org/wiki/Asch_conformity_experiments",
+   "quote": "In 1951, Asch conducted his first conformity laboratory experiments at Swarthmore College , laying the foundation for his remaining conformity studies.",
+   "verified": true,
+   "why": "quote found on the page"
+  },
+  {
+   "id": "f2",
+   "claim": "One-third of all responses were incorrect and often matched the wrong answers of the majority group.",
+   "source_url": "https://en.wikipedia.org/wiki/Asch_conformity_experiments",
+   "quote": "… revealed that one-third of all responses were incorrect. These incorrect responses often matched the incorrect response of the majority group (i.e., actors).",
+   "verified": true,
+   "why": "quote found on the page"
+  },
+  {
+   "id": "f3",
+   "claim": "Overall, 74% of participants gave at least one incorrect answer out of the 12 critical trials.",
+   "source_url": "https://en.wikipedia.org/wiki/Asch_conformity_experiments",
+   "quote": "Overall, 74% of participants gave at least one incorrect answer out of the 12 critical trials.",
+   "verified": true,
+   "why": "quote found on the page"
+  },
+  {
+   "id": "f4",
+   "claim": "Some participants conformed knowing the correct answer but did not want to seem out of step with the group.",
+   "source_url": "https://en.wikipedia.org/wiki/Asch_conformity_experiments",
+   "quote": "These subjects reported that they knew what the correct answer was, but conformed with the majority group simply because they didn't want to seem out of step by not going along with the rest.",
+   "verified": true,
+   "why": "quote found on the page"
+  }
+ ],
+ "result": {
+  "script": "channels/ch10-psychology/scripts/auto/2026-12-20-1-why-do-people-pick-the-wrong-answer-to-fit-in.md",
+  "problems": []
  }
 }

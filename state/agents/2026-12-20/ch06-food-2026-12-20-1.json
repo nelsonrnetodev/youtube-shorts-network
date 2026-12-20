@@ -176,5 +176,59 @@
     "narration": "Retrogradation is the name for this starch dance, and it is directly related to staling. So next time your loaf goes hard, remember: stale isn't dry. It's starch, rearranged."
    }
   ]
+ },
+ "facts_checked": [
+  {
+   "id": "f1",
+   "claim": "Staling is not simply drying out through evaporation.",
+   "source_url": "https://en.wikipedia.org/wiki/Staling",
+   "quote": "Staling is not simply a drying-out process caused by evaporation.",
+   "verified": false,
+   "why": "quote not found on the page"
+  },
+  {
+   "id": "f2",
+   "claim": "Bread goes stale even in a moist environment.",
+   "source_url": "https://en.wikipedia.org/wiki/Staling",
+   "quote": "Bread will stale even in a moist environment and stales most rapidly at temperatures just above freezing.",
+   "verified": true,
+   "why": "quote found on the page"
+  },
+  {
+   "id": "f3",
+   "claim": "The hard texture comes from amylose and amylopectin molecules realigning and recrystallizing.",
+   "source_url": "https://en.wikipedia.org/wiki/Staling",
+   "quote": "stale bread's leathery, hard texture results from the starch amylose and amylopectin molecules realigning and causing recrystallisation.",
+   "verified": true,
+   "why": "quote found on the page"
+  },
+  {
+   "id": "f4",
+   "claim": "Bread kept in a refrigerator stales faster.",
+   "source_url": "https://en.wikipedia.org/wiki/Staling",
+   "quote": "bread stored in a refrigerator will have increased staling rates.",
+   "verified": true,
+   "why": "quote found on the page"
+  },
+  {
+   "id": "f5",
+   "claim": "Heating to 60 degrees Celsius can partly make stale bread fresh again.",
+   "source_url": "https://en.wikipedia.org/wiki/Staling",
+   "quote": "Stale bread can be partially made fresh again by heating to 60 °C (140 °F)",
+   "verified": true,
+   "why": "quote found on the page"
+  },
+  {
+   "id": "f6",
+   "claim": "Retrogradation is when starch chains realign as cooked starch cools, and it is directly related to bread staling.",
+   "source_url": "https://en.wikipedia.org/wiki/Retrogradation_(starch)",
+   "quote": "Retrogradation is directly related to the staling or aging of bread.",
+   "verified": true,
+   "why": "quote found on the page"
+  }
+ ],
+ "result": {
+  "script": "channels/ch06-food/scripts/auto/2026-12-20-1-stale-bread-isn-t-dry-its-starch-is-rearranging.md",
+  "problems": []
  }
 }

@@ -161,5 +161,9 @@
     "narration": "That rule was never for safety. It was the last line between this tower—and forever."
    }
   ]
+ },
+ "result": {
+  "script": "channels/ch09-horror/scripts/auto/2026-12-20-1-rule-three-of-the-night-watcher-s-post.md",
+  "problems": []
  }
 }

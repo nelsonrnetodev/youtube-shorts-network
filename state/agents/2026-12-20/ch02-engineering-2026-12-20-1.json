@@ -207,5 +207,43 @@
     "narration": "That hidden clutch inside your pencil is what lets it write smoothly and reliably, every time."
    }
   ]
+ },
+ "facts_checked": [
+  {
+   "id": "f1",
+   "claim": "Mechanical pencils have a tiny internal clutch mechanism that controls the lead feed with precision.",
+   "source_url": "https://en.wikipedia.org/wiki/Mechanical_pencil",
+   "quote": "Ratchet-based or \"repeater\" pencils are a variant of the clutch pencil, in which the lead is held in place by two or three small jaws inside a ring at the tip. The jaws are controlled by a button on the end or the side of the pencil.",
+   "verified": true,
+   "why": "quote found on the page"
+  },
+  {
+   "id": "f2",
+   "claim": "The clutch pencil uses internal jaws that open to advance the lead when the eraser cap is pressed.",
+   "source_url": "https://en.wikipedia.org/wiki/Mechanical_pencil",
+   "quote": "A typical clutch pencil is activated by pressing the eraser cap on the top, to open the jaws inside the tip and allow the lead to freely drop through from the barrel (or back into it when retracting).",
+   "verified": true,
+   "why": "quote found on the page"
+  },
+  {
+   "id": "f3",
+   "claim": "The jaws inside a clutch pencil allow controlled feed of the lead, preventing it from falling freely once engaged.",
+   "source_url": "https://en.wikipedia.org/wiki/Mechanical_pencil",
+   "quote": "In this design, the lead is advanced by a ratchet but only prevented from going back into the pencil, just held from falling by a small amount of friction.",
+   "verified": true,
+   "why": "quote found on the page"
+  },
+  {
+   "id": "f4",
+   "claim": "Some advanced mechanical pencils include a mechanism that rotates the lead slightly with each stroke to distribute wear evenly.",
+   "source_url": "https://en.wikipedia.org/wiki/Mechanical_pencil",
+   "quote": "An advanced ratchet type has a mechanism that rotates the pencil lead 9 degrees counter-clockwise every time the lead is pressed on to the paper (which counts as one stroke), to distribute wear evenly.",
+   "verified": true,
+   "why": "quote found on the page"
+  }
+ ],
+ "result": {
+  "script": "channels/ch02-engineering/scripts/auto/2026-12-20-1-inside-a-mechanical-pencil-the-lead-that-turns-9-degrees.md",
+  "problems": []
  }
 }

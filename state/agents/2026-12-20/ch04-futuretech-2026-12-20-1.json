@@ -186,5 +186,43 @@
     "narration": "Our Readiness Meter stops at pilot, short of scale. Promising, but not in everyday use yet."
    }
   ]
+ },
+ "facts_checked": [
+  {
+   "id": "f1",
+   "claim": "As of 2026, solid-state batteries have not reached scalability and commercialization.",
+   "source_url": "https://en.wikipedia.org/wiki/Solid-state_battery",
+   "quote": "As of 2026 , the solid-state battery market has yet to reach scalability and commercialization.",
+   "verified": true,
+   "why": "quote found on the page"
+  },
+  {
+   "id": "f2",
+   "claim": "Solid-state batteries offer safer energy storage by using solid electrolytes that only allow lithium ions to pass through, potentially solving flammability and stability issues.",
+   "source_url": "https://en.wikipedia.org/wiki/Solid-state_battery",
+   "quote": "The solid electrolyte acts as an ideal separator that allows only lithium ions to pass through, allowing solid-state batteries to potentially solve many liquid electrolyte Li-ion battery problems including flammability, voltage range, unstable electrode interface formation, cycling performance, and mechanical strength.",
+   "verified": true,
+   "why": "quote found on the page"
+  },
+  {
+   "id": "f3",
+   "claim": "Solid-state batteries can use metallic lithium for the anode and oxides or sulfides for the cathode, improving energy density.",
+   "source_url": "https://en.wikipedia.org/wiki/Solid-state_battery",
+   "quote": "Solid-state batteries can use metallic lithium for the anode and oxides or sulfides for the cathode , improving energy density.",
+   "verified": true,
+   "why": "quote found on the page"
+  },
+  {
+   "id": "f4",
+   "claim": "Challenges for solid-state batteries include chemical and electrochemical stability of the electrode-electrolyte interfaces, ionic conductivity at room temperature, mechanical compatibility, manufacturing scalability, and cost reduction.",
+   "source_url": "https://en.wikipedia.org/wiki/Solid-state_battery",
+   "quote": "To achieve widespread adoption over lithium ion batteries , solid-state batteries need to overcome many challenges, including the chemical and electrochemical stability of the electrode-electrolyte interfaces, ionic conductivity at room temperature, the mechanical compatibility of components during operational cycles, the scalability of manufacturing processes, and the reduction of industrial costs.",
+   "verified": true,
+   "why": "quote found on the page"
+  }
+ ],
+ "result": {
+  "script": "channels/ch04-futuretech/scripts/auto/2026-12-20-1-solid-state-batteries-could-be-safer-and-denser-so-where-are.md",
+  "problems": []
  }
 }

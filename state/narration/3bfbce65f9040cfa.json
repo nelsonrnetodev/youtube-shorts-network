@@ -1,0 +1,568 @@
+{
+ "model": "elevenlabs/eleven-v4",
+ "voice": "brian",
+ "timing_source": "speech",
+ "words": [
+  {
+   "text": "Say",
+   "start": 0,
+   "end": 0.24
+  },
+  {
+   "text": "hello",
+   "start": 0.32,
+   "end": 0.64
+  },
+  {
+   "text": "to",
+   "start": 0.72,
+   "end": 0.8
+  },
+  {
+   "text": "Voyager",
+   "start": 0.88,
+   "end": 1.28
+  },
+  {
+   "text": "1,",
+   "start": 1.36,
+   "end": 2.08
+  },
+  {
+   "text": "and",
+   "start": 2.16,
+   "end": 2.24
+  },
+  {
+   "text": "you",
+   "start": 2.32,
+   "end": 2.4
+  },
+  {
+   "text": "wait",
+   "start": 2.56,
+   "end": 2.72
+  },
+  {
+   "text": "two",
+   "start": 2.84,
+   "end": 2.96
+  },
+  {
+   "text": "days",
+   "start": 3.04,
+   "end": 3.36
+  },
+  {
+   "text": "for",
+   "start": 3.44,
+   "end": 3.48
+  },
+  {
+   "text": "the",
+   "start": 3.52,
+   "end": 3.6
+  },
+  {
+   "text": "answer.",
+   "start": 3.68,
+   "end": 4.08
+  },
+  {
+   "text": "Light",
+   "start": 4.64,
+   "end": 4.88
+  },
+  {
+   "text": "itself",
+   "start": 5,
+   "end": 5.44
+  },
+  {
+   "text": "needs",
+   "start": 5.52,
+   "end": 5.6
+  },
+  {
+   "text": "a",
+   "start": 5.68,
+   "end": 5.84
+  },
+  {
+   "text": "full",
+   "start": 5.92,
+   "end": 6.08
+  },
+  {
+   "text": "day",
+   "start": 6.16,
+   "end": 6.4
+  },
+  {
+   "text": "just",
+   "start": 6.48,
+   "end": 6.64
+  },
+  {
+   "text": "to",
+   "start": 6.68,
+   "end": 6.72
+  },
+  {
+   "text": "get",
+   "start": 6.8,
+   "end": 6.96
+  },
+  {
+   "text": "there.",
+   "start": 7.08,
+   "end": 7.68
+  },
+  {
+   "text": "Voyager",
+   "start": 8.16,
+   "end": 8.72
+  },
+  {
+   "text": "1",
+   "start": 8.88,
+   "end": 8.96
+  },
+  {
+   "text": "has",
+   "start": 9.12,
+   "end": 9.16
+  },
+  {
+   "text": "been",
+   "start": 9.2,
+   "end": 9.28
+  },
+  {
+   "text": "exploring",
+   "start": 9.52,
+   "end": 9.8
+  },
+  {
+   "text": "our",
+   "start": 9.84,
+   "end": 10
+  },
+  {
+   "text": "solar",
+   "start": 10.12,
+   "end": 10.32
+  },
+  {
+   "text": "system",
+   "start": 10.64,
+   "end": 10.72
+  },
+  {
+   "text": "since",
+   "start": 10.96,
+   "end": 11.04
+  },
+  {
+   "text": "1977.",
+   "start": 11.12,
+   "end": 12.92
+  },
+  {
+   "text": "It",
+   "start": 12.96,
+   "end": 13.04
+  },
+  {
+   "text": "is",
+   "start": 13.12,
+   "end": 13.24
+  },
+  {
+   "text": "the",
+   "start": 13.36,
+   "end": 13.52
+  },
+  {
+   "text": "first",
+   "start": 13.68,
+   "end": 13.76
+  },
+  {
+   "text": "human-made",
+   "start": 14.08,
+   "end": 14.4
+  },
+  {
+   "text": "object",
+   "start": 14.8,
+   "end": 14.88
+  },
+  {
+   "text": "to",
+   "start": 14.96,
+   "end": 15.04
+  },
+  {
+   "text": "venture",
+   "start": 15.36,
+   "end": 15.44
+  },
+  {
+   "text": "into",
+   "start": 15.68,
+   "end": 15.84
+  },
+  {
+   "text": "interstellar",
+   "start": 16,
+   "end": 16.32
+  },
+  {
+   "text": "space.",
+   "start": 16.8,
+   "end": 17.48
+  },
+  {
+   "text": "Now",
+   "start": 17.6,
+   "end": 17.68
+  },
+  {
+   "text": "it",
+   "start": 17.76,
+   "end": 17.84
+  },
+  {
+   "text": "is",
+   "start": 17.92,
+   "end": 18
+  },
+  {
+   "text": "16.094",
+   "start": 18.24,
+   "end": 18.56
+  },
+  {
+   "text": "billion",
+   "start": 18.8,
+   "end": 20.56
+  },
+  {
+   "text": "miles",
+   "start": 20.72,
+   "end": 20.96
+  },
+  {
+   "text": "from",
+   "start": 21.04,
+   "end": 21.2
+  },
+  {
+   "text": "Earth.",
+   "start": 21.36,
+   "end": 22.08
+  },
+  {
+   "text": "That",
+   "start": 22.16,
+   "end": 22.24
+  },
+  {
+   "text": "is",
+   "start": 22.32,
+   "end": 22.36
+  },
+  {
+   "text": "the",
+   "start": 22.4,
+   "end": 22.48
+  },
+  {
+   "text": "distance",
+   "start": 22.88,
+   "end": 22.96
+  },
+  {
+   "text": "light",
+   "start": 23.12,
+   "end": 23.2
+  },
+  {
+   "text": "travels",
+   "start": 23.28,
+   "end": 23.68
+  },
+  {
+   "text": "in",
+   "start": 23.76,
+   "end": 23.88
+  },
+  {
+   "text": "24",
+   "start": 24,
+   "end": 24.32
+  },
+  {
+   "text": "hours,",
+   "start": 24.64,
+   "end": 25.2
+  },
+  {
+   "text": "also",
+   "start": 25.36,
+   "end": 25.44
+  },
+  {
+   "text": "known",
+   "start": 25.68,
+   "end": 25.76
+  },
+  {
+   "text": "as",
+   "start": 25.84,
+   "end": 26.08
+  },
+  {
+   "text": "1",
+   "start": 26.24,
+   "end": 26.32
+  },
+  {
+   "text": "light-day.",
+   "start": 26.48,
+   "end": 27.4
+  },
+  {
+   "text": "It",
+   "start": 27.44,
+   "end": 27.52
+  },
+  {
+   "text": "is",
+   "start": 27.6,
+   "end": 27.68
+  },
+  {
+   "text": "the",
+   "start": 27.84,
+   "end": 28
+  },
+  {
+   "text": "first",
+   "start": 28.16,
+   "end": 28.24
+  },
+  {
+   "text": "human-made",
+   "start": 28.56,
+   "end": 28.88
+  },
+  {
+   "text": "object",
+   "start": 29.2,
+   "end": 29.28
+  },
+  {
+   "text": "to",
+   "start": 29.36,
+   "end": 29.48
+  },
+  {
+   "text": "reach",
+   "start": 29.6,
+   "end": 29.68
+  },
+  {
+   "text": "that",
+   "start": 29.76,
+   "end": 29.84
+  },
+  {
+   "text": "distance.",
+   "start": 30.24,
+   "end": 30.96
+  },
+  {
+   "text": "A",
+   "start": 31.04,
+   "end": 31.2
+  },
+  {
+   "text": "radio",
+   "start": 31.36,
+   "end": 31.52
+  },
+  {
+   "text": "signal",
+   "start": 31.84,
+   "end": 31.96
+  },
+  {
+   "text": "takes",
+   "start": 32.08,
+   "end": 32.12
+  },
+  {
+   "text": "an",
+   "start": 32.16,
+   "end": 32.36
+  },
+  {
+   "text": "entire",
+   "start": 32.56,
+   "end": 32.92
+  },
+  {
+   "text": "day",
+   "start": 33.04,
+   "end": 33.08
+  },
+  {
+   "text": "to",
+   "start": 33.12,
+   "end": 33.2
+  },
+  {
+   "text": "reach",
+   "start": 33.36,
+   "end": 33.4
+  },
+  {
+   "text": "the",
+   "start": 33.44,
+   "end": 33.6
+  },
+  {
+   "text": "spacecraft",
+   "start": 33.76,
+   "end": 34.08
+  },
+  {
+   "text": "now.",
+   "start": 34.32,
+   "end": 34.96
+  },
+  {
+   "text": "Then",
+   "start": 35.04,
+   "end": 35.12
+  },
+  {
+   "text": "you",
+   "start": 35.2,
+   "end": 35.32
+  },
+  {
+   "text": "wait",
+   "start": 35.44,
+   "end": 35.52
+  },
+  {
+   "text": "two",
+   "start": 35.68,
+   "end": 35.76
+  },
+  {
+   "text": "days",
+   "start": 36.08,
+   "end": 36.2
+  },
+  {
+   "text": "before",
+   "start": 36.32,
+   "end": 36.4
+  },
+  {
+   "text": "you",
+   "start": 36.56,
+   "end": 36.72
+  },
+  {
+   "text": "finally",
+   "start": 36.88,
+   "end": 36.92
+  },
+  {
+   "text": "get",
+   "start": 36.96,
+   "end": 37.04
+  },
+  {
+   "text": "a",
+   "start": 37.227,
+   "end": 37.413
+  },
+  {
+   "text": "response.",
+   "start": 37.6,
+   "end": 38.24
+  },
+  {
+   "text": "So",
+   "start": 38.4,
+   "end": 38.48
+  },
+  {
+   "text": "say",
+   "start": 38.64,
+   "end": 38.8
+  },
+  {
+   "text": "hello",
+   "start": 38.96,
+   "end": 39
+  },
+  {
+   "text": "to",
+   "start": 39.04,
+   "end": 39.2
+  },
+  {
+   "text": "Voyager",
+   "start": 39.28,
+   "end": 39.68
+  },
+  {
+   "text": "1.",
+   "start": 39.92,
+   "end": 40.48
+  },
+  {
+   "text": "Then",
+   "start": 40.56,
+   "end": 40.64
+  },
+  {
+   "text": "go",
+   "start": 40.8,
+   "end": 40.96
+  },
+  {
+   "text": "home,",
+   "start": 41.12,
+   "end": 41.52
+  },
+  {
+   "text": "and",
+   "start": 41.6,
+   "end": 41.72
+  },
+  {
+   "text": "wait",
+   "start": 41.84,
+   "end": 41.92
+  },
+  {
+   "text": "two",
+   "start": 42,
+   "end": 42.16
+  },
+  {
+   "text": "days.",
+   "start": 42.32,
+   "end": 42.64
+  }
+ ],
+ "characters": 600
+}

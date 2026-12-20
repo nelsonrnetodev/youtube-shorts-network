@@ -203,5 +203,75 @@
     "narration": "So, 2 of 44 landlocked countries are landlocked twice over. Which odd corner of your country would you put on this map?"
    }
   ]
+ },
+ "facts_checked": [
+  {
+   "id": "f1",
+   "claim": "There are 44 landlocked countries, and two of them are doubly landlocked: Liechtenstein and Uzbekistan.",
+   "source_url": "https://en.wikipedia.org/wiki/Doubly_landlocked_country",
+   "quote": "there are 44 landlocked countries, two of them doubly landlocked due to being surrounded by other landlocked nations (Liechtenstein and Uzbekistan)",
+   "verified": true,
+   "why": "quote found on the page"
+  },
+  {
+   "id": "f4",
+   "claim": "Uzbekistan gained independence in 1991 and became the second doubly landlocked country.",
+   "source_url": "https://en.wikipedia.org/wiki/Doubly_landlocked_country",
+   "quote": "gained its independence with the dissolution of the latter in 1991 and became the second doubly landlocked country.",
+   "verified": true,
+   "why": "quote found on the page"
+  },
+  {
+   "id": "f5",
+   "claim": "Uzbekistan's doubly landlocked status depends on whether the Caspian Sea is considered a lake or a sea.",
+   "source_url": "https://en.wikipedia.org/wiki/Doubly_landlocked_country",
+   "quote": "However, Uzbekistan's doubly landlocked status depends on whether the Caspian Sea is considered a lake or a sea.",
+   "verified": true,
+   "why": "quote found on the page"
+  },
+  {
+   "id": "f6",
+   "claim": "Liechtenstein has no boat access even though it lies along the Rhine, which is not navigable that far upstream.",
+   "source_url": "https://en.wikipedia.org/wiki/Doubly_landlocked_country",
+   "quote": "Liechtenstein has no boat access, even though it is located along the Rhine, as the Rhine is not navigable that far upstream.",
+   "verified": true,
+   "why": "quote found on the page"
+  },
+  {
+   "id": "f2",
+   "claim": "Uzbekistan borders Turkmenistan and Afghanistan to the southwest, Tajikistan to the southeast and Kyrgyzstan to the northeast.",
+   "source_url": "https://en.wikipedia.org/wiki/Uzbekistan",
+   "quote": "north and northwest, Turkmenistan and Afghanistan to the southwest, Tajikistan to the southeast, and Kyrgyzstan to the northeast",
+   "verified": true,
+   "why": "quote found on the page"
+  },
+  {
+   "id": "f7",
+   "claim": "Uzbekistan is the only Central Asian state to border all the other four.",
+   "source_url": "https://en.wikipedia.org/wiki/Uzbekistan",
+   "quote": "Uzbekistan is one of the largest Central Asian states and the only Central Asian state to border all the other four.",
+   "verified": true,
+   "why": "quote found on the page"
+  },
+  {
+   "id": "f3",
+   "claim": "Austria-Hungary dissolved in 1918 and an independent, landlocked Austria was created.",
+   "source_url": "https://en.wikipedia.org/wiki/Doubly_landlocked_country",
+   "quote": "dissolution of Austria-Hungary in 1918 and creation of an independent, landlocked",
+   "verified": true,
+   "why": "quote found on the page"
+  },
+  {
+   "id": "f8",
+   "claim": "Liechtenstein was the sole doubly landlocked country until 1938.",
+   "source_url": "https://en.wikipedia.org/wiki/Doubly_landlocked_country",
+   "quote": "Liechtenstein became the sole doubly landlocked country until 1938.",
+   "verified": true,
+   "why": "quote found on the page"
+  }
+ ],
+ "result": {
+  "script": "channels/ch07-maps/scripts/auto/2026-12-20-1-only-two-countries-are-landlocked-by-landlocked-neighbours.md",
+  "problems": []
  }
 }

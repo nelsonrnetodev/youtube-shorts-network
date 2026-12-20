@@ -187,5 +187,51 @@
     "narration": "So when you hear candidate, hear bright white. Every candidate began as a toga."
    }
   ]
+ },
+ "facts_checked": [
+  {
+   "id": "f1",
+   "claim": "In ancient Rome, men seeking political office would usually wear the toga candida, a toga chalked and bleached to be bright white.",
+   "source_url": "https://en.wikipedia.org/wiki/Candidate",
+   "quote": "a toga chalked and bleached to be bright white at speeches",
+   "verified": true,
+   "why": "quote found on the page"
+  },
+  {
+   "id": "f2",
+   "claim": "The toga candida is the etymological source of the word candidate.",
+   "source_url": "https://en.wikipedia.org/wiki/Toga",
+   "quote": "Toga candida is the etymological source of the word candidate",
+   "verified": true,
+   "why": "quote found on the page"
+  },
+  {
+   "id": "f3",
+   "claim": "The toga was usually woven from white wool and worn over a tunic.",
+   "source_url": "https://en.wikipedia.org/wiki/Toga",
+   "quote": "It was usually woven from white wool",
+   "verified": true,
+   "why": "quote found on the page"
+  },
+  {
+   "id": "f4",
+   "claim": "Senators had their togas expensively laundered to an exceptional, snowy white, while lower ranking citizens wore a duller shade.",
+   "source_url": "https://en.wikipedia.org/wiki/Toga",
+   "quote": "Senatorial versions were expensively laundered to an exceptional, snowy white; those of lower ranking citizens were a duller shade, more cheaply laundered.",
+   "verified": true,
+   "why": "quote found on the page"
+  },
+  {
+   "id": "f5",
+   "claim": "Roman candidates campaigned largely on personal virtue, family reputation, or gifts distributed to voters.",
+   "source_url": "https://en.wikipedia.org/wiki/Roman_elections",
+   "quote": "Candidates campaigned largely on their own personal virtue, personal or family reputation, or gifts distributed to voters.",
+   "verified": true,
+   "why": "quote found on the page"
+  }
+ ],
+ "result": {
+  "script": "channels/ch08-words/scripts/auto/2026-12-20-1-candidate-comes-from-a-bright-white-toga.md",
+  "problems": []
  }
 }

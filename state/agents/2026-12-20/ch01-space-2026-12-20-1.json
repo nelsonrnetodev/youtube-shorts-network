@@ -179,5 +179,67 @@
     "narration": "So say hello to Voyager 1. Then go home, and wait two days."
    }
   ]
+ },
+ "facts_checked": [
+  {
+   "id": "f1",
+   "claim": "The spacecraft is 16.094 billion miles from Earth.",
+   "source_url": "https://science.nasa.gov/mission/voyager/where-are-voyager-1-and-voyager-2-now/",
+   "quote": "16.094 billion miles (25.902 billion kilometers)",
+   "verified": true,
+   "why": "quote found on the page"
+  },
+  {
+   "id": "f2",
+   "claim": "Voyager 1 is the first human-made object to reach one light-day from Earth.",
+   "source_url": "https://science.nasa.gov/mission/voyager/where-are-voyager-1-and-voyager-2-now/",
+   "quote": "Voyager 1 will be the first human-made object to reach this distance from Earth",
+   "verified": true,
+   "why": "quote found on the page"
+  },
+  {
+   "id": "f3",
+   "claim": "A message to Voyager gets its response after two days.",
+   "source_url": "https://science.nasa.gov/mission/voyager/where-are-voyager-1-and-voyager-2-now/",
+   "quote": "you send your message and then you go home and you wait two days before you finally get a response",
+   "verified": true,
+   "why": "quote found on the page"
+  },
+  {
+   "id": "f4",
+   "claim": "A radio signal takes an entire day to reach the spacecraft now.",
+   "source_url": "https://science.nasa.gov/mission/voyager/voyager-1/",
+   "quote": "a radio signal takes an entire day to reach the spacecraft now",
+   "verified": true,
+   "why": "quote found on the page"
+  },
+  {
+   "id": "f5",
+   "claim": "Voyager is the first human-made object to venture into interstellar space.",
+   "source_url": "https://science.nasa.gov/mission/voyager/voyager-1/",
+   "quote": "Voyager 1 is the first human-made object to venture into interstellar space.",
+   "verified": true,
+   "why": "quote found on the page"
+  },
+  {
+   "id": "f6",
+   "claim": "Voyager 1 has been exploring our solar system since 1977.",
+   "source_url": "https://science.nasa.gov/mission/voyager/voyager-1/",
+   "quote": "Voyager 1 has been exploring our solar system since 1977.",
+   "verified": true,
+   "why": "quote found on the page"
+  },
+  {
+   "id": "f7",
+   "claim": "One light-day is the distance light travels in 24 hours.",
+   "source_url": "https://science.nasa.gov/mission/voyager/where-are-voyager-1-and-voyager-2-now/",
+   "quote": "the distance light travels in 24 hours, also known as one light-day",
+   "verified": true,
+   "why": "quote found on the page"
+  }
+ ],
+ "result": {
+  "script": "channels/ch01-space/scripts/auto/2026-12-20-1-voyager-1-say-hello-then-wait-two-days-for-the-reply.md",
+  "problems": []
  }
 }
