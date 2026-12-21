@@ -1,0 +1,14 @@
+{
+ "source": "OpenRouter elevenlabs/eleven-v4, stock voice 'callum'",
+ "provider": "openrouter",
+ "model": "elevenlabs/eleven-v4",
+ "voice": "callum",
+ "timing_source": "speech",
+ "characters": 659,
+ "cache": "data/narration/f4d60f23a02da4af.raw.mp3",
+ "kind": "ai_voice",
+ "script": "/home/runner/work/youtube-shorts-network/youtube-shorts-network/channels/ch09-horror/scripts/auto/2026-12-20-1-the-archive-elevator-rings-after-midnight.md",
+ "duration_s": 58.27,
+ "engine": "OpenMotion native (HyperFrames 0.9.7 + GSAP 3.15.0)",
+ "inputs_sha": "1ea6ed208c6da81fb95915fe6481405fc9694d14684cdecc47ef878230ace2c1"
+}
