@@ -162,5 +162,9 @@
     "narration": "That’s when it hits me. The elevator bell rings for me still. And I’m still here, stuck in the ride. Forever."
    }
   ]
+ },
+ "result": {
+  "script": "channels/ch09-horror/scripts/auto/2026-12-20-1-the-archive-elevator-rings-after-midnight.md",
+  "problems": []
  }
 }

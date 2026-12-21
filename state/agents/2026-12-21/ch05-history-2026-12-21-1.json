@@ -195,5 +195,43 @@
     "narration": "The Emu War: ten rounds per bird, against an enemy that simply split up."
    }
   ]
+ },
+ "facts_checked": [
+  {
+   "id": "f1",
+   "claim": "The Emu War took place from 2 November to 10 December 1932.",
+   "source_url": "https://en.wikipedia.org/wiki/Emu_War",
+   "quote": "Date 2 November – 10 December 1932 (1 month, 1 week and 1 day)",
+   "verified": true,
+   "why": "quote found on the page"
+  },
+  {
+   "id": "f2",
+   "claim": "Australian soldiers armed with Lewis guns attempted to cull emus in Western Australia.",
+   "source_url": "https://en.wikipedia.org/wiki/Emu_War",
+   "quote": "Royal Australian Artillery soldiers armed with Lewis guns attempting to reduce emu numbers.",
+   "verified": true,
+   "why": "quote found on the page"
+  },
+  {
+   "id": "f3",
+   "claim": "The military killed 986 emus with 9,860 rounds of ammunition, approximately 10 rounds per kill.",
+   "source_url": "https://en.wikipedia.org/wiki/Emu_War",
+   "quote": "Meredith claimed 986 confirmed kills with 9,860 rounds, at a rate of exactly 10 rounds per confirmed kill.",
+   "verified": true,
+   "why": "quote found on the page"
+  },
+  {
+   "id": "f4",
+   "claim": "The operation was largely ineffective because emus split into small, alert groups, making them hard to kill.",
+   "source_url": "https://en.wikipedia.org/wiki/Emu_War",
+   "quote": "The emus split into small, alert and highly mobile groups making the operation uneconomic. Individual emus proved surprisingly hard to kill.",
+   "verified": true,
+   "why": "quote found on the page"
+  }
+ ],
+ "result": {
+  "script": "channels/ch05-history/scripts/auto/2026-12-21-1-australia-sent-lewis-guns-after-emus-it-didn-t-work.md",
+  "problems": []
  }
 }

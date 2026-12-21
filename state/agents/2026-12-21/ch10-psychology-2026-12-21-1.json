@@ -215,5 +215,75 @@
     "narration": "Burger's replication found rates virtually identical to Milgram's. So it does not show everyone obeys. It shows how much a room, and the people in it, can pull on you."
    }
   ]
+ },
+ "facts_checked": [
+  {
+   "id": "f1",
+   "claim": "The experiments began in August 1961 at Yale University.",
+   "source_url": "https://en.wikipedia.org/wiki/Milgram_experiment",
+   "quote": "The experiments began in August 1961 at Yale University",
+   "verified": true,
+   "why": "quote found on the page"
+  },
+  {
+   "id": "f2",
+   "claim": "The shock generator's voltage ranged from 15 to 450, rising in 15-volt steps for each wrong answer.",
+   "source_url": "https://en.wikipedia.org/wiki/Milgram_experiment",
+   "quote": "with the voltage increasing in 15-volt increments for each wrong answer",
+   "verified": false,
+   "why": "quote not found on the page"
+  },
+  {
+   "id": "f3",
+   "claim": "The volts ranged from 15 to 450.",
+   "source_url": "https://en.wikipedia.org/wiki/Milgram_experiment",
+   "quote": "The volts ranged from 15 to 450.",
+   "verified": true,
+   "why": "quote found on the page"
+  },
+  {
+   "id": "f4",
+   "claim": "In the first version, 65% went up to the full 450 volts.",
+   "source_url": "https://en.wikipedia.org/wiki/Milgram_experiment",
+   "quote": "65% went up to the full 450 volts.",
+   "verified": true,
+   "why": "quote found on the page"
+  },
+  {
+   "id": "f5",
+   "claim": "Milgram's poll predicted an average of 1.2 teachers out of 100 would inflict the maximum voltage.",
+   "source_url": "https://en.wikipedia.org/wiki/Milgram_experiment",
+   "quote": "(the range was from zero to 3 out of 100, with an average of 1.2) would be prepared to inflict the maximum voltage",
+   "verified": true,
+   "why": "quote found on the page"
+  },
+  {
+   "id": "f6",
+   "claim": "In Experiment 17, when two additional teachers refused to comply, only four of 40 participants continued.",
+   "source_url": "https://en.wikipedia.org/wiki/Milgram_experiment",
+   "quote": "In Experiment 17, when two additional teachers refused to comply, only four of 40 participants continued in the experiment.",
+   "verified": true,
+   "why": "quote found on the page"
+  },
+  {
+   "id": "f7",
+   "claim": "Burger's replication found obedience rates virtually identical to Milgram's 1961–62 results.",
+   "source_url": "https://en.wikipedia.org/wiki/Milgram_experiment",
+   "quote": "Burger found obedience rates virtually identical to those reported by Milgram in 1961–62",
+   "verified": true,
+   "why": "quote found on the page"
+  },
+  {
+   "id": "f8",
+   "claim": "The shocks were fake but would have been fatal if real.",
+   "source_url": "https://en.wikipedia.org/wiki/Milgram_experiment",
+   "quote": "These fake electric shocks gradually increased to levels that would have been fatal if they had been real.",
+   "verified": true,
+   "why": "quote found on the page"
+  }
+ ],
+ "result": {
+  "script": "channels/ch10-psychology/scripts/auto/2026-12-21-1-told-to-go-to-450-volts-most-teachers-did.md",
+  "problems": []
  }
 }

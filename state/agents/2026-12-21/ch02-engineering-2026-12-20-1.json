@@ -216,5 +216,51 @@
     "narration": "So behind every smooth typed word is a mechanical dance that stops jams before they start."
    }
   ]
+ },
+ "facts_checked": [
+  {
+   "id": "f1",
+   "claim": "By about 1910, mechanical typewriters had a standard design with each key attached to a typebar striking the ribbon and paper to print a character.",
+   "source_url": "https://en.wikipedia.org/wiki/Typewriter",
+   "quote": "By about 1910, the \"manual\" or \"mechanical\" typewriter had reached a somewhat standardized design. There were minor variations from one manufacturer to another, but most typewriters followed the concept that each key was attached to a typebar that had the corresponding letter molded, in reverse, into its striking head.",
+   "verified": true,
+   "why": "quote found on the page"
+  },
+  {
+   "id": "f2",
+   "claim": "Early mechanical typewriter typebars struck upwards against the bottom of the platen, making typed characters invisible until the carriage return.",
+   "source_url": "https://en.wikipedia.org/wiki/Typewriter",
+   "quote": "As with most other early typewriters, because the typebars struck upwards, the typist could not see the characters as they were typed. This arrangement, retronymically known as understrike would eventually give way to so-called frontstrike mechanisms in later, competing machines.",
+   "verified": true,
+   "why": "quote found on the page"
+  },
+  {
+   "id": "f3",
+   "claim": "The difficulty in frontstrike typewriters was ensuring that typebars reliably fell back into place after striking to avoid jamming.",
+   "source_url": "https://en.wikipedia.org/wiki/Typewriter",
+   "quote": "The difficulty with any other arrangement was ensuring the typebars fell back into place reliably when the key was released. This was eventually achieved with various ingenious mechanical designs and so-called \"visible typewriters\" which used frontstriking, in which the typebars struck forward against the front side of the platen, which became standard.",
+   "verified": true,
+   "why": "quote found on the page"
+  },
+  {
+   "id": "f4",
+   "claim": "The shift key introduced in 1878 physically shifted either the basket of typebars or the carriage to allow typing two characters per typebar.",
+   "source_url": "https://en.wikipedia.org/wiki/Typewriter",
+   "quote": "A significant innovation was the shift key , introduced with the Remington No. 2 in 1878. This key physically \"shifted\" either the basket of typebars, in which case the typewriter is described as \"basket shift\", or the paper-holding carriage, in which case the typewriter is described as \"carriage shift\". Either mechanism caused a different portion of the typebar to come in contact with the ribbon/platen.",
+   "verified": true,
+   "why": "quote found on the page"
+  },
+  {
+   "id": "f5",
+   "claim": "A small buildup of erasure detritus in narrow grooves could cause typebars to jam in a mechanical typewriter.",
+   "source_url": "https://en.wikipedia.org/wiki/Typewriter",
+   "quote": "Erasing detritus fell into the typewriter, a small buildup could cause the typebars to jam in their narrow supporting grooves.",
+   "verified": true,
+   "why": "quote found on the page"
+  }
+ ],
+ "result": {
+  "script": "channels/ch02-engineering/scripts/auto/2026-12-20-1-one-arm-two-characters-inside-a-mechanical-typewriter.md",
+  "problems": []
  }
 }

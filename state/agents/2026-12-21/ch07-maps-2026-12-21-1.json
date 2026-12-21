@@ -189,5 +189,59 @@
     "narration": "Gambia is the smallest country on the African mainland. Now tell us, which country near you has the strangest shape?"
    }
   ]
+ },
+ "facts_checked": [
+  {
+   "id": "f1",
+   "claim": "The Gambia's borders mirror the meandering Gambia River.",
+   "source_url": "https://en.wikipedia.org/wiki/The_Gambia",
+   "quote": "The Gambia is a small and narrow country whose borders mirror the meandering Gambia River.",
+   "verified": true,
+   "why": "quote found on the page"
+  },
+  {
+   "id": "f2",
+   "claim": "The Gambia is less than 50 kilometres wide at its widest point.",
+   "source_url": "https://en.wikipedia.org/wiki/The_Gambia",
+   "quote": "The Gambia is less than 50 kilometres (31 miles) wide at its widest point",
+   "verified": true,
+   "why": "quote found on the page"
+  },
+  {
+   "id": "f3",
+   "claim": "The Gambia is the smallest country on the African mainland.",
+   "source_url": "https://en.wikipedia.org/wiki/The_Gambia",
+   "quote": "It is the smallest country on the African mainland.",
+   "verified": true,
+   "why": "quote found on the page"
+  },
+  {
+   "id": "f4",
+   "claim": "Senegal surrounds the Gambia on three sides, with 80 km of Atlantic coastline.",
+   "source_url": "https://en.wikipedia.org/wiki/The_Gambia",
+   "quote": "Senegal surrounds the Gambia on three sides, with 80 km (50 mi) of coastline on the Atlantic Ocean marking its western extremity.",
+   "verified": true,
+   "why": "quote found on the page"
+  },
+  {
+   "id": "f5",
+   "claim": "The present boundaries were defined in 1889 after a UK-France agreement.",
+   "source_url": "https://en.wikipedia.org/wiki/The_Gambia",
+   "quote": "The present boundaries were defined in 1889 after an agreement between the United Kingdom and France.",
+   "verified": true,
+   "why": "quote found on the page"
+  },
+  {
+   "id": "f6",
+   "claim": "The final borders took nearly 15 years after the Paris meetings to determine.",
+   "source_url": "https://en.wikipedia.org/wiki/The_Gambia",
+   "quote": "it took nearly 15 years after the Paris meetings to determine the final borders of the Gambia.",
+   "verified": true,
+   "why": "quote found on the page"
+  }
+ ],
+ "result": {
+  "script": "channels/ch07-maps/scripts/auto/2026-12-21-1-the-country-shaped-like-a-river.md",
+  "problems": []
  }
 }

@@ -183,5 +183,43 @@
     "narration": "So the brown is not just color. Brown crust means flavor."
    }
   ]
+ },
+ "facts_checked": [
+  {
+   "id": "f1",
+   "claim": "The Maillard reaction gives bread crust its golden-brown color.",
+   "source_url": "https://en.wikipedia.org/wiki/Maillard_reaction",
+   "quote": "The crusts of most breads , such as this brioche , are golden-brown mostly as a result of the Maillard reaction.",
+   "verified": true,
+   "why": "quote found on the page"
+  },
+  {
+   "id": "f2",
+   "claim": "The Maillard reaction typically proceeds rapidly between 140 to 165 °C (280 to 330 °F).",
+   "source_url": "https://en.wikipedia.org/wiki/Maillard_reaction",
+   "quote": "The reaction is a form of non-enzymatic browning which typically proceeds rapidly from around 140 to 165 °C (280 to 330 °F).",
+   "verified": true,
+   "why": "quote found on the page"
+  },
+  {
+   "id": "f3",
+   "claim": "The Maillard reaction produces a complex mixture of molecules responsible for a range of aromas and flavors in cooked foods, including bread crust.",
+   "source_url": "https://en.wikipedia.org/wiki/Maillard_reaction",
+   "quote": "The reactive carbonyl group of the sugar reacts with the nucleophilic amino group of the amino acid and forms a complex mixture of poorly characterized molecules responsible for a range of aromas and flavors.",
+   "verified": true,
+   "why": "quote found on the page"
+  },
+  {
+   "id": "f4",
+   "claim": "The compound 6-Acetyl-2,3,4,5-tetrahydropyridine is responsible for the cracker-like flavor in baked goods such as bread.",
+   "source_url": "https://en.wikipedia.org/wiki/Maillard_reaction",
+   "quote": "6-Acetyl-2,3,4,5-tetrahydropyridine is responsible for the biscuit or cracker-like flavor present in baked goods such as bread.",
+   "verified": true,
+   "why": "quote found on the page"
+  }
+ ],
+ "result": {
+  "script": "channels/ch06-food/scripts/auto/2026-12-21-1-why-bread-crust-turns-golden-brown.md",
+  "problems": []
  }
 }

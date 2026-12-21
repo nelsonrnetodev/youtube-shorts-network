@@ -1,0 +1,448 @@
+{
+ "model": "elevenlabs/eleven-v4",
+ "voice": "brian",
+ "timing_source": "speech",
+ "words": [
+  {
+   "text": "A",
+   "start": 0,
+   "end": 0.16
+  },
+  {
+   "text": "day",
+   "start": 0.24,
+   "end": 0.32
+  },
+  {
+   "text": "on",
+   "start": 0.4,
+   "end": 0.56
+  },
+  {
+   "text": "Venus",
+   "start": 0.64,
+   "end": 1.12
+  },
+  {
+   "text": "is",
+   "start": 1.24,
+   "end": 1.36
+  },
+  {
+   "text": "longer",
+   "start": 1.44,
+   "end": 1.68
+  },
+  {
+   "text": "than",
+   "start": 1.76,
+   "end": 1.84
+  },
+  {
+   "text": "its",
+   "start": 1.92,
+   "end": 2
+  },
+  {
+   "text": "year.",
+   "start": 2.08,
+   "end": 2.8
+  },
+  {
+   "text": "Here's",
+   "start": 2.88,
+   "end": 3.04
+  },
+  {
+   "text": "how.",
+   "start": 3.12,
+   "end": 3.92
+  },
+  {
+   "text": "One",
+   "start": 4.04,
+   "end": 4.16
+  },
+  {
+   "text": "full",
+   "start": 4.24,
+   "end": 4.4
+  },
+  {
+   "text": "turn",
+   "start": 4.48,
+   "end": 4.72
+  },
+  {
+   "text": "on",
+   "start": 4.8,
+   "end": 4.88
+  },
+  {
+   "text": "its",
+   "start": 4.96,
+   "end": 5.04
+  },
+  {
+   "text": "axis",
+   "start": 5.12,
+   "end": 5.6
+  },
+  {
+   "text": "takes",
+   "start": 5.68,
+   "end": 6
+  },
+  {
+   "text": "243",
+   "start": 6.08,
+   "end": 6.16
+  },
+  {
+   "text": "Earth",
+   "start": 6.24,
+   "end": 7.28
+  },
+  {
+   "text": "days.",
+   "start": 7.36,
+   "end": 8.16
+  },
+  {
+   "text": "A",
+   "start": 8.24,
+   "end": 8.32
+  },
+  {
+   "text": "Venus",
+   "start": 8.4,
+   "end": 8.72
+  },
+  {
+   "text": "year,",
+   "start": 8.8,
+   "end": 9.36
+  },
+  {
+   "text": "one",
+   "start": 9.44,
+   "end": 9.52
+  },
+  {
+   "text": "trip",
+   "start": 9.6,
+   "end": 9.76
+  },
+  {
+   "text": "around",
+   "start": 9.84,
+   "end": 10
+  },
+  {
+   "text": "the",
+   "start": 10.08,
+   "end": 10.16
+  },
+  {
+   "text": "Sun,",
+   "start": 10.24,
+   "end": 10.88
+  },
+  {
+   "text": "takes",
+   "start": 10.96,
+   "end": 11.12
+  },
+  {
+   "text": "only",
+   "start": 11.2,
+   "end": 11.52
+  },
+  {
+   "text": "225",
+   "start": 11.6,
+   "end": 11.68
+  },
+  {
+   "text": "Earth",
+   "start": 11.76,
+   "end": 12.88
+  },
+  {
+   "text": "days.",
+   "start": 12.96,
+   "end": 13.76
+  },
+  {
+   "text": "So",
+   "start": 13.84,
+   "end": 13.92
+  },
+  {
+   "text": "the",
+   "start": 14,
+   "end": 14.08
+  },
+  {
+   "text": "day",
+   "start": 14.24,
+   "end": 14.4
+  },
+  {
+   "text": "outlasts",
+   "start": 14.56,
+   "end": 15
+  },
+  {
+   "text": "the",
+   "start": 15.04,
+   "end": 15.12
+  },
+  {
+   "text": "year.",
+   "start": 15.2,
+   "end": 16.08
+  },
+  {
+   "text": "Sunrise",
+   "start": 16.2,
+   "end": 16.56
+  },
+  {
+   "text": "to",
+   "start": 16.64,
+   "end": 16.72
+  },
+  {
+   "text": "sunset",
+   "start": 16.8,
+   "end": 17.2
+  },
+  {
+   "text": "alone",
+   "start": 17.44,
+   "end": 17.68
+  },
+  {
+   "text": "takes",
+   "start": 17.76,
+   "end": 18.08
+  },
+  {
+   "text": "117",
+   "start": 18.16,
+   "end": 18.24
+  },
+  {
+   "text": "Earth",
+   "start": 18.32,
+   "end": 19.52
+  },
+  {
+   "text": "days.",
+   "start": 19.6,
+   "end": 20.48
+  },
+  {
+   "text": "Venus",
+   "start": 20.64,
+   "end": 20.88
+  },
+  {
+   "text": "spins",
+   "start": 20.96,
+   "end": 21.36
+  },
+  {
+   "text": "backward",
+   "start": 21.56,
+   "end": 21.76
+  },
+  {
+   "text": "compared",
+   "start": 21.84,
+   "end": 22.16
+  },
+  {
+   "text": "to",
+   "start": 22.2,
+   "end": 22.24
+  },
+  {
+   "text": "Earth,",
+   "start": 22.32,
+   "end": 22.96
+  },
+  {
+   "text": "so",
+   "start": 23.04,
+   "end": 23.12
+  },
+  {
+   "text": "the",
+   "start": 23.2,
+   "end": 23.28
+  },
+  {
+   "text": "Sun",
+   "start": 23.36,
+   "end": 23.52
+  },
+  {
+   "text": "would",
+   "start": 23.6,
+   "end": 23.76
+  },
+  {
+   "text": "rise",
+   "start": 23.88,
+   "end": 24
+  },
+  {
+   "text": "in",
+   "start": 24.08,
+   "end": 24.16
+  },
+  {
+   "text": "the",
+   "start": 24.2,
+   "end": 24.24
+  },
+  {
+   "text": "west",
+   "start": 24.32,
+   "end": 24.8
+  },
+  {
+   "text": "and",
+   "start": 24.92,
+   "end": 25.04
+  },
+  {
+   "text": "set",
+   "start": 25.12,
+   "end": 25.2
+  },
+  {
+   "text": "in",
+   "start": 25.24,
+   "end": 25.28
+  },
+  {
+   "text": "the",
+   "start": 25.36,
+   "end": 25.44
+  },
+  {
+   "text": "east.",
+   "start": 25.6,
+   "end": 26.32
+  },
+  {
+   "text": "Next",
+   "start": 26.4,
+   "end": 26.56
+  },
+  {
+   "text": "time",
+   "start": 26.64,
+   "end": 26.8
+  },
+  {
+   "text": "you",
+   "start": 26.88,
+   "end": 26.96
+  },
+  {
+   "text": "count",
+   "start": 27.04,
+   "end": 27.12
+  },
+  {
+   "text": "the",
+   "start": 27.2,
+   "end": 27.28
+  },
+  {
+   "text": "days,",
+   "start": 27.6,
+   "end": 27.96
+  },
+  {
+   "text": "remember",
+   "start": 28,
+   "end": 28.4
+  },
+  {
+   "text": "Venus.",
+   "start": 28.44,
+   "end": 29.24
+  },
+  {
+   "text": "A",
+   "start": 29.28,
+   "end": 29.36
+  },
+  {
+   "text": "day",
+   "start": 29.48,
+   "end": 29.6
+  },
+  {
+   "text": "there",
+   "start": 29.68,
+   "end": 29.92
+  },
+  {
+   "text": "lasts",
+   "start": 30.04,
+   "end": 30.24
+  },
+  {
+   "text": "243",
+   "start": 30.32,
+   "end": 31.36
+  },
+  {
+   "text": "Earth",
+   "start": 31.48,
+   "end": 31.6
+  },
+  {
+   "text": "days.",
+   "start": 31.96,
+   "end": 32.36
+  },
+  {
+   "text": "Its",
+   "start": 32.4,
+   "end": 32.64
+  },
+  {
+   "text": "day",
+   "start": 32.8,
+   "end": 32.96
+  },
+  {
+   "text": "outlasts",
+   "start": 33.04,
+   "end": 33.52
+  },
+  {
+   "text": "its",
+   "start": 33.6,
+   "end": 33.68
+  },
+  {
+   "text": "whole",
+   "start": 33.76,
+   "end": 34
+  },
+  {
+   "text": "year.",
+   "start": 34.08,
+   "end": 34.56
+  }
+ ],
+ "characters": 454
+}

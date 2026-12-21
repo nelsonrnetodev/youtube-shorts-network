@@ -195,5 +195,59 @@
     "narration": "Hyperloop One shut down in 2023, and no hyperloop has got past the testing stage. Our meter says: Lab."
    }
   ]
+ },
+ "facts_checked": [
+  {
+   "id": "f1",
+   "claim": "Elon Musk outlined the hyperloop idea in a 2013 white paper with a route between Los Angeles and the San Francisco Bay Area.",
+   "source_url": "https://en.wikipedia.org/wiki/Hyperloop",
+   "quote": "Elon Musk outlined the idea in a 2013 white paper, with an example route between Los Angeles and the San Francisco Bay Area.",
+   "verified": false,
+   "why": "quote not found on the page"
+  },
+  {
+   "id": "f2",
+   "claim": "The alpha concept's passenger pods were projected to reach a top speed of 760 mph.",
+   "source_url": "https://en.wikipedia.org/wiki/Hyperloop",
+   "quote": "passenger-only pods were to be 7 ft 4 in (2.23 m) in diameter and were projected to reach a top speed of 760 mph",
+   "verified": true,
+   "why": "quote found on the page"
+  },
+  {
+   "id": "f3",
+   "claim": "The alpha concept was to operate at approximately one millibar (100 Pa) of pressure.",
+   "source_url": "https://en.wikipedia.org/wiki/Hyperloop",
+   "quote": "the Hyperloop alpha concept was to operate at approximately one millibar (100 Pa) of pressure and requires the air for levitation.",
+   "verified": true,
+   "why": "quote found on the page"
+  },
+  {
+   "id": "f4",
+   "claim": "An early passenger test by Virgin Hyperloop in November 2020 reached a maximum speed of 172 km/h.",
+   "source_url": "https://en.wikipedia.org/wiki/Hyperloop",
+   "quote": "An early passenger test of low-speed hyperloop technology was conducted by Virgin Hyperloop by two employees of the company in November 2020, where the unit reached a maximum speed of 172 km/h (107 mph).",
+   "verified": true,
+   "why": "quote found on the page"
+  },
+  {
+   "id": "f5",
+   "claim": "Hyperloop One shut down in 2023, and no hyperloop has got past the testing stage.",
+   "source_url": "https://en.wikipedia.org/wiki/Hyperloop",
+   "quote": "Hyperloop One shut down in 2023, and Hardt Hyperloop and Zeleros became insolvent in 2026. No hyperloop has got past the testing stage.",
+   "verified": false,
+   "why": "quote not found on the page"
+  },
+  {
+   "id": "f6",
+   "claim": "The difficulty of maintaining a vacuum over large distances has prevented vactrain-type systems from ever being built.",
+   "source_url": "https://en.wikipedia.org/wiki/Hyperloop",
+   "quote": "the difficulty of maintaining a vacuum over large distances has prevented this type of system from ever being built.",
+   "verified": true,
+   "why": "quote found on the page"
+  }
+ ],
+ "result": {
+  "script": "channels/ch04-futuretech/scripts/auto/2026-12-21-1-hyperloop-promised-760-mph-it-never-got-past-testing.md",
+  "problems": []
  }
 }

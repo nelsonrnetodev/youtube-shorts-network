@@ -192,5 +192,64 @@
     "narration": "The dictionary's verdict? Origin unknown. A great story isn't evidence, and there's no proof posh ever stood for anything."
    }
   ]
+ },
+ "facts_checked": [
+  {
+   "id": "f1",
+   "claim": "The story says posh stands for 'port out, starboard home' on voyages between Britain and India.",
+   "source_url": "https://www.merriam-webster.com/wordplay/posh-history-and-meaning",
+   "quote": "on ocean voyages between Britain and India, the most desirable cabins",
+   "fetch_error": "HTTP Error 403: Forbidden",
+   "verified": false,
+   "why": "page could not be fetched"
+  },
+  {
+   "id": "f2",
+   "claim": "Merriam-Webster has no evidence for the story.",
+   "source_url": "https://www.merriam-webster.com/wordplay/posh-history-and-meaning",
+   "quote": "we have no evidence to back that story up.",
+   "verified": false,
+   "why": "page could not be fetched"
+  },
+  {
+   "id": "f3",
+   "claim": "No tickets stamped POSH have been seen.",
+   "source_url": "https://www.merriam-webster.com/wordplay/posh-history-and-meaning",
+   "quote": "We have seen no tickets stamped with POSH",
+   "verified": false,
+   "why": "page could not be fetched"
+  },
+  {
+   "id": "f4",
+   "claim": "Posh entered English early in the 1900s in a non-nautical context.",
+   "source_url": "https://www.merriam-webster.com/wordplay/posh-history-and-meaning",
+   "quote": "posh entered the English language early in the 1900s, in a wholly un-nautical context",
+   "verified": false,
+   "why": "page could not be fetched"
+  },
+  {
+   "id": "f5",
+   "claim": "The dictionary lists the etymology as unknown, with first known use in 1914.",
+   "source_url": "https://www.merriam-webster.com/dictionary/posh",
+   "quote": "Etymology origin unknown First Known Use 1914",
+   "fetch_error": "HTTP Error 403: Forbidden",
+   "verified": false,
+   "why": "page could not be fetched"
+  },
+  {
+   "id": "f6",
+   "claim": "Wikipedia says posh was not an acronym and probably derives from 19th-century slang for a dandy.",
+   "source_url": "https://en.wikipedia.org/wiki/List_of_common_false_etymologies_of_English_words",
+   "quote": "It probably derives from 19th-century slang for a dandy and was originally an underworld slang term for money.",
+   "verified": true,
+   "why": "quote found on the page"
+  }
+ ],
+ "result": {
+  "script": "",
+  "problems": [
+   "no verified fact: 1 verified, 3 needed",
+   "scene 5: numbers ['1900', '1914'] are not in the verified facts"
+  ]
  }
 }

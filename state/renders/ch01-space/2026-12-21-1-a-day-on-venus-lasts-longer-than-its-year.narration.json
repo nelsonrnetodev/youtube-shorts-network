@@ -1,0 +1,14 @@
+{
+ "source": "OpenRouter elevenlabs/eleven-v4, stock voice 'brian'",
+ "provider": "openrouter",
+ "model": "elevenlabs/eleven-v4",
+ "voice": "brian",
+ "timing_source": "speech",
+ "characters": 454,
+ "cache": "data/narration/e56b54143c25039a.raw.mp3",
+ "kind": "ai_voice",
+ "script": "/home/runner/work/youtube-shorts-network/youtube-shorts-network/channels/ch01-space/scripts/auto/2026-12-21-1-a-day-on-venus-lasts-longer-than-its-year.md",
+ "duration_s": 35.97,
+ "engine": "OpenMotion native (HyperFrames 0.9.7 + GSAP 3.15.0)",
+ "inputs_sha": "be30b68eb089fcea3477cbdb9fc7046ecc96f063999e6f3f40af4badac24b975"
+}

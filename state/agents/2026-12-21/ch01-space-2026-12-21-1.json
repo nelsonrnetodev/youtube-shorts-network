@@ -173,5 +173,51 @@
     "narration": "Next time you count the days, remember Venus. A day there lasts 243 Earth days. Its day outlasts its whole year."
    }
   ]
+ },
+ "facts_checked": [
+  {
+   "id": "f1",
+   "claim": "A Venus year takes only 225 Earth days, shorter than a Venus day.",
+   "source_url": "https://science.nasa.gov/venus/venus-facts/",
+   "quote": "longer even than a Venus year (one trip around the Sun), which takes only 225 Earth days.",
+   "verified": true,
+   "why": "quote found on the page"
+  },
+  {
+   "id": "f2",
+   "claim": "Sunrise to sunset on Venus would take 117 Earth days.",
+   "source_url": "https://science.nasa.gov/venus/venus-facts/",
+   "quote": "sunrise to sunset would take 117 Earth days.",
+   "verified": true,
+   "why": "quote found on the page"
+  },
+  {
+   "id": "f3",
+   "claim": "On Venus the Sun would rise in the west and set in the east because Venus spins backward compared to Earth.",
+   "source_url": "https://science.nasa.gov/venus/venus-facts/",
+   "quote": "the Sun would rise in the west and set in the east, because Venus spins backward compared to Earth.",
+   "verified": true,
+   "why": "quote found on the page"
+  },
+  {
+   "id": "f4",
+   "claim": "A Venusian sidereal day of 243 Earth days is longer than the Venusian year of 224.7 Earth days.",
+   "source_url": "https://en.wikipedia.org/wiki/Venus",
+   "quote": "243 Earth days, lasts longer than a Venusian year, 224.7 Earth days.",
+   "verified": true,
+   "why": "quote found on the page"
+  },
+  {
+   "id": "f5",
+   "claim": "Venus has retrograde rotation, opposite to its motion around the Sun.",
+   "source_url": "https://en.wikipedia.org/wiki/Venus",
+   "quote": "it rotates clockwise around its own axis, opposite to its anticlockwise rotation around the Sun.",
+   "verified": true,
+   "why": "quote found on the page"
+  }
+ ],
+ "result": {
+  "script": "channels/ch01-space/scripts/auto/2026-12-21-1-a-day-on-venus-lasts-longer-than-its-year.md",
+  "problems": []
  }
 }

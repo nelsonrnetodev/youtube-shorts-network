@@ -199,5 +199,51 @@
     "narration": "From 2013 to 2024, the price held at $1.50. The hot dog is the bait. The membership is the business."
    }
   ]
+ },
+ "facts_checked": [
+  {
+   "id": "f1",
+   "claim": "Costco sells only to paying members.",
+   "source_url": "https://en.wikipedia.org/wiki/Costco",
+   "quote": "Costco is a membership-only warehouse where customers must purchase a membership to access the warehouse and make purchases.",
+   "verified": true,
+   "why": "quote found on the page"
+  },
+  {
+   "id": "f2",
+   "claim": "Membership fees were over 72% of net operating income in fiscal 2022 and 2023, and 65.5% in fiscal 2024.",
+   "source_url": "https://en.wikipedia.org/wiki/Costco",
+   "quote": "Revenue from membership fees accounts for the majority of the company's profits, accounting for over 72% of the company's net operating income in fiscal years 2022 and 2023, and 65.5% in fiscal year 2024.",
+   "verified": true,
+   "why": "quote found on the page"
+  },
+  {
+   "id": "f3",
+   "claim": "In September 2024 Costco raised Gold Star and Business fees from $60 to $65, affecting 52 million members.",
+   "source_url": "https://en.wikipedia.org/wiki/Costco",
+   "quote": "In September 2024, Costco raised its membership fees, increasing Gold Star and Business memberships from $60 to $65 and Executive memberships from $120 to $130, affecting 52 million members",
+   "verified": true,
+   "why": "quote found on the page"
+  },
+  {
+   "id": "f4",
+   "claim": "The CEO promised in July 2024 that the $1.50 hot dog combo price would not rise.",
+   "source_url": "https://en.wikipedia.org/wiki/Costco",
+   "quote": "In a July 2024 interview, CEO Ron Vachris reiterated Costco's commitment to the US$1.50 price point for the hot dog combo and promised that the price would not rise on his watch.",
+   "verified": true,
+   "why": "quote found on the page"
+  },
+  {
+   "id": "f5",
+   "claim": "In April 2013 Costco switched soda suppliers to keep the hot dog combo at $1.50.",
+   "source_url": "https://en.wikipedia.org/wiki/Costco",
+   "quote": "In April 2013, Pepsi replaced all Coca-Cola fountain drinks sold at US locations because Coke had raised its prices; this helped keep the hot dog combo with soda at its original US$1.50 price",
+   "verified": true,
+   "why": "quote found on the page"
+  }
+ ],
+ "result": {
+  "script": "channels/ch03-business/scripts/auto/2026-12-21-1-the-1-50-hot-dog-isn-t-costco-s-real-business.md",
+  "problems": []
  }
 }
