@@ -11,6 +11,7 @@ import html as _html
 import re
 import urllib.error
 import urllib.parse
+import http.client
 import urllib.request
 from typing import Callable
 
@@ -23,10 +24,18 @@ Fetch = Callable[[str], str]
 
 
 def _fetch(url: str) -> str:
+    """Download a page. Every failure is a ValueError or OSError, which the callers treat as
+    "page not read": a model-written source such as "https://x/y.pdf (FAO report)" once crashed
+    the whole agents run with http.client.InvalidURL (2026-12-21)."""
+    if not url or any(c.isspace() or ord(c) < 32 for c in url):
+        raise ValueError(f"not a plain URL: {url[:120]!r}")
     req = urllib.request.Request(url, headers={"User-Agent": UA, "Accept": "text/html,application/xhtml+xml,text/plain"})
-    with urllib.request.urlopen(req, timeout=25) as r:
-        raw = r.read(MAX_BYTES)
-        charset = r.headers.get_content_charset() or "utf-8"
+    try:
+        with urllib.request.urlopen(req, timeout=25) as r:
+            raw = r.read(MAX_BYTES)
+            charset = r.headers.get_content_charset() or "utf-8"
+    except http.client.HTTPException as e:
+        raise ValueError(f"bad response or URL: {e}") from e
     return raw.decode(charset, errors="replace")
 
 

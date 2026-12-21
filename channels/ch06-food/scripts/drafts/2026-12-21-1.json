@@ -1,0 +1,187 @@
+{
+ "channel": "ch06-food",
+ "date": "2026-12-21",
+ "topic": {
+  "working_title": "Why Does Bread Crust Turn Brown? It's a Sweet Chemical Show",
+  "pillar": "Kitchen Chemistry",
+  "format": "F1",
+  "hook": "H2",
+  "angle": "The Maillard reaction is a flavorful chemical dance between proteins and sugars that browns bread crust.",
+  "why_it_works": "Maillard reaction molecules (like amino acids and sugars) interact during baking, creating hundreds of new compounds that give crust its brown color and roasted flavor.",
+  "props": [
+   {
+    "id": "loaf",
+    "new": false,
+    "what": "A loaf of bread crust",
+    "look": "round-topped loaf with golden brown crust, cross-section reveals soft interior",
+    "moves": "Crust color changes from pale to golden brown with steam rising"
+   },
+   {
+    "id": "reaction-bubble",
+    "new": true,
+    "what": "Visualized Maillard reaction bubbles",
+    "look": "small colorful balls representing amino acids and sugars swirling and connecting in chemical reaction",
+    "moves": "bubbles collide, join, and emit sparkles to show compound formation"
+   }
+  ],
+  "facts": [
+   {
+    "id": "f1",
+    "claim": "The Maillard reaction gives bread crust its golden-brown color.",
+    "source_url": "https://en.wikipedia.org/wiki/Maillard_reaction",
+    "quote": "The crusts of most breads , such as this brioche , are golden-brown mostly as a result of the Maillard reaction."
+   },
+   {
+    "id": "f2",
+    "claim": "The Maillard reaction typically proceeds rapidly between 140 to 165 °C (280 to 330 °F).",
+    "source_url": "https://en.wikipedia.org/wiki/Maillard_reaction",
+    "quote": "The reaction is a form of non-enzymatic browning which typically proceeds rapidly from around 140 to 165 °C (280 to 330 °F)."
+   },
+   {
+    "id": "f3",
+    "claim": "The Maillard reaction produces a complex mixture of molecules responsible for a range of aromas and flavors in cooked foods, including bread crust.",
+    "source_url": "https://en.wikipedia.org/wiki/Maillard_reaction",
+    "quote": "The reactive carbonyl group of the sugar reacts with the nucleophilic amino group of the amino acid and forms a complex mixture of poorly characterized molecules responsible for a range of aromas and flavors."
+   },
+   {
+    "id": "f4",
+    "claim": "The compound 6-Acetyl-2,3,4,5-tetrahydropyridine is responsible for the cracker-like flavor in baked goods such as bread.",
+    "source_url": "https://en.wikipedia.org/wiki/Maillard_reaction",
+    "quote": "6-Acetyl-2,3,4,5-tetrahydropyridine is responsible for the biscuit or cracker-like flavor present in baked goods such as bread."
+   }
+  ]
+ },
+ "draft": {
+  "title": "Why Bread Crust Turns Golden-Brown",
+  "format": "F1",
+  "hook": "H2",
+  "pillar": "Kitchen Chemistry",
+  "unique_insight": "The same reaction that browns bread crust also makes its aromas and its cracker-like flavor.",
+  "description": "Bread crust turns golden-brown through the Maillard reaction, which runs fast at around 140 to 165 °C and makes the molecules behind its aroma and cracker-like flavor.",
+  "tags": [
+   "Maillard reaction",
+   "bread crust",
+   "food chemistry",
+   "kitchen science",
+   "baking"
+  ],
+  "fact_ids": [
+   "f1",
+   "f2",
+   "f3",
+   "f4"
+  ],
+  "scenes": [
+   {
+    "direction": "[hero: Loaf | golden-brown ; food=loaf]",
+    "narration": "Why does the crust on this loaf turn golden-brown? One reaction makes the color and the flavor."
+   },
+   {
+    "direction": "[inside: Crust | sugars and amino acids ; food=loaf]",
+    "narration": "Cut into the crust: sugars and amino acids, ready to react."
+   },
+   {
+    "direction": "[heat: Heat | React fast | Maillard reaction]",
+    "narration": "Heat them to around 140 to 165 degrees Celsius and they react fast. That's the Maillard reaction."
+   },
+   {
+    "direction": "[inside: New molecules | aromas and flavors ; food=loaf]",
+    "narration": "It builds a complex mixture of new molecules, responsible for a range of aromas and flavors."
+   },
+   {
+    "direction": "[hero: Loaf | cracker-like flavor ; food=loaf]",
+    "narration": "One of them, with a tongue-twister of a name, gives this loaf its cracker-like flavor."
+   },
+   {
+    "direction": "[reveal: Brown crust means flavor]",
+    "narration": "So the brown is not just color. Brown crust means flavor."
+   }
+  ]
+ },
+ "review": {
+  "verdict": "pass",
+  "scores": {
+   "accuracy": 9,
+   "originality": 7,
+   "hook": 7,
+   "clarity": 9,
+   "brand_fit": 8,
+   "policy": 10,
+   "visuals": 7
+  },
+  "issues": [
+   "'proteins called amino acids' was wrong (amino acids are not proteins); 'hundreds of new compounds', 'sparkles of flavor', 'smell and taste amazing' and 'chemical tango' were not in the facts.",
+   "Heat shot printed the placeholders 'Step one / Step two / Step three' on screen.",
+   "Shot 4 used food=reaction-bubble with sticker 'reaction-bubble' (never spoken, and the kit draws the loaf cut open anyway).",
+   "Stickers 'golden crust rises', 'crust browns beautifully', 'yellow to brown' and the reveal line were not spoken.",
+   "Minor: the loaf stays the same orange throughout (the kit does not animate the browning); the reveal's circled piece is the kit's 'odd one' beat and reads as a highlighted slice."
+  ],
+  "edits": [
+   "Rewrote all six narration lines within f1-f4 (sugars and amino acids, around 140 to 165 °C, complex mixture of new molecules for aromas and flavors, one compound gives the cracker-like flavor).",
+   "Directions: hero 'Loaf | golden-brown'; inside 'Crust | sugars and amino acids'; heat 'Heat | React fast | Maillard reaction'; shot 4 now [inside: New molecules | aromas and flavors ; food=loaf] (food stays loaf, the cut face already shows molecule particles); hero 'Loaf | cracker-like flavor'; reveal 'Brown crust means flavor'. Every sticker is spoken.",
+   "Title 'Why Bread Crust Turns Golden-Brown'; new description and unique_insight. Preview rebuilt with apply-dev."
+  ]
+ },
+ "revisions": 0,
+ "agents": {
+  "researcher": "openai gpt-4.1-mini",
+  "writer": "openai gpt-4.1-mini",
+  "reviewer": "claude-code (opus)"
+ },
+ "dev": {
+  "date": "2026-12-21",
+  "props": [],
+  "directions": "0d95ef941df72581",
+  "ok": true,
+  "problems": [],
+  "preview": "renders/previews/2026-12-21/ch06-food-2026-12-21-1/sheet.jpg",
+  "agent": "claude-code (opus)"
+ },
+ "previous_draft": {
+  "title": "Why Bread Crust Turns Golden-Brown",
+  "format": "F1",
+  "hook": "H2",
+  "pillar": "Kitchen Chemistry",
+  "unique_insight": "The same reaction that browns bread crust also makes its aromas and its cracker-like flavor.",
+  "description": "Bread crust turns golden-brown through the Maillard reaction, which runs fast at around 140 to 165 °C and makes the molecules behind its aroma and cracker-like flavor.",
+  "tags": [
+   "Maillard reaction",
+   "bread crust",
+   "food chemistry",
+   "kitchen science",
+   "baking"
+  ],
+  "fact_ids": [
+   "f1",
+   "f2",
+   "f3",
+   "f4"
+  ],
+  "scenes": [
+   {
+    "direction": "[hero: Loaf | golden-brown ; food=loaf]",
+    "narration": "Why does the crust on this loaf turn golden-brown? One reaction makes the color and the flavor."
+   },
+   {
+    "direction": "[inside: Crust | sugars and amino acids ; food=loaf]",
+    "narration": "Cut into the crust: sugars and amino acids, ready to react."
+   },
+   {
+    "direction": "[heat: Heat | React fast | Maillard reaction]",
+    "narration": "Heat them to around 140 to 165 degrees Celsius and they react fast. That's the Maillard reaction."
+   },
+   {
+    "direction": "[inside: New molecules | aromas and flavors ; food=loaf]",
+    "narration": "It builds a complex mixture of new molecules, responsible for a range of aromas and flavors."
+   },
+   {
+    "direction": "[hero: Loaf | cracker-like flavor ; food=loaf]",
+    "narration": "One of them, with a tongue-twister of a name, gives this loaf its cracker-like flavor."
+   },
+   {
+    "direction": "[reveal: Brown crust means flavor]",
+    "narration": "So the brown is not just color. Brown crust means flavor."
+   }
+  ]
+ }
+}

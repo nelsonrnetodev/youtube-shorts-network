@@ -156,14 +156,14 @@
   "reviewer": "claude-code (opus)"
  },
  "dev": {
-  "date": "2026-12-20",
+  "date": "2026-12-21",
   "props": [
    "mechanical-typewriter"
   ],
   "directions": "430da6f84ca09f4b",
   "ok": true,
   "problems": [],
-  "preview": "renders/previews/2026-12-20/ch02-engineering-2026-12-20-1/sheet.jpg",
+  "preview": "renders/previews/2026-12-21/ch02-engineering-2026-12-20-1/sheet.jpg",
   "agent": "claude-code (opus)"
  },
  "previous_draft": {

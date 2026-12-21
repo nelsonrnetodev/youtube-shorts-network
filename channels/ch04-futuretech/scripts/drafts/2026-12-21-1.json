@@ -1,0 +1,199 @@
+{
+ "channel": "ch04-futuretech",
+ "date": "2026-12-21",
+ "topic": {
+  "working_title": "Hyperloop Promised 760 mph. It Never Got Past Testing",
+  "pillar": "Hype Check",
+  "format": "F2",
+  "hook": "H3",
+  "angle": "A pod in a near-vacuum tube sounds simple; holding that vacuum over a long route is the wall that left every hyperloop in the test phase.",
+  "why_it_works": "Famous broken promise, one clear mechanism (low pressure tube), honest meter verdict.",
+  "props": [
+   {
+    "id": "hyperpod",
+    "new": true,
+    "what": "a hyperloop passenger pod inside a sealed tube",
+    "look": "sleek capsule of glowing particles inside a ring-ribbed transparent tube, cyan light",
+    "moves": "the pod glides along the tube while the camera orbits; air-ring ripples thin out ahead of it"
+   }
+  ],
+  "facts": [
+   {
+    "id": "f1",
+    "claim": "Elon Musk outlined the hyperloop idea in a 2013 white paper with a route between Los Angeles and the San Francisco Bay Area.",
+    "source_url": "https://en.wikipedia.org/wiki/Hyperloop",
+    "quote": "Elon Musk outlined the idea in a 2013 white paper, with an example route between Los Angeles and the San Francisco Bay Area."
+   },
+   {
+    "id": "f2",
+    "claim": "The alpha concept's passenger pods were projected to reach a top speed of 760 mph.",
+    "source_url": "https://en.wikipedia.org/wiki/Hyperloop",
+    "quote": "passenger-only pods were to be 7 ft 4 in (2.23 m) in diameter and were projected to reach a top speed of 760 mph"
+   },
+   {
+    "id": "f3",
+    "claim": "The alpha concept was to operate at approximately one millibar (100 Pa) of pressure.",
+    "source_url": "https://en.wikipedia.org/wiki/Hyperloop",
+    "quote": "the Hyperloop alpha concept was to operate at approximately one millibar (100 Pa) of pressure and requires the air for levitation."
+   },
+   {
+    "id": "f4",
+    "claim": "An early passenger test by Virgin Hyperloop in November 2020 reached a maximum speed of 172 km/h.",
+    "source_url": "https://en.wikipedia.org/wiki/Hyperloop",
+    "quote": "An early passenger test of low-speed hyperloop technology was conducted by Virgin Hyperloop by two employees of the company in November 2020, where the unit reached a maximum speed of 172 km/h (107 mph)."
+   },
+   {
+    "id": "f5",
+    "claim": "Hyperloop One shut down in 2023, and no hyperloop has got past the testing stage.",
+    "source_url": "https://en.wikipedia.org/wiki/Hyperloop",
+    "quote": "Hyperloop One shut down in 2023, and Hardt Hyperloop and Zeleros became insolvent in 2026. No hyperloop has got past the testing stage."
+   },
+   {
+    "id": "f6",
+    "claim": "The difficulty of maintaining a vacuum over large distances has prevented vactrain-type systems from ever being built.",
+    "source_url": "https://en.wikipedia.org/wiki/Hyperloop",
+    "quote": "the difficulty of maintaining a vacuum over large distances has prevented this type of system from ever being built."
+   }
+  ]
+ },
+ "draft": {
+  "title": "Hyperloop Promised 760 mph. It Never Got Past Testing",
+  "format": "F2",
+  "hook": "H3",
+  "pillar": "Hype Check",
+  "unique_insight": "The hyperloop's real obstacle is not the pod but keeping a vacuum over a long route.",
+  "description": "Hyperloop promised 760 mph travel in a near-vacuum tube. We look at how the idea works, what the tests showed, and where our Readiness Meter lands.",
+  "tags": [
+   "hyperloop",
+   "future technology",
+   "vacuum tube",
+   "hype check",
+   "readiness meter",
+   "transport"
+  ],
+  "fact_ids": [
+   "f1",
+   "f2",
+   "f3",
+   "f4",
+   "f5",
+   "f6"
+  ],
+  "scenes": [
+   {
+    "direction": "[device: Hyperloop | pod ; obj=hyperpod]",
+    "narration": "Hyperloop pods were projected to hit 760 mph. Not one hyperloop has got past testing."
+   },
+   {
+    "direction": "[date: 2013 | Musk white paper]",
+    "narration": "In 2013, Elon Musk outlined the idea in a white paper, with a route between Los Angeles and the San Francisco Bay Area."
+   },
+   {
+    "direction": "[device: Tube | 100 Pa ; obj=hyperpod]",
+    "narration": "The trick is a sealed tube at approximately one millibar, or 100 Pa. Thin air means less drag on the pod."
+   },
+   {
+    "direction": "[bars: 760 | projected | 107 | 2020 test ; unit=mph]",
+    "narration": "In November 2020, Virgin Hyperloop ran an early passenger test. The top speed was 172 km/h, or 107 mph, against the projected 760."
+   },
+   {
+    "direction": "[device: Vacuum | hard part ; obj=hyperpod]",
+    "narration": "The hard part is the vacuum. The difficulty of maintaining one over large distances has prevented this type of system from ever being built."
+   },
+   {
+    "direction": "[meter: Lab ; stages=Idea,Lab,Pilot,Scale,Everyday]",
+    "narration": "Hyperloop One shut down in 2023, and no hyperloop has got past the testing stage. Our meter says: Lab."
+   }
+  ]
+ },
+ "review": {
+  "verdict": "pass",
+  "scores": {
+   "accuracy": 9,
+   "originality": 8,
+   "hook": 8,
+   "clarity": 9,
+   "brand_fit": 9,
+   "policy": 10,
+   "visuals": 8
+  },
+  "issues": [
+   "Hook 'supposed to be here by now' implied a promised date the facts do not give.",
+   "'Thin air means little drag, so pods were projected to reach 760 mph' stated a causal link the facts do not give.",
+   "The 2020 test was given in km/h against a 760 mph projection: two units, hard to compare by ear.",
+   "Minor: the hyperpod hologram appears in three shots (static point cloud, the motion is the camera orbit); acceptable because each label differs and is spoken."
+  ],
+  "edits": [
+   "Shot 1 narration: 'Hyperloop pods were projected to hit 760 mph. Not one hyperloop has got past testing.'",
+   "Shot 3 narration ends 'Thin air means less drag on the pod.' (no invented causal claim).",
+   "Shot 4 is now [bars: 760 | projected | 107 | 2020 test ; unit=mph], with 'The top speed was 172 km/h, or 107 mph, against the projected 760.' (107 mph is in the f4 quote). Preview rebuilt with apply-dev."
+  ]
+ },
+ "revisions": 0,
+ "agents": {
+  "researcher": "claude-code (sonnet)",
+  "writer": "claude-code (sonnet)",
+  "reviewer": "claude-code (opus)"
+ },
+ "dev": {
+  "date": "2026-12-21",
+  "props": [
+   "hyperpod"
+  ],
+  "directions": "6005fef1b69ea6b2",
+  "ok": true,
+  "problems": [],
+  "preview": "renders/previews/2026-12-21/ch04-futuretech-2026-12-21-9/sheet.jpg",
+  "agent": "claude-code (opus)"
+ },
+ "previous_draft": {
+  "title": "Hyperloop Promised 760 mph. It Never Got Past Testing",
+  "format": "F2",
+  "hook": "H3",
+  "pillar": "Hype Check",
+  "unique_insight": "The hyperloop's real obstacle is not the pod but keeping a vacuum over a long route.",
+  "description": "Hyperloop promised 760 mph travel in a near-vacuum tube. We look at how the idea works, what the tests showed, and where our Readiness Meter lands.",
+  "tags": [
+   "hyperloop",
+   "future technology",
+   "vacuum tube",
+   "hype check",
+   "readiness meter",
+   "transport"
+  ],
+  "fact_ids": [
+   "f1",
+   "f2",
+   "f3",
+   "f4",
+   "f5",
+   "f6"
+  ],
+  "scenes": [
+   {
+    "direction": "[device: Hyperloop | pod ; obj=hyperpod]",
+    "narration": "Hyperloop pods were projected to hit 760 mph. Not one hyperloop has got past testing."
+   },
+   {
+    "direction": "[date: 2013 | Musk white paper]",
+    "narration": "In 2013, Elon Musk outlined the idea in a white paper, with a route between Los Angeles and the San Francisco Bay Area."
+   },
+   {
+    "direction": "[device: Tube | 100 Pa ; obj=hyperpod]",
+    "narration": "The trick is a sealed tube at approximately one millibar, or 100 Pa. Thin air means less drag on the pod."
+   },
+   {
+    "direction": "[bars: 760 | projected | 107 | 2020 test ; unit=mph]",
+    "narration": "In November 2020, Virgin Hyperloop ran an early passenger test. The top speed was 172 km/h, or 107 mph, against the projected 760."
+   },
+   {
+    "direction": "[device: Vacuum | hard part ; obj=hyperpod]",
+    "narration": "The hard part is the vacuum. The difficulty of maintaining one over large distances has prevented this type of system from ever being built."
+   },
+   {
+    "direction": "[meter: Lab ; stages=Idea,Lab,Pilot,Scale,Everyday]",
+    "narration": "Hyperloop One shut down in 2023, and no hyperloop has got past the testing stage. Our meter says: Lab."
+   }
+  ]
+ }
+}

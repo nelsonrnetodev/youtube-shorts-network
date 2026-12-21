@@ -1,0 +1,199 @@
+{
+ "channel": "ch10-psychology",
+ "date": "2026-12-21",
+ "topic": {
+  "working_title": "A Spinning Wheel Changed Their Guess About Africa",
+  "pillar": "Brain Bugs",
+  "format": "F1",
+  "hook": "H5",
+  "angle": "A wheel rigged to stop on 10 or 65 pulled people's guesses toward it, even though everyone could see it was random.",
+  "why_it_works": "Viewers get to guess along, then see how a random number tugged at an answer; the caveat notes studies with clearly random anchors failed to replicate it.",
+  "props": [
+   {
+    "id": "wheel",
+    "new": true,
+    "what": "a roulette wheel with a ball and a pointer, numbers 0-100 around the rim",
+    "look": "pastel lab prop, round wooden-rimmed wheel on a small stand, bright wedge segments, a bold pointer on top",
+    "moves": "spins fast then slows and stops with the pointer on a number, the number pops"
+   }
+  ],
+  "facts": [
+   {
+    "id": "f1",
+    "claim": "Participants first watched a roulette wheel set to stop on either 10 or 65 before estimating.",
+    "source_url": "https://en.wikipedia.org/wiki/Anchoring_effect",
+    "quote": "Before estimating, the participants first observed a roulette wheel that was predetermined to stop on either 10 or 65."
+   },
+   {
+    "id": "f2",
+    "claim": "People whose wheel stopped on 10 guessed 25% on average; those whose wheel stopped at 65 guessed 45%.",
+    "source_url": "https://en.wikipedia.org/wiki/Anchoring_effect",
+    "quote": "Participants whose wheel stopped on 10 guessed lower values (25% on average) than participants whose wheel stopped at 65 (45% on average)."
+   },
+   {
+    "id": "f3",
+    "claim": "The question was the percentage of African countries in the United Nations.",
+    "source_url": "https://en.wikipedia.org/wiki/Anchoring_effect",
+    "quote": "participants were asked to estimate the percentage of African countries in the United Nations."
+   },
+   {
+    "id": "f4",
+    "claim": "Anchoring persists even when the anchor is clearly irrelevant, such as a random wheel, and can work outside conscious awareness.",
+    "source_url": "https://en.wikipedia.org/wiki/Anchoring_effect",
+    "quote": "Anchoring persists even when the anchor is implausible or clearly irrelevant (e.g., spinning a random wheel), demonstrating that anchoring can operate automatically, outside of conscious awareness or logical evaluation."
+   },
+   {
+    "id": "f5",
+    "claim": "The anchoring and adjustment idea was first theorized by Amos Tversky and Daniel Kahneman.",
+    "source_url": "https://en.wikipedia.org/wiki/Anchoring_effect",
+    "quote": "The anchoring and adjustment heuristic was first theorized by Amos Tversky and Daniel Kahneman."
+   },
+   {
+    "id": "f6",
+    "claim": "A few studies using clearly random procedures failed to replicate anchoring effects.",
+    "source_url": "https://en.wikipedia.org/wiki/Anchoring_effect",
+    "quote": "and failed to replicate anchoring effects."
+   }
+  ]
+ },
+ "draft": {
+  "title": "A Rigged Roulette Wheel Changed People's Guesses",
+  "format": "F1",
+  "hook": "H5",
+  "pillar": "Brain Bugs",
+  "unique_insight": "A wheel everyone could see was random still pulled average guesses from 25% up to 45%.",
+  "description": "A rigged roulette wheel pulled people's guesses toward the number it showed. Here is what the anchoring study did, and did not, show.",
+  "tags": [
+   "psychology",
+   "anchoring",
+   "cognitive bias",
+   "experiment",
+   "brain bugs"
+  ],
+  "fact_ids": [
+   "f1",
+   "f2",
+   "f3",
+   "f4",
+   "f5",
+   "f6"
+  ],
+  "scenes": [
+   {
+    "direction": "[test: Spinning wheel ; item=wheel ; timer=no]",
+    "narration": "A random number can change your guess. In one study, it came from a spinning wheel."
+   },
+   {
+    "direction": "[test: Guess the percentage ; item=wheel ; timer=no]",
+    "narration": "Researchers Amos Tversky and Daniel Kahneman first theorized this effect, called anchoring. In one study, people watched a roulette wheel. It was set to stop on either 10 or 65. Then they had to guess the percentage of African countries in the United Nations."
+   },
+   {
+    "direction": "[test: Stopped on 10, guessed 25% ; item=wheel ; timer=no]",
+    "narration": "Here is what happened. When the wheel stopped on 10, people guessed 25% on average."
+   },
+   {
+    "direction": "[test: Stopped at 65, guessed 45% ; item=wheel ; timer=no]",
+    "narration": "When it stopped at 65, they guessed 45%. The wheel number pulled the average guess along with it."
+   },
+   {
+    "direction": "[test: Not a law ; item=wheel ; timer=no]",
+    "narration": "The wheel was clearly irrelevant, yet anchoring can work automatically, outside of conscious awareness. But a few studies using clearly random procedures failed to replicate anchoring effects. So the study did not show that every guess is rigged. It is not a law."
+   },
+   {
+    "direction": "[reveal: Anchored ; line=Even a random number tugs]",
+    "narration": "So next time a number shows up first, remember the wheel. Your guess may be anchored. Even a random number tugs."
+   }
+  ]
+ },
+ "review": {
+  "verdict": "reject",
+  "scores": {
+   "accuracy": 9,
+   "originality": 7,
+   "hook": 8,
+   "clarity": 8,
+   "brand_fit": 8,
+   "policy": 10,
+   "visuals": 6
+  },
+  "issues": [
+   "Fixed since last review: the redrawn wheel at 2.2x is now clearly a roulette/prize wheel (wedges, rim, pointer, landing burst) and readable on a phone, though it is still only about 150 px wide on a 1080 px frame next to a 240 px blob.",
+   "Still blocking (visuals 6, the minimum is 7): the key moment is never shown. The wheel has no numbers and lands on a random unmarked wedge, so 'when the wheel stopped on 10' and 'when it stopped at 65' are carried only by the caption pill. The picture does not show what is said.",
+   "Five of the six shots are the same test framing (blob, table, small wheel) with only the pill text changing. Scene 2 holds that one framing for about 17 s of narration. This is close to slides of text. The channel's other kinds (date, link, crowd, scale, wait) are built for the marshmallow film and do not fit this study, so the writer cannot vary the shots without a kit change.",
+   "Text needs no change: every claim maps to f1-f6, Tversky and Kahneman are credited only with theorizing the effect, the failed replications are stated, and every on-screen word is spoken."
+  ],
+  "edits": []
+ },
+ "revisions": 0,
+ "agents": {
+  "researcher": "claude-code (sonnet)",
+  "writer": "claude-code (sonnet)",
+  "reviewer": "claude-code (opus)"
+ },
+ "dev": {
+  "date": "2026-12-21",
+  "props": [
+   "wheel"
+  ],
+  "directions": "af86ce1c0a6cd7ce",
+  "ok": true,
+  "problems": [],
+  "preview": "renders/previews/2026-12-21/ch10-psychology-2026-12-21-9/sheet.jpg",
+  "agent": "claude-code (opus)"
+ },
+ "previous_draft": {
+  "title": "A Rigged Roulette Wheel Changed People's Guesses",
+  "format": "F1",
+  "hook": "H5",
+  "pillar": "Brain Bugs",
+  "unique_insight": "A wheel everyone could see was random still pulled average guesses from 25% up to 45%.",
+  "description": "A rigged roulette wheel pulled people's guesses toward the number it showed. Here is what the anchoring study did, and did not, show.",
+  "tags": [
+   "psychology",
+   "anchoring",
+   "cognitive bias",
+   "experiment",
+   "brain bugs"
+  ],
+  "fact_ids": [
+   "f1",
+   "f2",
+   "f3",
+   "f4",
+   "f5",
+   "f6"
+  ],
+  "scenes": [
+   {
+    "direction": "[test: Spinning wheel ; item=wheel ; timer=no]",
+    "narration": "A random number can change your guess. In one study, it came from a spinning wheel."
+   },
+   {
+    "direction": "[test: Guess the percentage ; item=wheel ; timer=no]",
+    "narration": "Researchers Amos Tversky and Daniel Kahneman first theorized this effect, called anchoring. In one study, people watched a roulette wheel. It was set to stop on either 10 or 65. Then they had to guess the percentage of African countries in the United Nations."
+   },
+   {
+    "direction": "[test: Stopped on 10, guessed 25% ; item=wheel ; timer=no]",
+    "narration": "Here is what happened. When the wheel stopped on 10, people guessed 25% on average."
+   },
+   {
+    "direction": "[test: Stopped at 65, guessed 45% ; item=wheel ; timer=no]",
+    "narration": "When it stopped at 65, they guessed 45%. The wheel number pulled the average guess along with it."
+   },
+   {
+    "direction": "[test: Not a law ; item=wheel ; timer=no]",
+    "narration": "The wheel was clearly irrelevant, yet anchoring can work automatically, outside of conscious awareness. But a few studies using clearly random procedures failed to replicate anchoring effects. So the study did not show that every guess is rigged. It is not a law."
+   },
+   {
+    "direction": "[reveal: Anchored ; line=Even a random number tugs]",
+    "narration": "So next time a number shows up first, remember the wheel. Your guess may be anchored. Even a random number tugs."
+   }
+  ]
+ },
+ "result": {
+  "script": "",
+  "problems": [
+   "reviewer did not pass it: reject {'accuracy': 9, 'originality': 7, 'hook': 8, 'clarity': 8, 'brand_fit': 8, 'policy': 10, 'visuals': 6}"
+  ]
+ }
+}

@@ -230,3 +230,13 @@ def test_recent_titles_include_sister_channels_after_own():
     got = recent_titles(None, "ch05-history")
     assert got[:len(own[:45])] == own[:45]                         # own titles come first
     assert any(t in _own_titles(None, "ch02-engineering") for t in got[len(own[:45]):])   # then the sisters'
+
+
+def test_fetch_rejects_a_source_with_words_after_the_url():
+    """2026-12-21: a model-written source "…pdf (FAO report)" raised http.client.InvalidURL and
+    stopped the whole agents run; it must count as a page that could not be read."""
+    import pytest
+    from core.agents import openai_drafts, sources
+    with pytest.raises(ValueError):
+        sources._fetch("https://www.fao.org/3/i7763e/i7763e.pdf (FAO - State of the World's Land)")
+    assert openai_drafts.fetch_pages(["https://www.fao.org/x.pdf (FAO report)"]) == {}

@@ -1,0 +1,196 @@
+{
+ "channel": "ch08-words",
+ "date": "2026-12-21",
+ "topic": {
+  "working_title": "'Posh' Isn't 'Port Out, Starboard Home'",
+  "pillar": "Fake Origins",
+  "format": "F2",
+  "hook": "H3",
+  "angle": "The famous ship-ticket story behind 'posh' has no evidence; dictionaries say its real origin is unknown.",
+  "why_it_works": "Everyone has heard the story; busting it is shareable and the honest answer (we don't know) is a surprise.",
+  "facts": [
+   {
+    "id": "f1",
+    "claim": "The story says posh stands for 'port out, starboard home' on voyages between Britain and India.",
+    "source_url": "https://www.merriam-webster.com/wordplay/posh-history-and-meaning",
+    "quote": "on ocean voyages between Britain and India, the most desirable cabins"
+   },
+   {
+    "id": "f2",
+    "claim": "Merriam-Webster has no evidence for the story.",
+    "source_url": "https://www.merriam-webster.com/wordplay/posh-history-and-meaning",
+    "quote": "we have no evidence to back that story up."
+   },
+   {
+    "id": "f3",
+    "claim": "No tickets stamped POSH have been seen.",
+    "source_url": "https://www.merriam-webster.com/wordplay/posh-history-and-meaning",
+    "quote": "We have seen no tickets stamped with POSH"
+   },
+   {
+    "id": "f4",
+    "claim": "Posh entered English early in the 1900s in a non-nautical context.",
+    "source_url": "https://www.merriam-webster.com/wordplay/posh-history-and-meaning",
+    "quote": "posh entered the English language early in the 1900s, in a wholly un-nautical context"
+   },
+   {
+    "id": "f5",
+    "claim": "The dictionary lists the etymology as unknown, with first known use in 1914.",
+    "source_url": "https://www.merriam-webster.com/dictionary/posh",
+    "quote": "Etymology origin unknown First Known Use 1914"
+   },
+   {
+    "id": "f6",
+    "claim": "Wikipedia says posh was not an acronym and probably derives from 19th-century slang for a dandy.",
+    "source_url": "https://en.wikipedia.org/wiki/List_of_common_false_etymologies_of_English_words",
+    "quote": "It probably derives from 19th-century slang for a dandy and was originally an underworld slang term for money."
+   }
+  ],
+  "props": []
+ },
+ "draft": {
+  "title": "'Posh' Never Meant 'Port Out, Starboard Home'",
+  "format": "F2",
+  "hook": "H3",
+  "pillar": "Fake Origins",
+  "unique_insight": "The famous ship-ticket story has no evidence, and the honest dictionary answer is that nobody knows.",
+  "description": "Did posh really stand for port out, starboard home? A quick look at what the dictionaries actually say about this famous word story.",
+  "tags": [
+   "etymology",
+   "posh",
+   "word origins",
+   "fake origin",
+   "english"
+  ],
+  "fact_ids": [
+   "f1",
+   "f2",
+   "f3",
+   "f4",
+   "f5",
+   "f6"
+  ],
+  "scenes": [
+   {
+    "direction": "[word: posh | port out, starboard home ; mark=posh ; gloss=a story]",
+    "narration": "Posh never stood for \"port out, starboard home.\" That's a story. Here's what we actually know."
+   },
+   {
+    "direction": "[scene: Britain to India ; draw=ship]",
+    "narration": "The story: on ocean voyages between Britain and India, the most desirable cabins were port side out, starboard side home."
+   },
+   {
+    "direction": "[word: posh | stamped on tickets ; mark=posh ; gloss=a tidy tale]",
+    "narration": "Supposedly, tickets were stamped with those letters. A tidy tale. But there's one problem."
+   },
+   {
+    "direction": "[scene: no evidence ; draw=book]",
+    "narration": "Merriam-Webster has no evidence for it. They have seen no tickets stamped with POSH."
+   },
+   {
+    "direction": "[scene: 1914 ; draw=hourglass]",
+    "narration": "Posh entered English early in the 1900s, in a context that wasn't nautical at all. First known use: 1914."
+   },
+   {
+    "direction": "[word: posh | dandy slang ; mark=posh ; gloss=19th-century slang]",
+    "narration": "Wikipedia says it probably derives from 19th-century slang for a dandy."
+   },
+   {
+    "direction": "[reveal: origin unknown ; word=posh ; mark=posh]",
+    "narration": "The dictionary's verdict? Origin unknown. A great story isn't evidence, and there's no proof posh ever stood for anything."
+   }
+  ]
+ },
+ "review": {
+  "verdict": "pass",
+  "scores": {
+   "accuracy": 9,
+   "originality": 8,
+   "hook": 8,
+   "clarity": 9,
+   "brand_fit": 9,
+   "policy": 10,
+   "visuals": 7
+  },
+  "issues": [
+   "Scene 1 gloss 'a story' was on screen but not spoken (fixed).",
+   "Scene 4 label 'no tickets found' sat over a drawing of a book; the book reads as the dictionary, so the label now matches what is said about Merriam-Webster (fixed).",
+   "Closing line 'Posh never stood for anything' was stated more firmly than the dictionary's 'origin unknown' (fixed).",
+   "The myth's key object, a ticket stamped POSH, cannot be drawn: the channel has no ticket prop and the topic lists none. The film works without it, using the ship plus set type, but a ticket drawing would make scenes 3-4 stronger."
+  ],
+  "edits": [
+   "Scene 1 narration: added 'That's a story.' so the gloss is spoken.",
+   "Scene 4 direction: 'no tickets found' -> 'no evidence' (draw=book stays as the dictionary).",
+   "Scene 7 narration: 'Posh never stood for anything.' -> 'A great story isn't evidence, and there's no proof posh ever stood for anything.'",
+   "Re-ran apply-dev and checked the new contact sheet."
+  ]
+ },
+ "revisions": 0,
+ "agents": {
+  "researcher": "claude-code (sonnet)",
+  "writer": "claude-code (sonnet)",
+  "reviewer": "claude-code (opus)"
+ },
+ "dev": {
+  "date": "2026-12-21",
+  "props": [],
+  "directions": "b73123ac4ac5fac2",
+  "ok": true,
+  "problems": [],
+  "preview": "renders/previews/2026-12-21/ch08-words-2026-12-21-9/sheet.jpg",
+  "agent": "claude-code (opus)"
+ },
+ "previous_draft": {
+  "title": "'Posh' Never Meant 'Port Out, Starboard Home'",
+  "format": "F2",
+  "hook": "H3",
+  "pillar": "Fake Origins",
+  "unique_insight": "The famous ship-ticket story has no evidence, and the honest dictionary answer is that nobody knows.",
+  "description": "Did posh really stand for port out, starboard home? A quick look at what the dictionaries actually say about this famous word story.",
+  "tags": [
+   "etymology",
+   "posh",
+   "word origins",
+   "fake origin",
+   "english"
+  ],
+  "fact_ids": [
+   "f1",
+   "f2",
+   "f3",
+   "f4",
+   "f5",
+   "f6"
+  ],
+  "scenes": [
+   {
+    "direction": "[word: posh | port out, starboard home ; mark=posh ; gloss=a story]",
+    "narration": "Posh never stood for \"port out, starboard home.\" That's a story. Here's what we actually know."
+   },
+   {
+    "direction": "[scene: Britain to India ; draw=ship]",
+    "narration": "The story: on ocean voyages between Britain and India, the most desirable cabins were port side out, starboard side home."
+   },
+   {
+    "direction": "[word: posh | stamped on tickets ; mark=posh ; gloss=a tidy tale]",
+    "narration": "Supposedly, tickets were stamped with those letters. A tidy tale. But there's one problem."
+   },
+   {
+    "direction": "[scene: no evidence ; draw=book]",
+    "narration": "Merriam-Webster has no evidence for it. They have seen no tickets stamped with POSH."
+   },
+   {
+    "direction": "[scene: 1914 ; draw=hourglass]",
+    "narration": "Posh entered English early in the 1900s, in a context that wasn't nautical at all. First known use: 1914."
+   },
+   {
+    "direction": "[word: posh | dandy slang ; mark=posh ; gloss=19th-century slang]",
+    "narration": "Wikipedia says it probably derives from 19th-century slang for a dandy."
+   },
+   {
+    "direction": "[reveal: origin unknown ; word=posh ; mark=posh]",
+    "narration": "The dictionary's verdict? Origin unknown. A great story isn't evidence, and there's no proof posh ever stood for anything."
+   }
+  ]
+ }
+}

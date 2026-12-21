@@ -1,0 +1,199 @@
+{
+ "channel": "ch05-history",
+ "date": "2026-12-21",
+ "topic": {
+  "working_title": "The Bird War Australia Didn’t Know It Lost",
+  "pillar": "Strange but True",
+  "format": "F3",
+  "hook": "H3",
+  "angle": "In 1932, a bizarre conflict erupted when Australian soldiers tried to curb aggressive bird populations—but the birds prevailed.",
+  "why_it_works": "A quirky, lesser-known military engagement appeals through its absurdity and demonstrates unexpected historical consequences.",
+  "props": [
+   {
+    "id": "crowd",
+    "new": false,
+    "what": "depiction of soldiers and emus confronting each other in Australian outback",
+    "look": "a dusty red ground, soldiers with vintage WWI-era guns, large flightless birds running and scattering",
+    "moves": "birds running chaotically as soldiers aim, dust kicked up"
+   },
+   {
+    "id": "emu",
+    "new": true,
+    "what": "A small group of emus, large flightless Australian birds",
+    "look": "Three engraved emus with shaggy cross-hatched plumage, long necks and legs, in the channel's engraving style",
+    "moves": "The group splits apart and the birds run in different directions"
+   }
+  ],
+  "facts": [
+   {
+    "id": "f1",
+    "claim": "The Emu War took place from 2 November to 10 December 1932.",
+    "source_url": "https://en.wikipedia.org/wiki/Emu_War",
+    "quote": "Date 2 November – 10 December 1932 (1 month, 1 week and 1 day)"
+   },
+   {
+    "id": "f2",
+    "claim": "Australian soldiers armed with Lewis guns attempted to cull emus in Western Australia.",
+    "source_url": "https://en.wikipedia.org/wiki/Emu_War",
+    "quote": "Royal Australian Artillery soldiers armed with Lewis guns attempting to reduce emu numbers."
+   },
+   {
+    "id": "f3",
+    "claim": "The military killed 986 emus with 9,860 rounds of ammunition, approximately 10 rounds per kill.",
+    "source_url": "https://en.wikipedia.org/wiki/Emu_War",
+    "quote": "Meredith claimed 986 confirmed kills with 9,860 rounds, at a rate of exactly 10 rounds per confirmed kill."
+   },
+   {
+    "id": "f4",
+    "claim": "The operation was largely ineffective because emus split into small, alert groups, making them hard to kill.",
+    "source_url": "https://en.wikipedia.org/wiki/Emu_War",
+    "quote": "The emus split into small, alert and highly mobile groups making the operation uneconomic. Individual emus proved surprisingly hard to kill."
+   }
+  ]
+ },
+ "draft": {
+  "title": "Australia Sent Lewis Guns After Emus. It Didn't Work",
+  "format": "F3",
+  "hook": "H3",
+  "pillar": "Strange but True",
+  "unique_insight": "Machine guns lost to a tactic as simple as splitting up: ten rounds per emu killed.",
+  "description": "In 1932, Australian soldiers with Lewis guns tried to reduce emu numbers in Western Australia. The emus split into small, alert groups, and the operation proved largely ineffective.",
+  "tags": [
+   "Emu War",
+   "Australia history",
+   "Strange wars",
+   "Bird conflicts",
+   "Military failure"
+  ],
+  "fact_ids": [
+   "f1",
+   "f2",
+   "f3",
+   "f4"
+  ],
+  "scenes": [
+   {
+    "direction": "[plate: Emus vs Soldiers | Emu War ; draw=emu]",
+    "narration": "In 1932, Australian soldiers armed with Lewis guns went to war in Western Australia. The enemy was emus. This was the Emu War."
+   },
+   {
+    "direction": "[plate: November 2 to December 10 | Just over five weeks ; draw=map]",
+    "narration": "The emu conflict ran from November 2nd to December 10th, 1932, just over five weeks."
+   },
+   {
+    "direction": "[plate: The plan | Lewis guns ; draw=crowd]",
+    "narration": "The plan was simple: reduce emu numbers with Lewis guns."
+   },
+   {
+    "direction": "[plate: Highly mobile | Birds running ; draw=emu]",
+    "narration": "But the emus split into small, alert, highly mobile groups. Birds running like that proved surprisingly hard to kill."
+   },
+   {
+    "direction": "[telex: 986 kills | 986 emus killed after 9,860 rounds ; draw=crowd ; head=Military report]",
+    "narration": "The military report claimed 986 emus killed after 9,860 rounds. That is 986 kills, at exactly ten rounds each."
+   },
+   {
+    "direction": "[plate: Uneconomic | Largely ineffective ; draw=document]",
+    "narration": "Soldiers and emus, five weeks on: the operation was largely ineffective, and uneconomic."
+   },
+   {
+    "direction": "[reveal: The Emu War: ten rounds per bird ; mark=4]",
+    "narration": "The Emu War: ten rounds per bird, against an enemy that simply split up."
+   }
+  ]
+ },
+ "review": {
+  "verdict": "pass",
+  "scores": {
+   "accuracy": 9,
+   "originality": 7,
+   "hook": 8,
+   "clarity": 9,
+   "brand_fit": 8,
+   "policy": 9,
+   "visuals": 8
+  },
+  "issues": [
+   "The stamp shot kind (motion/lib/film/ch05-history.js shots.stamp) always types a hard-coded red '— SIGNAL LOST —' line near the end of the shot, left over from the Mars orbiter film; in this film it appeared over shot 2 and contradicted the narration. I replaced that shot with a plate shot. The kit needs fixing before any other ch05 film uses [stamp].",
+   "Shot 6 was labelled 'Soldiers and emus' but drew only emus, the third copy of the same emu plate.",
+   "Cartouches 'Soldiers firing' and 'Emus scattering' were never spoken.",
+   "The map plate is a generic landmass, not Australia; acceptable as period decoration.",
+   "The Emu War is a well-known story; the 'ten rounds per bird' angle and the wording are our own."
+  ],
+  "edits": [
+   "Scene 2: [stamp: 1932 War | Emu conflict ; draw=crowd] -> [plate: November 2 to December 10 | Just over five weeks ; draw=map] (removes the stray SIGNAL LOST text; puts the spoken dates on screen)",
+   "Scene 3 cartouche 'Soldiers firing' -> 'The plan' (spoken)",
+   "Scene 4 cartouche 'Emus scattering' -> 'Highly mobile' (spoken)",
+   "Scene 6: label 'Soldiers and emus' with draw=emu -> label 'Largely ineffective' with draw=document (spoken; no image/label mismatch; fewer repeated emu plates)",
+   "Ran apply-dev again and checked the new contact sheet"
+  ]
+ },
+ "revisions": 0,
+ "agents": {
+  "researcher": "openai gpt-4.1-mini",
+  "writer": "openai gpt-4.1-mini",
+  "reviewer": "claude-code (opus)"
+ },
+ "dev": {
+  "date": "2026-12-21",
+  "props": [
+   "emu"
+  ],
+  "directions": "56c1d745ec8584df",
+  "ok": true,
+  "problems": [],
+  "preview": "renders/previews/2026-12-21/ch05-history-2026-12-21-1/sheet.jpg",
+  "agent": "claude-code (opus)"
+ },
+ "previous_draft": {
+  "title": "Australia Sent Lewis Guns After Emus. It Didn't Work",
+  "format": "F3",
+  "hook": "H3",
+  "pillar": "Strange but True",
+  "unique_insight": "Machine guns lost to a tactic as simple as splitting up: ten rounds per emu killed.",
+  "description": "In 1932, Australian soldiers with Lewis guns tried to reduce emu numbers in Western Australia. The emus split into small, alert groups, and the operation proved largely ineffective.",
+  "tags": [
+   "Emu War",
+   "Australia history",
+   "Strange wars",
+   "Bird conflicts",
+   "Military failure"
+  ],
+  "fact_ids": [
+   "f1",
+   "f2",
+   "f3",
+   "f4"
+  ],
+  "scenes": [
+   {
+    "direction": "[plate: Emus vs Soldiers | Emu War ; draw=emu]",
+    "narration": "In 1932, Australian soldiers armed with Lewis guns went to war in Western Australia. The enemy was emus. This was the Emu War."
+   },
+   {
+    "direction": "[plate: November 2 to December 10 | Just over five weeks ; draw=map]",
+    "narration": "The emu conflict ran from November 2nd to December 10th, 1932, just over five weeks."
+   },
+   {
+    "direction": "[plate: The plan | Lewis guns ; draw=crowd]",
+    "narration": "The plan was simple: reduce emu numbers with Lewis guns."
+   },
+   {
+    "direction": "[plate: Highly mobile | Birds running ; draw=emu]",
+    "narration": "But the emus split into small, alert, highly mobile groups. Birds running like that proved surprisingly hard to kill."
+   },
+   {
+    "direction": "[telex: 986 kills | 986 emus killed after 9,860 rounds ; draw=crowd ; head=Military report]",
+    "narration": "The military report claimed 986 emus killed after 9,860 rounds. That is 986 kills, at exactly ten rounds each."
+   },
+   {
+    "direction": "[plate: Uneconomic | Largely ineffective ; draw=document]",
+    "narration": "Soldiers and emus, five weeks on: the operation was largely ineffective, and uneconomic."
+   },
+   {
+    "direction": "[reveal: The Emu War: ten rounds per bird ; mark=4]",
+    "narration": "The Emu War: ten rounds per bird, against an enemy that simply split up."
+   }
+  ]
+ }
+}

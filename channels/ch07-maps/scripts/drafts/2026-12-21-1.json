@@ -1,0 +1,193 @@
+{
+ "channel": "ch07-maps",
+ "date": "2026-12-21",
+ "topic": {
+  "working_title": "The Country Shaped Like a River",
+  "pillar": "Weird Borders",
+  "format": "F2",
+  "hook": "H1",
+  "angle": "The Gambia is a sliver of land that follows a river, almost entirely surrounded by Senegal, because of a 1889 Anglo-French deal.",
+  "why_it_works": "A visibly strange shape on the map, with a clear why (river, treaty) and a number-led payoff.",
+  "facts": [
+   {
+    "id": "f1",
+    "claim": "The Gambia's borders mirror the meandering Gambia River.",
+    "source_url": "https://en.wikipedia.org/wiki/The_Gambia",
+    "quote": "The Gambia is a small and narrow country whose borders mirror the meandering Gambia River."
+   },
+   {
+    "id": "f2",
+    "claim": "The Gambia is less than 50 kilometres wide at its widest point.",
+    "source_url": "https://en.wikipedia.org/wiki/The_Gambia",
+    "quote": "The Gambia is less than 50 kilometres (31 miles) wide at its widest point"
+   },
+   {
+    "id": "f3",
+    "claim": "The Gambia is the smallest country on the African mainland.",
+    "source_url": "https://en.wikipedia.org/wiki/The_Gambia",
+    "quote": "It is the smallest country on the African mainland."
+   },
+   {
+    "id": "f4",
+    "claim": "Senegal surrounds the Gambia on three sides, with 80 km of Atlantic coastline.",
+    "source_url": "https://en.wikipedia.org/wiki/The_Gambia",
+    "quote": "Senegal surrounds the Gambia on three sides, with 80 km (50 mi) of coastline on the Atlantic Ocean marking its western extremity."
+   },
+   {
+    "id": "f5",
+    "claim": "The present boundaries were defined in 1889 after a UK-France agreement.",
+    "source_url": "https://en.wikipedia.org/wiki/The_Gambia",
+    "quote": "The present boundaries were defined in 1889 after an agreement between the United Kingdom and France."
+   },
+   {
+    "id": "f6",
+    "claim": "The final borders took nearly 15 years after the Paris meetings to determine.",
+    "source_url": "https://en.wikipedia.org/wiki/The_Gambia",
+    "quote": "it took nearly 15 years after the Paris meetings to determine the final borders of the Gambia."
+   }
+  ]
+ },
+ "draft": {
+  "title": "The Country Shaped Like a River",
+  "format": "F2",
+  "hook": "H1",
+  "pillar": "Weird Borders",
+  "unique_insight": "Gambia's borders mirror its river and were defined in 1889; the whole country is under 50 km wide, with Senegal on three sides.",
+  "description": "A look at Gambia, a narrow country whose borders mirror its river, surrounded by Senegal on three sides, and the 1889 agreement that defined them.",
+  "tags": [
+   "geography",
+   "maps",
+   "borders",
+   "gambia",
+   "senegal",
+   "africa",
+   "shorts"
+  ],
+  "fact_ids": [
+   "f1",
+   "f2",
+   "f3",
+   "f4",
+   "f5",
+   "f6"
+  ],
+  "scenes": [
+   {
+    "direction": "[locate: Gambia | The river country ; lon=-15.4 ; lat=13.5 ; focus=Gambia,Senegal]",
+    "narration": "This country looks like a river someone forgot to stop drawing. It is Gambia, and its borders mirror the meandering Gambia River."
+   },
+   {
+    "direction": "[highlight: Senegal | Three sides ; focus=Senegal,Gambia]",
+    "narration": "Senegal surrounds it on three sides. Only the western edge touches the sea, with 80 km of Atlantic coastline."
+   },
+   {
+    "direction": "[highlight: 1889 | United Kingdom and France ; focus=Gambia ; span=1.5]",
+    "narration": "The present boundaries were defined in 1889, after an agreement between the United Kingdom and France."
+   },
+   {
+    "direction": "[highlight: The whole country | Less than 50 km wide ; focus=Gambia]",
+    "narration": "And the whole country is less than 50 km wide at its widest point."
+   },
+   {
+    "direction": "[highlight: Final borders | Nearly 15 years ; focus=Gambia,Senegal]",
+    "narration": "Even then, it took nearly 15 years after the Paris meetings to determine the final borders."
+   },
+   {
+    "direction": "[reveal: Smallest on the mainland ; focus=Gambia ; home=Senegal]",
+    "narration": "Gambia is the smallest country on the African mainland. Now tell us, which country near you has the strangest shape?"
+   }
+  ]
+ },
+ "review": {
+  "verdict": "pass",
+  "scores": {
+   "accuracy": 9,
+   "originality": 8,
+   "hook": 8,
+   "clarity": 9,
+   "brand_fit": 9,
+   "policy": 10,
+   "visuals": 8
+  },
+  "issues": [
+   "The seal shot drew the kit's schematic enclave layout (a blob full of pieces), which implies enclaves Gambia does not have and contradicted the narration (fixed).",
+   "Some on-screen words were not spoken ('Narrow', 'Under 50 km', 'Slow work'), and Senegal's label repeated its title (fixed).",
+   "'The result is a country less than 50 km wide' implied a cause the facts do not state (fixed).",
+   "The map data has country borders only, no rivers: no shot claims to show the river; the narration only says the borders mirror it (f1)."
+  ],
+  "edits": [
+   "Scene 3: replaced [seal] with [highlight: 1889 | United Kingdom and France ; focus=Gambia ; span=1.5], so Gambia's real borders are plotted while the agreement is spoken.",
+   "Scene 2 label: 'Senegal' -> 'Three sides'.",
+   "Scene 4: direction -> [highlight: The whole country | Less than 50 km wide ; focus=Gambia]; narration -> 'And the whole country is less than 50 km wide at its widest point.'",
+   "Scene 5 direction -> [highlight: Final borders | Nearly 15 years ; focus=Gambia,Senegal].",
+   "unique_insight and description reworded to stay within the facts (Senegal on three sides, borders mirror the river, defined in 1889).",
+   "Re-ran apply-dev and checked the new contact sheet."
+  ]
+ },
+ "revisions": 0,
+ "agents": {
+  "researcher": "claude-code (sonnet)",
+  "writer": "claude-code (sonnet)",
+  "reviewer": "claude-code (opus)"
+ },
+ "dev": {
+  "date": "2026-12-21",
+  "props": [],
+  "directions": "b23e6a6c1e0a0a52",
+  "ok": true,
+  "problems": [],
+  "preview": "renders/previews/2026-12-21/ch07-maps-2026-12-21-9/sheet.jpg",
+  "agent": "claude-code (opus)"
+ },
+ "previous_draft": {
+  "title": "The Country Shaped Like a River",
+  "format": "F2",
+  "hook": "H1",
+  "pillar": "Weird Borders",
+  "unique_insight": "Gambia's borders mirror its river and were defined in 1889; the whole country is under 50 km wide, with Senegal on three sides.",
+  "description": "A look at Gambia, a narrow country whose borders mirror its river, surrounded by Senegal on three sides, and the 1889 agreement that defined them.",
+  "tags": [
+   "geography",
+   "maps",
+   "borders",
+   "gambia",
+   "senegal",
+   "africa",
+   "shorts"
+  ],
+  "fact_ids": [
+   "f1",
+   "f2",
+   "f3",
+   "f4",
+   "f5",
+   "f6"
+  ],
+  "scenes": [
+   {
+    "direction": "[locate: Gambia | The river country ; lon=-15.4 ; lat=13.5 ; focus=Gambia,Senegal]",
+    "narration": "This country looks like a river someone forgot to stop drawing. It is Gambia, and its borders mirror the meandering Gambia River."
+   },
+   {
+    "direction": "[highlight: Senegal | Three sides ; focus=Senegal,Gambia]",
+    "narration": "Senegal surrounds it on three sides. Only the western edge touches the sea, with 80 km of Atlantic coastline."
+   },
+   {
+    "direction": "[highlight: 1889 | United Kingdom and France ; focus=Gambia ; span=1.5]",
+    "narration": "The present boundaries were defined in 1889, after an agreement between the United Kingdom and France."
+   },
+   {
+    "direction": "[highlight: The whole country | Less than 50 km wide ; focus=Gambia]",
+    "narration": "And the whole country is less than 50 km wide at its widest point."
+   },
+   {
+    "direction": "[highlight: Final borders | Nearly 15 years ; focus=Gambia,Senegal]",
+    "narration": "Even then, it took nearly 15 years after the Paris meetings to determine the final borders."
+   },
+   {
+    "direction": "[reveal: Smallest on the mainland ; focus=Gambia ; home=Senegal]",
+    "narration": "Gambia is the smallest country on the African mainland. Now tell us, which country near you has the strangest shape?"
+   }
+  ]
+ }
+}

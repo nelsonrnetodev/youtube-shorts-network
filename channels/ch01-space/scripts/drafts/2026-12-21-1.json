@@ -1,0 +1,177 @@
+{
+ "channel": "ch01-space",
+ "date": "2026-12-21",
+ "topic": {
+  "working_title": "A Day on Venus Lasts Longer Than Its Year",
+  "pillar": "Hostile Worlds",
+  "format": "F4",
+  "hook": "H3",
+  "angle": "Venus turns so slowly that one spin takes longer than one trip around the Sun, and the Sun would rise in the west.",
+  "why_it_works": "A clean contradiction a viewer can repeat to friends, told in days they can count.",
+  "facts": [
+   {
+    "id": "f1",
+    "claim": "A Venus year takes only 225 Earth days, shorter than a Venus day.",
+    "source_url": "https://science.nasa.gov/venus/venus-facts/",
+    "quote": "longer even than a Venus year (one trip around the Sun), which takes only 225 Earth days."
+   },
+   {
+    "id": "f2",
+    "claim": "Sunrise to sunset on Venus would take 117 Earth days.",
+    "source_url": "https://science.nasa.gov/venus/venus-facts/",
+    "quote": "sunrise to sunset would take 117 Earth days."
+   },
+   {
+    "id": "f3",
+    "claim": "On Venus the Sun would rise in the west and set in the east because Venus spins backward compared to Earth.",
+    "source_url": "https://science.nasa.gov/venus/venus-facts/",
+    "quote": "the Sun would rise in the west and set in the east, because Venus spins backward compared to Earth."
+   },
+   {
+    "id": "f4",
+    "claim": "A Venusian sidereal day of 243 Earth days is longer than the Venusian year of 224.7 Earth days.",
+    "source_url": "https://en.wikipedia.org/wiki/Venus",
+    "quote": "243 Earth days, lasts longer than a Venusian year, 224.7 Earth days."
+   },
+   {
+    "id": "f5",
+    "claim": "Venus has retrograde rotation, opposite to its motion around the Sun.",
+    "source_url": "https://en.wikipedia.org/wiki/Venus",
+    "quote": "it rotates clockwise around its own axis, opposite to its anticlockwise rotation around the Sun."
+   }
+  ]
+ },
+ "draft": {
+  "title": "A Day on Venus Lasts Longer Than Its Year",
+  "format": "F4",
+  "hook": "H3",
+  "pillar": "Hostile Worlds",
+  "unique_insight": "Venus turns so slowly that one spin outlasts one trip around the Sun, and it spins backward.",
+  "description": "Venus takes 243 Earth days to turn once but only 225 to circle the Sun. We count the days and look at the backward spin.",
+  "tags": [
+   "venus",
+   "space",
+   "astronomy",
+   "planets",
+   "solar system"
+  ],
+  "fact_ids": [
+   "f1",
+   "f2",
+   "f3",
+   "f4",
+   "f5"
+  ],
+  "scenes": [
+   {
+    "direction": "[body: Venus | Day vs year ; type=venus]",
+    "narration": "A day on Venus is longer than its year. Here's how."
+   },
+   {
+    "direction": "[readout: 243 | Earth days for one turn ; body=venus]",
+    "narration": "One full turn on its axis takes 243 Earth days."
+   },
+   {
+    "direction": "[orbit: Sun | Venus | Venus year ; orbiter=venus]",
+    "narration": "A Venus year, one trip around the Sun, takes only 225 Earth days."
+   },
+   {
+    "direction": "[readout: 117 | Earth days, sunrise to sunset ; body=venus]",
+    "narration": "So the day outlasts the year. Sunrise to sunset alone takes 117 Earth days."
+   },
+   {
+    "direction": "[body: Venus | Spins backward ; type=venus]",
+    "narration": "Venus spins backward compared to Earth, so the Sun would rise in the west and set in the east."
+   },
+   {
+    "direction": "[reveal: Its day outlasts its whole year ; body=venus]",
+    "narration": "Next time you count the days, remember Venus. A day there lasts 243 Earth days. Its day outlasts its whole year."
+   }
+  ]
+ },
+ "review": {
+  "verdict": "pass",
+  "scores": {
+   "accuracy": 9,
+   "originality": 8,
+   "hook": 8,
+   "clarity": 9,
+   "brand_fit": 9,
+   "policy": 10,
+   "visuals": 8
+  },
+  "issues": [
+   "Orbit shot drew a spacecraft circling the Sun while the narration says 'A Venus year'; the orbit shot's orbiter defaults to craft unless orbiter= is given (fixed).",
+   "Readout suffix ' days' lost its space and rendered as '243days'/'117days' crowding the dial (fixed by moving 'Earth days' into the dial label)."
+  ],
+  "edits": [
+   "Scene 3 direction: added '; orbiter=venus' so Venus, not a probe, circles the Sun.",
+   "Scene 2 direction: dropped suffix; dial reads 243 with label 'Earth days for one turn'.",
+   "Scene 4 direction: dropped suffix; dial reads 117 with label 'Earth days, sunrise to sunset'.",
+   "Re-ran apply-dev and checked the new contact sheet."
+  ]
+ },
+ "revisions": 0,
+ "agents": {
+  "researcher": "claude-code (sonnet)",
+  "writer": "claude-code (sonnet)",
+  "reviewer": "claude-code (opus)"
+ },
+ "dev": {
+  "date": "2026-12-21",
+  "props": [],
+  "directions": "d254d5666a33ed95",
+  "ok": true,
+  "problems": [],
+  "preview": "renders/previews/2026-12-21/ch01-space-2026-12-21-9/sheet.jpg",
+  "agent": "claude-code (opus)"
+ },
+ "previous_draft": {
+  "title": "A Day on Venus Lasts Longer Than Its Year",
+  "format": "F4",
+  "hook": "H3",
+  "pillar": "Hostile Worlds",
+  "unique_insight": "Venus turns so slowly that one spin outlasts one trip around the Sun, and it spins backward.",
+  "description": "Venus takes 243 Earth days to turn once but only 225 to circle the Sun. We count the days and look at the backward spin.",
+  "tags": [
+   "venus",
+   "space",
+   "astronomy",
+   "planets",
+   "solar system"
+  ],
+  "fact_ids": [
+   "f1",
+   "f2",
+   "f3",
+   "f4",
+   "f5"
+  ],
+  "scenes": [
+   {
+    "direction": "[body: Venus | Day vs year ; type=venus]",
+    "narration": "A day on Venus is longer than its year. Here's how."
+   },
+   {
+    "direction": "[readout: 243 | Earth days for one turn ; body=venus]",
+    "narration": "One full turn on its axis takes 243 Earth days."
+   },
+   {
+    "direction": "[orbit: Sun | Venus | Venus year ; orbiter=venus]",
+    "narration": "A Venus year, one trip around the Sun, takes only 225 Earth days."
+   },
+   {
+    "direction": "[readout: 117 | Earth days, sunrise to sunset ; body=venus]",
+    "narration": "So the day outlasts the year. Sunrise to sunset alone takes 117 Earth days."
+   },
+   {
+    "direction": "[body: Venus | Spins backward ; type=venus]",
+    "narration": "Venus spins backward compared to Earth, so the Sun would rise in the west and set in the east."
+   },
+   {
+    "direction": "[reveal: Its day outlasts its whole year ; body=venus]",
+    "narration": "Next time you count the days, remember Venus. A day there lasts 243 Earth days. Its day outlasts its whole year."
+   }
+  ]
+ }
+}

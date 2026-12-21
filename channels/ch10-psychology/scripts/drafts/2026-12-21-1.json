@@ -1,0 +1,219 @@
+{
+ "channel": "ch10-psychology",
+ "date": "2026-12-21",
+ "topic": {
+  "working_title": "They Were Told to Go to 450 Volts. Most Did.",
+  "pillar": "Classic Experiments",
+  "format": "F1",
+  "hook": "H1",
+  "angle": "Experts predicted almost nobody would go to the top of the shock scale in Milgram's obedience study; 65% did, and a peer who refused changed everything.",
+  "why_it_works": "A visible 15-to-450 scale, a gap between prediction and result, and a peer-refusal twist.",
+  "props": [
+   {
+    "id": "shockboard",
+    "new": true,
+    "what": "Milgram's fake shock generator: a row of switches labelled 15 to 450 volts",
+    "look": "flat cartoon console, 30 small switches in a row, grey panel, a pointer lit along the row",
+    "moves": "pointer steps along the switches one by one, 15 volts at a time"
+   }
+  ],
+  "facts": [
+   {
+    "id": "f1",
+    "claim": "The experiments began in August 1961 at Yale University.",
+    "source_url": "https://en.wikipedia.org/wiki/Milgram_experiment",
+    "quote": "The experiments began in August 1961 at Yale University"
+   },
+   {
+    "id": "f2",
+    "claim": "The shock generator's voltage ranged from 15 to 450, rising in 15-volt steps for each wrong answer.",
+    "source_url": "https://en.wikipedia.org/wiki/Milgram_experiment",
+    "quote": "with the voltage increasing in 15-volt increments for each wrong answer"
+   },
+   {
+    "id": "f3",
+    "claim": "The volts ranged from 15 to 450.",
+    "source_url": "https://en.wikipedia.org/wiki/Milgram_experiment",
+    "quote": "The volts ranged from 15 to 450."
+   },
+   {
+    "id": "f4",
+    "claim": "In the first version, 65% went up to the full 450 volts.",
+    "source_url": "https://en.wikipedia.org/wiki/Milgram_experiment",
+    "quote": "65% went up to the full 450 volts."
+   },
+   {
+    "id": "f5",
+    "claim": "Milgram's poll predicted an average of 1.2 teachers out of 100 would inflict the maximum voltage.",
+    "source_url": "https://en.wikipedia.org/wiki/Milgram_experiment",
+    "quote": "(the range was from zero to 3 out of 100, with an average of 1.2) would be prepared to inflict the maximum voltage"
+   },
+   {
+    "id": "f6",
+    "claim": "In Experiment 17, when two additional teachers refused to comply, only four of 40 participants continued.",
+    "source_url": "https://en.wikipedia.org/wiki/Milgram_experiment",
+    "quote": "In Experiment 17, when two additional teachers refused to comply, only four of 40 participants continued in the experiment."
+   },
+   {
+    "id": "f7",
+    "claim": "Burger's replication found obedience rates virtually identical to Milgram's 1961–62 results.",
+    "source_url": "https://en.wikipedia.org/wiki/Milgram_experiment",
+    "quote": "Burger found obedience rates virtually identical to those reported by Milgram in 1961–62"
+   },
+   {
+    "id": "f8",
+    "claim": "The shocks were fake but would have been fatal if real.",
+    "source_url": "https://en.wikipedia.org/wiki/Milgram_experiment",
+    "quote": "These fake electric shocks gradually increased to levels that would have been fatal if they had been real."
+   }
+  ]
+ },
+ "draft": {
+  "title": "Told to Go to 450 Volts, Most Teachers Did",
+  "format": "F1",
+  "hook": "H1",
+  "pillar": "Classic Experiments",
+  "unique_insight": "Milgram's poll predicted almost nobody would reach the top of the scale, yet most did, until peers refused.",
+  "description": "Milgram's obedience study at Yale, and what happened when other teachers refused to go on. A short look at the method, the result and the replication.",
+  "tags": [
+   "psychology",
+   "milgram",
+   "obedience",
+   "experiment",
+   "socialpsychology"
+  ],
+  "fact_ids": [
+   "f1",
+   "f2",
+   "f3",
+   "f4",
+   "f5",
+   "f6",
+   "f7",
+   "f8"
+  ],
+  "scenes": [
+   {
+    "direction": "[test: Keep going? ; item=shockboard ; timer=no]",
+    "narration": "Someone tells you to keep going. Would you press every switch, all the way to 450 volts?"
+   },
+   {
+    "direction": "[date: 1961 | Milgram begins at Yale]",
+    "narration": "In August 1961, Milgram began a study at Yale University."
+   },
+   {
+    "direction": "[test: Wrong answer, next switch ; item=shockboard ; timer=no]",
+    "narration": "Each wrong answer meant the next switch, a shock 15 volts higher every time. The shocks were fake, but at the top they would have been fatal if real."
+   },
+   {
+    "direction": "[scale: 65% went to 450 | 1.2 in 100 predicted ; q=How many would go all the way?]",
+    "narration": "How many would go all the way? Milgram's poll predicted an average of 1.2 teachers in 100. In the first version, 65% went to 450 volts."
+   },
+   {
+    "direction": "[crowd: First version | Two others refuse | Only 4 of 40 continue ; item=shockboard]",
+    "narration": "That was the first version. In another, two other teachers refused, and only 4 of 40 people continued."
+   },
+   {
+    "direction": "[reveal: Replicated ; line=Obedience bends with the room.]",
+    "narration": "Burger's replication found obedience rates virtually identical to Milgram's. So it does not show everyone obeys. It shows how much a room, and the people in it, can pull on you."
+   }
+  ]
+ },
+ "review": {
+  "verdict": "pass",
+  "scores": {
+   "accuracy": 9,
+   "originality": 8,
+   "hook": 8,
+   "clarity": 8,
+   "brand_fit": 9,
+   "policy": 9,
+   "visuals": 7
+  },
+  "issues": [
+   "Hook quoted the experimenter's prod 'please continue', which is not in the verified facts (fixed).",
+   "'Built to look fatal if real' distorted f8, which says the shocks would have been fatal if real (fixed).",
+   "'Then two other teachers refused' made Experiment 17 sound like a later step of the first version; it was a separate version (fixed).",
+   "On-screen words not spoken: 'next switch', 'How many would go all the way?' and 'Alone' (fixed; 'Alone' was also not in the facts).",
+   "unique_insight said 'experts'; the facts only give Milgram's poll (fixed).",
+   "Crowd shot had no item= although the channel puts the prop in crowd shots (added item=shockboard).",
+   "The ethics criticism of the study is not in the verified facts, so it cannot be stated; the replication status (Burger) is stated, and harm is not depicted (fake shocks, no learner shown).",
+   "Visuals: the shockboard reads as a console, but at phone size its switch row is a striped band, not countable switches; the scale's heavier pan shows the kit's default houses, which say nothing here; the crowd shot grows to about 100 blobs for a 40-person result. None of these contradicts the narration."
+  ],
+  "edits": [
+   "Scene 1 narration: 'A calm voice says, please continue.' -> 'Someone tells you to keep going.' (speaks the 'Keep going?' label, no unverified quote).",
+   "Scene 3 narration: 'Each wrong answer meant the next switch, a shock 15 volts higher every time. The shocks were fake, but at the top they would have been fatal if real.'",
+   "Scene 4 narration: opens with the on-screen question and says '65% went to 450 volts' as shown.",
+   "Scene 5 direction: steps 'First version | Two others refuse | Only 4 of 40 continue' and item=shockboard; narration says it was another version.",
+   "unique_insight: 'Experts expected' -> 'Milgram's poll predicted'."
+  ]
+ },
+ "revisions": 0,
+ "agents": {
+  "researcher": "claude-code (sonnet)",
+  "writer": "claude-code (sonnet)",
+  "reviewer": "claude-code (opus)"
+ },
+ "dev": {
+  "date": "2026-12-21",
+  "props": [
+   "shockboard"
+  ],
+  "directions": "0242945f4211354c",
+  "ok": true,
+  "problems": [],
+  "preview": "renders/previews/2026-12-21/ch10-psychology-2026-12-21-8/sheet.jpg",
+  "agent": "claude-code (opus)"
+ },
+ "previous_draft": {
+  "title": "Told to Go to 450 Volts, Most Teachers Did",
+  "format": "F1",
+  "hook": "H1",
+  "pillar": "Classic Experiments",
+  "unique_insight": "Experts expected almost nobody to reach the top of the scale, yet most did until peers refused.",
+  "description": "Milgram's obedience study at Yale, and what happened when other teachers refused to go on. A short look at the method, the result and the replication.",
+  "tags": [
+   "psychology",
+   "milgram",
+   "obedience",
+   "experiment",
+   "socialpsychology"
+  ],
+  "fact_ids": [
+   "f1",
+   "f2",
+   "f3",
+   "f4",
+   "f5",
+   "f6",
+   "f7",
+   "f8"
+  ],
+  "scenes": [
+   {
+    "direction": "[test: Keep going? ; item=shockboard ; timer=no]",
+    "narration": "A calm voice says, please continue. Would you press every switch, all the way to 450 volts?"
+   },
+   {
+    "direction": "[date: 1961 | Milgram begins at Yale]",
+    "narration": "In August 1961, Milgram began a study at Yale University."
+   },
+   {
+    "direction": "[test: Wrong answer, next switch ; item=shockboard ; timer=no]",
+    "narration": "Each wrong answer meant a shock, 15 volts higher every time. The shocks were fake, but they were built to look fatal if real."
+   },
+   {
+    "direction": "[scale: 65% went to 450 | 1.2 in 100 predicted ; q=How many would go all the way?]",
+    "narration": "Milgram's poll predicted an average of 1.2 teachers in 100 would go to the top. In the first version, 65% went all the way to 450 volts."
+   },
+   {
+    "direction": "[crowd: Alone | Two others refuse | Only 4 of 40 continue]",
+    "narration": "Then two other teachers refused. Only 4 of 40 people continued."
+   },
+   {
+    "direction": "[reveal: Replicated ; line=Obedience bends with the room.]",
+    "narration": "Burger's replication found rates virtually identical to Milgram's. So it does not show everyone obeys. It shows how much a room, and the people in it, can pull on you."
+   }
+  ]
+ }
+}

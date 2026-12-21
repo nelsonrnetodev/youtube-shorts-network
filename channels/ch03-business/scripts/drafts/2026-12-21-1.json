@@ -1,0 +1,203 @@
+{
+ "channel": "ch03-business",
+ "date": "2026-12-21",
+ "topic": {
+  "working_title": "The $1.50 Hot Dog Isn't the Business. The Card in Your Wallet Is",
+  "pillar": "Hidden Business Models",
+  "format": "F2",
+  "hook": "H4",
+  "angle": "Costco's famous $1.50 hot dog is a loss-leader style hook; the membership fee supplies most of the operating profit.",
+  "why_it_works": "Familiar product, surprising real revenue source, sourced percentages.",
+  "facts": [
+   {
+    "id": "f1",
+    "claim": "Costco sells only to paying members.",
+    "source_url": "https://en.wikipedia.org/wiki/Costco",
+    "quote": "Costco is a membership-only warehouse where customers must purchase a membership to access the warehouse and make purchases."
+   },
+   {
+    "id": "f2",
+    "claim": "Membership fees were over 72% of net operating income in fiscal 2022 and 2023, and 65.5% in fiscal 2024.",
+    "source_url": "https://en.wikipedia.org/wiki/Costco",
+    "quote": "Revenue from membership fees accounts for the majority of the company's profits, accounting for over 72% of the company's net operating income in fiscal years 2022 and 2023, and 65.5% in fiscal year 2024."
+   },
+   {
+    "id": "f3",
+    "claim": "In September 2024 Costco raised Gold Star and Business fees from $60 to $65, affecting 52 million members.",
+    "source_url": "https://en.wikipedia.org/wiki/Costco",
+    "quote": "In September 2024, Costco raised its membership fees, increasing Gold Star and Business memberships from $60 to $65 and Executive memberships from $120 to $130, affecting 52 million members"
+   },
+   {
+    "id": "f4",
+    "claim": "The CEO promised in July 2024 that the $1.50 hot dog combo price would not rise.",
+    "source_url": "https://en.wikipedia.org/wiki/Costco",
+    "quote": "In a July 2024 interview, CEO Ron Vachris reiterated Costco's commitment to the US$1.50 price point for the hot dog combo and promised that the price would not rise on his watch."
+   },
+   {
+    "id": "f5",
+    "claim": "In April 2013 Costco switched soda suppliers to keep the hot dog combo at $1.50.",
+    "source_url": "https://en.wikipedia.org/wiki/Costco",
+    "quote": "In April 2013, Pepsi replaced all Coca-Cola fountain drinks sold at US locations because Coke had raised its prices; this helped keep the hot dog combo with soda at its original US$1.50 price"
+   }
+  ],
+  "props": [
+   {
+    "id": "hotdog",
+    "new": true,
+    "what": "a hot dog in a bun with a paper soda cup, the food court combo",
+    "look": "paper-cut hot dog with mustard line beside a striped paper cup, warm lamp light on walnut",
+    "moves": "drops onto the table and bounces once; steam curls rise"
+   },
+   {
+    "id": "memberscard",
+    "new": true,
+    "what": "a plastic membership card",
+    "look": "paper-cut rectangular card with a red band, a gold star and a blank name strip",
+    "moves": "slides in from the edge and spins flat; a gold glint passes over the star"
+   }
+  ]
+ },
+ "draft": {
+  "title": "The $1.50 Hot Dog Isn't Costco's Real Business",
+  "format": "F2",
+  "hook": "H4",
+  "pillar": "Hidden Business Models",
+  "unique_insight": "The famous cheap hot dog is the bait, while membership fees supply most of the operating profit.",
+  "description": "Costco's $1.50 hot dog combo gets the attention, but membership fees supplied most of its net operating income. A short look at the hidden model behind the warehouse.",
+  "tags": [
+   "costco",
+   "business model",
+   "membership",
+   "hot dog",
+   "hidden business models"
+  ],
+  "fact_ids": [
+   "f1",
+   "f2",
+   "f3",
+   "f4",
+   "f5"
+  ],
+  "scenes": [
+   {
+    "direction": "[object: Hot dog combo | $1.50 ; obj=hotdog]",
+    "narration": "You think Costco makes its money on a hot dog and a soda. It doesn't. That combo costs $1.50."
+   },
+   {
+    "direction": "[ledger: 2013 | Soda ; obj=bottle]",
+    "narration": "In April 2013, Costco switched its soda supplier, because Coke had raised its prices. The combo stayed at $1.50."
+   },
+   {
+    "direction": "[ledger: 2024 | CEO ; obj=hotdog]",
+    "narration": "In July 2024, the CEO promised the price would not rise on his watch."
+   },
+   {
+    "direction": "[object: Membership | Membership ; obj=memberscard]",
+    "narration": "So where is the profit? At the door. Costco is a membership-only warehouse. Customers must buy a membership just to shop."
+   },
+   {
+    "direction": "[stack: 72% | net operating income ; vs=65.5% ; obj=memberscard]",
+    "narration": "Membership fees were over 72% of net operating income in fiscal 2022 and 2023. In fiscal 2024, 65.5%."
+   },
+   {
+    "direction": "[ledger: 2024 | Fees ; obj=memberscard]",
+    "narration": "In September 2024, Costco raised its fees. Gold Star and Business went from $60 to $65, affecting 52 million members."
+   },
+   {
+    "direction": "[span: 2013 | $1.50 | 2024 | Membership ; a=coin ; b=memberscard ; obj=hotdog ; gap=price held]",
+    "narration": "From 2013 to 2024, the price held at $1.50. The hot dog is the bait. The membership is the business."
+   }
+  ]
+ },
+ "review": {
+  "verdict": "pass",
+  "scores": {
+   "accuracy": 9,
+   "originality": 8,
+   "hook": 8,
+   "clarity": 9,
+   "brand_fit": 9,
+   "policy": 10,
+   "visuals": 8
+  },
+  "issues": [
+   "Stack shot printed the unit before the number ('%39' mid-count) and showed a default red box labelled '72' behind the coins.",
+   "Span shot clipped the hot dog at the left edge and put a default red box labelled '2013' in the middle.",
+   "Minor, kit layout: in the final span the left coin stack sits at the frame edge and the cup's rim touches the 'Membership' label; both still readable."
+  ],
+  "edits": [
+   "Shot 5: [stack: 72% | net operating income ; vs=65.5% ; obj=memberscard], no unit=, so it counts up to '72%' and the membership card sits behind the stacks instead of a default box.",
+   "Shot 7 (span, must stay last): a=coin labelled '$1.50' at 2013, b=memberscard at 2024, and obj=hotdog so the combo is centred and whole instead of the default '2013' box. Narration unchanged. Preview rebuilt with apply-dev."
+  ]
+ },
+ "revisions": 0,
+ "agents": {
+  "researcher": "claude-code (sonnet)",
+  "writer": "claude-code (sonnet)",
+  "reviewer": "claude-code (opus)"
+ },
+ "dev": {
+  "date": "2026-12-21",
+  "props": [
+   "hotdog",
+   "memberscard"
+  ],
+  "directions": "6ee8c3ae9ecdb694",
+  "ok": true,
+  "problems": [],
+  "preview": "renders/previews/2026-12-21/ch03-business-2026-12-21-9/sheet.jpg",
+  "agent": "claude-code (opus)"
+ },
+ "previous_draft": {
+  "title": "The $1.50 Hot Dog Isn't Costco's Real Business",
+  "format": "F2",
+  "hook": "H4",
+  "pillar": "Hidden Business Models",
+  "unique_insight": "The famous cheap hot dog is the bait, while membership fees supply most of the operating profit.",
+  "description": "Costco's $1.50 hot dog combo gets the attention, but membership fees supplied most of its net operating income. A short look at the hidden model behind the warehouse.",
+  "tags": [
+   "costco",
+   "business model",
+   "membership",
+   "hot dog",
+   "hidden business models"
+  ],
+  "fact_ids": [
+   "f1",
+   "f2",
+   "f3",
+   "f4",
+   "f5"
+  ],
+  "scenes": [
+   {
+    "direction": "[object: Hot dog combo | $1.50 ; obj=hotdog]",
+    "narration": "You think Costco makes its money on a hot dog and a soda. It doesn't. That combo costs $1.50."
+   },
+   {
+    "direction": "[ledger: 2013 | Soda ; obj=bottle]",
+    "narration": "In April 2013, Costco switched its soda supplier, because Coke had raised its prices. The combo stayed at $1.50."
+   },
+   {
+    "direction": "[ledger: 2024 | CEO ; obj=hotdog]",
+    "narration": "In July 2024, the CEO promised the price would not rise on his watch."
+   },
+   {
+    "direction": "[object: Membership | Membership ; obj=memberscard]",
+    "narration": "So where is the profit? At the door. Costco is a membership-only warehouse. Customers must buy a membership just to shop."
+   },
+   {
+    "direction": "[stack: 72% | net operating income ; vs=65.5% ; obj=memberscard]",
+    "narration": "Membership fees were over 72% of net operating income in fiscal 2022 and 2023. In fiscal 2024, 65.5%."
+   },
+   {
+    "direction": "[ledger: 2024 | Fees ; obj=memberscard]",
+    "narration": "In September 2024, Costco raised its fees. Gold Star and Business went from $60 to $65, affecting 52 million members."
+   },
+   {
+    "direction": "[span: 2013 | $1.50 | 2024 | Membership ; a=coin ; b=memberscard ; obj=hotdog ; gap=price held]",
+    "narration": "From 2013 to 2024, the price held at $1.50. The hot dog is the bait. The membership is the business."
+   }
+  ]
+ }
+}

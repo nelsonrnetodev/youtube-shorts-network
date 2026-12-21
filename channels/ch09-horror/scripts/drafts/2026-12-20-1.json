@@ -107,14 +107,14 @@
   "reviewer": "claude-code (opus)"
  },
  "dev": {
-  "date": "2026-12-20",
+  "date": "2026-12-21",
   "props": [
    "hospital-archive-desk"
   ],
   "directions": "a7ce937ec020e17a",
   "ok": true,
   "problems": [],
-  "preview": "renders/previews/2026-12-20/ch09-horror-2026-12-20-2/sheet.jpg",
+  "preview": "renders/previews/2026-12-21/ch09-horror-2026-12-20-2/sheet.jpg",
   "agent": "claude-code (opus)"
  },
  "previous_draft": {

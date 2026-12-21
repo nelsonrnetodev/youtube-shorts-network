@@ -271,7 +271,7 @@
     const quiet = F.cueText(s, "silence", sp1 - 0.6);
     if (name === "orbiter") F.each(5, 2, (i) => { const k = ((t * 0.7 + i / 5) % 1); if (t > quiet + k * 0.6) return; ink(g, ring(W / 2 - 170, CY - 150, 130 + k * 420, Math.PI * 0.9, Math.PI * 1.5, 40), 1, 3 * (1 - k), F.rgba(C.ink, 1 - k)); });
     stamp(g, F.arg(s, 0, ""), F.arg(s, 1, ""), W / 2 + 60, 1210, F.seg(t, F.cueText(s, F.arg(s, 0, "").split(" ")[0], sp0), F.cueText(s, F.arg(s, 0, "").split(" ")[0], sp0) + 0.3));
-    if (t > quiet) typed(g, "— SIGNAL LOST —", W / 2, 420, F.seg(t, quiet, quiet + 0.8), 46, C.red, "center");
+    if (name === "orbiter" && t > quiet) typed(g, "— SIGNAL LOST —", W / 2, 420, F.seg(t, quiet, quiet + 0.8), 46, C.red, "center");   // only the orbiter film loses its signal (the line showed on every stamp until 2026-12-21)
     vign(g);
   };
   /** [plate: Title | label ; draw=trajectory|orbiter|mars|burn|ship|tower|crowd|gear] */
