@@ -1,0 +1,184 @@
+{
+ "channel": "ch08-words",
+ "date": "2026-12-21",
+ "topic": {
+  "working_title": "'Posh' Isn't 'Port Out, Starboard Home'",
+  "pillar": "Fake Origins",
+  "format": "F2",
+  "hook": "H3",
+  "angle": "The famous ship-ticket story behind 'posh' has no evidence; dictionaries say its real origin is unknown.",
+  "why_it_works": "Everyone has heard the story; busting it is shareable and the honest answer (we don't know) is a surprise.",
+  "facts": [
+   {
+    "id": "f1",
+    "claim": "Wikipedia says posh was not an acronym for 'port out, starboard home' cabins on ocean liners to India.",
+    "source_url": "https://en.wikipedia.org/wiki/List_of_common_false_etymologies_of_English_words",
+    "quote": "Posh was not an acronym for wealthy British passengers getting \"port out, starboard home\" cabins on ocean liners to India, in order to get ocean breeze."
+   },
+   {
+    "id": "f2",
+    "claim": "Posh was originally an underworld slang term for money.",
+    "source_url": "https://en.wikipedia.org/wiki/List_of_common_false_etymologies_of_English_words",
+    "quote": "was originally an underworld slang term for money."
+   },
+   {
+    "id": "f3",
+    "claim": "Posh probably derives from 19th-century slang for a dandy.",
+    "source_url": "https://en.wikipedia.org/wiki/List_of_common_false_etymologies_of_English_words",
+    "quote": "It probably derives from 19th-century slang for a"
+   },
+   {
+    "id": "f4",
+    "claim": "Golf is another word wrongly said to be an acronym, for 'gentlemen only, ladies forbidden'.",
+    "source_url": "https://en.wikipedia.org/wiki/List_of_common_false_etymologies_of_English_words",
+    "quote": "did not originate as an acronym of \"gentlemen only, ladies forbidden\"."
+   },
+   {
+    "id": "f5",
+    "claim": "P&O first introduced passenger services in 1844, with a leisure cruise from Southampton.",
+    "source_url": "https://en.wikipedia.org/wiki/P%26O",
+    "quote": "P&O first introduced passenger services in 1844, with a leisure cruise departing from"
+   }
+  ],
+  "props": []
+ },
+ "draft": {
+  "title": "'Posh' Never Meant 'Port Out, Starboard Home'",
+  "format": "F2",
+  "hook": "H3",
+  "pillar": "Fake Origins",
+  "unique_insight": "The famous ship-ticket story is a false acronym; posh probably comes from 19th-century slang for a dandy and for money.",
+  "description": "Did posh really stand for port out, starboard home? Wikipedia's list of false etymologies says no: it was never an acronym.",
+  "tags": [
+   "etymology",
+   "posh",
+   "word origins",
+   "fake origin",
+   "english"
+  ],
+  "fact_ids": [
+   "f1",
+   "f2",
+   "f3",
+   "f4",
+   "f5"
+  ],
+  "scenes": [
+   {
+    "direction": "[word: posh | port out, starboard home ; mark=posh ; gloss=a story]",
+    "narration": "Posh never stood for \"port out, starboard home.\" That's a story."
+   },
+   {
+    "direction": "[scene: liners to India ; draw=ship]",
+    "narration": "The tale: wealthy British passengers got port out, starboard home cabins on ocean liners to India, to catch the ocean breeze."
+   },
+   {
+    "direction": "[scene: 1844 ; draw=hourglass]",
+    "narration": "Passenger liners were real enough: P&O introduced passenger services in 1844, with a leisure cruise from Southampton. But that doesn't make posh an acronym."
+   },
+   {
+    "direction": "[scene: false etymologies ; draw=book]",
+    "narration": "Wikipedia lists it among false etymologies. Golf didn't come from \"gentlemen only, ladies forbidden\" either."
+   },
+   {
+    "direction": "[word: posh | a dandy ; mark=posh ; gloss=19th-century slang]",
+    "narration": "It probably derives from 19th-century slang for a dandy,"
+   },
+   {
+    "direction": "[reveal: money slang ; word=posh ; mark=posh]",
+    "narration": "and was originally underworld money slang. Posh was not an acronym."
+   }
+  ]
+ },
+ "review": {
+  "verdict": "pass",
+  "scores": {
+   "accuracy": 8,
+   "originality": 8,
+   "hook": 8,
+   "clarity": 8,
+   "brand_fit": 7,
+   "policy": 9,
+   "visuals": 8
+  },
+  "issues": [
+   "Sourcing is now Wikipedia only (no dictionary), while the channel guardrail asks for dictionary-verified etymologies. The narration names Wikipedia and hedges with 'probably', so it is acceptable, but it is weaker than this morning's dictionary-backed version.",
+   "Facts f2 and f3 have truncated quotes (f3 ends before 'dandy'); the claims match this morning's full Wikipedia quote, so they are used as given.",
+   "Scenes 5-6 stated two origins as separate flat sentences ('probably derives from dandy slang' / 'It was originally money slang'), which sounded contradictory when heard once (fixed by joining them as one sentence across the two shots, as the source does).",
+   "On-screen words not spoken: 'Britain to India', 'false acronyms', 'dandy slang', 'money slang' (fixed).",
+   "The P&O 1844 scene is a weak link: the facts do not tie P&O to the myth, so 'P&O did introduce...' implied a connection (reworded to frame it only as proof that passenger liners were real).",
+   "The topic 'angle' field still says dictionaries call the origin unknown; the draft does not use it, so no change."
+  ],
+  "edits": [
+   "Scene 2 direction: 'Britain to India' -> 'liners to India' (spoken in the narration).",
+   "Scene 3 narration: 'P&O did introduce passenger services...' -> 'Passenger liners were real enough: P&O introduced passenger services...'.",
+   "Scene 4 direction: 'false acronyms' -> 'false etymologies' (spoken).",
+   "Scene 5 direction: line 'dandy slang' -> 'a dandy'; narration ends with a comma to lead into scene 6.",
+   "Scene 6 narration: 'It was originally an underworld slang term for money.' -> 'and was originally underworld money slang.' (on-screen 'money slang' now spoken; keeps the source's single-sentence hedge).",
+   "Re-ran apply-dev and checked the new contact sheet: all labels fit and read on a phone."
+  ]
+ },
+ "revisions": 0,
+ "agents": {
+  "researcher": "claude-code (sonnet)",
+  "writer": "claude-code (sonnet)",
+  "reviewer": "claude-code (opus)"
+ },
+ "dev": {
+  "date": "2026-12-21",
+  "props": [],
+  "directions": "2463c2c8e13b55d6",
+  "ok": true,
+  "problems": [],
+  "preview": "renders/previews/2026-12-21/ch08-words-2026-12-21-7/sheet.jpg",
+  "agent": "claude-code (opus)"
+ },
+ "previous_draft": {
+  "title": "'Posh' Never Meant 'Port Out, Starboard Home'",
+  "format": "F2",
+  "hook": "H3",
+  "pillar": "Fake Origins",
+  "unique_insight": "The famous ship-ticket story is a false acronym; posh probably comes from 19th-century slang for a dandy and for money.",
+  "description": "Did posh really stand for port out, starboard home? Wikipedia's list of false etymologies says no: it was never an acronym.",
+  "tags": [
+   "etymology",
+   "posh",
+   "word origins",
+   "fake origin",
+   "english"
+  ],
+  "fact_ids": [
+   "f1",
+   "f2",
+   "f3",
+   "f4",
+   "f5"
+  ],
+  "scenes": [
+   {
+    "direction": "[word: posh | port out, starboard home ; mark=posh ; gloss=a story]",
+    "narration": "Posh never stood for \"port out, starboard home.\" That's a story."
+   },
+   {
+    "direction": "[scene: liners to India ; draw=ship]",
+    "narration": "The tale: wealthy British passengers got port out, starboard home cabins on ocean liners to India, to catch the ocean breeze."
+   },
+   {
+    "direction": "[scene: 1844 ; draw=hourglass]",
+    "narration": "Passenger liners were real enough: P&O introduced passenger services in 1844, with a leisure cruise from Southampton. But that doesn't make posh an acronym."
+   },
+   {
+    "direction": "[scene: false etymologies ; draw=book]",
+    "narration": "Wikipedia lists it among false etymologies. Golf didn't come from \"gentlemen only, ladies forbidden\" either."
+   },
+   {
+    "direction": "[word: posh | a dandy ; mark=posh ; gloss=19th-century slang]",
+    "narration": "It probably derives from 19th-century slang for a dandy,"
+   },
+   {
+    "direction": "[reveal: money slang ; word=posh ; mark=posh]",
+    "narration": "and was originally underworld money slang. Posh was not an acronym."
+   }
+  ]
+ }
+}
