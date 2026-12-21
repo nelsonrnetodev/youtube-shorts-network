@@ -704,3 +704,43 @@
 - ch08-words: 13 scripts to reach the buffer; next ideas: 'Nice' Used to Mean Foolish; Were Romans Really Paid in Salt?; The Number Hidden in 'Quarantine'
 - ch09-horror: 13 scripts to reach the buffer; next ideas: Missed Call From My Own Number; Floor Zero; The Lighthouse Keeper's Last Log
 - ch10-psychology: 13 scripts to reach the buffer; next ideas: Why People Gave the Wrong Answer on Purpose; The Smoke-Filled Room; The Marshmallow Test, Revisited
+
+---
+
+## Step at 21:49 UTC
+
+# Autopilot run — 2026-12-21
+
+## Intake
+
+- no new script files
+
+## Agents
+
+- no new drafts from the agents
+- Shorts still to write (free slots today, minus those in hand): ch01-space 0, ch02-engineering 0, ch03-business 0, ch04-futuretech 0, ch05-history 0, ch06-food 0, ch07-maps 0, ch08-words 0, ch09-horror 0, ch10-psychology 0
+
+## Produce
+
+- nothing to produce
+
+## Schedule
+
+- no approved videos to schedule
+
+## Publish
+
+- nothing due in the next 48 h
+
+## Today
+
+- ch01-space: today 20:00: filled · published 6, qa_failed 3
+- ch02-engineering: today 20:00: filled · published 7
+- ch03-business: today 20:00: filled · published 4, rejected 1
+- ch04-futuretech: today 20:00: filled · published 6
+- ch05-history: today 20:00: filled · published 5, qa_failed 1, rejected 1
+- ch06-food: today 20:00: filled · published 4, qa_failed 1
+- ch07-maps: today 20:00: filled · published 5, qa_failed 1, rejected 1
+- ch08-words: today 20:00: filled · published 5, qa_failed 1, rejected 1
+- ch09-horror: today 20:00: filled · published 5, qa_failed 1, rejected 1
+- ch10-psychology: today 20:00: filled · published 4, qa_failed 1
