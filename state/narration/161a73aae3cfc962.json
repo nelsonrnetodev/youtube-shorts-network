@@ -1,0 +1,673 @@
+{
+ "model": "elevenlabs/eleven-v4",
+ "voice": "chris",
+ "timing_source": "speech",
+ "words": [
+  {
+   "text": "How",
+   "start": 0,
+   "end": 0.16
+  },
+  {
+   "text": "does",
+   "start": 0.24,
+   "end": 0.32
+  },
+  {
+   "text": "one",
+   "start": 0.48,
+   "end": 0.64
+  },
+  {
+   "text": "metal",
+   "start": 0.72,
+   "end": 0.96
+  },
+  {
+   "text": "arm",
+   "start": 1.04,
+   "end": 1.36
+  },
+  {
+   "text": "type",
+   "start": 1.44,
+   "end": 1.68
+  },
+  {
+   "text": "two",
+   "start": 1.84,
+   "end": 2
+  },
+  {
+   "text": "different",
+   "start": 2.08,
+   "end": 2.32
+  },
+  {
+   "text": "characters?",
+   "start": 2.4,
+   "end": 3.28
+  },
+  {
+   "text": "Let's",
+   "start": 3.52,
+   "end": 3.72
+  },
+  {
+   "text": "open",
+   "start": 3.76,
+   "end": 3.92
+  },
+  {
+   "text": "a",
+   "start": 4,
+   "end": 4.04
+  },
+  {
+   "text": "mechanical",
+   "start": 4.08,
+   "end": 4.56
+  },
+  {
+   "text": "typewriter.",
+   "start": 4.64,
+   "end": 5.28
+  },
+  {
+   "text": "Layer",
+   "start": 5.76,
+   "end": 6
+  },
+  {
+   "text": "one:",
+   "start": 6.16,
+   "end": 6.8
+  },
+  {
+   "text": "the",
+   "start": 6.84,
+   "end": 6.88
+  },
+  {
+   "text": "shell.",
+   "start": 7.04,
+   "end": 7.44
+  },
+  {
+   "text": "By",
+   "start": 7.84,
+   "end": 7.92
+  },
+  {
+   "text": "about",
+   "start": 8.04,
+   "end": 8.16
+  },
+  {
+   "text": "1910,",
+   "start": 8.24,
+   "end": 9.36
+  },
+  {
+   "text": "most",
+   "start": 9.44,
+   "end": 9.6
+  },
+  {
+   "text": "mechanical",
+   "start": 9.68,
+   "end": 10.08
+  },
+  {
+   "text": "typewriters",
+   "start": 10.16,
+   "end": 10.72
+  },
+  {
+   "text": "followed",
+   "start": 10.84,
+   "end": 11.12
+  },
+  {
+   "text": "one",
+   "start": 11.2,
+   "end": 11.36
+  },
+  {
+   "text": "standard",
+   "start": 11.52,
+   "end": 11.92
+  },
+  {
+   "text": "design.",
+   "start": 12.16,
+   "end": 12.48
+  },
+  {
+   "text": "Layer",
+   "start": 13.04,
+   "end": 13.28
+  },
+  {
+   "text": "two:",
+   "start": 13.44,
+   "end": 14.08
+  },
+  {
+   "text": "the",
+   "start": 14.12,
+   "end": 14.16
+  },
+  {
+   "text": "typebars.",
+   "start": 14.24,
+   "end": 15.08
+  },
+  {
+   "text": "Each",
+   "start": 15.28,
+   "end": 15.52
+  },
+  {
+   "text": "key",
+   "start": 15.6,
+   "end": 15.76
+  },
+  {
+   "text": "is",
+   "start": 15.8,
+   "end": 15.84
+  },
+  {
+   "text": "attached",
+   "start": 15.92,
+   "end": 16.32
+  },
+  {
+   "text": "to",
+   "start": 16.4,
+   "end": 16.48
+  },
+  {
+   "text": "one,",
+   "start": 16.56,
+   "end": 17.12
+  },
+  {
+   "text": "its",
+   "start": 17.24,
+   "end": 17.36
+  },
+  {
+   "text": "letter",
+   "start": 17.44,
+   "end": 17.68
+  },
+  {
+   "text": "molded",
+   "start": 17.84,
+   "end": 18.16
+  },
+  {
+   "text": "in",
+   "start": 18.24,
+   "end": 18.32
+  },
+  {
+   "text": "reverse.",
+   "start": 18.4,
+   "end": 19.16
+  },
+  {
+   "text": "Early",
+   "start": 19.36,
+   "end": 19.6
+  },
+  {
+   "text": "typebars",
+   "start": 19.68,
+   "end": 20.16
+  },
+  {
+   "text": "struck",
+   "start": 20.24,
+   "end": 20.48
+  },
+  {
+   "text": "upwards,",
+   "start": 20.56,
+   "end": 21.28
+  },
+  {
+   "text": "so",
+   "start": 21.36,
+   "end": 21.44
+  },
+  {
+   "text": "the",
+   "start": 21.48,
+   "end": 21.52
+  },
+  {
+   "text": "typist",
+   "start": 21.6,
+   "end": 22
+  },
+  {
+   "text": "could",
+   "start": 22.08,
+   "end": 22.16
+  },
+  {
+   "text": "not",
+   "start": 22.24,
+   "end": 22.4
+  },
+  {
+   "text": "see",
+   "start": 22.48,
+   "end": 22.56
+  },
+  {
+   "text": "the",
+   "start": 22.64,
+   "end": 22.72
+  },
+  {
+   "text": "characters",
+   "start": 22.96,
+   "end": 23.2
+  },
+  {
+   "text": "being",
+   "start": 23.28,
+   "end": 23.36
+  },
+  {
+   "text": "typed.",
+   "start": 23.44,
+   "end": 24.04
+  },
+  {
+   "text": "Striking",
+   "start": 24.24,
+   "end": 24.64
+  },
+  {
+   "text": "from",
+   "start": 24.72,
+   "end": 24.8
+  },
+  {
+   "text": "the",
+   "start": 24.84,
+   "end": 24.88
+  },
+  {
+   "text": "front",
+   "start": 25.04,
+   "end": 25.28
+  },
+  {
+   "text": "fixed",
+   "start": 25.36,
+   "end": 25.6
+  },
+  {
+   "text": "that,",
+   "start": 25.72,
+   "end": 26.08
+  },
+  {
+   "text": "but",
+   "start": 26.2,
+   "end": 26.32
+  },
+  {
+   "text": "each",
+   "start": 26.44,
+   "end": 26.56
+  },
+  {
+   "text": "typebar",
+   "start": 26.64,
+   "end": 27.04
+  },
+  {
+   "text": "had",
+   "start": 27.12,
+   "end": 27.2
+  },
+  {
+   "text": "to",
+   "start": 27.28,
+   "end": 27.36
+  },
+  {
+   "text": "fall",
+   "start": 27.44,
+   "end": 27.6
+  },
+  {
+   "text": "back",
+   "start": 27.68,
+   "end": 27.84
+  },
+  {
+   "text": "reliably,",
+   "start": 27.92,
+   "end": 28.72
+  },
+  {
+   "text": "or",
+   "start": 28.76,
+   "end": 28.8
+  },
+  {
+   "text": "the",
+   "start": 28.88,
+   "end": 28.96
+  },
+  {
+   "text": "keys",
+   "start": 29.04,
+   "end": 29.28
+  },
+  {
+   "text": "jammed.",
+   "start": 29.36,
+   "end": 29.96
+  },
+  {
+   "text": "Even",
+   "start": 30.16,
+   "end": 30.4
+  },
+  {
+   "text": "a",
+   "start": 30.44,
+   "end": 30.48
+  },
+  {
+   "text": "little",
+   "start": 30.56,
+   "end": 30.72
+  },
+  {
+   "text": "erasing",
+   "start": 30.8,
+   "end": 31.36
+  },
+  {
+   "text": "dust",
+   "start": 31.44,
+   "end": 31.68
+  },
+  {
+   "text": "in",
+   "start": 31.72,
+   "end": 31.76
+  },
+  {
+   "text": "the",
+   "start": 31.84,
+   "end": 31.88
+  },
+  {
+   "text": "grooves",
+   "start": 31.92,
+   "end": 32.32
+  },
+  {
+   "text": "could",
+   "start": 32.4,
+   "end": 32.56
+  },
+  {
+   "text": "jam",
+   "start": 32.68,
+   "end": 32.8
+  },
+  {
+   "text": "them.",
+   "start": 32.88,
+   "end": 33.12
+  },
+  {
+   "text": "Layer",
+   "start": 33.68,
+   "end": 33.92
+  },
+  {
+   "text": "three,",
+   "start": 34.08,
+   "end": 34.72
+  },
+  {
+   "text": "the",
+   "start": 34.76,
+   "end": 34.8
+  },
+  {
+   "text": "clever",
+   "start": 34.88,
+   "end": 35.2
+  },
+  {
+   "text": "trick:",
+   "start": 35.28,
+   "end": 36
+  },
+  {
+   "text": "the",
+   "start": 36.04,
+   "end": 36.08
+  },
+  {
+   "text": "shift",
+   "start": 36.24,
+   "end": 36.48
+  },
+  {
+   "text": "key,",
+   "start": 36.56,
+   "end": 37.04
+  },
+  {
+   "text": "from",
+   "start": 37.12,
+   "end": 37.28
+  },
+  {
+   "text": "1878.",
+   "start": 37.36,
+   "end": 38.8
+  },
+  {
+   "text": "It",
+   "start": 38.88,
+   "end": 38.96
+  },
+  {
+   "text": "shifts",
+   "start": 39.12,
+   "end": 39.4
+  },
+  {
+   "text": "the",
+   "start": 39.44,
+   "end": 39.52
+  },
+  {
+   "text": "basket",
+   "start": 39.6,
+   "end": 40
+  },
+  {
+   "text": "of",
+   "start": 40.04,
+   "end": 40.08
+  },
+  {
+   "text": "typebars,",
+   "start": 40.16,
+   "end": 40.88
+  },
+  {
+   "text": "or",
+   "start": 40.96,
+   "end": 41.04
+  },
+  {
+   "text": "the",
+   "start": 41.08,
+   "end": 41.12
+  },
+  {
+   "text": "carriage,",
+   "start": 41.2,
+   "end": 41.92
+  },
+  {
+   "text": "so",
+   "start": 42,
+   "end": 42.08
+  },
+  {
+   "text": "a",
+   "start": 42.16,
+   "end": 42.24
+  },
+  {
+   "text": "different",
+   "start": 42.4,
+   "end": 42.56
+  },
+  {
+   "text": "part",
+   "start": 42.64,
+   "end": 42.8
+  },
+  {
+   "text": "of",
+   "start": 42.88,
+   "end": 42.96
+  },
+  {
+   "text": "each",
+   "start": 43.04,
+   "end": 43.2
+  },
+  {
+   "text": "typebar",
+   "start": 43.28,
+   "end": 43.76
+  },
+  {
+   "text": "meets",
+   "start": 43.84,
+   "end": 44.08
+  },
+  {
+   "text": "the",
+   "start": 44.12,
+   "end": 44.16
+  },
+  {
+   "text": "ribbon.",
+   "start": 44.24,
+   "end": 44.64
+  },
+  {
+   "text": "One",
+   "start": 45.12,
+   "end": 45.28
+  },
+  {
+   "text": "key.",
+   "start": 45.36,
+   "end": 45.76
+  },
+  {
+   "text": "One",
+   "start": 46.08,
+   "end": 46.24
+  },
+  {
+   "text": "arm.",
+   "start": 46.32,
+   "end": 46.88
+  },
+  {
+   "text": "Two",
+   "start": 47.04,
+   "end": 47.2
+  },
+  {
+   "text": "characters.",
+   "start": 47.28,
+   "end": 48.08
+  },
+  {
+   "text": "And",
+   "start": 48.24,
+   "end": 48.48
+  },
+  {
+   "text": "every",
+   "start": 48.56,
+   "end": 48.8
+  },
+  {
+   "text": "arm",
+   "start": 48.88,
+   "end": 49.12
+  },
+  {
+   "text": "still",
+   "start": 49.28,
+   "end": 49.52
+  },
+  {
+   "text": "has",
+   "start": 49.6,
+   "end": 49.76
+  },
+  {
+   "text": "to",
+   "start": 49.84,
+   "end": 49.92
+  },
+  {
+   "text": "fall",
+   "start": 50,
+   "end": 50.08
+  },
+  {
+   "text": "back",
+   "start": 50.16,
+   "end": 50.4
+  },
+  {
+   "text": "for",
+   "start": 50.44,
+   "end": 50.48
+  },
+  {
+   "text": "the",
+   "start": 50.56,
+   "end": 50.64
+  },
+  {
+   "text": "next",
+   "start": 50.76,
+   "end": 50.88
+  },
+  {
+   "text": "one.",
+   "start": 50.96,
+   "end": 51.36
+  }
+ ],
+ "characters": 770
+}
