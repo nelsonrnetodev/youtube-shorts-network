@@ -1,0 +1,14 @@
+{
+ "source": "OpenRouter elevenlabs/eleven-v4, stock voice 'matilda'",
+ "provider": "openrouter",
+ "model": "elevenlabs/eleven-v4",
+ "voice": "matilda",
+ "timing_source": "speech",
+ "characters": 718,
+ "cache": "data/narration/5c2759a5fbd49841.raw.mp3",
+ "kind": "ai_voice",
+ "script": "/home/runner/work/youtube-shorts-network/youtube-shorts-network/channels/ch10-psychology/scripts/auto/2026-12-21-1-told-to-go-to-450-volts-most-teachers-did.md",
+ "duration_s": 58.2,
+ "engine": "OpenMotion native (HyperFrames 0.9.7 + GSAP 3.15.0)",
+ "inputs_sha": "75201c7d6eaef17eb0fc09bf2d21b298359a22f2a079b648c6e48142807df396"
+}
