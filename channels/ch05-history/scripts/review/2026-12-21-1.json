@@ -1,0 +1,116 @@
+{
+ "channel": "ch05-history",
+ "date": "2026-12-21",
+ "topic": {
+  "working_title": "The Bird War Australia Didn’t Know It Lost",
+  "pillar": "Strange but True",
+  "format": "F3",
+  "hook": "H3",
+  "angle": "In 1932, a bizarre conflict erupted when Australian soldiers tried to curb aggressive bird populations—but the birds prevailed.",
+  "why_it_works": "A quirky, lesser-known military engagement appeals through its absurdity and demonstrates unexpected historical consequences.",
+  "props": [
+   {
+    "id": "crowd",
+    "new": false,
+    "what": "depiction of soldiers and emus confronting each other in Australian outback",
+    "look": "a dusty red ground, soldiers with vintage WWI-era guns, large flightless birds running and scattering",
+    "moves": "birds running chaotically as soldiers aim, dust kicked up"
+   },
+   {
+    "id": "oil-lamp",
+    "new": true,
+    "what": "vintage 1930s Australian military camp lantern",
+    "look": "metal lantern with glass enclosure and handle, simple mechanic shape",
+    "moves": "glowing light flickering to establish period atmosphere"
+   }
+  ],
+  "facts": [
+   {
+    "id": "f1",
+    "claim": "The Emu War took place from 2 November to 10 December 1932.",
+    "source_url": "https://en.wikipedia.org/wiki/Emu_War",
+    "quote": "Date 2 November – 10 December 1932 (1 month, 1 week and 1 day)"
+   },
+   {
+    "id": "f2",
+    "claim": "Australian soldiers armed with Lewis guns attempted to cull emus in Western Australia.",
+    "source_url": "https://en.wikipedia.org/wiki/Emu_War",
+    "quote": "Royal Australian Artillery soldiers armed with Lewis guns attempting to reduce emu numbers."
+   },
+   {
+    "id": "f3",
+    "claim": "The military killed 986 emus with 9,860 rounds of ammunition, approximately 10 rounds per kill.",
+    "source_url": "https://en.wikipedia.org/wiki/Emu_War",
+    "quote": "Meredith claimed 986 confirmed kills with 9,860 rounds, at a rate of exactly 10 rounds per confirmed kill."
+   },
+   {
+    "id": "f4",
+    "claim": "The operation was largely ineffective because emus split into small, alert groups, making them hard to kill.",
+    "source_url": "https://en.wikipedia.org/wiki/Emu_War",
+    "quote": "The emus split into small, alert and highly mobile groups making the operation uneconomic. Individual emus proved surprisingly hard to kill."
+   }
+  ]
+ },
+ "draft": {
+  "title": "The Bird War Australia Didn’t Know It Lost",
+  "format": "F3",
+  "hook": "H3",
+  "pillar": "Strange but True",
+  "unique_insight": "Australia's military tried and failed to stop emus in 1932",
+  "description": "In 1932, Australian soldiers fought a strange campaign against emus that ended in unexpected failure. Despite heavy firepower, the birds eluded the soldiers and won the so-called Emu War.",
+  "tags": [
+   "Emu War",
+   "Australia history",
+   "Strange wars",
+   "Bird conflicts",
+   "Military failure"
+  ],
+  "fact_ids": [
+   "f1",
+   "f2",
+   "f3",
+   "f4"
+  ],
+  "scenes": [
+   {
+    "direction": "[plate: Emus vs Soldiers | Emu War ; draw=crowd]",
+    "narration": "In 1932, Australian soldiers armed with Lewis guns confronted hundreds of emus in Western Australia."
+   },
+   {
+    "direction": "[stamp: 1932 War | Emu conflict ; draw=crowd]",
+    "narration": "The Emu War lasted from November 2nd to December 10th, 1932, about five weeks of unusual battle."
+   },
+   {
+    "direction": "[plate: Soldiers firing | Lewis guns ; draw=crowd]",
+    "narration": "Soldiers fired thousands of rounds, hoping to cut down emu populations ravaging crops."
+   },
+   {
+    "direction": "[plate: Emus scattering | Birds running ; draw=crowd]",
+    "narration": "The emus split into small, alert groups, making them surprisingly hard targets to kill."
+   },
+   {
+    "direction": "[telex: 986 kills | 986 emus killed after 9,860 rounds ; draw=crowd ; head=Military report]",
+    "narration": "They killed 986 emus with 9,860 bullets—a costly 10 rounds per bird, far from efficient."
+   },
+   {
+    "direction": "[plate: Dusty Australian outback | Soldiers and emus ; draw=crowd]",
+    "narration": "Despite the firepower, the operation was largely ineffective and deemed uneconomic."
+   },
+   {
+    "direction": "[plate: Vintage lantern | Camp atmosphere ; draw=oil-lamp]",
+    "narration": "Australian forces pulled back, leaving the birds to roam free, victorious in this odd conflict."
+   },
+   {
+    "direction": "[reveal: The Emu War: When birds outwitted soldiers ; mark=crowd]",
+    "narration": "So, the Emu War ended with the birds winning—an odd episode where nature outmaneuvered man."
+   }
+  ]
+ },
+ "review": {},
+ "revisions": 0,
+ "agents": {
+  "researcher": "openai gpt-4.1-mini",
+  "writer": "openai gpt-4.1-mini",
+  "reviewer": "claude-code (opus)"
+ }
+}
