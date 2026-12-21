@@ -240,3 +240,12 @@ def test_fetch_rejects_a_source_with_words_after_the_url():
     with pytest.raises(ValueError):
         sources._fetch("https://www.fao.org/3/i7763e/i7763e.pdf (FAO - State of the World's Land)")
     assert openai_drafts.fetch_pages(["https://www.fao.org/x.pdf (FAO report)"]) == {}
+
+
+def test_a_site_that_refuses_the_runner_never_verifies():
+    """merriam-webster.com refuses the GitHub runner, so its facts passed the review and failed the upload run."""
+    from core.agents import sources
+    page = "<p>Posh is first recorded in 1914 as a word.</p>"
+    r = sources.verify([{"id": "f1", "claim": "Posh dates from 1914", "quote": "Posh is first recorded in 1914 as a word.",
+                         "source_url": "https://www.merriam-webster.com/wordplay/posh"}], fetch=lambda u: page)
+    assert not r[0]["verified"] and "runner" in r[0]["why"]

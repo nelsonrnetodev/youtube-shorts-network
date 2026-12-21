@@ -19,6 +19,9 @@ UA = "Mozilla/5.0 (compatible; ShortsNetworkFactCheck/1.0)"
 MAX_BYTES = 3_000_000
 BLOCKED_HOSTS = ("youtube.com", "youtu.be", "tiktok.com", "instagram.com", "facebook.com", "x.com", "twitter.com",
                  "reddit.com", "quora.com", "pinterest.")
+# Sites that refuse the GitHub runner's downloads, so a fact sourced there always fails the final check
+# on the runner even when it passes in the review session (merriam-webster.com, 2026-12-21).
+RUNNER_UNREACHABLE = ("merriam-webster.com",)
 
 Fetch = Callable[[str], str]
 
@@ -92,7 +95,9 @@ def verify(facts: list[dict], fetch: Fetch | None = None) -> list[dict]:
     for f in facts:
         url, quote, claim = str(f.get("source_url", "")), str(f.get("quote", "")), str(f.get("claim", ""))
         r = dict(f)
-        if not allowed(url):
+        if any(h in urllib.parse.urlparse(url).netloc.lower() for h in RUNNER_UNREACHABLE):
+            r.update(verified=False, why="source refuses the GitHub runner's downloads: cite another page")
+        elif not allowed(url):
             r.update(verified=False, why="source not allowed (social/video site or bad URL)")
         else:
             if url not in pages:

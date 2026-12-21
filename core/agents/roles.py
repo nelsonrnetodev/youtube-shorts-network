@@ -91,7 +91,7 @@ Reply with JSON only:
 
 Today is {today}. Find {n} strong topics for this channel's Shorts, each built on facts from reliable pages.
 - Prefer primary and official sources (government agencies, space agencies, museums, universities, peer-reviewed
-  journals, official company filings) and major reference works. Never social media, video sites, forums or content farms.
+  journals, official company filings) and major reference works. Never social media, video sites, forums or content farms, nor merriam-webster.com (it refuses the fact-check downloads).
 - For each topic give 4 to 6 facts (at least 3 must survive the page check). Each fact: a short claim, the exact URL of the page, and a VERBATIM quote of
   20-300 characters copied from that page that proves the claim (it will be checked against the page text, so copy it
   exactly, including numbers). Numbers in the claim must appear in the quote.
