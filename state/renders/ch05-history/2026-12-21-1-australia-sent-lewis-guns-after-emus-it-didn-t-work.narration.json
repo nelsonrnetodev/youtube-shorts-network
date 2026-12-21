@@ -1,0 +1,14 @@
+{
+ "source": "OpenRouter elevenlabs/eleven-v4, stock voice 'george'",
+ "provider": "openrouter",
+ "model": "elevenlabs/eleven-v4",
+ "voice": "george",
+ "timing_source": "speech",
+ "characters": 665,
+ "cache": "data/narration/a446f66276195749.raw.mp3",
+ "kind": "ai_voice",
+ "script": "/home/runner/work/youtube-shorts-network/youtube-shorts-network/channels/ch05-history/scripts/auto/2026-12-21-1-australia-sent-lewis-guns-after-emus-it-didn-t-work.md",
+ "duration_s": 57.57,
+ "engine": "OpenMotion native (HyperFrames 0.9.7 + GSAP 3.15.0)",
+ "inputs_sha": "0cc185a7d051248646fc5dfa178a27c300dcd5838b63d1ff0e801eb126011285"
+}
