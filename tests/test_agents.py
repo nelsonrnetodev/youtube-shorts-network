@@ -158,9 +158,11 @@ def test_needs_counts_free_slots_minus_videos_in_hand(tmp_path, monkeypatch):
     con = connect(tmp_path / "n.db")
     sync_channels(con)
     live = network()
-    net = {**live, "agents": {**live["agents"], "max_new_per_channel": 99}}
+    assert live["agents"]["days_ahead"] == 0                          # owner 2026-12-21: exactly 10 a day, no work ahead
+    net = {**live, "agents": {**live["agents"], "max_new_per_channel": 99, "days_ahead": 1}}
     at_0830 = datetime(2026, 12, 17, 11, 30, tzinfo=timezone.utc)     # 08:30 in Brasília
-    assert set(autopilot.needs(con, live, at_0830).values()) == {1}    # capped at one day's cadence per run (P-38)
+    assert set(autopilot.needs(con, live, at_0830).values()) == {1}    # one per channel: today's 20:00 slot (P-38)
+    assert sum(autopilot.needs(con, live, at_0830).values()) == 10
     want = autopilot.needs(con, net, at_0830)
     assert set(want) == {d for d in agents.all_channels()} and set(want.values()) == {2}   # today 20:00 + tomorrow 20:00
     late = datetime(2026, 12, 17, 21, 30, tzinfo=timezone.utc)        # 18:30: the 20:00 slot is too close to write for

@@ -73,7 +73,8 @@ python -m core.cli agents accept      # best reviewed drafts -> scripts/drafts (
 python -m core.cli agents needs       # channels still empty: the OpenAI drafts failed the fact check (fewer than 4 quotes on the pages)
 ```
 
-For every channel `agents needs` still lists above 0 (at most 1 each), write its Short with Claude before
+Exactly 10 Shorts a day (P-39): `agents needs` lists only the channels whose 20:00 slot today is still empty; never write for
+the others and never keep or produce spare drafts ahead. For every channel `agents needs` still lists above 0 (at most 1 each), write its Short with Claude before
 pushing: one researcher subagent (`model: sonnet`, `agents brief <channel> --role researcher --count 1`), one
 writer subagent (`model: sonnet`, `agents brief <channel> --role writer --topic <topic json>`, film directions)
 and one reviewer subagent (`model: opus`, `agents brief --role reviewer --draft <draft json>`). Copy the draft

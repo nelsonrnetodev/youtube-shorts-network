@@ -133,4 +133,4 @@ agents:
   signals: true                    # top recent niche Shorts titles (YouTube Data API) as pattern signals, when a key is set
   min_minutes_before_slot: 75      # a slot closer than this is not written for (render + upload time)
   max_new_per_channel: 1           # cap per channel per run: one day's cadence (P-38), so a catch-up day stays in budget
-  days_ahead: 1                    # write for today's remaining slots and tomorrow's: each day's Shorts are uploaded the day before
+  days_ahead: 0                    # owner 2026-12-21: exactly 10 Shorts a day, only for channels whose 20:00 slot today is still empty (no work ahead)
