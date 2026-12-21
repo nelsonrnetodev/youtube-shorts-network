@@ -11,7 +11,7 @@ Real YouTube Analytics rows only (Shorts filter). Score = mean percentile of eng
 | 5 | Pivotal Minute | 5 | — | — | — | — | — | — | — | — | too early |
 | 6 | Flavor Molecule | 4 | — | — | — | — | — | — | — | — | too early |
 | 7 | Pin & Reveal | 5 | — | — | — | — | — | — | — | — | too early |
-| 8 | Word Wayfarer | 4 | — | — | — | — | — | — | — | — | too early |
+| 8 | Word Wayfarer | 5 | — | — | — | — | — | — | — | — | too early |
 | 9 | After Three Twelve | 5 | — | — | — | — | — | — | — | — | too early |
 | 10 | Buggy Brain Lab | 4 | — | — | — | — | — | — | — | — | too early |
 
