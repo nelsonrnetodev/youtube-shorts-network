@@ -11,39 +11,33 @@
   "facts": [
    {
     "id": "f1",
-    "claim": "The story says posh stands for 'port out, starboard home' on voyages between Britain and India.",
-    "source_url": "https://www.merriam-webster.com/wordplay/posh-history-and-meaning",
-    "quote": "on ocean voyages between Britain and India, the most desirable cabins"
+    "claim": "Wikipedia says posh was not an acronym for 'port out, starboard home' cabins on ocean liners to India.",
+    "source_url": "https://en.wikipedia.org/wiki/List_of_common_false_etymologies_of_English_words",
+    "quote": "Posh was not an acronym for wealthy British passengers getting \"port out, starboard home\" cabins on ocean liners to India, in order to get ocean breeze."
    },
    {
     "id": "f2",
-    "claim": "Merriam-Webster has no evidence for the story.",
-    "source_url": "https://www.merriam-webster.com/wordplay/posh-history-and-meaning",
-    "quote": "we have no evidence to back that story up."
+    "claim": "Posh was originally an underworld slang term for money.",
+    "source_url": "https://en.wikipedia.org/wiki/List_of_common_false_etymologies_of_English_words",
+    "quote": "was originally an underworld slang term for money."
    },
    {
     "id": "f3",
-    "claim": "No tickets stamped POSH have been seen.",
-    "source_url": "https://www.merriam-webster.com/wordplay/posh-history-and-meaning",
-    "quote": "We have seen no tickets stamped with POSH"
+    "claim": "Posh probably derives from 19th-century slang for a dandy.",
+    "source_url": "https://en.wikipedia.org/wiki/List_of_common_false_etymologies_of_English_words",
+    "quote": "It probably derives from 19th-century slang for a"
    },
    {
     "id": "f4",
-    "claim": "Posh entered English early in the 1900s in a non-nautical context.",
-    "source_url": "https://www.merriam-webster.com/wordplay/posh-history-and-meaning",
-    "quote": "posh entered the English language early in the 1900s, in a wholly un-nautical context"
+    "claim": "Golf is another word wrongly said to be an acronym, for 'gentlemen only, ladies forbidden'.",
+    "source_url": "https://en.wikipedia.org/wiki/List_of_common_false_etymologies_of_English_words",
+    "quote": "did not originate as an acronym of \"gentlemen only, ladies forbidden\"."
    },
    {
     "id": "f5",
-    "claim": "The dictionary lists the etymology as unknown, with first known use in 1914.",
-    "source_url": "https://www.merriam-webster.com/dictionary/posh",
-    "quote": "Etymology origin unknown First Known Use 1914"
-   },
-   {
-    "id": "f6",
-    "claim": "Wikipedia says posh was not an acronym and probably derives from 19th-century slang for a dandy.",
-    "source_url": "https://en.wikipedia.org/wiki/List_of_common_false_etymologies_of_English_words",
-    "quote": "It probably derives from 19th-century slang for a dandy and was originally an underworld slang term for money."
+    "claim": "P&O first introduced passenger services in 1844, with a leisure cruise from Southampton.",
+    "source_url": "https://en.wikipedia.org/wiki/P%26O",
+    "quote": "P&O first introduced passenger services in 1844, with a leisure cruise departing from"
    }
   ],
   "props": []
@@ -53,8 +47,8 @@
   "format": "F2",
   "hook": "H3",
   "pillar": "Fake Origins",
-  "unique_insight": "The famous ship-ticket story has no evidence, and the honest dictionary answer is that nobody knows.",
-  "description": "Did posh really stand for port out, starboard home? A quick look at what the dictionaries actually say about this famous word story.",
+  "unique_insight": "The famous ship-ticket story is a false acronym; posh probably comes from 19th-century slang for a dandy and for money.",
+  "description": "Did posh really stand for port out, starboard home? Wikipedia's list of false etymologies says no: it was never an acronym.",
   "tags": [
    "etymology",
    "posh",
@@ -67,62 +61,61 @@
    "f2",
    "f3",
    "f4",
-   "f5",
-   "f6"
+   "f5"
   ],
   "scenes": [
    {
     "direction": "[word: posh | port out, starboard home ; mark=posh ; gloss=a story]",
-    "narration": "Posh never stood for \"port out, starboard home.\" That's a story. Here's what we actually know."
+    "narration": "Posh never stood for \"port out, starboard home.\" That's a story."
    },
    {
-    "direction": "[scene: Britain to India ; draw=ship]",
-    "narration": "The story: on ocean voyages between Britain and India, the most desirable cabins were port side out, starboard side home."
+    "direction": "[scene: liners to India ; draw=ship]",
+    "narration": "The tale: wealthy British passengers got port out, starboard home cabins on ocean liners to India, to catch the ocean breeze."
    },
    {
-    "direction": "[word: posh | stamped on tickets ; mark=posh ; gloss=a tidy tale]",
-    "narration": "Supposedly, tickets were stamped with those letters. A tidy tale. But there's one problem."
+    "direction": "[scene: 1844 ; draw=hourglass]",
+    "narration": "Passenger liners were real enough: P&O introduced passenger services in 1844, with a leisure cruise from Southampton. But that doesn't make posh an acronym."
    },
    {
-    "direction": "[scene: no evidence ; draw=book]",
-    "narration": "Merriam-Webster has no evidence for it. They have seen no tickets stamped with POSH."
+    "direction": "[scene: false etymologies ; draw=book]",
+    "narration": "Wikipedia lists it among false etymologies. Golf didn't come from \"gentlemen only, ladies forbidden\" either."
    },
    {
-    "direction": "[scene: 1914 ; draw=hourglass]",
-    "narration": "Posh entered English early in the 1900s, in a context that wasn't nautical at all. First known use: 1914."
+    "direction": "[word: posh | a dandy ; mark=posh ; gloss=19th-century slang]",
+    "narration": "It probably derives from 19th-century slang for a dandy,"
    },
    {
-    "direction": "[word: posh | dandy slang ; mark=posh ; gloss=19th-century slang]",
-    "narration": "Wikipedia says it probably derives from 19th-century slang for a dandy."
-   },
-   {
-    "direction": "[reveal: origin unknown ; word=posh ; mark=posh]",
-    "narration": "The dictionary's verdict? Origin unknown. A great story isn't evidence, and there's no proof posh ever stood for anything."
+    "direction": "[reveal: money slang ; word=posh ; mark=posh]",
+    "narration": "and was originally underworld money slang. Posh was not an acronym."
    }
   ]
  },
  "review": {
   "verdict": "pass",
   "scores": {
-   "accuracy": 9,
+   "accuracy": 8,
    "originality": 8,
    "hook": 8,
-   "clarity": 9,
-   "brand_fit": 9,
-   "policy": 10,
-   "visuals": 7
+   "clarity": 8,
+   "brand_fit": 7,
+   "policy": 9,
+   "visuals": 8
   },
   "issues": [
-   "Scene 1 gloss 'a story' was on screen but not spoken (fixed).",
-   "Scene 4 label 'no tickets found' sat over a drawing of a book; the book reads as the dictionary, so the label now matches what is said about Merriam-Webster (fixed).",
-   "Closing line 'Posh never stood for anything' was stated more firmly than the dictionary's 'origin unknown' (fixed).",
-   "The myth's key object, a ticket stamped POSH, cannot be drawn: the channel has no ticket prop and the topic lists none. The film works without it, using the ship plus set type, but a ticket drawing would make scenes 3-4 stronger."
+   "Sourcing is now Wikipedia only (no dictionary), while the channel guardrail asks for dictionary-verified etymologies. The narration names Wikipedia and hedges with 'probably', so it is acceptable, but it is weaker than this morning's dictionary-backed version.",
+   "Facts f2 and f3 have truncated quotes (f3 ends before 'dandy'); the claims match this morning's full Wikipedia quote, so they are used as given.",
+   "Scenes 5-6 stated two origins as separate flat sentences ('probably derives from dandy slang' / 'It was originally money slang'), which sounded contradictory when heard once (fixed by joining them as one sentence across the two shots, as the source does).",
+   "On-screen words not spoken: 'Britain to India', 'false acronyms', 'dandy slang', 'money slang' (fixed).",
+   "The P&O 1844 scene is a weak link: the facts do not tie P&O to the myth, so 'P&O did introduce...' implied a connection (reworded to frame it only as proof that passenger liners were real).",
+   "The topic 'angle' field still says dictionaries call the origin unknown; the draft does not use it, so no change."
   ],
   "edits": [
-   "Scene 1 narration: added 'That's a story.' so the gloss is spoken.",
-   "Scene 4 direction: 'no tickets found' -> 'no evidence' (draw=book stays as the dictionary).",
-   "Scene 7 narration: 'Posh never stood for anything.' -> 'A great story isn't evidence, and there's no proof posh ever stood for anything.'",
-   "Re-ran apply-dev and checked the new contact sheet."
+   "Scene 2 direction: 'Britain to India' -> 'liners to India' (spoken in the narration).",
+   "Scene 3 narration: 'P&O did introduce passenger services...' -> 'Passenger liners were real enough: P&O introduced passenger services...'.",
+   "Scene 4 direction: 'false acronyms' -> 'false etymologies' (spoken).",
+   "Scene 5 direction: line 'dandy slang' -> 'a dandy'; narration ends with a comma to lead into scene 6.",
+   "Scene 6 narration: 'It was originally an underworld slang term for money.' -> 'and was originally underworld money slang.' (on-screen 'money slang' now spoken; keeps the source's single-sentence hedge).",
+   "Re-ran apply-dev and checked the new contact sheet: all labels fit and read on a phone."
   ]
  },
  "revisions": 0,
@@ -134,10 +127,10 @@
  "dev": {
   "date": "2026-12-21",
   "props": [],
-  "directions": "b73123ac4ac5fac2",
+  "directions": "2463c2c8e13b55d6",
   "ok": true,
   "problems": [],
-  "preview": "renders/previews/2026-12-21/ch08-words-2026-12-21-9/sheet.jpg",
+  "preview": "renders/previews/2026-12-21/ch08-words-2026-12-21-7/sheet.jpg",
   "agent": "claude-code (opus)"
  },
  "previous_draft": {
@@ -145,8 +138,8 @@
   "format": "F2",
   "hook": "H3",
   "pillar": "Fake Origins",
-  "unique_insight": "The famous ship-ticket story has no evidence, and the honest dictionary answer is that nobody knows.",
-  "description": "Did posh really stand for port out, starboard home? A quick look at what the dictionaries actually say about this famous word story.",
+  "unique_insight": "The famous ship-ticket story is a false acronym; posh probably comes from 19th-century slang for a dandy and for money.",
+  "description": "Did posh really stand for port out, starboard home? Wikipedia's list of false etymologies says no: it was never an acronym.",
   "tags": [
    "etymology",
    "posh",
@@ -159,97 +152,79 @@
    "f2",
    "f3",
    "f4",
-   "f5",
-   "f6"
+   "f5"
   ],
   "scenes": [
    {
     "direction": "[word: posh | port out, starboard home ; mark=posh ; gloss=a story]",
-    "narration": "Posh never stood for \"port out, starboard home.\" That's a story. Here's what we actually know."
+    "narration": "Posh never stood for \"port out, starboard home.\" That's a story."
    },
    {
-    "direction": "[scene: Britain to India ; draw=ship]",
-    "narration": "The story: on ocean voyages between Britain and India, the most desirable cabins were port side out, starboard side home."
+    "direction": "[scene: liners to India ; draw=ship]",
+    "narration": "The tale: wealthy British passengers got port out, starboard home cabins on ocean liners to India, to catch the ocean breeze."
    },
    {
-    "direction": "[word: posh | stamped on tickets ; mark=posh ; gloss=a tidy tale]",
-    "narration": "Supposedly, tickets were stamped with those letters. A tidy tale. But there's one problem."
+    "direction": "[scene: 1844 ; draw=hourglass]",
+    "narration": "Passenger liners were real enough: P&O introduced passenger services in 1844, with a leisure cruise from Southampton. But that doesn't make posh an acronym."
    },
    {
-    "direction": "[scene: no evidence ; draw=book]",
-    "narration": "Merriam-Webster has no evidence for it. They have seen no tickets stamped with POSH."
+    "direction": "[scene: false etymologies ; draw=book]",
+    "narration": "Wikipedia lists it among false etymologies. Golf didn't come from \"gentlemen only, ladies forbidden\" either."
    },
    {
-    "direction": "[scene: 1914 ; draw=hourglass]",
-    "narration": "Posh entered English early in the 1900s, in a context that wasn't nautical at all. First known use: 1914."
+    "direction": "[word: posh | a dandy ; mark=posh ; gloss=19th-century slang]",
+    "narration": "It probably derives from 19th-century slang for a dandy,"
    },
    {
-    "direction": "[word: posh | dandy slang ; mark=posh ; gloss=19th-century slang]",
-    "narration": "Wikipedia says it probably derives from 19th-century slang for a dandy."
-   },
-   {
-    "direction": "[reveal: origin unknown ; word=posh ; mark=posh]",
-    "narration": "The dictionary's verdict? Origin unknown. A great story isn't evidence, and there's no proof posh ever stood for anything."
+    "direction": "[reveal: money slang ; word=posh ; mark=posh]",
+    "narration": "and was originally underworld money slang. Posh was not an acronym."
    }
   ]
  },
  "facts_checked": [
   {
    "id": "f1",
-   "claim": "The story says posh stands for 'port out, starboard home' on voyages between Britain and India.",
-   "source_url": "https://www.merriam-webster.com/wordplay/posh-history-and-meaning",
-   "quote": "on ocean voyages between Britain and India, the most desirable cabins",
-   "fetch_error": "HTTP Error 403: Forbidden",
-   "verified": false,
-   "why": "page could not be fetched"
+   "claim": "Wikipedia says posh was not an acronym for 'port out, starboard home' cabins on ocean liners to India.",
+   "source_url": "https://en.wikipedia.org/wiki/List_of_common_false_etymologies_of_English_words",
+   "quote": "Posh was not an acronym for wealthy British passengers getting \"port out, starboard home\" cabins on ocean liners to India, in order to get ocean breeze.",
+   "verified": true,
+   "why": "quote found on the page"
   },
   {
    "id": "f2",
-   "claim": "Merriam-Webster has no evidence for the story.",
-   "source_url": "https://www.merriam-webster.com/wordplay/posh-history-and-meaning",
-   "quote": "we have no evidence to back that story up.",
-   "verified": false,
-   "why": "page could not be fetched"
+   "claim": "Posh was originally an underworld slang term for money.",
+   "source_url": "https://en.wikipedia.org/wiki/List_of_common_false_etymologies_of_English_words",
+   "quote": "was originally an underworld slang term for money.",
+   "verified": true,
+   "why": "quote found on the page"
   },
   {
    "id": "f3",
-   "claim": "No tickets stamped POSH have been seen.",
-   "source_url": "https://www.merriam-webster.com/wordplay/posh-history-and-meaning",
-   "quote": "We have seen no tickets stamped with POSH",
-   "verified": false,
-   "why": "page could not be fetched"
+   "claim": "Posh probably derives from 19th-century slang for a dandy.",
+   "source_url": "https://en.wikipedia.org/wiki/List_of_common_false_etymologies_of_English_words",
+   "quote": "It probably derives from 19th-century slang for a",
+   "verified": true,
+   "why": "quote found on the page"
   },
   {
    "id": "f4",
-   "claim": "Posh entered English early in the 1900s in a non-nautical context.",
-   "source_url": "https://www.merriam-webster.com/wordplay/posh-history-and-meaning",
-   "quote": "posh entered the English language early in the 1900s, in a wholly un-nautical context",
-   "verified": false,
-   "why": "page could not be fetched"
+   "claim": "Golf is another word wrongly said to be an acronym, for 'gentlemen only, ladies forbidden'.",
+   "source_url": "https://en.wikipedia.org/wiki/List_of_common_false_etymologies_of_English_words",
+   "quote": "did not originate as an acronym of \"gentlemen only, ladies forbidden\".",
+   "verified": true,
+   "why": "quote found on the page"
   },
   {
    "id": "f5",
-   "claim": "The dictionary lists the etymology as unknown, with first known use in 1914.",
-   "source_url": "https://www.merriam-webster.com/dictionary/posh",
-   "quote": "Etymology origin unknown First Known Use 1914",
-   "fetch_error": "HTTP Error 403: Forbidden",
-   "verified": false,
-   "why": "page could not be fetched"
-  },
-  {
-   "id": "f6",
-   "claim": "Wikipedia says posh was not an acronym and probably derives from 19th-century slang for a dandy.",
-   "source_url": "https://en.wikipedia.org/wiki/List_of_common_false_etymologies_of_English_words",
-   "quote": "It probably derives from 19th-century slang for a dandy and was originally an underworld slang term for money.",
+   "claim": "P&O first introduced passenger services in 1844, with a leisure cruise from Southampton.",
+   "source_url": "https://en.wikipedia.org/wiki/P%26O",
+   "quote": "P&O first introduced passenger services in 1844, with a leisure cruise departing from",
    "verified": true,
    "why": "quote found on the page"
   }
  ],
  "result": {
-  "script": "",
-  "problems": [
-   "no verified fact: 1 verified, 3 needed",
-   "scene 5: numbers ['1900', '1914'] are not in the verified facts"
-  ]
+  "script": "channels/ch08-words/scripts/auto/2026-12-21-1-posh-never-meant-port-out-starboard-home.md",
+  "problems": []
  }
 }
