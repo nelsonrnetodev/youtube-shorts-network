@@ -1,0 +1,14 @@
+{
+ "source": "OpenRouter elevenlabs/eleven-v4, stock voice 'river'",
+ "provider": "openrouter",
+ "model": "elevenlabs/eleven-v4",
+ "voice": "river",
+ "timing_source": "speech",
+ "characters": 691,
+ "cache": "data/narration/d2176d335d4c6d23.raw.mp3",
+ "kind": "ai_voice",
+ "script": "/home/runner/work/youtube-shorts-network/youtube-shorts-network/channels/ch04-futuretech/scripts/auto/2026-12-21-1-hyperloop-promised-760-mph-it-never-got-past-testing.md",
+ "duration_s": 53.47,
+ "engine": "OpenMotion native (HyperFrames 0.9.7 + GSAP 3.15.0)",
+ "inputs_sha": "528a4db000f9d1c25ae097af89d0389cefe90943359ecd657f16e82e1cf7af35"
+}

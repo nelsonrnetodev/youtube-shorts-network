@@ -1,0 +1,633 @@
+{
+ "model": "elevenlabs/eleven-v4",
+ "voice": "river",
+ "timing_source": "speech",
+ "words": [
+  {
+   "text": "Hyperloop",
+   "start": 0,
+   "end": 0.56
+  },
+  {
+   "text": "pods",
+   "start": 0.6,
+   "end": 0.88
+  },
+  {
+   "text": "were",
+   "start": 0.96,
+   "end": 1.04
+  },
+  {
+   "text": "projected",
+   "start": 1.24,
+   "end": 1.52
+  },
+  {
+   "text": "to",
+   "start": 1.6,
+   "end": 1.68
+  },
+  {
+   "text": "hit",
+   "start": 1.8,
+   "end": 1.92
+  },
+  {
+   "text": "760",
+   "start": 2,
+   "end": 2.24
+  },
+  {
+   "text": "mph.",
+   "start": 2.32,
+   "end": 4.72
+  },
+  {
+   "text": "Not",
+   "start": 4.92,
+   "end": 5.12
+  },
+  {
+   "text": "one",
+   "start": 5.2,
+   "end": 5.36
+  },
+  {
+   "text": "hyperloop",
+   "start": 5.44,
+   "end": 5.92
+  },
+  {
+   "text": "has",
+   "start": 6,
+   "end": 6.08
+  },
+  {
+   "text": "got",
+   "start": 6.16,
+   "end": 6.32
+  },
+  {
+   "text": "past",
+   "start": 6.4,
+   "end": 6.64
+  },
+  {
+   "text": "testing.",
+   "start": 6.88,
+   "end": 7.6
+  },
+  {
+   "text": "In",
+   "start": 7.68,
+   "end": 7.76
+  },
+  {
+   "text": "2013,",
+   "start": 7.84,
+   "end": 8.8
+  },
+  {
+   "text": "Elon",
+   "start": 8.88,
+   "end": 9.12
+  },
+  {
+   "text": "Musk",
+   "start": 9.2,
+   "end": 9.44
+  },
+  {
+   "text": "outlined",
+   "start": 9.52,
+   "end": 9.92
+  },
+  {
+   "text": "the",
+   "start": 9.96,
+   "end": 10
+  },
+  {
+   "text": "idea",
+   "start": 10.2,
+   "end": 10.4
+  },
+  {
+   "text": "in",
+   "start": 10.44,
+   "end": 10.48
+  },
+  {
+   "text": "a",
+   "start": 10.56,
+   "end": 10.6
+  },
+  {
+   "text": "white",
+   "start": 10.64,
+   "end": 10.8
+  },
+  {
+   "text": "paper,",
+   "start": 10.88,
+   "end": 11.493
+  },
+  {
+   "text": "with",
+   "start": 11.547,
+   "end": 11.6
+  },
+  {
+   "text": "a",
+   "start": 11.64,
+   "end": 11.68
+  },
+  {
+   "text": "route",
+   "start": 11.76,
+   "end": 11.92
+  },
+  {
+   "text": "between",
+   "start": 12.08,
+   "end": 12.24
+  },
+  {
+   "text": "Los",
+   "start": 12.36,
+   "end": 12.48
+  },
+  {
+   "text": "Angeles",
+   "start": 12.56,
+   "end": 12.96
+  },
+  {
+   "text": "and",
+   "start": 13,
+   "end": 13.04
+  },
+  {
+   "text": "the",
+   "start": 13.12,
+   "end": 13.2
+  },
+  {
+   "text": "San",
+   "start": 13.28,
+   "end": 13.36
+  },
+  {
+   "text": "Francisco",
+   "start": 13.44,
+   "end": 13.84
+  },
+  {
+   "text": "Bay",
+   "start": 13.92,
+   "end": 14.08
+  },
+  {
+   "text": "Area.",
+   "start": 14.16,
+   "end": 15.04
+  },
+  {
+   "text": "The",
+   "start": 15.12,
+   "end": 15.2
+  },
+  {
+   "text": "trick",
+   "start": 15.28,
+   "end": 15.6
+  },
+  {
+   "text": "is",
+   "start": 15.68,
+   "end": 15.76
+  },
+  {
+   "text": "a",
+   "start": 15.84,
+   "end": 15.92
+  },
+  {
+   "text": "sealed",
+   "start": 16.12,
+   "end": 16.32
+  },
+  {
+   "text": "tube",
+   "start": 16.48,
+   "end": 16.64
+  },
+  {
+   "text": "at",
+   "start": 16.68,
+   "end": 16.72
+  },
+  {
+   "text": "approximately",
+   "start": 17.08,
+   "end": 17.44
+  },
+  {
+   "text": "one",
+   "start": 17.6,
+   "end": 17.68
+  },
+  {
+   "text": "millibar,",
+   "start": 17.84,
+   "end": 18.56
+  },
+  {
+   "text": "or",
+   "start": 18.64,
+   "end": 18.72
+  },
+  {
+   "text": "100",
+   "start": 18.88,
+   "end": 18.96
+  },
+  {
+   "text": "Pa.",
+   "start": 19.04,
+   "end": 20.48
+  },
+  {
+   "text": "Thin",
+   "start": 20.6,
+   "end": 20.72
+  },
+  {
+   "text": "air",
+   "start": 20.8,
+   "end": 21.12
+  },
+  {
+   "text": "means",
+   "start": 21.24,
+   "end": 21.36
+  },
+  {
+   "text": "less",
+   "start": 21.44,
+   "end": 21.68
+  },
+  {
+   "text": "drag",
+   "start": 21.76,
+   "end": 22.08
+  },
+  {
+   "text": "on",
+   "start": 22.12,
+   "end": 22.16
+  },
+  {
+   "text": "the",
+   "start": 22.2,
+   "end": 22.24
+  },
+  {
+   "text": "pod.",
+   "start": 22.32,
+   "end": 23.12
+  },
+  {
+   "text": "In",
+   "start": 23.16,
+   "end": 23.2
+  },
+  {
+   "text": "November",
+   "start": 23.28,
+   "end": 23.6
+  },
+  {
+   "text": "2020,",
+   "start": 23.68,
+   "end": 24.56
+  },
+  {
+   "text": "Virgin",
+   "start": 24.72,
+   "end": 24.88
+  },
+  {
+   "text": "Hyperloop",
+   "start": 24.96,
+   "end": 25.44
+  },
+  {
+   "text": "ran",
+   "start": 25.52,
+   "end": 25.68
+  },
+  {
+   "text": "an",
+   "start": 25.76,
+   "end": 25.84
+  },
+  {
+   "text": "early",
+   "start": 26,
+   "end": 26.16
+  },
+  {
+   "text": "passenger",
+   "start": 26.28,
+   "end": 26.64
+  },
+  {
+   "text": "test.",
+   "start": 26.84,
+   "end": 27.44
+  },
+  {
+   "text": "The",
+   "start": 27.52,
+   "end": 27.6
+  },
+  {
+   "text": "top",
+   "start": 27.72,
+   "end": 27.84
+  },
+  {
+   "text": "speed",
+   "start": 27.92,
+   "end": 28.16
+  },
+  {
+   "text": "was",
+   "start": 28.28,
+   "end": 28.4
+  },
+  {
+   "text": "172",
+   "start": 28.48,
+   "end": 28.56
+  },
+  {
+   "text": "km/h,",
+   "start": 28.64,
+   "end": 30.88
+  },
+  {
+   "text": "or",
+   "start": 30.96,
+   "end": 31.04
+  },
+  {
+   "text": "107",
+   "start": 31.2,
+   "end": 31.28
+  },
+  {
+   "text": "mph,",
+   "start": 31.36,
+   "end": 32.96
+  },
+  {
+   "text": "against",
+   "start": 33.12,
+   "end": 33.28
+  },
+  {
+   "text": "the",
+   "start": 33.32,
+   "end": 33.36
+  },
+  {
+   "text": "projected",
+   "start": 33.44,
+   "end": 33.92
+  },
+  {
+   "text": "760.",
+   "start": 34.08,
+   "end": 35.52
+  },
+  {
+   "text": "The",
+   "start": 35.6,
+   "end": 35.76
+  },
+  {
+   "text": "hard",
+   "start": 35.88,
+   "end": 36
+  },
+  {
+   "text": "part",
+   "start": 36.08,
+   "end": 36.4
+  },
+  {
+   "text": "is",
+   "start": 36.48,
+   "end": 36.56
+  },
+  {
+   "text": "the",
+   "start": 36.6,
+   "end": 36.64
+  },
+  {
+   "text": "vacuum.",
+   "start": 36.72,
+   "end": 37.68
+  },
+  {
+   "text": "The",
+   "start": 37.76,
+   "end": 37.84
+  },
+  {
+   "text": "difficulty",
+   "start": 38.12,
+   "end": 38.4
+  },
+  {
+   "text": "of",
+   "start": 38.44,
+   "end": 38.48
+  },
+  {
+   "text": "maintaining",
+   "start": 38.56,
+   "end": 39.12
+  },
+  {
+   "text": "one",
+   "start": 39.2,
+   "end": 39.28
+  },
+  {
+   "text": "over",
+   "start": 39.36,
+   "end": 39.6
+  },
+  {
+   "text": "large",
+   "start": 39.68,
+   "end": 39.92
+  },
+  {
+   "text": "distances",
+   "start": 40,
+   "end": 40.64
+  },
+  {
+   "text": "has",
+   "start": 40.72,
+   "end": 40.88
+  },
+  {
+   "text": "prevented",
+   "start": 40.96,
+   "end": 41.36
+  },
+  {
+   "text": "this",
+   "start": 41.44,
+   "end": 41.6
+  },
+  {
+   "text": "type",
+   "start": 41.68,
+   "end": 41.76
+  },
+  {
+   "text": "of",
+   "start": 41.8,
+   "end": 41.84
+  },
+  {
+   "text": "system",
+   "start": 41.92,
+   "end": 42.32
+  },
+  {
+   "text": "from",
+   "start": 42.44,
+   "end": 42.56
+  },
+  {
+   "text": "ever",
+   "start": 42.64,
+   "end": 42.88
+  },
+  {
+   "text": "being",
+   "start": 42.96,
+   "end": 43.12
+  },
+  {
+   "text": "built.",
+   "start": 43.2,
+   "end": 44
+  },
+  {
+   "text": "Hyperloop",
+   "start": 44.16,
+   "end": 44.48
+  },
+  {
+   "text": "One",
+   "start": 44.56,
+   "end": 44.8
+  },
+  {
+   "text": "shut",
+   "start": 44.88,
+   "end": 45.04
+  },
+  {
+   "text": "down",
+   "start": 45.12,
+   "end": 45.36
+  },
+  {
+   "text": "in",
+   "start": 45.44,
+   "end": 45.52
+  },
+  {
+   "text": "2023,",
+   "start": 45.64,
+   "end": 46.72
+  },
+  {
+   "text": "and",
+   "start": 46.8,
+   "end": 46.88
+  },
+  {
+   "text": "no",
+   "start": 46.96,
+   "end": 47.12
+  },
+  {
+   "text": "hyperloop",
+   "start": 47.2,
+   "end": 47.68
+  },
+  {
+   "text": "has",
+   "start": 47.76,
+   "end": 47.92
+  },
+  {
+   "text": "got",
+   "start": 48.04,
+   "end": 48.16
+  },
+  {
+   "text": "past",
+   "start": 48.28,
+   "end": 48.4
+  },
+  {
+   "text": "the",
+   "start": 48.48,
+   "end": 48.56
+  },
+  {
+   "text": "testing",
+   "start": 48.72,
+   "end": 48.88
+  },
+  {
+   "text": "stage.",
+   "start": 48.96,
+   "end": 49.84
+  },
+  {
+   "text": "Our",
+   "start": 49.92,
+   "end": 50.08
+  },
+  {
+   "text": "meter",
+   "start": 50.24,
+   "end": 50.4
+  },
+  {
+   "text": "says:",
+   "start": 50.6,
+   "end": 51.08
+  },
+  {
+   "text": "Lab.",
+   "start": 51.36,
+   "end": 52.08
+  }
+ ],
+ "characters": 691
+}
