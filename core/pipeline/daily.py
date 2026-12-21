@@ -30,11 +30,11 @@ from pathlib import Path
 from core.channels.channel_config import ROOT
 from core.db import log, sync_channels
 from core.pipeline import flow, qa
-from core.pipeline.schedule import launch_date, network, plan
+from core.pipeline.schedule import _taken, day_slots, launch_date, network, plan
 
 REPORTS = ROOT / "state" / "reports"   # committed: the run history
 DEFAULTS = {"daily_render_limit": 10, "daily_narration_budget_usd": 1.0, "min_balance_usd": 0.5,
-            "schedule_horizon_days": 75, "publish_horizon_hours": 48, "live_publish": False,
+            "schedule_horizon_days": 3, "publish_horizon_hours": 48, "live_publish": False,
             "fallback_price_per_char": 0.0001}
 PIPELINE = ("scripted", "produced", "qa_failed", "qa_passed", "approved", "scheduled")
 
@@ -85,7 +85,7 @@ class Report:
 
     def markdown(self) -> str:
         out = [f"# Daily production run — {self.day}", ""]
-        for sec in ("Intake", "Agents", "Produce", "QA", "Schedule", "Publish", "Waiting for you", "Buffer", "Write next"):
+        for sec in ("Intake", "Agents", "Produce", "QA", "Schedule", "Publish", "Waiting for you", "Today", "Write next"):
             if sec in self.lines:
                 out += [f"## {sec}", "", *[f"- {x}" for x in self.lines[sec]], ""]
         return "\n".join(out)
@@ -345,24 +345,29 @@ def publish_step(con: sqlite3.Connection, rep: Report, cfg: dict, *, dry: bool, 
 
 
 def buffer_report(con: sqlite3.Connection, rep: Report, net: dict, today: date) -> None:
+    """Per channel: is today's slot filled? (P-39/P-40: exactly 1 Short a day per channel, no buffer.)"""
     from core.production.themes import THEMES
-    target = (net.get("launch") or {}).get("pre_launch_buffer", {}).get("shorts", 14)
-    for (r) in con.execute("SELECT id FROM channels ORDER BY id").fetchall():
+    for r in con.execute("SELECT id, tier FROM channels ORDER BY id").fetchall():
         ch = r["id"]
         counts = {s: n for s, n in con.execute("SELECT status, COUNT(*) FROM videos WHERE channel_id=? GROUP BY status", (ch,))}
-        banked = sum(counts.get(s, 0) for s in ("qa_passed", "approved", "scheduled"))
-        in_work = sum(counts.get(s, 0) for s in PIPELINE)
         first = launch_date(ch, net)
-        days = (first - today).days if first else None
+        slots = day_slots(ch, r["tier"], today, net)
+        if first and today < first:
+            slot = f"launch {first}"
+        elif not slots:
+            slot = f"no slot today (tier {r['tier']})"
+        else:
+            taken = _taken(con, ch)
+            at = net["publish_slots"][ch]["short"]
+            slot = f"today {at}: " + ("filled" if all(s.iso in taken for s in slots) else "EMPTY")
         state = ", ".join(f"{k} {v}" for k, v in sorted(counts.items())) or "nothing yet"
-        when = f"launch {first} ({days} days)" if first else "no launch date"
         tmpl = "" if ch in THEMES else " · no template yet"
-        rep.add("Buffer", f"{ch}: {banked}/{target} banked · {state} · {when}{tmpl}")
-        missing = max(target - in_work, 0)
-        if missing and ch in THEMES:
+        rep.add("Today", f"{ch}: {slot} · {state}{tmpl}")
+        in_work = sum(counts.get(s, 0) for s in PIPELINE)
+        if slot.endswith("EMPTY") and not in_work and ch in THEMES:
             ideas = [i["title"] for i in con.execute(
                 "SELECT title FROM ideas WHERE channel_id=? AND status='open' ORDER BY id LIMIT 3", (ch,))]
-            rep.add("Write next", f"{ch}: {missing} scripts to reach the buffer; next ideas: " + "; ".join(ideas))
+            rep.add("Write next", f"{ch}: today's slot is empty and nothing is in work; next ideas: " + "; ".join(ideas))
 
 
 def waiting(con: sqlite3.Connection, rep: Report) -> None:

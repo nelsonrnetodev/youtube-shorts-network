@@ -137,9 +137,9 @@ Line 1: a normal moment → A beat of silence → Line 2: the turn → The wrong
 - New episodes on a fixed night each week so the season becomes an appointment
 
 ## 12. Cadência
-- **Lançamento:** 1 Short/day (alternating episodes and tales)
-- **Crescimento:** 2 Shorts/day
-- **Escala:** 2-3 Shorts/day
+- **Lançamento:** 1 Short/day, 1 Series episode/week
+- **Crescimento:** 1 Short/day, 2 Series episodes/week
+- **Escala:** 1 Short/day, 3 Series episodes/week
 
 ## 13. Guardrails de política (bloqueiam publicação)
 - 100% original fiction; never read Reddit/nosleep/creepypasta or viewer submissions

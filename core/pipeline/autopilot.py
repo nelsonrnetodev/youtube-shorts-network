@@ -117,7 +117,7 @@ def run(con: sqlite3.Connection, *, live: bool = False, now: datetime | None = N
     if now_mode:
         daily.schedule_now(con, rep, now, apply=not dry)
     else:
-        daily.schedule_all(con, rep, {**cfg, "schedule_horizon_days": cfg.get("schedule_days_ahead", 3)}, today, apply=not dry)
+        daily.schedule_all(con, rep, cfg, today, apply=not dry)
     daily.publish_step(con, rep, cfg, dry=dry, immediate=now_mode)
     daily.buffer_report(con, rep, net, today)
     if not dry:

@@ -138,9 +138,9 @@ Episode tag + mission date → The crew or probe and the problem → The decisio
 - Every theme becomes a Mission Log Series so viewers binge episode to episode
 
 ## 12. Cadência
-- **Lançamento:** 1 Short/day
-- **Crescimento:** 2 Shorts/day
-- **Escala:** 3 Shorts/day
+- **Lançamento:** 1 Short/day, 1 Series episode/week
+- **Crescimento:** 1 Short/day, 2 Series episodes/week
+- **Escala:** 1 Short/day, 3 Series episodes/week
 
 ## 13. Guardrails de política (bloqueiam publicação)
 - Realistic AI renders of real missions/places -> containsSyntheticMedia = true

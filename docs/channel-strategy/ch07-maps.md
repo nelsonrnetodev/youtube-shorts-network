@@ -132,9 +132,9 @@ The surprising map first → The story of why (people, rivers, wars) → A secon
 - Map quizzes in Posts tab (counts toward activity) between uploads
 
 ## 12. Cadência
-- **Lançamento:** 1 Short/day
-- **Crescimento:** 2 Shorts/day
-- **Escala:** 3 Shorts/day
+- **Lançamento:** 1 Short/day, 1 Series episode/week
+- **Crescimento:** 1 Short/day, 2 Series episodes/week
+- **Escala:** 1 Short/day, 3 Series episodes/week
 
 ## 13. Guardrails de política (bloqueiam publicação)
 - Disputed borders: neutral wording and sources; avoid political advocacy

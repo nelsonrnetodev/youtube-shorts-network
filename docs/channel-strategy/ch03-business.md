@@ -134,9 +134,9 @@ Episode 1 opens at the crisis → Context in one line → One decision point per
 - Later: newsletter or podcast extension (off-platform asset)
 
 ## 12. Cadência
-- **Lançamento:** 1 Short/day
-- **Crescimento:** 2 Shorts/day
-- **Escala:** 2-3 Shorts/day
+- **Lançamento:** 1 Short/day, 1 Series episode/week
+- **Crescimento:** 1 Short/day, 2 Series episodes/week
+- **Escala:** 1 Short/day, 3 Series episodes/week
 
 ## 13. Guardrails de política (bloqueiam publicação)
 - No AI 'finance guru' persona; no investment, tax or legal advice (AI Personas policy)

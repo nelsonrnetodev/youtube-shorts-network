@@ -135,9 +135,9 @@ Episode N of M + date stamp → The person and the moment → The choice → The
 - Comment-driven 'you asked' episodes
 
 ## 12. Cadência
-- **Lançamento:** 1 Short/day
-- **Crescimento:** 2 Shorts/day
-- **Escala:** 2-3 Shorts/day
+- **Lançamento:** 1 Short/day, 1 Series episode/week
+- **Crescimento:** 1 Short/day, 2 Series episodes/week
+- **Escala:** 1 Short/day, 3 Series episodes/week
 
 ## 13. Guardrails de política (bloqueiam publicação)
 - War and disaster shown non-graphically, in educational context

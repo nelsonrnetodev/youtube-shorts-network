@@ -25,7 +25,7 @@ python -m core.cli daily       # the run itself (load state -> steps -> save sta
 | 6 | **Sign-off**: watch it, then `approve <id> --reviewer "Name"` or `reject` | **you** | named reviewer + fingerprint |
 | 7 | **Schedule** approved videos | yes | never before the channel's launch date (all channels: 2026-12-16) |
 | 8 | **Publish**: private + `publishAt`, via the official API | dry run until you set `live_publish: true` | cap 40 per day; all disclosure fields explicit |
-| 9 | **Report** to `state/reports/daily-YYYY-MM-DD.md`: what waits for you, buffer per channel, next ideas to write | yes | — |
+| 9 | **Report** to `state/reports/daily-YYYY-MM-DD.md`: what waits for you, today's slot per channel (P-40), next ideas for empty channels | yes | — |
 | 10 | **Save state** + commit + push | yes (`daily.sh`) | — |
 
 ## What is kept, and where

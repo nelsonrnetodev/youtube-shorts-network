@@ -84,7 +84,7 @@ def test_daily_produces_qa_and_reports(con):
     assert len(calls) == 5
     assert {r["status"] for r in con.execute("SELECT status FROM videos")} == {"qa_passed"}
     assert len(rep.lines["Waiting for you"]) == 5
-    assert any("ch03-business: 1/14 banked" in x for x in rep.lines["Buffer"])
+    assert any(x.startswith("ch03-business: today 20:00: EMPTY") and "qa_passed 1" in x for x in rep.lines["Today"])
     assert rep.lines["Write next"] and "Report" not in rep.markdown()[:5]
     # narration provenance went into the asset register
     assert con.execute("SELECT COUNT(*) FROM video_assets va JOIN assets a ON a.id=va.asset_id WHERE a.kind='voice'").fetchone()[0] == 5

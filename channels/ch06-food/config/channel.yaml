@@ -149,7 +149,7 @@ policy_guardrails:
   - "No nutrition/diet/health claims (sensitive-topic and advice risk)"
   - "Stylized clay render = non-realistic; no disclosure needed unless realistic"
   - "Brand names only descriptively"
-cadence:
-  launch: "1 Short/day (3D pipeline ramp)"
-  grow: "2 Shorts/day"
-  scale: "2-3 Shorts/day"
+cadence:   # P-40: 1 Short a day on every tier; a promotion adds Series episodes, not Shorts
+  launch: "1 Short/day, 1 Series episode/week"
+  grow: "1 Short/day, 2 Series episodes/week"
+  scale: "1 Short/day, 3 Series episodes/week"

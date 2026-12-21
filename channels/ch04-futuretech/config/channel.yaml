@@ -148,7 +148,7 @@ policy_guardrails:
   - "No news reading; every video adds mechanism analysis (reused-content defense)"
   - "Medical uses of tech described, never recommended"
   - "No realistic fake product demos; diagrams are visibly illustrative"
-cadence:
-  launch: "1 Short/day"
-  grow: "2 Shorts/day"
-  scale: "2-3 Shorts/day"
+cadence:   # P-40: 1 Short a day on every tier; a promotion adds Series episodes, not Shorts
+  launch: "1 Short/day, 1 Series episode/week"
+  grow: "1 Short/day, 2 Series episodes/week"
+  scale: "1 Short/day, 3 Series episodes/week"

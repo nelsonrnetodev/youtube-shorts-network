@@ -2,7 +2,7 @@
 
 One page with every rule that applies **today**, and the decision it comes from. The decision log
 ([`00-decision-log.md`](00-decision-log.md)) keeps the history; when this page and an older doc disagree,
-this page and the newest decision win. Last consolidated: 2026-12-21 (after P-39).
+this page and the newest decision win. Last consolidated: 2026-12-21 (after P-40).
 
 ## 1. Network rules 1–12
 
@@ -31,6 +31,9 @@ here from the README ground rules and approved decisions, so every citation now 
 |---|---|---|---|
 | Format | Every video is a Short (≤ 180 s) told as a story; ≥ 1 series format per channel. | D-06, P-12 | `channel_config.py` |
 | Cadence | **1 Short a day per channel at 20:00 America/Sao_Paulo; exactly 10 a day for the network.** | P-38, P-39 | `publish_slots`, `cadence_tiers` |
+| Tiers | Every tier publishes 1 Short a day. A promotion (30-day gates vs the network median, recorded by a person with `tiers --set`) earns more Series episodes per week: test 1, grow 2, scale 3. | P-11 gates, P-40 | `cadence_tiers`, `tier_gates` |
+| Scheduling | Approved Shorts get slots up to 3 days ahead (`schedule_horizon_days`), the same for the daily and the autopilot run; uploads go up 48 h before their slot. | P-40 | `production.*` |
+| Daily report | The **Today** section says, per channel, whether today's slot is filled; **Write next** lists channels whose slot is empty with nothing in work. | P-40 | `daily.buffer_report` |
 | What to write | Only for channels whose **20:00 slot today is still empty**; at most 1 new Short per channel per run; nothing produced ahead. | P-39 | `agents.days_ahead: 0`, `max_new_per_channel: 1` |
 | Spare draft | One spare **same-day** draft per channel may be written, so a rejection does not empty the slot; `agents accept` discards it once the slot is filled (never kept for later days). | P-30, P-39 | `agents.openai.spare_drafts: 1` |
 | Research + writing | OpenAI API, best-value model the key can use, hard budget $0.60 per run; the code downloads the pages and keeps only quotes found on them. | P-30 | `agents.openai` |
@@ -56,12 +59,15 @@ here from the README ground rules and approved decisions, so every citation now 
 | Two launch waves 2027-02-01 / 2027-03-01 (D-04, P-10) and the 14-Short pre-launch buffer | P-27: every channel live since 2026-12-16 |
 | Staggered ET slots per channel (network strategy §5) | P-38: 20:00 BRT on every channel |
 | 2 Shorts a day at 11:00 and 20:00, working one day ahead (P-27) | P-38 (1 a day) and P-39 (today only) |
-| Tier cadences 1 / 2 / 3 a day (P-11) | P-38/P-39: 1 a day everywhere; tier promotion changes nothing until the owner raises the cadence |
+| Tier cadences 1 / 2 / 3 a day (P-11) | P-40: 1 a day on every tier; promotion = more Series episodes |
+| Buffer of 14 banked Shorts per channel (report line "x/14 banked") | P-40: Today section (is today's slot filled?) |
+| Hook rotation H1…H5 with 8 samples per hook (`hook_testing`) | removed by P-40: never implemented in code; reopen as a new decision if wanted |
+| Two scheduling horizons (75 days daily, 3 days autopilot) | P-40: one `schedule_horizon_days: 3` |
 | Mandatory named human sign-off (P-18, P-23 steps 3 and 6) | P-26 automated approval |
 | Human narrators for business, history, horror, psychology (D-03, P-21) | P-22 AI narration |
 | Remotion templates (P-20); explainer as the daily design (P-27) | P-24 engine, P-31 film kits |
 | Agents as Claude Code subagents (P-28), one model per role Haiku/Sonnet/Opus (P-29) | P-30 OpenAI research + writing, Opus review |
 | One revision round after review (P-26) | P-30: review and edit once, no second round |
 | At most 2 new Shorts per channel per run (P-37 (6)) | P-38: at most 1 |
-| Publish public at upload until 2026-12-18 (P-37 (3)) | expired; slots again |
+| Publish public at upload until 2026-12-18 (P-37 (3)) | expired; key removed by P-40 (the `publish_now_until` switch still works if set again) |
 | "Operation paused by the owner" (2026-12-16 stop) | lifted by P-37 (uploads 18/12) and P-38/P-39 (daily runs) |

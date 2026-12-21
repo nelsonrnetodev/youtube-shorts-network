@@ -157,7 +157,7 @@ policy_guardrails:
   - "Realistic AI renders of real missions/places -> containsSyntheticMedia = true"
   - "No doomsday or fake-event framing (asteroid 'will hit', etc.)"
   - "NASA content: factual use, credit, no logos, no implied endorsement"
-cadence:
-  launch: "1 Short/day"
-  grow: "2 Shorts/day"
-  scale: "3 Shorts/day"
+cadence:   # P-40: 1 Short a day on every tier; a promotion adds Series episodes, not Shorts
+  launch: "1 Short/day, 1 Series episode/week"
+  grow: "1 Short/day, 2 Series episodes/week"
+  scale: "1 Short/day, 3 Series episodes/week"

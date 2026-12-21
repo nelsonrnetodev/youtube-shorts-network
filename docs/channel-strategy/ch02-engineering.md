@@ -135,9 +135,9 @@ The problem people had before it existed → One failed attempt → The insight 
 - Reusable 3D asset library to cut cost per video over time
 
 ## 12. Cadência
-- **Lançamento:** 1 Short/day (3D pipeline ramp)
-- **Crescimento:** 2 Shorts/day
-- **Escala:** 2-3 Shorts/day
+- **Lançamento:** 1 Short/day, 1 Series episode/week
+- **Crescimento:** 1 Short/day, 2 Series episodes/week
+- **Escala:** 1 Short/day, 3 Series episodes/week
 
 ## 13. Guardrails de política (bloqueiam publicação)
 - Failures shown non-graphically; no injury footage

@@ -132,9 +132,9 @@ The perfect result first → One science step per episode → The common mistake
 - Viewer 'myth requests' series
 
 ## 12. Cadência
-- **Lançamento:** 1 Short/day (3D pipeline ramp)
-- **Crescimento:** 2 Shorts/day
-- **Escala:** 2-3 Shorts/day
+- **Lançamento:** 1 Short/day, 1 Series episode/week
+- **Crescimento:** 1 Short/day, 2 Series episodes/week
+- **Escala:** 1 Short/day, 3 Series episodes/week
 
 ## 13. Guardrails de política (bloqueiam publicação)
 - No nutrition/diet/health claims (sensitive-topic and advice risk)

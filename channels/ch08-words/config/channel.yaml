@@ -146,7 +146,7 @@ growth:
 policy_guardrails:
   - "Never only text on screen: narration + narrative arc per video"
   - "Etymologies verified against reputable dictionaries; label 'uncertain' when scholars disagree"
-cadence:
-  launch: "1 Short/day"
-  grow: "2 Shorts/day"
-  scale: "3 Shorts/day"
+cadence:   # P-40: 1 Short a day on every tier; a promotion adds Series episodes, not Shorts
+  launch: "1 Short/day, 1 Series episode/week"
+  grow: "1 Short/day, 2 Series episodes/week"
+  scale: "1 Short/day, 3 Series episodes/week"
