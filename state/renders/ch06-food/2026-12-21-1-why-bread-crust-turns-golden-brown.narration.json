@@ -1,0 +1,14 @@
+{
+ "source": "OpenRouter elevenlabs/eleven-v4, stock voice 'jessica'",
+ "provider": "openrouter",
+ "model": "elevenlabs/eleven-v4",
+ "voice": "jessica",
+ "timing_source": "speech",
+ "characters": 496,
+ "cache": "data/narration/362ade305aa1d026.raw.mp3",
+ "kind": "ai_voice",
+ "script": "/home/runner/work/youtube-shorts-network/youtube-shorts-network/channels/ch06-food/scripts/auto/2026-12-21-1-why-bread-crust-turns-golden-brown.md",
+ "duration_s": 36.6,
+ "engine": "OpenMotion native (HyperFrames 0.9.7 + GSAP 3.15.0)",
+ "inputs_sha": "5411a9869fbc76c4db9a8c66e23ba734a1d4f5100c2f2e31b6f1220357519b40"
+}
