@@ -35,8 +35,8 @@ def local_today(net: dict, now: datetime) -> date:
 
 def needs(con: sqlite3.Connection, net: dict, now: datetime, *, count_review: bool = True) -> dict[str, int]:
     """Per channel: free slots from now to the end of day +`agents.days_ahead` (still ahead of the
-    upload lead time) minus Shorts in hand. Writing a day ahead means a slow render or a failed run
-    never empties the next slot: tomorrow's Shorts are uploaded (private + publishAt) today."""
+    upload lead time) minus Shorts in hand. Since P-39 `days_ahead` is 0: only today's empty 20:00
+    slot counts, and a channel already scheduled for today gets nothing new."""
     ag = net.get("agents") or {}
     lead = timedelta(minutes=net.get("publishing", {}).get("min_lead_minutes", 20))
     # producing, gating and uploading take time: a slot must be this far ahead to be worth writing for
@@ -53,7 +53,7 @@ def needs(con: sqlite3.Connection, net: dict, now: datetime, *, count_review: bo
         in_hand += len(list((ROOT / "channels" / ch["id"] / "scripts" / "drafts").glob("*.json")))   # written, not yet verified
         if count_review:   # written by the OpenAI agents, waiting for Claude's review (P-30)
             in_hand += len(list((ROOT / "channels" / ch["id"] / "scripts" / "review").glob("*.json")))
-        # never more than a day's cadence at once (P-27: 2 a day), so a catch-up day cannot blow the budget
+        # never more than a day's cadence at once (P-38: 1 a day), so a catch-up day cannot blow the budget
         out[ch["id"]] = min(max(0, len(free) - in_hand), int(ag.get("max_new_per_channel", 2)))
     return out
 
@@ -109,7 +109,9 @@ def run(con: sqlite3.Connection, *, live: bool = False, now: datetime | None = N
     rep.rendered = _catch_up(con, rep, cfg, dry=dry, limit=max_renders)
 
     want = needs(con, net, now)
-    rep.add("Agents", "Shorts still to write (free slots today + tomorrow, minus those in hand): "
+    ahead = int((net.get("agents") or {}).get("days_ahead", 1))
+    span = "today" if ahead == 0 else f"today + {ahead} day(s)"
+    rep.add("Agents", f"Shorts still to write (free slots {span}, minus those in hand): "
             + ", ".join(f"{k} {v}" for k, v in want.items()))
     now_mode = daily.publish_now(cfg, today)
     if now_mode:

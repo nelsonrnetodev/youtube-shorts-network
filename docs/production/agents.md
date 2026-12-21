@@ -1,28 +1,27 @@
-# Daily agents and the unattended day (P-26, P-27, P-28)
+# Daily agents and the unattended day (P-26, P-30, P-35, P-38, P-39)
 
-**OpenRouter is used for narration only** (owner, 2026-12-16). The three agents of every channel run
-in Claude Code, on the owner's Claude plan.
+**OpenRouter is used for narration only** (owner, 2026-12-16). Research and writing run on the OpenAI API;
+development and review run in Claude Code, on the owner's Claude plan (P-30, P-35). Rules in force: [`../rules.md`](../rules.md).
 
 | Time (Brasília) | What runs |
 |---|---|
-| **07:30** | The `agents` workflow (GitHub Actions) researches and writes on the OpenAI API and pushes drafts to `channels/<id>/scripts/review/` (P-30). |
-| **08:30** | A scheduled **Claude Code session** reviews and edits each draft once with two Opus subagents ([agents-runbook.md](agents-runbook.md)), then pushes the passing ones to `channels/<id>/scripts/drafts/`. |
+| **08:30** | A scheduled **Claude Code session** starts the `agents` workflow (GitHub Actions), which researches and writes on the OpenAI API and pushes drafts to `channels/<id>/scripts/review/` (P-30; a 00:00 cron is the safety net). The session then develops the films and reviews and edits each draft once with two Opus subagents ([agents-runbook.md](agents-runbook.md)), and pushes the passing ones to `channels/<id>/scripts/drafts/`. |
 | right after the push | The **`daily` GitHub workflow** turns the drafts into Shorts: it checks every fact against its source page, writes the scripts, narrates them (OpenRouter), renders them (HyperFrames), runs the QA gate, auto-approves and uploads. |
 | 10:30 | A fallback run of the same workflow, if the push did not start one. |
-| **11:00 / 20:00** | Each channel publishes, one day ahead: tomorrow's Shorts were uploaded today, as private + `publishAt`. |
+| **20:00** | Each channel publishes today's Short, uploaded the same day as private + `publishAt` (P-38, P-39). |
 
 No human reviews the Shorts. The owner chose this on 2026-12-16 (P-26).
 
 ## 1. The three agents (Claude Code subagents)
 
-Since P-30, research and writing run on the OpenAI API (`core/agents/openai_drafts.py`, workflow `agents`, 07:30 BRT) and Claude (Opus) reviews and edits each draft once at 08:30 ([agents-runbook.md](agents-runbook.md)). The P-29 split (Haiku/Sonnet/Opus subagents) is superseded.
+Since P-30, research and writing run on the OpenAI API (`core/agents/openai_drafts.py`, workflow `agents`) and Claude (Opus) reviews and edits each draft once in the 08:30 session ([agents-runbook.md](agents-runbook.md)). The P-29 split (Haiku/Sonnet/Opus subagents) is superseded.
 
 | Agent | Job |
 |---|---|
 | Researcher | Proposes topics that fit the channel's brief and pillars (count + 2, at least 4). Each topic has 4–6 facts, and each fact has its source URL and a verbatim quote copied from the page it read. For fiction (ch09), the researcher proposes original premises instead, never a franchise, told by the recurring narrator Ezra Vale (P-34). Each topic also lists its **props**: the things the video must show, reusing the channel's library or describing new ones (look, moves) for the developer (P-35). |
 | Writer | Writes the script: title, hook, 5–8 scenes (visual direction + narration), description, tags, and the ids of the facts it used. It runs the code checks itself and fixes what they find. |
 | Developer | Claude **Opus** (P-35). Codes every prop the channel cannot draw yet, in the kit's own idiom, as `motion/lib/film/props/<channel>/<id>.js`; `agents apply-dev` lints it, builds the film without narration, preflights every shot and saves a contact sheet. Called only when a topic needs a new drawing (`agents dev-all` builds the rest for free). |
-| Reviewer | A separate subagent. It also opens the developer's contact sheet and judges the film, not only the script. It scores accuracy, originality, hook, clarity, brand fit, policy and visuals, then gives a verdict: pass, revise or reject. One revision round is allowed. |
+| Reviewer | Claude **Opus**, separate from the writer. It also opens the developer's contact sheet and judges the film, not only the script. It scores accuracy, originality, hook, clarity, brand fit, policy and visuals, edits what wording can fix, then gives a verdict: pass or reject. There is no revision round (P-30). |
 
 Their instructions are generated from the channel's own config and the network rules:
 
@@ -54,18 +53,20 @@ and the verified facts with their URLs (rule 10).
 
 ## 3. Needs: how many Shorts to write
 
-The count is each channel's free slots from now to the end of tomorrow (`agents.days_ahead: 1`).
+Exactly 10 Shorts a day (P-39): the count is each channel's free slot **today** (`agents.days_ahead: 0`), capped at 1 (`agents.max_new_per_channel`).
 
 - A slot counts only if it is at least 20 + 75 min away.
 - Shorts already in hand are subtracted: scripted, produced, QA-passed, approved, or drafts not yet verified.
-- In the steady state, that is tomorrow's 2 Shorts per channel.
+- A channel already scheduled for today gets nothing new; nothing is written or kept for later days.
+- One spare same-day draft per channel may be written (`agents.openai.spare_drafts`); `agents accept` discards it once the slot is filled.
 
 ## 4. Cost
 
 | Item | Paid from | Estimate |
 |---|---|---|
-| Agents | owner's Claude plan (tokens) | no OpenRouter credit; uses the plan's limits |
-| Narration | OpenRouter (Eleven v4, $0.00008 per character) | about $0.05 per Short, so $1 a day for 20 |
+| Research + writing | OpenAI API | hard stop at `agents.openai.budget_usd` ($0.60) per run |
+| Development + review | owner's Claude plan (tokens) | no API credit; uses the plan's limits |
+| Narration | OpenRouter (Eleven v4, $0.00008 per character) | about $0.056 per Short, so about $0.56 a day for 10 (budget $0.70) |
 | GitHub Actions | GitHub | private repo, about 1.5–2.5 h a day: roughly $15–25 a month beyond the free 2,000 min |
 
 **History.** The first version called the agents' models through OpenRouter. Its live tests on
@@ -75,6 +76,7 @@ The count is each channel's free slots from now to the end of tomorrow (`agents.
 
 These are set in GitHub → Settings → Secrets and variables → Actions:
 
+- `OPENAI_API_KEY` (research and writing, `agents` workflow)
 - `OPENROUTER_API_KEY` (narration)
 - `YOUTUBE_API_KEY` (optional: niche signals)
 - `YT_CLIENT_ID`

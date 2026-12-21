@@ -2,7 +2,7 @@
 
 A data-driven media operation of **10 English-language YouTube channels**, **Shorts-only and built on short stories** (decision D-06), built to be produced, published, measured and optimized from one central system.
 
-> **Current phase: 5/6 — operation paused by the owner (2026-12-16 stop: no renders, narration, uploads or scheduled runs).** The 10 film languages (P-31…P-35) replaced the shared explainer; latest review: [`docs/reviews/2026-12-16-revisao-geral.md`](docs/reviews/2026-12-16-revisao-geral.md). Pipeline: [`docs/architecture/README.md`](docs/architecture/README.md) · adding channels: [`docs/architecture/add-a-channel.md`](docs/architecture/add-a-channel.md).
+> **Current phase: 5/6 — daily operation: 1 Short a day per channel at 20:00 BRT, exactly 10 a day (P-38, P-39).** Rules in force, in one page: [`docs/rules.md`](docs/rules.md). The 10 film languages (P-31…P-35) replaced the shared explainer; latest review: [`docs/reviews/2026-12-16-revisao-geral.md`](docs/reviews/2026-12-16-revisao-geral.md). Pipeline: [`docs/architecture/README.md`](docs/architecture/README.md) · adding channels: [`docs/architecture/add-a-channel.md`](docs/architecture/add-a-channel.md).
 > Start here: [`docs/channel-strategy/00-network-strategy.md`](docs/channel-strategy/00-network-strategy.md) · Phase 1: [`docs/opportunity-report.md`](docs/opportunity-report.md)
 
 ## Phase status
@@ -13,7 +13,7 @@ A data-driven media operation of **10 English-language YouTube channels**, **Sho
 | 3. Branding | Names, handles, logos, banners, visual guides (real files) | ✅ Names approved (P-16); handles to claim, trademarks to check |
 | 4. Infrastructure | Architecture, per-channel config, database, dashboard, publishing | ✅ Approved (P-18, P-19); no channel connected yet |
 | 5. Production | Scripts, first videos, editing templates | 🟡 Wave-1 templates + 5 pilot scripts + silent previews; narration, music and illustrations pending |
-| 6. Operation | Calendar, monitoring, cross-channel optimization | — |
+| 6. Operation | Calendar, monitoring, cross-channel optimization | 🟡 Daily runs live since 2026-12-18 (P-37…P-39) |
 
 ## Key findings (Phase 1)
 1. From **Feb 1, 2027**, new channels need **1k subs + 8,000 watch hours/365d or 20M Shorts views/90d** to join YPP, and must hold **10M Shorts views/90d** every month to earn from the Shorts pool. → The owner chose **Shorts-only** (D-06, replacing the earlier long-form-anchored plan): the money path is 3M → 20M → 10M Shorts views/90d, with brand deals, affiliates and memberships from the 500-subscriber tier as the main expected revenue.
@@ -93,4 +93,4 @@ bash scripts/install-skills.sh
 Includes `docx`, `pdf`, `pptx`, `xlsx`, `canvas-design`, `algorithmic-art`, `theme-factory`, `frontend-design`, `web-artifacts-builder`, `webapp-testing`, `skill-creator`, `mcp-builder` (anthropics/skills, Apache-2.0) and all `remotion-*` skills (remotion-dev/skills). Remotion is free for individuals and organizations with up to 3 people; larger teams need a company license.
 
 ## Ground rules
-Evidence is labelled **official / third-party / estimate / hypothesis**. No invented statistics. No copied scripts, visuals or audio. No mass-produced content. Monetization is planned from day one.
+The numbered network rules 1–12 cited in code and docs are in [`docs/rules.md`](docs/rules.md). Evidence is labelled **official / third-party / estimate / hypothesis**. No invented statistics. No copied scripts, visuals or audio. No mass-produced content. Monetization is planned from day one.

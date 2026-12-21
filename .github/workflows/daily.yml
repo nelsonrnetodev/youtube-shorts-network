@@ -1,7 +1,7 @@
 name: daily
-# The network's unattended day (P-26, P-27, P-28).
-# 08:30 America/Sao_Paulo: a scheduled Claude Code session runs the three agents of every channel
-# (researcher, writer, reviewer) and pushes one draft per Short to channels/*/scripts/drafts/.
+# The network's unattended day (P-26, P-30, P-38, P-39).
+# 08:30 America/Sao_Paulo: the scheduled Claude Code session reviews the OpenAI drafts (workflow `agents`)
+# and pushes one draft per Short still needed today to channels/*/scripts/drafts/.
 # That push starts this workflow. It verifies every fact against its source page, turns passing
 # drafts into scripts, narrates them (OpenRouter: narration only), renders, runs the QA gate and
 # uploads approved Shorts as private + publishAt for their 20:00 slot (P-38: 1 a day per channel).

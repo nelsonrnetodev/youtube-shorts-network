@@ -1,5 +1,8 @@
 # Daily production run (P-23)
 
+> **Current rules:** [`../rules.md`](../rules.md). Steps 3 and 6 (human fact-check and sign-off) were replaced by
+> automated gates (P-26); step 7 no longer waits for a launch date (every channel is live since 2026-12-16, P-27).
+
 One command moves every Short as far as it can go today. It is safe to repeat, and it never spends
 money or publishes beyond the limits in `network/network.yaml → production`.
 
@@ -20,7 +23,7 @@ python -m core.cli daily       # the run itself (load state -> steps -> save sta
 | 4 | **Narrate + render** the most-needed channel first | yes | render limit; daily budget; never below the OpenRouter reserve; a cached take costs $0 |
 | 5 | **Full QA** on the render (duration from the real file, narration source recorded) | yes | all blocking checks |
 | 6 | **Sign-off**: watch it, then `approve <id> --reviewer "Name"` or `reject` | **you** | named reviewer + fingerprint |
-| 7 | **Schedule** approved videos | yes | never before the channel's launch date (wave 1: 2027-02-01) |
+| 7 | **Schedule** approved videos | yes | never before the channel's launch date (all channels: 2026-12-16) |
 | 8 | **Publish**: private + `publishAt`, via the official API | dry run until you set `live_publish: true` | cap 40 per day; all disclosure fields explicit |
 | 9 | **Report** to `state/reports/daily-YYYY-MM-DD.md`: what waits for you, buffer per channel, next ideas to write | yes | — |
 | 10 | **Save state** + commit + push | yes (`daily.sh`) | — |
@@ -66,7 +69,7 @@ Gaps found and fixed:
 ## To switch production on (owner)
 
 > **Superseded on 2026-12-16 by P-26/P-27.** The agents write, review and approve. The daily workflow
-> publishes at 11:00 and 20:00 BRT. See [agents.md](agents.md). The list below is kept as history.
+> publishes 1 Short per channel at 20:00 BRT (P-38, P-39). See [agents.md](agents.md). The list below is kept as history.
 
 1. **OpenRouter credit.** Audio stops at the $0.50 reserve; about $0.05 per Short.
 2. **Voices.** `narrate audition <script> --voices a,b,c`, then pick one per channel in

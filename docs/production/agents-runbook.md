@@ -14,7 +14,7 @@ the `agents` workflow pushed to `channels/*/scripts/review/`.
 
 **Why there is no back-and-forth any more.** The reviewer is also the editor: it fixes what can be fixed
 with wording inside the verified facts, then says pass or reject. No draft goes back to a writer.
-Each channel also gets one spare draft, so a rejection rarely empties a slot. The code re-checks every
+Each channel may also get one spare draft for the same day, so a rejection rarely empties the slot; `agents accept` discards it once the slot is filled (P-39: never kept for later days). The code re-checks every
 edit (`agents apply-review`), so an edit cannot add an unverified number.
 
 ## 0. Setup
@@ -95,7 +95,7 @@ the OpenAI spend of the morning run (`state/agents/<today>/openai-run.json`, fie
 
 ## Rules the agents must keep
 
-These are network rules 1–12 (README) and the brief:
+These are network rules 1–12 ([`../rules.md`](../rules.md)) and the brief:
 
 - Facts and numbers come only from pages the code downloaded. A number of 10 or more, or with
   decimals, must be written in a verified fact. No computed ratios.

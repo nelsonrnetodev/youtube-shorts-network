@@ -1,6 +1,7 @@
 name: agents
 # P-30: research and writing on the OpenAI API, started each morning by the 08:30 Claude Code session.
-# Writes one draft per Short still needed (plus one spare per channel) to channels/*/scripts/review/.
+# Writes one draft per Short still needed today (P-39), plus one same-day spare per channel that
+# `agents accept` discards once the slot is filled, to channels/*/scripts/review/.
 # The 08:30 Claude Code session reviews and edits them once, then pushes the passing ones to
 # channels/*/scripts/drafts/, which starts the `daily` workflow (verify, narrate, render, upload).
 # Spend stops at agents.openai.budget_usd (network/network.yaml); the run log is in state/agents/<date>/.

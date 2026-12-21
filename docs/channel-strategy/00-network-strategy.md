@@ -1,6 +1,8 @@
 # Estratégia da Rede — Fase 2
 
 > **Status:** proposta para revisão · **Data:** 2026-12-15
+>
+> ⚠️ **Partes superadas** (regras em vigor: [`../rules.md`](../rules.md)): todos os canais estão no ar desde 16/12/2026 (P-27; sem ondas nem buffer de 14); narração por IA em todos os canais (P-22; sem narração humana); **1 Short por dia por canal às 20:00 de Brasília, exatamente 10 por dia** (P-38, P-39; sem horários ET da §5 nem cadências 2/3 por tier da §3); estética de filme por canal (P-31). Seguem válidos: a regra Shorts-only (D-06), os gates de tier, o caminho de monetização (§4) e o calendário sazonal.
 > **Aprovado pelo dono:** os 10 canais (com terror) (D-02) e a rede **100% Shorts, com histórias curtas** (D-06, que substitui o D-01: não há long-form).
 > **Aplicado como padrão até decisão em contrário:** narração humana em business, history, horror e psychology (D-03) e lançamento em duas ondas (D-04). **Pendente:** API key para verificar concorrentes (D-05, caminho em P-13) e criação do repositório no GitHub.
 > Configuração executável: [`network/network.yaml`](../../network/network.yaml) · Canais: [`channels/<id>/config/channel.yaml`](../../channels/)

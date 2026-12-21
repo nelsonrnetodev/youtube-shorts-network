@@ -3,6 +3,8 @@
 > **Update 2026-12-16 (P-24):** videos are now made by the OpenMotion/HyperFrames engine, see
 > [motion.md](motion.md); the direction grammar below is unchanged.
 >
+> **Superseded in part** (rules in force: [`../rules.md`](../rules.md)): Remotion templates by the HyperFrames engine (P-24) and the film kits (P-31); the human fact-check and sign-off by automated gates (P-26).
+>
 > **Date:** 2026-12-15 · **Status:** editing templates for the 5 wave-1 channels are built. The first 5
 > scripts are written and fact-checked, and silent previews are rendered. **Nothing is final:** the
 > previews have no narration or music yet (see §5).

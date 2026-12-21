@@ -8,9 +8,9 @@ content_mode: shorts_only   # D-06 (2026-12-15): no long-form; every video is a 
 
 launch:
   # P-27 (owner, 2026-12-16): every channel publishes from 2026-12-16 (replaces the two-wave plan of D-04).
-  wave_1: {date: "2026-12-16", channels: [ch03-business, ch05-history, ch07-maps, ch08-words, ch09-horror], pipeline: "OpenMotion explainer"}
-  wave_2: {date: "2026-12-16", channels: [ch01-space, ch02-engineering, ch04-futuretech, ch06-food, ch10-psychology], pipeline: "OpenMotion explainer"}
-  pre_launch_buffer: {shorts: 14, complete_series_seasons: 1}   # banked, QA-approved per channel before day 1
+  wave_1: {date: "2026-12-16", channels: [ch03-business, ch05-history, ch07-maps, ch08-words, ch09-horror], pipeline: "film kits (P-31)"}
+  wave_2: {date: "2026-12-16", channels: [ch01-space, ch02-engineering, ch04-futuretech, ch06-food, ch10-psychology], pipeline: "film kits (P-31)"}
+  pre_launch_buffer: {shorts: 14, complete_series_seasons: 1}   # pre-launch plan only: no buffer is banked under P-39 (the report's Buffer line still uses it as its target)
 
 # P-38 (owner, 2026-12-19): 1 Short a day on every channel, at 20:00 America/Sao_Paulo (replaces P-27: 2 a day at 11:00 and 20:00).
 # series_day: the weekday a new Series episode goes out (fixed day = appointment viewing).
@@ -28,6 +28,7 @@ publish_slots:
   next_short_offset_hours: 9   # only used by a tier with more than 1 Short a day
 
 # 3 Shorts/day is a quality ceiling, not a target (rule 6: no mass-produced content).
+# P-39 (owner, 2026-12-21): exactly 10 a day for the network, so scale's 3/day is not used until the owner raises it.
 cadence_tiers:
   test:  {shorts_per_day: 1, series_episodes_per_week: 1}   # P-38: owner set 1/day at 20:00 for every channel (2026-12-19)
   grow:  {shorts_per_day: 1, series_episodes_per_week: 1}   # P-38: 1/day until the owner raises it
@@ -53,7 +54,7 @@ tier_gates:
   replace_with_reserve:
     rule: "day-90 review; max 2 channels; reserves: mysteries, body3d, planet, aviation, retrotech"
 
-hook_testing:
+hook_testing:   # plan only: no code reads this block yet
   rotation: "each channel cycles its 5 hook templates (H1..H5) round-robin"
   min_samples_per_hook: 8          # Shorts per template before comparing
   primary_metric: viewed_vs_swiped_pct
@@ -99,7 +100,7 @@ qa:
 # per Google Cloud project (doc 05); we stop well below it.
 # Daily production run (python -m core.cli daily; core/pipeline/daily.py)
 production:
-  daily_render_limit: 12           # P-38: 10 Shorts a day (1 per channel) + 2 spare
+  daily_render_limit: 12           # P-38/P-39: 10 Shorts a day (1 per channel) + 2 rebuilds of earlier renders
   daily_narration_budget_usd: 0.70 # ~ $0.056 per Short (measured): 10 Shorts a day + margin
   min_balance_usd: 0.50            # never narrate if it would take the OpenRouter balance below this
   schedule_horizon_days: 75        # approved videos get slots this far ahead (never before the launch date)
@@ -107,16 +108,16 @@ production:
   live_publish: true               # owner 2026-12-18: upload everything
   auto_approve: true               # P-26: QA gate + reviewer agent
   scheduled_runs_from: "2026-12-19" # owner 2026-12-18: daily production resumes on 19/12 at 08:30
-  publish_now_until: "2026-12-18"  # owner 2026-12-18: until this local date approved Shorts go public at upload (no slot); ends by itself
+  publish_now_until: "2026-12-18"  # EXPIRED 2026-12-18 (P-37 (3)); kept as the switch: until this local date approved Shorts go public at upload
   schedule_days_ahead: 3           # autopilot schedules approved Shorts into slots up to this many days ahead
 
 publishing:
   max_uploads_per_day: 40
   min_lead_minutes: 20         # publishAt must be at least this far in the future
 
-# Daily agents (P-26, P-28): one researcher, one writer and one reviewer per channel, as Claude Code
-# subagents of a scheduled Claude Code session at 08:30 America/Sao_Paulo (owner's Claude plan).
-# OpenRouter is used for narration only (owner, 2026-12-16). See docs/production/agents.md.
+# Daily agents (P-26, P-30, P-35, P-39): research and writing on the OpenAI API, development and one review by
+# Claude Opus in the 08:30 America/Sao_Paulo Claude Code session (owner's Claude plan).
+# OpenRouter is used for narration only (owner, 2026-12-16). See docs/production/agents.md and docs/rules.md.
 agents:
   models:
     # P-30: research and writing on the OpenAI API (GitHub Actions, 07:30), review by Claude (08:30).
@@ -128,7 +129,7 @@ agents:
     reasoning: low
     budget_usd: 0.60               # hard stop per daily run, counted from the API's usage numbers
     web_search: false              # true = paid web search ($0.01 a call) in the scout step; pages are downloaded by the code either way
-    spare_drafts: 1                # one extra draft per channel, so a rejected one does not empty a slot
+    spare_drafts: 1                # one extra same-day draft per channel, so a rejected one does not empty the slot; never kept (P-39)
   max_topics: 4                    # topics proposed per channel (at least count + 2); only those with 3+ verified facts are written
   signals: true                    # top recent niche Shorts titles (YouTube Data API) as pattern signals, when a key is set
   min_minutes_before_slot: 75      # a slot closer than this is not written for (render + upload time)
