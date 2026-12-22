@@ -1,0 +1,668 @@
+{
+ "model": "elevenlabs/eleven-v4",
+ "voice": "daniel",
+ "timing_source": "speech",
+ "words": [
+  {
+   "text": "One",
+   "start": 0,
+   "end": 0.24
+  },
+  {
+   "text": "Ford",
+   "start": 0.32,
+   "end": 0.56
+  },
+  {
+   "text": "department",
+   "start": 0.88,
+   "end": 1.2
+  },
+  {
+   "text": "hired",
+   "start": 1.28,
+   "end": 1.6
+  },
+  {
+   "text": "300",
+   "start": 1.68,
+   "end": 1.92
+  },
+  {
+   "text": "men",
+   "start": 2,
+   "end": 2.48
+  },
+  {
+   "text": "a",
+   "start": 2.52,
+   "end": 2.56
+  },
+  {
+   "text": "year",
+   "start": 2.72,
+   "end": 2.96
+  },
+  {
+   "text": "to",
+   "start": 3.04,
+   "end": 3.2
+  },
+  {
+   "text": "fill",
+   "start": 3.32,
+   "end": 3.44
+  },
+  {
+   "text": "100",
+   "start": 3.6,
+   "end": 3.76
+  },
+  {
+   "text": "slots.",
+   "start": 3.84,
+   "end": 4.88
+  },
+  {
+   "text": "That",
+   "start": 5.44,
+   "end": 5.52
+  },
+  {
+   "text": "is",
+   "start": 5.6,
+   "end": 5.68
+  },
+  {
+   "text": "not",
+   "start": 5.84,
+   "end": 6
+  },
+  {
+   "text": "growth.",
+   "start": 6.16,
+   "end": 6.64
+  },
+  {
+   "text": "That",
+   "start": 7.04,
+   "end": 7.28
+  },
+  {
+   "text": "is",
+   "start": 7.44,
+   "end": 7.52
+  },
+  {
+   "text": "a",
+   "start": 7.6,
+   "end": 7.64
+  },
+  {
+   "text": "revolving",
+   "start": 7.68,
+   "end": 8.32
+  },
+  {
+   "text": "door.",
+   "start": 8.48,
+   "end": 8.96
+  },
+  {
+   "text": "Each",
+   "start": 9.52,
+   "end": 9.68
+  },
+  {
+   "text": "new",
+   "start": 9.76,
+   "end": 9.92
+  },
+  {
+   "text": "hire",
+   "start": 10,
+   "end": 10.32
+  },
+  {
+   "text": "needed",
+   "start": 10.4,
+   "end": 10.64
+  },
+  {
+   "text": "training,",
+   "start": 10.72,
+   "end": 11.44
+  },
+  {
+   "text": "and",
+   "start": 11.52,
+   "end": 11.6
+  },
+  {
+   "text": "many",
+   "start": 11.76,
+   "end": 11.92
+  },
+  {
+   "text": "soon",
+   "start": 12,
+   "end": 12.24
+  },
+  {
+   "text": "left.",
+   "start": 12.32,
+   "end": 12.8
+  },
+  {
+   "text": "Training",
+   "start": 13.28,
+   "end": 13.68
+  },
+  {
+   "text": "is",
+   "start": 13.76,
+   "end": 13.84
+  },
+  {
+   "text": "a",
+   "start": 13.92,
+   "end": 14
+  },
+  {
+   "text": "cost,",
+   "start": 14.08,
+   "end": 14.8
+  },
+  {
+   "text": "and",
+   "start": 14.88,
+   "end": 14.96
+  },
+  {
+   "text": "so",
+   "start": 15.12,
+   "end": 15.36
+  },
+  {
+   "text": "is",
+   "start": 15.44,
+   "end": 15.6
+  },
+  {
+   "text": "goodbye.",
+   "start": 15.68,
+   "end": 16.6
+  },
+  {
+   "text": "On",
+   "start": 16.88,
+   "end": 17.04
+  },
+  {
+   "text": "January",
+   "start": 17.12,
+   "end": 17.52
+  },
+  {
+   "text": "5,",
+   "start": 17.68,
+   "end": 18.08
+  },
+  {
+   "text": "1914,",
+   "start": 18.12,
+   "end": 19.44
+  },
+  {
+   "text": "Ford",
+   "start": 19.52,
+   "end": 19.84
+  },
+  {
+   "text": "made",
+   "start": 19.92,
+   "end": 20
+  },
+  {
+   "text": "a",
+   "start": 20.08,
+   "end": 20.16
+  },
+  {
+   "text": "strange",
+   "start": 20.24,
+   "end": 20.72
+  },
+  {
+   "text": "announcement.",
+   "start": 20.8,
+   "end": 21.44
+  },
+  {
+   "text": "The",
+   "start": 22,
+   "end": 22.08
+  },
+  {
+   "text": "minimum",
+   "start": 22.16,
+   "end": 22.48
+  },
+  {
+   "text": "daily",
+   "start": 22.56,
+   "end": 22.8
+  },
+  {
+   "text": "pay",
+   "start": 22.96,
+   "end": 23.2
+  },
+  {
+   "text": "would",
+   "start": 23.28,
+   "end": 23.36
+  },
+  {
+   "text": "rise",
+   "start": 23.44,
+   "end": 23.76
+  },
+  {
+   "text": "from",
+   "start": 23.84,
+   "end": 23.92
+  },
+  {
+   "text": "$2.34",
+   "start": 24.08,
+   "end": 24.56
+  },
+  {
+   "text": "to",
+   "start": 24.64,
+   "end": 25.184
+  },
+  {
+   "text": "$5",
+   "start": 25.44,
+   "end": 25.68
+  },
+  {
+   "text": "for",
+   "start": 26.08,
+   "end": 27.04
+  },
+  {
+   "text": "qualifying",
+   "start": 27.36,
+   "end": 28.16
+  },
+  {
+   "text": "male",
+   "start": 28.24,
+   "end": 28.48
+  },
+  {
+   "text": "workers.",
+   "start": 28.56,
+   "end": 29.36
+  },
+  {
+   "text": "For",
+   "start": 29.6,
+   "end": 29.68
+  },
+  {
+   "text": "most",
+   "start": 29.76,
+   "end": 29.92
+  },
+  {
+   "text": "of",
+   "start": 30,
+   "end": 30.04
+  },
+  {
+   "text": "his",
+   "start": 30.08,
+   "end": 30.16
+  },
+  {
+   "text": "workers,",
+   "start": 30.24,
+   "end": 30.96
+  },
+  {
+   "text": "that",
+   "start": 31.04,
+   "end": 31.12
+  },
+  {
+   "text": "more",
+   "start": 31.2,
+   "end": 31.28
+  },
+  {
+   "text": "than",
+   "start": 31.36,
+   "end": 31.44
+  },
+  {
+   "text": "doubled",
+   "start": 31.68,
+   "end": 32.08
+  },
+  {
+   "text": "the",
+   "start": 32.12,
+   "end": 32.16
+  },
+  {
+   "text": "rate.",
+   "start": 32.24,
+   "end": 32.84
+  },
+  {
+   "text": "The",
+   "start": 33.12,
+   "end": 33.28
+  },
+  {
+   "text": "best",
+   "start": 33.4,
+   "end": 33.52
+  },
+  {
+   "text": "mechanics",
+   "start": 33.6,
+   "end": 34
+  },
+  {
+   "text": "in",
+   "start": 34.04,
+   "end": 34.08
+  },
+  {
+   "text": "Detroit",
+   "start": 34.32,
+   "end": 34.56
+  },
+  {
+   "text": "flocked",
+   "start": 34.72,
+   "end": 35.04
+  },
+  {
+   "text": "to",
+   "start": 35.12,
+   "end": 35.28
+  },
+  {
+   "text": "Ford,",
+   "start": 35.36,
+   "end": 36
+  },
+  {
+   "text": "bringing",
+   "start": 36.08,
+   "end": 36.4
+  },
+  {
+   "text": "their",
+   "start": 36.48,
+   "end": 36.56
+  },
+  {
+   "text": "expertise.",
+   "start": 36.64,
+   "end": 37.84
+  },
+  {
+   "text": "Productivity",
+   "start": 38.08,
+   "end": 38.72
+  },
+  {
+   "text": "rose,",
+   "start": 38.8,
+   "end": 39.44
+  },
+  {
+   "text": "and",
+   "start": 39.52,
+   "end": 39.6
+  },
+  {
+   "text": "training",
+   "start": 39.68,
+   "end": 40.08
+  },
+  {
+   "text": "costs",
+   "start": 40.16,
+   "end": 40.64
+  },
+  {
+   "text": "fell.",
+   "start": 40.72,
+   "end": 41.4
+  },
+  {
+   "text": "Competitors",
+   "start": 41.68,
+   "end": 42.32
+  },
+  {
+   "text": "had",
+   "start": 42.4,
+   "end": 42.48
+  },
+  {
+   "text": "to",
+   "start": 42.52,
+   "end": 42.56
+  },
+  {
+   "text": "raise",
+   "start": 42.72,
+   "end": 42.96
+  },
+  {
+   "text": "wages",
+   "start": 43.04,
+   "end": 43.52
+  },
+  {
+   "text": "or",
+   "start": 43.76,
+   "end": 43.92
+  },
+  {
+   "text": "lose",
+   "start": 44,
+   "end": 44.32
+  },
+  {
+   "text": "their",
+   "start": 44.4,
+   "end": 44.56
+  },
+  {
+   "text": "best",
+   "start": 44.64,
+   "end": 44.88
+  },
+  {
+   "text": "workers.",
+   "start": 44.96,
+   "end": 45.52
+  },
+  {
+   "text": "One",
+   "start": 46.08,
+   "end": 46.24
+  },
+  {
+   "text": "date,",
+   "start": 46.32,
+   "end": 46.96
+  },
+  {
+   "text": "two",
+   "start": 47.04,
+   "end": 47.2
+  },
+  {
+   "text": "numbers:",
+   "start": 47.28,
+   "end": 48.32
+  },
+  {
+   "text": "$2.34",
+   "start": 48.4,
+   "end": 48.88
+  },
+  {
+   "text": "a",
+   "start": 48.96,
+   "end": 49.013
+  },
+  {
+   "text": "day,",
+   "start": 49.16,
+   "end": 50.72
+  },
+  {
+   "text": "then",
+   "start": 50.84,
+   "end": 50.96
+  },
+  {
+   "text": "$5",
+   "start": 51.36,
+   "end": 51.92
+  },
+  {
+   "text": "a",
+   "start": 52,
+   "end": 52.04
+  },
+  {
+   "text": "day.",
+   "start": 52.08,
+   "end": 52.68
+  },
+  {
+   "text": "More",
+   "start": 52.96,
+   "end": 53.2
+  },
+  {
+   "text": "than",
+   "start": 53.28,
+   "end": 53.36
+  },
+  {
+   "text": "double,",
+   "start": 53.52,
+   "end": 54.24
+  },
+  {
+   "text": "and",
+   "start": 54.32,
+   "end": 54.4
+  },
+  {
+   "text": "the",
+   "start": 54.44,
+   "end": 54.48
+  },
+  {
+   "text": "move",
+   "start": 54.56,
+   "end": 54.88
+  },
+  {
+   "text": "proved",
+   "start": 54.96,
+   "end": 55.28
+  },
+  {
+   "text": "extremely",
+   "start": 55.36,
+   "end": 56.16
+  },
+  {
+   "text": "profitable.",
+   "start": 56.24,
+   "end": 57.08
+  },
+  {
+   "text": "The",
+   "start": 57.36,
+   "end": 57.44
+  },
+  {
+   "text": "lesson,",
+   "start": 57.52,
+   "end": 58.08
+  },
+  {
+   "text": "in",
+   "start": 58.16,
+   "end": 58.24
+  },
+  {
+   "text": "one",
+   "start": 58.32,
+   "end": 58.48
+  },
+  {
+   "text": "line:",
+   "start": 58.56,
+   "end": 59.44
+  },
+  {
+   "text": "sometimes",
+   "start": 59.52,
+   "end": 60.16
+  },
+  {
+   "text": "the",
+   "start": 60.32,
+   "end": 60.4
+  },
+  {
+   "text": "expensive",
+   "start": 60.48,
+   "end": 61.04
+  },
+  {
+   "text": "option",
+   "start": 61.12,
+   "end": 61.52
+  },
+  {
+   "text": "is",
+   "start": 61.84,
+   "end": 61.92
+  },
+  {
+   "text": "the",
+   "start": 62,
+   "end": 62.08
+  },
+  {
+   "text": "cheap",
+   "start": 62.16,
+   "end": 62.4
+  },
+  {
+   "text": "one.",
+   "start": 62.48,
+   "end": 63.04
+  }
+ ],
+ "characters": 752
+}

@@ -1,0 +1,14 @@
+{
+ "source": "OpenRouter elevenlabs/eleven-v4, stock voice 'daniel'",
+ "provider": "openrouter",
+ "model": "elevenlabs/eleven-v4",
+ "voice": "daniel",
+ "timing_source": "speech",
+ "characters": 752,
+ "cache": "data/narration/cd1e4394d6ef49f3.raw.mp3",
+ "kind": "ai_voice",
+ "script": "/home/runner/work/youtube-shorts-network/youtube-shorts-network/channels/ch03-business/scripts/auto/2026-12-22-1-ford-paid-5-a-day-and-constant-rehiring-stopped.md",
+ "duration_s": 64.43,
+ "engine": "OpenMotion native (HyperFrames 0.9.7 + GSAP 3.15.0)",
+ "inputs_sha": "67a87d1510cbc6e4ac1d9c2d7c4f30f1ef62b31b02c2d8455b96b536c044fdd8"
+}
