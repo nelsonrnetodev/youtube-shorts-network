@@ -1,0 +1,738 @@
+{
+ "model": "elevenlabs/eleven-v4",
+ "voice": "george",
+ "timing_source": "speech",
+ "words": [
+  {
+   "text": "27",
+   "start": 0,
+   "end": 0
+  },
+  {
+   "text": "October",
+   "start": 0,
+   "end": 0.48
+  },
+  {
+   "text": "1962.",
+   "start": 0.56,
+   "end": 3.28
+  },
+  {
+   "text": "Near",
+   "start": 3.36,
+   "end": 3.52
+  },
+  {
+   "text": "Cuba,",
+   "start": 3.68,
+   "end": 4.32
+  },
+  {
+   "text": "a",
+   "start": 4.4,
+   "end": 4.48
+  },
+  {
+   "text": "Soviet",
+   "start": 4.52,
+   "end": 4.88
+  },
+  {
+   "text": "submarine",
+   "start": 4.96,
+   "end": 5.52
+  },
+  {
+   "text": "called",
+   "start": 5.6,
+   "end": 5.84
+  },
+  {
+   "text": "B-59",
+   "start": 5.92,
+   "end": 6.96
+  },
+  {
+   "text": "is",
+   "start": 7.2,
+   "end": 7.28
+  },
+  {
+   "text": "hunted",
+   "start": 7.36,
+   "end": 7.68
+  },
+  {
+   "text": "by",
+   "start": 7.76,
+   "end": 7.92
+  },
+  {
+   "text": "11",
+   "start": 8.04,
+   "end": 8.4
+  },
+  {
+   "text": "US",
+   "start": 8.48,
+   "end": 8.72
+  },
+  {
+   "text": "Navy",
+   "start": 8.88,
+   "end": 9.12
+  },
+  {
+   "text": "destroyers",
+   "start": 9.36,
+   "end": 9.84
+  },
+  {
+   "text": "and",
+   "start": 10,
+   "end": 10.16
+  },
+  {
+   "text": "the",
+   "start": 10.2,
+   "end": 10.24
+  },
+  {
+   "text": "carrier",
+   "start": 10.32,
+   "end": 10.72
+  },
+  {
+   "text": "USS",
+   "start": 10.96,
+   "end": 11.44
+  },
+  {
+   "text": "Randolph.",
+   "start": 11.52,
+   "end": 12.44
+  },
+  {
+   "text": "The",
+   "start": 12.8,
+   "end": 12.88
+  },
+  {
+   "text": "US",
+   "start": 12.96,
+   "end": 13.2
+  },
+  {
+   "text": "Navy",
+   "start": 13.28,
+   "end": 13.6
+  },
+  {
+   "text": "drops",
+   "start": 13.76,
+   "end": 13.92
+  },
+  {
+   "text": "signaling",
+   "start": 14.04,
+   "end": 14.4
+  },
+  {
+   "text": "depth",
+   "start": 14.48,
+   "end": 14.72
+  },
+  {
+   "text": "charges.",
+   "start": 14.8,
+   "end": 15.36
+  },
+  {
+   "text": "It",
+   "start": 15.84,
+   "end": 15.92
+  },
+  {
+   "text": "wants",
+   "start": 16,
+   "end": 16.24
+  },
+  {
+   "text": "B-59",
+   "start": 16.32,
+   "end": 17.12
+  },
+  {
+   "text": "to",
+   "start": 17.2,
+   "end": 17.28
+  },
+  {
+   "text": "surface",
+   "start": 17.36,
+   "end": 17.84
+  },
+  {
+   "text": "and",
+   "start": 17.92,
+   "end": 18
+  },
+  {
+   "text": "identify",
+   "start": 18.28,
+   "end": 18.56
+  },
+  {
+   "text": "itself.",
+   "start": 18.64,
+   "end": 19.56
+  },
+  {
+   "text": "Deep",
+   "start": 19.92,
+   "end": 20.16
+  },
+  {
+   "text": "underwater,",
+   "start": 20.24,
+   "end": 21.12
+  },
+  {
+   "text": "the",
+   "start": 21.2,
+   "end": 21.28
+  },
+  {
+   "text": "crew",
+   "start": 21.4,
+   "end": 21.52
+  },
+  {
+   "text": "cannot",
+   "start": 21.6,
+   "end": 21.92
+  },
+  {
+   "text": "receive",
+   "start": 22,
+   "end": 22.4
+  },
+  {
+   "text": "radio",
+   "start": 22.6,
+   "end": 22.8
+  },
+  {
+   "text": "traffic.",
+   "start": 22.88,
+   "end": 23.56
+  },
+  {
+   "text": "The",
+   "start": 23.84,
+   "end": 23.92
+  },
+  {
+   "text": "men",
+   "start": 24,
+   "end": 24.16
+  },
+  {
+   "text": "do",
+   "start": 24.24,
+   "end": 24.32
+  },
+  {
+   "text": "not",
+   "start": 24.4,
+   "end": 24.56
+  },
+  {
+   "text": "know",
+   "start": 24.64,
+   "end": 24.88
+  },
+  {
+   "text": "whether",
+   "start": 25,
+   "end": 25.12
+  },
+  {
+   "text": "war",
+   "start": 25.2,
+   "end": 25.44
+  },
+  {
+   "text": "has",
+   "start": 25.52,
+   "end": 25.68
+  },
+  {
+   "text": "already",
+   "start": 25.76,
+   "end": 26.08
+  },
+  {
+   "text": "begun.",
+   "start": 26.16,
+   "end": 26.96
+  },
+  {
+   "text": "Captain",
+   "start": 27.28,
+   "end": 27.6
+  },
+  {
+   "text": "Valentin",
+   "start": 27.68,
+   "end": 28.16
+  },
+  {
+   "text": "Savitsky",
+   "start": 28.24,
+   "end": 28.88
+  },
+  {
+   "text": "believes",
+   "start": 29.04,
+   "end": 29.44
+  },
+  {
+   "text": "hostilities",
+   "start": 29.6,
+   "end": 30.16
+  },
+  {
+   "text": "might",
+   "start": 30.24,
+   "end": 30.4
+  },
+  {
+   "text": "have",
+   "start": 30.48,
+   "end": 30.56
+  },
+  {
+   "text": "started.",
+   "start": 30.84,
+   "end": 31.36
+  },
+  {
+   "text": "He",
+   "start": 31.6,
+   "end": 31.76
+  },
+  {
+   "text": "wants",
+   "start": 31.8,
+   "end": 32
+  },
+  {
+   "text": "to",
+   "start": 32.08,
+   "end": 32.16
+  },
+  {
+   "text": "launch",
+   "start": 32.24,
+   "end": 32.48
+  },
+  {
+   "text": "a",
+   "start": 32.56,
+   "end": 32.64
+  },
+  {
+   "text": "nuclear",
+   "start": 32.72,
+   "end": 33.04
+  },
+  {
+   "text": "torpedo.",
+   "start": 33.12,
+   "end": 34.04
+  },
+  {
+   "text": "But",
+   "start": 34.32,
+   "end": 34.48
+  },
+  {
+   "text": "on",
+   "start": 34.56,
+   "end": 34.64
+  },
+  {
+   "text": "B-59,",
+   "start": 34.72,
+   "end": 35.84
+  },
+  {
+   "text": "a",
+   "start": 35.92,
+   "end": 35.96
+  },
+  {
+   "text": "launch",
+   "start": 36,
+   "end": 36.4
+  },
+  {
+   "text": "needs",
+   "start": 36.48,
+   "end": 36.64
+  },
+  {
+   "text": "a",
+   "start": 36.72,
+   "end": 36.8
+  },
+  {
+   "text": "third",
+   "start": 36.96,
+   "end": 37.12
+  },
+  {
+   "text": "signature.",
+   "start": 37.2,
+   "end": 37.76
+  },
+  {
+   "text": "Executive",
+   "start": 38.32,
+   "end": 38.88
+  },
+  {
+   "text": "Officer",
+   "start": 39.04,
+   "end": 39.36
+  },
+  {
+   "text": "Arkhipov",
+   "start": 39.44,
+   "end": 40
+  },
+  {
+   "text": "holds",
+   "start": 40.08,
+   "end": 40.32
+  },
+  {
+   "text": "it.",
+   "start": 40.4,
+   "end": 40.64
+  },
+  {
+   "text": "An",
+   "start": 41.2,
+   "end": 41.28
+  },
+  {
+   "text": "argument",
+   "start": 41.36,
+   "end": 41.76
+  },
+  {
+   "text": "follows,",
+   "start": 41.92,
+   "end": 42.56
+  },
+  {
+   "text": "and",
+   "start": 42.64,
+   "end": 42.72
+  },
+  {
+   "text": "only",
+   "start": 42.8,
+   "end": 43.04
+  },
+  {
+   "text": "Arkhipov",
+   "start": 43.12,
+   "end": 43.68
+  },
+  {
+   "text": "opposes",
+   "start": 43.76,
+   "end": 44.24
+  },
+  {
+   "text": "the",
+   "start": 44.32,
+   "end": 44.36
+  },
+  {
+   "text": "launch.",
+   "start": 44.4,
+   "end": 44.88
+  },
+  {
+   "text": "The",
+   "start": 45.44,
+   "end": 45.52
+  },
+  {
+   "text": "third",
+   "start": 45.6,
+   "end": 45.84
+  },
+  {
+   "text": "signature",
+   "start": 45.92,
+   "end": 46.48
+  },
+  {
+   "text": "is",
+   "start": 46.56,
+   "end": 46.64
+  },
+  {
+   "text": "the",
+   "start": 46.72,
+   "end": 46.8
+  },
+  {
+   "text": "tiny",
+   "start": 46.88,
+   "end": 47.2
+  },
+  {
+   "text": "detail.",
+   "start": 47.28,
+   "end": 47.84
+  },
+  {
+   "text": "Without",
+   "start": 48.32,
+   "end": 48.64
+  },
+  {
+   "text": "it,",
+   "start": 48.72,
+   "end": 49.12
+  },
+  {
+   "text": "everything",
+   "start": 49.2,
+   "end": 49.6
+  },
+  {
+   "text": "depends",
+   "start": 49.68,
+   "end": 50.08
+  },
+  {
+   "text": "on",
+   "start": 50.24,
+   "end": 50.32
+  },
+  {
+   "text": "one",
+   "start": 50.4,
+   "end": 50.56
+  },
+  {
+   "text": "man's",
+   "start": 50.64,
+   "end": 50.88
+  },
+  {
+   "text": "answer.",
+   "start": 50.96,
+   "end": 51.44
+  },
+  {
+   "text": "In",
+   "start": 52.08,
+   "end": 52.16
+  },
+  {
+   "text": "the",
+   "start": 52.24,
+   "end": 52.32
+  },
+  {
+   "text": "end,",
+   "start": 52.4,
+   "end": 52.88
+  },
+  {
+   "text": "Arkhipov",
+   "start": 52.96,
+   "end": 53.52
+  },
+  {
+   "text": "persuades",
+   "start": 53.64,
+   "end": 54.08
+  },
+  {
+   "text": "Savitsky",
+   "start": 54.133,
+   "end": 54.64
+  },
+  {
+   "text": "to",
+   "start": 54.72,
+   "end": 54.8
+  },
+  {
+   "text": "surface",
+   "start": 54.88,
+   "end": 55.28
+  },
+  {
+   "text": "and",
+   "start": 55.36,
+   "end": 55.44
+  },
+  {
+   "text": "await",
+   "start": 55.52,
+   "end": 55.84
+  },
+  {
+   "text": "orders.",
+   "start": 55.92,
+   "end": 56.4
+  },
+  {
+   "text": "That",
+   "start": 56.96,
+   "end": 57.2
+  },
+  {
+   "text": "decision",
+   "start": 57.44,
+   "end": 57.68
+  },
+  {
+   "text": "is",
+   "start": 57.76,
+   "end": 57.92
+  },
+  {
+   "text": "credited",
+   "start": 58.16,
+   "end": 58.4
+  },
+  {
+   "text": "with",
+   "start": 58.48,
+   "end": 58.56
+  },
+  {
+   "text": "preventing",
+   "start": 58.64,
+   "end": 59.12
+  },
+  {
+   "text": "nuclear",
+   "start": 59.2,
+   "end": 59.52
+  },
+  {
+   "text": "escalation.",
+   "start": 59.6,
+   "end": 60.64
+  },
+  {
+   "text": "The",
+   "start": 60.96,
+   "end": 61.12
+  },
+  {
+   "text": "day",
+   "start": 61.24,
+   "end": 61.36
+  },
+  {
+   "text": "that",
+   "start": 61.44,
+   "end": 61.52
+  },
+  {
+   "text": "could",
+   "start": 61.6,
+   "end": 61.76
+  },
+  {
+   "text": "have",
+   "start": 61.84,
+   "end": 61.92
+  },
+  {
+   "text": "changed",
+   "start": 62.12,
+   "end": 62.32
+  },
+  {
+   "text": "history",
+   "start": 62.56,
+   "end": 62.8
+  },
+  {
+   "text": "ends",
+   "start": 63.12,
+   "end": 63.52
+  },
+  {
+   "text": "with",
+   "start": 63.56,
+   "end": 63.6
+  },
+  {
+   "text": "a",
+   "start": 63.68,
+   "end": 63.76
+  },
+  {
+   "text": "submarine",
+   "start": 63.84,
+   "end": 64.32
+  },
+  {
+   "text": "rising,",
+   "start": 64.4,
+   "end": 65.2
+  },
+  {
+   "text": "and",
+   "start": 65.28,
+   "end": 65.36
+  },
+  {
+   "text": "one",
+   "start": 65.44,
+   "end": 65.6
+  },
+  {
+   "text": "man",
+   "start": 65.68,
+   "end": 65.92
+  },
+  {
+   "text": "who",
+   "start": 66,
+   "end": 66.16
+  },
+  {
+   "text": "refused",
+   "start": 66.28,
+   "end": 66.64
+  },
+  {
+   "text": "to",
+   "start": 66.72,
+   "end": 66.8
+  },
+  {
+   "text": "sign.",
+   "start": 66.88,
+   "end": 67.52
+  }
+ ],
+ "characters": 899
+}
