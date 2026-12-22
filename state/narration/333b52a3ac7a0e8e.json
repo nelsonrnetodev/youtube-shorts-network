@@ -1,0 +1,653 @@
+{
+ "model": "elevenlabs/eleven-v4",
+ "voice": "eric",
+ "timing_source": "speech",
+ "words": [
+  {
+   "text": "In",
+   "start": 0,
+   "end": 0.16
+  },
+  {
+   "text": "this",
+   "start": 0.28,
+   "end": 0.4
+  },
+  {
+   "text": "corner",
+   "start": 0.52,
+   "end": 0.64
+  },
+  {
+   "text": "of",
+   "start": 0.68,
+   "end": 0.72
+  },
+  {
+   "text": "Minnesota,",
+   "start": 0.8,
+   "end": 1.6
+  },
+  {
+   "text": "you",
+   "start": 1.68,
+   "end": 1.76
+  },
+  {
+   "text": "can't",
+   "start": 1.84,
+   "end": 2
+  },
+  {
+   "text": "drive",
+   "start": 2.08,
+   "end": 2.32
+  },
+  {
+   "text": "home",
+   "start": 2.4,
+   "end": 2.64
+  },
+  {
+   "text": "without",
+   "start": 2.8,
+   "end": 2.96
+  },
+  {
+   "text": "leaving",
+   "start": 3,
+   "end": 3.2
+  },
+  {
+   "text": "the",
+   "start": 3.28,
+   "end": 3.36
+  },
+  {
+   "text": "country.",
+   "start": 3.44,
+   "end": 4.4
+  },
+  {
+   "text": "It",
+   "start": 4.48,
+   "end": 4.56
+  },
+  {
+   "text": "started",
+   "start": 4.64,
+   "end": 4.96
+  },
+  {
+   "text": "in",
+   "start": 5.04,
+   "end": 5.2
+  },
+  {
+   "text": "1783.",
+   "start": 5.28,
+   "end": 6.96
+  },
+  {
+   "text": "The",
+   "start": 7.04,
+   "end": 7.12
+  },
+  {
+   "text": "Treaty",
+   "start": 7.16,
+   "end": 7.4
+  },
+  {
+   "text": "of",
+   "start": 7.44,
+   "end": 7.52
+  },
+  {
+   "text": "Paris",
+   "start": 7.6,
+   "end": 8
+  },
+  {
+   "text": "said",
+   "start": 8.08,
+   "end": 8.16
+  },
+  {
+   "text": "the",
+   "start": 8.24,
+   "end": 8.32
+  },
+  {
+   "text": "boundary",
+   "start": 8.52,
+   "end": 8.72
+  },
+  {
+   "text": "would",
+   "start": 8.84,
+   "end": 8.96
+  },
+  {
+   "text": "run",
+   "start": 9.08,
+   "end": 9.2
+  },
+  {
+   "text": "through",
+   "start": 9.28,
+   "end": 9.44
+  },
+  {
+   "text": "the",
+   "start": 9.52,
+   "end": 9.6
+  },
+  {
+   "text": "Lake",
+   "start": 9.68,
+   "end": 9.76
+  },
+  {
+   "text": "of",
+   "start": 9.84,
+   "end": 9.88
+  },
+  {
+   "text": "the",
+   "start": 9.92,
+   "end": 10
+  },
+  {
+   "text": "Woods,",
+   "start": 10.08,
+   "end": 10.64
+  },
+  {
+   "text": "then",
+   "start": 10.8,
+   "end": 10.96
+  },
+  {
+   "text": "due",
+   "start": 11.04,
+   "end": 11.12
+  },
+  {
+   "text": "west",
+   "start": 11.2,
+   "end": 11.52
+  },
+  {
+   "text": "to",
+   "start": 11.56,
+   "end": 11.6
+  },
+  {
+   "text": "the",
+   "start": 11.64,
+   "end": 11.68
+  },
+  {
+   "text": "Mississippi",
+   "start": 11.76,
+   "end": 12.24
+  },
+  {
+   "text": "River.",
+   "start": 12.32,
+   "end": 13.12
+  },
+  {
+   "text": "But",
+   "start": 13.16,
+   "end": 13.2
+  },
+  {
+   "text": "the",
+   "start": 13.28,
+   "end": 13.36
+  },
+  {
+   "text": "negotiators",
+   "start": 13.44,
+   "end": 14.08
+  },
+  {
+   "text": "misunderstood",
+   "start": 14.24,
+   "end": 14.96
+  },
+  {
+   "text": "the",
+   "start": 15,
+   "end": 15.04
+  },
+  {
+   "text": "geography.",
+   "start": 15.12,
+   "end": 16.16
+  },
+  {
+   "text": "So",
+   "start": 16.36,
+   "end": 16.56
+  },
+  {
+   "text": "the",
+   "start": 16.64,
+   "end": 16.72
+  },
+  {
+   "text": "line",
+   "start": 16.84,
+   "end": 16.96
+  },
+  {
+   "text": "between",
+   "start": 17.04,
+   "end": 17.28
+  },
+  {
+   "text": "the",
+   "start": 17.32,
+   "end": 17.36
+  },
+  {
+   "text": "United",
+   "start": 17.44,
+   "end": 17.84
+  },
+  {
+   "text": "States",
+   "start": 18,
+   "end": 18.16
+  },
+  {
+   "text": "and",
+   "start": 18.24,
+   "end": 18.32
+  },
+  {
+   "text": "Canada",
+   "start": 18.56,
+   "end": 18.8
+  },
+  {
+   "text": "left",
+   "start": 18.88,
+   "end": 19.2
+  },
+  {
+   "text": "one",
+   "start": 19.28,
+   "end": 19.44
+  },
+  {
+   "text": "piece",
+   "start": 19.52,
+   "end": 19.68
+  },
+  {
+   "text": "of",
+   "start": 19.76,
+   "end": 19.84
+  },
+  {
+   "text": "Minnesota",
+   "start": 19.92,
+   "end": 20.48
+  },
+  {
+   "text": "as",
+   "start": 20.6,
+   "end": 20.72
+  },
+  {
+   "text": "the",
+   "start": 20.8,
+   "end": 20.88
+  },
+  {
+   "text": "northernmost",
+   "start": 20.96,
+   "end": 21.6
+  },
+  {
+   "text": "place",
+   "start": 21.8,
+   "end": 22
+  },
+  {
+   "text": "in",
+   "start": 22.04,
+   "end": 22.08
+  },
+  {
+   "text": "the",
+   "start": 22.12,
+   "end": 22.16
+  },
+  {
+   "text": "contiguous",
+   "start": 22.24,
+   "end": 22.8
+  },
+  {
+   "text": "United",
+   "start": 22.88,
+   "end": 23.2
+  },
+  {
+   "text": "States.",
+   "start": 23.28,
+   "end": 24.12
+  },
+  {
+   "text": "That",
+   "start": 24.16,
+   "end": 24.32
+  },
+  {
+   "text": "piece",
+   "start": 24.4,
+   "end": 24.72
+  },
+  {
+   "text": "is",
+   "start": 24.8,
+   "end": 24.96
+  },
+  {
+   "text": "the",
+   "start": 25.04,
+   "end": 25.12
+  },
+  {
+   "text": "Northwest",
+   "start": 25.28,
+   "end": 25.68
+  },
+  {
+   "text": "Angle,",
+   "start": 25.76,
+   "end": 26.36
+  },
+  {
+   "text": "the",
+   "start": 26.4,
+   "end": 26.56
+  },
+  {
+   "text": "northernmost",
+   "start": 26.64,
+   "end": 27.2
+  },
+  {
+   "text": "place",
+   "start": 27.4,
+   "end": 27.6
+  },
+  {
+   "text": "in",
+   "start": 27.64,
+   "end": 27.68
+  },
+  {
+   "text": "the",
+   "start": 27.76,
+   "end": 27.84
+  },
+  {
+   "text": "contiguous",
+   "start": 27.96,
+   "end": 28.4
+  },
+  {
+   "text": "United",
+   "start": 28.48,
+   "end": 28.88
+  },
+  {
+   "text": "States.",
+   "start": 29.36,
+   "end": 29.92
+  },
+  {
+   "text": "Cars",
+   "start": 30,
+   "end": 30.08
+  },
+  {
+   "text": "from",
+   "start": 30.16,
+   "end": 30.24
+  },
+  {
+   "text": "the",
+   "start": 30.32,
+   "end": 30.4
+  },
+  {
+   "text": "rest",
+   "start": 30.52,
+   "end": 30.64
+  },
+  {
+   "text": "of",
+   "start": 30.72,
+   "end": 30.8
+  },
+  {
+   "text": "Minnesota",
+   "start": 31.08,
+   "end": 31.36
+  },
+  {
+   "text": "can't",
+   "start": 31.44,
+   "end": 31.68
+  },
+  {
+   "text": "reach",
+   "start": 31.8,
+   "end": 31.92
+  },
+  {
+   "text": "it",
+   "start": 31.96,
+   "end": 32
+  },
+  {
+   "text": "without",
+   "start": 32.08,
+   "end": 32.32
+  },
+  {
+   "text": "crossing",
+   "start": 32.44,
+   "end": 32.72
+  },
+  {
+   "text": "the",
+   "start": 32.76,
+   "end": 32.8
+  },
+  {
+   "text": "border,",
+   "start": 33.12,
+   "end": 33.573
+  },
+  {
+   "text": "except",
+   "start": 33.707,
+   "end": 33.84
+  },
+  {
+   "text": "in",
+   "start": 33.92,
+   "end": 34
+  },
+  {
+   "text": "winter.",
+   "start": 34.36,
+   "end": 34.773
+  },
+  {
+   "text": "In",
+   "start": 34.827,
+   "end": 34.88
+  },
+  {
+   "text": "January",
+   "start": 34.96,
+   "end": 35.44
+  },
+  {
+   "text": "2021,",
+   "start": 35.6,
+   "end": 36.613
+  },
+  {
+   "text": "a",
+   "start": 36.667,
+   "end": 36.72
+  },
+  {
+   "text": "22-mile",
+   "start": 36.92,
+   "end": 37.6
+  },
+  {
+   "text": "toll",
+   "start": 37.68,
+   "end": 37.92
+  },
+  {
+   "text": "road",
+   "start": 38,
+   "end": 38.24
+  },
+  {
+   "text": "opened",
+   "start": 38.32,
+   "end": 38.48
+  },
+  {
+   "text": "across",
+   "start": 38.56,
+   "end": 38.88
+  },
+  {
+   "text": "the",
+   "start": 38.96,
+   "end": 39.04
+  },
+  {
+   "text": "ice.",
+   "start": 39.12,
+   "end": 39.8
+  },
+  {
+   "text": "Only",
+   "start": 39.84,
+   "end": 40.16
+  },
+  {
+   "text": "149",
+   "start": 40.24,
+   "end": 40.32
+  },
+  {
+   "text": "people",
+   "start": 40.4,
+   "end": 41.68
+  },
+  {
+   "text": "lived",
+   "start": 41.76,
+   "end": 41.92
+  },
+  {
+   "text": "in",
+   "start": 42,
+   "end": 42.08
+  },
+  {
+   "text": "Angle",
+   "start": 42.16,
+   "end": 42.4
+  },
+  {
+   "text": "Township",
+   "start": 42.56,
+   "end": 42.88
+  },
+  {
+   "text": "in",
+   "start": 42.96,
+   "end": 43
+  },
+  {
+   "text": "the",
+   "start": 43.04,
+   "end": 43.12
+  },
+  {
+   "text": "2020",
+   "start": 43.28,
+   "end": 43.68
+  },
+  {
+   "text": "census.",
+   "start": 43.76,
+   "end": 44.64
+  },
+  {
+   "text": "One",
+   "start": 44.72,
+   "end": 44.88
+  },
+  {
+   "text": "misunderstanding",
+   "start": 45,
+   "end": 45.84
+  },
+  {
+   "text": "made",
+   "start": 45.96,
+   "end": 46.08
+  },
+  {
+   "text": "this.",
+   "start": 46.16,
+   "end": 46.92
+  },
+  {
+   "text": "What's",
+   "start": 46.96,
+   "end": 47.12
+  },
+  {
+   "text": "your",
+   "start": 47.2,
+   "end": 47.36
+  },
+  {
+   "text": "country's",
+   "start": 47.44,
+   "end": 47.84
+  },
+  {
+   "text": "strangest",
+   "start": 47.92,
+   "end": 48.4
+  },
+  {
+   "text": "line?",
+   "start": 48.56,
+   "end": 48.96
+  }
+ ],
+ "characters": 783
+}
