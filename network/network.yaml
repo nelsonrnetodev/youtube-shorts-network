@@ -94,7 +94,7 @@ qa:
 production:
   daily_render_limit: 12           # P-38/P-39: 10 Shorts a day (1 per channel) + 2 rebuilds of earlier renders
   daily_narration_budget_usd: 0.70 # ~ $0.056 per Short (measured): 10 Shorts a day + margin
-  min_balance_usd: 0.50            # never narrate if it would take the OpenRouter balance below this
+  min_balance_usd: 0.05            # never narrate if it would take the OpenRouter balance below this (was 0.50; owner 2026-12-22: use the balance for the 7 Shorts of the day)
   schedule_horizon_days: 3         # P-40: approved Shorts get slots this many days ahead (daily and autopilot; never before the launch date)
   publish_horizon_hours: 48        # uploads go up (private + publishAt) when due within this window
   live_publish: true               # owner 2026-12-18: upload everything
