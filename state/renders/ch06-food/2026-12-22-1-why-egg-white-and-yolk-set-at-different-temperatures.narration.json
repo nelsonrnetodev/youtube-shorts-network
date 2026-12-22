@@ -1,0 +1,14 @@
+{
+ "source": "OpenRouter elevenlabs/eleven-v4, stock voice 'jessica'",
+ "provider": "openrouter",
+ "model": "elevenlabs/eleven-v4",
+ "voice": "jessica",
+ "timing_source": "speech",
+ "characters": 766,
+ "cache": "data/narration/b7af92fdfd4dae17.raw.mp3",
+ "kind": "ai_voice",
+ "script": "/home/runner/work/youtube-shorts-network/youtube-shorts-network/channels/ch06-food/scripts/auto/2026-12-22-1-why-egg-white-and-yolk-set-at-different-temperatures.md",
+ "duration_s": 52.83,
+ "engine": "OpenMotion native (HyperFrames 0.9.7 + GSAP 3.15.0)",
+ "inputs_sha": "05760d130d879d6973f0f8071d4352872212e30e3aa4fbdf4d333742f95c11e9"
+}

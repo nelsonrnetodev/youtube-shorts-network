@@ -1,0 +1,698 @@
+{
+ "model": "elevenlabs/eleven-v4",
+ "voice": "jessica",
+ "timing_source": "speech",
+ "words": [
+  {
+   "text": "An",
+   "start": 0,
+   "end": 0.16
+  },
+  {
+   "text": "egg",
+   "start": 0.24,
+   "end": 0.48
+  },
+  {
+   "text": "isn't",
+   "start": 0.56,
+   "end": 0.8
+  },
+  {
+   "text": "cooking",
+   "start": 0.88,
+   "end": 1.2
+  },
+  {
+   "text": "all",
+   "start": 1.28,
+   "end": 1.36
+  },
+  {
+   "text": "at",
+   "start": 1.44,
+   "end": 1.52
+  },
+  {
+   "text": "once.",
+   "start": 1.6,
+   "end": 2.32
+  },
+  {
+   "text": "Its",
+   "start": 2.44,
+   "end": 2.56
+  },
+  {
+   "text": "white",
+   "start": 2.64,
+   "end": 2.96
+  },
+  {
+   "text": "and",
+   "start": 3,
+   "end": 3.04
+  },
+  {
+   "text": "its",
+   "start": 3.12,
+   "end": 3.2
+  },
+  {
+   "text": "yolk",
+   "start": 3.28,
+   "end": 3.6
+  },
+  {
+   "text": "are",
+   "start": 3.68,
+   "end": 3.76
+  },
+  {
+   "text": "running",
+   "start": 3.88,
+   "end": 4
+  },
+  {
+   "text": "on",
+   "start": 4.08,
+   "end": 4.32
+  },
+  {
+   "text": "two",
+   "start": 4.4,
+   "end": 4.48
+  },
+  {
+   "text": "different",
+   "start": 4.56,
+   "end": 4.8
+  },
+  {
+   "text": "schedules.",
+   "start": 4.84,
+   "end": 5.84
+  },
+  {
+   "text": "Crack",
+   "start": 5.88,
+   "end": 6.08
+  },
+  {
+   "text": "it",
+   "start": 6.12,
+   "end": 6.16
+  },
+  {
+   "text": "open.",
+   "start": 6.24,
+   "end": 6.96
+  },
+  {
+   "text": "Cooking",
+   "start": 7.04,
+   "end": 7.36
+  },
+  {
+   "text": "makes",
+   "start": 7.48,
+   "end": 7.6
+  },
+  {
+   "text": "the",
+   "start": 7.68,
+   "end": 7.76
+  },
+  {
+   "text": "proteins",
+   "start": 7.88,
+   "end": 8.24
+  },
+  {
+   "text": "in",
+   "start": 8.28,
+   "end": 8.32
+  },
+  {
+   "text": "the",
+   "start": 8.4,
+   "end": 8.48
+  },
+  {
+   "text": "yolk",
+   "start": 8.52,
+   "end": 8.8
+  },
+  {
+   "text": "and",
+   "start": 8.84,
+   "end": 8.88
+  },
+  {
+   "text": "the",
+   "start": 8.96,
+   "end": 9.04
+  },
+  {
+   "text": "white",
+   "start": 9.12,
+   "end": 9.44
+  },
+  {
+   "text": "denature",
+   "start": 9.56,
+   "end": 10.16
+  },
+  {
+   "text": "and",
+   "start": 10.24,
+   "end": 10.32
+  },
+  {
+   "text": "solidify.",
+   "start": 10.44,
+   "end": 11.387
+  },
+  {
+   "text": "But",
+   "start": 11.493,
+   "end": 11.6
+  },
+  {
+   "text": "not",
+   "start": 11.72,
+   "end": 11.84
+  },
+  {
+   "text": "at",
+   "start": 11.88,
+   "end": 11.92
+  },
+  {
+   "text": "the",
+   "start": 12,
+   "end": 12.08
+  },
+  {
+   "text": "same",
+   "start": 12.16,
+   "end": 12.4
+  },
+  {
+   "text": "moment.",
+   "start": 12.84,
+   "end": 13.333
+  },
+  {
+   "text": "The",
+   "start": 13.387,
+   "end": 13.44
+  },
+  {
+   "text": "white",
+   "start": 13.56,
+   "end": 13.68
+  },
+  {
+   "text": "begins",
+   "start": 13.76,
+   "end": 14
+  },
+  {
+   "text": "coagulating",
+   "start": 14.08,
+   "end": 14.72
+  },
+  {
+   "text": "at",
+   "start": 14.8,
+   "end": 14.96
+  },
+  {
+   "text": "55",
+   "start": 15.04,
+   "end": 15.6
+  },
+  {
+   "text": "to",
+   "start": 15.68,
+   "end": 15.84
+  },
+  {
+   "text": "60",
+   "start": 15.96,
+   "end": 16.16
+  },
+  {
+   "text": "degrees",
+   "start": 16.24,
+   "end": 16.56
+  },
+  {
+   "text": "Celsius.",
+   "start": 16.6,
+   "end": 17.573
+  },
+  {
+   "text": "The",
+   "start": 17.627,
+   "end": 17.68
+  },
+  {
+   "text": "yolk",
+   "start": 17.72,
+   "end": 18
+  },
+  {
+   "text": "thickens",
+   "start": 18.04,
+   "end": 18.4
+  },
+  {
+   "text": "at",
+   "start": 18.48,
+   "end": 18.64
+  },
+  {
+   "text": "65,",
+   "start": 18.76,
+   "end": 19.56
+  },
+  {
+   "text": "then",
+   "start": 19.6,
+   "end": 19.76
+  },
+  {
+   "text": "solidifies",
+   "start": 19.84,
+   "end": 20.4
+  },
+  {
+   "text": "at",
+   "start": 20.48,
+   "end": 20.56
+  },
+  {
+   "text": "70.",
+   "start": 20.64,
+   "end": 21.48
+  },
+  {
+   "text": "The",
+   "start": 21.52,
+   "end": 21.6
+  },
+  {
+   "text": "white",
+   "start": 21.72,
+   "end": 21.84
+  },
+  {
+   "text": "starts",
+   "start": 21.92,
+   "end": 22.24
+  },
+  {
+   "text": "earlier,",
+   "start": 22.32,
+   "end": 22.84
+  },
+  {
+   "text": "but",
+   "start": 22.88,
+   "end": 23.12
+  },
+  {
+   "text": "it",
+   "start": 23.2,
+   "end": 23.28
+  },
+  {
+   "text": "also",
+   "start": 23.36,
+   "end": 23.76
+  },
+  {
+   "text": "stops",
+   "start": 23.84,
+   "end": 24.16
+  },
+  {
+   "text": "later.",
+   "start": 24.24,
+   "end": 24.92
+  },
+  {
+   "text": "At",
+   "start": 24.96,
+   "end": 25.12
+  },
+  {
+   "text": "85",
+   "start": 25.2,
+   "end": 25.52
+  },
+  {
+   "text": "degrees,",
+   "start": 25.6,
+   "end": 26.16
+  },
+  {
+   "text": "it",
+   "start": 26.2,
+   "end": 26.24
+  },
+  {
+   "text": "takes",
+   "start": 26.32,
+   "end": 26.48
+  },
+  {
+   "text": "on",
+   "start": 26.56,
+   "end": 26.64
+  },
+  {
+   "text": "a",
+   "start": 26.72,
+   "end": 26.8
+  },
+  {
+   "text": "tender",
+   "start": 26.88,
+   "end": 27.36
+  },
+  {
+   "text": "but",
+   "start": 27.48,
+   "end": 27.6
+  },
+  {
+   "text": "solid",
+   "start": 27.68,
+   "end": 28.08
+  },
+  {
+   "text": "texture.",
+   "start": 28.52,
+   "end": 29
+  },
+  {
+   "text": "Here's",
+   "start": 29.04,
+   "end": 29.28
+  },
+  {
+   "text": "the",
+   "start": 29.32,
+   "end": 29.36
+  },
+  {
+   "text": "catch.",
+   "start": 29.44,
+   "end": 30.133
+  },
+  {
+   "text": "It's",
+   "start": 30.187,
+   "end": 30.32
+  },
+  {
+   "text": "difficult",
+   "start": 30.4,
+   "end": 30.8
+  },
+  {
+   "text": "to",
+   "start": 30.84,
+   "end": 30.88
+  },
+  {
+   "text": "produce",
+   "start": 30.96,
+   "end": 31.28
+  },
+  {
+   "text": "an",
+   "start": 31.36,
+   "end": 31.44
+  },
+  {
+   "text": "egg",
+   "start": 31.52,
+   "end": 31.68
+  },
+  {
+   "text": "with",
+   "start": 31.8,
+   "end": 31.92
+  },
+  {
+   "text": "both",
+   "start": 32.04,
+   "end": 32.16
+  },
+  {
+   "text": "a",
+   "start": 32.24,
+   "end": 32.4
+  },
+  {
+   "text": "solid",
+   "start": 32.6,
+   "end": 32.8
+  },
+  {
+   "text": "white",
+   "start": 33,
+   "end": 33.2
+  },
+  {
+   "text": "and",
+   "start": 33.28,
+   "end": 33.52
+  },
+  {
+   "text": "a",
+   "start": 33.6,
+   "end": 33.68
+  },
+  {
+   "text": "thickened",
+   "start": 33.76,
+   "end": 34.16
+  },
+  {
+   "text": "but",
+   "start": 34.28,
+   "end": 34.4
+  },
+  {
+   "text": "non-solid",
+   "start": 34.48,
+   "end": 35.12
+  },
+  {
+   "text": "yolk.",
+   "start": 35.2,
+   "end": 35.88
+  },
+  {
+   "text": "Japan's",
+   "start": 35.92,
+   "end": 36.4
+  },
+  {
+   "text": "hot",
+   "start": 36.52,
+   "end": 36.64
+  },
+  {
+   "text": "spring",
+   "start": 36.72,
+   "end": 36.96
+  },
+  {
+   "text": "egg,",
+   "start": 37.04,
+   "end": 37.48
+  },
+  {
+   "text": "onsen",
+   "start": 37.52,
+   "end": 37.92
+  },
+  {
+   "text": "tamago,",
+   "start": 38,
+   "end": 38.667
+  },
+  {
+   "text": "cooks",
+   "start": 38.693,
+   "end": 38.88
+  },
+  {
+   "text": "at",
+   "start": 38.96,
+   "end": 39.08
+  },
+  {
+   "text": "a",
+   "start": 39.2,
+   "end": 39.413
+  },
+  {
+   "text": "constant",
+   "start": 39.627,
+   "end": 39.84
+  },
+  {
+   "text": "70",
+   "start": 39.92,
+   "end": 40.2
+  },
+  {
+   "text": "degrees.",
+   "start": 40.24,
+   "end": 41.147
+  },
+  {
+   "text": "The",
+   "start": 41.173,
+   "end": 41.2
+  },
+  {
+   "text": "result",
+   "start": 41.44,
+   "end": 41.68
+  },
+  {
+   "text": "is",
+   "start": 41.76,
+   "end": 41.84
+  },
+  {
+   "text": "a",
+   "start": 42,
+   "end": 42.133
+  },
+  {
+   "text": "solid",
+   "start": 42.267,
+   "end": 42.4
+  },
+  {
+   "text": "yolk",
+   "start": 42.48,
+   "end": 42.8
+  },
+  {
+   "text": "and",
+   "start": 42.84,
+   "end": 42.88
+  },
+  {
+   "text": "a",
+   "start": 42.96,
+   "end": 43.12
+  },
+  {
+   "text": "sol-like",
+   "start": 43.2,
+   "end": 43.76
+  },
+  {
+   "text": "white.",
+   "start": 44.08,
+   "end": 44.44
+  },
+  {
+   "text": "The",
+   "start": 44.48,
+   "end": 44.56
+  },
+  {
+   "text": "white",
+   "start": 44.68,
+   "end": 44.8
+  },
+  {
+   "text": "starts",
+   "start": 44.96,
+   "end": 45.12
+  },
+  {
+   "text": "first,",
+   "start": 45.2,
+   "end": 45.787
+  },
+  {
+   "text": "the",
+   "start": 45.813,
+   "end": 45.84
+  },
+  {
+   "text": "yolk",
+   "start": 45.92,
+   "end": 46.16
+  },
+  {
+   "text": "follows,",
+   "start": 46.44,
+   "end": 46.88
+  },
+  {
+   "text": "and",
+   "start": 46.96,
+   "end": 47.04
+  },
+  {
+   "text": "heat",
+   "start": 47.12,
+   "end": 47.28
+  },
+  {
+   "text": "decides",
+   "start": 47.36,
+   "end": 47.84
+  },
+  {
+   "text": "who",
+   "start": 47.92,
+   "end": 48.08
+  },
+  {
+   "text": "finishes",
+   "start": 48.16,
+   "end": 48.56
+  },
+  {
+   "text": "where.",
+   "start": 48.88,
+   "end": 49.28
+  },
+  {
+   "text": "One",
+   "start": 49.36,
+   "end": 49.52
+  },
+  {
+   "text": "egg,",
+   "start": 49.6,
+   "end": 50.16
+  },
+  {
+   "text": "two",
+   "start": 50.28,
+   "end": 50.4
+  },
+  {
+   "text": "schedules.",
+   "start": 50.44,
+   "end": 51.44
+  }
+ ],
+ "characters": 766
+}
