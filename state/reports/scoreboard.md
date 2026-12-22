@@ -6,13 +6,13 @@ Real YouTube Analytics rows only (Shorts filter). Score = mean percentile of eng
 |---|---|--:|--:|--:|--:|--:|--:|--:|--:|--:|---|
 | 1 | Astroruler | 7 | — | — | — | — | — | — | — | — | too early |
 | 2 | Three Layer View | 7 | — | — | — | — | — | — | — | — | too early |
-| 3 | Fork Ledger | 4 | — | — | — | — | — | — | — | — | too early |
-| 4 | Readiness Meter | 6 | — | — | — | — | — | — | — | — | too early |
-| 5 | Pivotal Minute | 5 | — | — | — | — | — | — | — | — | too early |
-| 6 | Flavor Molecule | 4 | — | — | — | — | — | — | — | — | too early |
-| 7 | Pin & Reveal | 5 | — | — | — | — | — | — | — | — | too early |
-| 8 | Word Wayfarer | 5 | — | — | — | — | — | — | — | — | too early |
+| 3 | Fork Ledger | 5 | — | — | — | — | — | — | — | — | too early |
+| 4 | Readiness Meter | 7 | — | — | — | — | — | — | — | — | too early |
+| 5 | Pivotal Minute | 6 | — | — | — | — | — | — | — | — | too early |
+| 6 | Flavor Molecule | 5 | — | — | — | — | — | — | — | — | too early |
+| 7 | Pin & Reveal | 6 | — | — | — | — | — | — | — | — | too early |
+| 8 | Word Wayfarer | 6 | — | — | — | — | — | — | — | — | too early |
 | 9 | After Three Twelve | 5 | — | — | — | — | — | — | — | — | too early |
-| 10 | Buggy Brain Lab | 4 | — | — | — | — | — | — | — | — | too early |
+| 10 | Buggy Brain Lab | 5 | — | — | — | — | — | — | — | — | too early |
 
 No Analytics rows yet: the daily workflow runs `python -m core.cli metrics` after the uploads.
