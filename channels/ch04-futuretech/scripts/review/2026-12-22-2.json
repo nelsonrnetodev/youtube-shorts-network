@@ -1,0 +1,108 @@
+{
+ "channel": "ch04-futuretech",
+ "date": "2026-12-22",
+ "topic": {
+  "working_title": "Autonomous Drone Swarms: Coordinated Flight Without Central Control",
+  "pillar": "Robots & Autonomy",
+  "format": "F3",
+  "hook": "H4",
+  "angle": "Like a flock of birds, drone swarms use local rules to fly as one.",
+  "why_it_works": "Using an analogy of flocking birds makes the complex decentralized algorithms in drone coordination understandable, revealing limits in communication and collision avoidance.",
+  "props": [
+   {
+    "id": "drone",
+    "new": true,
+    "what": "small quadcopter drone silhouette",
+    "look": "compact quadcopter with four rotors and streamlined body",
+    "moves": "multiple drones move fluidly in formation, adjusting spacing dynamically"
+   },
+   {
+    "id": "sphere",
+    "new": false,
+    "what": "visual representation of communication range",
+    "look": "semi-transparent spheres around drones",
+    "moves": "spheres pulse indicating signal exchange between drones"
+   }
+  ],
+  "facts": [
+   {
+    "id": "f1",
+    "claim": "Drone swarms operate without centralized control using local interactions among drones.",
+    "source_url": "https://en.wikipedia.org/wiki/Drone_swarm",
+    "quote": "Swarm robotics is the study of how to design independent systems of robots without centralized control. The emerging swarming behavior of robotic swarms is created through the interactions between individual robots and the environment."
+   },
+   {
+    "id": "f2",
+    "claim": "Drone swarms rely on simple local rules to produce complex swarm behaviors.",
+    "source_url": "https://en.wikipedia.org/wiki/Drone_swarm",
+    "quote": "Relatively simple individual rules can produce a large set of complex swarm behaviors."
+   },
+   {
+    "id": "f3",
+    "claim": "Communication between drones in a swarm is local, such as wireless transmission by radio frequency or infrared.",
+    "source_url": "https://en.wikipedia.org/wiki/Drone_swarm",
+    "quote": "Robots possess local perceiving and communicating capabilities, such as Wireless transmission systems, like radio frequency or infrared."
+   },
+   {
+    "id": "f4",
+    "claim": "Drone swarms can adopt different flight formations to reduce overall energy consumption.",
+    "source_url": "https://en.wikipedia.org/wiki/Drone_swarm",
+    "quote": "A drone swarm may undertake different flight formations to reduce overall energy consumption due to drag forces."
+   }
+  ]
+ },
+ "draft": {
+  "title": "How Drone Swarms Fly Like Flocks Without a Boss",
+  "format": "F3",
+  "hook": "H4",
+  "pillar": "Robots & Autonomy",
+  "unique_insight": "Drone swarms coordinate flight using local rules and signals like birds do.",
+  "description": "Drone swarms use simple local rules and nearby signals to fly in complex formations without central control. This decentralization shapes their coordination limits and energy use.",
+  "tags": [
+   "drone swarms",
+   "autonomy",
+   "robotics",
+   "decentralized control",
+   "swarm behavior"
+  ],
+  "fact_ids": [
+   "f1",
+   "f2",
+   "f3",
+   "f4"
+  ],
+  "scenes": [
+   {
+    "direction": "[device: drone | swarm formation ; obj=drone]",
+    "narration": "A normal flock of birds coordinate their flight without a leader. Drone swarms do the same."
+   },
+   {
+    "direction": "[device: drone | flying locally ; obj=drone]",
+    "narration": "Each drone follows simple local rules based on neighbors' positions and movements."
+   },
+   {
+    "direction": "[device: sphere | communication radius ; obj=sphere]",
+    "narration": "Drones communicate nearby using wireless signals like radio frequency or infrared."
+   },
+   {
+    "direction": "[device: drone | adjusting spacing ; obj=drone]",
+    "narration": "Despite no central control, drone swarms move fluidly as a group by reacting locally."
+   },
+   {
+    "direction": "[device: drone | energy efficient formation ; obj=drone]",
+    "narration": "They can even adopt formations that reduce drag and save energy during flight."
+   },
+   {
+    "direction": "[meter: Pilot ; stages=Idea,Lab,Pilot,Scale,Everyday]",
+    "narration": "Public evidence shows local rules power drone swarm flight, but complex gaps remain. Our Readiness Meter rates prototype stage."
+   }
+  ]
+ },
+ "review": {},
+ "revisions": 0,
+ "agents": {
+  "researcher": "openai gpt-4.1-mini",
+  "writer": "openai gpt-4.1-mini",
+  "reviewer": "claude-code (opus)"
+ }
+}

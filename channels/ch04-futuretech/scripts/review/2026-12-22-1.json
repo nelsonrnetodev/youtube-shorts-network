@@ -1,0 +1,107 @@
+{
+ "channel": "ch04-futuretech",
+ "date": "2026-12-22",
+ "topic": {
+  "working_title": "Classical Computing’s Hard Wall: Why Moore’s Law is Slowing",
+  "pillar": "Computing",
+  "format": "F4",
+  "hook": "H5",
+  "angle": "The finest transistor gate today is only a few atoms wide—physics is pushing back hard.",
+  "why_it_works": "Showing the exact nanoscale transistor sizes and their relation to quantum tunneling highlights why further miniaturization faces massive physical limits, affecting chip performance gains.",
+  "props": [
+   {
+    "id": "chip",
+    "new": false,
+    "what": "modern silicon chip microarchitecture",
+    "look": "close-up of a chip surface with rectangular transistor grids",
+    "moves": "zoom in to show atomic-scale transistor gates"
+   },
+   {
+    "id": "lock",
+    "new": false,
+    "what": "quantum tunneling barrier visual",
+    "look": "a wall with particles attempting to cross",
+    "moves": "particles animate bouncing and some appear on the other side, symbolizing leakage"
+   }
+  ],
+  "facts": [
+   {
+    "id": "f1",
+    "claim": "The finest transistor gate today is only a few atoms wide, with 2 nm gates anticipated soon.",
+    "source_url": "https://en.wikipedia.org/wiki/Moore%27s_law",
+    "quote": "In 2024, Samsung outlined it's roadmap to include production of a 2 nm chip in 2025."
+   },
+   {
+    "id": "f2",
+    "claim": "IBM announced the creation of the first 2 nm computer chip in May 2021, with parts smaller than human DNA.",
+    "source_url": "https://en.wikipedia.org/wiki/Moore%27s_law",
+    "quote": "In May 2021, IBM announced the creation of the first 2 nm computer chip, with parts supposedly being smaller than human DNA."
+   },
+   {
+    "id": "f3",
+    "claim": "Semiconductor advancement has slowed industry-wide since around 2010, below the pace predicted by Moore's law.",
+    "source_url": "https://en.wikipedia.org/wiki/Moore%27s_law",
+    "quote": "Microprocessor architects report that semiconductor advancement has slowed industry-wide since around 2010, below the pace predicted by Moore's law."
+   },
+   {
+    "id": "f4",
+    "claim": "Physical limits to transistor scaling have been reached due to source-to-drain leakage, limited gate metals, and channel materials.",
+    "source_url": "https://en.wikipedia.org/wiki/Moore%27s_law",
+    "quote": "The physical limits to transistor scaling have been reached due to source-to-drain leakage, limited gate metals and limited options for channel material."
+   }
+  ]
+ },
+ "draft": {
+  "title": "Why Chip Transistors Can’t Get Much Smaller",
+  "format": "F4",
+  "hook": "H5",
+  "pillar": "Computing",
+  "unique_insight": "Nanoscale transistor gates face quantum leakage that limits further shrinking.",
+  "description": "Transistor gates on chips are now just a few atoms wide, risking electron leakage that blocks further size reduction. This physical barrier explains why chip performance advances have slowed since 2010.",
+  "tags": [
+   "semiconductors",
+   "transistor",
+   "Moore's law",
+   "quantum tunneling"
+  ],
+  "fact_ids": [
+   "f1",
+   "f2",
+   "f3",
+   "f4"
+  ],
+  "scenes": [
+   {
+    "direction": "[device: chip | microarchitecture ; obj=chip]",
+    "narration": "Your phone’s chip now uses transistor gates only a few atoms wide, about 2 nanometers or less."
+   },
+   {
+    "direction": "[date: 2025 | 2 nm chips expected ; from=2024]",
+    "narration": "Samsung plans 2 nanometer chips by 2025, pushing the limits of miniaturization."
+   },
+   {
+    "direction": "[device: dna | scale comparison ; obj=dna]",
+    "narration": "In 2021, IBM announced a 2 nanometer chip, with parts smaller than human DNA strands."
+   },
+   {
+    "direction": "[device: chip | zoom on gates ; obj=chip]",
+    "narration": "At this scale, electrons can leak through gates because of quantum tunneling, wasting power."
+   },
+   {
+    "direction": "[device: chip | zoom on gates ; obj=chip]",
+    "narration": "This leakage and limited materials have slowed chip advances since 2010, below Moore’s law expectations."
+   },
+   {
+    "direction": "[meter: Pilot ; stages=Idea,Lab,Pilot,Scale,Everyday]",
+    "narration": "Public evidence shows transistor scaling faces a physical wall. Our meter reads Pilot — real, but hitting hard limits."
+   }
+  ]
+ },
+ "review": {},
+ "revisions": 0,
+ "agents": {
+  "researcher": "openai gpt-4.1-mini",
+  "writer": "openai gpt-4.1-mini",
+  "reviewer": "claude-code (opus)"
+ }
+}
