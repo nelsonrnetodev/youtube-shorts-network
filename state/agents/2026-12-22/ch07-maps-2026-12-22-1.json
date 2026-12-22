@@ -54,7 +54,7 @@
   "hook": "H1",
   "pillar": "Weird Borders",
   "unique_insight": "A treaty written by negotiators who misunderstood the geography left a piece of Minnesota that cars reach by crossing the border.",
-  "description": "How a 1783 treaty, written by negotiators who misunderstood the geography, left the Northwest Angle of Minnesota north of the 49th parallel. One strange line, one daily-life consequence. Source: Wikipedia (Northwest Angle).",
+  "description": "How a 1783 treaty, written by negotiators who misunderstood the geography, left the Northwest Angle of Minnesota as the northernmost place in the contiguous United States. One strange line, one daily-life consequence. Source: Wikipedia (Northwest Angle).",
   "tags": [
    "maps",
    "geography",
@@ -82,8 +82,8 @@
     "narration": "It started in 1783. The Treaty of Paris said the boundary would run through the Lake of the Woods, then due west to the Mississippi River."
    },
    {
-    "direction": "[highlight: Misunderstood | North of the 49th ; focus=United States of America,Canada]",
-    "narration": "But the negotiators misunderstood the geography. So the line between the United States and Canada left one piece of Minnesota north of the 49th parallel."
+    "direction": "[highlight: Misunderstood | Northernmost ; focus=United States of America,Canada]",
+    "narration": "But the negotiators misunderstood the geography. So the line between the United States and Canada left one piece of Minnesota as the northernmost place in the contiguous United States."
    },
    {
     "direction": "[border: Northwest Angle ; a=United States ; b=Canada]",
@@ -140,10 +140,10 @@
  "dev": {
   "date": "2026-12-22",
   "props": [],
-  "directions": "618a6e0674759cb3",
+  "directions": "23d5a5746bd1b640",
   "ok": true,
   "problems": [],
-  "preview": "renders/previews/2026-12-22/ch07-maps-2026-12-22-9/sheet.jpg",
+  "preview": "renders/previews/2026-12-22/ch07-maps-2026-12-22-1/sheet.jpg",
   "agent": "claude-code (opus)"
  },
  "previous_draft": {
@@ -252,9 +252,7 @@
   }
  ],
  "result": {
-  "script": "",
-  "problems": [
-   "scene 3: numbers ['49'] are not in the verified facts"
-  ]
+  "script": "channels/ch07-maps/scripts/auto/2026-12-22-1-the-part-of-minnesota-you-reach-by-leaving-america.md",
+  "problems": []
  }
 }

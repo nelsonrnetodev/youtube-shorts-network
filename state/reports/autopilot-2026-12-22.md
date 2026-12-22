@@ -97,3 +97,49 @@
 - ch08-words: today 20:00: EMPTY · published 5, qa_failed 1, rejected 1, scripted 1
 - ch09-horror: today 20:00: filled · published 5, qa_failed 1, rejected 1
 - ch10-psychology: today 20:00: EMPTY · published 4, qa_failed 1, scripted 1
+
+---
+
+## Step at 12:00 UTC
+
+# Autopilot run — 2026-12-22
+
+## Intake
+
+- video 73 channels/ch07-maps/scripts/auto/2026-12-22-1-the-part-of-minnesota-you-reach-by-leaving-america.md: script QA passed
+
+## Agents
+
+- ch07-maps 2026-12-22-1.json: script channels/ch07-maps/scripts/auto/2026-12-22-1-the-part-of-minnesota-you-reach-by-leaving-america.md
+- Shorts still to write (free slots today, minus those in hand): ch01-space 0, ch02-engineering 0, ch03-business 0, ch04-futuretech 0, ch05-history 0, ch06-food 0, ch07-maps 0, ch08-words 0, ch09-horror 0, ch10-psychology 0
+
+## Produce
+
+- video 67 (ch03-business): waiting for credit — needs $0.060, balance $0.51, reserve $0.50
+- video 68 (ch04-futuretech): waiting for credit — needs $0.050, balance $0.51, reserve $0.50
+- video 69 (ch05-history): waiting for credit — needs $0.072, balance $0.51, reserve $0.50
+- video 70 (ch06-food): waiting for credit — needs $0.061, balance $0.51, reserve $0.50
+- video 71 (ch08-words): waiting for credit — needs $0.033, balance $0.51, reserve $0.50
+- video 72 (ch10-psychology): waiting for credit — needs $0.074, balance $0.51, reserve $0.50
+- video 73 (ch07-maps): waiting for credit — needs $0.063, balance $0.51, reserve $0.50
+
+## Schedule
+
+- no approved videos to schedule
+
+## Publish
+
+- nothing due in the next 48 h
+
+## Today
+
+- ch01-space: today 20:00: filled · published 7, qa_failed 3
+- ch02-engineering: today 20:00: filled · published 7
+- ch03-business: today 20:00: EMPTY · published 4, rejected 1, scripted 1
+- ch04-futuretech: today 20:00: EMPTY · published 6, scripted 1
+- ch05-history: today 20:00: EMPTY · published 5, qa_failed 1, rejected 1, scripted 1
+- ch06-food: today 20:00: EMPTY · published 4, qa_failed 1, scripted 1
+- ch07-maps: today 20:00: EMPTY · published 5, qa_failed 1, rejected 1, scripted 1
+- ch08-words: today 20:00: EMPTY · published 5, qa_failed 1, rejected 1, scripted 1
+- ch09-horror: today 20:00: filled · published 5, qa_failed 1, rejected 1
+- ch10-psychology: today 20:00: EMPTY · published 4, qa_failed 1, scripted 1
