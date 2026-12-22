@@ -1,0 +1,363 @@
+{
+ "model": "elevenlabs/eleven-v4",
+ "voice": "lily",
+ "timing_source": "speech",
+ "words": [
+  {
+   "text": "Being",
+   "start": 0,
+   "end": 0.32
+  },
+  {
+   "text": "called",
+   "start": 0.4,
+   "end": 0.64
+  },
+  {
+   "text": "nice",
+   "start": 0.8,
+   "end": 1.28
+  },
+  {
+   "text": "used",
+   "start": 1.44,
+   "end": 1.68
+  },
+  {
+   "text": "to",
+   "start": 1.72,
+   "end": 1.76
+  },
+  {
+   "text": "be",
+   "start": 1.84,
+   "end": 1.92
+  },
+  {
+   "text": "an",
+   "start": 2,
+   "end": 2.08
+  },
+  {
+   "text": "insult.",
+   "start": 2.16,
+   "end": 2.8
+  },
+  {
+   "text": "The",
+   "start": 3.2,
+   "end": 3.28
+  },
+  {
+   "text": "word",
+   "start": 3.36,
+   "end": 3.6
+  },
+  {
+   "text": "came",
+   "start": 3.68,
+   "end": 3.84
+  },
+  {
+   "text": "from",
+   "start": 3.92,
+   "end": 4
+  },
+  {
+   "text": "Latin",
+   "start": 4.16,
+   "end": 4.56
+  },
+  {
+   "text": "nescius:",
+   "start": 4.88,
+   "end": 5.92
+  },
+  {
+   "text": "ignorant.",
+   "start": 6,
+   "end": 6.84
+  },
+  {
+   "text": "In",
+   "start": 7.12,
+   "end": 7.2
+  },
+  {
+   "text": "the",
+   "start": 7.24,
+   "end": 7.28
+  },
+  {
+   "text": "12th",
+   "start": 7.36,
+   "end": 7.68
+  },
+  {
+   "text": "century,",
+   "start": 7.76,
+   "end": 8.48
+  },
+  {
+   "text": "Old",
+   "start": 8.56,
+   "end": 8.8
+  },
+  {
+   "text": "French",
+   "start": 8.88,
+   "end": 9.2
+  },
+  {
+   "text": "nice",
+   "start": 9.36,
+   "end": 9.92
+  },
+  {
+   "text": "meant",
+   "start": 9.96,
+   "end": 10.24
+  },
+  {
+   "text": "silly,",
+   "start": 10.4,
+   "end": 11.04
+  },
+  {
+   "text": "foolish.",
+   "start": 11.12,
+   "end": 11.68
+  },
+  {
+   "text": "By",
+   "start": 12.16,
+   "end": 12.24
+  },
+  {
+   "text": "the",
+   "start": 12.32,
+   "end": 12.36
+  },
+  {
+   "text": "late",
+   "start": 12.4,
+   "end": 12.64
+  },
+  {
+   "text": "14th",
+   "start": 12.72,
+   "end": 13.2
+  },
+  {
+   "text": "century,",
+   "start": 13.28,
+   "end": 14
+  },
+  {
+   "text": "nice",
+   "start": 14.08,
+   "end": 14.48
+  },
+  {
+   "text": "meant",
+   "start": 14.52,
+   "end": 14.8
+  },
+  {
+   "text": "fussy.",
+   "start": 14.96,
+   "end": 15.68
+  },
+  {
+   "text": "Around",
+   "start": 15.92,
+   "end": 16.24
+  },
+  {
+   "text": "1400,",
+   "start": 16.32,
+   "end": 17.44
+  },
+  {
+   "text": "dainty.",
+   "start": 17.48,
+   "end": 18.24
+  },
+  {
+   "text": "In",
+   "start": 18.48,
+   "end": 18.56
+  },
+  {
+   "text": "the",
+   "start": 18.64,
+   "end": 18.72
+  },
+  {
+   "text": "1500s,",
+   "start": 18.76,
+   "end": 19.92
+  },
+  {
+   "text": "precise",
+   "start": 20.08,
+   "end": 20.56
+  },
+  {
+   "text": "and",
+   "start": 20.64,
+   "end": 20.8
+  },
+  {
+   "text": "careful,",
+   "start": 20.88,
+   "end": 21.68
+  },
+  {
+   "text": "as",
+   "start": 21.76,
+   "end": 21.84
+  },
+  {
+   "text": "in",
+   "start": 21.92,
+   "end": 22.08
+  },
+  {
+   "text": "a",
+   "start": 22.32,
+   "end": 22.4
+  },
+  {
+   "text": "nice",
+   "start": 22.56,
+   "end": 22.8
+  },
+  {
+   "text": "distinction.",
+   "start": 22.88,
+   "end": 23.6
+  },
+  {
+   "text": "Then,",
+   "start": 24.08,
+   "end": 24.56
+  },
+  {
+   "text": "in",
+   "start": 24.64,
+   "end": 24.72
+  },
+  {
+   "text": "1769,",
+   "start": 24.8,
+   "end": 26.32
+  },
+  {
+   "text": "agreeable",
+   "start": 26.52,
+   "end": 27.04
+  },
+  {
+   "text": "and",
+   "start": 27.2,
+   "end": 27.28
+  },
+  {
+   "text": "delightful.",
+   "start": 27.36,
+   "end": 28.08
+  },
+  {
+   "text": "By",
+   "start": 28.56,
+   "end": 28.64
+  },
+  {
+   "text": "1830,",
+   "start": 28.72,
+   "end": 29.92
+  },
+  {
+   "text": "kind",
+   "start": 30,
+   "end": 30.48
+  },
+  {
+   "text": "and",
+   "start": 30.56,
+   "end": 30.72
+  },
+  {
+   "text": "thoughtful.",
+   "start": 30.8,
+   "end": 31.36
+  },
+  {
+   "text": "So",
+   "start": 31.92,
+   "end": 32
+  },
+  {
+   "text": "when",
+   "start": 32.08,
+   "end": 32.16
+  },
+  {
+   "text": "someone",
+   "start": 32.24,
+   "end": 32.56
+  },
+  {
+   "text": "calls",
+   "start": 32.64,
+   "end": 32.88
+  },
+  {
+   "text": "you",
+   "start": 32.96,
+   "end": 33.04
+  },
+  {
+   "text": "nice,",
+   "start": 33.12,
+   "end": 33.84
+  },
+  {
+   "text": "say",
+   "start": 33.92,
+   "end": 34.08
+  },
+  {
+   "text": "thank",
+   "start": 34.16,
+   "end": 34.4
+  },
+  {
+   "text": "you.",
+   "start": 34.48,
+   "end": 35.04
+  },
+  {
+   "text": "The",
+   "start": 35.12,
+   "end": 35.2
+  },
+  {
+   "text": "word",
+   "start": 35.28,
+   "end": 35.52
+  },
+  {
+   "text": "earned",
+   "start": 35.68,
+   "end": 35.92
+  },
+  {
+   "text": "it.",
+   "start": 36,
+   "end": 36.48
+  }
+ ],
+ "characters": 411
+}

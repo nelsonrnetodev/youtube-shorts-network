@@ -419,3 +419,49 @@
 - ch08-words: today 20:00: EMPTY · published 5, qa_failed 1, rejected 1, scripted 1
 - ch09-horror: today 20:00: filled · published 5, qa_failed 1, rejected 1
 - ch10-psychology: today 20:00: EMPTY · published 4, qa_failed 1, scripted 1
+
+---
+
+## Step at 22:12 UTC
+
+# Autopilot run — 2026-12-22
+
+## Intake
+
+- no new script files
+
+## Agents
+
+- no new drafts from the agents
+- Shorts still to write (free slots today, minus those in hand): ch01-space 0, ch02-engineering 0, ch03-business 0, ch04-futuretech 0, ch05-history 0, ch06-food 0, ch07-maps 0, ch08-words 0, ch09-horror 0, ch10-psychology 0
+
+## Produce
+
+- video 71 (ch08-words): rendered renders/ch08-words/2026-12-22-1-nice-used-to-be-an-insult.mp4 ($0.033)
+- render limit (1) reached; 2 left for tomorrow
+
+## QA
+
+- video 71: passed — waiting for your sign-off
+- video 71: approved automatically — automated (P-26): reviewer agent claude-code (opus) + QA gate
+
+## Schedule
+
+- ch08-words video 71 -> 2026-12-22T23:00:00Z 'Nice' Used to Be an Insult
+
+## Publish
+
+- OK live video 71 ch08-words 2026-12-22T23:00:00Z SbZ7s2E1cRQ
+
+## Today
+
+- ch01-space: today 20:00: filled · published 7, qa_failed 3
+- ch02-engineering: today 20:00: filled · published 7
+- ch03-business: today 20:00: filled · published 5, rejected 1
+- ch04-futuretech: today 20:00: filled · published 7
+- ch05-history: today 20:00: filled · published 6, qa_failed 1, rejected 1
+- ch06-food: today 20:00: filled · published 5, qa_failed 1
+- ch07-maps: today 20:00: EMPTY · published 5, qa_failed 1, rejected 1, scripted 1
+- ch08-words: today 20:00: filled · published 6, qa_failed 1, rejected 1
+- ch09-horror: today 20:00: filled · published 5, qa_failed 1, rejected 1
+- ch10-psychology: today 20:00: EMPTY · published 4, qa_failed 1, scripted 1
