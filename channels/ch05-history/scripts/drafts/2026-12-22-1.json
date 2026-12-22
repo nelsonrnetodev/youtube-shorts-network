@@ -1,0 +1,197 @@
+{
+ "channel": "ch05-history",
+ "date": "2026-12-22",
+ "topic": {
+  "working_title": "The Third Signature on Submarine B-59",
+  "pillar": "Close Calls",
+  "format": "F2",
+  "hook": "H1",
+  "angle": "A nuclear launch aboard a cornered Soviet submarine needed three signatures, and the third officer said no.",
+  "why_it_works": "Countdown to disaster, one decider, a tiny procedural detail (a third signature) with giant consequences.",
+  "facts": [
+   {
+    "id": "f1",
+    "claim": "On 27 October 1962 a group of 11 US Navy destroyers and the carrier USS Randolph detected the nuclear-armed submarine B-59 near Cuba.",
+    "source_url": "https://en.wikipedia.org/wiki/Vasily_Arkhipov",
+    "quote": "On 27 October 1962, during the Cuban Missile Crisis, a group of 11 United States Navy destroyers and the aircraft carrier USS Randolph (CV-15) detected the Soviet diesel-powered, nuclear-armed Foxtrot-class submarine B-59 near Cuba"
+   },
+   {
+    "id": "f2",
+    "claim": "The US Navy dropped signaling depth charges to force B-59 to surface for identification.",
+    "source_url": "https://en.wikipedia.org/wiki/Vasily_Arkhipov",
+    "quote": "the U.S. Navy dropped signaling depth charges to force B-59 to surface for identification."
+   },
+   {
+    "id": "f3",
+    "claim": "The crew could not receive radio traffic at depth and did not know whether war had begun.",
+    "source_url": "https://en.wikipedia.org/wiki/Vasily_Arkhipov",
+    "quote": "at depth they could not receive radio traffic while evading pursuit. The men did not know whether war had already begun."
+   },
+   {
+    "id": "f4",
+    "claim": "Captain Savitsky believed hostilities might have started and wanted to launch a nuclear torpedo.",
+    "source_url": "https://en.wikipedia.org/wiki/Vasily_Arkhipov",
+    "quote": "Captain Valentin Grigoryevich Savitsky believed hostilities might have started and wanted to launch a nuclear T-5 torpedo"
+   },
+   {
+    "id": "f5",
+    "claim": "On B-59 a third signature was needed, from Arkhipov, and only he opposed the launch.",
+    "source_url": "https://en.wikipedia.org/wiki/Vasily_Arkhipov",
+    "quote": "The three men were Captain Savitsky, Political Officer Ivan Maslennikov, and Executive Officer Arkhipov. An argument followed, with only Arkhipov opposing the launch."
+   },
+   {
+    "id": "f6",
+    "claim": "Arkhipov persuaded Savitsky to surface and await orders, a decision credited with preventing nuclear escalation.",
+    "source_url": "https://en.wikipedia.org/wiki/Vasily_Arkhipov",
+    "quote": "He eventually persuaded Savitsky to surface and await orders. This decision was credited with preventing nuclear escalation."
+   }
+  ]
+ },
+ "draft": {
+  "title": "The Third Signature That Stopped a Nuclear Torpedo",
+  "format": "F2",
+  "hook": "H1",
+  "pillar": "Close Calls",
+  "unique_insight": "A nuclear launch on submarine B-59 needed a third signature, and the officer holding it opposed the launch.",
+  "description": "On 27 October 1962 a cornered Soviet submarine near Cuba needed three signatures to launch a nuclear torpedo. One officer said no.",
+  "tags": [
+   "history",
+   "cuban missile crisis",
+   "cold war",
+   "close calls",
+   "submarine",
+   "1962"
+  ],
+  "fact_ids": [
+   "f1",
+   "f2",
+   "f3",
+   "f4",
+   "f5",
+   "f6"
+  ],
+  "scenes": [
+   {
+    "direction": "[stamp: 27 October 1962 | B-59 ; draw=map]",
+    "narration": "27 October 1962. Near Cuba, a Soviet submarine called B-59 is hunted by 11 US Navy destroyers and the carrier USS Randolph."
+   },
+   {
+    "direction": "[telex: Surface and identify | signaling depth charges ; draw=map ; head=US NAVY]",
+    "narration": "The US Navy drops signaling depth charges. It wants B-59 to surface and identify itself."
+   },
+   {
+    "direction": "[plate: No radio | War already begun? ; draw=document]",
+    "narration": "Deep underwater, the crew cannot receive radio traffic. The men do not know whether war has already begun."
+   },
+   {
+    "direction": "[plate: Captain Savitsky | Launch ; draw=portrait]",
+    "narration": "Captain Valentin Savitsky believes hostilities might have started. He wants to launch a nuclear torpedo."
+   },
+   {
+    "direction": "[split: Savitsky | Launch | Arkhipov | Oppose ; a=portrait ; b=portrait]",
+    "narration": "But on B-59, a launch needs a third signature. Executive Officer Arkhipov holds it. An argument follows, and only Arkhipov opposes the launch."
+   },
+   {
+    "direction": "[loupe: The third signature]",
+    "narration": "The third signature is the tiny detail. Without it, everything depends on one man's answer."
+   },
+   {
+    "direction": "[reveal: One man refused to sign ; mark=5]",
+    "narration": "In the end, Arkhipov persuades Savitsky to surface and await orders. That decision is credited with preventing nuclear escalation. The day that could have changed history ends with a submarine rising, and one man who refused to sign."
+   }
+  ]
+ },
+ "review": {
+  "verdict": "pass",
+  "scores": {
+   "accuracy": 9,
+   "originality": 8,
+   "hook": 8,
+   "clarity": 9,
+   "brand_fit": 9,
+   "policy": 9,
+   "visuals": 7
+  },
+  "issues": [
+   "the 'ship' prop is a three-masted sailing ship: it showed the 1962 submarine B-59 (scenes 1, 2) and was ringed in the reveal, contradicting the narration",
+   "scene 3 telex printed 'RADIO' twice (head and header line were the same)",
+   "reveal mark=ship is read as plate number 1, so it ringed the sailing ship instead of the refusal",
+   "no submarine prop exists in the library; a submarine drawing would make this film stronger"
+  ],
+  "edits": [
+   "scene 1: stamp draw=ship -> map (near Cuba)",
+   "scene 2: plate of a sailing ship -> telex 'US NAVY / signaling depth charges / SURFACE AND IDENTIFY'; narration 'The Americans drop' -> 'The US Navy drops' so the header is spoken",
+   "scene 3: telex -> plate 'No radio' on a document (removes the doubled RADIO and avoids two telexes in a row)",
+   "scene 7: reveal mark=5 rings the Savitsky vs Arkhipov split"
+  ]
+ },
+ "revisions": 0,
+ "agents": {
+  "researcher": "claude-code (sonnet)",
+  "writer": "claude-code (sonnet)",
+  "reviewer": "claude-code (opus)"
+ },
+ "dev": {
+  "date": "2026-12-22",
+  "props": [],
+  "directions": "6f369fd4250aa4ef",
+  "ok": true,
+  "problems": [],
+  "preview": "renders/previews/2026-12-22/ch05-history-2026-12-22-9/sheet.jpg",
+  "agent": "claude-code (opus)"
+ },
+ "previous_draft": {
+  "title": "The Third Signature That Stopped a Nuclear Torpedo",
+  "format": "F2",
+  "hook": "H1",
+  "pillar": "Close Calls",
+  "unique_insight": "A nuclear launch on submarine B-59 needed a third signature, and the officer holding it opposed the launch.",
+  "description": "On 27 October 1962 a cornered Soviet submarine near Cuba needed three signatures to launch a nuclear torpedo. One officer said no.",
+  "tags": [
+   "history",
+   "cuban missile crisis",
+   "cold war",
+   "close calls",
+   "submarine",
+   "1962"
+  ],
+  "fact_ids": [
+   "f1",
+   "f2",
+   "f3",
+   "f4",
+   "f5",
+   "f6"
+  ],
+  "scenes": [
+   {
+    "direction": "[stamp: 27 October 1962 | B-59 ; draw=ship]",
+    "narration": "27 October 1962. Near Cuba, a Soviet submarine called B-59 is hunted by 11 US Navy destroyers and the carrier USS Randolph."
+   },
+   {
+    "direction": "[plate: Depth charges | Surface ; draw=ship]",
+    "narration": "The Americans drop signaling depth charges. They want B-59 to surface and identify itself."
+   },
+   {
+    "direction": "[telex: War already begun? | RADIO ; draw=document ; head=RADIO]",
+    "narration": "Deep underwater, the crew cannot receive radio traffic. The men do not know whether war has already begun."
+   },
+   {
+    "direction": "[plate: Captain Savitsky | Launch ; draw=portrait]",
+    "narration": "Captain Valentin Savitsky believes hostilities might have started. He wants to launch a nuclear torpedo."
+   },
+   {
+    "direction": "[split: Savitsky | Launch | Arkhipov | Oppose ; a=portrait ; b=portrait]",
+    "narration": "But on B-59, a launch needs a third signature. Executive Officer Arkhipov holds it. An argument follows, and only Arkhipov opposes the launch."
+   },
+   {
+    "direction": "[loupe: The third signature]",
+    "narration": "The third signature is the tiny detail. Without it, everything depends on one man's answer."
+   },
+   {
+    "direction": "[reveal: One man refused to sign ; mark=ship]",
+    "narration": "In the end, Arkhipov persuades Savitsky to surface and await orders. That decision is credited with preventing nuclear escalation. The day that could have changed history ends with a submarine rising, and one man who refused to sign."
+   }
+  ]
+ }
+}

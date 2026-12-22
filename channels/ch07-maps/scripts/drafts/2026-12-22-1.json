@@ -1,0 +1,204 @@
+{
+ "channel": "ch07-maps",
+ "date": "2026-12-22",
+ "topic": {
+  "working_title": "The Part of America You Can't Drive To Without Leaving America",
+  "pillar": "Weird Borders",
+  "format": "F2",
+  "hook": "H1",
+  "angle": "A Minnesota township sits north of the 49th parallel because treaty negotiators trusted a map that got a lake and a river wrong.",
+  "why_it_works": "A map that looks wrong, a clear treaty mistake behind it, and a daily-life consequence: to reach the rest of your state by road you must cross an international border.",
+  "facts": [
+   {
+    "id": "f1",
+    "claim": "The Northwest Angle exists because negotiators of the border misunderstood the geography.",
+    "source_url": "https://en.wikipedia.org/wiki/Northwest_Angle",
+    "quote": "Angle Township was designated as territory of the United States because negotiators of the initial Canada–U.S. border misunderstood the geography of the area."
+   },
+   {
+    "id": "f2",
+    "claim": "The 1783 Treaty of Paris described a boundary through the Lake of the Woods to the Mississippi.",
+    "source_url": "https://en.wikipedia.org/wiki/Northwest_Angle",
+    "quote": "The 1783 Treaty of Paris thus stated that the boundary between U.S. territory and the British possessions to the north would run \"...through the Lake of the Woods to the northwesternmost point thereof, and from thence on a due west course to the river Mississippi...\""
+   },
+   {
+    "id": "f3",
+    "claim": "The Angle is the northernmost place in the contiguous United States and, barring survey errors, the only mainland U.S. place north of the 49th parallel.",
+    "source_url": "https://en.wikipedia.org/wiki/Northwest_Angle",
+    "quote": "It is the northernmost place in the contiguous United States , and, except for survey errors,"
+   },
+   {
+    "id": "f4",
+    "claim": "Vehicles cannot reach the Angle from the rest of Minnesota without crossing the border, except in winter.",
+    "source_url": "https://en.wikipedia.org/wiki/Northwest_Angle",
+    "quote": "No automobile ferries currently operate on the lake, so vehicles coming from the rest of Minnesota cannot reach the Angle without crossing the border except in winter."
+   },
+   {
+    "id": "f5",
+    "claim": "The Angle had a population of 149 in the 2020 census.",
+    "source_url": "https://en.wikipedia.org/wiki/Northwest_Angle",
+    "quote": "with a total population of 149 at the 2020 United States Census"
+   },
+   {
+    "id": "f6",
+    "claim": "In January 2021 a 22-mile toll road was opened across the ice.",
+    "source_url": "https://en.wikipedia.org/wiki/Northwest_Angle",
+    "quote": "In January 2021, local U.S. interests opened a 22-mile (35 km) toll road across the ice,"
+   }
+  ],
+  "props": []
+ },
+ "draft": {
+  "title": "The Part of Minnesota You Reach by Leaving America",
+  "format": "F2",
+  "hook": "H1",
+  "pillar": "Weird Borders",
+  "unique_insight": "A treaty written by negotiators who misunderstood the geography left a piece of Minnesota that cars reach by crossing the border.",
+  "description": "How a 1783 treaty, written by negotiators who misunderstood the geography, left the Northwest Angle of Minnesota north of the 49th parallel. One strange line, one daily-life consequence. Source: Wikipedia (Northwest Angle).",
+  "tags": [
+   "maps",
+   "geography",
+   "borders",
+   "Minnesota",
+   "Northwest Angle",
+   "weird borders",
+   "exclave"
+  ],
+  "fact_ids": [
+   "f1",
+   "f2",
+   "f3",
+   "f4",
+   "f5",
+   "f6"
+  ],
+  "scenes": [
+   {
+    "direction": "[locate: Northwest Angle | Minnesota ; lon=-95.15 ; lat=49.38 ; focus=United States of America,Canada]",
+    "narration": "In this corner of Minnesota, you can't drive home without leaving the country."
+   },
+   {
+    "direction": "[seal: 1783 | Treaty of Paris]",
+    "narration": "It started in 1783. The Treaty of Paris said the boundary would run through the Lake of the Woods, then due west to the Mississippi River."
+   },
+   {
+    "direction": "[highlight: Misunderstood | North of the 49th ; focus=United States of America,Canada]",
+    "narration": "But the negotiators misunderstood the geography. So the line between the United States and Canada left one piece of Minnesota north of the 49th parallel."
+   },
+   {
+    "direction": "[border: Northwest Angle ; a=United States ; b=Canada]",
+    "narration": "That piece is the Northwest Angle, the northernmost place in the contiguous United States. Cars from the rest of Minnesota can't reach it without crossing the border, except in winter."
+   },
+   {
+    "direction": "[route: Toll road | 22 miles ; from=-95.0,48.98 ; to=-95.08,49.32 ; b=United States of America ; focus=United States of America,Canada]",
+    "narration": "In January 2021, a 22-mile toll road opened across the ice."
+   },
+   {
+    "direction": "[locate: Angle Township | 149 people ; lon=-95.05 ; lat=49.27 ; focus=United States of America,Canada]",
+    "narration": "Only 149 people lived in Angle Township in the 2020 census."
+   },
+   {
+    "direction": "[reveal: One misunderstanding made this ; focus=United States of America,Canada ; home=United States of America]",
+    "narration": "One misunderstanding made this. What's your country's strangest line?"
+   }
+  ]
+ },
+ "review": {
+  "verdict": "pass",
+  "scores": {
+   "accuracy": 9,
+   "originality": 8,
+   "hook": 8,
+   "clarity": 8,
+   "brand_fit": 9,
+   "policy": 9,
+   "visuals": 7
+  },
+  "issues": [
+   "Focus names were 'United States', which the map kit does not match: the US was never hatched, labelled or filled (locate, highlight, route, reveal)",
+   "Route went from 49.0N to Warroad (south, away from the Angle), about 10 miles, with two overlapping 'United States' labels",
+   "Highlight on-screen words 'Misread map' / 'Stranded piece' were not spoken; 'north of the border' was loose (f3: north of the 49th parallel)",
+   "'misread map' / 'flawed map' go beyond f1 (negotiators misunderstood the geography)",
+   "Route is still small at the kit's minimum zoom: the dashed path sits mostly under the pin"
+  ],
+  "edits": [
+   "focus/home names set to 'United States of America' so the US is hatched and filled on every map",
+   "route: Toll road, from the Minnesota mainland (-95.0,48.98) north to the Angle (-95.08,49.32), about 23 miles and entirely over US land on the map (checked against the 50m data); single end label United States of America; no Canada crossing shown, because the facts do not say the ice road crosses it",
+   "highlight: 'Misunderstood | North of the 49th'; narration now names the United States and Canada (cues the hatching) and says 'north of the 49th parallel'",
+   "scene 4: 'Cars from the rest of Minnesota can't reach it...' (f4 wording)",
+   "scene 6: 'lived in Angle Township' so the on-screen label is spoken",
+   "reveal: 'One misunderstanding made this' (direction and narration); focus adds Canada",
+   "description and unique_insight reworded to f1; source named in description"
+  ]
+ },
+ "revisions": 0,
+ "agents": {
+  "researcher": "claude-code (sonnet)",
+  "writer": "claude-code (sonnet)",
+  "reviewer": "claude-code (opus)"
+ },
+ "dev": {
+  "date": "2026-12-22",
+  "props": [],
+  "directions": "618a6e0674759cb3",
+  "ok": true,
+  "problems": [],
+  "preview": "renders/previews/2026-12-22/ch07-maps-2026-12-22-9/sheet.jpg",
+  "agent": "claude-code (opus)"
+ },
+ "previous_draft": {
+  "title": "The Part of Minnesota You Reach by Leaving America",
+  "format": "F2",
+  "hook": "H1",
+  "pillar": "Weird Borders",
+  "unique_insight": "A treaty written by negotiators who misunderstood the geography left a piece of Minnesota that cars reach by crossing the border.",
+  "description": "How a 1783 treaty, written by negotiators who misunderstood the geography, left the Northwest Angle of Minnesota north of the 49th parallel. One strange line, one daily-life consequence. Source: Wikipedia (Northwest Angle).",
+  "tags": [
+   "maps",
+   "geography",
+   "borders",
+   "Minnesota",
+   "Northwest Angle",
+   "weird borders",
+   "exclave"
+  ],
+  "fact_ids": [
+   "f1",
+   "f2",
+   "f3",
+   "f4",
+   "f5",
+   "f6"
+  ],
+  "scenes": [
+   {
+    "direction": "[locate: Northwest Angle | Minnesota ; lon=-95.15 ; lat=49.38 ; focus=United States of America,Canada]",
+    "narration": "In this corner of Minnesota, you can't drive home without leaving the country."
+   },
+   {
+    "direction": "[seal: 1783 | Treaty of Paris]",
+    "narration": "It started in 1783. The Treaty of Paris said the boundary would run through the Lake of the Woods, then due west to the Mississippi River."
+   },
+   {
+    "direction": "[highlight: Misunderstood | North of the 49th ; focus=United States of America,Canada]",
+    "narration": "But the negotiators misunderstood the geography. So the line between the United States and Canada left one piece of Minnesota north of the 49th parallel."
+   },
+   {
+    "direction": "[border: Northwest Angle ; a=United States ; b=Canada]",
+    "narration": "That piece is the Northwest Angle, the northernmost place in the contiguous United States. Cars from the rest of Minnesota can't reach it without crossing the border, except in winter."
+   },
+   {
+    "direction": "[route: Toll road | 22 miles ; from=-95.0,48.98 ; to=-95.08,49.32 ; b=United States of America ; focus=United States of America,Canada]",
+    "narration": "In January 2021, a 22-mile toll road opened across the ice."
+   },
+   {
+    "direction": "[locate: Angle Township | 149 people ; lon=-95.05 ; lat=49.27 ; focus=United States of America,Canada]",
+    "narration": "Only 149 people lived in Angle Township in the 2020 census."
+   },
+   {
+    "direction": "[reveal: One misunderstanding made this ; focus=United States of America,Canada ; home=United States of America]",
+    "narration": "One misunderstanding made this. What's your country's strangest line?"
+   }
+  ]
+ }
+}

@@ -1,0 +1,185 @@
+{
+ "channel": "ch10-psychology",
+ "date": "2026-12-22",
+ "topic": {
+  "working_title": "A Spinning Wheel Changed Their Guess About Africa",
+  "pillar": "Brain Bugs",
+  "format": "F1",
+  "hook": "H5",
+  "angle": "A wheel that visibly stopped on a random number pulled people's guesses toward it, a bias called anchoring, though later work found it is weaker when the number is plainly random.",
+  "why_it_works": "Viewer becomes a participant; relatable everyday pricing bias; caveat as final twist.",
+  "facts": [
+   {
+    "id": "f1",
+    "claim": "Tversky and Kahneman described anchoring in their 1974 work.",
+    "source_url": "https://en.wikipedia.org/wiki/Anchoring_effect",
+    "quote": "In their seminal 1974 work, they described anchoring as a heuristic used to make estimates under uncertainty."
+   },
+   {
+    "id": "f2",
+    "claim": "Participants watched a roulette wheel rigged to stop on 10 or 65 before estimating the share of African countries in the United Nations.",
+    "source_url": "https://en.wikipedia.org/wiki/Anchoring_effect",
+    "quote": "Before estimating, the participants first observed a roulette wheel that was predetermined to stop on either 10 or 65."
+   },
+   {
+    "id": "f3",
+    "claim": "Average guesses were 25% after the wheel stopped on 10 and 45% after it stopped on 65.",
+    "source_url": "https://en.wikipedia.org/wiki/Anchoring_effect",
+    "quote": "Participants whose wheel stopped on 10 guessed lower values (25% on average) than participants whose wheel stopped at 65 (45% on average)."
+   },
+   {
+    "id": "f4",
+    "claim": "In an Ariely study, people with higher social security digits bid 60 to 120 percent more for items.",
+    "source_url": "https://en.wikipedia.org/wiki/Anchoring_effect",
+    "quote": "the audience members with higher two-digit numbers would submit bids that were between 60 percent and 120 percent higher than those with the lower social security numbers"
+   },
+   {
+    "id": "f5",
+    "claim": "A small number of studies using clearly random procedures failed to replicate anchoring.",
+    "source_url": "https://en.wikipedia.org/wiki/Anchoring_effect",
+    "quote": "a small number of studies used procedures that were clearly random, such as Excel random generator button [ 17 ] and die roll, [ 18 ] and failed to replicate anchoring effects"
+   }
+  ]
+ },
+ "draft": {
+  "title": "A Spinning Wheel Changed Their Guess About Africa",
+  "format": "F1",
+  "hook": "H5",
+  "pillar": "Brain Bugs",
+  "unique_insight": "A number you know is random can still pull your estimate, though clearly random numbers sometimes fail to.",
+  "description": "In 1974, Tversky and Kahneman described anchoring. In one experiment, people watched a rigged wheel before guessing. See how the first number pulled their answers, and where anchoring did not replicate.",
+  "tags": [
+   "psychology",
+   "anchoring effect",
+   "cognitive bias",
+   "Kahneman",
+   "Tversky",
+   "psychology experiment",
+   "brain bugs"
+  ],
+  "fact_ids": [
+   "f1",
+   "f2",
+   "f3",
+   "f4",
+   "f5"
+  ],
+  "scenes": [
+   {
+    "direction": "[test: Spin the wheel ; item=wheel ; timer=no]",
+    "narration": "A random number can change your guess. Scientists tested it with a spinning wheel. Ready to spin?"
+   },
+   {
+    "direction": "[date: 1974 | The wheel experiment]",
+    "narration": "In 1974, Amos Tversky and Daniel Kahneman described a mental shortcut called anchoring. In one experiment, people first watched a roulette wheel. It was rigged to stop on either 10 or 65."
+   },
+   {
+    "direction": "[test: Guess the share ; item=wheel ; timer=no]",
+    "narration": "Then they guessed what share of the United Nations is African countries. The wheel had nothing to do with the answer."
+   },
+   {
+    "direction": "[scale: 65: guess 45% | 10: guess 25% ; q=Same question]",
+    "narration": "Wheel on 10? The average guess was 25%. Wheel on 65? The average guess was 45%. Same question, but the number they saw first pulled their answers."
+   },
+   {
+    "direction": "[link: Social security number | Bid ; year=Dan Ariely ; note=illustration]",
+    "narration": "Another study, by Dan Ariely, asked people to bid on items. People with higher two-digit social security numbers bid between 60 percent and 120 percent higher."
+   },
+   {
+    "direction": "[reveal: Anchoring: not guaranteed ; line=That number you saw first might have nudged you.]",
+    "narration": "But here's the caveat. A small number of studies using clearly random numbers, like a die roll, failed to replicate anchoring. So anchoring is not guaranteed. And that number you saw first? It might have nudged you."
+   }
+  ]
+ },
+ "review": {
+  "verdict": "pass",
+  "scores": {
+   "accuracy": 9,
+   "originality": 8,
+   "hook": 8,
+   "clarity": 8,
+   "brand_fit": 9,
+   "policy": 9,
+   "visuals": 7
+  },
+  "issues": [
+   "Scale had no q=, so the film showed the default 'And the other half?', which contradicts the narration. It also tipped toward 'Wheel on 10', the lower guess",
+   "Scene 5 (Ariely, social security numbers) showed the film's one treat, a roulette wheel, which contradicts the study described (the kit draws one item per film, so item=line-cards was ignored)",
+   "'Scientists proved it' was overstated given the replication caveat (f5). f1 calls anchoring a heuristic, not a bias",
+   "Verdict 'real, not guaranteed': 'real' was neither spoken nor in the facts",
+   "The scale pills are small (40 px) on a phone"
+  ],
+  "edits": [
+   "scale: '65: guess 45% | 10: guess 25% ; q=Same question', so the 65 pan goes down and every label is spoken",
+   "scene 5: link scatter 'Social security number | Bid ; year=Dan Ariely ; note=illustration', with no wheel on screen",
+   "hook: 'Scientists tested it'. Scene 2: 'a mental shortcut called anchoring'",
+   "reveal: 'Anchoring: not guaranteed', with the narration 'So anchoring is not guaranteed.' and the line matching the spoken words",
+   "description reworded so 1974 goes with describing anchoring"
+  ]
+ },
+ "revisions": 0,
+ "agents": {
+  "researcher": "claude-code (sonnet)",
+  "writer": "claude-code (sonnet)",
+  "reviewer": "claude-code (opus)"
+ },
+ "dev": {
+  "date": "2026-12-22",
+  "props": [],
+  "directions": "5cd717a51a9818bf",
+  "ok": true,
+  "problems": [],
+  "preview": "renders/previews/2026-12-22/ch10-psychology-2026-12-22-9/sheet.jpg",
+  "agent": "claude-code (opus)"
+ },
+ "previous_draft": {
+  "title": "A Spinning Wheel Changed Their Guess About Africa",
+  "format": "F1",
+  "hook": "H5",
+  "pillar": "Brain Bugs",
+  "unique_insight": "A number you know is random can still pull your estimate, though clearly random numbers sometimes fail to.",
+  "description": "In 1974, Tversky and Kahneman described anchoring. In one experiment, people watched a rigged wheel before guessing. See how the first number pulled their answers, and where anchoring did not replicate.",
+  "tags": [
+   "psychology",
+   "anchoring effect",
+   "cognitive bias",
+   "Kahneman",
+   "Tversky",
+   "psychology experiment",
+   "brain bugs"
+  ],
+  "fact_ids": [
+   "f1",
+   "f2",
+   "f3",
+   "f4",
+   "f5"
+  ],
+  "scenes": [
+   {
+    "direction": "[test: Spin the wheel ; item=wheel ; timer=no]",
+    "narration": "A random number can change your guess. Scientists tested it with a spinning wheel. Ready to spin?"
+   },
+   {
+    "direction": "[date: 1974 | The wheel experiment]",
+    "narration": "In 1974, Amos Tversky and Daniel Kahneman described a mental shortcut called anchoring. In one experiment, people first watched a roulette wheel. It was rigged to stop on either 10 or 65."
+   },
+   {
+    "direction": "[test: Guess the share ; item=wheel ; timer=no]",
+    "narration": "Then they guessed what share of the United Nations is African countries. The wheel had nothing to do with the answer."
+   },
+   {
+    "direction": "[scale: 65: guess 45% | 10: guess 25% ; q=Same question]",
+    "narration": "Wheel on 10? The average guess was 25%. Wheel on 65? The average guess was 45%. Same question, but the number they saw first pulled their answers."
+   },
+   {
+    "direction": "[link: Social security number | Bid ; year=Dan Ariely ; note=illustration]",
+    "narration": "Another study, by Dan Ariely, asked people to bid on items. People with higher two-digit social security numbers bid between 60 percent and 120 percent higher."
+   },
+   {
+    "direction": "[reveal: Anchoring: not guaranteed ; line=That number you saw first might have nudged you.]",
+    "narration": "But here's the caveat. A small number of studies using clearly random numbers, like a die roll, failed to replicate anchoring. So anchoring is not guaranteed. And that number you saw first? It might have nudged you."
+   }
+  ]
+ }
+}

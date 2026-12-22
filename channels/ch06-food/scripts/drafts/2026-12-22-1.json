@@ -1,0 +1,192 @@
+{
+ "channel": "ch06-food",
+ "date": "2026-12-22",
+ "topic": {
+  "working_title": "Why an Egg's White and Yolk Never Set Together",
+  "pillar": "Food Physics",
+  "format": "F1",
+  "hook": "H1",
+  "angle": "Egg white and yolk set at different temperatures, so one pot can never cook both perfectly alike.",
+  "why_it_works": "A contradiction hook with a heat gauge and a cut-open reveal; the egg is the whole story.",
+  "facts": [
+   {
+    "id": "f1",
+    "claim": "The proteins in the yolk and white denature and solidify when an egg is cooked",
+    "source_url": "https://en.wikipedia.org/wiki/Boiled_egg",
+    "quote": "The process of cooking an egg causes the proteins within the yolk and albumin to denature and solidify, resulting in a solid egg white and yolk."
+   },
+   {
+    "id": "f2",
+    "claim": "White proteins begin coagulating at 55-60 C, yolk thickens at 65 C and solidifies at 70 C",
+    "source_url": "https://en.wikipedia.org/wiki/Boiled_egg",
+    "quote": "Coagulation (denaturing) of egg white proteins begins in the 55–60 °C (131–140 °F) temperature range, and egg yolks thicken at the slightly higher temperature of 65 °C (149 °F) , solidifying at 70 °C (158 °F) ."
+   },
+   {
+    "id": "f3",
+    "claim": "The white stops denaturing later, at 85 C, taking a tender but solid texture",
+    "source_url": "https://en.wikipedia.org/wiki/Boiled_egg",
+    "quote": "Although the white starts coagulating earlier, it also stops denaturing later, at 85 °C (185 °F) when it takes on a tender but solid texture."
+   },
+   {
+    "id": "f4",
+    "claim": "So a solid white with a thickened but non-solid yolk is hard to produce",
+    "source_url": "https://en.wikipedia.org/wiki/Boiled_egg",
+    "quote": "As a result, it is difficult to produce an egg with both a solid white and a thickened but non-solid yolk."
+   },
+   {
+    "id": "f5",
+    "claim": "Onsen tamago cooked at a constant 70 C gives a solid yolk and sol-like white",
+    "source_url": "https://en.wikipedia.org/wiki/Boiled_egg",
+    "quote": "which is cooked at a constant temperature of 70 °C (158 °F) as is present in hot springs of Japan, producing an egg with solid yolk and sol -like white."
+   }
+  ]
+ },
+ "draft": {
+  "title": "Why Egg White and Yolk Set at Different Temperatures",
+  "format": "F1",
+  "hook": "H1",
+  "pillar": "Food Physics",
+  "unique_insight": "A white and a yolk start and finish setting at different temperatures, so one egg cooks on two schedules.",
+  "description": "Why does one boiled egg have a white and a yolk that never seem to set at the same time? A look at the temperatures where each one changes, told with riso-printed kitchen motion graphics.",
+  "tags": [
+   "food science",
+   "egg",
+   "boiled egg",
+   "protein",
+   "food physics",
+   "kitchen chemistry",
+   "onsen tamago"
+  ],
+  "fact_ids": [
+   "f1",
+   "f2",
+   "f3",
+   "f4",
+   "f5"
+  ],
+  "scenes": [
+   {
+    "direction": "[hero: Egg | Two schedules ; food=egg]",
+    "narration": "An egg isn't cooking all at once. Its white and its yolk are running on two different schedules."
+   },
+   {
+    "direction": "[inside: Denature | Solidify ; part=protein ; food=egg]",
+    "narration": "Crack it open. Cooking makes the proteins in the yolk and the white denature and solidify. But not at the same moment."
+   },
+   {
+    "direction": "[inside: White 55 | Yolk 65 ; part=protein ; food=egg]",
+    "narration": "The white begins coagulating at 55 to 60 degrees Celsius. The yolk thickens at 65, then solidifies at 70."
+   },
+   {
+    "direction": "[gauge: 85 | white stops denaturing ; suffix= °C ; at=tender ; food=egg]",
+    "narration": "The white starts earlier, but it also stops later. At 85 degrees, it takes on a tender but solid texture."
+   },
+   {
+    "direction": "[hero: Egg | Difficult ; food=egg]",
+    "narration": "Here's the catch. It's difficult to produce an egg with both a solid white and a thickened but non-solid yolk."
+   },
+   {
+    "direction": "[inside: Onsen | 70 ; part=water ; food=egg]",
+    "narration": "Japan's hot spring egg, onsen tamago, cooks at a constant 70 degrees. The result is a solid yolk and a sol-like white."
+   },
+   {
+    "direction": "[reveal: One egg, two schedules]",
+    "narration": "The white starts first, the yolk follows, and heat decides who finishes where. One egg, two schedules."
+   }
+  ]
+ },
+ "review": {
+  "verdict": "pass",
+  "scores": {
+   "accuracy": 9,
+   "originality": 8,
+   "hook": 8,
+   "clarity": 8,
+   "brand_fit": 8,
+   "policy": 9,
+   "visuals": 7
+  },
+  "issues": [
+   "scene 3 heat shot showed steam bubbles boiling inside the egg and pressure arrows pushing on the shell (the kit's popcorn steam-pressure story), which the narration about protein coagulation temperatures never says",
+   "scenes 2 and 3 cut faces showed mint water droplets while the narration is about proteins denaturing",
+   "scene 2 sticker '55' was not spoken in that scene; scene 5 sticker 'Hard to time' was not spoken",
+   "title 'Never Set Together' overstated: the facts say they set at different temperatures, and at 85 C both are solid",
+   "kept but noted: the gauge shot turns the egg into a fried egg on 'tender' and the reveal is a bowl of fried eggs with one whole egg circled; both show cooked egg with a set white and do not contradict the narration, though the facts come from boiled eggs"
+  ],
+  "edits": [
+   "title: 'Why an Egg's White and Yolk Never Set Together' -> 'Why Egg White and Yolk Set at Different Temperatures'",
+   "scene 2 direction: value '55' -> 'Solidify' and part=water -> part=protein (protein strands on the cut face)",
+   "scene 3 direction: heat (steam + pressure arrows) -> [inside: White 55 | Yolk 65 ; part=protein ; food=egg]",
+   "scene 5 direction: label 'Hard to time' -> 'Difficult' (spoken)"
+  ]
+ },
+ "revisions": 0,
+ "agents": {
+  "researcher": "claude-code (sonnet)",
+  "writer": "claude-code (sonnet)",
+  "reviewer": "claude-code (opus)"
+ },
+ "dev": {
+  "date": "2026-12-22",
+  "props": [],
+  "directions": "783bc1b83ee2c5bd",
+  "ok": true,
+  "problems": [],
+  "preview": "renders/previews/2026-12-22/ch06-food-2026-12-22-8/sheet.jpg",
+  "agent": "claude-code (opus)"
+ },
+ "previous_draft": {
+  "title": "Why an Egg's White and Yolk Never Set Together",
+  "format": "F1",
+  "hook": "H1",
+  "pillar": "Food Physics",
+  "unique_insight": "A white and a yolk start and finish setting at different temperatures, so one egg cooks on two schedules.",
+  "description": "Why does one boiled egg have a white and a yolk that never seem to set at the same time? A look at the temperatures where each one changes, told with riso-printed kitchen motion graphics.",
+  "tags": [
+   "food science",
+   "egg",
+   "boiled egg",
+   "protein",
+   "food physics",
+   "kitchen chemistry",
+   "onsen tamago"
+  ],
+  "fact_ids": [
+   "f1",
+   "f2",
+   "f3",
+   "f4",
+   "f5"
+  ],
+  "scenes": [
+   {
+    "direction": "[hero: Egg | Two schedules ; food=egg]",
+    "narration": "An egg isn't cooking all at once. Its white and its yolk are running on two different schedules."
+   },
+   {
+    "direction": "[inside: Denature | 55 ; part=water ; food=egg]",
+    "narration": "Crack it open. Cooking makes the proteins in the yolk and the white denature and solidify. But not at the same moment."
+   },
+   {
+    "direction": "[heat: White 55 | Yolk 65 | Solid 70 ; food=egg]",
+    "narration": "The white begins coagulating at 55 to 60 degrees Celsius. The yolk thickens at 65, then solidifies at 70."
+   },
+   {
+    "direction": "[gauge: 85 | white stops denaturing ; suffix= °C ; at=tender ; food=egg]",
+    "narration": "The white starts earlier, but it also stops later. At 85 degrees, it takes on a tender but solid texture."
+   },
+   {
+    "direction": "[hero: Egg | Hard to time ; food=egg]",
+    "narration": "Here's the catch. It's difficult to produce an egg with both a solid white and a thickened but non-solid yolk."
+   },
+   {
+    "direction": "[inside: Onsen | 70 ; part=water ; food=egg]",
+    "narration": "Japan's hot spring egg, onsen tamago, cooks at a constant 70 degrees. The result is a solid yolk and a sol-like white."
+   },
+   {
+    "direction": "[reveal: One egg, two schedules]",
+    "narration": "The white starts first, the yolk follows, and heat decides who finishes where. One egg, two schedules."
+   }
+  ]
+ }
+}

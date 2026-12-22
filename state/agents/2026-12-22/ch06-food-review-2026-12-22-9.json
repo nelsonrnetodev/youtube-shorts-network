@@ -1,0 +1,146 @@
+{
+ "channel": "ch06-food",
+ "date": "2026-12-22",
+ "topic": {
+  "working_title": "Spicy Food Isn't Hot. Your Tongue Is Being Tricked",
+  "pillar": "Taste & Senses",
+  "format": "F4",
+  "hook": "H4",
+  "angle": "Chili heat is not temperature: capsaicin unlocks the same nerve receptor that detects scalding heat, so the brain is fooled.",
+  "why_it_works": "A sensory-trick contradiction with a clear mascot story: a molecule picks the lock of a heat sensor; birds are immune by design.",
+  "facts": [
+   {
+    "id": "f1",
+    "claim": "The same receptor, TRPV1, is activated by heat above 43 C (109 F) and by capsaicin, the irritating compound in hot chilis",
+    "source_url": "https://en.wikipedia.org/wiki/TRPV1",
+    "quote": "The best-known activators of TRPV1 are temperature greater than 43 °C (109 °F) , acidic conditions, capsaicin (the irritating compound in hot chilis)"
+   },
+   {
+    "id": "f2",
+    "claim": "Activating TRPV1 leads to a painful, burning sensation",
+    "source_url": "https://en.wikipedia.org/wiki/TRPV1",
+    "quote": "The activation of TRPV1 leads to a painful, burning sensation."
+   },
+   {
+    "id": "f3",
+    "claim": "In birds the TRPV1 channel does not respond to capsaicin, but mammalian TRPV1 is very sensitive to it",
+    "source_url": "https://en.wikipedia.org/wiki/Capsaicin",
+    "quote": "In birds, the TRPV1 channel does not respond to capsaicin or related chemicals, but mammalian TRPV1 is very sensitive to it."
+   },
+   {
+    "id": "f4",
+    "claim": "Chili peppers produce capsaicinoids likely as deterrents against being eaten by mammals",
+    "source_url": "https://en.wikipedia.org/wiki/Capsaicin",
+    "quote": "are produced as secondary metabolites by chili peppers, likely as deterrents against eating by mammals and against the growth of fungi"
+   },
+   {
+    "id": "f5",
+    "claim": "Capsaicin causes sweating, a signal to reduce body temperature, because TRPV1 tells the body to cool itself down",
+    "source_url": "https://en.wikipedia.org/wiki/TRPV1",
+    "quote": "this explains the propensity of capsaicin (a TRPV1 agonist) to cause sweating (i.e.: a signal to reduce body temperature)"
+   },
+   {
+    "id": "f6",
+    "claim": "A single clone encoding the TRPV1 channel was identified in 1997 by David Julius's research group",
+    "source_url": "https://en.wikipedia.org/wiki/TRPV1",
+    "quote": "a single clone encoding the TRPV1 channel was finally identified in 1997."
+   }
+  ]
+ },
+ "draft": {
+  "title": "Spicy Food Isn't Hot. Your Tongue Is Being Tricked",
+  "format": "F4",
+  "hook": "H4",
+  "pillar": "Taste & Senses",
+  "unique_insight": "Chili heat is a false alarm: capsaicin unlocks the same receptor that detects scalding temperature.",
+  "description": "Why does spicy food feel hot when nothing is actually heating up? A look at the TRPV1 sensor that capsaicin fools, told with riso-printed kitchen motion graphics.",
+  "tags": [
+   "food science",
+   "capsaicin",
+   "TRPV1",
+   "spicy food",
+   "taste and senses",
+   "chili pepper",
+   "kitchen chemistry"
+  ],
+  "fact_ids": [
+   "f1",
+   "f2",
+   "f3",
+   "f4",
+   "f5"
+  ],
+  "scenes": [
+   {
+    "direction": "[hero: Chili pepper | Spicy]",
+    "narration": "Spicy food isn't hot. Your tongue is being tricked."
+   },
+   {
+    "direction": "[inside: TRPV1 | 43 ; part=water ; food=fruit]",
+    "narration": "Inside your mouth sits a heat sensor called TRPV1. It sounds the alarm above 43 degrees Celsius, which is 109 Fahrenheit."
+   },
+   {
+    "direction": "[heat: Heat | Capsaicin | Alarm]",
+    "narration": "Heat can switch it on. So can capsaicin, the irritating compound in hot chilis. Either key fits the same lock, and the sensor sends a burning alarm."
+   },
+   {
+    "direction": "[gauge: 43 | degrees Celsius ; suffix= °C ; at=burning]",
+    "narration": "Your brain just hears one message: burning. It can't tell 43 degrees from a capsaicin knock."
+   },
+   {
+    "direction": "[hero: Chili pepper | Defense]",
+    "narration": "Why would a pepper do this? Chilis likely make capsaicin to deter mammals from eating them."
+   },
+   {
+    "direction": "[puff: Birds | Sweat ; ruler=yes]",
+    "narration": "Birds don't care. Their TRPV1 doesn't respond to capsaicin. It even makes you sweat, a signal to cool down."
+   },
+   {
+    "direction": "[reveal: Hot is a trick]",
+    "narration": "So when that curry burns, nothing is on fire. Your sensor was fooled by a molecule."
+   }
+  ]
+ },
+ "review": {
+  "verdict": "reject",
+  "scores": {
+   "accuracy": 7,
+   "originality": 8,
+   "hook": 8,
+   "clarity": 7,
+   "brand_fit": 7,
+   "policy": 9,
+   "visuals": 3
+  },
+  "issues": [
+   "the film's one ingredient is drawn as a round red fruit (the kit aliases chili -> fruit): every shot labelled 'Chili pepper' shows what reads as a tomato or apple, so the hero prop is not recognisable; it needs a chili prop drawn by the developer",
+   "scene 2 says 'inside your mouth sits a heat sensor' while the shot opens the fruit's water cells: the kit cannot show a receptor or a tongue, so the core idea is never on screen",
+   "scene 6 puff ruler=yes shows a small fruit growing into a big one under the label 'Birds', which contradicts the narration about birds and sweating",
+   "scene 3 shows the fruit cooking on a pan over flames, implying real heat, against the film's point that nothing is hot",
+   "text (for the rewrite): 'Inside your mouth' and 'heat sensor' go beyond the facts (they say a receptor activated by heat above 43 C); 'Your brain ... can't tell 43 degrees from a capsaicin knock' is an inference, safer as 'either way the message is the same: burning'; 'It even makes you sweat' has an unclear subject (reads as birds), should be 'In you, capsaicin even causes sweating, a signal to cool down'",
+   "topic fits the channel's heat/pressure/burst kit poorly; the facts are fine, the film needs a chili prop and shots that do not depend on cooking"
+  ],
+  "edits": []
+ },
+ "revisions": 0,
+ "agents": {
+  "researcher": "claude-code (sonnet)",
+  "writer": "claude-code (sonnet)",
+  "reviewer": "claude-code (opus)"
+ },
+ "dev": {
+  "date": "2026-12-22",
+  "props": [],
+  "directions": "6e80c2355623e73d",
+  "ok": true,
+  "problems": [],
+  "preview": "renders/previews/2026-12-22/ch06-food-2026-12-22-9/sheet.jpg",
+  "agent": "claude-code (opus)"
+ },
+ "result": {
+  "script": "",
+  "problems": [
+   "reviewer did not pass it: reject {'accuracy': 7, 'originality': 8, 'hook': 8, 'clarity': 7, 'brand_fit': 7, 'policy': 9, 'visuals': 3}"
+  ]
+ }
+}

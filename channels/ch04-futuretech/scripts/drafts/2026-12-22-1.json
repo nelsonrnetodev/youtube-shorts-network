@@ -56,6 +56,97 @@
   "format": "F4",
   "hook": "H5",
   "pillar": "Computing",
+  "unique_insight": "Transistor scaling has hit physical limits (source-to-drain leakage, limited gate metals and channel materials) even as 2 nm chips arrive.",
+  "description": "The finest transistor gates are now only a few atoms wide, and scaling has hit physical limits: source-to-drain leakage, limited gate metals and few options for channel materials. Semiconductor advancement has slowed industry-wide since around 2010, below the pace Moore's law predicted.",
+  "tags": [
+   "semiconductors",
+   "transistor",
+   "Moore's law",
+   "2 nm chips",
+   "chip scaling"
+  ],
+  "fact_ids": [
+   "f1",
+   "f2",
+   "f3",
+   "f4"
+  ],
+  "scenes": [
+   {
+    "direction": "[device: chip | few atoms wide ; obj=chip]",
+    "narration": "The finest transistor gates today are only a few atoms wide. Making them smaller is the hard part."
+   },
+   {
+    "direction": "[date: 2025 | 2 nm chips ; from=2024]",
+    "narration": "In 2024, Samsung outlined a roadmap to produce 2 nanometer chips in 2025."
+   },
+   {
+    "direction": "[device: dna | human DNA ; obj=dna]",
+    "narration": "IBM announced the first 2 nanometer chip in 2021, with parts it said were smaller than human DNA."
+   },
+   {
+    "direction": "[device: chip | leakage ; obj=chip]",
+    "narration": "At this scale, transistors hit physical limits: source-to-drain leakage, limited gate metals and limited channel materials."
+   },
+   {
+    "direction": "[device: chip | since 2010 ; obj=chip]",
+    "narration": "Industry-wide, semiconductor advancement has slowed since around 2010, below the pace Moore's law predicted."
+   },
+   {
+    "direction": "[meter: Pilot ; stages=Idea,Lab,Pilot,Scale,Everyday]",
+    "narration": "Public evidence shows 2 nanometer chips are real, but going much smaller hits hard limits. Our meter reads Pilot."
+   }
+  ]
+ },
+ "review": {
+  "verdict": "pass",
+  "scores": {
+   "accuracy": 9,
+   "originality": 8,
+   "hook": 7,
+   "clarity": 8,
+   "brand_fit": 8,
+   "policy": 9,
+   "visuals": 7
+  },
+  "issues": [
+   "Scene 1 claimed 'your phone's chip' uses ~2 nm gates; facts only say the finest gates are a few atoms wide with 2 nm anticipated",
+   "Scene 4 and tags/insight/description cited 'quantum tunneling' and 'wasting power', which are not in the verified facts (f4 says source-to-drain leakage, limited gate metals, limited channel materials)",
+   "Scene 5 presented leakage as the cause of the post-2010 slowdown; the facts do not link them",
+   "Scene 3 stated IBM's 'smaller than DNA' as fact; the source hedges it ('supposedly')",
+   "On-screen labels MICROARCHITECTURE, SCALE COMPARISON, ZOOM ON GATES were never spoken; the date label '2 NM CHI...' was cut off",
+   "Scenes 4 and 5 were identical shots"
+  ],
+  "edits": [
+   "Scene 1: rewrote hook to the verified 'few atoms wide' claim; label 'few atoms wide'",
+   "Scene 2: narration now follows f1 (2024 roadmap, 2 nm production in 2025); label shortened to '2 nm chips' so it fits",
+   "Scene 3: hedged 'parts it said were smaller than human DNA'; label 'human DNA'",
+   "Scene 4: replaced quantum tunneling with f4's three limits; label 'leakage'",
+   "Scene 5: removed the unsupported causal link; label 'since 2010' (differs from scene 4)",
+   "Scene 6: meter line tied to the evidence (2 nm chips are real, further shrinking hits limits)",
+   "Description, unique_insight and tags: removed quantum tunneling/leakage-causes-slowdown claims; tags now semiconductors, transistor, Moore's law, 2 nm chips, chip scaling"
+  ]
+ },
+ "revisions": 0,
+ "agents": {
+  "researcher": "openai gpt-4.1-mini",
+  "writer": "openai gpt-4.1-mini",
+  "reviewer": "claude-code (opus)"
+ },
+ "dev": {
+  "date": "2026-12-22",
+  "props": [],
+  "directions": "ead1f8b10ce19870",
+  "ok": true,
+  "problems": [],
+  "preview": "renders/previews/2026-12-22/ch04-futuretech-2026-12-22-1/sheet.jpg",
+  "agent": "claude-code (opus)"
+ },
+ "previous_draft": {
+  "title": "Why Chip Transistors Can’t Get Much Smaller",
+  "format": "F4",
+  "hook": "H5",
+  "pillar": "Computing",
   "unique_insight": "Nanoscale transistor gates face quantum leakage that limits further shrinking.",
   "description": "Transistor gates on chips are now just a few atoms wide, risking electron leakage that blocks further size reduction. This physical barrier explains why chip performance advances have slowed since 2010.",
   "tags": [
@@ -96,12 +187,5 @@
     "narration": "Public evidence shows transistor scaling faces a physical wall. Our meter reads Pilot — real, but hitting hard limits."
    }
   ]
- },
- "review": {},
- "revisions": 0,
- "agents": {
-  "researcher": "openai gpt-4.1-mini",
-  "writer": "openai gpt-4.1-mini",
-  "reviewer": "claude-code (opus)"
  }
 }

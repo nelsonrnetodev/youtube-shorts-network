@@ -1,0 +1,182 @@
+{
+ "channel": "ch08-words",
+ "date": "2026-12-22",
+ "topic": {
+  "working_title": "'Nice' Used to Be an Insult",
+  "pillar": "Everyday Words",
+  "format": "F3",
+  "hook": "H2",
+  "angle": "'Nice' began as a Latin word meaning 'not knowing' and meant 'foolish' in English before drifting to 'kind' over about 700 years.",
+  "why_it_works": "A meaning flip on a word everyone says daily, with a clean dated ladder of senses and a payoff that makes viewers hear 'nice' differently.",
+  "facts": [
+   {
+    "id": "f1",
+    "claim": "Nice originally meant foolish, ignorant, frivolous, senseless.",
+    "source_url": "https://en.wikipedia.org/wiki/Semantic_change",
+    "quote": "Nice – Originally meant \"foolish, ignorant, frivolous, senseless\"."
+   },
+   {
+    "id": "f2",
+    "claim": "It comes from Old French nice (12th century), from Latin nescius, 'ignorant or unaware'.",
+    "source_url": "https://en.wikipedia.org/wiki/Semantic_change",
+    "quote": "from Old French nice (12c.) meaning \"careless, clumsy; weak; poor, needy; simple, stupid, silly, foolish\", from Latin nescius (\"ignorant or unaware\")."
+   },
+   {
+    "id": "f3",
+    "claim": "Before 1300 it shifted toward 'timid, faint-hearted', then 'fussy, fastidious' in the late 14th century.",
+    "source_url": "https://en.wikipedia.org/wiki/Semantic_change",
+    "quote": "from \"timid, faint-hearted\" (pre-1300); to \"fussy, fastidious\" (late 14c.)"
+   },
+   {
+    "id": "f4",
+    "claim": "Around 1400 it meant dainty, delicate, then precise, careful in the 1500s, still seen in 'a nice distinction'.",
+    "source_url": "https://en.wikipedia.org/wiki/Semantic_change",
+    "quote": "to \"dainty, delicate\" (c. 1400); to \"precise, careful\" (1500s, preserved in such terms as a nice distinction and nice and early)"
+   },
+   {
+    "id": "f5",
+    "claim": "It became 'agreeable, delightful' in 1769 and 'kind, thoughtful' in 1830.",
+    "source_url": "https://en.wikipedia.org/wiki/Semantic_change",
+    "quote": "to \"agreeable, delightful\" (1769); to \"kind, thoughtful\" (1830)."
+   }
+  ],
+  "props": []
+ },
+ "draft": {
+  "title": "'Nice' Used to Be an Insult",
+  "format": "F3",
+  "hook": "H2",
+  "pillar": "Everyday Words",
+  "unique_insight": "The word nice began as an insult meaning ignorant and climbed through fussy, dainty and precise to kind.",
+  "description": "The everyday word nice began as a Latin word for ignorant and meant foolish in English. Follow its climb through fussy, dainty and precise to kind.",
+  "tags": [
+   "etymology",
+   "word origins",
+   "nice",
+   "English words",
+   "semantic change",
+   "language"
+  ],
+  "fact_ids": [
+   "f1",
+   "f2",
+   "f3",
+   "f4",
+   "f5"
+  ],
+  "scenes": [
+   {
+    "direction": "[word: nice | an old insult]",
+    "narration": "Being called nice used to be an insult."
+   },
+   {
+    "direction": "[morph: nescius | nice ; lang=Latin,Old French ; century=12th century]",
+    "narration": "The word came from Latin nescius: ignorant. In the 12th century, Old French nice meant silly, foolish."
+   },
+   {
+    "direction": "[word: nice | late 14th century ; mark=nice ; gloss=fussy]",
+    "narration": "By the late 14th century, nice meant fussy. Around 1400, dainty."
+   },
+   {
+    "direction": "[scene: a nice distinction ; draw=book]",
+    "narration": "In the 1500s, precise and careful, as in a nice distinction."
+   },
+   {
+    "direction": "[word: nice | 1769 ; mark=nice ; gloss=agreeable]",
+    "narration": "Then, in 1769, agreeable and delightful. By 1830, kind and thoughtful."
+   },
+   {
+    "direction": "[reveal: kind, thoughtful ; word=nice]",
+    "narration": "So when someone calls you nice, say thank you. The word earned it."
+   }
+  ]
+ },
+ "review": {
+  "verdict": "pass",
+  "scores": {
+   "accuracy": 9,
+   "originality": 8,
+   "hook": 9,
+   "clarity": 9,
+   "brand_fit": 9,
+   "policy": 10,
+   "visuals": 8
+  },
+  "issues": [
+   "Scenes 1 and 6 marked 'ni' (scene 1 with the gloss 'foolish'), and scene 3 marked 'ce' with the gloss 'fastidious'. That suggests those letters carry the meaning, which is a false etymology the facts do not support, and 'fastidious' was never spoken",
+   "Scene 5 morph showed 'Old French -> English' for 1769, which is wrong",
+   "Scene 2 morph had two 'nice' stops cued on the same word, and the narration named Old French before Latin"
+  ],
+  "edits": [
+   "scene 1: plain word with 'an old insult', no mark",
+   "scene 2: morph nescius (Latin) -> nice (Old French), with the narration reordered Latin then Old French",
+   "scene 3: line 'late 14th century', gloss 'fussy' (both spoken), whole word marked",
+   "scene 5: word shot with the line '1769' and the gloss 'agreeable' in place of the morph",
+   "reveal: mark removed"
+  ]
+ },
+ "revisions": 0,
+ "agents": {
+  "researcher": "claude-code (sonnet)",
+  "writer": "claude-code (sonnet)",
+  "reviewer": "claude-code (opus)"
+ },
+ "dev": {
+  "date": "2026-12-22",
+  "props": [],
+  "directions": "d714a691dbe35c33",
+  "ok": true,
+  "problems": [],
+  "preview": "renders/previews/2026-12-22/ch08-words-2026-12-22-9/sheet.jpg",
+  "agent": "claude-code (opus)"
+ },
+ "previous_draft": {
+  "title": "'Nice' Used to Be an Insult",
+  "format": "F3",
+  "hook": "H2",
+  "pillar": "Everyday Words",
+  "unique_insight": "The word nice began as an insult meaning ignorant and climbed through fussy, dainty and precise to kind.",
+  "description": "The everyday word nice began as a Latin word for ignorant and meant foolish in English. Follow its climb through fussy, dainty and precise to kind.",
+  "tags": [
+   "etymology",
+   "word origins",
+   "nice",
+   "English words",
+   "semantic change",
+   "language"
+  ],
+  "fact_ids": [
+   "f1",
+   "f2",
+   "f3",
+   "f4",
+   "f5"
+  ],
+  "scenes": [
+   {
+    "direction": "[word: nice | an old insult]",
+    "narration": "Being called nice used to be an insult."
+   },
+   {
+    "direction": "[morph: nescius | nice ; lang=Latin,Old French ; century=12th century]",
+    "narration": "The word came from Latin nescius: ignorant. In the 12th century, Old French nice meant silly, foolish."
+   },
+   {
+    "direction": "[word: nice | late 14th century ; mark=nice ; gloss=fussy]",
+    "narration": "By the late 14th century, nice meant fussy. Around 1400, dainty."
+   },
+   {
+    "direction": "[scene: a nice distinction ; draw=book]",
+    "narration": "In the 1500s, precise and careful, as in a nice distinction."
+   },
+   {
+    "direction": "[word: nice | 1769 ; mark=nice ; gloss=agreeable]",
+    "narration": "Then, in 1769, agreeable and delightful. By 1830, kind and thoughtful."
+   },
+   {
+    "direction": "[reveal: kind, thoughtful ; word=nice]",
+    "narration": "So when someone calls you nice, say thank you. The word earned it."
+   }
+  ]
+ }
+}

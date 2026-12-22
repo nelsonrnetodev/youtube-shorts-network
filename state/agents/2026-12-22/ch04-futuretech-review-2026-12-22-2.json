@@ -56,6 +56,97 @@
   "format": "F3",
   "hook": "H4",
   "pillar": "Robots & Autonomy",
+  "unique_insight": "Drone swarms coordinate with simple local rules and local signals, with no central controller.",
+  "description": "Drone swarms have no central controller: each drone follows simple local rules and talks only to nearby drones by radio frequency or infrared. Complex group behavior emerges from those local interactions, and swarms can change formation to cut the energy lost to drag.",
+  "tags": [
+   "drone swarms",
+   "autonomy",
+   "robotics",
+   "decentralized control",
+   "swarm behavior"
+  ],
+  "fact_ids": [
+   "f1",
+   "f2",
+   "f3",
+   "f4"
+  ],
+  "scenes": [
+   {
+    "direction": "[device: drone | no leader ; obj=drone]",
+    "narration": "Picture a flock turning as one, with no leader. Drone swarms pull off the same trick."
+   },
+   {
+    "direction": "[device: drone | simple rules ; obj=drone]",
+    "narration": "Each drone follows a few simple rules, and together those rules produce complex swarm behavior."
+   },
+   {
+    "direction": "[device: sphere | local signals ; obj=sphere]",
+    "narration": "Their signals are local: drones talk to nearby drones by radio frequency or infrared."
+   },
+   {
+    "direction": "[device: drone | no central control ; obj=drone]",
+    "narration": "There is no central control. The group's motion emerges from interactions between each drone and its surroundings."
+   },
+   {
+    "direction": "[device: drone | formations ; obj=drone]",
+    "narration": "Swarms can even change formations to cut the energy lost to drag."
+   },
+   {
+    "direction": "[meter: Pilot ; stages=Idea,Lab,Pilot,Scale,Everyday]",
+    "narration": "Public evidence explains how swarms coordinate, not how widely they are used. Our Readiness Meter reads Pilot: promising, not everyday."
+   }
+  ]
+ },
+ "review": {
+  "verdict": "pass",
+  "scores": {
+   "accuracy": 8,
+   "originality": 8,
+   "hook": 7,
+   "clarity": 8,
+   "brand_fit": 8,
+   "policy": 9,
+   "visuals": 7
+  },
+  "issues": [
+   "Hook stated as fact that bird flocks coordinate without a leader (not in the verified facts); reworded as an analogy image",
+   "Scene 2 claimed rules 'based on neighbors' positions and movements', not in f2",
+   "Scene 6 narration said 'prototype stage' while the meter shows Pilot (no such stage), and 'complex gaps remain' was vague and unsupported",
+   "Description claimed 'coordination limits', not in the facts",
+   "On-screen labels (swarm formation, flying locally, communication radius, adjusting spacing, energy efficient formation) were unspoken and two were cut off on screen",
+   "The drone prop shows a single quadcopter rather than a swarm; acceptable as an illustrative unit, but the visuals are repetitive (four drone shots)"
+  ],
+  "edits": [
+   "Scene 1: 'Picture a flock turning as one, with no leader. Drone swarms pull off the same trick.' label 'no leader'",
+   "Scene 2: narration follows f2 (simple rules produce complex behavior); label 'simple rules'",
+   "Scene 3: label 'local signals', narration says 'signals are local' (f3)",
+   "Scene 4: narration follows f1 (behavior emerges from interactions with each other and the environment); label 'no central control'",
+   "Scene 5: narration follows f4 (formations cut energy lost to drag); label 'formations'",
+   "Scene 6: meter line matches the Pilot stage and states what the evidence does not cover",
+   "Description and unique_insight reworded to the verified facts"
+  ]
+ },
+ "revisions": 0,
+ "agents": {
+  "researcher": "openai gpt-4.1-mini",
+  "writer": "openai gpt-4.1-mini",
+  "reviewer": "claude-code (opus)"
+ },
+ "dev": {
+  "date": "2026-12-22",
+  "props": [],
+  "directions": "ecbc5fe4b07bc38c",
+  "ok": true,
+  "problems": [],
+  "preview": "renders/previews/2026-12-22/ch04-futuretech-2026-12-22-2/sheet.jpg",
+  "agent": "claude-code (opus)"
+ },
+ "previous_draft": {
+  "title": "How Drone Swarms Fly Like Flocks Without a Boss",
+  "format": "F3",
+  "hook": "H4",
+  "pillar": "Robots & Autonomy",
   "unique_insight": "Drone swarms coordinate flight using local rules and signals like birds do.",
   "description": "Drone swarms use simple local rules and nearby signals to fly in complex formations without central control. This decentralization shapes their coordination limits and energy use.",
   "tags": [
@@ -98,11 +189,10 @@
    }
   ]
  },
- "review": {},
- "revisions": 0,
- "agents": {
-  "researcher": "openai gpt-4.1-mini",
-  "writer": "openai gpt-4.1-mini",
-  "reviewer": "claude-code (opus)"
+ "result": {
+  "script": "",
+  "problems": [
+   "spare: the channel's slots are already filled"
+  ]
  }
 }

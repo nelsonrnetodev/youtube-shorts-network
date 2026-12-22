@@ -1,0 +1,193 @@
+{
+ "channel": "ch01-space",
+ "date": "2026-12-22",
+ "topic": {
+  "working_title": "Olympus Mons Is a Mountain You Could Never See From Its Slopes",
+  "pillar": "Hostile Worlds",
+  "format": "F2",
+  "hook": "H3",
+  "angle": "Mars's giant volcano is about 2.5 times Everest's height, yet its slope is so gentle and its width so vast that a climber near the summit would not realize it is a mountain.",
+  "why_it_works": "A scale contradiction: the tallest mountain in the Solar System would feel like flat ground, with a familiar comparison to Everest and Italy.",
+  "facts": [
+   {
+    "id": "f1",
+    "claim": "Olympus Mons is 21.287 kilometres high, about 2.5 times the elevation of Mount Everest above sea level.",
+    "source_url": "https://en.wikipedia.org/wiki/Olympus_Mons",
+    "quote": "it is 21.287 kilometres (69,840 ft) [ 2 ] high, about 2.5 times the elevation of Mount Everest above sea level"
+   },
+   {
+    "id": "f2",
+    "claim": "The edifice is about 600 km wide.",
+    "source_url": "https://en.wikipedia.org/wiki/Olympus_Mons",
+    "quote": "The edifice is about 600 km (370 mi) wide."
+   },
+   {
+    "id": "f3",
+    "claim": "It covers about 300,000 km2, roughly the size of Italy or the Philippines.",
+    "source_url": "https://en.wikipedia.org/wiki/Olympus_Mons",
+    "quote": "Olympus Mons covers an area of about 300,000 km 2 (120,000 sq mi) , [ 18 ] which is approximately the size of Italy or the Philippines"
+   },
+   {
+    "id": "f4",
+    "claim": "The average slope on the volcano's flanks is only 5%.",
+    "source_url": "https://en.wikipedia.org/wiki/Olympus_Mons",
+    "quote": "The average slope on the volcano's flanks is only 5%."
+   },
+   {
+    "id": "f5",
+    "claim": "An observer near the summit would be unaware of standing on a very high mountain, as the horizon is a mere 3 kilometers away.",
+    "source_url": "https://en.wikipedia.org/wiki/Olympus_Mons",
+    "quote": "an observer near the summit would be unaware of standing on a very high mountain, as the slope of the volcano would extend far beyond the horizon, a mere 3 kilometers away."
+   }
+  ]
+ },
+ "draft": {
+  "title": "The Giant Mars Volcano That Would Feel Like Flat Ground",
+  "format": "F2",
+  "hook": "H3",
+  "pillar": "Hostile Worlds",
+  "unique_insight": "Olympus Mons is so wide and gently sloped that its height cannot be felt from the ground.",
+  "description": "Olympus Mons is about 2.5 times the height of Everest, but its slope is so gentle that you would not notice it near the summit. A scale walk through Mars's giant volcano.",
+  "tags": [
+   "Olympus Mons",
+   "Mars",
+   "space",
+   "volcano",
+   "scale",
+   "astronomy"
+  ],
+  "fact_ids": [
+   "f1",
+   "f2",
+   "f3",
+   "f4",
+   "f5"
+  ],
+  "scenes": [
+   {
+    "direction": "[body: Mars | Olympus Mons ; type=mars]",
+    "narration": "Olympus Mons is about 2.5 times the height of Mount Everest. And yet, if you stood near its summit, you would never know you were on a mountain."
+   },
+   {
+    "direction": "[readout: 2.5 | times Mount Everest's elevation ; body=mars ; suffix=×]",
+    "narration": "Start with the height. Olympus Mons rises to about 2.5 times Mount Everest's elevation above sea level."
+   },
+   {
+    "direction": "[body: Mars | 21.287 kilometres high ; type=mars]",
+    "narration": "The exact figure is 21.287 kilometres high. A single volcano, on Mars."
+   },
+   {
+    "direction": "[readout: 600 | kilometres wide ; body=mars ; suffix=km]",
+    "narration": "But that's nothing next to its width. The base stretches about 600 kilometres wide."
+   },
+   {
+    "direction": "[body: Mars | about the size of Italy ; type=mars]",
+    "narration": "It covers about 300,000 square kilometres. That is roughly the size of Italy, or the Philippines."
+   },
+   {
+    "direction": "[surface: Mars | gentle slope]",
+    "narration": "So the climb is gentle. The average slope on its flanks is only 5%. It feels like a long, easy rise."
+   },
+   {
+    "direction": "[reveal: The horizon is only 3 km away. ; body=mars]",
+    "narration": "Near the summit, the horizon is only 3 kilometres away. The slope runs on far beyond it. You would stand on a giant, and the ground would look flat."
+   }
+  ]
+ },
+ "review": {
+  "verdict": "pass",
+  "scores": {
+   "accuracy": 9,
+   "originality": 8,
+   "hook": 8,
+   "clarity": 8,
+   "brand_fit": 9,
+   "policy": 10,
+   "visuals": 8
+  },
+  "issues": [
+   "scale shot rounded 2.5 Everests to a whole number on screen (2x mid-shot, 3x at the end), contradicting the narration",
+   "fill shot poured Mars spheres into Earth while counting 300,000, implying 300,000 Mars fill Earth",
+   "scene 3 repeated the exact shot and label of scene 1",
+   "'2.5 times taller than' is ambiguous; the fact says 2.5 times the elevation",
+   "'taller than any peak on Earth' is not in the verified facts",
+   "reveal text said 'only 3 km' while narration said 'a mere'"
+  ],
+  "edits": [
+   "scene 2: scale -> readout 2.5x Mount Everest's elevation (the scale counter rounded 2.5 to a whole number)",
+   "scene 3: body label -> '21.287 kilometres high'; dropped 'taller than any peak on Earth'",
+   "scene 4: narration 'across' -> 'wide' to match the on-screen tag",
+   "scene 5: fill -> body Mars labelled 'about the size of Italy'",
+   "scenes 1 and description: '2.5 times taller than' -> '2.5 times the height of'",
+   "scene 7: 'a mere' -> 'only' to match the on-screen line"
+  ]
+ },
+ "revisions": 0,
+ "agents": {
+  "researcher": "claude-code (sonnet)",
+  "writer": "claude-code (sonnet)",
+  "reviewer": "claude-code (opus)"
+ },
+ "dev": {
+  "date": "2026-12-22",
+  "props": [],
+  "directions": "7d5d3747105338c8",
+  "ok": true,
+  "problems": [],
+  "preview": "renders/previews/2026-12-22/ch01-space-2026-12-22-9/sheet.jpg",
+  "agent": "claude-code (opus)"
+ },
+ "previous_draft": {
+  "title": "The Giant Mars Volcano That Would Feel Like Flat Ground",
+  "format": "F2",
+  "hook": "H3",
+  "pillar": "Hostile Worlds",
+  "unique_insight": "Olympus Mons is so wide and gently sloped that its height cannot be felt from the ground.",
+  "description": "Olympus Mons is about 2.5 times the height of Everest, but its slope is so gentle that you would not notice it near the summit. A scale walk through Mars's giant volcano.",
+  "tags": [
+   "Olympus Mons",
+   "Mars",
+   "space",
+   "volcano",
+   "scale",
+   "astronomy"
+  ],
+  "fact_ids": [
+   "f1",
+   "f2",
+   "f3",
+   "f4",
+   "f5"
+  ],
+  "scenes": [
+   {
+    "direction": "[body: Mars | Olympus Mons ; type=mars]",
+    "narration": "Olympus Mons is about 2.5 times the height of Mount Everest. And yet, if you stood near its summit, you would never know you were on a mountain."
+   },
+   {
+    "direction": "[lineup: Mount Everest | 1 | Olympus Mons | 2.5 ; mark=Olympus Mons]",
+    "narration": "Start with the height. Pull back from Mount Everest, and Olympus Mons rises to about 2.5 times its elevation above sea level."
+   },
+   {
+    "direction": "[readout: 21.287 | kilometres high ; body=mars ; suffix=km]",
+    "narration": "The exact figure is 21.287 kilometres high. A single volcano, on Mars."
+   },
+   {
+    "direction": "[body: Mars | 600 kilometres across ; type=mars]",
+    "narration": "But that's nothing next to its width. The base stretches about 600 kilometres across."
+   },
+   {
+    "direction": "[readout: 300,000 | square kilometres, about the size of Italy ; body=mars ; suffix=km²]",
+    "narration": "It covers about 300,000 square kilometres. That is roughly the size of Italy, or the Philippines."
+   },
+   {
+    "direction": "[surface: Mars | gentle slope]",
+    "narration": "So the climb is gentle. The average slope on its flanks is only 5%. It feels like a long, easy rise."
+   },
+   {
+    "direction": "[reveal: The horizon is only 3 km away. ; body=mars]",
+    "narration": "Near the summit, the horizon is only 3 kilometres away. The slope runs on far beyond it. You would stand on a giant, and the ground would look flat."
+   }
+  ]
+ }
+}
