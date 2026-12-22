@@ -177,5 +177,51 @@
     "narration": "One date, two numbers: $2.34 a day, then $5 a day. More than double, and the move proved extremely profitable. The lesson, in one line: sometimes the expensive option is the cheap one."
    }
   ]
+ },
+ "facts_checked": [
+  {
+   "id": "f1",
+   "claim": "Some Ford departments hired 300 men a year to fill 100 slots",
+   "source_url": "https://en.wikipedia.org/wiki/Henry_Ford",
+   "quote": "reduce the heavy turnover that had many departments hiring 300 men per year to fill 100 slots.",
+   "verified": true,
+   "why": "quote found on the page"
+  },
+  {
+   "id": "f2",
+   "claim": "On January 5, 1914 Ford raised minimum daily pay from $2.34 to $5 for qualifying male workers",
+   "source_url": "https://en.wikipedia.org/wiki/Henry_Ford",
+   "quote": "Ford announced his $5-per-day program on January 5, 1914, raising the minimum daily pay from $2.34 to $5 for qualifying male workers.",
+   "verified": true,
+   "why": "quote found on the page"
+  },
+  {
+   "id": "f3",
+   "claim": "The move proved extremely profitable as the best mechanics in Detroit flocked to Ford",
+   "source_url": "https://en.wikipedia.org/wiki/Henry_Ford",
+   "quote": "The move proved extremely profitable; instead of constant employee turnover, the best mechanics in Detroit flocked to Ford, bringing their human capital and expertise, raising productivity, and lowering training costs.",
+   "verified": true,
+   "why": "quote found on the page"
+  },
+  {
+   "id": "f4",
+   "claim": "Competitors were forced to raise wages or lose their best workers",
+   "source_url": "https://en.wikipedia.org/wiki/Henry_Ford",
+   "quote": "Detroit was already a high-wage city, but competitors were forced to raise wages or lose their best workers.",
+   "verified": true,
+   "why": "quote found on the page"
+  },
+  {
+   "id": "f5",
+   "claim": "The $5 wage more than doubled the rate of most of his workers",
+   "source_url": "https://en.wikipedia.org/wiki/Henry_Ford",
+   "quote": "offering a $5 daily wage ($ 161 in 2025 ), which more than doubled the rate of most of his workers.",
+   "verified": true,
+   "why": "quote found on the page"
+  }
+ ],
+ "result": {
+  "script": "channels/ch03-business/scripts/auto/2026-12-22-1-ford-paid-5-a-day-and-constant-rehiring-stopped.md",
+  "problems": []
  }
 }

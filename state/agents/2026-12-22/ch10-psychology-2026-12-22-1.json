@@ -181,5 +181,51 @@
     "narration": "But here's the caveat. A small number of studies using clearly random numbers, like a die roll, failed to replicate anchoring. So anchoring is not guaranteed. And that number you saw first? It might have nudged you."
    }
   ]
+ },
+ "facts_checked": [
+  {
+   "id": "f1",
+   "claim": "Tversky and Kahneman described anchoring in their 1974 work.",
+   "source_url": "https://en.wikipedia.org/wiki/Anchoring_effect",
+   "quote": "In their seminal 1974 work, they described anchoring as a heuristic used to make estimates under uncertainty.",
+   "verified": true,
+   "why": "quote found on the page"
+  },
+  {
+   "id": "f2",
+   "claim": "Participants watched a roulette wheel rigged to stop on 10 or 65 before estimating the share of African countries in the United Nations.",
+   "source_url": "https://en.wikipedia.org/wiki/Anchoring_effect",
+   "quote": "Before estimating, the participants first observed a roulette wheel that was predetermined to stop on either 10 or 65.",
+   "verified": true,
+   "why": "quote found on the page"
+  },
+  {
+   "id": "f3",
+   "claim": "Average guesses were 25% after the wheel stopped on 10 and 45% after it stopped on 65.",
+   "source_url": "https://en.wikipedia.org/wiki/Anchoring_effect",
+   "quote": "Participants whose wheel stopped on 10 guessed lower values (25% on average) than participants whose wheel stopped at 65 (45% on average).",
+   "verified": true,
+   "why": "quote found on the page"
+  },
+  {
+   "id": "f4",
+   "claim": "In an Ariely study, people with higher social security digits bid 60 to 120 percent more for items.",
+   "source_url": "https://en.wikipedia.org/wiki/Anchoring_effect",
+   "quote": "the audience members with higher two-digit numbers would submit bids that were between 60 percent and 120 percent higher than those with the lower social security numbers",
+   "verified": true,
+   "why": "quote found on the page"
+  },
+  {
+   "id": "f5",
+   "claim": "A small number of studies using clearly random procedures failed to replicate anchoring.",
+   "source_url": "https://en.wikipedia.org/wiki/Anchoring_effect",
+   "quote": "a small number of studies used procedures that were clearly random, such as Excel random generator button [ 17 ] and die roll, [ 18 ] and failed to replicate anchoring effects",
+   "verified": true,
+   "why": "quote found on the page"
+  }
+ ],
+ "result": {
+  "script": "channels/ch10-psychology/scripts/auto/2026-12-22-1-a-spinning-wheel-changed-their-guess-about-africa.md",
+  "problems": []
  }
 }

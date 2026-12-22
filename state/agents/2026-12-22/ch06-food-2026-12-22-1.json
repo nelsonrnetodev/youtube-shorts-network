@@ -188,5 +188,51 @@
     "narration": "The white starts first, the yolk follows, and heat decides who finishes where. One egg, two schedules."
    }
   ]
+ },
+ "facts_checked": [
+  {
+   "id": "f1",
+   "claim": "The proteins in the yolk and white denature and solidify when an egg is cooked",
+   "source_url": "https://en.wikipedia.org/wiki/Boiled_egg",
+   "quote": "The process of cooking an egg causes the proteins within the yolk and albumin to denature and solidify, resulting in a solid egg white and yolk.",
+   "verified": true,
+   "why": "quote found on the page"
+  },
+  {
+   "id": "f2",
+   "claim": "White proteins begin coagulating at 55-60 C, yolk thickens at 65 C and solidifies at 70 C",
+   "source_url": "https://en.wikipedia.org/wiki/Boiled_egg",
+   "quote": "Coagulation (denaturing) of egg white proteins begins in the 55–60 °C (131–140 °F) temperature range, and egg yolks thicken at the slightly higher temperature of 65 °C (149 °F) , solidifying at 70 °C (158 °F) .",
+   "verified": true,
+   "why": "quote found on the page"
+  },
+  {
+   "id": "f3",
+   "claim": "The white stops denaturing later, at 85 C, taking a tender but solid texture",
+   "source_url": "https://en.wikipedia.org/wiki/Boiled_egg",
+   "quote": "Although the white starts coagulating earlier, it also stops denaturing later, at 85 °C (185 °F) when it takes on a tender but solid texture.",
+   "verified": true,
+   "why": "quote found on the page"
+  },
+  {
+   "id": "f4",
+   "claim": "So a solid white with a thickened but non-solid yolk is hard to produce",
+   "source_url": "https://en.wikipedia.org/wiki/Boiled_egg",
+   "quote": "As a result, it is difficult to produce an egg with both a solid white and a thickened but non-solid yolk.",
+   "verified": true,
+   "why": "quote found on the page"
+  },
+  {
+   "id": "f5",
+   "claim": "Onsen tamago cooked at a constant 70 C gives a solid yolk and sol-like white",
+   "source_url": "https://en.wikipedia.org/wiki/Boiled_egg",
+   "quote": "which is cooked at a constant temperature of 70 °C (158 °F) as is present in hot springs of Japan, producing an egg with solid yolk and sol -like white.",
+   "verified": true,
+   "why": "quote found on the page"
+  }
+ ],
+ "result": {
+  "script": "channels/ch06-food/scripts/auto/2026-12-22-1-why-egg-white-and-yolk-set-at-different-temperatures.md",
+  "problems": []
  }
 }

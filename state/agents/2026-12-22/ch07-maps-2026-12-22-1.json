@@ -200,5 +200,61 @@
     "narration": "One misunderstanding made this. What's your country's strangest line?"
    }
   ]
+ },
+ "facts_checked": [
+  {
+   "id": "f1",
+   "claim": "The Northwest Angle exists because negotiators of the border misunderstood the geography.",
+   "source_url": "https://en.wikipedia.org/wiki/Northwest_Angle",
+   "quote": "Angle Township was designated as territory of the United States because negotiators of the initial Canada–U.S. border misunderstood the geography of the area.",
+   "verified": true,
+   "why": "quote found on the page"
+  },
+  {
+   "id": "f2",
+   "claim": "The 1783 Treaty of Paris described a boundary through the Lake of the Woods to the Mississippi.",
+   "source_url": "https://en.wikipedia.org/wiki/Northwest_Angle",
+   "quote": "The 1783 Treaty of Paris thus stated that the boundary between U.S. territory and the British possessions to the north would run \"...through the Lake of the Woods to the northwesternmost point thereof, and from thence on a due west course to the river Mississippi...\"",
+   "verified": true,
+   "why": "quote found on the page"
+  },
+  {
+   "id": "f3",
+   "claim": "The Angle is the northernmost place in the contiguous United States and, barring survey errors, the only mainland U.S. place north of the 49th parallel.",
+   "source_url": "https://en.wikipedia.org/wiki/Northwest_Angle",
+   "quote": "It is the northernmost place in the contiguous United States , and, except for survey errors,",
+   "verified": false,
+   "why": "claim numbers ['49'] not in the quote"
+  },
+  {
+   "id": "f4",
+   "claim": "Vehicles cannot reach the Angle from the rest of Minnesota without crossing the border, except in winter.",
+   "source_url": "https://en.wikipedia.org/wiki/Northwest_Angle",
+   "quote": "No automobile ferries currently operate on the lake, so vehicles coming from the rest of Minnesota cannot reach the Angle without crossing the border except in winter.",
+   "verified": true,
+   "why": "quote found on the page"
+  },
+  {
+   "id": "f5",
+   "claim": "The Angle had a population of 149 in the 2020 census.",
+   "source_url": "https://en.wikipedia.org/wiki/Northwest_Angle",
+   "quote": "with a total population of 149 at the 2020 United States Census",
+   "verified": true,
+   "why": "quote found on the page"
+  },
+  {
+   "id": "f6",
+   "claim": "In January 2021 a 22-mile toll road was opened across the ice.",
+   "source_url": "https://en.wikipedia.org/wiki/Northwest_Angle",
+   "quote": "In January 2021, local U.S. interests opened a 22-mile (35 km) toll road across the ice,",
+   "verified": true,
+   "why": "quote found on the page"
+  }
+ ],
+ "result": {
+  "script": "",
+  "problems": [
+   "scene 3: numbers ['49'] are not in the verified facts"
+  ]
  }
 }

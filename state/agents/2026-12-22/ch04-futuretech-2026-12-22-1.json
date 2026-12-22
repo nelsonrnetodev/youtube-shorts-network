@@ -187,5 +187,43 @@
     "narration": "Public evidence shows transistor scaling faces a physical wall. Our meter reads Pilot — real, but hitting hard limits."
    }
   ]
+ },
+ "facts_checked": [
+  {
+   "id": "f1",
+   "claim": "The finest transistor gate today is only a few atoms wide, with 2 nm gates anticipated soon.",
+   "source_url": "https://en.wikipedia.org/wiki/Moore%27s_law",
+   "quote": "In 2024, Samsung outlined it's roadmap to include production of a 2 nm chip in 2025.",
+   "verified": true,
+   "why": "quote found on the page"
+  },
+  {
+   "id": "f2",
+   "claim": "IBM announced the creation of the first 2 nm computer chip in May 2021, with parts smaller than human DNA.",
+   "source_url": "https://en.wikipedia.org/wiki/Moore%27s_law",
+   "quote": "In May 2021, IBM announced the creation of the first 2 nm computer chip, with parts supposedly being smaller than human DNA.",
+   "verified": true,
+   "why": "quote found on the page"
+  },
+  {
+   "id": "f3",
+   "claim": "Semiconductor advancement has slowed industry-wide since around 2010, below the pace predicted by Moore's law.",
+   "source_url": "https://en.wikipedia.org/wiki/Moore%27s_law",
+   "quote": "Microprocessor architects report that semiconductor advancement has slowed industry-wide since around 2010, below the pace predicted by Moore's law.",
+   "verified": true,
+   "why": "quote found on the page"
+  },
+  {
+   "id": "f4",
+   "claim": "Physical limits to transistor scaling have been reached due to source-to-drain leakage, limited gate metals, and channel materials.",
+   "source_url": "https://en.wikipedia.org/wiki/Moore%27s_law",
+   "quote": "The physical limits to transistor scaling have been reached due to source-to-drain leakage, limited gate metals and limited options for channel material.",
+   "verified": true,
+   "why": "quote found on the page"
+  }
+ ],
+ "result": {
+  "script": "channels/ch04-futuretech/scripts/auto/2026-12-22-1-why-chip-transistors-can-t-get-much-smaller.md",
+  "problems": []
  }
 }

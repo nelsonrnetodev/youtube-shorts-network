@@ -178,5 +178,51 @@
     "narration": "So when someone calls you nice, say thank you. The word earned it."
    }
   ]
+ },
+ "facts_checked": [
+  {
+   "id": "f1",
+   "claim": "Nice originally meant foolish, ignorant, frivolous, senseless.",
+   "source_url": "https://en.wikipedia.org/wiki/Semantic_change",
+   "quote": "Nice – Originally meant \"foolish, ignorant, frivolous, senseless\".",
+   "verified": true,
+   "why": "quote found on the page"
+  },
+  {
+   "id": "f2",
+   "claim": "It comes from Old French nice (12th century), from Latin nescius, 'ignorant or unaware'.",
+   "source_url": "https://en.wikipedia.org/wiki/Semantic_change",
+   "quote": "from Old French nice (12c.) meaning \"careless, clumsy; weak; poor, needy; simple, stupid, silly, foolish\", from Latin nescius (\"ignorant or unaware\").",
+   "verified": true,
+   "why": "quote found on the page"
+  },
+  {
+   "id": "f3",
+   "claim": "Before 1300 it shifted toward 'timid, faint-hearted', then 'fussy, fastidious' in the late 14th century.",
+   "source_url": "https://en.wikipedia.org/wiki/Semantic_change",
+   "quote": "from \"timid, faint-hearted\" (pre-1300); to \"fussy, fastidious\" (late 14c.)",
+   "verified": true,
+   "why": "quote found on the page"
+  },
+  {
+   "id": "f4",
+   "claim": "Around 1400 it meant dainty, delicate, then precise, careful in the 1500s, still seen in 'a nice distinction'.",
+   "source_url": "https://en.wikipedia.org/wiki/Semantic_change",
+   "quote": "to \"dainty, delicate\" (c. 1400); to \"precise, careful\" (1500s, preserved in such terms as a nice distinction and nice and early)",
+   "verified": true,
+   "why": "quote found on the page"
+  },
+  {
+   "id": "f5",
+   "claim": "It became 'agreeable, delightful' in 1769 and 'kind, thoughtful' in 1830.",
+   "source_url": "https://en.wikipedia.org/wiki/Semantic_change",
+   "quote": "to \"agreeable, delightful\" (1769); to \"kind, thoughtful\" (1830).",
+   "verified": true,
+   "why": "quote found on the page"
+  }
+ ],
+ "result": {
+  "script": "channels/ch08-words/scripts/auto/2026-12-22-1-nice-used-to-be-an-insult.md",
+  "problems": []
  }
 }

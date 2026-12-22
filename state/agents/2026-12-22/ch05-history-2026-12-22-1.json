@@ -193,5 +193,59 @@
     "narration": "In the end, Arkhipov persuades Savitsky to surface and await orders. That decision is credited with preventing nuclear escalation. The day that could have changed history ends with a submarine rising, and one man who refused to sign."
    }
   ]
+ },
+ "facts_checked": [
+  {
+   "id": "f1",
+   "claim": "On 27 October 1962 a group of 11 US Navy destroyers and the carrier USS Randolph detected the nuclear-armed submarine B-59 near Cuba.",
+   "source_url": "https://en.wikipedia.org/wiki/Vasily_Arkhipov",
+   "quote": "On 27 October 1962, during the Cuban Missile Crisis, a group of 11 United States Navy destroyers and the aircraft carrier USS Randolph (CV-15) detected the Soviet diesel-powered, nuclear-armed Foxtrot-class submarine B-59 near Cuba",
+   "verified": true,
+   "why": "quote found on the page"
+  },
+  {
+   "id": "f2",
+   "claim": "The US Navy dropped signaling depth charges to force B-59 to surface for identification.",
+   "source_url": "https://en.wikipedia.org/wiki/Vasily_Arkhipov",
+   "quote": "the U.S. Navy dropped signaling depth charges to force B-59 to surface for identification.",
+   "verified": true,
+   "why": "quote found on the page"
+  },
+  {
+   "id": "f3",
+   "claim": "The crew could not receive radio traffic at depth and did not know whether war had begun.",
+   "source_url": "https://en.wikipedia.org/wiki/Vasily_Arkhipov",
+   "quote": "at depth they could not receive radio traffic while evading pursuit. The men did not know whether war had already begun.",
+   "verified": true,
+   "why": "quote found on the page"
+  },
+  {
+   "id": "f4",
+   "claim": "Captain Savitsky believed hostilities might have started and wanted to launch a nuclear torpedo.",
+   "source_url": "https://en.wikipedia.org/wiki/Vasily_Arkhipov",
+   "quote": "Captain Valentin Grigoryevich Savitsky believed hostilities might have started and wanted to launch a nuclear T-5 torpedo",
+   "verified": true,
+   "why": "quote found on the page"
+  },
+  {
+   "id": "f5",
+   "claim": "On B-59 a third signature was needed, from Arkhipov, and only he opposed the launch.",
+   "source_url": "https://en.wikipedia.org/wiki/Vasily_Arkhipov",
+   "quote": "The three men were Captain Savitsky, Political Officer Ivan Maslennikov, and Executive Officer Arkhipov. An argument followed, with only Arkhipov opposing the launch.",
+   "verified": false,
+   "why": "claim numbers ['59'] not in the quote"
+  },
+  {
+   "id": "f6",
+   "claim": "Arkhipov persuaded Savitsky to surface and await orders, a decision credited with preventing nuclear escalation.",
+   "source_url": "https://en.wikipedia.org/wiki/Vasily_Arkhipov",
+   "quote": "He eventually persuaded Savitsky to surface and await orders. This decision was credited with preventing nuclear escalation.",
+   "verified": true,
+   "why": "quote found on the page"
+  }
+ ],
+ "result": {
+  "script": "channels/ch05-history/scripts/auto/2026-12-22-1-the-third-signature-that-stopped-a-nuclear-torpedo.md",
+  "problems": []
  }
 }

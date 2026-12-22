@@ -1,0 +1,14 @@
+{
+ "source": "OpenRouter elevenlabs/eleven-v4, stock voice 'brian'",
+ "provider": "openrouter",
+ "model": "elevenlabs/eleven-v4",
+ "voice": "brian",
+ "timing_source": "speech",
+ "characters": 757,
+ "cache": "data/narration/f6c081ca92f7d95b.raw.mp3",
+ "kind": "ai_voice",
+ "script": "/home/runner/work/youtube-shorts-network/youtube-shorts-network/channels/ch01-space/scripts/auto/2026-12-22-1-the-giant-mars-volcano-that-would-feel-like-flat-ground.md",
+ "duration_s": 55.33,
+ "engine": "OpenMotion native (HyperFrames 0.9.7 + GSAP 3.15.0)",
+ "inputs_sha": "266cb1e87b414f66c4e0cea6c4ef6a7232d169b8b159197d4a8e0aecba584ca2"
+}

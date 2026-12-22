@@ -1,0 +1,54 @@
+# Autopilot run — 2026-12-22
+
+## Intake
+
+- video 66 channels/ch01-space/scripts/auto/2026-12-22-1-the-giant-mars-volcano-that-would-feel-like-flat-ground.md: script QA passed
+- video 67 channels/ch03-business/scripts/auto/2026-12-22-1-ford-paid-5-a-day-and-constant-rehiring-stopped.md: script QA passed
+- video 68 channels/ch04-futuretech/scripts/auto/2026-12-22-1-why-chip-transistors-can-t-get-much-smaller.md: script QA passed
+- video 69 channels/ch05-history/scripts/auto/2026-12-22-1-the-third-signature-that-stopped-a-nuclear-torpedo.md: script QA passed
+- video 70 channels/ch06-food/scripts/auto/2026-12-22-1-why-egg-white-and-yolk-set-at-different-temperatures.md: script QA passed
+- video 71 channels/ch08-words/scripts/auto/2026-12-22-1-nice-used-to-be-an-insult.md: script QA passed
+- video 72 channels/ch10-psychology/scripts/auto/2026-12-22-1-a-spinning-wheel-changed-their-guess-about-africa.md: script QA passed
+
+## Agents
+
+- ch01-space 2026-12-22-1.json: script channels/ch01-space/scripts/auto/2026-12-22-1-the-giant-mars-volcano-that-would-feel-like-flat-ground.md
+- ch03-business 2026-12-22-1.json: script channels/ch03-business/scripts/auto/2026-12-22-1-ford-paid-5-a-day-and-constant-rehiring-stopped.md
+- ch04-futuretech 2026-12-22-1.json: script channels/ch04-futuretech/scripts/auto/2026-12-22-1-why-chip-transistors-can-t-get-much-smaller.md
+- ch05-history 2026-12-22-1.json: script channels/ch05-history/scripts/auto/2026-12-22-1-the-third-signature-that-stopped-a-nuclear-torpedo.md
+- ch06-food 2026-12-22-1.json: script channels/ch06-food/scripts/auto/2026-12-22-1-why-egg-white-and-yolk-set-at-different-temperatures.md
+- ch07-maps 2026-12-22-1.json: REJECTED: scene 3: numbers ['49'] are not in the verified facts
+- ch08-words 2026-12-22-1.json: script channels/ch08-words/scripts/auto/2026-12-22-1-nice-used-to-be-an-insult.md
+- ch10-psychology 2026-12-22-1.json: script channels/ch10-psychology/scripts/auto/2026-12-22-1-a-spinning-wheel-changed-their-guess-about-africa.md
+- Shorts still to write (free slots today, minus those in hand): ch01-space 0, ch02-engineering 0, ch03-business 0, ch04-futuretech 0, ch05-history 0, ch06-food 0, ch07-maps 1, ch08-words 0, ch09-horror 0, ch10-psychology 0
+
+## Produce
+
+- video 66 (ch01-space): rendered renders/ch01-space/2026-12-22-1-the-giant-mars-volcano-that-would-feel-like-flat-ground.mp4 ($0.061)
+- render limit (1) reached; 6 left for tomorrow
+
+## QA
+
+- video 66: passed — waiting for your sign-off
+- video 66: approved automatically — automated (P-26): reviewer agent claude-code (opus) + QA gate
+
+## Schedule
+
+- ch01-space video 66 -> 2026-12-22T23:00:00Z The Giant Mars Volcano That Would Feel Like Flat Ground
+
+## Publish
+
+- OK live video 66 ch01-space 2026-12-22T23:00:00Z -iII0k_wAJY
+
+## Today
+
+- ch01-space: today 20:00: filled · published 7, qa_failed 3
+- ch02-engineering: today 20:00: filled · published 7
+- ch03-business: today 20:00: EMPTY · published 4, rejected 1, scripted 1
+- ch04-futuretech: today 20:00: EMPTY · published 6, scripted 1
+- ch05-history: today 20:00: EMPTY · published 5, qa_failed 1, rejected 1, scripted 1
+- ch06-food: today 20:00: EMPTY · published 4, qa_failed 1, scripted 1
+- ch07-maps: today 20:00: EMPTY · published 5, qa_failed 1, rejected 1
+- ch08-words: today 20:00: EMPTY · published 5, qa_failed 1, rejected 1, scripted 1
+- ch09-horror: today 20:00: filled · published 5, qa_failed 1, rejected 1
+- ch10-psychology: today 20:00: EMPTY · published 4, qa_failed 1, scripted 1
