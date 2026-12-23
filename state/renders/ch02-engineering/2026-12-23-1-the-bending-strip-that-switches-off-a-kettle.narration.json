@@ -1,0 +1,14 @@
+{
+ "source": "OpenAI gpt-4o-mini-tts, stock voice 'ash'",
+ "provider": "openai",
+ "model": "gpt-4o-mini-tts",
+ "voice": "ash",
+ "timing_source": "transcription",
+ "characters": 679,
+ "cache": "data/narration/015e1263a33f5b7d.raw.mp3",
+ "kind": "ai_voice",
+ "script": "/home/runner/work/youtube-shorts-network/youtube-shorts-network/channels/ch02-engineering/scripts/auto/2026-12-23-1-the-bending-strip-that-switches-off-a-kettle.md",
+ "duration_s": 49.7,
+ "engine": "OpenMotion native (HyperFrames 0.9.7 + GSAP 3.15.0)",
+ "inputs_sha": "ec1db32ce49688e0cbc65120ef6469a1a66b6bdedaea9f4f46ccb8896a416100"
+}
