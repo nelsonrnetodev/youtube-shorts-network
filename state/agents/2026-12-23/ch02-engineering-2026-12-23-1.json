@@ -188,5 +188,59 @@
     "narration": "So in that design, the boiling water sends its own signal. Steam flips the switch."
    }
   ]
+ },
+ "facts_checked": [
+  {
+   "id": "f1",
+   "claim": "In modern designs the kettle automatically switches off once the water boils, preventing damage to the heating element.",
+   "source_url": "https://en.wikipedia.org/wiki/Kettle",
+   "quote": "once the water has reached its boiling point, the kettle automatically deactivates, preventing the water from boiling away and damaging the heating element.",
+   "verified": true,
+   "why": "quote found on the page"
+  },
+  {
+   "id": "f2",
+   "claim": "In 1955 Russell Hobbs brought out the K1 as the first fully automatic kettle.",
+   "source_url": "https://en.wikipedia.org/wiki/Kettle",
+   "quote": "In 1955, the newly founded British company Russell Hobbs brought out its stainless steel K1 model as the first fully automatic kettle.",
+   "verified": true,
+   "why": "quote found on the page"
+  },
+  {
+   "id": "f3",
+   "claim": "A bimetallic strip, heated through a pipe by steam, flexes and cuts off the current.",
+   "source_url": "https://en.wikipedia.org/wiki/Kettle",
+   "quote": "A bimetallic strip, heated through a pipe by the steam produced as the water comes to the boil, flexes, and cuts off the current.",
+   "verified": false,
+   "why": "quote not found on the page"
+  },
+  {
+   "id": "f4",
+   "claim": "The design has since been widely adopted by other manufacturers.",
+   "source_url": "https://en.wikipedia.org/wiki/Kettle",
+   "quote": "The design has since been widely adopted by other manufacturers.",
+   "verified": true,
+   "why": "quote found on the page"
+  },
+  {
+   "id": "f5",
+   "claim": "A bimetallic strip is two strips of different metals which expand at different rates as they are heated.",
+   "source_url": "https://en.wikipedia.org/wiki/Bimetallic_strip",
+   "quote": "consists of two strips of different metals which expand at different rates as they are heated.",
+   "verified": true,
+   "why": "quote found on the page"
+  },
+  {
+   "id": "f6",
+   "claim": "An electric kettle has an internal heating element.",
+   "source_url": "https://en.wikipedia.org/wiki/Kettle",
+   "quote": "the electric kettle, which is a small kitchen appliance with an internal heating element.",
+   "verified": false,
+   "why": "quote not found on the page"
+  }
+ ],
+ "result": {
+  "script": "channels/ch02-engineering/scripts/auto/2026-12-23-1-the-bending-strip-that-switches-off-a-kettle.md",
+  "problems": []
  }
 }

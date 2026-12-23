@@ -175,5 +175,43 @@
     "narration": "It is ordinary gravity. Far away, same mass, same pull."
    }
   ]
+ },
+ "facts_checked": [
+  {
+   "id": "f1",
+   "claim": "The external gravitational field of a black hole is identical to that of any other body of the same mass, from far away.",
+   "source_url": "https://en.wikipedia.org/wiki/Black_hole#Gravitational_effect",
+   "quote": "surroundings, from far away, the external gravitational field of a black hole is identical to that of any other body of the same mass. [ 60 ]",
+   "verified": true,
+   "why": "quote found on the page"
+  },
+  {
+   "id": "f2",
+   "claim": "Black holes do not suck objects in like a vacuum, but their gravity influences things only if they're close enough.",
+   "source_url": "https://en.wikipedia.org/wiki/Black_hole#Gravitational_effect",
+   "quote": "surroundings, from far away, the external gravitational field of a black hole is identical to that of any other body of the same mass. [ 60 ]",
+   "verified": true,
+   "why": "quote found on the page"
+  },
+  {
+   "id": "f3",
+   "claim": "Black holes typically form when massive stars collapse as part of a supernova event at the end of their life cycle.",
+   "source_url": "https://en.wikipedia.org/wiki/Black_hole#Gravitational_effect",
+   "quote": "Black holes typically form as part of a supernova event when massive stars collapse at the end of their life cycle .",
+   "verified": true,
+   "why": "quote found on the page"
+  },
+  {
+   "id": "f4",
+   "claim": "After formation, a black hole can grow by absorbing mass from its surroundings, including stars and gas clouds.",
+   "source_url": "https://en.wikipedia.org/wiki/Black_hole#Gravitational_effect",
+   "quote": "After a black hole has formed, it can grow by absorbing mass from its surroundings. Supermassive black holes of millions of solar masses may form by absorbing stars and merging with other black holes, or via direct collapse of gas clouds .",
+   "verified": true,
+   "why": "quote found on the page"
+  }
+ ],
+ "result": {
+  "script": "channels/ch01-space/scripts/auto/2026-12-23-1-black-holes-don-t-suck-everything-in-here-s-why.md",
+  "problems": []
  }
 }

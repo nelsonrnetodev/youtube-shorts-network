@@ -1,0 +1,14 @@
+{
+ "source": "OpenRouter elevenlabs/eleven-v4, stock voice 'brian'",
+ "provider": "openrouter",
+ "model": "elevenlabs/eleven-v4",
+ "voice": "brian",
+ "timing_source": "speech",
+ "characters": 491,
+ "cache": "data/narration/8fd6a7f4d0723b3e.raw.mp3",
+ "kind": "ai_voice",
+ "script": "/home/runner/work/youtube-shorts-network/youtube-shorts-network/channels/ch01-space/scripts/auto/2026-12-23-1-black-holes-don-t-suck-everything-in-here-s-why.md",
+ "duration_s": 35.33,
+ "engine": "OpenMotion native (HyperFrames 0.9.7 + GSAP 3.15.0)",
+ "inputs_sha": "8b956ee513db4df2f7939f3db71ca62e1f08b350d8ae5f65a7b4dec68da8c631"
+}

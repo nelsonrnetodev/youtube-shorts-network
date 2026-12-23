@@ -178,5 +178,51 @@
     "narration": "So that brown bean in your bag? It is lighter but bigger than when it went in."
    }
   ]
+ },
+ "facts_checked": [
+  {
+   "id": "f1",
+   "claim": "Roasted coffee beans lose weight, yet their volume approximately doubles because of pressure from vaporized water.",
+   "source_url": "https://en.wikipedia.org/wiki/Coffee_roasting",
+   "quote": "Although the beans themselves lose weight, their volume approximately doubles due to the increase in internal pressure from vaporized water.",
+   "verified": true,
+   "why": "quote found on the page"
+  },
+  {
+   "id": "f2",
+   "claim": "At approximately 385 °F the beans make a cracking sound, called first crack.",
+   "source_url": "https://en.wikipedia.org/wiki/Coffee_roasting",
+   "quote": "At approximately 196 °C (385 °F), the beans will emit a cracking sound. This point is referred to as \"first crack\"",
+   "verified": true,
+   "why": "quote found on the page"
+  },
+  {
+   "id": "f3",
+   "claim": "At first crack much of the moisture has evaporated and the beans begin to grow.",
+   "source_url": "https://en.wikipedia.org/wiki/Coffee_roasting",
+   "quote": "At first crack, a large amount of the moisture has been evaporated, and the beans will begin to increase in size.",
+   "verified": true,
+   "why": "quote found on the page"
+  },
+  {
+   "id": "f4",
+   "claim": "Coffee beans lose 15 to 18% of their mass during roasting, mainly water.",
+   "source_url": "https://en.wikipedia.org/wiki/Coffee_roasting",
+   "quote": "During the roasting process coffee beans lose 15 to 18% of their mass, due mainly to the loss of water but also of that of volatile compounds.",
+   "verified": true,
+   "why": "quote found on the page"
+  },
+  {
+   "id": "f5",
+   "claim": "A hot-air popcorn popper is one common home roasting method.",
+   "source_url": "https://en.wikipedia.org/wiki/Home_roasting_coffee",
+   "quote": "in the oven, on the top of the stove, in a hot-air popper made for popcorn, and in a purpose-built electrical appliance.",
+   "verified": true,
+   "why": "quote found on the page"
+  }
+ ],
+ "result": {
+  "script": "channels/ch06-food/scripts/auto/2026-12-23-1-why-coffee-beans-get-bigger-as-they-get-lighter.md",
+  "problems": []
  }
 }

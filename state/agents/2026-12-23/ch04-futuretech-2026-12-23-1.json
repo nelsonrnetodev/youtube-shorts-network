@@ -188,5 +188,67 @@
     "narration": "Verdict: Pilot. Panels have shipped, but large-scale commercialization remains limited. Not so fast, but no longer just a lab trick."
    }
   ]
+ },
+ "facts_checked": [
+  {
+   "id": "f1",
+   "claim": "In silicon-based tandem cells, lab efficiency has reached 34.85%.",
+   "source_url": "https://en.wikipedia.org/wiki/Perovskite_solar_cell",
+   "quote": "in silicon-based tandem cells, to 34.85%",
+   "verified": true,
+   "why": "quote found on the page"
+  },
+  {
+   "id": "f2",
+   "claim": "That exceeds the maximum achieved by single-junction silicon cells.",
+   "source_url": "https://en.wikipedia.org/wiki/Perovskite_solar_cell",
+   "quote": "exceeding the maximum efficiency achieved in single-junction silicon solar cells",
+   "verified": true,
+   "why": "quote found on the page"
+  },
+  {
+   "id": "f3",
+   "claim": "Perovskites harvest blue light while silicon picks up red and infrared.",
+   "source_url": "https://en.wikipedia.org/wiki/Solar-cell_efficiency",
+   "quote": "Perovskites harvest blue light, while silicon picks up red and infrared wavelengths.",
+   "verified": true,
+   "why": "quote found on the page"
+  },
+  {
+   "id": "f4",
+   "claim": "In September 2024, Oxford Photovoltaics shipped tandem panels to the United States for a utility-scale installation.",
+   "source_url": "https://en.wikipedia.org/wiki/Perovskite_solar_cell",
+   "quote": "in September 2024, tandem 72-cell panels for a utility-scale installation were shipped to the United States by Oxford Photovoltaics",
+   "verified": true,
+   "why": "quote found on the page"
+  },
+  {
+   "id": "f5",
+   "claim": "Those modules have 24.5% efficiency.",
+   "source_url": "https://en.wikipedia.org/wiki/Perovskite_solar_cell",
+   "quote": "the modules—which have 24.5% efficiency",
+   "verified": true,
+   "why": "quote found on the page"
+  },
+  {
+   "id": "f6",
+   "claim": "Large-scale commercialization remains limited.",
+   "source_url": "https://en.wikipedia.org/wiki/Perovskite_solar_cell",
+   "quote": "large-scale commercialization remains limited",
+   "verified": true,
+   "why": "quote found on the page"
+  },
+  {
+   "id": "f7",
+   "claim": "Challenges include costs, limited manufacturing and reduced long-term stability versus silicon modules.",
+   "source_url": "https://en.wikipedia.org/wiki/Perovskite_solar_cell",
+   "quote": "Key challenges include high materials and processing costs, limited manufacturing infrastructure, and reduced long-term stability relative to conventional single-junction silicon modules.",
+   "verified": true,
+   "why": "quote found on the page"
+  }
+ ],
+ "result": {
+  "script": "channels/ch04-futuretech/scripts/auto/2026-12-23-1-tandem-solar-cells-hit-34-85-in-the-lab-now-what.md",
+  "problems": []
  }
 }

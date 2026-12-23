@@ -165,5 +165,51 @@
     "narration": "The short name, thaler, kept the back half. So every dollar you spend still carries a little piece of that valley."
    }
   ]
+ },
+ "facts_checked": [
+  {
+   "id": "f1",
+   "claim": "The town was founded in a valley called in German Thal, meaning valley, and later named Sankt Joachimsthal, Saint Joachim's Valley.",
+   "source_url": "https://en.wikipedia.org/wiki/J%C3%A1chymov",
+   "quote": "The town was founded in a nameless valley called in German just Thal (i.e. \"valley\"). Later it was named Sankt Joachimsthal after Saint Joachim",
+   "verified": true,
+   "why": "quote found on the page"
+  },
+  {
+   "id": "f2",
+   "claim": "Since 1520 the Schlicks had silver coins minted there, called Joachimsthalers.",
+   "source_url": "https://en.wikipedia.org/wiki/J%C3%A1chymov",
+   "quote": "Since 1520, the Schlicks had silver coins minted, which were called Joachimsthalers",
+   "verified": true,
+   "why": "quote found on the page"
+  },
+  {
+   "id": "f3",
+   "claim": "Silver was found in the area in 1512.",
+   "source_url": "https://en.wikipedia.org/wiki/J%C3%A1chymov",
+   "quote": "In 1512, silver was found in the area.",
+   "verified": true,
+   "why": "quote found on the page"
+  },
+  {
+   "id": "f4",
+   "claim": "The word thaler is shortened from Joachimsthaler.",
+   "source_url": "https://en.wikipedia.org/wiki/Thaler",
+   "quote": "The word is shortened from Joachimsthaler",
+   "verified": true,
+   "why": "quote found on the page"
+  },
+  {
+   "id": "f5",
+   "claim": "The Low German word was adopted in English as daler by 1550 and modified to dollar by about 1600.",
+   "source_url": "https://en.wikipedia.org/wiki/Thaler",
+   "quote": "The Low German word was adopted in English as daler by 1550, modified to dollar by about 1600.",
+   "verified": true,
+   "why": "quote found on the page"
+  }
+ ],
+ "result": {
+  "script": "channels/ch08-words/scripts/auto/2026-12-23-1-your-dollar-is-named-after-a-valley.md",
+  "problems": []
  }
 }

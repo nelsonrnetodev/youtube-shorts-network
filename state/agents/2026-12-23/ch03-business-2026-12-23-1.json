@@ -239,5 +239,91 @@
     "narration": "The plane was sold in 1972. In its 1978 annual report, Southwest said that going from 10 to 20-minute turns would require 2 more planes. Those 10 minutes were worth 2 planes."
    }
   ]
+ },
+ "facts_checked": [
+  {
+   "id": "f1",
+   "claim": "Southwest lost $3.8 million in 1971",
+   "source_url": "https://en.wikipedia.org/wiki/History_of_Southwest_Airlines",
+   "quote": "In 1971, Southwest lost $3.8 million.",
+   "verified": true,
+   "why": "quote found on the page"
+  },
+  {
+   "id": "f2",
+   "claim": "It lost $1.6 million in 1972",
+   "source_url": "https://en.wikipedia.org/wiki/History_of_Southwest_Airlines",
+   "quote": "In 1972 it lost $1.6 million.",
+   "verified": true,
+   "why": "quote found on the page"
+  },
+  {
+   "id": "f3",
+   "claim": "In October 1971 Southwest took a fourth 737 for hourly Dallas to Houston service, adding to the financial burden",
+   "source_url": "https://en.wikipedia.org/wiki/History_of_Southwest_Airlines",
+   "quote": "In October 1971 it took delivery of the fourth white tail 737 in order to offer hourly service on the Dallas to Houston route, increasing the financial burden further.",
+   "verified": true,
+   "why": "quote found on the page"
+  },
+  {
+   "id": "f4",
+   "claim": "The fourth 737 was offloaded in May 1972 at a small gain, the origin of the ten-minute turnaround",
+   "source_url": "https://en.wikipedia.org/wiki/History_of_Southwest_Airlines",
+   "quote": "Offloading the fourth 737 in May 1972, making a small gain on sale. This was the origin of Southwest's ten-minute aircraft turnarounds.",
+   "verified": true,
+   "why": "quote found on the page"
+  },
+  {
+   "id": "f5",
+   "claim": "Turnarounds were set at 25 minutes; hourly service with three aircraft required 10",
+   "source_url": "https://en.wikipedia.org/wiki/History_of_Southwest_Airlines",
+   "quote": "Southwest originally allocated 25 minutes to turnaround aircraft at airports, per PSA's recommendation. To continue to offer hourly service on Dallas to Houston with three aircraft required 10 minute turnarounds.",
+   "verified": true,
+   "why": "quote found on the page"
+  },
+  {
+   "id": "f6",
+   "claim": "Operations staff met the challenge, raising aircraft use and reducing costs",
+   "source_url": "https://en.wikipedia.org/wiki/History_of_Southwest_Airlines",
+   "quote": "Southwest's operations personnel met this challenge, substantially increasing aircraft utilization, materially reducing costs.",
+   "verified": true,
+   "why": "quote found on the page"
+  },
+  {
+   "id": "f7",
+   "claim": "Southwest made a $175,000 profit in 1973",
+   "source_url": "https://en.wikipedia.org/wiki/History_of_Southwest_Airlines",
+   "quote": "In 1973, it made a profit of $175,000.",
+   "verified": true,
+   "why": "quote found on the page"
+  },
+  {
+   "id": "f8",
+   "claim": "Profit came in 1973 after 10-minute turns, low fares and the move to Houston Hobby",
+   "source_url": "https://en.wikipedia.org/wiki/Lamar_Muse",
+   "quote": "Profitability came only in 1973, after inventing 10-minute aircraft turnarounds (thereby increasing aircraft use), discovering the power of low fares to stimulate discretionary travel and moving the airline's Houston base to Houston Hobby airport",
+   "verified": true,
+   "why": "quote found on the page"
+  },
+  {
+   "id": "f9",
+   "claim": "Southwest's 1978 annual report said slowing turnarounds from 10 to 20 minutes in 1979 would require two more aircraft",
+   "source_url": "https://en.wikipedia.org/wiki/History_of_Southwest_Airlines",
+   "quote": "The impact of its 10 minute turnarounds was noted in its 1978 annual report, where it was stated that if, in 1979",
+   "verified": false,
+   "why": "claim numbers ['20'] not in the quote"
+  },
+  {
+   "id": "f10",
+   "claim": "With 20-minute turns the airline would need two more aircraft",
+   "source_url": "https://en.wikipedia.org/wiki/History_of_Southwest_Airlines",
+   "quote": "Southwest's turnarounds were to increase from 10 to 20 minutes, the airline would require another two aircraft to fly its schedule.",
+   "verified": true,
+   "why": "quote found on the page"
+  }
+ ],
+ "result": {
+  "script": "channels/ch03-business/scripts/auto/2026-12-23-1-southwest-sold-a-plane-and-kept-its-hourly-flights.md",
+  "problems": []
  }
 }

@@ -203,5 +203,67 @@
     "narration": "So if your town had kept its own sun time, what would your clock say? In this story, the law came later. The trains went first."
    }
   ]
+ },
+ "facts_checked": [
+  {
+   "id": "f1",
+   "claim": "On November 18, 1883, US and Canadian railroads started standard time in time zones.",
+   "source_url": "https://en.wikipedia.org/wiki/Standard_time_in_the_United_States",
+   "quote": "On November 18, 1883, United States and Canadian railroads instituted standard time in time zones.",
+   "verified": true,
+   "why": "quote found on the page"
+  },
+  {
+   "id": "f2",
+   "claim": "Before then, time was kept by a well-known clock, for example on a church steeple.",
+   "source_url": "https://en.wikipedia.org/wiki/Standard_time_in_the_United_States",
+   "quote": "maintained by some well-known clock (for example, on a church steeple or in a jeweler's window)",
+   "verified": true,
+   "why": "quote found on the page"
+  },
+  {
+   "id": "f3",
+   "claim": "William Frederick Allen proposed replacing 50 railway times with five time zones.",
+   "source_url": "https://en.wikipedia.org/wiki/Standard_time_in_the_United_States",
+   "quote": "He proposed replacing the 50 railway times with five time zones.",
+   "verified": true,
+   "why": "quote found on the page"
+  },
+  {
+   "id": "f4",
+   "claim": "On November 17, 1883, the Indianapolis Sentinel lamented that the sun was no longer to boss the job.",
+   "source_url": "https://en.wikipedia.org/wiki/Standard_time_in_the_United_States",
+   "quote": "On November 17, 1883, the Indianapolis Sentinel lamented that \"the sun is no longer to boss the job\"",
+   "verified": true,
+   "why": "quote found on the page"
+  },
+  {
+   "id": "f5",
+   "claim": "Standard Railway Time was adopted by most cities and was locally controversial for nearly a decade.",
+   "source_url": "https://www.nist.gov/pml/time-and-frequency-division/popular-links/walk-through-time/walk-through-time-world-time-scales",
+   "quote": "This Standard Railway Time, adopted by most cities, was the subject of much local controversy for nearly a decade following its inception.",
+   "verified": true,
+   "why": "quote found on the page"
+  },
+  {
+   "id": "f6",
+   "claim": "Standard time zones were established in US law by the Standard Time Act on March 19, 1918.",
+   "source_url": "https://en.wikipedia.org/wiki/Standard_time_in_the_United_States",
+   "quote": "Standard time in time zones was established in U.S. law in the Standard Time Act on March 19, 1918",
+   "verified": true,
+   "why": "quote found on the page"
+  },
+  {
+   "id": "f7",
+   "claim": "Before then, time of day was a local matter and most cities and towns used local solar time.",
+   "source_url": "https://en.wikipedia.org/wiki/Standard_time_in_the_United_States",
+   "quote": "time of day was a local matter, and most cities and towns used some form of local solar time",
+   "verified": true,
+   "why": "quote found on the page"
+  }
+ ],
+ "result": {
+  "script": "channels/ch05-history/scripts/auto/2026-12-23-1-railroads-changed-the-clock-before-congress-did.md",
+  "problems": []
  }
 }

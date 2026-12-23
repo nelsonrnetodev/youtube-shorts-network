@@ -152,5 +152,9 @@
     "narration": "And when dawn comes, the last candle remains, never replaced—and never gone."
    }
   ]
+ },
+ "result": {
+  "script": "channels/ch09-horror/scripts/auto/2026-12-23-1-rule-one-never-replace-the-last-candle.md",
+  "problems": []
  }
 }

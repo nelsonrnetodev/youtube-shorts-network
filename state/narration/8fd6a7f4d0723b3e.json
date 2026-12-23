@@ -1,0 +1,448 @@
+{
+ "model": "elevenlabs/eleven-v4",
+ "voice": "brian",
+ "timing_source": "speech",
+ "words": [
+  {
+   "text": "Black",
+   "start": 0,
+   "end": 0.32
+  },
+  {
+   "text": "holes",
+   "start": 0.4,
+   "end": 0.72
+  },
+  {
+   "text": "are",
+   "start": 0.8,
+   "end": 1.04
+  },
+  {
+   "text": "not",
+   "start": 1.2,
+   "end": 1.36
+  },
+  {
+   "text": "cosmic",
+   "start": 1.44,
+   "end": 1.84
+  },
+  {
+   "text": "vacuum",
+   "start": 1.92,
+   "end": 2.24
+  },
+  {
+   "text": "cleaners.",
+   "start": 2.32,
+   "end": 3.2
+  },
+  {
+   "text": "The",
+   "start": 3.28,
+   "end": 3.36
+  },
+  {
+   "text": "popular",
+   "start": 3.44,
+   "end": 3.84
+  },
+  {
+   "text": "idea",
+   "start": 3.92,
+   "end": 4.4
+  },
+  {
+   "text": "is",
+   "start": 4.48,
+   "end": 4.56
+  },
+  {
+   "text": "a",
+   "start": 4.64,
+   "end": 4.72
+  },
+  {
+   "text": "hole",
+   "start": 4.8,
+   "end": 4.96
+  },
+  {
+   "text": "in",
+   "start": 5.04,
+   "end": 5.12
+  },
+  {
+   "text": "space,",
+   "start": 5.2,
+   "end": 6
+  },
+  {
+   "text": "sucking",
+   "start": 6.08,
+   "end": 6.4
+  },
+  {
+   "text": "in",
+   "start": 6.48,
+   "end": 6.72
+  },
+  {
+   "text": "everything",
+   "start": 6.92,
+   "end": 7.12
+  },
+  {
+   "text": "around",
+   "start": 7.28,
+   "end": 7.44
+  },
+  {
+   "text": "it.",
+   "start": 7.52,
+   "end": 8.16
+  },
+  {
+   "text": "So",
+   "start": 8.28,
+   "end": 8.4
+  },
+  {
+   "text": "picture",
+   "start": 8.56,
+   "end": 8.72
+  },
+  {
+   "text": "a",
+   "start": 8.8,
+   "end": 8.88
+  },
+  {
+   "text": "satellite",
+   "start": 9,
+   "end": 9.44
+  },
+  {
+   "text": "circling",
+   "start": 9.52,
+   "end": 10
+  },
+  {
+   "text": "far",
+   "start": 10.08,
+   "end": 10.16
+  },
+  {
+   "text": "from",
+   "start": 10.24,
+   "end": 10.4
+  },
+  {
+   "text": "a",
+   "start": 10.44,
+   "end": 10.48
+  },
+  {
+   "text": "star.",
+   "start": 10.56,
+   "end": 11.44
+  },
+  {
+   "text": "Now",
+   "start": 11.52,
+   "end": 11.68
+  },
+  {
+   "text": "swap",
+   "start": 11.76,
+   "end": 12.08
+  },
+  {
+   "text": "that",
+   "start": 12.16,
+   "end": 12.32
+  },
+  {
+   "text": "star",
+   "start": 12.4,
+   "end": 12.72
+  },
+  {
+   "text": "for",
+   "start": 12.8,
+   "end": 12.88
+  },
+  {
+   "text": "a",
+   "start": 12.96,
+   "end": 13.04
+  },
+  {
+   "text": "black",
+   "start": 13.2,
+   "end": 13.36
+  },
+  {
+   "text": "hole",
+   "start": 13.44,
+   "end": 13.68
+  },
+  {
+   "text": "of",
+   "start": 13.72,
+   "end": 13.76
+  },
+  {
+   "text": "the",
+   "start": 13.84,
+   "end": 13.92
+  },
+  {
+   "text": "same",
+   "start": 14.04,
+   "end": 14.16
+  },
+  {
+   "text": "mass.",
+   "start": 14.24,
+   "end": 15.2
+  },
+  {
+   "text": "From",
+   "start": 15.32,
+   "end": 15.44
+  },
+  {
+   "text": "that",
+   "start": 15.56,
+   "end": 15.68
+  },
+  {
+   "text": "far",
+   "start": 15.76,
+   "end": 15.84
+  },
+  {
+   "text": "away,",
+   "start": 15.92,
+   "end": 16.52
+  },
+  {
+   "text": "the",
+   "start": 16.56,
+   "end": 16.64
+  },
+  {
+   "text": "gravity",
+   "start": 16.88,
+   "end": 17.12
+  },
+  {
+   "text": "is",
+   "start": 17.2,
+   "end": 17.28
+  },
+  {
+   "text": "identical.",
+   "start": 17.36,
+   "end": 18.48
+  },
+  {
+   "text": "The",
+   "start": 18.56,
+   "end": 18.6
+  },
+  {
+   "text": "black",
+   "start": 18.64,
+   "end": 18.96
+  },
+  {
+   "text": "hole",
+   "start": 19.04,
+   "end": 19.28
+  },
+  {
+   "text": "pulls",
+   "start": 19.36,
+   "end": 19.6
+  },
+  {
+   "text": "on",
+   "start": 19.68,
+   "end": 19.72
+  },
+  {
+   "text": "the",
+   "start": 19.76,
+   "end": 19.84
+  },
+  {
+   "text": "satellite",
+   "start": 19.92,
+   "end": 20.48
+  },
+  {
+   "text": "exactly",
+   "start": 20.64,
+   "end": 21.12
+  },
+  {
+   "text": "as",
+   "start": 21.2,
+   "end": 21.28
+  },
+  {
+   "text": "the",
+   "start": 21.36,
+   "end": 21.4
+  },
+  {
+   "text": "star",
+   "start": 21.44,
+   "end": 21.68
+  },
+  {
+   "text": "did.",
+   "start": 21.76,
+   "end": 22.48
+  },
+  {
+   "text": "Black",
+   "start": 22.56,
+   "end": 22.8
+  },
+  {
+   "text": "holes",
+   "start": 22.88,
+   "end": 23.12
+  },
+  {
+   "text": "can",
+   "start": 23.2,
+   "end": 23.36
+  },
+  {
+   "text": "still",
+   "start": 23.44,
+   "end": 23.68
+  },
+  {
+   "text": "grow,",
+   "start": 23.76,
+   "end": 24.32
+  },
+  {
+   "text": "by",
+   "start": 24.4,
+   "end": 24.48
+  },
+  {
+   "text": "absorbing",
+   "start": 24.6,
+   "end": 25.12
+  },
+  {
+   "text": "mass",
+   "start": 25.28,
+   "end": 25.44
+  },
+  {
+   "text": "from",
+   "start": 25.52,
+   "end": 25.6
+  },
+  {
+   "text": "their",
+   "start": 25.68,
+   "end": 25.76
+  },
+  {
+   "text": "surroundings.",
+   "start": 25.84,
+   "end": 26.88
+  },
+  {
+   "text": "But",
+   "start": 26.92,
+   "end": 26.96
+  },
+  {
+   "text": "they",
+   "start": 27.04,
+   "end": 27.12
+  },
+  {
+   "text": "have",
+   "start": 27.2,
+   "end": 27.44
+  },
+  {
+   "text": "no",
+   "start": 27.52,
+   "end": 27.68
+  },
+  {
+   "text": "special",
+   "start": 27.76,
+   "end": 28.08
+  },
+  {
+   "text": "suction.",
+   "start": 28.24,
+   "end": 29.04
+  },
+  {
+   "text": "It",
+   "start": 29.08,
+   "end": 29.12
+  },
+  {
+   "text": "is",
+   "start": 29.2,
+   "end": 29.36
+  },
+  {
+   "text": "ordinary",
+   "start": 29.44,
+   "end": 29.84
+  },
+  {
+   "text": "gravity.",
+   "start": 29.92,
+   "end": 30.88
+  },
+  {
+   "text": "Far",
+   "start": 31,
+   "end": 31.12
+  },
+  {
+   "text": "away,",
+   "start": 31.2,
+   "end": 31.92
+  },
+  {
+   "text": "same",
+   "start": 32,
+   "end": 32.24
+  },
+  {
+   "text": "mass,",
+   "start": 32.32,
+   "end": 33.04
+  },
+  {
+   "text": "same",
+   "start": 33.16,
+   "end": 33.28
+  },
+  {
+   "text": "pull.",
+   "start": 33.36,
+   "end": 33.92
+  }
+ ],
+ "characters": 491
+}
