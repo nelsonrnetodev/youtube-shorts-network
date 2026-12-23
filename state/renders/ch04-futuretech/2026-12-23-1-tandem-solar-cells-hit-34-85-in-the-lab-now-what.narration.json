@@ -1,0 +1,14 @@
+{
+ "source": "OpenAI gpt-4o-mini-tts, stock voice 'alloy'",
+ "provider": "openai",
+ "model": "gpt-4o-mini-tts",
+ "voice": "alloy",
+ "timing_source": "transcription",
+ "characters": 826,
+ "cache": "data/narration/27b784f112941451.raw.mp3",
+ "kind": "ai_voice",
+ "script": "/home/runner/work/youtube-shorts-network/youtube-shorts-network/channels/ch04-futuretech/scripts/auto/2026-12-23-1-tandem-solar-cells-hit-34-85-in-the-lab-now-what.md",
+ "duration_s": 59.43,
+ "engine": "OpenMotion native (HyperFrames 0.9.7 + GSAP 3.15.0)",
+ "inputs_sha": "9a4d2041f4b653a1b3d365529cddecdd3d760674295bd22cb76b176d6602b2d1"
+}
