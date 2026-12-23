@@ -417,6 +417,19 @@ def cmd_remove(a):
         print("state save:", storage.save())
 
 
+def cmd_redo(a):
+    """Replace chosen private uploads whose narration is incomplete (P-41). Only the ids given."""
+    from core import storage
+    from core.youtube import redo
+    storage.load()
+    con = _con()
+    sync_channels(con)
+    for line in redo.redo(con, a.videos, live=a.live):
+        print(line)
+    if a.live:
+        print("state save:", storage.save())
+
+
 def cmd_state(a):
     from core import storage
     print(storage.save() if a.action == "save" else storage.load())
@@ -446,6 +459,8 @@ def main(argv=None):
     s.set_defaults(f=cmd_set_render)
     s = sub.add_parser("qa"); s.add_argument("video", type=int)
     s.add_argument("--no-render", action="store_true", help="check the script only (does not mark qa_passed)"); s.set_defaults(f=cmd_qa)
+    s = sub.add_parser("redo-uploads"); s.add_argument("videos", type=int, nargs="+"); s.add_argument("--live", action="store_true")
+    s.set_defaults(f=cmd_redo)
     s = sub.add_parser("approve"); s.add_argument("video", type=int); s.add_argument("--reviewer", required=True); s.set_defaults(f=cmd_approve)
     s = sub.add_parser("reject"); s.add_argument("video", type=int); s.add_argument("--reason", required=True); s.set_defaults(f=cmd_reject)
     s = sub.add_parser("schedule"); s.add_argument("channel", help="channel id or 'all'"); s.add_argument("--days", type=int, default=14)

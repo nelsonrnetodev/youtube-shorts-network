@@ -119,3 +119,46 @@ def test_openai_voice_is_transcribed_cached_and_recorded(tmp_path, monkeypatch):
     assert narrate.cached_voice(s, [THEMES["ch08-words"]["voice"], v]) == v
     p = narrate.provenance(s, v)
     assert p["provider"] == "openai" and p["source"].startswith("OpenAI gpt-4o-mini-tts")
+
+
+def test_dropped_finds_skipped_sentences_but_not_numbers_read_aloud():
+    said = lambda t: [{"word": w} for w in t.split()]   # noqa: E731
+    words = "It cost 4,096 dollars. The keeper before me left. It holds us here.".split()
+    assert narrate.dropped(words, said("It cost 4 096 dollars the keeper before me left it holds us here")) == []
+    assert narrate.dropped(words, said("It cost 4 096 dollars the keeper before me left")) == ["It holds us here."]
+    assert narrate.dropped(words, said("It cost 4 096 dollars it holds us here")) == ["The keeper before me left."]
+
+
+def test_incomplete_openai_take_is_never_kept(tmp_path, monkeypatch):
+    import json
+    from core.production.themes import openai_voice
+    monkeypatch.setattr(narrate, "CACHE", tmp_path / "cache")
+    monkeypatch.setattr(narrate, "normalise", lambda src, dest: shutil.copy2(src, dest))
+    monkeypatch.setattr(narrate, "audio_seconds", lambda p: 44.0)
+    monkeypatch.setattr(narrate, "_join", lambda parts, pause=0.35: b"".join(parts))
+    s, v, calls = parse(SCRIPT), openai_voice("ch08-words"), []
+    full = [{"word": w["text"], "start": w["start"], "end": w["end"]} for w in _even(narrate.narration_text(s))]
+    monkeypatch.setattr(narrate, "openai_speech", lambda text, v: calls.append(text) or b"x")
+    monkeypatch.setattr(narrate, "openai_transcribe", lambda raw: full[:-5])
+    with pytest.raises(narrate.NarrationError, match="skipped part"):
+        narrate.synthesize(s, v, tmp_path / "a.mp3")
+    assert not list((tmp_path / "cache").glob("*")) and len(calls) > 4   # whole script twice, then by scene
+    # a cached incomplete take (bought before the check existed) is bought again
+    key = narrate.cache_key(narrate.narration_text(s), v)
+    narrate.CACHE.mkdir(parents=True, exist_ok=True)
+    (narrate.CACHE / f"{key}.raw.mp3").write_bytes(b"old")
+    (narrate.CACHE / f"{key}.json").write_text(json.dumps({"words": full[:-5]}))
+    assert narrate.cached_voice(s, [v]) is None
+    monkeypatch.setattr(narrate, "openai_transcribe", lambda raw: full)
+    narrate.synthesize(s, v, tmp_path / "b.mp3")
+    assert (tmp_path / "b.mp3").read_bytes() == b"x" and narrate.cached_voice(s, [v]) == v
+
+
+@pytest.mark.skipif(not shutil.which("ffmpeg"), reason="ffmpeg missing")
+def test_join_puts_a_pause_between_scenes(tmp_path):
+    import subprocess
+    f = tmp_path / "t.mp3"
+    subprocess.run(["ffmpeg", "-v", "error", "-f", "lavfi", "-i", "sine=d=1:r=24000", str(f)], check=True)
+    out = tmp_path / "j.mp3"
+    out.write_bytes(narrate._join([f.read_bytes(), f.read_bytes()], 0.5))
+    assert 2.4 < narrate.audio_seconds(out) < 2.8

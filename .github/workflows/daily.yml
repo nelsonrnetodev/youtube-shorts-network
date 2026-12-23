@@ -22,6 +22,10 @@ on:
         type: choice
         options: [plan, live, smoke]
         default: plan
+      redo:
+        description: "live only: video ids (e.g. 75 76) whose private upload is replaced because its narration is incomplete (P-41)"
+        type: string
+        default: ""
 permissions:
   contents: write
 concurrency:
@@ -99,6 +103,13 @@ jobs:
           name: smoke-preview
           path: renders/previews/*.mp4
           retention-days: 2
+      - name: Replace chosen private uploads (P-41)
+        if: inputs.mode == 'live' && inputs.redo != ''
+        env:
+          REDO: ${{ inputs.redo }}
+        run: |
+          [[ "$REDO" =~ ^[0-9]+(\ [0-9]+)*$ ]] || { echo "::error::redo takes video ids separated by spaces"; exit 1; }
+          python -m core.cli redo-uploads $REDO --live | tee -a "$GITHUB_STEP_SUMMARY"
       - name: Autopilot, one Short at a time (narrate, render, QA, approve, schedule, upload, save)
         if: inputs.mode != 'smoke'
         run: |

@@ -235,11 +235,56 @@ def cache_key(text: str, v: dict) -> str:
     return hashlib.sha256(blob.encode()).hexdigest()[:16]
 
 
+def dropped(words: list[str], got: list[dict]) -> list[str]:
+    """Script passages the voice never said: 3+ words in a row missing from the transcript, or any missing
+    ending. (gpt-4o-mini-tts stopped before the last sentences in 5 of 9 takes on 2026-12-23.)"""
+    a = [_norm(w) for w in words]
+    b = [n for n in (_norm(g.get("text", g.get("word", ""))) for g in got) if n]
+    return [" ".join(words[i1:i2]) for tag, i1, i2, j1, j2 in difflib.SequenceMatcher(None, a, b, autojunk=False).get_opcodes()
+            if tag != "equal" and (i2 - i1) - (j2 - j1) >= (1 if i2 == len(a) else 3)]
+
+
+def _join(parts: list[bytes], pause: float = 0.35) -> bytes:
+    """One mp3 out of several, with a pause between them."""
+    with tempfile.TemporaryDirectory() as tmp:
+        args, chain = [], ""
+        for i, p in enumerate(parts):
+            f = Path(tmp) / f"{i}.mp3"
+            f.write_bytes(p)
+            args += ["-i", str(f)]
+            chain += f"[{i}:a]aresample=24000,apad=pad_dur={pause if i < len(parts) - 1 else 0.05}[a{i}];"
+        chain += "".join(f"[a{i}]" for i in range(len(parts))) + f"concat=n={len(parts)}:v=0:a=1[o]"
+        out = Path(tmp) / "joined.mp3"
+        subprocess.run(["ffmpeg", "-y", "-v", "error", *args, "-filter_complex", chain, "-map", "[o]", "-c:a", "libmp3lame",
+                        "-b:a", "128k", str(out)], check=True)
+        return out.read_bytes()
+
+
+def openai_take(text: str, words: list[str], v: dict) -> tuple[bytes, list[dict]]:
+    """A complete take or an error: whole script twice, then scene by scene twice."""
+    lost: list[str] = []
+    for by_scene in (False, False, True, True):
+        raw = _join([openai_speech(p, v) for p in text.split("\n\n")]) if by_scene else openai_speech(text, v)
+        got = openai_transcribe(raw)
+        lost = dropped(words, got)
+        if not lost:
+            return raw, got
+    raise NarrationError(f"the voice skipped part of the script in every take: {'; '.join(lost)[:200]}")
+
+
+def _has_take(s: Script, v: dict) -> bool:
+    key = cache_key(narration_text(s), v)
+    if not (CACHE / f"{key}.raw.mp3").exists():
+        return False
+    if v.get("provider") != "openai":
+        return True
+    meta = CACHE / f"{key}.json"
+    return meta.exists() and not dropped(script_words(s), json.loads(meta.read_text())["words"])
+
+
 def cached_voice(s: Script, voices: list[dict]) -> dict | None:
     """The first of `voices` that already has a paid take of this script (re-rendering it is free)."""
-    text = narration_text(s)
-    return next((v for v in voices if v.get("provider", "openrouter") != "google"
-                 and (CACHE / f"{cache_key(text, v)}.raw.mp3").exists()), None)
+    return next((v for v in voices if v.get("provider", "openrouter") != "google" and _has_take(s, v)), None)
 
 
 def synthesize(s: Script, v: dict, out: Path, *, refresh: bool = False) -> list[tuple[float, float]]:
@@ -252,11 +297,10 @@ def synthesize(s: Script, v: dict, out: Path, *, refresh: bool = False) -> list[
         raise NarrationError(f"narration is {len(text)} characters; {v['model']} accepts {v.get('max_chars', 5000)}")
     key = cache_key(text, v)
     raw_mp3, meta = CACHE / f"{key}.raw.mp3", CACHE / f"{key}.json"
-    if refresh or not (raw_mp3.exists() and meta.exists()):
+    if refresh or not (raw_mp3.exists() and meta.exists() and _has_take(s, v)):
         source = "speech"
         if v.get("provider") == "openai":
-            raw = openai_speech(text, v)
-            got, source = openai_transcribe(raw), "transcription"
+            (raw, got), source = openai_take(text, words, v), "transcription"
         else:
             raw, got = openrouter_speech(text, v)
         if not got:
