@@ -1,0 +1,243 @@
+{
+ "channel": "ch03-business",
+ "date": "2026-12-23",
+ "topic": {
+  "working_title": "Southwest Sold a Plane and Kept the Schedule",
+  "pillar": "Near-Death Comebacks",
+  "format": "F1",
+  "hook": "H3",
+  "angle": "A money-losing airline gave up 1 of 4 planes and kept hourly service by turning planes around in 10 minutes.",
+  "why_it_works": "One decision with a concrete number, drawn with planes and coin stacks.",
+  "facts": [
+   {
+    "id": "f1",
+    "claim": "Southwest lost $3.8 million in 1971",
+    "source_url": "https://en.wikipedia.org/wiki/History_of_Southwest_Airlines",
+    "quote": "In 1971, Southwest lost $3.8 million."
+   },
+   {
+    "id": "f2",
+    "claim": "It lost $1.6 million in 1972",
+    "source_url": "https://en.wikipedia.org/wiki/History_of_Southwest_Airlines",
+    "quote": "In 1972 it lost $1.6 million."
+   },
+   {
+    "id": "f3",
+    "claim": "In October 1971 Southwest took a fourth 737 for hourly Dallas to Houston service, adding to the financial burden",
+    "source_url": "https://en.wikipedia.org/wiki/History_of_Southwest_Airlines",
+    "quote": "In October 1971 it took delivery of the fourth white tail 737 in order to offer hourly service on the Dallas to Houston route, increasing the financial burden further."
+   },
+   {
+    "id": "f4",
+    "claim": "The fourth 737 was offloaded in May 1972 at a small gain, the origin of the ten-minute turnaround",
+    "source_url": "https://en.wikipedia.org/wiki/History_of_Southwest_Airlines",
+    "quote": "Offloading the fourth 737 in May 1972, making a small gain on sale. This was the origin of Southwest's ten-minute aircraft turnarounds."
+   },
+   {
+    "id": "f5",
+    "claim": "Turnarounds were set at 25 minutes; hourly service with three aircraft required 10",
+    "source_url": "https://en.wikipedia.org/wiki/History_of_Southwest_Airlines",
+    "quote": "Southwest originally allocated 25 minutes to turnaround aircraft at airports, per PSA's recommendation. To continue to offer hourly service on Dallas to Houston with three aircraft required 10 minute turnarounds."
+   },
+   {
+    "id": "f6",
+    "claim": "Operations staff met the challenge, raising aircraft use and reducing costs",
+    "source_url": "https://en.wikipedia.org/wiki/History_of_Southwest_Airlines",
+    "quote": "Southwest's operations personnel met this challenge, substantially increasing aircraft utilization, materially reducing costs."
+   },
+   {
+    "id": "f7",
+    "claim": "Southwest made a $175,000 profit in 1973",
+    "source_url": "https://en.wikipedia.org/wiki/History_of_Southwest_Airlines",
+    "quote": "In 1973, it made a profit of $175,000."
+   },
+   {
+    "id": "f8",
+    "claim": "Profit came in 1973 after 10-minute turns, low fares and the move to Houston Hobby",
+    "source_url": "https://en.wikipedia.org/wiki/Lamar_Muse",
+    "quote": "Profitability came only in 1973, after inventing 10-minute aircraft turnarounds (thereby increasing aircraft use), discovering the power of low fares to stimulate discretionary travel and moving the airline's Houston base to Houston Hobby airport"
+   },
+   {
+    "id": "f9",
+    "claim": "Southwest's 1978 annual report said slowing turnarounds from 10 to 20 minutes in 1979 would require two more aircraft",
+    "source_url": "https://en.wikipedia.org/wiki/History_of_Southwest_Airlines",
+    "quote": "The impact of its 10 minute turnarounds was noted in its 1978 annual report, where it was stated that if, in 1979"
+   },
+   {
+    "id": "f10",
+    "claim": "With 20-minute turns the airline would need two more aircraft",
+    "source_url": "https://en.wikipedia.org/wiki/History_of_Southwest_Airlines",
+    "quote": "Southwest's turnarounds were to increase from 10 to 20 minutes, the airline would require another two aircraft to fly its schedule."
+   }
+  ],
+  "props": [
+   {
+    "id": "jetliner",
+    "new": true,
+    "what": "a 1970s twin-engine jet airliner (737 type), seen from above or in side profile",
+    "look": "flat paper-craft in ivory with gilt edges: one long rounded fuselage, two swept wings, one engine under each wing, tail fin, row of windows; no airline logo or livery; must read as an airliner on a phone against the dark table",
+    "moves": "unfolds from the fuselage outwards (wings, then tail) as p goes 0 to 1"
+   }
+  ]
+ },
+ "draft": {
+  "title": "Southwest Sold a Plane and Kept Its Hourly Flights",
+  "format": "F1",
+  "hook": "H3",
+  "pillar": "Near-Death Comebacks",
+  "unique_insight": "Giving up one of four planes pushed Southwest into the fast turnaround it became known for.",
+  "description": "In 1972, a money-losing Southwest Airlines sold one of its four planes and kept flying Dallas to Houston every hour. The answer was a 10-minute turnaround. Source: Wikipedia, History of Southwest Airlines and Lamar Muse.",
+  "tags": [
+   "business history",
+   "Southwest Airlines",
+   "case study",
+   "airlines",
+   "decisions"
+  ],
+  "fact_ids": [
+   "f1",
+   "f2",
+   "f3",
+   "f4",
+   "f5",
+   "f6",
+   "f7",
+   "f8",
+   "f9",
+   "f10"
+  ],
+  "scenes": [
+   {
+    "direction": "[ledger: 1972 | Southwest sold 1 plane ; obj=jetliner]",
+    "narration": "In 1972, a money-losing Southwest Airlines sold 1 plane and kept its hourly flights."
+   },
+   {
+    "direction": "[stack: 3.8 | million lost ; vs=1.6 ; unit=$ ; obj=jetliner]",
+    "narration": "It had lost $3.8 million in 1971. In 1972, it lost $1.6 million."
+   },
+   {
+    "direction": "[ledger: 1971 | a 4th 737 ; obj=jetliner]",
+    "narration": "In October 1971, it had added a 4th 737 to fly Dallas to Houston every hour. That made the money problem worse."
+   },
+   {
+    "direction": "[object: Cash | a small gain ; obj=coin]",
+    "narration": "So in May 1972, the 4th 737 became cash, sold at a small gain."
+   },
+   {
+    "direction": "[stack: 25 | minutes to turn ; vs=10 ; obj=jetliner]",
+    "narration": "The catch: turning a plane around was allotted 25 minutes. Hourly service with 3 planes required 10 minutes."
+   },
+   {
+    "direction": "[object: Dallas to Houston | every hour ; obj=jetliner]",
+    "narration": "The operations team managed it. With 3 planes, Dallas to Houston stayed every hour. Those planes worked much harder, and costs fell."
+   },
+   {
+    "direction": "[ledger: 1973 | $175,000 profit ; obj=coin]",
+    "narration": "In 1973, with low fares and a move to Houston's Hobby airport also helping, Southwest made a $175,000 profit."
+   },
+   {
+    "direction": "[span: 1972 | plane sold | 1978 | 2 more planes ; obj=jetliner ; a=coin ; b=jetliner]",
+    "narration": "The plane was sold in 1972. In its 1978 annual report, Southwest said that going from 10 to 20-minute turns would require 2 more planes. Those 10 minutes were worth 2 planes."
+   }
+  ]
+ },
+ "review": {
+  "verdict": "pass",
+  "scores": {
+   "accuracy": 8,
+   "originality": 8,
+   "hook": 8,
+   "clarity": 8,
+   "brand_fit": 9,
+   "policy": 10,
+   "visuals": 7
+  },
+  "issues": [
+   "The 25-minute figure rests on Wikipedia alone; the 10-minute turn is corroborated by Southwest and NPR."
+  ],
+  "edits": [
+   "Hook is a dated ledger stop, so no title covers the plane",
+   "No default red box: every shot names its object",
+   "Sale shown as cash; single plane labelled 'every hour', not '3 planes'",
+   "Closing shot: coins for the plane sold, two planes for '2 more planes'"
+  ]
+ },
+ "revisions": 0,
+ "agents": {
+  "researcher": "claude-code (sonnet)",
+  "writer": "claude-code (sonnet)",
+  "reviewer": "claude-code (opus)"
+ },
+ "dev": {
+  "date": "2026-12-23",
+  "props": [
+   "jetliner"
+  ],
+  "directions": "5af9cf51c77825b4",
+  "ok": true,
+  "problems": [],
+  "preview": "renders/previews/2026-12-23/ch03-business-2026-12-23-9/sheet.jpg",
+  "agent": "claude-code (opus)"
+ },
+ "previous_draft": {
+  "title": "Southwest Sold a Plane and Kept Its Hourly Flights",
+  "format": "F1",
+  "hook": "H3",
+  "pillar": "Near-Death Comebacks",
+  "unique_insight": "Giving up one of four planes pushed Southwest into the fast turnaround it became known for.",
+  "description": "In 1972, a money-losing Southwest Airlines sold one of its four planes and kept flying Dallas to Houston every hour. The answer was a 10-minute turnaround. Source: Wikipedia, History of Southwest Airlines and Lamar Muse.",
+  "tags": [
+   "business history",
+   "Southwest Airlines",
+   "case study",
+   "airlines",
+   "decisions"
+  ],
+  "fact_ids": [
+   "f1",
+   "f2",
+   "f3",
+   "f4",
+   "f5",
+   "f6",
+   "f7",
+   "f8",
+   "f9",
+   "f10"
+  ],
+  "scenes": [
+   {
+    "direction": "[ledger: 1972 | Southwest sold 1 plane ; obj=jetliner]",
+    "narration": "In 1972, a money-losing Southwest Airlines sold 1 plane and kept its hourly flights."
+   },
+   {
+    "direction": "[stack: 3.8 | million lost ; vs=1.6 ; unit=$ ; obj=coin]",
+    "narration": "It had lost $3.8 million in 1971. In 1972, it lost $1.6 million."
+   },
+   {
+    "direction": "[ledger: 1971 | a 4th 737 ; obj=jetliner]",
+    "narration": "In October 1971, it had added a 4th 737 to fly Dallas to Houston every hour. That made the money problem worse."
+   },
+   {
+    "direction": "[object: Cash | a small gain ; obj=coin]",
+    "narration": "So in May 1972, the 4th 737 became cash, sold at a small gain."
+   },
+   {
+    "direction": "[stack: 25 | minutes to turn ; vs=10 ; obj=jetliner]",
+    "narration": "The catch: turning a plane around was allotted 25 minutes. Hourly service with 3 planes required 10 minutes."
+   },
+   {
+    "direction": "[object: Dallas to Houston | every hour ; obj=jetliner]",
+    "narration": "The operations team managed it. With 3 planes, Dallas to Houston stayed every hour. Those planes worked much harder, and costs fell."
+   },
+   {
+    "direction": "[ledger: 1973 | $175,000 profit ; obj=coin]",
+    "narration": "In 1973, with low fares and a move to Houston's Hobby airport also helping, Southwest made a $175,000 profit."
+   },
+   {
+    "direction": "[span: 1972 | plane sold | 1978 | 2 more planes ; obj=jetliner ; a=coin ; b=jetliner]",
+    "narration": "The plane was sold in 1972. In its 1978 annual report, Southwest said that going from 10 to 20-minute turns would require 2 more planes. Those 10 minutes were worth 2 planes."
+   }
+  ]
+ }
+}

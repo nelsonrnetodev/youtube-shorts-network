@@ -1,0 +1,207 @@
+{
+ "channel": "ch05-history",
+ "date": "2026-12-23",
+ "topic": {
+  "working_title": "The Sunday the Railroads Changed the Time",
+  "pillar": "Strange but True",
+  "format": "F1",
+  "hook": "H1",
+  "angle": "Railroads, not Congress, moved most cities onto time zones; federal law caught up in 1918.",
+  "why_it_works": "Everyone lives by time zones and few know who set them.",
+  "facts": [
+   {
+    "id": "f1",
+    "claim": "On November 18, 1883, US and Canadian railroads started standard time in time zones.",
+    "source_url": "https://en.wikipedia.org/wiki/Standard_time_in_the_United_States",
+    "quote": "On November 18, 1883, United States and Canadian railroads instituted standard time in time zones."
+   },
+   {
+    "id": "f2",
+    "claim": "Before then, time was kept by a well-known clock, for example on a church steeple.",
+    "source_url": "https://en.wikipedia.org/wiki/Standard_time_in_the_United_States",
+    "quote": "maintained by some well-known clock (for example, on a church steeple or in a jeweler's window)"
+   },
+   {
+    "id": "f3",
+    "claim": "William Frederick Allen proposed replacing 50 railway times with five time zones.",
+    "source_url": "https://en.wikipedia.org/wiki/Standard_time_in_the_United_States",
+    "quote": "He proposed replacing the 50 railway times with five time zones."
+   },
+   {
+    "id": "f4",
+    "claim": "On November 17, 1883, the Indianapolis Sentinel lamented that the sun was no longer to boss the job.",
+    "source_url": "https://en.wikipedia.org/wiki/Standard_time_in_the_United_States",
+    "quote": "On November 17, 1883, the Indianapolis Sentinel lamented that \"the sun is no longer to boss the job\""
+   },
+   {
+    "id": "f5",
+    "claim": "Standard Railway Time was adopted by most cities and was locally controversial for nearly a decade.",
+    "source_url": "https://www.nist.gov/pml/time-and-frequency-division/popular-links/walk-through-time/walk-through-time-world-time-scales",
+    "quote": "This Standard Railway Time, adopted by most cities, was the subject of much local controversy for nearly a decade following its inception."
+   },
+   {
+    "id": "f6",
+    "claim": "Standard time zones were established in US law by the Standard Time Act on March 19, 1918.",
+    "source_url": "https://en.wikipedia.org/wiki/Standard_time_in_the_United_States",
+    "quote": "Standard time in time zones was established in U.S. law in the Standard Time Act on March 19, 1918"
+   },
+   {
+    "id": "f7",
+    "claim": "Before then, time of day was a local matter and most cities and towns used local solar time.",
+    "source_url": "https://en.wikipedia.org/wiki/Standard_time_in_the_United_States",
+    "quote": "time of day was a local matter, and most cities and towns used some form of local solar time"
+   }
+  ]
+ },
+ "draft": {
+  "title": "Railroads Changed the Clock Before Congress Did",
+  "format": "F1",
+  "hook": "H1",
+  "pillar": "Strange but True",
+  "unique_insight": "Railroads and most cities switched to standard time long before federal law did.",
+  "description": "On November 18, 1883, railroads in the United States and Canada moved to standard time. Federal law caught up in 1918. Sources: Wikipedia, Standard time in the United States; NIST, A Walk Through Time.",
+  "tags": [
+   "history",
+   "time zones",
+   "railroads",
+   "standard time",
+   "1883",
+   "strange but true"
+  ],
+  "fact_ids": [
+   "f1",
+   "f2",
+   "f3",
+   "f4",
+   "f5",
+   "f6",
+   "f7"
+  ],
+  "scenes": [
+   {
+    "direction": "[stamp: November 18, 1883 | Standard time ; draw=train]",
+    "narration": "November 18, 1883. Railroads in the United States and Canada are switching to standard time. They're changing what time it is."
+   },
+   {
+    "direction": "[plate: Local sun time | A well-known clock ; draw=gear]",
+    "narration": "Until now, time is a local matter. Most cities and towns use some form of local sun time, kept by a well-known clock, like one on a church steeple."
+   },
+   {
+    "direction": "[split: Railway times | 50 | Proposed zones | five ; a=train ; b=gear]",
+    "narration": "The trains run on 50 different railway times. One man, William Frederick Allen, has proposed replacing them all with five time zones."
+   },
+   {
+    "direction": "[telex: to boss the job | The sun is no longer ; draw=document ; head=INDIANAPOLIS SENTINEL]",
+    "narration": "Not everyone cheers. On November 17, the day before, the Indianapolis Sentinel laments that \"the sun is no longer to boss the job.\""
+   },
+   {
+    "direction": "[plate: Most cities | local controversy ; draw=crowd]",
+    "narration": "Still, most cities adopt this railway time. It stays the subject of local controversy for nearly a decade."
+   },
+   {
+    "direction": "[plate: March 19, 1918 | Standard Time Act ; draw=document]",
+    "narration": "And Congress? Its Standard Time Act puts time zones into federal law on March 19, 1918."
+   },
+   {
+    "direction": "[reveal: The trains went first ; mark=train]",
+    "narration": "So if your town had kept its own sun time, what would your clock say? In this story, the law came later. The trains went first."
+   }
+  ]
+ },
+ "review": {
+  "verdict": "pass",
+  "scores": {
+   "accuracy": 9,
+   "originality": 7,
+   "hook": 8,
+   "clarity": 8,
+   "brand_fit": 8,
+   "policy": 9,
+   "visuals": 7
+  },
+  "issues": [
+   "'At noon' is not in any verified fact.",
+   "Generic landmass stood for the US and Canada; modern skyline stood for 1883 towns.",
+   "Telex fragment made no sense; closing shot circled the map, not the train.",
+   "Zones line could read as adopted rather than proposed."
+  ],
+  "edits": [
+   "Noon removed; opening names standard time and shows a train.",
+   "Skyline replaced by clockwork; map no longer used.",
+   "Split labelled 'Proposed zones' and the repeated line cut.",
+   "Telex shows the quote in two readable lines.",
+   "1918 date moved from a stamp to the banner so it is readable.",
+   "'Most cities' label changed from 'nearly a decade' to 'local controversy'."
+  ]
+ },
+ "revisions": 0,
+ "agents": {
+  "researcher": "claude-code (sonnet)",
+  "writer": "claude-code (sonnet)",
+  "reviewer": "claude-code (opus)"
+ },
+ "dev": {
+  "date": "2026-12-23",
+  "props": [],
+  "directions": "ab9fbe5bc5b49f55",
+  "ok": true,
+  "problems": [],
+  "preview": "renders/previews/2026-12-23/ch05-history-2026-12-23-9/sheet.jpg",
+  "agent": "claude-code (opus)"
+ },
+ "previous_draft": {
+  "title": "Railroads Changed the Clock Before Congress Did",
+  "format": "F1",
+  "hook": "H1",
+  "pillar": "Strange but True",
+  "unique_insight": "Railroads and most cities switched to standard time long before federal law did.",
+  "description": "On November 18, 1883, railroads in the United States and Canada moved to standard time. Federal law caught up in 1918. Sources: Wikipedia, Standard time in the United States; NIST, A Walk Through Time.",
+  "tags": [
+   "history",
+   "time zones",
+   "railroads",
+   "standard time",
+   "1883",
+   "strange but true"
+  ],
+  "fact_ids": [
+   "f1",
+   "f2",
+   "f3",
+   "f4",
+   "f5",
+   "f6",
+   "f7"
+  ],
+  "scenes": [
+   {
+    "direction": "[stamp: November 18, 1883 | Standard time ; draw=train]",
+    "narration": "November 18, 1883. Railroads in the United States and Canada are switching to standard time. They're changing what time it is."
+   },
+   {
+    "direction": "[plate: Local sun time | A well-known clock ; draw=gear]",
+    "narration": "Until now, time is a local matter. Most cities and towns use some form of local sun time, kept by a well-known clock, like one on a church steeple."
+   },
+   {
+    "direction": "[split: Railway times | 50 | Proposed zones | five ; a=train ; b=gear]",
+    "narration": "Behind the idea is a proposal by William Frederick Allen: replace the 50 railway times with five time zones."
+   },
+   {
+    "direction": "[telex: to boss the job | The sun is no longer ; draw=document ; head=INDIANAPOLIS SENTINEL]",
+    "narration": "Not everyone cheers. On November 17, the day before, the Indianapolis Sentinel laments that \"the sun is no longer to boss the job.\""
+   },
+   {
+    "direction": "[plate: Most cities | local controversy ; draw=crowd]",
+    "narration": "Still, most cities adopt this railway time. It stays the subject of local controversy for nearly a decade."
+   },
+   {
+    "direction": "[plate: March 19, 1918 | Standard Time Act ; draw=document]",
+    "narration": "And Congress? Its Standard Time Act puts time zones into federal law on March 19, 1918."
+   },
+   {
+    "direction": "[reveal: The trains went first ; mark=train]",
+    "narration": "So if your town had kept its own sun time, what would your clock say? In this story, the law came later. The trains went first."
+   }
+  ]
+ }
+}

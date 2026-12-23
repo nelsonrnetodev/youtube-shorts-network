@@ -75,11 +75,43 @@
    }
   ]
  },
- "review": {},
+ "review": {
+  "verdict": "reject",
+  "scores": {
+   "accuracy": 10,
+   "originality": 3,
+   "hook": 6,
+   "clarity": 4,
+   "brand_fit": 6,
+   "policy": 9,
+   "visuals": 3
+  },
+  "issues": [
+   "Repeats the channel's own 2026-12-19 film 'Don't Open the Toll Booth Window at 3:12 A.M.': voicemail on a found phone, Ezra's own voice, warning about 3:12.",
+   "The payphone is drawn as a smartphone and the bus stop as a station corridor.",
+   "The dark secret and the warning are never told; the twist is stated twice; labels read 'Place / bus-stop-shelter'."
+  ],
+  "edits": []
+ },
  "revisions": 0,
  "agents": {
   "researcher": "openai gpt-4.1-mini",
   "writer": "openai gpt-4.1-mini",
   "reviewer": "claude-code (opus)"
+ },
+ "dev": {
+  "date": "2026-12-23",
+  "props": [],
+  "directions": "734707da29942ac4",
+  "ok": true,
+  "problems": [],
+  "preview": "renders/previews/2026-12-23/ch09-horror-2026-12-23-2/sheet.jpg",
+  "agent": "claude-code (opus)"
+ },
+ "result": {
+  "script": "",
+  "problems": [
+   "reviewer did not pass it: reject {'accuracy': 10, 'originality': 3, 'hook': 6, 'clarity': 4, 'brand_fit': 6, 'policy': 9, 'visuals': 3}"
+  ]
  }
 }

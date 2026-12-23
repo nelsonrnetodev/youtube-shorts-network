@@ -21,6 +21,92 @@
   ]
  },
  "draft": {
+  "title": "Rule One: Never Replace the Last Candle",
+  "format": "F3",
+  "hook": "H1",
+  "pillar": "Rules Horror",
+  "unique_insight": "The candle was never keeping something out of the lighthouse. It keeps its keepers in.",
+  "description": "Ezra Vale takes the night shift at a lighthouse with one rule: never replace the last candle. After hours of burning, it is still full. All stories are original fiction.",
+  "tags": [
+   "horror",
+   "scary story",
+   "original fiction",
+   "rules horror",
+   "lighthouse",
+   "night shift",
+   "Ezra Vale",
+   "after three twelve"
+  ],
+  "fact_ids": [],
+  "scenes": [
+   {
+    "direction": "[closer: The last candle ; obj=candle ; note=rule one]",
+    "narration": "Rule one of the night shift at the lighthouse: never replace the last candle."
+   },
+   {
+    "direction": "[scene: The lighthouse | night shift ; view=desk ; figure=none]",
+    "narration": "My name is Ezra Vale. I took the night shift nobody wanted. One desk. One rulebook. One candle, already burning."
+   },
+   {
+    "direction": "[closer: Hours later ; obj=candle ; note=still full]",
+    "narration": "Hours later, it hasn't melted. Not one drop of wax. It is still full."
+   },
+   {
+    "direction": "[crossed: The flame holds the lighthouse here. | not the lighthouse]",
+    "narration": "In the rulebook, one line is crossed out. The flame holds the lighthouse here. And beside it, in red: not the lighthouse."
+   },
+   {
+    "direction": "[scene: The window | it should be dawn ; view=window ; figure=none ; light=moon]",
+    "narration": "Then what does it hold? I look out of the window. By now, it should be dawn. It is still night."
+   },
+   {
+    "direction": "[scene: The stairs | the keeper before me ; view=stairs ; figure=far ; at=someone]",
+    "narration": "I take the stairs down, to leave. The light fails, and someone is standing there. The keeper before me. Still on his shift."
+   },
+   {
+    "direction": "[reveal: It holds us here. ; view=stairs ; match=still full ; series=Ezra Vale · The Last Candle]",
+    "narration": "He looks past me, up at the light. The candle is still full. And now I know what it holds. It holds us here."
+   }
+  ]
+ },
+ "review": {
+  "verdict": "pass",
+  "scores": {
+   "accuracy": 10,
+   "originality": 8,
+   "hook": 8,
+   "clarity": 8,
+   "brand_fit": 9,
+   "policy": 10,
+   "visuals": 7
+  },
+  "issues": [
+   "The draft explained its twist in scene 4 and then repeated it: no escalation, no turn, no ending.",
+   "Labels read 'Place / room' and prompt text such as 'candle flame flickers once stronger'; view=ladder does not exist and fell back to an office hallway."
+  ],
+  "edits": [
+   "Kept the hook, the candle that never burns down and the closing line 'It holds us here'",
+   "Moved the explanation to a crossed-out rule, added dawn that never comes and the previous keeper",
+   "Replaced prompt-like labels with spoken words; varied shots",
+   "Fiction label in the description"
+  ]
+ },
+ "revisions": 0,
+ "agents": {
+  "researcher": "openai gpt-4.1-mini",
+  "writer": "openai gpt-4.1-mini",
+  "reviewer": "claude-code (opus)"
+ },
+ "dev": {
+  "date": "2026-12-23",
+  "props": [],
+  "directions": "710f877a11fc2afe",
+  "ok": true,
+  "problems": [],
+  "preview": "renders/previews/2026-12-23/ch09-horror-2026-12-23-1/sheet.jpg",
+  "agent": "claude-code (opus)"
+ },
+ "previous_draft": {
   "title": "Rule One: Never Replace the Last Candle at the Lighthouse",
   "format": "F3",
   "hook": "H1",
@@ -66,12 +152,5 @@
     "narration": "And when dawn comes, the last candle remains, never replaced—and never gone."
    }
   ]
- },
- "review": {},
- "revisions": 0,
- "agents": {
-  "researcher": "openai gpt-4.1-mini",
-  "writer": "openai gpt-4.1-mini",
-  "reviewer": "claude-code (opus)"
  }
 }

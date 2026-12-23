@@ -1,0 +1,190 @@
+{
+ "channel": "ch07-maps",
+ "date": "2026-12-23",
+ "topic": {
+  "working_title": "This Country’s Border Follows a River — Except When It Doesn’t",
+  "pillar": "Weird Borders",
+  "format": "F2",
+  "hook": "H1",
+  "angle": "A country’s border mostly traces a river but sharply deviates in places due to historical treaties.",
+  "why_it_works": "Explains a visually striking border anomaly with a concise geopolitical story that fascinates map lovers.",
+  "props": [
+   {
+    "id": "P3",
+    "new": true,
+    "what": "zoomed in satellite-styled map along India-Bangladesh border by the Ganges/Padma river",
+    "look": "modern satellite tones with river in blue",
+    "moves": "follow river line, then highlight border curve deviations with red"
+   }
+  ],
+  "facts": [
+   {
+    "id": "f1",
+    "claim": "The India-Bangladesh border is 4,096 km long.",
+    "source_url": "https://en.wikipedia.org/wiki/India%E2%80%93Bangladesh_border",
+    "quote": "Length 4,096 km (2,545 mi)"
+   },
+   {
+    "id": "f2",
+    "claim": "The border was established on 17 August 1947 following the Partition of British India.",
+    "source_url": "https://en.wikipedia.org/wiki/India%E2%80%93Bangladesh_border",
+    "quote": "Established 17 August 1947 Creation of the Radcliffe Line by Sir Cyril Radcliffe due to the Partition of British India"
+   },
+   {
+    "id": "f3",
+    "claim": "The border shape was last changed on 7 May 2015 after an exchange of enclaves and simplification of land boundaries.",
+    "source_url": "https://en.wikipedia.org/wiki/India%E2%80%93Bangladesh_border",
+    "quote": "Current shape 7 May 2015 Exchange of enclaves , simplification of land boundaries"
+   },
+   {
+    "id": "f4",
+    "claim": "A general principle was agreed that in all cases of river line boundaries the midstream would be regarded as the border.",
+    "source_url": "https://en.wikipedia.org/wiki/India%E2%80%93Bangladesh_border",
+    "quote": "It was decided that in all cases of river line boundaries the midstream would be regarded as the border."
+   },
+   {
+    "id": "f5",
+    "claim": "The India-Bangladesh border has many deviations due to the exchange of enclaves and historical disputes, including around places like Muhurichar island.",
+    "source_url": "https://en.wikipedia.org/wiki/India%E2%80%93Bangladesh_border",
+    "quote": "The undemarcated borders between the nations were also finally solved with respect to Daikhata-Dumabari, Muhurichar (an island in the Muhuri River ), and Pyrdiwah."
+   }
+  ]
+ },
+ "draft": {
+  "title": "Where Do You Draw a Border Through a River?",
+  "format": "F2",
+  "hook": "H1",
+  "pillar": "Weird Borders",
+  "unique_insight": "India and Bangladesh share a 4,096 km border drawn in 1947: on rivers the midstream was chosen as the line, while the land parts only got their current shape in 2015, after an exchange of enclaves.",
+  "description": "India and Bangladesh share a border 4,096 km long. For its river stretches, the midstream was chosen as the line. On land, it took an exchange of enclaves to reach the current shape in 2015. Source: Wikipedia, India-Bangladesh border. Map data: Natural Earth.",
+  "tags": [
+   "borders",
+   "India",
+   "Bangladesh",
+   "maps",
+   "geography",
+   "Radcliffe Line",
+   "enclaves"
+  ],
+  "fact_ids": [
+   "f1",
+   "f2",
+   "f3",
+   "f4"
+  ],
+  "scenes": [
+   {
+    "direction": "[locate: Midstream | A river in the way ; lon=88.6 ; lat=24.35 ; span=3 ; focus=India,Bangladesh]",
+    "narration": "Where do you draw a border when there's a river in the way? Here, it was decided: midstream. Right down the middle of the water."
+   },
+   {
+    "direction": "[highlight: One long border | 4,096 km ; focus=India,Bangladesh]",
+    "narration": "This is the border between India and Bangladesh. One long border: 4,096 km."
+   },
+   {
+    "direction": "[seal: 1947]",
+    "narration": "It dates from 1947 and the Partition of British India. It's called the Radcliffe Line, after Sir Cyril Radcliffe, who created it."
+   },
+   {
+    "direction": "[locate: Enclaves | On land ; lon=88.95 ; lat=26.3 ; span=2 ; focus=India,Bangladesh]",
+    "narration": "But a river can only draw part of a line. On land, the border left enclaves: pieces of one country sitting inside the other."
+   },
+   {
+    "direction": "[swap: Enclaves | Exchanged | Simplified]",
+    "narration": "So the enclaves were exchanged, and the land boundaries were simplified."
+   },
+   {
+    "direction": "[reveal: Current shape: 2015 ; focus=India,Bangladesh ; home=India]",
+    "narration": "That gave this border its current shape in 2015. So, does your country have a border that follows a river?"
+   }
+  ]
+ },
+ "review": {
+  "verdict": "pass",
+  "scores": {
+   "accuracy": 9,
+   "originality": 7,
+   "hook": 8,
+   "clarity": 8,
+   "brand_fit": 8,
+   "policy": 9,
+   "visuals": 7
+  },
+  "issues": [
+   "The draft claimed the border mostly follows a single river, the Ganges: no verified fact says so, and it is untrue of the whole border.",
+   "Treaties were said to cause the odd shapes; the source says the exchange simplified them.",
+   "Muhurichar shot had invented coordinates and 'distance unknown' on screen, and the source page is inconsistent on that dispute.",
+   "Two maps showed the whole world, one shot was blank, and a cafe scene illustrated the river rule."
+  ],
+  "edits": [
+   "New title, hook and through-line: midstream on rivers, enclaves on land, current shape in 2015",
+   "Removed the single-river claim and Muhurichar (f5)",
+   "Rebuilt all shots with real focus countries and coordinates",
+   "Cited source by name"
+  ]
+ },
+ "revisions": 0,
+ "agents": {
+  "researcher": "openai gpt-4.1-mini",
+  "writer": "openai gpt-4.1-mini",
+  "reviewer": "claude-code (opus)"
+ },
+ "dev": {
+  "date": "2026-12-23",
+  "props": [],
+  "directions": "d3db1e4938f12e14",
+  "ok": true,
+  "problems": [],
+  "preview": "renders/previews/2026-12-23/ch07-maps-2026-12-23-1/sheet.jpg",
+  "agent": "claude-code (opus)"
+ },
+ "previous_draft": {
+  "title": "Where Do You Draw a Border Through a River?",
+  "format": "F2",
+  "hook": "H1",
+  "pillar": "Weird Borders",
+  "unique_insight": "India and Bangladesh share a 4,096 km border drawn in 1947: on rivers the midstream was chosen as the line, while the land parts only got their current shape in 2015, after an exchange of enclaves.",
+  "description": "India and Bangladesh share a border 4,096 km long. For its river stretches, the midstream was chosen as the line. On land, it took an exchange of enclaves to reach the current shape in 2015. Source: Wikipedia, India-Bangladesh border. Map data: Natural Earth.",
+  "tags": [
+   "borders",
+   "India",
+   "Bangladesh",
+   "maps",
+   "geography",
+   "Radcliffe Line",
+   "enclaves"
+  ],
+  "fact_ids": [
+   "f1",
+   "f2",
+   "f3",
+   "f4"
+  ],
+  "scenes": [
+   {
+    "direction": "[locate: Midstream | A river in the way ; lon=88.6 ; lat=24.35 ; span=3 ; focus=India,Bangladesh]",
+    "narration": "Where do you draw a border when there's a river in the way? Here, it was decided: midstream. Right down the middle of the water."
+   },
+   {
+    "direction": "[highlight: One long border | 4,096 km ; focus=India,Bangladesh]",
+    "narration": "This is the border between India and Bangladesh. One long border: 4,096 km."
+   },
+   {
+    "direction": "[seal: 1947 | The Radcliffe Line]",
+    "narration": "It dates from 1947 and the Partition of British India. It's called the Radcliffe Line, after Sir Cyril Radcliffe, who created it."
+   },
+   {
+    "direction": "[locate: Enclaves | On land ; lon=88.95 ; lat=26.3 ; span=2 ; focus=India,Bangladesh]",
+    "narration": "But a river can only draw part of a line. On land, the border left enclaves: pieces of one country sitting inside the other."
+   },
+   {
+    "direction": "[swap: Enclaves | Exchanged | Simplified]",
+    "narration": "So the enclaves were exchanged, and the land boundaries were simplified."
+   },
+   {
+    "direction": "[reveal: Current shape: 2015 ; focus=India,Bangladesh ; home=India]",
+    "narration": "That gave this border its current shape in 2015. So, does your country have a border that follows a river?"
+   }
+  ]
+ }
+}

@@ -1,0 +1,179 @@
+{
+ "channel": "ch01-space",
+ "date": "2026-12-23",
+ "topic": {
+  "working_title": "The Myth That Black Holes Suck Everything In",
+  "pillar": "Space Myths",
+  "format": "F4",
+  "hook": "H3",
+  "angle": "Black holes don’t literally suck objects like a vacuum; their gravity works like any other massive body, influencing things only if they’re close enough.",
+  "why_it_works": "Debunking this common myth uses precise physics to clarify a widespread misunderstanding, delivering key knowledge in a compact, memorable format.",
+  "props": [
+   {
+    "id": "blackhole",
+    "new": false,
+    "what": "stylized black hole silhouette with accretion disk",
+    "look": "dark circular core with brightly glowing orange-red accretion disk spinning around it",
+    "moves": "accretion disk gradually spins and emits flickering light"
+   },
+   {
+    "id": "satellite",
+    "new": true,
+    "what": "satellite orbiting outside black hole’s gravity sphere",
+    "look": "small, simple geometric satellite with two solar panels extended",
+    "moves": "orbits smoothly around black hole at a fixed radius"
+   }
+  ],
+  "facts": [
+   {
+    "id": "f1",
+    "claim": "The external gravitational field of a black hole is identical to that of any other body of the same mass, from far away.",
+    "source_url": "https://en.wikipedia.org/wiki/Black_hole#Gravitational_effect",
+    "quote": "surroundings, from far away, the external gravitational field of a black hole is identical to that of any other body of the same mass. [ 60 ]"
+   },
+   {
+    "id": "f2",
+    "claim": "Black holes do not suck objects in like a vacuum, but their gravity influences things only if they're close enough.",
+    "source_url": "https://en.wikipedia.org/wiki/Black_hole#Gravitational_effect",
+    "quote": "surroundings, from far away, the external gravitational field of a black hole is identical to that of any other body of the same mass. [ 60 ]"
+   },
+   {
+    "id": "f3",
+    "claim": "Black holes typically form when massive stars collapse as part of a supernova event at the end of their life cycle.",
+    "source_url": "https://en.wikipedia.org/wiki/Black_hole#Gravitational_effect",
+    "quote": "Black holes typically form as part of a supernova event when massive stars collapse at the end of their life cycle ."
+   },
+   {
+    "id": "f4",
+    "claim": "After formation, a black hole can grow by absorbing mass from its surroundings, including stars and gas clouds.",
+    "source_url": "https://en.wikipedia.org/wiki/Black_hole#Gravitational_effect",
+    "quote": "After a black hole has formed, it can grow by absorbing mass from its surroundings. Supermassive black holes of millions of solar masses may form by absorbing stars and merging with other black holes, or via direct collapse of gas clouds ."
+   }
+  ]
+ },
+ "draft": {
+  "title": "Black Holes Don’t Suck Everything In. Here’s Why.",
+  "format": "F4",
+  "hook": "H3",
+  "pillar": "Space Myths",
+  "unique_insight": "Swap a star for a black hole of the same mass and, from far away, the gravity is identical.",
+  "description": "Do black holes suck in everything around them? No. From far away, a black hole's gravity is identical to that of any other body of the same mass. Source: Wikipedia, Black hole.",
+  "tags": [
+   "black holes",
+   "space myths",
+   "gravity",
+   "astronomy"
+  ],
+  "fact_ids": [
+   "f1",
+   "f4"
+  ],
+  "scenes": [
+   {
+    "direction": "[body: Black hole | Not a vacuum cleaner ; type=blackhole]",
+    "narration": "Black holes are not cosmic vacuum cleaners."
+   },
+   {
+    "direction": "[travel: Star | Black hole | Sucking in everything? ; what=the myth]",
+    "narration": "The popular idea is a hole in space, sucking in everything around it."
+   },
+   {
+    "direction": "[orbit: Star | Satellite | Swap that star ; center=sun ; orbiter=satellite]",
+    "narration": "So picture a satellite circling far from a star. Now swap that star for a black hole of the same mass."
+   },
+   {
+    "direction": "[orbit: Black hole | Satellite | Identical gravity ; center=blackhole ; orbiter=satellite]",
+    "narration": "From that far away, the gravity is identical. The black hole pulls on the satellite exactly as the star did."
+   },
+   {
+    "direction": "[body: Black hole | Absorbing mass ; type=blackhole]",
+    "narration": "Black holes can still grow, by absorbing mass from their surroundings. But they have no special suction."
+   },
+   {
+    "direction": "[reveal: Far away: same mass, same pull ; body=blackhole]",
+    "narration": "It is ordinary gravity. Far away, same mass, same pull."
+   }
+  ]
+ },
+ "review": {
+  "verdict": "pass",
+  "scores": {
+   "accuracy": 9,
+   "originality": 7,
+   "hook": 8,
+   "clarity": 8,
+   "brand_fit": 8,
+   "policy": 9,
+   "visuals": 7
+  },
+  "issues": [
+   "Title and opening were about Venus, a topic already published, not black holes.",
+   "'Only pulls objects close enough' is not supported by the quoted source and is wrong physics; it was in most lines.",
+   "Black hole drawn as grey rock, clipped stage-direction labels, a shot of an undrawn vacuum cleaner, misleading 1:1 size comparison."
+  ],
+  "edits": [
+   "Title, opening, description and insight rewritten from f1.",
+   "Range claim removed; f2 no longer cited, f4 cited for growth.",
+   "New star/black hole swap told with two matching orbit shots; fill and scale shots dropped; labels are short spoken words."
+  ]
+ },
+ "revisions": 0,
+ "agents": {
+  "researcher": "openai gpt-4.1-mini",
+  "writer": "openai gpt-4.1-mini",
+  "reviewer": "claude-code (opus)"
+ },
+ "dev": {
+  "date": "2026-12-23",
+  "props": [],
+  "directions": "cd46f538e29ba9f5",
+  "ok": true,
+  "problems": [],
+  "preview": "renders/previews/2026-12-23/ch01-space-2026-12-23-1/sheet.jpg",
+  "agent": "claude-code (opus)"
+ },
+ "previous_draft": {
+  "title": "Black Holes Don’t Suck Everything In. Here’s Why.",
+  "format": "F4",
+  "hook": "H3",
+  "pillar": "Space Myths",
+  "unique_insight": "Swap a star for a black hole of the same mass and, from far away, the gravity is identical.",
+  "description": "Do black holes suck in everything around them? No. From far away, a black hole's gravity is identical to that of any other body of the same mass. Source: Wikipedia, Black hole.",
+  "tags": [
+   "black holes",
+   "space myths",
+   "gravity",
+   "astronomy"
+  ],
+  "fact_ids": [
+   "f1",
+   "f4"
+  ],
+  "scenes": [
+   {
+    "direction": "[body: Black hole | Not a vacuum cleaner ; type=blackhole]",
+    "narration": "Black holes are not cosmic vacuum cleaners."
+   },
+   {
+    "direction": "[travel: Star | Black hole | Sucking in everything? ; what=the myth]",
+    "narration": "The popular idea is a hole in space, sucking in everything around it."
+   },
+   {
+    "direction": "[orbit: Star | Satellite | Far from a star ; center=sun ; orbiter=satellite]",
+    "narration": "So picture a satellite circling far from a star. Now swap that star for a black hole of the same mass."
+   },
+   {
+    "direction": "[orbit: Black hole | Satellite | Identical gravity ; center=blackhole ; orbiter=satellite]",
+    "narration": "From that far away, the gravity is identical. The black hole pulls on the satellite exactly as the star did."
+   },
+   {
+    "direction": "[body: Black hole | Absorbing mass ; type=blackhole]",
+    "narration": "Black holes can still grow, by absorbing mass from their surroundings. But they have no special suction."
+   },
+   {
+    "direction": "[reveal: Far away: same mass, same pull ; body=blackhole]",
+    "narration": "It is ordinary gravity. Far away, same mass, same pull."
+   }
+  ]
+ }
+}

@@ -1,0 +1,204 @@
+{
+ "channel": "ch10-psychology",
+ "date": "2026-12-23",
+ "topic": {
+  "working_title": "Smoke Poured In. 5 of 8 Groups Never Reported It",
+  "pillar": "Social Behavior",
+  "format": "F1",
+  "hook": "H2",
+  "angle": "In a staged smoke emergency, most groups of students never reported the smoke.",
+  "why_it_works": "Viewers are sure they would speak up; the result tests that.",
+  "props": [],
+  "facts": [
+   {
+    "id": "f1",
+    "claim": "In 1968 Latané and Darley staged an emergency using Columbia University students.",
+    "source_url": "https://en.wikipedia.org/wiki/Bystander_effect",
+    "quote": "Latane and Darley (1968) staged an emergency using Columbia University students."
+   },
+   {
+    "id": "f2",
+    "claim": "Students filled in a questionnaire alone or with strangers while they waited.",
+    "source_url": "https://en.wikipedia.org/wiki/Bystander_effect",
+    "quote": "The students were placed in a room—either alone, with two strangers or with three strangers to complete a questionnaire while they waited for the experimenter to return."
+   },
+   {
+    "id": "f3",
+    "claim": "Smoke was pumped into the room through a wall vent.",
+    "source_url": "https://en.wikipedia.org/wiki/Bystander_effect",
+    "quote": "While they were completing the questionnaire, smoke was pumped into the room through a wall vent to simulate an emergency."
+   },
+   {
+    "id": "f4",
+    "claim": "Students alone noticed within 5 seconds; students in groups took up to 20 seconds.",
+    "source_url": "https://en.wikipedia.org/wiki/Bystander_effect",
+    "quote": "When students were working alone they noticed the smoke almost immediately (within 5 seconds). However, students who were working in groups took longer (up to 20 seconds) to notice the smoke."
+   },
+   {
+    "id": "f5",
+    "claim": "No one from five of eight groups reported the smoke at all.",
+    "source_url": "https://en.wikipedia.org/wiki/Bystander_effect",
+    "quote": "by the end of the experiment, no one from five of eight groups had reported the smoke at all."
+   },
+   {
+    "id": "f6",
+    "claim": "The smoke grew thick enough to irritate eyes or cause coughing.",
+    "source_url": "https://en.wikipedia.org/wiki/Bystander_effect",
+    "quote": "the smoke which had become so thick that it was obscuring their vision, irritating their eyes or causing them to cough"
+   },
+   {
+    "id": "f7",
+    "claim": "A meta-analysis found the bystander effect weaker when situations were perceived as dangerous.",
+    "source_url": "https://en.wikipedia.org/wiki/Bystander_effect",
+    "quote": "The bystander effect was attenuated when situations were perceived as dangerous (compared with non-dangerous)"
+   },
+   {
+    "id": "f8",
+    "claim": "The bystander experiments by Darley and Latané led to a highly replicable effect.",
+    "source_url": "https://en.wikipedia.org/wiki/Bystander_effect",
+    "quote": "resulted in one of the strongest and most replicable effects in social psychology."
+   },
+   {
+    "id": "f9",
+    "claim": "Diffusion of responsibility: a person is less likely to take responsibility when other bystanders are present.",
+    "source_url": "https://en.wikipedia.org/wiki/Diffusion_of_responsibility",
+    "quote": "a person is less likely to take responsibility for action or inaction when other bystanders or witnesses are present"
+   }
+  ]
+ },
+ "draft": {
+  "title": "Smoke Poured In. 5 of 8 Groups Never Reported It",
+  "format": "F1",
+  "hook": "H2",
+  "pillar": "Social Behavior",
+  "unique_insight": "Being in a group slowed students down in noticing smoke, and most groups never reported it.",
+  "description": "In 1968, Latané and Darley pumped smoke into a room where students were filling in a questionnaire. See what happened when students were alone and in groups, and where the wider bystander effect gets weaker. Source: Wikipedia, Bystander effect.",
+  "tags": [
+   "psychology",
+   "bystander effect",
+   "social psychology",
+   "experiment",
+   "diffusion of responsibility"
+  ],
+  "fact_ids": [
+   "f1",
+   "f2",
+   "f3",
+   "f4",
+   "f5",
+   "f6",
+   "f7",
+   "f8"
+  ],
+  "scenes": [
+   {
+    "direction": "[test: Smoke ; item=smoke-vent ; timer=no]",
+    "narration": "Smoke starts pouring into your room. You'd report it right away, wouldn't you?"
+   },
+   {
+    "direction": "[date: 1968 | Darley and Latané]",
+    "narration": "In 1968, Bibb Latané and John Darley tested this on Columbia students. They filled in a questionnaire, alone or with strangers, as smoke came through a wall vent."
+   },
+   {
+    "direction": "[test: Alone ; item=smoke-vent]",
+    "narration": "Students who were alone noticed almost at once, within 5 seconds."
+   },
+   {
+    "direction": "[reveal: 5 of 8 groups ; line=Nobody reported it]",
+    "narration": "Groups took longer, up to 20 seconds. Then came the strange part. In 5 of 8 groups, nobody reported the smoke at all, even as it grew thick enough to irritate eyes or cause coughing."
+   },
+   {
+    "direction": "[crowd: Wider effect | Replicable | Weaker in danger]",
+    "narration": "The wider bystander effect, beyond this one test, is considered highly replicable. But a later review found it weaker when situations were perceived as dangerous."
+   },
+   {
+    "direction": "[reveal: Bystander effect ; line=Would you speak up?]",
+    "narration": "Still, no study of the bystander effect can say what you'd do. Would you speak up?"
+   }
+  ]
+ },
+ "review": {
+  "verdict": "pass",
+  "scores": {
+   "accuracy": 9,
+   "originality": 7,
+   "hook": 8,
+   "clarity": 8,
+   "brand_fit": 9,
+   "policy": 9,
+   "visuals": 7
+  },
+  "issues": [
+   "The wait shot always prints an unspoken, computed 1/4.",
+   "One blob stood for the groups.",
+   "'Replicated strongly' could be heard as the smoke study itself."
+  ],
+  "edits": [
+   "Wait shot replaced: one blob for 'alone', a crowd for the groups.",
+   "Replication line now says 'the wider bystander effect, beyond this one test'.",
+   "Danger caveat gets its own crowd shot; description reworded."
+  ]
+ },
+ "revisions": 0,
+ "agents": {
+  "researcher": "claude-code (sonnet)",
+  "writer": "claude-code (sonnet)",
+  "reviewer": "claude-code (opus)"
+ },
+ "dev": {
+  "date": "2026-12-23",
+  "props": [],
+  "directions": "5aa535d6ca6a04c8",
+  "ok": true,
+  "problems": [],
+  "preview": "renders/previews/2026-12-23/ch10-psychology-2026-12-23-9/sheet.jpg",
+  "agent": "claude-code (opus)"
+ },
+ "previous_draft": {
+  "title": "Smoke Poured In. 5 of 8 Groups Never Reported It",
+  "format": "F1",
+  "hook": "H2",
+  "pillar": "Social Behavior",
+  "unique_insight": "Being in a group slowed students down in noticing smoke, and most groups never reported it.",
+  "description": "A 1968 experiment by Latané and Darley filled a waiting room with smoke. See what students did alone and in groups, and where the effect gets weaker.",
+  "tags": [
+   "psychology",
+   "bystander effect",
+   "social psychology",
+   "experiment",
+   "diffusion of responsibility"
+  ],
+  "fact_ids": [
+   "f1",
+   "f2",
+   "f3",
+   "f4",
+   "f5",
+   "f6",
+   "f7",
+   "f8"
+  ],
+  "scenes": [
+   {
+    "direction": "[test: Smoke ; item=smoke-vent ; timer=no]",
+    "narration": "Smoke starts pouring into your room. You'd report it right away, wouldn't you?"
+   },
+   {
+    "direction": "[date: 1968 | Darley and Latané]",
+    "narration": "In 1968, Bibb Latané and John Darley tested this on Columbia students. They filled in a questionnaire, alone or with strangers, as smoke came through a wall vent."
+   },
+   {
+    "direction": "[wait: 20 | Time to notice ; suffix= sec ; ratio=4 ; a=In groups ; b=Alone]",
+    "narration": "Students alone noticed within 5 seconds. In groups, the time to notice stretched up to 20 seconds."
+   },
+   {
+    "direction": "[test: 5 of 8 groups ; item=smoke-vent]",
+    "narration": "Then came the strange part. In 5 of 8 groups, nobody reported the smoke at all, even as it grew thick enough to irritate eyes or cause coughing."
+   },
+   {
+    "direction": "[reveal: Bystander effect ; line=Would you speak up?]",
+    "narration": "The wider bystander effect has replicated strongly. But a later review found it weaker when danger was perceived. And no study can say what you'd do. Would you speak up?"
+   }
+  ]
+ }
+}

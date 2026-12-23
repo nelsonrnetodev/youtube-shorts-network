@@ -1,0 +1,192 @@
+{
+ "channel": "ch02-engineering",
+ "date": "2026-12-23",
+ "topic": {
+  "working_title": "How an Electric Kettle Switches Itself Off",
+  "pillar": "Everyday Objects",
+  "format": "F1",
+  "hook": "H1",
+  "angle": "Steam heats a bimetallic strip, which flexes and cuts off the kettle's current.",
+  "why_it_works": "A daily object with a hidden trick.",
+  "facts": [
+   {
+    "id": "f1",
+    "claim": "In modern designs the kettle automatically switches off once the water boils, preventing damage to the heating element.",
+    "source_url": "https://en.wikipedia.org/wiki/Kettle",
+    "quote": "once the water has reached its boiling point, the kettle automatically deactivates, preventing the water from boiling away and damaging the heating element."
+   },
+   {
+    "id": "f2",
+    "claim": "In 1955 Russell Hobbs brought out the K1 as the first fully automatic kettle.",
+    "source_url": "https://en.wikipedia.org/wiki/Kettle",
+    "quote": "In 1955, the newly founded British company Russell Hobbs brought out its stainless steel K1 model as the first fully automatic kettle."
+   },
+   {
+    "id": "f3",
+    "claim": "A bimetallic strip, heated through a pipe by steam, flexes and cuts off the current.",
+    "source_url": "https://en.wikipedia.org/wiki/Kettle",
+    "quote": "A bimetallic strip, heated through a pipe by the steam produced as the water comes to the boil, flexes, and cuts off the current."
+   },
+   {
+    "id": "f4",
+    "claim": "The design has since been widely adopted by other manufacturers.",
+    "source_url": "https://en.wikipedia.org/wiki/Kettle",
+    "quote": "The design has since been widely adopted by other manufacturers."
+   },
+   {
+    "id": "f5",
+    "claim": "A bimetallic strip is two strips of different metals which expand at different rates as they are heated.",
+    "source_url": "https://en.wikipedia.org/wiki/Bimetallic_strip",
+    "quote": "consists of two strips of different metals which expand at different rates as they are heated."
+   },
+   {
+    "id": "f6",
+    "claim": "An electric kettle has an internal heating element.",
+    "source_url": "https://en.wikipedia.org/wiki/Kettle",
+    "quote": "the electric kettle, which is a small kitchen appliance with an internal heating element."
+   }
+  ],
+  "props": [
+   {
+    "id": "electric-kettle",
+    "new": true,
+    "what": "a cutaway electric kettle as one machine with 4 parts named exactly: water tank, heating element, steam pipe, bimetallic strip",
+    "look": "parts sit together as one recognisable kettle: water tank = rounded body with spout, lid, handle and visible water; heating element = coil at the bottom inside the water; steam pipe = tube from the top of the body down to the strip; bimetallic strip = two bonded layers in two clearly different colours, fixed at one end, touching an electrical contact at the other",
+    "moves": "on a slow loop: bubbles rise, steam travels down the pipe, the strip visibly bends into a curve away from the contact, the contact opens and the current line goes dark, then it resets; the bend must be large enough to see on a phone"
+   }
+  ]
+ },
+ "draft": {
+  "title": "The Bending Strip That Switches Off a Kettle",
+  "format": "F1",
+  "hook": "H1",
+  "pillar": "Everyday Objects",
+  "unique_insight": "Steam from the boiling water bends a metal strip that cuts the kettle's current.",
+  "description": "An electric kettle in three layers: the water tank, the heating element, and the bimetallic strip that uses steam to switch it off. Sources: Wikipedia, Kettle and Bimetallic strip.",
+  "tags": [
+   "electric kettle",
+   "bimetallic strip",
+   "how it works",
+   "engineering",
+   "mechanism"
+  ],
+  "fact_ids": [
+   "f1",
+   "f2",
+   "f3",
+   "f4",
+   "f5",
+   "f6"
+  ],
+  "scenes": [
+   {
+    "direction": "[reveal: Switches itself off ; part=water tank ; obj=electric-kettle]",
+    "narration": "An electric kettle switches itself off once the water boils. How does it know?"
+   },
+   {
+    "direction": "[steps: Water tank ; obj=electric-kettle]",
+    "narration": "Layer one: the water tank, which holds the water. An electric kettle also has a heating element inside."
+   },
+   {
+    "direction": "[view: heating element | heat ; obj=electric-kettle]",
+    "narration": "Layer two makes the heat: the heating element. Switching off stops the water from boiling away and damaging it."
+   },
+   {
+    "direction": "[plate: 1955 | Sketch, not the K1 ; obj=electric-kettle]",
+    "narration": "In 1955, Russell Hobbs brought out the K1 as the first fully automatic kettle, and its design was later widely adopted."
+   },
+   {
+    "direction": "[view: bimetallic strip | layer three ; obj=electric-kettle]",
+    "narration": "Layer three, the clever trick: a bimetallic strip. Two different metals that expand at different rates. Steam reaches it through a pipe, it flexes, and it cuts off the current."
+   },
+   {
+    "direction": "[reveal: Steam flips the switch ; part=bimetallic strip ; obj=electric-kettle]",
+    "narration": "So in that design, the boiling water sends its own signal. Steam flips the switch."
+   }
+  ]
+ },
+ "review": {
+  "verdict": "pass",
+  "scores": {
+   "accuracy": 9,
+   "originality": 7,
+   "hook": 8,
+   "clarity": 8,
+   "brand_fit": 9,
+   "policy": 10,
+   "visuals": 8
+  },
+  "issues": [],
+  "edits": [
+   "Hook pulls back to the whole kettle",
+   "Water tank shown wide with its label above the kettle",
+   "1955 plate says the sketch is not the K1"
+  ]
+ },
+ "revisions": 0,
+ "agents": {
+  "researcher": "claude-code (sonnet)",
+  "writer": "claude-code (sonnet)",
+  "reviewer": "claude-code (opus)"
+ },
+ "dev": {
+  "date": "2026-12-23",
+  "props": [
+   "electric-kettle"
+  ],
+  "directions": "7da140911630085e",
+  "ok": true,
+  "problems": [],
+  "preview": "renders/previews/2026-12-23/ch02-engineering-2026-12-23-9/sheet.jpg",
+  "agent": "claude-code (opus)"
+ },
+ "previous_draft": {
+  "title": "The Bending Strip That Switches Off a Kettle",
+  "format": "F1",
+  "hook": "H1",
+  "pillar": "Everyday Objects",
+  "unique_insight": "Steam from the boiling water bends a metal strip that cuts the kettle's current.",
+  "description": "An electric kettle in three layers: the water tank, the heating element, and the bimetallic strip that uses steam to switch it off. Sources: Wikipedia, Kettle and Bimetallic strip.",
+  "tags": [
+   "electric kettle",
+   "bimetallic strip",
+   "how it works",
+   "engineering",
+   "mechanism"
+  ],
+  "fact_ids": [
+   "f1",
+   "f2",
+   "f3",
+   "f4",
+   "f5",
+   "f6"
+  ],
+  "scenes": [
+   {
+    "direction": "[reveal: Switches itself off ; part=water tank ; obj=electric-kettle]",
+    "narration": "An electric kettle switches itself off once the water boils. How does it know?"
+   },
+   {
+    "direction": "[steps: Water tank ; obj=electric-kettle]",
+    "narration": "Layer one: the water tank, which holds the water. An electric kettle also has a heating element inside."
+   },
+   {
+    "direction": "[view: heating element | layer two ; obj=electric-kettle]",
+    "narration": "Layer two: the heating element. Switching off stops the water from boiling away and damaging it."
+   },
+   {
+    "direction": "[plate: 1955 | Sketch, not the K1 ; obj=electric-kettle]",
+    "narration": "In 1955, Russell Hobbs brought out the K1 as the first fully automatic kettle, and its design was later widely adopted."
+   },
+   {
+    "direction": "[view: bimetallic strip | layer three ; obj=electric-kettle]",
+    "narration": "Layer three, the clever trick: a bimetallic strip. Two different metals that expand at different rates. Steam reaches it through a pipe, it flexes, and it cuts off the current."
+   },
+   {
+    "direction": "[reveal: Steam flips the switch ; part=bimetallic strip ; obj=electric-kettle]",
+    "narration": "So in that design, the boiling water sends its own signal. Steam flips the switch."
+   }
+  ]
+ }
+}

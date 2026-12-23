@@ -1,0 +1,169 @@
+{
+ "channel": "ch08-words",
+ "date": "2026-12-23",
+ "topic": {
+  "working_title": "Your Dollar Is Named After a Valley",
+  "pillar": "Borrowed Words",
+  "format": "F1",
+  "hook": "H2",
+  "angle": "The word dollar descends from a silver coin whose name carried the German word for valley.",
+  "why_it_works": "An everyday money word hides a place, shown letter by letter.",
+  "facts": [
+   {
+    "id": "f1",
+    "claim": "The town was founded in a valley called in German Thal, meaning valley, and later named Sankt Joachimsthal, Saint Joachim's Valley.",
+    "source_url": "https://en.wikipedia.org/wiki/J%C3%A1chymov",
+    "quote": "The town was founded in a nameless valley called in German just Thal (i.e. \"valley\"). Later it was named Sankt Joachimsthal after Saint Joachim"
+   },
+   {
+    "id": "f2",
+    "claim": "Since 1520 the Schlicks had silver coins minted there, called Joachimsthalers.",
+    "source_url": "https://en.wikipedia.org/wiki/J%C3%A1chymov",
+    "quote": "Since 1520, the Schlicks had silver coins minted, which were called Joachimsthalers"
+   },
+   {
+    "id": "f3",
+    "claim": "Silver was found in the area in 1512.",
+    "source_url": "https://en.wikipedia.org/wiki/J%C3%A1chymov",
+    "quote": "In 1512, silver was found in the area."
+   },
+   {
+    "id": "f4",
+    "claim": "The word thaler is shortened from Joachimsthaler.",
+    "source_url": "https://en.wikipedia.org/wiki/Thaler",
+    "quote": "The word is shortened from Joachimsthaler"
+   },
+   {
+    "id": "f5",
+    "claim": "The Low German word was adopted in English as daler by 1550 and modified to dollar by about 1600.",
+    "source_url": "https://en.wikipedia.org/wiki/Thaler",
+    "quote": "The Low German word was adopted in English as daler by 1550, modified to dollar by about 1600."
+   }
+  ]
+ },
+ "draft": {
+  "title": "Your Dollar Is Named After a Valley",
+  "format": "F1",
+  "hook": "H2",
+  "pillar": "Borrowed Words",
+  "unique_insight": "The money word dollar still carries a shortened piece of a silver town called a valley.",
+  "description": "The everyday word dollar goes back to a silver coin named after a Bohemian town. Follow it letter by letter from Joachimsthaler to dollar.",
+  "tags": [
+   "etymology",
+   "word origins",
+   "dollar",
+   "English words",
+   "history of words",
+   "language"
+  ],
+  "fact_ids": [
+   "f1",
+   "f2",
+   "f3",
+   "f4",
+   "f5"
+  ],
+  "scenes": [
+   {
+    "direction": "[word: dollar | a valley]",
+    "narration": "Your dollar is named after a valley."
+   },
+   {
+    "direction": "[word: Joachimsthal | a town in Bohemia ; mark=thal ; gloss=valley]",
+    "narration": "Meet Joachimsthal, a town in Bohemia. Its name means Saint Joachim's Valley, because Thal is German for valley."
+   },
+   {
+    "direction": "[scene: silver coins ; draw=coin-purse ; days=$]",
+    "narration": "Silver was found in that area in 1512. The Schlick family went on to have silver coins minted there, called Joachimsthalers. Quite a mouthful, right?"
+   },
+   {
+    "direction": "[morph: Joachimsthaler | thaler | daler | dollar ; lang=German,German,Low German,English ; century=about 1600]",
+    "narration": "So that long name, Joachimsthaler, got shortened. In German, it became thaler. English adopted the Low German daler by 1550, and by about 1600, changed it to dollar, the word you use now."
+   },
+   {
+    "direction": "[reveal: valley ; word=Joachimsthaler ; mark=thal ; ghost=$]",
+    "narration": "The short name, thaler, kept the back half. So every dollar you spend still carries a little piece of that valley."
+   }
+  ]
+ },
+ "review": {
+  "verdict": "pass",
+  "scores": {
+   "accuracy": 9,
+   "originality": 7,
+   "hook": 9,
+   "clarity": 8,
+   "brand_fit": 9,
+   "policy": 9,
+   "visuals": 7
+  },
+  "issues": [
+   "The first-coin year is contested: the cited Thaler article itself gives both 1518 and 1520.",
+   "Scene shot draws a stray quay line (kit)."
+  ],
+  "edits": [
+   "Contested year removed from narration and screen.",
+   "Label is now 'silver coins'; the '?' lands on the spoken question 'Quite a mouthful, right?'."
+  ]
+ },
+ "revisions": 0,
+ "agents": {
+  "researcher": "claude-code (sonnet)",
+  "writer": "claude-code (sonnet)",
+  "reviewer": "claude-code (opus)"
+ },
+ "dev": {
+  "date": "2026-12-23",
+  "props": [],
+  "directions": "3d6c90b5319a363c",
+  "ok": true,
+  "problems": [],
+  "preview": "renders/previews/2026-12-23/ch08-words-2026-12-23-9/sheet.jpg",
+  "agent": "claude-code (opus)"
+ },
+ "previous_draft": {
+  "title": "Your Dollar Is Named After a Valley",
+  "format": "F1",
+  "hook": "H2",
+  "pillar": "Borrowed Words",
+  "unique_insight": "The money word dollar still carries a shortened piece of a silver town called a valley.",
+  "description": "The everyday word dollar goes back to a silver coin named after a Bohemian town. Follow it letter by letter from Joachimsthaler to dollar.",
+  "tags": [
+   "etymology",
+   "word origins",
+   "dollar",
+   "English words",
+   "history of words",
+   "language"
+  ],
+  "fact_ids": [
+   "f1",
+   "f2",
+   "f3",
+   "f4",
+   "f5"
+  ],
+  "scenes": [
+   {
+    "direction": "[word: dollar | a valley]",
+    "narration": "Your dollar is named after a valley."
+   },
+   {
+    "direction": "[word: Joachimsthal | a town in Bohemia ; mark=thal ; gloss=valley]",
+    "narration": "Meet Joachimsthal, a town in Bohemia. Its name means Saint Joachim's Valley, because Thal is German for valley."
+   },
+   {
+    "direction": "[scene: since 1520 ; draw=coin-purse ; days=$]",
+    "narration": "Silver was found in that area in 1512. Since 1520, the Schlick family had silver coins minted, called Joachimsthalers. Quite a mouthful, right?"
+   },
+   {
+    "direction": "[morph: Joachimsthaler | thaler | daler | dollar ; lang=German,German,Low German,English ; century=about 1600]",
+    "narration": "So that long name, Joachimsthaler, got shortened. In German, it became thaler. English adopted the Low German daler by 1550, and by about 1600, changed it to dollar, the word you use now."
+   },
+   {
+    "direction": "[reveal: valley ; word=Joachimsthaler ; mark=thal ; ghost=$]",
+    "narration": "The short name, thaler, kept the back half. So every dollar you spend still carries a little piece of that valley."
+   }
+  ]
+ }
+}
