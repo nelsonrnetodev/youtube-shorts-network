@@ -8,7 +8,7 @@
  "cache": "data/narration/d5137f90033a63ae.raw.mp3",
  "kind": "ai_voice",
  "script": "/home/runner/work/youtube-shorts-network/youtube-shorts-network/channels/ch05-history/scripts/auto/2026-12-23-1-railroads-changed-the-clock-before-congress-did.md",
- "duration_s": 62.5,
+ "duration_s": 66.87,
  "engine": "OpenMotion native (HyperFrames 0.9.7 + GSAP 3.15.0)",
- "inputs_sha": "ddd76932f3ee23e09206f6ab78bb403e84662add7a8c46beaf1418ce0bd8cfc8"
+ "inputs_sha": "154ad6a1ec7e1abee57a19a710ac99639620dfd3c3318c5d8619c1a03fbd22b7"
 }
