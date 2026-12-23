@@ -1,0 +1,85 @@
+{
+ "channel": "ch09-horror",
+ "date": "2026-12-23",
+ "topic": {
+  "working_title": "Found Phone Message: The Night Caller",
+  "pillar": "Found Notes & Tapes",
+  "format": "F4",
+  "hook": "H2",
+  "premise": "Ezra finds an old payphone in a dark bus stop and records a voicemail left there at 3:12 a.m. The message sounds normal but slowly reveals impossible knowledge about Ezra’s own dark secret.",
+  "wrong_detail": "The voice on the message calls Ezra by name and references his location, though he never shared it.",
+  "twist": "The message is from Ezra himself, recorded in his future, warning about what will come after 3:12 a.m.",
+  "why_it_works": "A found object (phone) in a night liminal place and a cold, mundane recording escalating to uncanny knowledge fits the pacing and restrained atmosphere. It deepens Ezra’s narrative continuity as the lone watcher experiencing strange events.",
+  "props": [
+   {
+    "id": "phone",
+    "new": false,
+    "what": "an old public payphone booth with flickering light",
+    "look": "boxy metal outdated payphone, keypad and handset hanging in place, glass enclosure dirty and cracked",
+    "moves": "faint static flickers on phone screen, buttons glow slightly before message plays"
+   },
+   {
+    "id": "bus-stop-shelter",
+    "new": true,
+    "what": "small glass and metal bus stop shelter with dim overhead light",
+    "look": "square shelter with bench inside, grimy glass walls, a weak yellow hanging light",
+    "moves": "light flickers in rhythm with recorded message static"
+   }
+  ]
+ },
+ "draft": {
+  "title": "Found Phone Message at 3:12 a.m.: The Night Caller",
+  "format": "F4",
+  "hook": "H2",
+  "pillar": "Found Notes & Tapes",
+  "unique_insight": "A voicemail left at 3:12 a.m. reveals impossible knowledge about Ezra's secret future.",
+  "description": "Ezra Vale finds a voicemail on an old payphone at 3:12 a.m. that unnervingly knows more about him than possible. The message hints at a dark secret and a warning from the future.",
+  "tags": [
+   "Found Tape",
+   "3:12 a.m.",
+   "Analog horror",
+   "Ezra Vale",
+   "Night shift"
+  ],
+  "fact_ids": [
+   "f1"
+  ],
+  "scenes": [
+   {
+    "direction": "[closer: the old payphone booth flickering faint static ; obj=phone ; note=faint static]",
+    "narration": "At 3:12 a.m., I found this payphone glowing faintly in the darkness of a bus stop."
+   },
+   {
+    "direction": "[scene: Place | bus-stop-shelter ; view=platform ; figure=none ; at=phone ; light=yellow]",
+    "narration": "The shelter’s weak light flickered in rhythm with the static on the receiver. I recorded the voicemail left on it."
+   },
+   {
+    "direction": "[phone: Unknown Caller | \"Ezra Vale, you’re at the waiting shelter. I see you.\" ; time=3:12 AM]",
+    "narration": "The message sounded normal at first, until the voice called me by name…and knew exactly where I was."
+   },
+   {
+    "direction": "[scene: Place | bus-stop-shelter ; view=bench ; figure=none ; at=message ; light=yellow]",
+    "narration": "I never shared this location. Nothing made sense. Then the voice spoke of things only I know—dark things."
+   },
+   {
+    "direction": "[closer: voice recorder playback with static crackle ; obj=phone ; note=impossible knowledge]",
+    "narration": "It was a warning from the future. The voice was mine, warning about what comes after 3:12 a.m."
+   },
+   {
+    "direction": "[clock: 3:12 | eerie silence]",
+    "narration": "A moment frozen, yet moving forward in time. I’m trapped in a message I haven’t sent yet."
+   },
+   {
+    "direction": "[reveal: \"The night caller is myself.\" ; view=bus-stop-shelter ; match=faint static ; series=Ezra Vale \u0000\u0000Found Phone Message: The Night Caller]",
+    "narration": "The night caller is myself—caught in a loop I can’t escape. I’m Ezra Vale. And this is only the beginning."
+   }
+  ]
+ },
+ "review": {},
+ "revisions": 0,
+ "agents": {
+  "researcher": "openai gpt-4.1-mini",
+  "writer": "openai gpt-4.1-mini",
+  "reviewer": "claude-code (opus)"
+ }
+}

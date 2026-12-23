@@ -1,0 +1,77 @@
+{
+ "channel": "ch09-horror",
+ "date": "2026-12-23",
+ "topic": {
+  "working_title": "Rule One: Never Replace the Last Candle",
+  "pillar": "The Rules Horror",
+  "format": "F3",
+  "hook": "H1",
+  "premise": "Ezra takes the night shift at a remote lighthouse where the rulebook insists the last candle of the night must never be replaced. During his watch, the candle burns down, and he wrestles with the strange prohibition.",
+  "wrong_detail": "The candle never melts away despite burning for hours.",
+  "twist": "The candle’s flame is actually a tether holding the lighthouse’s presence anchored; replacing it would unleash something beyond the light.",
+  "why_it_works": "The confined and atmospheric lighthouse setting leverages the channel's strength in liminal places. The physical candle prop visually anchors the supernatural rule narrative. The tactile dread of simple objects breaking eerie rules fits the channel's unsettling, literary mood.",
+  "props": [
+   {
+    "id": "candle",
+    "new": true,
+    "what": "a wax candle burning in a rusty iron holder",
+    "look": "a thick, uneven candle about 20 cm tall with a flickering orange flame, melting slowly but oddly not shortening",
+    "moves": "wax drips slowly but the candle length never decreases; flame flickers with calm intensity"
+   }
+  ]
+ },
+ "draft": {
+  "title": "Rule One: Never Replace the Last Candle at the Lighthouse",
+  "format": "F3",
+  "hook": "H1",
+  "pillar": "The Rules Horror",
+  "unique_insight": "A candle’s flame can bind a place’s very presence to this world.",
+  "description": "Ezra Vale takes the night shift at a remote lighthouse where one rule keeps the dark at bay: never replace the last candle. What happens when the candle won’t burn down?",
+  "tags": [
+   "horror",
+   "rules",
+   "lighthouse",
+   "candle",
+   "atmosphere",
+   "nightshift"
+  ],
+  "fact_ids": [],
+  "scenes": [
+   {
+    "direction": "[closer: wax candle burning in rusty iron holder ; obj=candle ; note=Rule One in red]",
+    "narration": "Rule one of the night shift at the lighthouse: never replace the last candle."
+   },
+   {
+    "direction": "[scene: Place | room ; view=desk ; figure=none ; at=rule ; light=lantern]",
+    "narration": "My name is Ezra Vale. The candle burns through the night here, slow and steady."
+   },
+   {
+    "direction": "[closer: candle flame flickering slowly ; obj=candle ; note=Still full]",
+    "narration": "But the candle never melts away. I've watched it for hours and still it stands tall, stubborn."
+   },
+   {
+    "direction": "[scene: Place | room ; view=window ; figure=none ; at=candle ; light=moon]",
+    "narration": "Replacing that candle was forbidden. The book said it held the lighthouse’s presence anchored—without it, something worse could slip free."
+   },
+   {
+    "direction": "[scene: Place | room ; view=ladder ; figure=far ; at=darkness ; light=torch]",
+    "narration": "The thought ate at me all night. What if the candle was the only thing keeping the shadows from swallowing this place whole?"
+   },
+   {
+    "direction": "[closer: candle flame flickers once stronger ; obj=candle ; note=Hold the light]",
+    "narration": "So I watched the candle burn, its flame tethering this place to reality."
+   },
+   {
+    "direction": "[reveal: The last candle never burns out. It holds us here. ; view=room ; match=Rule One ; series=Ezra Vale  Rule One: Never Replace the Last Candle]",
+    "narration": "And when dawn comes, the last candle remains, never replaced—and never gone."
+   }
+  ]
+ },
+ "review": {},
+ "revisions": 0,
+ "agents": {
+  "researcher": "openai gpt-4.1-mini",
+  "writer": "openai gpt-4.1-mini",
+  "reviewer": "claude-code (opus)"
+ }
+}

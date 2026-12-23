@@ -1,0 +1,116 @@
+{
+ "channel": "ch07-maps",
+ "date": "2026-12-23",
+ "topic": {
+  "working_title": "This Country’s Border Follows a River — Except When It Doesn’t",
+  "pillar": "Weird Borders",
+  "format": "F2",
+  "hook": "H1",
+  "angle": "A country’s border mostly traces a river but sharply deviates in places due to historical treaties.",
+  "why_it_works": "Explains a visually striking border anomaly with a concise geopolitical story that fascinates map lovers.",
+  "props": [
+   {
+    "id": "P3",
+    "new": true,
+    "what": "zoomed in satellite-styled map along India-Bangladesh border by the Ganges/Padma river",
+    "look": "modern satellite tones with river in blue",
+    "moves": "follow river line, then highlight border curve deviations with red"
+   }
+  ],
+  "facts": [
+   {
+    "id": "f1",
+    "claim": "The India-Bangladesh border is 4,096 km long.",
+    "source_url": "https://en.wikipedia.org/wiki/India%E2%80%93Bangladesh_border",
+    "quote": "Length 4,096 km (2,545 mi)"
+   },
+   {
+    "id": "f2",
+    "claim": "The border was established on 17 August 1947 following the Partition of British India.",
+    "source_url": "https://en.wikipedia.org/wiki/India%E2%80%93Bangladesh_border",
+    "quote": "Established 17 August 1947 Creation of the Radcliffe Line by Sir Cyril Radcliffe due to the Partition of British India"
+   },
+   {
+    "id": "f3",
+    "claim": "The border shape was last changed on 7 May 2015 after an exchange of enclaves and simplification of land boundaries.",
+    "source_url": "https://en.wikipedia.org/wiki/India%E2%80%93Bangladesh_border",
+    "quote": "Current shape 7 May 2015 Exchange of enclaves , simplification of land boundaries"
+   },
+   {
+    "id": "f4",
+    "claim": "A general principle was agreed that in all cases of river line boundaries the midstream would be regarded as the border.",
+    "source_url": "https://en.wikipedia.org/wiki/India%E2%80%93Bangladesh_border",
+    "quote": "It was decided that in all cases of river line boundaries the midstream would be regarded as the border."
+   },
+   {
+    "id": "f5",
+    "claim": "The India-Bangladesh border has many deviations due to the exchange of enclaves and historical disputes, including around places like Muhurichar island.",
+    "source_url": "https://en.wikipedia.org/wiki/India%E2%80%93Bangladesh_border",
+    "quote": "The undemarcated borders between the nations were also finally solved with respect to Daikhata-Dumabari, Muhurichar (an island in the Muhuri River ), and Pyrdiwah."
+   }
+  ]
+ },
+ "draft": {
+  "title": "This Country’s Border Follows a River — But Not Always",
+  "format": "F2",
+  "hook": "H1",
+  "pillar": "Weird Borders",
+  "unique_insight": "India and Bangladesh’s border mostly follows a river but deviates sharply due to historical reasons.",
+  "description": "The India-Bangladesh border mostly traces the Ganges River but has surprising curves caused by historical treaties and enclave exchanges. Discover why this border doesn’t simply follow the river’s midstream.",
+  "tags": [
+   "border",
+   "India",
+   "Bangladesh",
+   "maps",
+   "geography"
+  ],
+  "fact_ids": [
+   "f1",
+   "f2",
+   "f3",
+   "f4",
+   "f5"
+  ],
+  "scenes": [
+   {
+    "direction": "[highlight: India-Bangladesh border | India,Bangladesh]",
+    "narration": "In this region, the border runs mostly along a single river."
+   },
+   {
+    "direction": "[locate: Ganges-Padma river | India,Bangladesh ; focus=India,Bangladesh]",
+    "narration": "This is the Ganges, known here as the Padma. The border is 4,096 kilometers long."
+   },
+   {
+    "direction": "[border: Border along river ; a=India ; b=Bangladesh]",
+    "narration": "An agreed rule says the border follows the river’s midstream."
+   },
+   {
+    "direction": "[highlight: Not always along the river | India,Bangladesh]",
+    "narration": "But look closer. Sharp border curves sometimes jump away from the river."
+   },
+   {
+    "direction": "[swap: Old enclaves | Treaty adjustments | Border simplified]",
+    "narration": "Historical treaties, like the 2015 enclave exchange, caused these odd shapes."
+   },
+   {
+    "direction": "[route: Muhurichar island border deviation | distance unknown ; from=89.9,22.2 ; to=90.0,22.3 ; a=India ; b=Bangladesh ; focus=India,Bangladesh]",
+    "narration": "Places like Muhurichar island show these quirks from past land disputes."
+   },
+   {
+    "direction": "[seal: 2015 | Enclave exchange treaty]",
+    "narration": "The border’s last big change simplified these irregularities in 2015."
+   },
+   {
+    "direction": "[reveal: A river border with surprising twists | focus=India,Bangladesh ; home=India]",
+    "narration": "So while the river shapes the border, history made it bend in unexpected ways."
+   }
+  ]
+ },
+ "review": {},
+ "revisions": 0,
+ "agents": {
+  "researcher": "openai gpt-4.1-mini",
+  "writer": "openai gpt-4.1-mini",
+  "reviewer": "claude-code (opus)"
+ }
+}
