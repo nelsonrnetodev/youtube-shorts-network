@@ -45,7 +45,7 @@ here from the README ground rules and approved decisions, so every citation now 
 | Film design | One film language per channel (own kit, shots, closing shot); the explainer is only a fallback for a channel without a kit. | P-31, P-32, P-33 | `motion/lib/film/` |
 | Robustness | Every film is preflighted in Chromium before narration is bought; a failing script is skipped. | P-32 | `preflight.py` |
 | Horror | Told by Ezra Vale in first person; ends on the AFTER THREE TWELVE end title; the fiction label lives in description and About. | P-34 | `roles.validate` |
-| Narration | AI voice via OpenRouter (Eleven v4), one distinct voice per channel, −14 LUFS; budget $0.70 a day, reserve $0.50. | P-22, P-24, P-38 | `production.*` |
+| Narration | AI voice via OpenRouter (Eleven v4), one distinct voice per channel, −14 LUFS; budget $0.70 a day, reserve $0.05 (was $0.50; owner 2026-12-22). | P-22, P-24, P-38 | `production.*` |
 | Metadata | No links in title, description or tags (QA S10, upload refuses). | P-37 | `qa.py`, `publish.py` |
 | Publishing | Official API only, private + `publishAt`; cap 40 uploads a day; `publishAt` ≥ 20 min ahead. | P-18, P-27 | `publishing.*` |
 | Auth | One OAuth app in its own Google Cloud project, one refresh token per channel. | P-19, P-25 | `auth-check` |
