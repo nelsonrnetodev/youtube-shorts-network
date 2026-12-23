@@ -95,3 +95,27 @@ def test_cache_key_depends_on_text_and_voice_only():
     v = {"provider": "openrouter", "model": "m", "voice": "a", "speed": 1.0}
     assert narrate.cache_key("x", v) == narrate.cache_key("x", {**v, "fallback": {"voice": "z"}})
     assert narrate.cache_key("x", v) != narrate.cache_key("y", v) != narrate.cache_key("x", {**v, "voice": "b"})
+
+
+def test_openai_voice_is_transcribed_cached_and_recorded(tmp_path, monkeypatch):
+    import json
+    from core.production.themes import OPENAI_VOICES, THEMES, openai_voice
+    assert set(OPENAI_VOICES) == set(THEMES) and len({v for v, _ in OPENAI_VOICES.values()}) == len(THEMES)
+    monkeypatch.setattr(narrate, "CACHE", tmp_path / "cache")
+    monkeypatch.setattr(narrate, "normalise", lambda src, dest: shutil.copy2(src, dest))
+    monkeypatch.setattr(narrate, "audio_seconds", lambda p: 44.0)
+    s, v, sent = parse(SCRIPT), openai_voice("ch08-words"), []
+
+    def http(path, data, content_type, timeout=180):
+        sent.append((path, data, content_type))
+        return b"ID3fake" if path == "/audio/speech" else json.dumps({"words": [
+            {"word": w["text"], "start": w["start"], "end": w["end"]} for w in _even(narrate.narration_text(s))]}).encode()
+    monkeypatch.setattr(narrate, "_openai", http)
+    assert narrate.cached_voice(s, [THEMES["ch08-words"]["voice"], v]) is None
+    t = narrate.synthesize(s, v, tmp_path / "a.mp3")
+    assert narrate.synthesize(s, v, tmp_path / "b.mp3") == t and len(t) == len(narrate.script_words(s))
+    assert [p for p, *_ in sent] == ["/audio/speech", "/audio/transcriptions"]
+    assert json.loads(sent[0][1])["voice"] == "shimmer" and b"ID3fake" in sent[1][1] and b'name="timestamp_granularities[]"' in sent[1][1]
+    assert narrate.cached_voice(s, [THEMES["ch08-words"]["voice"], v]) == v
+    p = narrate.provenance(s, v)
+    assert p["provider"] == "openai" and p["source"].startswith("OpenAI gpt-4o-mini-tts")

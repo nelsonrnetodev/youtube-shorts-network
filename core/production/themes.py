@@ -165,6 +165,24 @@ for _ch, (_v, _g) in WAVE2_VOICES.items():
     THEMES.setdefault(_ch, {"template": "explainer", "voice": {"provider": "openrouter", "model": MOTION_VOICE, "voice": _v,
                                                                "max_chars": 10000,
                                                                "fallback": {"provider": "google", "voice": _g, "rate": 1.0}}})
+# P-41: stand-in narrators on OpenAI's speech API, used only until production.openai_narration_until and
+# only for a Short OpenRouter has no credit for. Built-in stock voices, one per channel.
+OPENAI_VOICES = {
+    "ch01-space": ("onyx", "calm, full of wonder"), "ch02-engineering": ("ash", "clear and curious, like an engineer explaining"),
+    "ch03-business": ("cedar", "confident and dry, like a business storyteller"), "ch04-futuretech": ("alloy", "crisp and energetic"),
+    "ch05-history": ("fable", "warm, like a history storyteller"), "ch06-food": ("coral", "bright and friendly"),
+    "ch07-maps": ("echo", "clear and intrigued"), "ch08-words": ("shimmer", "warm and playful"),
+    "ch09-horror": ("ballad", "low, quiet and uneasy, with restrained dread"), "ch10-psychology": ("marin", "friendly and thoughtful")}
+OPENAI_MODEL = "gpt-4o-mini-tts"
+
+
+def openai_voice(channel: str) -> dict:
+    voice, tone = OPENAI_VOICES[channel]
+    return {"provider": "openai", "model": OPENAI_MODEL, "voice": voice, "max_chars": 4000,
+            "instructions": f"Narrate a short documentary video in English. Tone: {tone}. Natural, fairly brisk pace; "
+                            "a short pause between paragraphs. Read every word exactly as written."}
+
+
 for _ch in ("ch03-business", "ch05-history", "ch09-horror"):   # no Remotion-era design is used any more (P-24)
     THEMES[_ch]["template"] = "explainer"
 

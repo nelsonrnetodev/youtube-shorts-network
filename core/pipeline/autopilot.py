@@ -73,14 +73,15 @@ def _drafts(rep, *, dry: bool, fetch=None, today: str | None = None) -> None:
         rep.add("Agents", f"{r.channel} {r.draft}: " + (f"script {r.script}" if r.script else "REJECTED: " + "; ".join(hard)[:300]))
 
 
-def _catch_up(con, rep, cfg, *, dry: bool, limit: int | None = None) -> int:
+def _catch_up(con, rep, cfg, *, dry: bool, limit: int | None = None, today: date | None = None) -> int:
     """Rebuild, take in, narrate + render, QA and approve. With `limit`, at most that many renders,
     so a run can go one Short at a time and upload each as soon as it is ready."""
     rebuilt = daily.rebuild_renders(con, rep, dry=dry, limit=limit) or 0
     daily.intake(con, rep)
     produced = []
     if limit is None or rebuilt < limit:
-        produced = daily.produce(con, rep, cfg if limit is None else {**cfg, "daily_render_limit": limit - rebuilt}, dry=dry)
+        produced = daily.produce(con, rep, cfg if limit is None else {**cfg, "daily_render_limit": limit - rebuilt}, dry=dry,
+                                 today=today)
     if not dry:
         daily.run_qa(con, rep, produced)
         daily.auto_approve(con, rep, cfg)
@@ -106,7 +107,7 @@ def run(con: sqlite3.Connection, *, live: bool = False, now: datetime | None = N
         con = mem
     sync_channels(con)
     _drafts(rep, dry=dry, fetch=fetch, today=today.isoformat())
-    rep.rendered = _catch_up(con, rep, cfg, dry=dry, limit=max_renders)
+    rep.rendered = _catch_up(con, rep, cfg, dry=dry, limit=max_renders, today=today)
 
     want = needs(con, net, now)
     ahead = int((net.get("agents") or {}).get("days_ahead", 1))

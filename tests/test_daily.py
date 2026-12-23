@@ -176,3 +176,38 @@ def test_draft_scripts_are_not_produced(con):
         assert any("zz-pytest-draft.md" in x and "fact-check" in x for x in rep.lines["Waiting for you"])
     finally:
         p.unlink()
+
+
+# --------------------------------------------------------------------------- P-41: OpenAI stand-in narration
+
+def _stand_in(con, monkeypatch, until, balance, key="k"):
+    if key:
+        monkeypatch.setenv("OPENAI_API_KEY", key)
+    else:
+        monkeypatch.delenv("OPENAI_API_KEY", raising=False)
+    live = daily.network()
+    live["production"] = {**live["production"], "openai_narration_until": until}
+    voices = []
+
+    def render(path, tts=True, voice=None, **_):
+        voices.append(voice["provider"])
+        return fake_render([])(path)
+    rep = daily.run(con, today=TODAY, net=live, render_fn=render, balance_fn=lambda: balance,
+                    price_fn=lambda model, fb: 0.0001, publish=False)
+    return voices, "\n".join(rep.lines["Produce"])
+
+
+def test_openai_narrates_only_what_openrouter_cannot_pay(con, monkeypatch):
+    voices, text = _stand_in(con, monkeypatch, "2026-12-16", 0.10)
+    assert voices == ["openai"] * 5 and "waiting for credit" not in text and "OpenAI voice" in text
+
+
+def test_openrouter_is_preferred_when_it_has_credit(con, monkeypatch):
+    voices, _ = _stand_in(con, monkeypatch, "2026-12-16", 10.0)
+    assert voices == ["openrouter"] * 5
+
+
+@pytest.mark.parametrize("until,key", [("2026-12-15", "k"), (None, "k"), ("2026-12-16", None)])
+def test_openai_stand_in_ends_by_itself(con, monkeypatch, until, key):
+    voices, text = _stand_in(con, monkeypatch, until, 0.10, key)
+    assert voices == [] and text.count("waiting for credit") == 5

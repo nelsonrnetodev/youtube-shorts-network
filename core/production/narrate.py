@@ -6,6 +6,8 @@ Providers
               Models that list `timestamp_granularities` (ElevenLabs v3/v4, Fish Drama 3) return
               word timings with the audio; for the others the audio is transcribed with word
               timestamps (POST /api/v1/audio/transcriptions) and aligned to the script.
+  openai      OpenAI's speech API (P-41): the owner-approved, dated stand-in used when OpenRouter has
+              no credit. The audio is transcribed with word timestamps and aligned to the script.
   google      Google Cloud Text-to-Speech with SSML marks (core/production/tts.py).
 
 Credentials are never read into the code's output: on the cloud environment the network
@@ -184,12 +186,60 @@ def openrouter_transcribe(mp3: bytes, model: str = STT_MODEL) -> list[dict]:
     return words
 
 
+# --------------------------------------------------------------------------- OpenAI (P-41)
+
+OPENAI_API = "https://api.openai.com/v1"
+OPENAI_STT = "whisper-1"
+
+
+def _openai(path: str, data: bytes, content_type: str, timeout: int = 180) -> bytes:
+    key = os.environ.get("OPENAI_API_KEY")
+    if not key:
+        raise NarrationError("OPENAI_API_KEY is not set")
+    req = urllib.request.Request(OPENAI_API + path, data=data, method="POST",
+                                 headers={"Authorization": f"Bearer {key}", "Content-Type": content_type})
+    try:
+        with urllib.request.urlopen(req, timeout=timeout) as r:
+            return r.read()
+    except urllib.error.HTTPError as e:
+        raise NarrationError(f"OpenAI {path} HTTP {e.code}: {e.read()[:300].decode(errors='replace')}") from None
+    except urllib.error.URLError as e:
+        raise NarrationError(f"OpenAI unreachable: {e.reason}") from None
+
+
+def openai_speech(text: str, v: dict) -> bytes:
+    body = {"model": v["model"], "input": text, "voice": v["voice"], "response_format": "mp3"}
+    if v.get("instructions"):
+        body["instructions"] = v["instructions"]
+    return _openai("/audio/speech", json.dumps(body).encode(), "application/json")
+
+
+def openai_transcribe(mp3: bytes, model: str = OPENAI_STT) -> list[dict]:
+    mark = "narration-" + hashlib.sha256(mp3).hexdigest()[:24]
+    fields = [("model", model), ("language", "en"), ("response_format", "verbose_json"), ("timestamp_granularities[]", "word")]
+    head = "".join(f'--{mark}\r\nContent-Disposition: form-data; name="{k}"\r\n\r\n{x}\r\n' for k, x in fields)
+    head += (f'--{mark}\r\nContent-Disposition: form-data; name="file"; filename="narration.mp3"\r\n'
+             "Content-Type: audio/mpeg\r\n\r\n")
+    data = head.encode() + mp3 + f"\r\n--{mark}--\r\n".encode()
+    words = json.loads(_openai("/audio/transcriptions", data, f"multipart/form-data; boundary={mark}")).get("words")
+    if not words:
+        raise NarrationError(f"transcription returned no word timestamps (model {model})")
+    return words
+
+
 # --------------------------------------------------------------------------- entry point
 
 def cache_key(text: str, v: dict) -> str:
     blob = json.dumps({"text": text, **{k: v.get(k) for k in ("provider", "model", "voice", "speed", "instructions", "rate")}},
                       sort_keys=True)
     return hashlib.sha256(blob.encode()).hexdigest()[:16]
+
+
+def cached_voice(s: Script, voices: list[dict]) -> dict | None:
+    """The first of `voices` that already has a paid take of this script (re-rendering it is free)."""
+    text = narration_text(s)
+    return next((v for v in voices if v.get("provider", "openrouter") != "google"
+                 and (CACHE / f"{cache_key(text, v)}.raw.mp3").exists()), None)
 
 
 def synthesize(s: Script, v: dict, out: Path, *, refresh: bool = False) -> list[tuple[float, float]]:
@@ -203,8 +253,12 @@ def synthesize(s: Script, v: dict, out: Path, *, refresh: bool = False) -> list[
     key = cache_key(text, v)
     raw_mp3, meta = CACHE / f"{key}.raw.mp3", CACHE / f"{key}.json"
     if refresh or not (raw_mp3.exists() and meta.exists()):
-        raw, got = openrouter_speech(text, v)
         source = "speech"
+        if v.get("provider") == "openai":
+            raw = openai_speech(text, v)
+            got, source = openai_transcribe(raw), "transcription"
+        else:
+            raw, got = openrouter_speech(text, v)
         if not got:
             got, source = openrouter_transcribe(raw, v.get("stt_model", STT_MODEL)), "transcription"
         CACHE.mkdir(parents=True, exist_ok=True)
@@ -224,7 +278,9 @@ def provenance(s: Script, v: dict) -> dict:
                 "kind": "ai_voice"}
     key = cache_key(narration_text(s), v)
     info = json.loads((CACHE / f"{key}.json").read_text())
-    return {"source": f"OpenRouter {info['model']}, stock voice '{info['voice']}'", "provider": "openrouter",
+    provider = v.get("provider", "openrouter")
+    return {"source": f"{'OpenAI' if provider == 'openai' else 'OpenRouter'} {info['model']}, stock voice '{info['voice']}'",
+            "provider": provider,
             "model": info["model"], "voice": info["voice"], "timing_source": info["timing_source"],
             "characters": info["characters"], "cache": f"data/narration/{key}.raw.mp3", "kind": "ai_voice"}
 

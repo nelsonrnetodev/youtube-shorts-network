@@ -35,7 +35,8 @@ from core.pipeline.schedule import _taken, day_slots, launch_date, network, plan
 REPORTS = ROOT / "state" / "reports"   # committed: the run history
 DEFAULTS = {"daily_render_limit": 10, "daily_narration_budget_usd": 1.0, "min_balance_usd": 0.5,
             "schedule_horizon_days": 3, "publish_horizon_hours": 48, "live_publish": False,
-            "fallback_price_per_char": 0.0001}
+            "fallback_price_per_char": 0.0001, "openai_narration_until": None}
+OPENAI_NARRATION_PER_CHAR = 0.00003   # estimate, rounded up: speech + transcription, about 2 cents a Short
 PIPELINE = ("scripted", "produced", "qa_failed", "qa_passed", "approved", "scheduled")
 
 
@@ -121,10 +122,17 @@ def _need(con: sqlite3.Connection, channel: str) -> int:
                        (channel,)).fetchone()[0]
 
 
+def openai_narration(cfg: dict, today: date) -> bool:
+    """P-41: until production.openai_narration_until (a local date, inclusive) a Short that OpenRouter
+    has no credit for is narrated with OpenAI. It ends by itself."""
+    until = cfg.get("openai_narration_until")
+    return bool(until) and today <= date.fromisoformat(str(until)) and bool(os.environ.get("OPENAI_API_KEY"))
+
+
 def produce(con: sqlite3.Connection, rep: Report, cfg: dict, *, dry: bool, render_fn=None, balance_fn=balance_usd,
-            price_fn=price_per_char, preflight_fn=None) -> list[int]:
+            price_fn=price_per_char, preflight_fn=None, today: date | None = None) -> list[int]:
     from core.production import narrate
-    from core.production.themes import THEMES
+    from core.production.themes import THEMES, openai_voice
     if render_fn is None:
         from core.production.render import render as render_fn
         if preflight_fn is None:
@@ -155,7 +163,8 @@ def produce(con: sqlite3.Connection, rep: Report, cfg: dict, *, dry: bool, rende
         return []
     balance = balance_fn()
     budget, reserve, done = cfg["daily_narration_budget_usd"], cfg["min_balance_usd"], []
-    spent = 0.0
+    spent = spent_openai = 0.0
+    stand_in = openai_narration(cfg, today or datetime.now(timezone.utc).date())
     for v in todo:
         if len(done) >= cfg["daily_render_limit"]:
             rep.add("Produce", f"render limit ({cfg['daily_render_limit']}) reached; {len(todo) - len(done)} left for tomorrow")
@@ -163,10 +172,16 @@ def produce(con: sqlite3.Connection, rep: Report, cfg: dict, *, dry: bool, rende
         from core.pipeline.scripts import parse
         s = parse(ROOT / v["script_path"])
         voice = THEMES[v["channel_id"]]["voice"]
-        cached = voice.get("provider") == "openrouter" and (
-            narrate.CACHE / f"{narrate.cache_key(narrate.narration_text(s), voice)}.raw.mp3").exists()
+        cached = narrate.cached_voice(s, [voice, openai_voice(v["channel_id"])])
+        voice, openai = cached or voice, False
         cost = 0.0 if cached else len(narrate.narration_text(s)) * price_fn(voice["model"], cfg["fallback_price_per_char"])
-        if cost:
+        if cost and stand_in and (balance is None or balance - spent - cost < reserve):
+            voice, openai = openai_voice(v["channel_id"]), True
+            cost = len(narrate.narration_text(s)) * OPENAI_NARRATION_PER_CHAR
+            if spent + spent_openai + cost > budget:
+                rep.add("Produce", f"video {v['id']}: daily narration budget ${budget:.2f} reached")
+                continue
+        elif cost:
             if balance is None:
                 rep.add("Produce", f"video {v['id']}: OpenRouter balance unreadable; not narrating")
                 continue
@@ -174,7 +189,7 @@ def produce(con: sqlite3.Connection, rep: Report, cfg: dict, *, dry: bool, rende
                 rep.add("Produce", f"video {v['id']} ({v['channel_id']}): waiting for credit — needs ${cost:.3f}, "
                                    f"balance ${balance - spent:.2f}, reserve ${reserve:.2f}")
                 continue
-            if spent + cost > budget:
+            if spent + spent_openai + cost > budget:
                 rep.add("Produce", f"video {v['id']}: daily narration budget ${budget:.2f} reached")
                 continue
         if dry:
@@ -188,16 +203,20 @@ def produce(con: sqlite3.Connection, rep: Report, cfg: dict, *, dry: bool, rende
                 log(con, "preflight_failed", "; ".join(bad)[:500], v["channel_id"], v["id"])
                 continue
         try:
-            out = render_fn(ROOT / v["script_path"], tts=True)
+            out = render_fn(ROOT / v["script_path"], tts=True, voice=voice)
             flow.set_render(con, v["id"], out)
             flow.link_narration(con, v["id"], out)
         except Exception as e:  # noqa: BLE001
             rep.add("Produce", f"video {v['id']}: render failed: {str(e)[-300:]}")
             log(con, "render_failed", str(e)[-500:], v["channel_id"], v["id"])
             continue
-        spent += cost
+        if openai:
+            spent_openai += cost
+        else:
+            spent += cost
         done.append(v["id"])
-        rep.add("Produce", f"video {v['id']} ({v['channel_id']}): rendered {Path(out).relative_to(ROOT)} (${cost:.3f})")
+        rep.add("Produce", f"video {v['id']} ({v['channel_id']}): rendered {Path(out).relative_to(ROOT)} (${cost:.3f}"
+                           + (f", OpenAI voice {voice['voice']}: no OpenRouter credit)" if openai else ")"))
     return done
 
 
@@ -218,7 +237,7 @@ def rebuild_renders(con: sqlite3.Connection, rep: Report, *, dry: bool, render_f
     qa_passed/approved/scheduled needs, from its cached narration take (free). A rebuilt render
     keeps its sign-off only if its inputs are unchanged (flow.fingerprint)."""
     from core.production import narrate
-    from core.production.themes import THEMES
+    from core.production.themes import THEMES, openai_voice
     from core.pipeline.scripts import parse
     rows = [v for v in con.execute("SELECT * FROM videos WHERE status IN ('qa_passed','approved','scheduled') "
                                    "AND render_path IS NOT NULL ORDER BY id")
@@ -232,10 +251,9 @@ def rebuild_renders(con: sqlite3.Connection, rep: Report, *, dry: bool, render_f
         if limit is not None and done >= limit:
             break
         s = parse(ROOT / v["script_path"])
-        voice = THEMES.get(v["channel_id"], {}).get("voice", {})
-        cached = voice.get("provider") == "openrouter" and (
-            narrate.CACHE / f"{narrate.cache_key(narrate.narration_text(s), voice)}.raw.mp3").exists()
-        if not cached:
+        voice = narrate.cached_voice(s, [THEMES[v["channel_id"]]["voice"], openai_voice(v["channel_id"])]
+                                     if v["channel_id"] in THEMES else [])
+        if not voice:
             rep.add("Produce", f"video {v['id']}: render missing and its narration take is not in state/ — not rebuilt")
             continue
         if dry:
@@ -243,7 +261,7 @@ def rebuild_renders(con: sqlite3.Connection, rep: Report, *, dry: bool, render_f
             continue
         done += 1
         try:
-            render_fn(ROOT / v["script_path"], tts=True)
+            render_fn(ROOT / v["script_path"], tts=True, voice=voice)
         except Exception as e:  # noqa: BLE001
             rep.add("Produce", f"video {v['id']}: rebuild failed: {str(e)[-300:]}")
             continue
@@ -399,7 +417,7 @@ def run(con: sqlite3.Connection, *, dry: bool = False, today: date | None = None
     sync_channels(con)
     rebuild_renders(con, rep, dry=dry, render_fn=render_fn)
     intake(con, rep)
-    produced = produce(con, rep, cfg, dry=dry, render_fn=render_fn, balance_fn=balance_fn, price_fn=price_fn)
+    produced = produce(con, rep, cfg, dry=dry, render_fn=render_fn, balance_fn=balance_fn, price_fn=price_fn, today=today)
     if not dry:
         run_qa(con, rep, produced)
     schedule_all(con, rep, cfg, today, apply=not dry)
