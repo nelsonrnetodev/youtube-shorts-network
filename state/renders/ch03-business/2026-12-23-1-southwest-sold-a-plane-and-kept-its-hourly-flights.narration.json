@@ -8,7 +8,7 @@
  "cache": "data/narration/6cbdf5975d0dc4df.raw.mp3",
  "kind": "ai_voice",
  "script": "/home/runner/work/youtube-shorts-network/youtube-shorts-network/channels/ch03-business/scripts/auto/2026-12-23-1-southwest-sold-a-plane-and-kept-its-hourly-flights.md",
- "duration_s": 54.97,
+ "duration_s": 64.57,
  "engine": "OpenMotion native (HyperFrames 0.9.7 + GSAP 3.15.0)",
- "inputs_sha": "d7c01d668da24727ee0ed3456b286c11f96f06427548316dd52906dbe45150cd"
+ "inputs_sha": "84e2c5e55640449e932dbbfff33bb9df5dd1e8bec918a08279317daadd732467"
 }
