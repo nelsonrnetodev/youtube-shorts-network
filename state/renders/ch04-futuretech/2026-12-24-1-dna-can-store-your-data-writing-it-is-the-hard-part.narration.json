@@ -1,0 +1,14 @@
+{
+ "source": "OpenAI gpt-4o-mini-tts, stock voice 'alloy'",
+ "provider": "openai",
+ "model": "gpt-4o-mini-tts",
+ "voice": "alloy",
+ "timing_source": "transcription",
+ "characters": 703,
+ "cache": "data/narration/493e303533ede6d6.raw.mp3",
+ "kind": "ai_voice",
+ "script": "/home/runner/work/youtube-shorts-network/youtube-shorts-network/channels/ch04-futuretech/scripts/auto/2026-12-24-1-dna-can-store-your-data-writing-it-is-the-hard-part.md",
+ "duration_s": 54.9,
+ "engine": "OpenMotion native (HyperFrames 0.9.7 + GSAP 3.15.0)",
+ "inputs_sha": "fdf5b2c5959346b1df28e1ae09848b0887bd3b898fa0d15b0dd3751571c00e4c"
+}
