@@ -1,0 +1,14 @@
+{
+ "source": "OpenAI gpt-4o-mini-tts, stock voice 'ash'",
+ "provider": "openai",
+ "model": "gpt-4o-mini-tts",
+ "voice": "ash",
+ "timing_source": "transcription",
+ "characters": 600,
+ "cache": "data/narration/0050382f39c464f9.raw.mp3",
+ "kind": "ai_voice",
+ "script": "/home/runner/work/youtube-shorts-network/youtube-shorts-network/channels/ch02-engineering/scripts/auto/2026-12-24-1-the-hidden-piston-that-tightens-your-seatbelt-in-a-crash.md",
+ "duration_s": 48.43,
+ "engine": "OpenMotion native (HyperFrames 0.9.7 + GSAP 3.15.0)",
+ "inputs_sha": "422447b7da83de9bef954b734cbe573d792a96b0f03977a2287e4183b245561c"
+}
