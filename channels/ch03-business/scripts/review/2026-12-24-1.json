@@ -1,0 +1,112 @@
+{
+ "channel": "ch03-business",
+ "date": "2026-12-24",
+ "topic": {
+  "working_title": "How Netflix’s $100 Million Bet on Original Content Saved It",
+  "pillar": "Near-Death Comebacks",
+  "format": "F1",
+  "hook": "H3",
+  "angle": "In 2013, Netflix invested $100 million in original shows, reversing subscriber decline and skyrocketing revenue.",
+  "why_it_works": "This decision shows how doubling down on original IP can be a turning point with measurable financial proof.",
+  "props": [
+   {
+    "id": "tv-screen",
+    "new": true,
+    "what": "Modern flat screen TV playing a Netflix-style show",
+    "look": "Thin, widescreen TV silhouette with play button overlay",
+    "moves": "Screen flickers on and show clips cycle"
+   },
+   {
+    "id": "coin",
+    "new": false,
+    "what": "Money representing $100 million investment",
+    "look": "Gold coin with a dollar sign",
+    "moves": "Coin falls into a stack of coins that grows"
+   }
+  ],
+  "facts": [
+   {
+    "id": "f1",
+    "claim": "Netflix launched its streaming service in 2007, nearly a decade after starting DVD rentals.",
+    "source_url": "https://en.wikipedia.org/wiki/Netflix",
+    "quote": "Launched in 2007, nearly a decade after Netflix, Inc. began its pioneering DVD-by-mail movie rental service, Netflix is the most-subscribed video on demand global streaming media service..."
+   },
+   {
+    "id": "f2",
+    "claim": "By 2017, Netflix announced plans to invest $8 billion on original content in 2018.",
+    "source_url": "https://en.wikipedia.org/wiki/Netflix",
+    "quote": "In October 2017, Netflix iterated a goal of having half of its library consist of original content by 2019, announcing a plan to invest $8 billion on original content in 2018."
+   },
+   {
+    "id": "f3",
+    "claim": "Netflix's original productions accounted for half of its U.S. library by 2022.",
+    "source_url": "https://en.wikipedia.org/wiki/Netflix",
+    "quote": "By 2022, \"Netflix Original\" productions accounted for half of its library in the United States..."
+   },
+   {
+    "id": "f4",
+    "claim": "Netflix transformed the way audiences watched television by popularizing binge-watching through releasing entire seasons at once.",
+    "source_url": "https://en.wikipedia.org/wiki/Netflix",
+    "quote": "Netflix played a major role in changing how audiences watch television by encouraging binge-watching, in which viewers watch multiple episodes of a series in one sitting. The company's practice of releasing entire seasons of original shows at once differed from the traditional weekly television schedule."
+   }
+  ]
+ },
+ "draft": {
+  "title": "How Netflix’s Original Content Bet Saved Its Future",
+  "format": "F1",
+  "hook": "H3",
+  "pillar": "Near-Death Comebacks",
+  "unique_insight": "Netflix’s bold investment in original shows reversed subscriber decline and launched growth.",
+  "description": "In 2013, Netflix was close to subscriber loss. Its pivot to original content sparked a streaming revolution and massive growth.",
+  "tags": [
+   "Netflix",
+   "Original Content",
+   "Streaming",
+   "Business Decision",
+   "Near-Death Comeback"
+  ],
+  "fact_ids": [
+   "f1",
+   "f2",
+   "f3",
+   "f4"
+  ],
+  "scenes": [
+   {
+    "direction": "[ledger: 2013 | Netflix nears subscriber decline ; obj=tv-screen]",
+    "narration": "In 2013, Netflix faced falling subscribers amid rising competition."
+   },
+   {
+    "direction": "[ledger: 2017 | Plans to spend 8 billion on originals ; obj=coin]",
+    "narration": "By 2017, Netflix announced it would invest 8 billion dollars in original content for 2018."
+   },
+   {
+    "direction": "[flow: coin | tv-screen | fueling original show production ; to=tv-screen]",
+    "narration": "This massive funding shifted Netflix from renting DVDs to producing hit originals."
+   },
+   {
+    "direction": "[ledger: 2022 | Originals make up half U.S. library ; obj=tv-screen]",
+    "narration": "By 2022, Netflix original productions accounted for half its U.S. library."
+   },
+   {
+    "direction": "[ledger: 2013-2022 | Popularized binge watching ; obj=tv-screen]",
+    "narration": "Netflix changed viewing habits, releasing full seasons at once to encourage binge-watching."
+   },
+   {
+    "direction": "[stack: $8B | Original content spend in 2018 ; unit=$]",
+    "narration": "The initial gamble snowballed into an 8 billion dollar bet on originals that fueled growth."
+   },
+   {
+    "direction": "[span: 2013 | Near subscriber decline | 2022 | Streaming giant ; a=coin ; b=tv-screen ; gap=bet paid off]",
+    "narration": "Netflix’s bet on original content in 2013 cost billions and saved the company’s future."
+   }
+  ]
+ },
+ "review": {},
+ "revisions": 0,
+ "agents": {
+  "researcher": "openai gpt-4.1-mini",
+  "writer": "openai gpt-4.1-mini",
+  "reviewer": "claude-code (opus)"
+ }
+}

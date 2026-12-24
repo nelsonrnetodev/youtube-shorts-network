@@ -1,0 +1,560 @@
+{
+ "date": "2026-12-24",
+ "model": "gpt-4.1-mini",
+ "budget_usd": 0.6,
+ "channels": {
+  "ch05-history": {
+   "wanted": 1,
+   "written": [],
+   "notes": [
+    "The Typo That Prolonged World War I: no source page could be downloaded",
+    "How a Misplaced Zero Changed the Space Race: no source page could be downloaded",
+    "The Lost Letter That Cancelled the American Revolution: 3 facts on the pages, 4 needed",
+    "When a Misheard Word Sparked the Fall of a Wall: 2 facts on the pages, 4 needed"
+   ]
+  },
+  "ch06-food": {
+   "wanted": 1,
+   "written": [
+    "channels/ch06-food/scripts/review/2026-12-24-1.json"
+   ],
+   "notes": [
+    "Why Does Salt Make Vegetables Crispier When Cooking?: 3 facts on the pages, 4 needed",
+    "Why Do Fizzing Bubbles Sound Different in Soda and Champagne?: 3 facts on the pages, 4 needed",
+    "Why Are Wavy Potato Chips Not Just for Looks?: 1 facts on the pages, 4 needed"
+   ]
+  },
+  "ch07-maps": {
+   "wanted": 1,
+   "written": [],
+   "notes": [
+    "The Country with the Most Time Zones You Didn’t Expect: 1 facts on the pages, 4 needed",
+    "Where Half the World's Population Lives in One Circle: 0 facts on the pages, 4 needed",
+    "How This River Border Split a Village in Two Countries: 0 facts on the pages, 4 needed",
+    "Why Almost All of Iceland’s Population Lives on the Coast: 2 facts on the pages, 4 needed"
+   ]
+  },
+  "ch08-words": {
+   "wanted": 1,
+   "written": [],
+   "notes": [
+    "Your 'Salary' Wasn't Salt—It's a Story of Coins and Wages: no source page could be downloaded",
+    "How 'Nice' Went from Foolish to Friendly: 0 facts on the pages, 4 needed",
+    "The 'Quarantine' Number Secret You Never Noticed: no source page could be downloaded",
+    "Why We Say 'Muscle' When We Mean 'Little Mouse': 0 facts on the pages, 4 needed"
+   ]
+  },
+  "ch09-horror": {
+   "wanted": 1,
+   "written": [
+    "channels/ch09-horror/scripts/review/2026-12-24-1.json",
+    "channels/ch09-horror/scripts/review/2026-12-24-2.json"
+   ],
+   "notes": []
+  },
+  "ch10-psychology": {
+   "wanted": 1,
+   "written": [
+    "channels/ch10-psychology/scripts/review/2026-12-24-1.json"
+   ],
+   "notes": [
+    "Why Do People Give Wrong Answers to Fit In? The Asch Conformity Experiment: 3 facts on the pages, 4 needed",
+    "Why Most People Obey Harmful Orders: The Milgram Shock Study: dropped, scene 2: numbers ['1960'] are not in the verified facts; scene 4: numbers ['10'] are not in the verified facts"
+   ]
+  },
+  "ch01-space": {
+   "wanted": 1,
+   "written": [
+    "channels/ch01-space/scripts/review/2026-12-24-1.json"
+   ],
+   "notes": [
+    "If Jupiter Were a Basketball, Earth Would Be a Marble: 3 facts on the pages, 4 needed",
+    "You Landed on Europa: Why You Can't Just Walk on the Ice: 1 facts on the pages, 4 needed",
+    "The Voyager 2 Mission: Measuring Uranus’s Weird Tilt: 3 facts on the pages, 4 needed"
+   ]
+  },
+  "ch02-engineering": {
+   "wanted": 1,
+   "written": [
+    "channels/ch02-engineering/scripts/review/2026-12-24-1.json",
+    "channels/ch02-engineering/scripts/review/2026-12-24-2.json"
+   ],
+   "notes": [
+    "Cut in Half: The Invisible Airbag Inside Your Car Door: 3 facts on the pages, 4 needed",
+    "Why Switchblades Fold Like That: The Hidden Pivot Lock: 1 facts on the pages, 4 needed"
+   ]
+  },
+  "ch03-business": {
+   "wanted": 1,
+   "written": [
+    "channels/ch03-business/scripts/review/2026-12-24-1.json"
+   ],
+   "notes": [
+    "How IBM Bet $3 Billion on Linux and Worth $100 Billion Now: 3 facts on the pages, 4 needed",
+    "When Pepsi Paid $1 Billion for Quaker, It Cost Them $100 Million Loss: 2 facts on the pages, 4 needed",
+    "How Burberry’s $3.3 Million Logo Change Earned $1 Billion: 0 facts on the pages, 4 needed"
+   ]
+  },
+  "ch04-futuretech": {
+   "wanted": 1,
+   "written": [],
+   "notes": [
+    "Photonic Chips: How Light Powers Next-Gen Computing: 2 facts on the pages, 4 needed",
+    "Nuclear Fusion's Magnetic Bottleneck: The Tokamak Challenge: 2 facts on the pages, 4 needed",
+    "AI Model Scaling: Why Bigger Isn't Always Smarter: 2 facts on the pages, 4 needed",
+    "Why Solid-State Batteries Haven't Powered Your Phone Yet: 2 facts on the pages, 4 needed"
+   ]
+  }
+ },
+ "spent_usd": 0.1125,
+ "calls": [
+  {
+   "step": "ch05-history scout",
+   "model": "gpt-4.1-mini",
+   "input_tokens": 2193,
+   "output_tokens": 1049,
+   "searches": 0,
+   "usd": 0.00256
+  },
+  {
+   "step": "ch05-history facts",
+   "model": "gpt-4.1-mini",
+   "input_tokens": 3977,
+   "output_tokens": 620,
+   "searches": 0,
+   "usd": 0.00258
+  },
+  {
+   "step": "ch05-history facts",
+   "model": "gpt-4.1-mini",
+   "input_tokens": 2535,
+   "output_tokens": 370,
+   "searches": 0,
+   "usd": 0.00161
+  },
+  {
+   "step": "ch06-food scout",
+   "model": "gpt-4.1-mini",
+   "input_tokens": 2099,
+   "output_tokens": 1127,
+   "searches": 0,
+   "usd": 0.00264
+  },
+  {
+   "step": "ch06-food facts",
+   "model": "gpt-4.1-mini",
+   "input_tokens": 4267,
+   "output_tokens": 514,
+   "searches": 0,
+   "usd": 0.00253
+  },
+  {
+   "step": "ch06-food facts",
+   "model": "gpt-4.1-mini",
+   "input_tokens": 4079,
+   "output_tokens": 372,
+   "searches": 0,
+   "usd": 0.00223
+  },
+  {
+   "step": "ch06-food facts",
+   "model": "gpt-4.1-mini",
+   "input_tokens": 3726,
+   "output_tokens": 393,
+   "searches": 0,
+   "usd": 0.00212
+  },
+  {
+   "step": "ch06-food facts",
+   "model": "gpt-4.1-mini",
+   "input_tokens": 3133,
+   "output_tokens": 277,
+   "searches": 0,
+   "usd": 0.0017
+  },
+  {
+   "step": "ch06-food writer",
+   "model": "gpt-4.1-mini",
+   "input_tokens": 2881,
+   "output_tokens": 472,
+   "searches": 0,
+   "usd": 0.00191
+  },
+  {
+   "step": "ch06-food writer fix",
+   "model": "gpt-4.1-mini",
+   "input_tokens": 3392,
+   "output_tokens": 454,
+   "searches": 0,
+   "usd": 0.00208
+  },
+  {
+   "step": "ch07-maps scout",
+   "model": "gpt-4.1-mini",
+   "input_tokens": 1924,
+   "output_tokens": 961,
+   "searches": 0,
+   "usd": 0.00231
+  },
+  {
+   "step": "ch07-maps facts",
+   "model": "gpt-4.1-mini",
+   "input_tokens": 3459,
+   "output_tokens": 395,
+   "searches": 0,
+   "usd": 0.00202
+  },
+  {
+   "step": "ch07-maps facts",
+   "model": "gpt-4.1-mini",
+   "input_tokens": 2141,
+   "output_tokens": 6,
+   "searches": 0,
+   "usd": 0.00087
+  },
+  {
+   "step": "ch07-maps facts",
+   "model": "gpt-4.1-mini",
+   "input_tokens": 1015,
+   "output_tokens": 6,
+   "searches": 0,
+   "usd": 0.00042
+  },
+  {
+   "step": "ch07-maps facts",
+   "model": "gpt-4.1-mini",
+   "input_tokens": 2419,
+   "output_tokens": 270,
+   "searches": 0,
+   "usd": 0.0014
+  },
+  {
+   "step": "ch08-words scout",
+   "model": "gpt-4.1-mini",
+   "input_tokens": 2139,
+   "output_tokens": 1218,
+   "searches": 0,
+   "usd": 0.0028
+  },
+  {
+   "step": "ch08-words facts",
+   "model": "gpt-4.1-mini",
+   "input_tokens": 1133,
+   "output_tokens": 54,
+   "searches": 0,
+   "usd": 0.00054
+  },
+  {
+   "step": "ch08-words facts",
+   "model": "gpt-4.1-mini",
+   "input_tokens": 1149,
+   "output_tokens": 151,
+   "searches": 0,
+   "usd": 0.0007
+  },
+  {
+   "step": "ch09-horror scout",
+   "model": "gpt-4.1-mini",
+   "input_tokens": 2626,
+   "output_tokens": 1442,
+   "searches": 0,
+   "usd": 0.00336
+  },
+  {
+   "step": "ch09-horror writer",
+   "model": "gpt-4.1-mini",
+   "input_tokens": 3181,
+   "output_tokens": 477,
+   "searches": 0,
+   "usd": 0.00204
+  },
+  {
+   "step": "ch09-horror writer",
+   "model": "gpt-4.1-mini",
+   "input_tokens": 3176,
+   "output_tokens": 541,
+   "searches": 0,
+   "usd": 0.00214
+  },
+  {
+   "step": "ch09-horror writer fix",
+   "model": "gpt-4.1-mini",
+   "input_tokens": 3790,
+   "output_tokens": 554,
+   "searches": 0,
+   "usd": 0.0024
+  },
+  {
+   "step": "ch10-psychology scout",
+   "model": "gpt-4.1-mini",
+   "input_tokens": 2224,
+   "output_tokens": 956,
+   "searches": 0,
+   "usd": 0.00242
+  },
+  {
+   "step": "ch10-psychology facts",
+   "model": "gpt-4.1-mini",
+   "input_tokens": 3694,
+   "output_tokens": 463,
+   "searches": 0,
+   "usd": 0.00222
+  },
+  {
+   "step": "ch10-psychology facts",
+   "model": "gpt-4.1-mini",
+   "input_tokens": 3726,
+   "output_tokens": 421,
+   "searches": 0,
+   "usd": 0.00216
+  },
+  {
+   "step": "ch10-psychology facts",
+   "model": "gpt-4.1-mini",
+   "input_tokens": 4335,
+   "output_tokens": 491,
+   "searches": 0,
+   "usd": 0.00252
+  },
+  {
+   "step": "ch10-psychology facts",
+   "model": "gpt-4.1-mini",
+   "input_tokens": 4041,
+   "output_tokens": 475,
+   "searches": 0,
+   "usd": 0.00238
+  },
+  {
+   "step": "ch10-psychology writer",
+   "model": "gpt-4.1-mini",
+   "input_tokens": 3093,
+   "output_tokens": 497,
+   "searches": 0,
+   "usd": 0.00203
+  },
+  {
+   "step": "ch10-psychology writer fix",
+   "model": "gpt-4.1-mini",
+   "input_tokens": 3680,
+   "output_tokens": 519,
+   "searches": 0,
+   "usd": 0.0023
+  },
+  {
+   "step": "ch10-psychology writer",
+   "model": "gpt-4.1-mini",
+   "input_tokens": 3038,
+   "output_tokens": 445,
+   "searches": 0,
+   "usd": 0.00193
+  },
+  {
+   "step": "ch10-psychology writer fix",
+   "model": "gpt-4.1-mini",
+   "input_tokens": 3571,
+   "output_tokens": 486,
+   "searches": 0,
+   "usd": 0.00221
+  },
+  {
+   "step": "ch01-space scout",
+   "model": "gpt-4.1-mini",
+   "input_tokens": 2377,
+   "output_tokens": 1134,
+   "searches": 0,
+   "usd": 0.00277
+  },
+  {
+   "step": "ch01-space facts",
+   "model": "gpt-4.1-mini",
+   "input_tokens": 6068,
+   "output_tokens": 295,
+   "searches": 0,
+   "usd": 0.0029
+  },
+  {
+   "step": "ch01-space facts",
+   "model": "gpt-4.1-mini",
+   "input_tokens": 4198,
+   "output_tokens": 284,
+   "searches": 0,
+   "usd": 0.00213
+  },
+  {
+   "step": "ch01-space facts",
+   "model": "gpt-4.1-mini",
+   "input_tokens": 4450,
+   "output_tokens": 406,
+   "searches": 0,
+   "usd": 0.00243
+  },
+  {
+   "step": "ch01-space facts",
+   "model": "gpt-4.1-mini",
+   "input_tokens": 4048,
+   "output_tokens": 288,
+   "searches": 0,
+   "usd": 0.00208
+  },
+  {
+   "step": "ch01-space writer",
+   "model": "gpt-4.1-mini",
+   "input_tokens": 3148,
+   "output_tokens": 410,
+   "searches": 0,
+   "usd": 0.00192
+  },
+  {
+   "step": "ch02-engineering scout",
+   "model": "gpt-4.1-mini",
+   "input_tokens": 2294,
+   "output_tokens": 934,
+   "searches": 0,
+   "usd": 0.00241
+  },
+  {
+   "step": "ch02-engineering facts",
+   "model": "gpt-4.1-mini",
+   "input_tokens": 2294,
+   "output_tokens": 262,
+   "searches": 0,
+   "usd": 0.00134
+  },
+  {
+   "step": "ch02-engineering facts",
+   "model": "gpt-4.1-mini",
+   "input_tokens": 2230,
+   "output_tokens": 356,
+   "searches": 0,
+   "usd": 0.00146
+  },
+  {
+   "step": "ch02-engineering facts",
+   "model": "gpt-4.1-mini",
+   "input_tokens": 2180,
+   "output_tokens": 402,
+   "searches": 0,
+   "usd": 0.00152
+  },
+  {
+   "step": "ch02-engineering facts",
+   "model": "gpt-4.1-mini",
+   "input_tokens": 2368,
+   "output_tokens": 353,
+   "searches": 0,
+   "usd": 0.00151
+  },
+  {
+   "step": "ch02-engineering writer",
+   "model": "gpt-4.1-mini",
+   "input_tokens": 3020,
+   "output_tokens": 516,
+   "searches": 0,
+   "usd": 0.00203
+  },
+  {
+   "step": "ch02-engineering writer",
+   "model": "gpt-4.1-mini",
+   "input_tokens": 3017,
+   "output_tokens": 413,
+   "searches": 0,
+   "usd": 0.00187
+  },
+  {
+   "step": "ch03-business scout",
+   "model": "gpt-4.1-mini",
+   "input_tokens": 2172,
+   "output_tokens": 900,
+   "searches": 0,
+   "usd": 0.00231
+  },
+  {
+   "step": "ch03-business facts",
+   "model": "gpt-4.1-mini",
+   "input_tokens": 2476,
+   "output_tokens": 389,
+   "searches": 0,
+   "usd": 0.00161
+  },
+  {
+   "step": "ch03-business facts",
+   "model": "gpt-4.1-mini",
+   "input_tokens": 4711,
+   "output_tokens": 260,
+   "searches": 0,
+   "usd": 0.0023
+  },
+  {
+   "step": "ch03-business facts",
+   "model": "gpt-4.1-mini",
+   "input_tokens": 2548,
+   "output_tokens": 244,
+   "searches": 0,
+   "usd": 0.00141
+  },
+  {
+   "step": "ch03-business facts",
+   "model": "gpt-4.1-mini",
+   "input_tokens": 2382,
+   "output_tokens": 327,
+   "searches": 0,
+   "usd": 0.00148
+  },
+  {
+   "step": "ch03-business writer",
+   "model": "gpt-4.1-mini",
+   "input_tokens": 2883,
+   "output_tokens": 498,
+   "searches": 0,
+   "usd": 0.00195
+  },
+  {
+   "step": "ch03-business writer fix",
+   "model": "gpt-4.1-mini",
+   "input_tokens": 3484,
+   "output_tokens": 474,
+   "searches": 0,
+   "usd": 0.00215
+  },
+  {
+   "step": "ch04-futuretech scout",
+   "model": "gpt-4.1-mini",
+   "input_tokens": 2208,
+   "output_tokens": 1079,
+   "searches": 0,
+   "usd": 0.00261
+  },
+  {
+   "step": "ch04-futuretech facts",
+   "model": "gpt-4.1-mini",
+   "input_tokens": 2453,
+   "output_tokens": 431,
+   "searches": 0,
+   "usd": 0.00167
+  },
+  {
+   "step": "ch04-futuretech facts",
+   "model": "gpt-4.1-mini",
+   "input_tokens": 3186,
+   "output_tokens": 311,
+   "searches": 0,
+   "usd": 0.00177
+  },
+  {
+   "step": "ch04-futuretech facts",
+   "model": "gpt-4.1-mini",
+   "input_tokens": 3768,
+   "output_tokens": 366,
+   "searches": 0,
+   "usd": 0.00209
+  },
+  {
+   "step": "ch04-futuretech facts",
+   "model": "gpt-4.1-mini",
+   "input_tokens": 2331,
+   "output_tokens": 474,
+   "searches": 0,
+   "usd": 0.00169
+  }
+ ]
+}

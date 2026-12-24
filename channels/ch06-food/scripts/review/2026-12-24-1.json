@@ -1,0 +1,121 @@
+{
+ "channel": "ch06-food",
+ "date": "2026-12-24",
+ "topic": {
+  "working_title": "Why Does Cheese Melt Smoothly While Paneer Just Softens?",
+  "pillar": "Kitchen Chemistry",
+  "format": "F1",
+  "hook": "H2",
+  "angle": "Different proteins in cheese and paneer change how they melt when heated.",
+  "why_it_works": "Cheese contains casein proteins bound in fat, which melt into a smooth mass, while paneer has curd proteins without much fat, so it just softens without melting.",
+  "props": [
+   {
+    "id": "cheese",
+    "new": false,
+    "what": "a slice of cheese",
+    "look": "yellow-orange slice with wavy edges",
+    "moves": "melts and stretches smoothly"
+   },
+   {
+    "id": "paneer",
+    "new": true,
+    "what": "a block of paneer cheese",
+    "look": "white rectangular block with a smooth surface",
+    "moves": "softens and holds shape without melting"
+   },
+   {
+    "id": "reaction-bubble",
+    "new": false,
+    "what": "showing protein-fat molecules interacting",
+    "look": "bubbly cluster with two colors",
+    "moves": "molecules loosen and slide past each other"
+   }
+  ],
+  "facts": [
+   {
+    "id": "f1",
+    "claim": "Cheese melts smoothly because it has a gel-like protein matrix that breaks down with heat, turning it into a viscous liquid.",
+    "source_url": "https://en.wikipedia.org/wiki/Cheese#Composition",
+    "quote": "Rennet-curdled cheeses have a gel -like protein matrix that is broken down by heat. When enough protein bonds are broken, the cheese itself turns from a solid to a viscous liquid."
+   },
+   {
+    "id": "f2",
+    "claim": "Soft, high-moisture cheeses melt at around 55 °C, while hard, low-moisture cheeses melt at about 82 °C.",
+    "source_url": "https://en.wikipedia.org/wiki/Cheese#Composition",
+    "quote": "Soft, high-moisture cheeses melt at around 55 °C (131 °F) , while hard, low-moisture cheeses such as Parmesan remain solid until they reach about 82 °C (180 °F) ."
+   },
+   {
+    "id": "f3",
+    "claim": "Acid-set cheeses like paneer have a protein structure that stays intact at high temperatures and just get firmer when cooked.",
+    "source_url": "https://en.wikipedia.org/wiki/Cheese#Composition",
+    "quote": "Acid-set cheeses, including halloumi , paneer , some whey cheeses and many varieties of fresh goat cheese , have a protein structure that remains intact at high temperatures. When cooked, these cheeses just get firmer as water evaporates."
+   },
+   {
+    "id": "f4",
+    "claim": "Paneer is prepared by adding food acid to hot milk to separate curds from whey, then draining and pressing the curds.",
+    "source_url": "https://en.wikipedia.org/wiki/Paneer",
+    "quote": "Paneer is prepared by adding food acid , such as lemon juice, vinegar, citric acid , or dahi (yogurt), to hot milk to separate the curds from the whey . The curds are drained in muslin or cheesecloth and the excess water is pressed out."
+   }
+  ]
+ },
+ "draft": {
+  "title": "Why Cheese Melts Smoothly While Paneer Just Softens",
+  "format": "F1",
+  "hook": "H2",
+  "pillar": "Kitchen Chemistry",
+  "unique_insight": "Cheese’s fat-bound casein matrix melts into liquid, but paneer’s acid-set proteins stay firm.",
+  "description": "Why does cheese melt into gooey softness but paneer just softens without melting? It’s all about how their proteins react to heat.",
+  "tags": [
+   "cheese melting",
+   "paneer softening",
+   "kitchen chemistry",
+   "food science"
+  ],
+  "fact_ids": [
+   "f1",
+   "f3",
+   "f4"
+  ],
+  "scenes": [
+   {
+    "direction": "[hero: cheese slice | melting cheese ; food=cheese]",
+    "narration": "Why does cheese melt smoothly but paneer just softens?"
+   },
+   {
+    "direction": "[hero: paneer block | softening paneer ; food=paneer]",
+    "narration": "Cheese becomes stretchy and gooey. Paneer softens but holds its shape."
+   },
+   {
+    "direction": "[inside: protein-fat matrix | cheese melt ; food=cheese]",
+    "narration": "Cheese’s casein proteins form a gel-like matrix trapped with fat."
+   },
+   {
+    "direction": "[inside: protein-fat matrix | heat loosening proteins ; food=cheese]",
+    "narration": "Heat breaks protein bonds, letting fat and proteins slide and flow."
+   },
+   {
+    "direction": "[inside: protein structure | paneer firmness ; food=paneer]",
+    "narration": "Paneer’s acid-set proteins remain tightly bound even with heat."
+   },
+   {
+    "direction": "[heat: Step two | heating paneer ; food=paneer]",
+    "narration": "It just softens and firms as water escapes—no melting here."
+   },
+   {
+    "direction": "[heat: Step two | heating cheese ; food=cheese]",
+    "narration": "Cheese melts below 82 degrees Celsius, turning solid into liquid."
+   },
+   {
+    "direction": "[reveal: Cheese melts smoothly]",
+    "narration": "So cheese melts smoothly, while paneer simply softens and stays firm."
+   }
+  ]
+ },
+ "review": {},
+ "revisions": 0,
+ "agents": {
+  "researcher": "openai gpt-4.1-mini",
+  "writer": "openai gpt-4.1-mini",
+  "reviewer": "claude-code (opus)"
+ }
+}

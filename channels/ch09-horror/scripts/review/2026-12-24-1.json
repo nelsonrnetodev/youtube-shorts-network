@@ -1,0 +1,83 @@
+{
+ "channel": "ch09-horror",
+ "date": "2026-12-24",
+ "topic": {
+  "working_title": "Rule One: Don’t Close the Diner Backdoor",
+  "pillar": "Rules Horror",
+  "format": "F3",
+  "hook": "H1",
+  "premise": "Ezra takes the night shift at a 24-hour roadside diner. He finds a list pinned by the back door labeled 'Rules for Closing' with some strange instructions. One rule is crossed out but keeps reappearing each time Ezra looks away.",
+  "wrong_detail": "The crossed-out rule about never closing the back door somehow reappears on the list.",
+  "twist": "Closing the back door traps something inside that wasn't meant to be locked in—or out.",
+  "why_it_works": "The diner’s confined, familiar space contrasts with creeping dread; the tangible list makes rules concrete and repeatable, encouraging viewers to notice the recurring forbidden instruction.",
+  "props": [
+   {
+    "id": "rulebook",
+    "new": false,
+    "what": "Pinned list of rules on the diner's backdoor.",
+    "look": "Worn paper with typed lines, a single rule crossed out in red ink.",
+    "moves": "The crossed-out rule subtly reappears when Ezra looks away."
+   },
+   {
+    "id": "door-back",
+    "new": true,
+    "what": "Old metal backdoor leading to a dark alley behind the diner.",
+    "look": "Heavy, slightly rusty metal door with a small window barred shut.",
+    "moves": "Squeaks ominously when opened or closed."
+   }
+  ]
+ },
+ "draft": {
+  "title": "Rule One at the Diner: Don’t Close the Backdoor",
+  "format": "F3",
+  "hook": "H1",
+  "pillar": "Rules Horror",
+  "unique_insight": "A forbidden rule repeatedly reappears, hinting at a trapped entity behind a diner door.",
+  "description": "Ezra takes a night shift at a roadside diner and finds a list of strange closing rules. One crossed-out rule keeps reappearing — and it’s tied to something trapped behind the metal backdoor.",
+  "tags": [
+   "Rules Horror",
+   "Night shift",
+   "Diner",
+   "Supernatural",
+   "Ezra Vale"
+  ],
+  "fact_ids": [],
+  "scenes": [
+   {
+    "direction": "[scene: Place | door ; view=door ; figure=none ; at=backdoor ; light=lamp]",
+    "narration": "Rule one of the night shift: don’t close the diner backdoor."
+   },
+   {
+    "direction": "[scene: Place | door ; view=door ; figure=none ; at=backdoor ; light=lamp]",
+    "narration": "I’m Ezra Vale, taking the graveyard shift at this 24-hour roadside diner."
+   },
+   {
+    "direction": "[note: Heading | Rules for Closing | 1. Lock all windows except the front]",
+    "narration": "I found a dusty list pinned by the backdoor, labeled Rules for Closing."
+   },
+   {
+    "direction": "[crossed: Do not close the backdoor | red note saying crossed out]",
+    "narration": "One rule is crossed out: do not close the backdoor."
+   },
+   {
+    "direction": "[scene: Place | door ; view=door ; figure=none ; at=list ; light=lamp]",
+    "narration": "Every time I look away, that crossed-out rule creeps back, as if someone wants it read."
+   },
+   {
+    "direction": "[scene: Place | door ; view=door ; figure=none ; at=door ; light=lamp]",
+    "narration": "I shut the heavy metal door once — it squeaked loud and trapped something inside."
+   },
+   {
+    "direction": "[reveal: Closing the backdoor traps something that shouldn't be locked in | view=door ; match=Do not close the backdoor ; series=Ezra Vale · Rule One: Don’t Close the Diner Backdoor]",
+    "narration": "That door’s not just an exit. Closing it seals in a presence better left outside."
+   }
+  ]
+ },
+ "review": {},
+ "revisions": 0,
+ "agents": {
+  "researcher": "openai gpt-4.1-mini",
+  "writer": "openai gpt-4.1-mini",
+  "reviewer": "claude-code (opus)"
+ }
+}

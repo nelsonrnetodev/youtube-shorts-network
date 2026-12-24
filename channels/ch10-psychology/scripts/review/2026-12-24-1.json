@@ -1,0 +1,122 @@
+{
+ "channel": "ch10-psychology",
+ "date": "2026-12-24",
+ "topic": {
+  "working_title": "The Halo Effect: How One Trait Colors Your Whole Impression",
+  "pillar": "Brain Bugs",
+  "format": "F1",
+  "hook": "Meet someone who smiles but is clumsy. Would you trust them more just for that smile?",
+  "angle": "People judge others’ entire character based on one positive trait, ignoring contradictory info.",
+  "why_it_works": "Viewers experience a 'so that's why' moment about their snap judgments and social biases.",
+  "props": [
+   {
+    "id": "smiling-face",
+    "new": true,
+    "what": "A cartoon face with a big, friendly smile",
+    "look": "Round head with simple eyes and wide curved mouth, bright and warm expression",
+    "moves": "The smile appears first, then a frown or stumble animation overlays momentarily"
+   },
+   {
+    "id": "thought-bubble",
+    "new": true,
+    "what": "Represents judgments forming quickly",
+    "look": "Classic comic thought bubble above the smiling face",
+    "moves": "Fills up with positive words like 'trustworthy' and then question marks appear"
+   }
+  ],
+  "facts": [
+   {
+    "id": "f1",
+    "claim": "The halo effect is a cognitive bias where a positive impression of one trait causes a positive perception of the whole person.",
+    "source_url": "https://en.wikipedia.org/wiki/Halo_effect",
+    "quote": "halo effect (sometimes called the halo error or halo fallacy ), a term coined by Edward Thorndike , is the tendency for positive impressions of one aspect of a person or entity to encourage a positive perspective on that subject's other aspects."
+   },
+   {
+    "id": "f2",
+    "claim": "People tend to ignore negative or contradictory information about someone if they have already formed a positive overall impression.",
+    "source_url": "https://en.wikipedia.org/wiki/Halo_effect",
+    "quote": "For example, they find out that someone with whom they have formed a positive gestalt has cheated on his taxes; but because of the positive gestalt, they may dismiss the significance of this behavior or even think the person simply made a mistake."
+   },
+   {
+    "id": "f3",
+    "claim": "The halo effect was first named by psychologist Edwin Thorndike in 1920.",
+    "source_url": "https://www.psychologytoday.com/us/basics/halo-effect",
+    "quote": "The term was coined by psychologist Edwin Thorndike in 1920."
+   },
+   {
+    "id": "f4",
+    "claim": "An example of the halo effect is when someone attractive is assumed to also be interesting, ambitious, or funny, regardless of actual evidence.",
+    "source_url": "https://www.psychologytoday.com/us/basics/halo-effect",
+    "quote": "For example, an attractive individual may also be perceived as interesting, ambitious, or funny, whether or not that assessment is warranted."
+   },
+   {
+    "id": "f5",
+    "claim": "The halo effect makes it difficult for people to revise first impressions when presented with opposing information.",
+    "source_url": "https://www.psychologytoday.com/us/basics/halo-effect",
+    "quote": "When forming a first impression , observing an initial attractive feature—perhaps beauty or strength—can make the person appealing, making it difficult to revise that impression based on new or opposing information."
+   }
+  ]
+ },
+ "draft": {
+  "title": "The Halo Effect: Why One Good Trait Clouds Your Judgment",
+  "format": "F1",
+  "hook": "H1",
+  "pillar": "Brain Bugs",
+  "unique_insight": "One positive trait can bias how we overlook a person's flaws or contradictions.",
+  "description": "This video explains the halo effect—how one positive trait can shape your whole impression of someone, often leading to overlooked flaws.",
+  "tags": [
+   "Halo Effect",
+   "Cognitive Bias",
+   "Social Psychology",
+   "First Impressions"
+  ],
+  "fact_ids": [
+   "f1",
+   "f2",
+   "f3",
+   "f4",
+   "f5"
+  ],
+  "scenes": [
+   {
+    "direction": "[test: smiling-face ; item=smiling-face]",
+    "narration": "Meet someone who smiles but is clumsy. Would you trust them more just for that smile?"
+   },
+   {
+    "direction": "[date: 1920 | coined by Edwin Thorndike]",
+    "narration": "This is the halo effect, a term coined by psychologist Edwin Thorndike in 1920."
+   },
+   {
+    "direction": "[test: smiling-face ; item=smiling-face]",
+    "narration": "It’s a bias where a positive trait, like a smile, makes you see the whole person more positively."
+   },
+   {
+    "direction": "[test: smiling-face | overlay=clumsy-stumble ; item=smiling-face]",
+    "narration": "You might think they’re trustworthy, ignoring that clumsiness or other flaws."
+   },
+   {
+    "direction": "[crowd: positive impression forms | flaws ignored]",
+    "narration": "People often dismiss negative details once a positive overall impression forms."
+   },
+   {
+    "direction": "[scale: strong positive trait | contradictory info ; q=What sticks?]",
+    "narration": "That smile can make it hard to revise your first impression, even with new facts."
+   },
+   {
+    "direction": "[test: smiling-face ; item=smiling-face]",
+    "narration": "So, next time you trust someone just because of one good trait — remember the halo effect."
+   },
+   {
+    "direction": "[reveal: The Halo Effect | line=One good trait colors your whole impression]",
+    "narration": "One good trait colors your entire impression, often without you realizing it."
+   }
+  ]
+ },
+ "review": {},
+ "revisions": 0,
+ "agents": {
+  "researcher": "openai gpt-4.1-mini",
+  "writer": "openai gpt-4.1-mini",
+  "reviewer": "claude-code (opus)"
+ }
+}

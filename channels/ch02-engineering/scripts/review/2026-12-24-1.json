@@ -1,0 +1,123 @@
+{
+ "channel": "ch02-engineering",
+ "date": "2026-12-24",
+ "topic": {
+  "working_title": "The Surprising Reason Bicycle Tires Are Rounded, Not Square",
+  "pillar": "Why Is It Shaped Like That?",
+  "format": "F3",
+  "hook": "H4",
+  "angle": "Bicycle tires are round to deliver smooth ride and rolling efficiency, not just for looks.",
+  "why_it_works": "The circular shape minimizes rolling resistance and keeps the contact patch stable under dynamic loads. This short breaks down common wrong guesses, explains the physics, and shows real-world tire performance and damage prevention.",
+  "props": [
+   {
+    "id": "bicycle-tire",
+    "new": true,
+    "what": "A cross-section of a bike tire with rounded profile",
+    "look": "Elongated oval profile with tread pattern visible",
+    "moves": "Cross-section rolls over surface, showing contact patch changing"
+   },
+   {
+    "id": "zipper",
+    "new": false,
+    "what": "Reference zipper to show interlocking parts shaping function",
+    "look": "Two rows of teeth interlocking",
+    "moves": "Teeth mesh and unmesh precisely"
+   }
+  ],
+  "facts": [
+   {
+    "id": "f1",
+    "claim": "Pneumatic bicycle tires greatly reduce rolling resistance compared to solid tires or rigid wheels.",
+    "source_url": "https://en.wikipedia.org/wiki/Bicycle_tire",
+    "quote": "of a pneumatic tire greatly reduces rolling resistance compared to the use of a rigid wheel or solid tire, the tires are still typically the second largest source, after wind resistance (air drag), of power consumption on a level road."
+   },
+   {
+    "id": "f2",
+    "claim": "Pneumatic tires provide effective cushioning while keeping rolling resistance very low, improving ride quality.",
+    "source_url": "https://en.wikipedia.org/wiki/Bicycle_tire",
+    "quote": "Pneumatic tires are superior in providing effective cushioning while keeping rolling resistance very low."
+   },
+   {
+    "id": "f3",
+    "claim": "Adequate tire casing stiffness supports the rider while softness cushions against ground surface.",
+    "source_url": "https://en.wikipedia.org/wiki/Bicycle_tire",
+    "quote": "Adequate tire casing stiffness is necessary to support the rider, while softness and flexibility in the casing is desirable for cushioning."
+   },
+   {
+    "id": "f4",
+    "claim": "Air pressure inside pneumatic tires controls tire stiffness and thus the ride feel.",
+    "source_url": "https://en.wikipedia.org/wiki/Bicycle_tire",
+    "quote": "Most bicycle tires are pneumatic, the stiffness of the tires is easily controlled by controlling the air pressure inside of the tire."
+   },
+   {
+    "id": "f5",
+    "claim": "The casing of bicycle tires is flexible enough to conform to the ground surface, improving ride smoothness and grip.",
+    "source_url": "https://en.wikipedia.org/wiki/Bicycle_tire",
+    "quote": "The casing provides the resistance against stretching necessary to contain the internal air pressure while remaining flexible enough to conform to the ground surface."
+   }
+  ]
+ },
+ "draft": {
+  "title": "Why Bicycle Tires Are Rounded, Not Square",
+  "format": "F3",
+  "hook": "H4",
+  "pillar": "Why Is It Shaped Like That?",
+  "unique_insight": "Bicycle tires are round to minimize rolling resistance and stabilize contact with the ground.",
+  "description": "Bicycle tires have a rounded shape not just for style but to cut rolling resistance and give a smooth ride by keeping stable contact under load. This short explains the physics behind that shape and how it protects the tire and rider.",
+  "tags": [
+   "bicycle",
+   "tires",
+   "engineering",
+   "design",
+   "rolling resistance",
+   "physics"
+  ],
+  "fact_ids": [
+   "f1",
+   "f2",
+   "f3",
+   "f5"
+  ],
+  "scenes": [
+   {
+    "direction": "[view: bicycle-tire | Rounded bike tire cross-section ; state=idle ; obj=bicycle-tire ; parts=shell,mechanism,trick]",
+    "narration": "Airplane windows are round. The same goes for bicycle tires. But not for looks."
+   },
+   {
+    "direction": "[view: bicycle-tire | Squared tire guess ; state=idle ; obj=bicycle-tire]",
+    "narration": "You might guess square tires would grip more or be easier to make. Neither works well."
+   },
+   {
+    "direction": "[view: bicycle-tire | Rolling over ground ; state=engaged ; obj=bicycle-tire]",
+    "narration": "Round tires roll smoother, cutting down rolling resistance — the second biggest power drain after air drag."
+   },
+   {
+    "direction": "[view: bicycle-tire | Contact patch changes ; state=engaged ; obj=bicycle-tire]",
+    "narration": "The circular shape keeps the contact patch stable and lets the flexible tire casing conform to the ground."
+   },
+   {
+    "direction": "[view: bicycle-tire | Layer one shell ; state=idle ; obj=bicycle-tire]",
+    "narration": "Layer one shows the outer shell — tough and flexible to hold air but still bend easily."
+   },
+   {
+    "direction": "[view: bicycle-tire | Layer two mechanism ; state=engaged ; obj=bicycle-tire]",
+    "narration": "Layer two is the flexible casing that cushions the rider while supporting weight with the right stiffness."
+   },
+   {
+    "direction": "[explode: trick]",
+    "narration": "The clever trick? The round shape spreads load evenly and minimizes resistance, protecting tires from damage."
+   },
+   {
+    "direction": "[reveal: Now you see why bike tires are rounded ; part=bicycle-tire]",
+    "narration": "So that’s why bicycle tires are rounded: for a smooth, efficient ride every time."
+   }
+  ]
+ },
+ "review": {},
+ "revisions": 0,
+ "agents": {
+  "researcher": "openai gpt-4.1-mini",
+  "writer": "openai gpt-4.1-mini",
+  "reviewer": "claude-code (opus)"
+ }
+}
