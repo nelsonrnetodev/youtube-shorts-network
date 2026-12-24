@@ -1,0 +1,192 @@
+{
+ "channel": "ch10-psychology",
+ "date": "2026-12-24",
+ "topic": {
+  "working_title": "Can a pen in your mouth make a cartoon funnier?",
+  "pillar": "Did It Replicate?",
+  "format": "F3",
+  "hook": "H4",
+  "angle": "A famous forced-smile result failed in 17 labs, then a later analysis pointed at the cameras.",
+  "props": [
+   {
+    "id": "pen-face",
+    "new": true,
+    "what": "a round cartoon face holding a pen in its mouth, the two ways of the 1988 experiment",
+    "look": "yellow round head and a big blue pen: held sideways between the teeth the mouth stretches into a smile; held by one end between the lips the pen points out and the mouth is pursed, with no smile",
+    "moves": "switches slowly between the teeth hold and the lips hold, matching the narration when it names one"
+   }
+  ],
+  "facts": [
+   {
+    "id": "f1",
+    "claim": "Fritz Strack, Leonard L. Martin and Sabine Stepper ran the study in 1988.",
+    "source_url": "https://en.wikipedia.org/wiki/Facial_feedback_hypothesis",
+    "quote": "was conducted by Fritz Strack, Leonard L. Martin, and Sabine Stepper in 1988."
+   },
+   {
+    "id": "f2",
+    "claim": "Participants held a pen between their teeth, inducing a smile, or their lips, inducing a frown, while viewing cartoons.",
+    "source_url": "https://en.wikipedia.org/wiki/Facial_feedback_hypothesis",
+    "quote": "asking each participant to hold a pen in between their teeth (inducing a smile) or between their lips (inducing a frown) while instructed to view comedic cartoons."
+   },
+   {
+    "id": "f3",
+    "claim": "Participants were told the study was about accomplishing tasks without hands or arms.",
+    "source_url": "https://en.wikipedia.org/wiki/Facial_feedback_hypothesis",
+    "quote": "Told they were taking part in a study to determine the difficulty for people without the use of their hands or arms to accomplish certain tasks"
+   },
+   {
+    "id": "f4",
+    "claim": "The teeth group reported significantly higher amusement than the lips group.",
+    "source_url": "https://en.wikipedia.org/wiki/Facial_feedback_hypothesis",
+    "quote": "participants in the Teeth condition reported significantly higher amusement ratings than those in the Lips condition."
+   },
+   {
+    "id": "f5",
+    "claim": "A 2016 replication in 17 labs did not find systematic effects of facial feedback.",
+    "source_url": "https://en.wikipedia.org/wiki/Facial_feedback_hypothesis",
+    "quote": "voiced in 2016 when a replication series of the original 1988 experiment coordinated by Eric-Jan Wagenmakers and conducted in 17 labs did not find systematic effects of facial feedback."
+   },
+   {
+    "id": "f6",
+    "claim": "A later analysis identified cameras on participants as a difference and replicated the original results with no camera.",
+    "source_url": "https://en.wikipedia.org/wiki/Facial_feedback_hypothesis",
+    "quote": "identified a significant methodological discrepancy (camera directed on participants) and replicated the original results under the no-camera condition."
+   }
+  ]
+ },
+ "draft": {
+  "title": "Can a Pen in Your Mouth Make Cartoons Funnier?",
+  "format": "F3",
+  "hook": "H4",
+  "pillar": "Did It Replicate?",
+  "unique_insight": "A pen-induced smile made cartoons seem funnier in 1988, 17 labs did not find it, and a camera may be part of the reason.",
+  "description": "In a 1988 experiment, a pen in the teeth went with funnier cartoons. See what happened when 17 labs ran it again, and why cameras may matter.",
+  "tags": [
+   "psychology",
+   "facial feedback",
+   "replication",
+   "smiling",
+   "classic experiments"
+  ],
+  "fact_ids": [
+   "f1",
+   "f2",
+   "f3",
+   "f4",
+   "f5",
+   "f6"
+  ],
+  "scenes": [
+   {
+    "direction": "[test: A pen in your mouth ; item=pen-face ; timer=no]",
+    "narration": "Can a pen in your mouth make a cartoon funnier? One experiment said yes."
+   },
+   {
+    "direction": "[date: 1988 | pen and cartoons ; item=pen-face]",
+    "narration": "In 1988, Fritz Strack, Leonard Martin and Sabine Stepper tried it with a pen and cartoons. People were told it was about doing tasks without their hands or arms."
+   },
+   {
+    "direction": "[test: Smile or frown? ; item=pen-face ; timer=no]",
+    "narration": "Smile or frown? A pen between the teeth pushes the face into a smile. A pen between the lips pushes it into a frown."
+   },
+   {
+    "direction": "[test: The teeth group ; item=pen-face ; timer=no]",
+    "narration": "The result? The teeth group said the cartoons were more amusing than the other group did."
+   },
+   {
+    "direction": "[date: 2016 | 17 labs ; from=1988 ; item=pen-face]",
+    "narration": "But did it replicate? In 2016, 17 labs ran it again, and did not find systematic effects."
+   },
+   {
+    "direction": "[reveal: Mixed results ; line=Cameras may matter ; item=pen-face]",
+    "narration": "So, the verdict: mixed results. A later analysis spotted a difference: cameras had been pointed at the participants. With no camera, it found the original result again. Cameras may matter."
+   }
+  ]
+ },
+ "review": {
+  "verdict": "pass",
+  "scores": {
+   "accuracy": 9,
+   "originality": 8,
+   "hook": 9,
+   "clarity": 9,
+   "brand_fit": 10,
+   "policy": 10,
+   "visuals": 7
+  },
+  "issues": [
+   "Still debated was not stated by a verified fact",
+   "Pen said to force a smile; the source says it induces one",
+   "One long shot carried both the method and the result"
+  ],
+  "edits": [
+   "Verdict now Mixed results, which the two opposite findings support",
+   "Result split into its own shot, with the pen in the teeth",
+   "Softer wording for the smile and frown; cover story closer to the source",
+   "Famous removed from the hook"
+  ]
+ },
+ "revisions": 0,
+ "agents": {
+  "researcher": "claude-code (sonnet)",
+  "writer": "claude-code (sonnet)",
+  "reviewer": "claude-code (opus)"
+ },
+ "dev": {
+  "date": "2026-12-24",
+  "props": [
+   "pen-face"
+  ],
+  "directions": "482d12bb908e3b01",
+  "ok": true,
+  "problems": [],
+  "preview": "renders/previews/2026-12-24/ch10-psychology-2026-12-24-9/sheet.jpg",
+  "agent": "claude-code (opus)"
+ },
+ "previous_draft": {
+  "title": "Can a Pen in Your Mouth Make Cartoons Funnier?",
+  "format": "F3",
+  "hook": "H4",
+  "pillar": "Did It Replicate?",
+  "unique_insight": "Whether a forced pen smile changes how funny cartoons seem may depend on being filmed.",
+  "description": "A 1988 experiment used a pen to force a smile while people rated cartoons. See what happened when 17 labs ran it again.",
+  "tags": [
+   "psychology",
+   "facial feedback",
+   "replication",
+   "smiling",
+   "classic experiments"
+  ],
+  "fact_ids": [
+   "f1",
+   "f2",
+   "f3",
+   "f4",
+   "f5",
+   "f6"
+  ],
+  "scenes": [
+   {
+    "direction": "[test: A pen in your mouth ; item=pen-face ; timer=no]",
+    "narration": "Can a pen in your mouth make a cartoon funnier? A famous experiment said yes."
+   },
+   {
+    "direction": "[date: 1988 | pen and cartoons]",
+    "narration": "In 1988, Fritz Strack, Leonard Martin and Sabine Stepper tried it with a pen and cartoons. People were told the study was about doing tasks without their hands."
+   },
+   {
+    "direction": "[test: Smile or frown ; item=pen-face ; timer=no]",
+    "narration": "Smile or frown? Some held the pen in their teeth, which forces a smile. Others used their lips, which forces a frown. The teeth group rated the cartoons as funnier than the lips group did."
+   },
+   {
+    "direction": "[date: 2016 | 17 labs ; from=1988]",
+    "narration": "But did it replicate? In 2016, 17 labs ran it again and did not find systematic effects."
+   },
+   {
+    "direction": "[reveal: Still debated ; line=Cameras may matter]",
+    "narration": "Then a later analysis spotted a difference: cameras pointed at the participants. With no camera, the original result showed up again. So cameras may matter, and your pen smile is still debated."
+   }
+  ]
+ }
+}

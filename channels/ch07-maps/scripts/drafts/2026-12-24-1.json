@@ -1,0 +1,194 @@
+{
+ "channel": "ch07-maps",
+ "date": "2026-12-24",
+ "topic": {
+  "working_title": "The Island That Switches Countries Every 6 Months",
+  "pillar": "Weird Borders",
+  "format": "F2",
+  "hook": "H1",
+  "angle": "An uninhabited river island is run by Spain for six months and by France for the other six.",
+  "why_it_works": "A border that changes on a calendar is a 'wait, really?' moment with a clear payoff.",
+  "facts": [
+   {
+    "id": "f1",
+    "claim": "Pheasant Island is an uninhabited river island in the Bidasoa river between France and Spain.",
+    "source_url": "https://en.wikipedia.org/wiki/Pheasant_Island",
+    "quote": "is an uninhabited river island located in the Bidasoa river, located between France and Spain"
+   },
+   {
+    "id": "f2",
+    "claim": "Spain governs it from 1 February to 31 July and France from 1 August to 31 January.",
+    "source_url": "https://en.wikipedia.org/wiki/Pheasant_Island",
+    "quote": "Spain (1 February – 31 July) and of a French viceroy (1 August – 31 January)"
+   },
+   {
+    "id": "f3",
+    "claim": "As of January 2018 the island was about 200 metres long and 40 metres wide.",
+    "source_url": "https://en.wikipedia.org/wiki/Pheasant_Island",
+    "quote": "As of January 2018[update], the island was approximately 200 metres (660 ft) long and 40 metres (130 ft) wide"
+   },
+   {
+    "id": "f4",
+    "claim": "There are no pheasants on the island.",
+    "source_url": "https://en.wikipedia.org/wiki/Pheasant_Island",
+    "quote": "There are no pheasants on the island."
+   },
+   {
+    "id": "f5",
+    "claim": "The Treaty of the Pyrenees was signed on 7 November 1659 and ended the Franco-Spanish War.",
+    "source_url": "https://en.wikipedia.org/wiki/Treaty_of_the_Pyrenees",
+    "quote": "was signed on 7 November 1659 and ended the Franco–Spanish War"
+   },
+   {
+    "id": "f6",
+    "claim": "The Treaty of the Pyrenees was negotiated and signed on Pheasant Island.",
+    "source_url": "https://en.wikipedia.org/wiki/Treaty_of_the_Pyrenees",
+    "quote": "Negotiations were conducted and the treaty was signed on Pheasant Island"
+   },
+   {
+    "id": "f7",
+    "claim": "The administration alternates between the two nations every six months.",
+    "source_url": "https://en.wikipedia.org/wiki/Pheasant_Island",
+    "quote": "whose administration alternates between the two nations every six months."
+   },
+   {
+    "id": "f8",
+    "claim": "Under the treaty's terms, the island would remain a condominium.",
+    "source_url": "https://en.wikipedia.org/wiki/Pheasant_Island",
+    "quote": "the island would remain a condominium."
+   }
+  ]
+ },
+ "draft": {
+  "title": "This Island Changes Hands Every 6 Months",
+  "format": "F2",
+  "hook": "H1",
+  "pillar": "Weird Borders",
+  "unique_insight": "One uninhabited river island is run by two countries in turns, set by the calendar.",
+  "description": "An uninhabited island between France and Spain changes who is in charge every six months. Here is how the turns work.",
+  "tags": [
+   "geography",
+   "maps",
+   "borders",
+   "France",
+   "Spain",
+   "Pheasant Island"
+  ],
+  "fact_ids": [
+   "f1",
+   "f2",
+   "f3",
+   "f4",
+   "f5",
+   "f6",
+   "f7",
+   "f8"
+  ],
+  "scenes": [
+   {
+    "direction": "[locate: Pheasant Island | every 6 months ; lon=-1.765 ; lat=43.343 ; focus=France,Spain ; span=7]",
+    "narration": "This island changes hands every 6 months. It is called Pheasant Island, and it sits between France and Spain."
+   },
+   {
+    "direction": "[highlight: In charge | every 6 months ; focus=France,Spain]",
+    "narration": "Spain is in charge from 1 February to 31 July. Then France takes over, from 1 August to 31 January. Every 6 months, they swap again."
+   },
+   {
+    "direction": "[locate: Bidasoa River | 40 metres wide ; lon=-1.765 ; lat=43.343 ; span=0.9]",
+    "narration": "It lies in the Bidasoa River, and nobody lives there. In 2018, it was about 200 metres long and 40 metres wide. And despite the name, it has no pheasants."
+   },
+   {
+    "direction": "[highlight: Treaty of the Pyrenees | 1659 ; focus=France,Spain]",
+    "narration": "But France and Spain ended a war here. The Treaty of the Pyrenees was signed on this island in 1659, and its terms kept the island shared."
+   },
+   {
+    "direction": "[reveal: Every 6 months ; focus=France,Spain]",
+    "narration": "So the island never moves, but the country in charge changes every 6 months."
+   }
+  ]
+ },
+ "review": {
+  "verdict": "pass",
+  "scores": {
+   "accuracy": 9,
+   "originality": 7,
+   "hook": 9,
+   "clarity": 9,
+   "brand_fit": 9,
+   "policy": 10,
+   "visuals": 7
+  },
+  "issues": [
+   "Two locate and two highlight shots share a base map, at different scales and with different content"
+  ],
+  "edits": [
+   "Title and hook say 'changes hands': the administration alternates, the island is shared",
+   "Replaced the generic parcel grid with a real map where Spain, then France, is hatched as each is named",
+   "Close-up pins the Bidasoa River; the undated size label is gone, 2018 stays spoken",
+   "Treaty scene moved after the size scene and tied to the sharing (f8)"
+  ]
+ },
+ "revisions": 0,
+ "agents": {
+  "researcher": "claude-code (sonnet)",
+  "writer": "claude-code (sonnet)",
+  "reviewer": "claude-code (opus)"
+ },
+ "dev": {
+  "date": "2026-12-24",
+  "props": [],
+  "directions": "353b1981848ed495",
+  "ok": true,
+  "problems": [],
+  "preview": "renders/previews/2026-12-24/ch07-maps-2026-12-24-9/sheet.jpg",
+  "agent": "claude-code (opus)"
+ },
+ "previous_draft": {
+  "title": "This Island Changes Hands Every 6 Months",
+  "format": "F2",
+  "hook": "H1",
+  "pillar": "Weird Borders",
+  "unique_insight": "One uninhabited river island is run by two countries in turns, set by the calendar.",
+  "description": "An uninhabited island between France and Spain changes who is in charge every six months. Here is how the turns work.",
+  "tags": [
+   "geography",
+   "maps",
+   "borders",
+   "France",
+   "Spain",
+   "Pheasant Island"
+  ],
+  "fact_ids": [
+   "f1",
+   "f2",
+   "f3",
+   "f4",
+   "f5",
+   "f6",
+   "f7",
+   "f8"
+  ],
+  "scenes": [
+   {
+    "direction": "[locate: Pheasant Island | every 6 months ; lon=-1.765 ; lat=43.343 ; focus=France,Spain ; span=7]",
+    "narration": "This island changes hands every 6 months. It is called Pheasant Island, and it sits between France and Spain."
+   },
+   {
+    "direction": "[highlight: In charge | every 6 months ; focus=France,Spain]",
+    "narration": "Spain is in charge from 1 February to 31 July. Then France takes over, from 1 August to 31 January. Every 6 months, they swap again."
+   },
+   {
+    "direction": "[locate: Bidasoa River | 40 metres wide ; lon=-1.765 ; lat=43.343 ; span=0.9]",
+    "narration": "It lies in the Bidasoa River, and nobody lives there. In 2018, it was about 200 metres long and 40 metres wide. And despite the name, it has no pheasants."
+   },
+   {
+    "direction": "[highlight: Treaty of the Pyrenees | 1659 ; focus=France,Spain]",
+    "narration": "But France and Spain ended a war here. The Treaty of the Pyrenees was signed on this island in 1659, and its terms kept the island shared."
+   },
+   {
+    "direction": "[reveal: Every 6 months ; focus=France,Spain]",
+    "narration": "So the island never moves, but the country in charge changes every 6 months."
+   }
+  ]
+ }
+}

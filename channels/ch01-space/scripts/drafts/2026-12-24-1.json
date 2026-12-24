@@ -1,0 +1,194 @@
+{
+ "channel": "ch01-space",
+ "date": "2026-12-24",
+ "topic": {
+  "working_title": "Why a Day on Mercury is Two Mercurys Long",
+  "pillar": "Space Myths",
+  "format": "F4",
+  "hook": "H3",
+  "angle": "The myth that Mercury has a very short day is wrong; its day is actually longer than its year because of its slow rotation and orbit.",
+  "why_it_works": "The surprising counterintuitive fact corrects a common misunderstanding and ties directly to real orbital physics, perfect for curious minds.",
+  "props": [
+   {
+    "id": "mercury",
+    "new": false,
+    "what": "close-up image of Mercury’s cratered surface",
+    "moves": "slow rotation revealing surface features"
+   },
+   {
+    "id": "clock-face",
+    "new": true,
+    "what": "stylized clock face showing the length of Mercury's day versus year",
+    "look": "simple clock with two hands, one slow hand labeled 'day', one fast 'year' hand completing faster",
+    "moves": "hands moving at different speeds to illustrate timing difference"
+   },
+   {
+    "id": "orbit-path",
+    "new": true,
+    "what": "Mercury’s orbit path around the Sun with position marker",
+    "look": "thin elliptical orbit line with small grey sphere moving along path",
+    "moves": "sphere moves completing orbit faster than rotation shown"
+   }
+  ],
+  "facts": [
+   {
+    "id": "f1",
+    "claim": "Mercury takes about 88 Earth days to complete one orbit around the Sun.",
+    "source_url": "https://solarsystem.nasa.gov/planets/mercury/overview/",
+    "quote": "It's the fastest planet, zipping around the Sun every 88 Earth days."
+   },
+   {
+    "id": "f2",
+    "claim": "Mercury rotates slowly, completing one rotation approximately every 58.7 Earth days.",
+    "source_url": "https://en.wikipedia.org/wiki/Mercury_(planet)",
+    "quote": "A sidereal day (the period of rotation) lasts about 58.7 Earth days."
+   },
+   {
+    "id": "f3",
+    "claim": "A solar day on Mercury (sunrise to sunrise) lasts about 176 Earth days, longer than its year.",
+    "source_url": "https://en.wikipedia.org/wiki/Mercury_(planet)",
+    "quote": "Due to Mercury's 3:2 spin-orbit resonance, a solar day lasts about 176 Earth days."
+   },
+   {
+    "id": "f4",
+    "claim": "Mercury is in a 3:2 spin-orbit resonance, rotating three times for every two orbits around the Sun.",
+    "source_url": "https://en.wikipedia.org/wiki/Mercury_(planet)",
+    "quote": "Radar observations in 1965 proved that the planet has a 3:2 spin-orbit resonance, rotating three times for every two revolutions around the Sun."
+   }
+  ]
+ },
+ "draft": {
+  "title": "On Mercury, One Day Lasts Two Years",
+  "format": "F4",
+  "hook": "H3",
+  "pillar": "Space Myths",
+  "unique_insight": "Mercury spins faster than it orbits, yet one sunrise to the next takes two of its years.",
+  "description": "Mercury spins once in 58.7 Earth days and circles the Sun in 88. So why does the next sunrise take 176? The answer is a 3-to-2 rhythm.",
+  "tags": [
+   "Mercury",
+   "planets",
+   "solar day",
+   "spin-orbit resonance",
+   "space",
+   "astronomy"
+  ],
+  "fact_ids": [
+   "f1",
+   "f2",
+   "f3",
+   "f4"
+  ],
+  "scenes": [
+   {
+    "direction": "[body: Mercury | Two years in one day ; type=mercury]",
+    "narration": "On Mercury, two years go by in one day. Mercury years, that is."
+   },
+   {
+    "direction": "[orbit: Sun | Mercury | 88 Earth days ; orbiter=mercury]",
+    "narration": "It is the fastest planet, zipping around the Sun every 88 Earth days. That is its year."
+   },
+   {
+    "direction": "[body: One spin | 58.7 Earth days ; type=mercury]",
+    "narration": "It spins once every 58.7 Earth days. But one spin is not one day, from sunrise to sunrise."
+   },
+   {
+    "direction": "[orbit: Sun | Mercury | 3 spins, 2 orbits ; orbiter=mercury]",
+    "narration": "Here's the catch: it spins three times for every two trips around the Sun."
+   },
+   {
+    "direction": "[body: Sunrise to sunrise | 176 Earth days ; type=clock-face]",
+    "narration": "So the next sunrise takes 176 Earth days. The small hand is the year: two laps. The big hand is the day: one."
+   },
+   {
+    "direction": "[reveal: Two years until sunrise ; body=mercury]",
+    "narration": "The planet with the fastest year makes you wait for morning. Two years, until sunrise."
+   }
+  ]
+ },
+ "review": {
+  "verdict": "pass",
+  "scores": {
+   "accuracy": 9,
+   "originality": 8,
+   "hook": 9,
+   "clarity": 8,
+   "brand_fit": 9,
+   "policy": 10,
+   "visuals": 8
+  },
+  "issues": [
+   "Same family as the Venus day film (2026-12-21); the angle is now the opposite: one spin is shorter than the year, yet one sunrise to the next takes two years"
+  ],
+  "edits": [
+   "New angle and title: one day lasts two Mercury years",
+   "Spin (58.7) and solar day (176) are named and shown separately; the clock dial is only used for the solar day, and explained",
+   "Mercury orbits instead of a spacecraft; short labels; removed 'two Mercurys' nonsense and 'shortest year of any planet'"
+  ]
+ },
+ "revisions": 0,
+ "agents": {
+  "researcher": "openai gpt-4.1-mini",
+  "writer": "openai gpt-4.1-mini",
+  "reviewer": "claude-code (opus)"
+ },
+ "dev": {
+  "date": "2026-12-24",
+  "props": [
+   "clock-face",
+   "mercury"
+  ],
+  "directions": "c51cbc18bfaeb22f",
+  "ok": true,
+  "problems": [],
+  "preview": "renders/previews/2026-12-24/ch01-space-2026-12-24-1/sheet.jpg",
+  "agent": "claude-code (opus)"
+ },
+ "previous_draft": {
+  "title": "On Mercury, One Day Lasts Two Years",
+  "format": "F4",
+  "hook": "H3",
+  "pillar": "Space Myths",
+  "unique_insight": "Mercury spins faster than it orbits, yet one sunrise to the next takes two of its years.",
+  "description": "Mercury spins once in 58.7 Earth days and circles the Sun in 88. So why does the next sunrise take 176? The answer is a 3-to-2 rhythm.",
+  "tags": [
+   "Mercury",
+   "planets",
+   "solar day",
+   "spin-orbit resonance",
+   "space",
+   "astronomy"
+  ],
+  "fact_ids": [
+   "f1",
+   "f2",
+   "f3",
+   "f4"
+  ],
+  "scenes": [
+   {
+    "direction": "[body: Mercury | Two years in one day ; type=mercury]",
+    "narration": "On Mercury, two years go by in one day. Mercury years, that is."
+   },
+   {
+    "direction": "[orbit: Sun | Mercury | 88 Earth days ; orbiter=mercury]",
+    "narration": "It is the fastest planet, zipping around the Sun every 88 Earth days. That is its year."
+   },
+   {
+    "direction": "[body: One spin | 58.7 Earth days ; type=mercury]",
+    "narration": "It spins once every 58.7 Earth days. But one spin is not one day, from sunrise to sunrise."
+   },
+   {
+    "direction": "[orbit: Sun | Mercury | 3 spins, 2 orbits ; orbiter=mercury]",
+    "narration": "Here's the catch: it spins three times for every two trips around the Sun."
+   },
+   {
+    "direction": "[body: Sunrise to sunrise | 176 Earth days ; type=clock-face]",
+    "narration": "So the next sunrise takes 176 Earth days. The small hand is the year: two laps. The big hand is the day: one."
+   },
+   {
+    "direction": "[reveal: Two years until sunrise ; body=mercury]",
+    "narration": "The planet with the fastest year makes you wait for morning. Two years, until sunrise."
+   }
+  ]
+ }
+}

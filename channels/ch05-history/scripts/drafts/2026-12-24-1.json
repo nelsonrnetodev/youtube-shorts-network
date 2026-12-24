@@ -1,0 +1,207 @@
+{
+ "channel": "ch05-history",
+ "date": "2026-12-24",
+ "topic": {
+  "working_title": "The Coded Telegram That Offered Texas to Mexico",
+  "pillar": "Close Calls",
+  "format": "F1",
+  "hook": "H1",
+  "angle": "A secret message deciphered by Britain helped draw the United States into World War I.",
+  "why_it_works": "One small message, a surprising offer, a confession, a huge outcome.",
+  "facts": [
+   {
+    "id": "f1",
+    "claim": "In January 1917 British cryptographers deciphered a telegram from Zimmermann to Germany's minister to Mexico.",
+    "source_url": "https://www.archives.gov/milestone-documents/zimmermann-telegram",
+    "quote": "In January of 1917, British cryptographers deciphered a telegram from German Foreign Minister Arthur Zimmermann to the German Minister to Mexico"
+   },
+   {
+    "id": "f2",
+    "claim": "If the United States did not stay neutral, Germany proposed to make war together with Mexico, with financial support and Mexico reconquering lost territory.",
+    "source_url": "https://www.archives.gov/milestone-documents/zimmermann-telegram",
+    "quote": "make war together, make peace together, generous financial support and an understanding on our part that Mexico is to reconquer the lost territory in Texas, New Mexico, and Arizona."
+   },
+   {
+    "id": "f3",
+    "claim": "The British waited before presenting the telegram to President Wilson.",
+    "source_url": "https://www.archives.gov/milestone-documents/zimmermann-telegram",
+    "quote": "the British waited to present the telegram to President Wilson."
+   },
+   {
+    "id": "f4",
+    "claim": "Britain released the telegram to Wilson on February 24, and the American press published the news on March 1.",
+    "source_url": "https://www.archives.gov/milestone-documents/zimmermann-telegram",
+    "quote": "On February 24 Britain released the Zimmermann telegram to Wilson, and news of the telegram was published widely in the American press on March 1."
+   },
+   {
+    "id": "f5",
+    "claim": "The message was at first widely believed to be a British forgery.",
+    "source_url": "https://en.wikipedia.org/wiki/Zimmermann_telegram",
+    "quote": "the message was at first widely believed to be an elaborate forgery created by British intelligence."
+   },
+   {
+    "id": "f6",
+    "claim": "On March 3, 1917, Zimmermann said it was true.",
+    "source_url": "https://en.wikipedia.org/wiki/Zimmermann_telegram",
+    "quote": "At a press conference on March 3, 1917, he told an American journalist, \"I cannot deny it. It is true.\""
+   },
+   {
+    "id": "f7",
+    "claim": "On April 6, 1917, Congress declared war on Germany; the telegram had helped draw the United States into the war.",
+    "source_url": "https://www.archives.gov/milestone-documents/zimmermann-telegram",
+    "quote": "On April 6, 1917, the United States Congress formally declared war on Germany and its allies. The Zimmermann telegram clearly had helped draw the United States into the war"
+   }
+  ]
+ },
+ "draft": {
+  "title": "The Secret Telegram That Backed Mexico to Retake Texas",
+  "format": "F1",
+  "hook": "H1",
+  "pillar": "Close Calls",
+  "unique_insight": "The man who sent the secret telegram was the one who confirmed it was real.",
+  "description": "In 1917, British codebreakers deciphered a secret German offer to Mexico. Then its own sender said it was true.",
+  "tags": [
+   "history",
+   "World War I",
+   "Zimmermann Telegram",
+   "codebreaking",
+   "1917"
+  ],
+  "fact_ids": [
+   "f1",
+   "f2",
+   "f3",
+   "f4",
+   "f5",
+   "f6",
+   "f7"
+  ],
+  "scenes": [
+   {
+    "direction": "[telex: Make war together | Its offer to Mexico ; draw=document ; head=SECRET]",
+    "narration": "January 1917. British codebreakers crack a secret German telegram. Its offer to Mexico: make war together."
+   },
+   {
+    "direction": "[plate: Germany promises | financial support ; draw=coin]",
+    "narration": "The offer applies if the United States does not stay neutral. Germany promises generous financial support."
+   },
+   {
+    "direction": "[plate: Lost territory | Texas, New Mexico, Arizona ; draw=map]",
+    "narration": "And Mexico is to reconquer its lost territory in Texas, New Mexico, and Arizona."
+   },
+   {
+    "direction": "[stamp: February 24 | President Wilson ; draw=portrait]",
+    "narration": "Britain waits. Then, on February 24, it releases the telegram to President Wilson."
+   },
+   {
+    "direction": "[plate: March 1 | American press ; draw=crowd]",
+    "narration": "On March 1, the news is all over the American press."
+   },
+   {
+    "direction": "[split: Many believe | Forgery | Zimmermann | It is true ; a=document ; b=portrait]",
+    "narration": "At first, many believe it is a British forgery. Then, on March 3, the German foreign minister who sent it, Arthur Zimmermann, tells a journalist: I cannot deny it. It is true."
+   },
+   {
+    "direction": "[stamp: April 6 | war on Germany ; draw=city]",
+    "narration": "On April 6, Congress declares war on Germany."
+   },
+   {
+    "direction": "[reveal: It helped draw America in ; mark=1]",
+    "narration": "One secret telegram, confirmed by its own sender. It helped draw America in."
+   }
+  ]
+ },
+ "review": {
+  "verdict": "pass",
+  "scores": {
+   "accuracy": 9,
+   "originality": 8,
+   "hook": 8,
+   "clarity": 9,
+   "brand_fit": 8,
+   "policy": 10,
+   "visuals": 7
+  },
+  "issues": [
+   "Title overstated: Germany did not offer Texas, it backed Mexico reconquering it",
+   "Visuals repeated the document plate in most shots"
+  ],
+  "edits": [
+   "Title reworded to match the verified quote",
+   "Hook now names an offer to Mexico, not a telegram addressed to Mexico",
+   "Long scene 2 split into money (coin) and territory (map)",
+   "Portrait for Wilson and Zimmermann, city for April 6, crowd only for the American press",
+   "Zimmermann identified as foreign minister, speaking to a journalist",
+   "Closing line ties back to the sender's confirmation"
+  ]
+ },
+ "revisions": 0,
+ "agents": {
+  "researcher": "claude-code (sonnet)",
+  "writer": "claude-code (sonnet)",
+  "reviewer": "claude-code (opus)"
+ },
+ "dev": {
+  "date": "2026-12-24",
+  "props": [],
+  "directions": "80041a0a6c0f3bd8",
+  "ok": true,
+  "problems": [],
+  "preview": "renders/previews/2026-12-24/ch05-history-2026-12-24-9/sheet.jpg",
+  "agent": "claude-code (opus)"
+ },
+ "previous_draft": {
+  "title": "The Coded Telegram That Offered Texas to Mexico",
+  "format": "F1",
+  "hook": "H1",
+  "pillar": "Close Calls",
+  "unique_insight": "The man who sent the secret telegram was the one who confirmed it was real.",
+  "description": "In 1917, British codebreakers deciphered a secret German offer to Mexico. Then its own sender said it was true.",
+  "tags": [
+   "history",
+   "World War I",
+   "Zimmermann Telegram",
+   "codebreaking",
+   "1917"
+  ],
+  "fact_ids": [
+   "f1",
+   "f2",
+   "f3",
+   "f4",
+   "f5",
+   "f6",
+   "f7"
+  ],
+  "scenes": [
+   {
+    "direction": "[telex: Make war together | Germany to Mexico ; draw=document ; head=SECRET]",
+    "narration": "January 1917. British experts decipher a secret telegram from Germany to Mexico. It says: make war together."
+   },
+   {
+    "direction": "[telex: Lost territory | Texas, New Mexico, Arizona ; draw=document ; head=Mexico]",
+    "narration": "The offer applies if the United States does not stay neutral. Germany will send money, and Mexico is to reconquer lost territory in Texas, New Mexico, and Arizona."
+   },
+   {
+    "direction": "[stamp: February 24 | shown to Wilson ; draw=document]",
+    "narration": "Britain waits. Then, on February 24, the telegram is shown to President Wilson."
+   },
+   {
+    "direction": "[plate: March 1 | American press ; draw=crowd]",
+    "narration": "On March 1, the news hits the American press."
+   },
+   {
+    "direction": "[split: Many believe | Forgery | Zimmermann | It is true ; a=crowd ; b=document]",
+    "narration": "Many believe it is a British forgery. Then Arthur Zimmermann, the German who sent it, speaks on March 3: I cannot deny it. It is true."
+   },
+   {
+    "direction": "[stamp: April 6 | war on Germany ; draw=document]",
+    "narration": "On April 6, Congress declares war on Germany."
+   },
+   {
+    "direction": "[reveal: One telegram helped draw America in ; mark=document]",
+    "narration": "One telegram helped draw America in."
+   }
+  ]
+ }
+}

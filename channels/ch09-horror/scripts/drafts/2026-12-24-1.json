@@ -1,0 +1,167 @@
+{
+ "channel": "ch09-horror",
+ "date": "2026-12-24",
+ "topic": {
+  "working_title": "The Night Watcher’s Last Photo",
+  "pillar": "Found Notes & Tapes",
+  "format": "F4",
+  "hook": "H3",
+  "premise": "Ezra, working the security desk at a forest lookout tower, reviews a found photo left on his desk. It appears to show him outside the tower, but the timestamp is from three hours prior when he was inside. Suddenly the photo’s background subtly changes.",
+  "wrong_detail": "Ezra appears in the photo in a place he never left, with impossible timing.",
+  "twist": "The photo shows a version of Ezra trapped outside, watching—while the real Ezra remains inside the tower.",
+  "why_it_works": "The photo’s visual change creates an unsettling dynamic, blending found object and time anomaly storytelling with atmospheric woods and a lonely tower.",
+  "props": [
+   {
+    "id": "photo",
+    "new": false,
+    "what": "Polaroid photo depicting Ezra outside the lookout tower.",
+    "look": "Faded, with darkened edges and small timestamp in one corner.",
+    "moves": "Subtle background shifts—trees thicken and shadows deepen."
+   },
+   {
+    "id": "lookout-tower-window",
+    "new": false,
+    "what": "Night view from inside the tower looking out.",
+    "look": "Rustic wooden frame with glass panes showing moonlit forest.",
+    "moves": "Reflections flicker faintly on the glass as photo changes."
+   }
+  ]
+ },
+ "draft": {
+  "title": "The Photo Shows Me Outside. I Never Left.",
+  "format": "F4",
+  "hook": "H3",
+  "pillar": "Found Notes & Tapes",
+  "unique_insight": "The photo was taken from inside the locked lookout, and the man in it, who looks like Ezra, has the key to come back in.",
+  "description": "Ezra Vale works nights alone at a forest lookout. Tonight there is a Polaroid on the desk: it shows him outside, three hours ago, and he never left. All stories are original fiction.",
+  "tags": [
+   "horror",
+   "scary story",
+   "original fiction",
+   "found photo",
+   "forest lookout",
+   "night shift",
+   "Ezra Vale",
+   "after three twelve"
+  ],
+  "fact_ids": [],
+  "scenes": [
+   {
+    "direction": "[closer: The photo ; obj=photo ; note=I never left]",
+    "narration": "This photo shows me standing outside, three hours ago. I never left."
+   },
+   {
+    "direction": "[scene: Forest lookout | locked from the inside ; view=desk ; figure=none]",
+    "narration": "My name is Ezra Vale. I work nights alone at a forest lookout. One desk. One lamp. One door, locked from the inside."
+   },
+   {
+    "direction": "[closer: Three hours ago ; obj=photo ; note=my coat]",
+    "narration": "The photo was on the desk when I looked down. That is my coat. Those are my shoulders. The face is too dark to see."
+   },
+   {
+    "direction": "[closer: The window ; obj=lookout-tower-window ; note=from in here]",
+    "narration": "I hold it up to the window. The angle is the same. Whoever took this photo took it from in here."
+   },
+   {
+    "direction": "[note: On the back | Ezra Vale]",
+    "narration": "On the back, it is signed. Ezra Vale. That is my handwriting. I never signed it."
+   },
+   {
+    "direction": "[scene: The forest | looking up ; view=forest ; figure=far ; at=someone]",
+    "narration": "Then the light fails, and down between the trees, someone is standing. In my coat. Looking up at this window."
+   },
+   {
+    "direction": "[reveal: He has my key. ; view=door ; match=three hours ago ; series=Ezra Vale · The Photo]",
+    "narration": "Three hours ago, he was out there, and someone was in here, taking his picture. I never left. Then I hear the door downstairs open. He didn't knock. He has my key."
+   }
+  ]
+ },
+ "review": {
+  "verdict": "pass",
+  "scores": {
+   "accuracy": 10,
+   "originality": 7,
+   "hook": 9,
+   "clarity": 8,
+   "brand_fit": 9,
+   "policy": 10,
+   "visuals": 7
+  },
+  "issues": [
+   "Double-of-Ezra motif also used on 2026-12-19 and 2026-12-20; here it is left open who the man outside is."
+  ],
+  "edits": [
+   "Rewrote the narration around one clear twist, stated in the last line",
+   "Removed the claim that the photo changes, which the film does not show",
+   "Fixed broken scene directions that rendered a hallway and raw 'view=' text; used the lookout window and forest",
+   "Title, description and tags aligned with the new story",
+   "Last scene and signature beat: the narrator stays Ezra Vale (P-34); the man outside comes in with Ezra's key"
+  ]
+ },
+ "revisions": 0,
+ "agents": {
+  "researcher": "openai gpt-4.1-mini",
+  "writer": "openai gpt-4.1-mini",
+  "reviewer": "claude-code (opus)"
+ },
+ "dev": {
+  "date": "2026-12-24",
+  "props": [
+   "lookout-tower-window"
+  ],
+  "directions": "ce20ee73afbf00f9",
+  "ok": true,
+  "problems": [],
+  "preview": "renders/previews/2026-12-24/ch09-horror-2026-12-24-2/sheet.jpg",
+  "agent": "claude-code (opus)"
+ },
+ "previous_draft": {
+  "title": "The Photo Shows Me Outside. I Never Left.",
+  "format": "F4",
+  "hook": "H3",
+  "pillar": "Found Notes & Tapes",
+  "unique_insight": "The photo was taken from inside the locked lookout, and the man in it, who looks like Ezra, has the key to come back in.",
+  "description": "Ezra Vale works nights alone at a forest lookout. Tonight there is a Polaroid on the desk: it shows him outside, three hours ago, and he never left. All stories are original fiction.",
+  "tags": [
+   "horror",
+   "scary story",
+   "original fiction",
+   "found photo",
+   "forest lookout",
+   "night shift",
+   "Ezra Vale",
+   "after three twelve"
+  ],
+  "fact_ids": [],
+  "scenes": [
+   {
+    "direction": "[closer: The photo ; obj=photo ; note=I never left]",
+    "narration": "This photo shows me standing outside, three hours ago. I never left."
+   },
+   {
+    "direction": "[scene: Forest lookout | locked from the inside ; view=desk ; figure=none]",
+    "narration": "My name is Ezra Vale. I work nights alone at a forest lookout. One desk. One lamp. One door, locked from the inside."
+   },
+   {
+    "direction": "[closer: Three hours ago ; obj=photo ; note=my coat]",
+    "narration": "The photo was on the desk when I looked down. That is my coat. Those are my shoulders. The face is too dark to see."
+   },
+   {
+    "direction": "[closer: The window ; obj=lookout-tower-window ; note=from in here]",
+    "narration": "I hold it up to the window. The angle is the same. Whoever took this photo took it from in here."
+   },
+   {
+    "direction": "[note: On the back | Ezra Vale]",
+    "narration": "On the back, it is signed. Ezra Vale. That is my handwriting. I never signed it."
+   },
+   {
+    "direction": "[scene: The forest | looking up ; view=forest ; figure=far ; at=someone]",
+    "narration": "Then the light fails, and down between the trees, someone is standing. In my coat. Looking up at this window."
+   },
+   {
+    "direction": "[reveal: He has my key. ; view=door ; match=three hours ago ; series=Ezra Vale · The Photo]",
+    "narration": "Three hours ago, he was out there, and someone was in here, taking his picture. I never left. Then I hear the door downstairs open. He didn't knock. He has my key."
+   }
+  ]
+ }
+}

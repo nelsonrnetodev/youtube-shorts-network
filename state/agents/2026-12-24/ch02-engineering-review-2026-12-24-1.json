@@ -113,11 +113,46 @@
    }
   ]
  },
- "review": {},
+ "review": {
+  "verdict": "reject",
+  "scores": {
+   "accuracy": 5,
+   "originality": 4,
+   "hook": 3,
+   "clarity": 4,
+   "brand_fit": 5,
+   "policy": 10,
+   "visuals": 4
+  },
+  "issues": [
+   "Spare, not used: the seatbelt film is the ch02 pick",
+   "Opening line is about airplane windows, not tires",
+   "Weak premise: nobody expects square tires, and the facts are about air pressure and casing, not the round shape, stable contact patch or even load the script claims",
+   "The same tire frame is used for six of eight shots; labels are stage directions ('Squared tire guess', 'trick') and no square tire is ever shown"
+  ],
+  "edits": []
+ },
  "revisions": 0,
  "agents": {
   "researcher": "openai gpt-4.1-mini",
   "writer": "openai gpt-4.1-mini",
   "reviewer": "claude-code (opus)"
+ },
+ "dev": {
+  "date": "2026-12-24",
+  "props": [
+   "bicycle-tire"
+  ],
+  "directions": "c2022f1e851e1c7d",
+  "ok": true,
+  "problems": [],
+  "preview": "renders/previews/2026-12-24/ch02-engineering-2026-12-24-1/sheet.jpg",
+  "agent": "claude-code (opus)"
+ },
+ "result": {
+  "script": "",
+  "problems": [
+   "reviewer did not pass it: reject {'accuracy': 5, 'originality': 4, 'hook': 3, 'clarity': 4, 'brand_fit': 5, 'policy': 10, 'visuals': 4}"
+  ]
  }
 }

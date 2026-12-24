@@ -59,6 +59,95 @@
   ]
  },
  "draft": {
+  "title": "Why Paneer Won't Melt in a Hot Pan",
+  "format": "F1",
+  "hook": "H2",
+  "pillar": "Kitchen Chemistry",
+  "unique_insight": "Paneer is set with acid, so its protein structure stays intact at heat that turns other cheeses liquid.",
+  "description": "Other cheeses turn liquid when they get hot. Paneer just gets firmer. The reason is how its proteins are set.",
+  "tags": [
+   "paneer",
+   "cheese science",
+   "kitchen chemistry",
+   "food science",
+   "why paneer won't melt"
+  ],
+  "fact_ids": [
+   "f1",
+   "f2",
+   "f3",
+   "f4"
+  ],
+  "scenes": [
+   {
+    "direction": "[hero: Paneer | won't melt ; food=paneer]",
+    "narration": "Why won't paneer melt? Heat it up, and this cheese just gets firmer."
+   },
+   {
+    "direction": "[gauge: 55 | soft cheeses melt ; suffix= °C ; food=paneer]",
+    "narration": "Let's turn up the heat. At around 55 degrees Celsius, soft, high-moisture cheeses melt. Paneer? Still a block."
+   },
+   {
+    "direction": "[gauge: 82 | hard cheeses melt ; suffix= °C ; food=paneer]",
+    "narration": "At about 82 degrees, even hard cheeses such as Parmesan give in. Paneer? Still a block."
+   },
+   {
+    "direction": "[inside: acid-set proteins | stays intact ; part=starch ; food=paneer]",
+    "narration": "The secret is inside. In cheeses set with rennet, heat breaks down a gel-like protein matrix, and the solid turns to liquid. Paneer has acid-set proteins, and their structure stays intact."
+   },
+   {
+    "direction": "[hero: Hot milk plus acid | pressed curds ; food=paneer]",
+    "narration": "It goes back to how paneer is made: hot milk plus acid, like lemon juice or vinegar. The curds separate, get drained, and the water is pressed out. Pressed curds, that's paneer."
+   },
+   {
+    "direction": "[heat: Water evaporates | Paneer gets firmer ; food=paneer]",
+    "narration": "So in the pan, more water evaporates, and the paneer gets firmer."
+   },
+   {
+    "direction": "[reveal: Heat makes it firmer ; food=paneer]",
+    "narration": "No melting, no goo. With paneer, heat makes it firmer."
+   }
+  ]
+ },
+ "review": {
+  "verdict": "pass",
+  "scores": {
+   "accuracy": 9,
+   "originality": 8,
+   "hook": 8,
+   "clarity": 9,
+   "brand_fit": 9,
+   "policy": 10,
+   "visuals": 8
+  },
+  "issues": [
+   "Kit draws one ingredient per film: cheese was shown for paneer",
+   "Title said paneer softens; the verified fact says it gets firmer"
+  ],
+  "edits": [
+   "Film recentred on paneer in every shot",
+   "Heat test at the two verified melting points",
+   "Softening claim removed; Step two labels replaced"
+  ]
+ },
+ "revisions": 0,
+ "agents": {
+  "researcher": "openai gpt-4.1-mini",
+  "writer": "openai gpt-4.1-mini",
+  "reviewer": "claude-code (opus)"
+ },
+ "dev": {
+  "date": "2026-12-24",
+  "props": [
+   "paneer"
+  ],
+  "directions": "8f3f5ca13714b8a3",
+  "ok": true,
+  "problems": [],
+  "preview": "renders/previews/2026-12-24/ch06-food-2026-12-24-1/sheet.jpg",
+  "agent": "claude-code (opus)"
+ },
+ "previous_draft": {
   "title": "Why Cheese Melts Smoothly While Paneer Just Softens",
   "format": "F1",
   "hook": "H2",
@@ -110,12 +199,5 @@
     "narration": "So cheese melts smoothly, while paneer simply softens and stays firm."
    }
   ]
- },
- "review": {},
- "revisions": 0,
- "agents": {
-  "researcher": "openai gpt-4.1-mini",
-  "writer": "openai gpt-4.1-mini",
-  "reviewer": "claude-code (opus)"
  }
 }

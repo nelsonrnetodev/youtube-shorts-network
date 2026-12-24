@@ -112,11 +112,47 @@
    }
   ]
  },
- "review": {},
+ "review": {
+  "verdict": "reject",
+  "scores": {
+   "accuracy": 5,
+   "originality": 6,
+   "hook": 6,
+   "clarity": 7,
+   "brand_fit": 3,
+   "policy": 8,
+   "visuals": 3
+  },
+  "issues": [
+   "No study: the channel recreates one published experiment per video with its replication status, and the verified facts hold only definitions and examples, with no method, participants, result or replication evidence",
+   "The replication caveat cannot be written without a new source",
+   "Thorndike's first name conflicts between the sources (Edward / Edwin) and the draft uses Edwin",
+   "The smile, clumsiness and trust example is not in the facts",
+   "Four near-identical test shots; the crowd and scale shots do not show the point"
+  ],
+  "edits": []
+ },
  "revisions": 0,
  "agents": {
   "researcher": "openai gpt-4.1-mini",
   "writer": "openai gpt-4.1-mini",
   "reviewer": "claude-code (opus)"
+ },
+ "dev": {
+  "date": "2026-12-24",
+  "props": [
+   "smiling-face"
+  ],
+  "directions": "f77065aefa5f1d64",
+  "ok": true,
+  "problems": [],
+  "preview": "renders/previews/2026-12-24/ch10-psychology-2026-12-24-1/sheet.jpg",
+  "agent": "claude-code (opus)"
+ },
+ "result": {
+  "script": "",
+  "problems": [
+   "reviewer did not pass it: reject {'accuracy': 5, 'originality': 6, 'hook': 6, 'clarity': 7, 'brand_fit': 3, 'policy': 8, 'visuals': 3}"
+  ]
  }
 }

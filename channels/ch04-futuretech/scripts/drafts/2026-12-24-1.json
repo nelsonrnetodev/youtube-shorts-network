@@ -1,0 +1,194 @@
+{
+ "channel": "ch04-futuretech",
+ "date": "2026-12-24",
+ "topic": {
+  "working_title": "DNA Can Store Your Data. Writing It Is the Hard Part",
+  "pillar": "Computing",
+  "format": "F1",
+  "hook": "H5",
+  "angle": "DNA packs data extremely densely, but cost and slow read and write times keep it in the lab.",
+  "why_it_works": "A tiny volume holding a huge amount of data, with a clear mechanism and an honest verdict.",
+  "facts": [
+   {
+    "id": "f1",
+    "claim": "DNA is extremely dense (up to about 1 exabyte per cubic millimeter) and durable (half-life of over 500 years).",
+    "source_url": "https://www.microsoft.com/en-us/research/project/dna-storage/",
+    "quote": "it is extremely dense (up to about 1 exabyte per cubic millimeter) and durable (half-life of over 500 years)"
+   },
+   {
+    "id": "f2",
+    "claim": "DNA data storage encodes and decodes binary data to and from synthesized strands of DNA.",
+    "source_url": "https://en.wikipedia.org/wiki/DNA_digital_data_storage",
+    "quote": "DNA digital data storage is the process of encoding and decoding binary data to and from synthesized strands of DNA."
+   },
+   {
+    "id": "f3",
+    "claim": "The work uses advances in synthesizing, manipulating and sequencing DNA to develop archival storage.",
+    "source_url": "https://www.microsoft.com/en-us/research/project/dna-storage/",
+    "quote": "by leveraging biotechnology advances in synthesizing, manipulating and sequencing DNA to develop archival storage"
+   },
+   {
+    "id": "f4",
+    "claim": "One DNA storage method cost $7000 to synthesize 2 megabytes of data and $2000 to read it.",
+    "source_url": "https://en.wikipedia.org/wiki/DNA_digital_data_storage",
+    "quote": "The method was not ready for large-scale use, as it costs $7000 to synthesize 2 megabytes of data and another $2000 to read it."
+   },
+   {
+    "id": "f7",
+    "claim": "The DNA Fountain method was published in March 2017.",
+    "source_url": "https://en.wikipedia.org/wiki/DNA_digital_data_storage",
+    "quote": "In March 2017, Yaniv Erlich and Dina Zielinski of Columbia University and the New York Genome Center published a method known as DNA Fountain"
+   },
+   {
+    "id": "f5",
+    "claim": "In March 2019 the University of Washington and Microsoft team announced a fully automated system to encode and decode data in DNA.",
+    "source_url": "https://en.wikipedia.org/wiki/DNA_digital_data_storage",
+    "quote": "In March 2019, the same team announced they have demonstrated a fully automated system to encode and decode data in DNA."
+   },
+   {
+    "id": "f6",
+    "claim": "Practical use is severely limited by high cost and very slow read and write times.",
+    "source_url": "https://en.wikipedia.org/wiki/DNA_digital_data_storage",
+    "quote": "its practical use is currently severely limited because of its high cost and very slow read and write times."
+   }
+  ]
+ },
+ "draft": {
+  "title": "DNA Can Store Your Data. Writing It Is the Hard Part",
+  "format": "F1",
+  "hook": "H5",
+  "pillar": "Computing",
+  "unique_insight": "The dense part of DNA storage is real, but writing and reading it is the barrier.",
+  "description": "How data goes into synthetic DNA and back out, and why cost and speed still hold it back.",
+  "tags": [
+   "DNA data storage",
+   "future tech",
+   "computing",
+   "data storage",
+   "synthetic DNA"
+  ],
+  "fact_ids": [
+   "f1",
+   "f2",
+   "f3",
+   "f4",
+   "f5",
+   "f6",
+   "f7"
+  ],
+  "scenes": [
+   {
+    "direction": "[device: DNA | up to about 1 exabyte ; obj=dna]",
+    "narration": "One cubic millimeter of DNA could hold up to about 1 exabyte of data, according to Microsoft Research. And it lasts: its half-life is over 500 years."
+   },
+   {
+    "direction": "[device: Binary data | encoded into DNA ; obj=chip]",
+    "narration": "Here is the trick. Your binary data gets encoded into DNA, as synthetic strands."
+   },
+   {
+    "direction": "[device: Sequencing | decoded to data ; obj=screen]",
+    "narration": "To read it back, the DNA is sequenced, then decoded to data again."
+   },
+   {
+    "direction": "[bars: 7000 | write 2 megabytes | 2000 | read it ; unit=dollars]",
+    "narration": "Now comes the bill. With a method published in 2017, it cost $7000 to write 2 megabytes, and another $2000 to read it."
+   },
+   {
+    "direction": "[date: 2019 | fully automated ; from=2017]",
+    "narration": "In 2019, Microsoft and the University of Washington announced a fully automated system to encode and decode data in DNA."
+   },
+   {
+    "direction": "[meter: Lab ; stages=Idea,Lab,Pilot,Scale,Everyday]",
+    "narration": "But high cost and very slow reading and writing still severely limit practical use. So our verdict on the Readiness Meter: Lab. Huge capacity, but hard to fill."
+   }
+  ]
+ },
+ "review": {
+  "verdict": "pass",
+  "scores": {
+   "accuracy": 9,
+   "originality": 8,
+   "hook": 8,
+   "clarity": 9,
+   "brand_fit": 9,
+   "policy": 10,
+   "visuals": 7
+  },
+  "issues": [
+   "DNA helix used twice, with its second label over the helix",
+   "Reading was explained after its price"
+  ],
+  "edits": [
+   "Hook opens on the cubic millimeter figure and carries the half-life",
+   "Encode, then read, then cost: clearer order",
+   "Chip and screen replace the edge-on screen and the second helix",
+   "Costs tied to the method published in 2017, in the past tense",
+   "Lab worded as our verdict"
+  ]
+ },
+ "revisions": 0,
+ "agents": {
+  "researcher": "claude-code (sonnet)",
+  "writer": "claude-code (sonnet)",
+  "reviewer": "claude-code (opus)"
+ },
+ "dev": {
+  "date": "2026-12-24",
+  "props": [],
+  "directions": "1b8bac04a830f25d",
+  "ok": true,
+  "problems": [],
+  "preview": "renders/previews/2026-12-24/ch04-futuretech-2026-12-24-9/sheet.jpg",
+  "agent": "claude-code (opus)"
+ },
+ "previous_draft": {
+  "title": "DNA Can Store Your Data. Writing It Is the Hard Part",
+  "format": "F1",
+  "hook": "H5",
+  "pillar": "Computing",
+  "unique_insight": "The dense part of DNA storage is real, but writing and reading it is the barrier.",
+  "description": "How data goes into synthetic DNA and back out, and why cost and speed still hold it back.",
+  "tags": [
+   "DNA data storage",
+   "future tech",
+   "computing",
+   "data storage",
+   "synthetic DNA"
+  ],
+  "fact_ids": [
+   "f1",
+   "f2",
+   "f3",
+   "f4",
+   "f5",
+   "f6",
+   "f7"
+  ],
+  "scenes": [
+   {
+    "direction": "[device: DNA | up to 1 exabyte ; obj=dna]",
+    "narration": "A tiny bit of DNA could hold huge archives: up to about 1 exabyte per cubic millimeter, according to Microsoft Research."
+   },
+   {
+    "direction": "[device: Binary data | to DNA strands ; obj=screen]",
+    "narration": "Here is the trick. Your binary data gets encoded into synthetic DNA strands."
+   },
+   {
+    "direction": "[bars: 7000 | write 2 megabytes | 2000 | read it ; unit=$]",
+    "narration": "Now comes the bill. In a method published in 2017, writing 2 megabytes cost $7000, and reading it cost another $2000."
+   },
+   {
+    "direction": "[device: Sequencing | half-life over 500 years ; obj=dna]",
+    "narration": "Reading means sequencing the DNA and decoding it. And DNA lasts: its half-life is over 500 years."
+   },
+   {
+    "direction": "[date: 2019 | fully automated ; from=2017]",
+    "narration": "After that 2017 work came a 2019 milestone: Microsoft and the University of Washington announced a fully automated system for encoding and decoding."
+   },
+   {
+    "direction": "[meter: Lab ; stages=Idea,Lab,Pilot,Scale,Everyday]",
+    "narration": "Yet high cost and very slow reading and writing still severely limit practical use. Our Readiness Meter says: Lab. Roomy, but hard to fill."
+   }
+  ]
+ }
+}

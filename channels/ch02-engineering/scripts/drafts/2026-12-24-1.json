@@ -1,0 +1,188 @@
+{
+ "channel": "ch02-engineering",
+ "date": "2026-12-24",
+ "topic": {
+  "working_title": "How a Seatbelt Pretensioner Saves You in a Crash",
+  "pillar": "Machines",
+  "format": "F1",
+  "hook": "H1",
+  "angle": "The hidden pretensioner inside your seatbelt pulls tight instantaneously during a crash, reducing slack to hold you safely.",
+  "why_it_works": "Most people never see that the seatbelt has a small explosive mechanism that tightens the belt immediately on impact, which this 3-layer cutaway reveals as shell, retractor mechanism, and the activated pretensioner component.",
+  "props": [
+   {
+    "id": "seatbelt-assembly",
+    "new": true,
+    "what": "A car seatbelt retractor unit with seatbelt strap",
+    "look": "Cylindrical retractor housing with coiled belt",
+    "moves": "Layers peel revealing spring and pretensioner; belt tightens sharply on activation"
+   },
+   {
+    "id": "toilet",
+    "new": false,
+    "what": "Reference toilet to show layered mechanism with water flow analogy",
+    "look": "Classic gravity toilet shape",
+    "moves": "Flush lever movement shown clearly"
+   }
+  ],
+  "facts": [
+   {
+    "id": "f1",
+    "claim": "Pretensioners tighten the seatbelt almost instantaneously during a crash to reduce slack.",
+    "source_url": "https://en.wikipedia.org/wiki/Seat_belt#Pretensioners",
+    "quote": "In the event of a crash, a pretensioner will tighten the belt almost instantaneously. This reduces the motion of the occupant in a violent crash."
+   },
+   {
+    "id": "f2",
+    "claim": "Pretensioners lower the risk of submarining, where a passenger slides forward under a loosely fitted seat belt.",
+    "source_url": "https://en.wikipedia.org/wiki/Seat_belt#Pretensioners",
+    "quote": "Pretensioners also lower the risk of \"submarining\", which occurs when a passenger slides forward under a loosely fitted seat belt."
+   },
+   {
+    "id": "f3",
+    "claim": "Pretensioners are triggered by sensors in the car's body and often use explosively expanding gas to retract the belt.",
+    "source_url": "https://en.wikipedia.org/wiki/Seat_belt#Pretensioners",
+    "quote": "Like airbags, pretensioners are triggered by sensors in the car's body, and many pretensioners have used explosively expanding gas to drive a piston that retracts the belt."
+   },
+   {
+    "id": "f4",
+    "claim": "Electric pretensioners can operate repeatedly and for a sustained period, unlike pyrotechnic pretensioners that operate only once.",
+    "source_url": "https://en.wikipedia.org/wiki/Seat_belt#Pretensioners",
+    "quote": "Pre-emptive systems generally use electric pretensioners, which can operate repeatedly and for a sustained period, rather than pyrotechnic pretensioners, which can only operate a single time."
+   }
+  ]
+ },
+ "draft": {
+  "title": "The Hidden Piston That Tightens Your Seatbelt in a Crash",
+  "format": "F1",
+  "hook": "H1",
+  "pillar": "Machines",
+  "unique_insight": "In a crash the seatbelt does not only hold: gas drives a piston that pulls the slack out, and it can do it only once.",
+  "description": "Inside many seatbelts, expanding gas drives a piston that tightens the belt almost instantly in a crash. We open one up and watch the pretensioner work.",
+  "tags": [
+   "seatbelt",
+   "pretensioner",
+   "car safety",
+   "how it works",
+   "mechanism",
+   "engineering"
+  ],
+  "fact_ids": [
+   "f1",
+   "f2",
+   "f3",
+   "f4"
+  ],
+  "scenes": [
+   {
+    "direction": "[cut: Belt | Pulls back ; obj=seatbelt-assembly]",
+    "narration": "In a crash, your seatbelt does more than hold you. It pulls back."
+   },
+   {
+    "direction": "[explode: Belt ; obj=seatbelt-assembly]",
+    "narration": "Take it apart. The belt. The spring reel. The shell. And the hidden part: the pretensioner."
+   },
+   {
+    "direction": "[view: shell | Signal ; obj=seatbelt-assembly]",
+    "narration": "It waits for a signal. Like airbags, it is triggered by sensors in the car's body."
+   },
+   {
+    "direction": "[view: pretensioner | Piston ; obj=seatbelt-assembly]",
+    "narration": "Then it fires. In many of them, gas expands explosively and drives a piston. The piston pulls the belt in, almost instantly."
+   },
+   {
+    "direction": "[cut: Belt | Loose, tight ; obj=seatbelt-assembly]",
+    "narration": "Watch the belt go from loose to tight. Loose, you can slide forward under it. That is called submarining. Tight, your body moves less, and that risk goes down."
+   },
+   {
+    "direction": "[reveal: Only once ; part=pretensioner ; obj=seatbelt-assembly]",
+    "narration": "Our drawing can replay it. A real one, fired by gas, works only once."
+   }
+  ]
+ },
+ "review": {
+  "verdict": "pass",
+  "scores": {
+   "accuracy": 9,
+   "originality": 7,
+   "hook": 8,
+   "clarity": 8,
+   "brand_fit": 9,
+   "policy": 10,
+   "visuals": 7
+  },
+  "issues": [
+   "The model's cycle replays the firing; the narration says a real one fires once"
+  ],
+  "edits": [
+   "Directions now name real parts; removed state=snap (failure leader and sparks)",
+   "Rewritten within the facts: dropped 'twenty times a day' and 'saves your life'",
+   "Ending uses f4: a gas-driven pretensioner fires once",
+   "Titles and labels shortened to clear the model"
+  ]
+ },
+ "revisions": 0,
+ "agents": {
+  "researcher": "openai gpt-4.1-mini",
+  "writer": "openai gpt-4.1-mini",
+  "reviewer": "claude-code (opus)"
+ },
+ "dev": {
+  "date": "2026-12-24",
+  "props": [
+   "seatbelt-assembly"
+  ],
+  "directions": "ce72ffde0bb67377",
+  "ok": true,
+  "problems": [],
+  "preview": "renders/previews/2026-12-24/ch02-engineering-2026-12-24-2/sheet.jpg",
+  "agent": "claude-code (opus)"
+ },
+ "previous_draft": {
+  "title": "The Hidden Piston That Tightens Your Seatbelt in a Crash",
+  "format": "F1",
+  "hook": "H1",
+  "pillar": "Machines",
+  "unique_insight": "In a crash the seatbelt does not only hold: gas drives a piston that pulls the slack out, and it can do it only once.",
+  "description": "Inside many seatbelts, expanding gas drives a piston that tightens the belt almost instantly in a crash. We open one up and watch the pretensioner work.",
+  "tags": [
+   "seatbelt",
+   "pretensioner",
+   "car safety",
+   "how it works",
+   "mechanism",
+   "engineering"
+  ],
+  "fact_ids": [
+   "f1",
+   "f2",
+   "f3",
+   "f4"
+  ],
+  "scenes": [
+   {
+    "direction": "[cut: Belt | Pulls back ; obj=seatbelt-assembly]",
+    "narration": "In a crash, your seatbelt does more than hold you. It pulls back."
+   },
+   {
+    "direction": "[explode: Belt ; obj=seatbelt-assembly]",
+    "narration": "Take it apart. The belt. The spring reel. The shell. And the hidden part: the pretensioner."
+   },
+   {
+    "direction": "[view: shell | Signal ; obj=seatbelt-assembly]",
+    "narration": "It waits for a signal. Like airbags, it is triggered by sensors in the car's body."
+   },
+   {
+    "direction": "[view: pretensioner | Piston ; obj=seatbelt-assembly]",
+    "narration": "Then it fires. In many of them, gas expands explosively and drives a piston. The piston pulls the belt in, almost instantly."
+   },
+   {
+    "direction": "[cut: Belt | Loose, tight ; obj=seatbelt-assembly]",
+    "narration": "Watch the belt go from loose to tight. Loose, you can slide forward under it. That is called submarining. Tight, your body moves less, and that risk goes down."
+   },
+   {
+    "direction": "[reveal: Only once ; part=pretensioner ; obj=seatbelt-assembly]",
+    "narration": "Our drawing can replay it. A real one, fired by gas, works only once."
+   }
+  ]
+ }
+}

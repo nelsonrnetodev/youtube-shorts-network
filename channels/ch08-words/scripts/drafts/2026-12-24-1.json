@@ -1,0 +1,183 @@
+{
+ "channel": "ch08-words",
+ "date": "2026-12-24",
+ "topic": {
+  "working_title": "Your Window Is Really a Wind Eye",
+  "pillar": "Borrowed Words",
+  "format": "F1",
+  "hook": "H2",
+  "angle": "The everyday word window comes from an Old Norse compound meaning wind eye and first meant an unglazed hole in a roof.",
+  "why_it_works": "A word everyone says hides two smaller words, with a clear reveal.",
+  "facts": [
+   {
+    "id": "f1",
+    "claim": "Window comes from Old Norse vindauga, from vindr 'wind' and auga 'eye'.",
+    "source_url": "https://en.wikipedia.org/wiki/Window",
+    "quote": "originates from the Old Norse vindauga , from vindr 'wind' and auga 'eye'"
+   },
+   {
+    "id": "f2",
+    "claim": "Window is first recorded in the early 13th century and first meant an unglazed hole in a roof.",
+    "source_url": "https://en.wikipedia.org/wiki/Window",
+    "quote": "is first recorded in the early 13th century, and originally referred to an unglazed hole in a roof."
+   },
+   {
+    "id": "f3",
+    "claim": "Window replaced Old English eagþyrl, literally 'eye-hole'.",
+    "source_url": "https://en.wikipedia.org/wiki/Window",
+    "quote": "replaced the Old English eagþyrl , which literally means 'eye-hole', and eagduru 'eye-door'"
+   },
+   {
+    "id": "f4",
+    "claim": "Danish has vindue and Norwegian Bokmål has vindu.",
+    "source_url": "https://en.wikipedia.org/wiki/Window",
+    "quote": "remains as a term for a hole through the roof of a hut, and in the Danish language vindue and Norwegian Bokmål vindu ."
+   },
+   {
+    "id": "f5",
+    "claim": "Old Norse vindauga means wind-eye.",
+    "source_url": "https://en.wikipedia.org/wiki/List_of_English_words_of_Old_Norse_origin",
+    "quote": "vindauga (=\"wind-eye\") – although gluggi was more commonly used in Old Norse"
+   }
+  ]
+ },
+ "draft": {
+  "title": "Your Window Is Really a 'Wind Eye'",
+  "format": "F1",
+  "hook": "H2",
+  "pillar": "Borrowed Words",
+  "unique_insight": "The word window still carries an Old Norse wind and an eye.",
+  "description": "The word window comes from Old Norse and hides two smaller words. Follow it back to a hole in a roof.",
+  "tags": [
+   "etymology",
+   "word origins",
+   "old norse",
+   "english words",
+   "window"
+  ],
+  "fact_ids": [
+   "f1",
+   "f2",
+   "f3",
+   "f4",
+   "f5"
+  ],
+  "scenes": [
+   {
+    "direction": "[word: window ; mark=wind ; gloss=wind]",
+    "narration": "Your window has wind blowing through its name."
+   },
+   {
+    "direction": "[morph: vindauga | window ; lang=Old Norse,English]",
+    "narration": "It starts as Old Norse vindauga, and reaches English as window."
+   },
+   {
+    "direction": "[word: vindauga ; mark=auga ; gloss=eye]",
+    "narration": "Split that old word open. The first part means wind. Auga means eye. A wind eye."
+   },
+   {
+    "direction": "[word: window | a hole in a roof]",
+    "narration": "Window is first recorded in the early 13th century. Back then, it meant a hole in a roof, with no glass."
+   },
+   {
+    "direction": "[morph: vindauga | vindue | vindu ; lang=Old Norse,Danish,Norwegian]",
+    "narration": "The Old Norse word left relatives too. Here is the Danish one, and here is the Norwegian one."
+   },
+   {
+    "direction": "[word: eagþyrl | Old English ; mark=eag ; gloss=eye]",
+    "narration": "Old English had its own word for it, spelled like this. It literally means eye hole. Window replaced it."
+   },
+   {
+    "direction": "[reveal: wind eye ; word=window ; mark=wind ; ghost=w]",
+    "narration": "So when you open a window, you are opening a wind eye."
+   }
+  ]
+ },
+ "review": {
+  "verdict": "pass",
+  "scores": {
+   "accuracy": 9,
+   "originality": 8,
+   "hook": 8,
+   "clarity": 9,
+   "brand_fit": 9,
+   "policy": 10,
+   "visuals": 7
+  },
+  "issues": [
+   "Old English, Old Norse and Scandinavian forms the AI voice could mispronounce",
+   "Mostly type on screen; no roof-hole drawing available"
+  ],
+  "edits": [
+   "Old English word shown and labelled on screen, not spoken",
+   "Vindr and the Danish and Norwegian forms no longer spoken; the forms stay on screen, labelled by language"
+  ]
+ },
+ "revisions": 0,
+ "agents": {
+  "researcher": "claude-code (sonnet)",
+  "writer": "claude-code (sonnet)",
+  "reviewer": "claude-code (opus)"
+ },
+ "dev": {
+  "date": "2026-12-24",
+  "props": [],
+  "directions": "a6fd6ed908579105",
+  "ok": true,
+  "problems": [],
+  "preview": "renders/previews/2026-12-24/ch08-words-2026-12-24-9/sheet.jpg",
+  "agent": "claude-code (opus)"
+ },
+ "previous_draft": {
+  "title": "Your Window Is Really a 'Wind Eye'",
+  "format": "F1",
+  "hook": "H2",
+  "pillar": "Borrowed Words",
+  "unique_insight": "The word window still carries an Old Norse wind and an eye.",
+  "description": "The word window comes from Old Norse and hides two smaller words. Follow it back to a hole in a roof.",
+  "tags": [
+   "etymology",
+   "word origins",
+   "old norse",
+   "english words",
+   "window"
+  ],
+  "fact_ids": [
+   "f1",
+   "f2",
+   "f3",
+   "f4",
+   "f5"
+  ],
+  "scenes": [
+   {
+    "direction": "[word: window ; mark=wind ; gloss=wind]",
+    "narration": "Your window has wind blowing through its name."
+   },
+   {
+    "direction": "[morph: vindauga | window ; lang=Old Norse,English]",
+    "narration": "It starts as Old Norse vindauga, and reaches English as window."
+   },
+   {
+    "direction": "[word: vindauga ; mark=auga ; gloss=eye]",
+    "narration": "Split vindauga open. Vindr means wind. Auga means eye. A wind eye."
+   },
+   {
+    "direction": "[word: window | a hole in a roof]",
+    "narration": "Window is first recorded in the early 13th century. Back then, it meant a hole in a roof, with no glass."
+   },
+   {
+    "direction": "[morph: vindauga | vindue | vindu ; lang=Old Norse,Danish,Norwegian]",
+    "narration": "The Old Norse vindauga left relatives too. Danish says vindue, and Norwegian Bokmål says vindu."
+   },
+   {
+    "direction": "[word: eagþyrl ; mark=eag ; gloss=eye]",
+    "narration": "Old English already had eagþyrl, literally an eye hole. Window replaced it."
+   },
+   {
+    "direction": "[reveal: wind eye ; word=window ; mark=wind ; ghost=w]",
+    "narration": "So when you open a window, you are opening a wind eye."
+   }
+  ]
+ }
+}

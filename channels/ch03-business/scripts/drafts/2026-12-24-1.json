@@ -1,0 +1,202 @@
+{
+ "channel": "ch03-business",
+ "date": "2026-12-24",
+ "topic": {
+  "working_title": "How Netflix’s $100 Million Bet on Original Content Saved It",
+  "pillar": "Near-Death Comebacks",
+  "format": "F1",
+  "hook": "H3",
+  "angle": "In 2013, Netflix invested $100 million in original shows, reversing subscriber decline and skyrocketing revenue.",
+  "why_it_works": "This decision shows how doubling down on original IP can be a turning point with measurable financial proof.",
+  "props": [
+   {
+    "id": "tv-screen",
+    "new": true,
+    "what": "Modern flat screen TV playing a Netflix-style show",
+    "look": "Thin, widescreen TV silhouette with play button overlay",
+    "moves": "Screen flickers on and show clips cycle"
+   },
+   {
+    "id": "coin",
+    "new": false,
+    "what": "Money representing $100 million investment",
+    "look": "Gold coin with a dollar sign",
+    "moves": "Coin falls into a stack of coins that grows"
+   }
+  ],
+  "facts": [
+   {
+    "id": "f1",
+    "claim": "Netflix launched its streaming service in 2007, nearly a decade after starting DVD rentals.",
+    "source_url": "https://en.wikipedia.org/wiki/Netflix",
+    "quote": "Launched in 2007, nearly a decade after Netflix, Inc. began its pioneering DVD-by-mail movie rental service, Netflix is the most-subscribed video on demand global streaming media service..."
+   },
+   {
+    "id": "f2",
+    "claim": "By 2017, Netflix announced plans to invest $8 billion on original content in 2018.",
+    "source_url": "https://en.wikipedia.org/wiki/Netflix",
+    "quote": "In October 2017, Netflix iterated a goal of having half of its library consist of original content by 2019, announcing a plan to invest $8 billion on original content in 2018."
+   },
+   {
+    "id": "f3",
+    "claim": "Netflix's original productions accounted for half of its U.S. library by 2022.",
+    "source_url": "https://en.wikipedia.org/wiki/Netflix",
+    "quote": "By 2022, \"Netflix Original\" productions accounted for half of its library in the United States..."
+   },
+   {
+    "id": "f4",
+    "claim": "Netflix transformed the way audiences watched television by popularizing binge-watching through releasing entire seasons at once.",
+    "source_url": "https://en.wikipedia.org/wiki/Netflix",
+    "quote": "Netflix played a major role in changing how audiences watch television by encouraging binge-watching, in which viewers watch multiple episodes of a series in one sitting. The company's practice of releasing entire seasons of original shows at once differed from the traditional weekly television schedule."
+   }
+  ]
+ },
+ "draft": {
+  "title": "Netflix's $8 Billion Bet on Original Shows",
+  "format": "F1",
+  "hook": "H2",
+  "pillar": "Origin Stories",
+  "unique_insight": "A company that began by renting DVDs by mail planned to spend 8 billion dollars in one year on original content.",
+  "description": "Netflix began with DVDs by mail. In 2017 it announced an 8 billion dollar plan for original content. Here is what its library looked like by 2022.",
+  "tags": [
+   "Netflix",
+   "original content",
+   "streaming",
+   "business decision",
+   "business history"
+  ],
+  "fact_ids": [
+   "f1",
+   "f2",
+   "f3",
+   "f4"
+  ],
+  "scenes": [
+   {
+    "direction": "[object: $8 billion | original content ; obj=coin]",
+    "narration": "8 billion dollars. In 2017, that is what Netflix said it would invest in original content in a single year."
+   },
+   {
+    "direction": "[object: DVDs by mail | movie rentals by mail ; obj=box]",
+    "narration": "Strange move, for a company that began with DVDs. Its first business was movie rentals by mail."
+   },
+   {
+    "direction": "[ledger: 2007 | streaming launched ; obj=tv-screen]",
+    "narration": "Nearly a decade later, in 2007, its streaming service launched."
+   },
+   {
+    "direction": "[ledger: 2017 | half of its library ; obj=coin]",
+    "narration": "Then, in 2017, came the decision. The goal: half of its library would be original content by 2019."
+   },
+   {
+    "direction": "[stack: 8B | for 2018 alone ; unit=$ ; obj=tv-screen]",
+    "narration": "And the price tag was 8 billion dollars, for 2018 alone."
+   },
+   {
+    "direction": "[object: Entire seasons | entire seasons at once ; obj=tv-screen]",
+    "narration": "Netflix released its originals differently, too. Traditional television ran weekly. Netflix put out entire seasons at once, and that encouraged binge-watching."
+   },
+   {
+    "direction": "[ledger: 2022 | half of its U.S. library ; obj=tv-screen]",
+    "narration": "And by 2022, Netflix originals made up half of its U.S. library."
+   },
+   {
+    "direction": "[span: 2007 | streaming | 2022 | half originals ; a=coin ; b=coin ; obj=coin]",
+    "narration": "From streaming in 2007 to half originals in 2022. One decision, one very large number."
+   }
+  ]
+ },
+ "review": {
+  "verdict": "pass",
+  "scores": {
+   "accuracy": 9,
+   "originality": 8,
+   "hook": 8,
+   "clarity": 9,
+   "brand_fit": 8,
+   "policy": 10,
+   "visuals": 7
+  },
+  "issues": [
+   "Falling subscribers in 2013, a 2013 bet and a saved company had no verified fact",
+   "Boxes, clipping and $$ on screen"
+  ],
+  "edits": [
+   "Rebuilt around the verified 8 billion dollar plan",
+   "Title, pillar, insight and description corrected",
+   "Shots replaced to remove the clipped TV, the $$ and the bad labels"
+  ]
+ },
+ "revisions": 0,
+ "agents": {
+  "researcher": "openai gpt-4.1-mini",
+  "writer": "openai gpt-4.1-mini",
+  "reviewer": "claude-code (opus)"
+ },
+ "dev": {
+  "date": "2026-12-24",
+  "props": [
+   "tv-screen"
+  ],
+  "directions": "0345a86466f2e01d",
+  "ok": true,
+  "problems": [],
+  "preview": "renders/previews/2026-12-24/ch03-business-2026-12-24-1/sheet.jpg",
+  "agent": "claude-code (opus)"
+ },
+ "previous_draft": {
+  "title": "Netflix's $8 Billion Bet on Original Shows",
+  "format": "F1",
+  "hook": "H2",
+  "pillar": "Origin Stories",
+  "unique_insight": "A company that began by renting DVDs by mail planned to spend 8 billion dollars in one year on original content.",
+  "description": "Netflix began with DVDs by mail. In 2017 it announced an 8 billion dollar plan for original content. Here is what its library looked like by 2022.",
+  "tags": [
+   "Netflix",
+   "original content",
+   "streaming",
+   "business decision",
+   "business history"
+  ],
+  "fact_ids": [
+   "f1",
+   "f2",
+   "f3",
+   "f4"
+  ],
+  "scenes": [
+   {
+    "direction": "[object: $8 billion | original content ; obj=coin]",
+    "narration": "8 billion dollars. In 2017, that is what Netflix said it would invest in original content in a single year."
+   },
+   {
+    "direction": "[object: DVDs by mail | movie rentals by mail ; obj=box]",
+    "narration": "Strange move, for a company that began with DVDs. Its first business was movie rentals by mail."
+   },
+   {
+    "direction": "[ledger: 2007 | streaming launched ; obj=tv-screen]",
+    "narration": "Nearly a decade later, in 2007, its streaming service launched."
+   },
+   {
+    "direction": "[ledger: 2017 | half of its library ; obj=factory]",
+    "narration": "Then, in 2017, came the decision. The goal: half of its library would be original content by 2019."
+   },
+   {
+    "direction": "[stack: 8B | for 2018 alone ; unit=$ ; obj=tv-screen]",
+    "narration": "And the price tag was 8 billion dollars, for 2018 alone."
+   },
+   {
+    "direction": "[object: Entire seasons | entire seasons at once ; obj=tv-screen]",
+    "narration": "Netflix released its originals differently, too. Traditional television ran weekly. Netflix put out entire seasons at once, and that encouraged binge-watching."
+   },
+   {
+    "direction": "[ledger: 2022 | half of its U.S. library ; obj=tv-screen]",
+    "narration": "And by 2022, Netflix originals made up half of its U.S. library."
+   },
+   {
+    "direction": "[span: 2007 | streaming | 2022 | half originals ; a=coin ; b=coin ; obj=coin]",
+    "narration": "From streaming in 2007 to half originals in 2022. One decision, one very large number."
+   }
+  ]
+ }
+}

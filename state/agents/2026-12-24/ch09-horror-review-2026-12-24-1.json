@@ -73,11 +73,44 @@
    }
   ]
  },
- "review": {},
+ "review": {
+  "verdict": "reject",
+  "scores": {
+   "accuracy": 10,
+   "originality": 3,
+   "hook": 6,
+   "clarity": 4,
+   "brand_fit": 6,
+   "policy": 10,
+   "visuals": 3
+  },
+  "issues": [
+   "Near-repeat: a second 'Rule one of the night shift: ...' the day after The Last Candle (2026-12-23).",
+   "The crossed-out rule about a door that holds something is the same device and twist as Rules for the Night Janitor at the Empty Station (2026-12-19).",
+   "Contradictory logic: the presence is trapped inside by closing the door, yet the last line says it is sealed in and better left outside; no payoff.",
+   "Visuals: the same open door four times, never closed even when the narration shuts it; on-screen labels are placeholders (Place, door, Heading) and an unspoken rule."
+  ],
+  "edits": []
+ },
  "revisions": 0,
  "agents": {
   "researcher": "openai gpt-4.1-mini",
   "writer": "openai gpt-4.1-mini",
   "reviewer": "claude-code (opus)"
+ },
+ "dev": {
+  "date": "2026-12-24",
+  "props": [],
+  "directions": "aa1650ebc521b950",
+  "ok": true,
+  "problems": [],
+  "preview": "renders/previews/2026-12-24/ch09-horror-2026-12-24-1/sheet.jpg",
+  "agent": "claude-code (opus)"
+ },
+ "result": {
+  "script": "",
+  "problems": [
+   "reviewer did not pass it: reject {'accuracy': 10, 'originality': 3, 'hook': 6, 'clarity': 4, 'brand_fit': 6, 'policy': 10, 'visuals': 3}"
+  ]
  }
 }
