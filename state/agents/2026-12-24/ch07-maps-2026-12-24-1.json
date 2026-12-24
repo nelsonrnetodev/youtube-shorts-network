@@ -190,5 +190,75 @@
     "narration": "So the island never moves, but the country in charge changes every 6 months."
    }
   ]
+ },
+ "facts_checked": [
+  {
+   "id": "f1",
+   "claim": "Pheasant Island is an uninhabited river island in the Bidasoa river between France and Spain.",
+   "source_url": "https://en.wikipedia.org/wiki/Pheasant_Island",
+   "quote": "is an uninhabited river island located in the Bidasoa river, located between France and Spain",
+   "verified": true,
+   "why": "quote found on the page"
+  },
+  {
+   "id": "f2",
+   "claim": "Spain governs it from 1 February to 31 July and France from 1 August to 31 January.",
+   "source_url": "https://en.wikipedia.org/wiki/Pheasant_Island",
+   "quote": "Spain (1 February – 31 July) and of a French viceroy (1 August – 31 January)",
+   "verified": true,
+   "why": "quote found on the page"
+  },
+  {
+   "id": "f3",
+   "claim": "As of January 2018 the island was about 200 metres long and 40 metres wide.",
+   "source_url": "https://en.wikipedia.org/wiki/Pheasant_Island",
+   "quote": "As of January 2018[update], the island was approximately 200 metres (660 ft) long and 40 metres (130 ft) wide",
+   "verified": true,
+   "why": "quote found on the page"
+  },
+  {
+   "id": "f4",
+   "claim": "There are no pheasants on the island.",
+   "source_url": "https://en.wikipedia.org/wiki/Pheasant_Island",
+   "quote": "There are no pheasants on the island.",
+   "verified": true,
+   "why": "quote found on the page"
+  },
+  {
+   "id": "f5",
+   "claim": "The Treaty of the Pyrenees was signed on 7 November 1659 and ended the Franco-Spanish War.",
+   "source_url": "https://en.wikipedia.org/wiki/Treaty_of_the_Pyrenees",
+   "quote": "was signed on 7 November 1659 and ended the Franco–Spanish War",
+   "verified": true,
+   "why": "quote found on the page"
+  },
+  {
+   "id": "f6",
+   "claim": "The Treaty of the Pyrenees was negotiated and signed on Pheasant Island.",
+   "source_url": "https://en.wikipedia.org/wiki/Treaty_of_the_Pyrenees",
+   "quote": "Negotiations were conducted and the treaty was signed on Pheasant Island",
+   "verified": true,
+   "why": "quote found on the page"
+  },
+  {
+   "id": "f7",
+   "claim": "The administration alternates between the two nations every six months.",
+   "source_url": "https://en.wikipedia.org/wiki/Pheasant_Island",
+   "quote": "whose administration alternates between the two nations every six months.",
+   "verified": true,
+   "why": "quote found on the page"
+  },
+  {
+   "id": "f8",
+   "claim": "Under the treaty's terms, the island would remain a condominium.",
+   "source_url": "https://en.wikipedia.org/wiki/Pheasant_Island",
+   "quote": "the island would remain a condominium.",
+   "verified": false,
+   "why": "quote not found on the page"
+  }
+ ],
+ "result": {
+  "script": "channels/ch07-maps/scripts/auto/2026-12-24-1-this-island-changes-hands-every-6-months.md",
+  "problems": []
  }
 }

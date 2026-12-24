@@ -1,0 +1,14 @@
+{
+ "source": "OpenAI gpt-4o-mini-tts, stock voice 'onyx'",
+ "provider": "openai",
+ "model": "gpt-4o-mini-tts",
+ "voice": "onyx",
+ "timing_source": "transcription",
+ "characters": 519,
+ "cache": "data/narration/a54f5bb442987090.raw.mp3",
+ "kind": "ai_voice",
+ "script": "/home/runner/work/youtube-shorts-network/youtube-shorts-network/channels/ch01-space/scripts/auto/2026-12-24-1-on-mercury-one-day-lasts-two-years.md",
+ "duration_s": 38.77,
+ "engine": "OpenMotion native (HyperFrames 0.9.7 + GSAP 3.15.0)",
+ "inputs_sha": "5aa862c9cbd9f3f1822288a8a80ef961f8d9047e44df4aea8f0334bd2d3b0bbb"
+}

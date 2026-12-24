@@ -179,5 +179,51 @@
     "narration": "So when you open a window, you are opening a wind eye."
    }
   ]
+ },
+ "facts_checked": [
+  {
+   "id": "f1",
+   "claim": "Window comes from Old Norse vindauga, from vindr 'wind' and auga 'eye'.",
+   "source_url": "https://en.wikipedia.org/wiki/Window",
+   "quote": "originates from the Old Norse vindauga , from vindr 'wind' and auga 'eye'",
+   "verified": true,
+   "why": "quote found on the page"
+  },
+  {
+   "id": "f2",
+   "claim": "Window is first recorded in the early 13th century and first meant an unglazed hole in a roof.",
+   "source_url": "https://en.wikipedia.org/wiki/Window",
+   "quote": "is first recorded in the early 13th century, and originally referred to an unglazed hole in a roof.",
+   "verified": true,
+   "why": "quote found on the page"
+  },
+  {
+   "id": "f3",
+   "claim": "Window replaced Old English eagþyrl, literally 'eye-hole'.",
+   "source_url": "https://en.wikipedia.org/wiki/Window",
+   "quote": "replaced the Old English eagþyrl , which literally means 'eye-hole', and eagduru 'eye-door'",
+   "verified": true,
+   "why": "quote found on the page"
+  },
+  {
+   "id": "f4",
+   "claim": "Danish has vindue and Norwegian Bokmål has vindu.",
+   "source_url": "https://en.wikipedia.org/wiki/Window",
+   "quote": "remains as a term for a hole through the roof of a hut, and in the Danish language vindue and Norwegian Bokmål vindu .",
+   "verified": true,
+   "why": "quote found on the page"
+  },
+  {
+   "id": "f5",
+   "claim": "Old Norse vindauga means wind-eye.",
+   "source_url": "https://en.wikipedia.org/wiki/List_of_English_words_of_Old_Norse_origin",
+   "quote": "vindauga (=\"wind-eye\") – although gluggi was more commonly used in Old Norse",
+   "verified": true,
+   "why": "quote found on the page"
+  }
+ ],
+ "result": {
+  "script": "channels/ch08-words/scripts/auto/2026-12-24-1-your-window-is-really-a-wind-eye.md",
+  "problems": []
  }
 }

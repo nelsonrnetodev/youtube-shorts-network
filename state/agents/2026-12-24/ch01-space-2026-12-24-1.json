@@ -190,5 +190,43 @@
     "narration": "The planet with the fastest year makes you wait for morning. Two years, until sunrise."
    }
   ]
+ },
+ "facts_checked": [
+  {
+   "id": "f1",
+   "claim": "Mercury takes about 88 Earth days to complete one orbit around the Sun.",
+   "source_url": "https://solarsystem.nasa.gov/planets/mercury/overview/",
+   "quote": "It's the fastest planet, zipping around the Sun every 88 Earth days.",
+   "verified": true,
+   "why": "quote found on the page"
+  },
+  {
+   "id": "f2",
+   "claim": "Mercury rotates slowly, completing one rotation approximately every 58.7 Earth days.",
+   "source_url": "https://en.wikipedia.org/wiki/Mercury_(planet)",
+   "quote": "A sidereal day (the period of rotation) lasts about 58.7 Earth days.",
+   "verified": true,
+   "why": "quote found on the page"
+  },
+  {
+   "id": "f3",
+   "claim": "A solar day on Mercury (sunrise to sunrise) lasts about 176 Earth days, longer than its year.",
+   "source_url": "https://en.wikipedia.org/wiki/Mercury_(planet)",
+   "quote": "Due to Mercury's 3:2 spin-orbit resonance, a solar day lasts about 176 Earth days.",
+   "verified": true,
+   "why": "quote found on the page"
+  },
+  {
+   "id": "f4",
+   "claim": "Mercury is in a 3:2 spin-orbit resonance, rotating three times for every two orbits around the Sun.",
+   "source_url": "https://en.wikipedia.org/wiki/Mercury_(planet)",
+   "quote": "Radar observations in 1965 proved that the planet has a 3:2 spin-orbit resonance, rotating three times for every two revolutions around the Sun.",
+   "verified": true,
+   "why": "quote found on the page"
+  }
+ ],
+ "result": {
+  "script": "channels/ch01-space/scripts/auto/2026-12-24-1-on-mercury-one-day-lasts-two-years.md",
+  "problems": []
  }
 }

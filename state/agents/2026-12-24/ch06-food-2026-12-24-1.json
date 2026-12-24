@@ -199,5 +199,43 @@
     "narration": "So cheese melts smoothly, while paneer simply softens and stays firm."
    }
   ]
+ },
+ "facts_checked": [
+  {
+   "id": "f1",
+   "claim": "Cheese melts smoothly because it has a gel-like protein matrix that breaks down with heat, turning it into a viscous liquid.",
+   "source_url": "https://en.wikipedia.org/wiki/Cheese#Composition",
+   "quote": "Rennet-curdled cheeses have a gel -like protein matrix that is broken down by heat. When enough protein bonds are broken, the cheese itself turns from a solid to a viscous liquid.",
+   "verified": true,
+   "why": "quote found on the page"
+  },
+  {
+   "id": "f2",
+   "claim": "Soft, high-moisture cheeses melt at around 55 °C, while hard, low-moisture cheeses melt at about 82 °C.",
+   "source_url": "https://en.wikipedia.org/wiki/Cheese#Composition",
+   "quote": "Soft, high-moisture cheeses melt at around 55 °C (131 °F) , while hard, low-moisture cheeses such as Parmesan remain solid until they reach about 82 °C (180 °F) .",
+   "verified": true,
+   "why": "quote found on the page"
+  },
+  {
+   "id": "f3",
+   "claim": "Acid-set cheeses like paneer have a protein structure that stays intact at high temperatures and just get firmer when cooked.",
+   "source_url": "https://en.wikipedia.org/wiki/Cheese#Composition",
+   "quote": "Acid-set cheeses, including halloumi , paneer , some whey cheeses and many varieties of fresh goat cheese , have a protein structure that remains intact at high temperatures. When cooked, these cheeses just get firmer as water evaporates.",
+   "verified": true,
+   "why": "quote found on the page"
+  },
+  {
+   "id": "f4",
+   "claim": "Paneer is prepared by adding food acid to hot milk to separate curds from whey, then draining and pressing the curds.",
+   "source_url": "https://en.wikipedia.org/wiki/Paneer",
+   "quote": "Paneer is prepared by adding food acid , such as lemon juice, vinegar, citric acid , or dahi (yogurt), to hot milk to separate the curds from the whey . The curds are drained in muslin or cheesecloth and the excess water is pressed out.",
+   "verified": true,
+   "why": "quote found on the page"
+  }
+ ],
+ "result": {
+  "script": "channels/ch06-food/scripts/auto/2026-12-24-1-why-paneer-won-t-melt-in-a-hot-pan.md",
+  "problems": []
  }
 }

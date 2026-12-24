@@ -203,5 +203,67 @@
     "narration": "One telegram helped draw America in."
    }
   ]
+ },
+ "facts_checked": [
+  {
+   "id": "f1",
+   "claim": "In January 1917 British cryptographers deciphered a telegram from Zimmermann to Germany's minister to Mexico.",
+   "source_url": "https://www.archives.gov/milestone-documents/zimmermann-telegram",
+   "quote": "In January of 1917, British cryptographers deciphered a telegram from German Foreign Minister Arthur Zimmermann to the German Minister to Mexico",
+   "verified": true,
+   "why": "quote found on the page"
+  },
+  {
+   "id": "f2",
+   "claim": "If the United States did not stay neutral, Germany proposed to make war together with Mexico, with financial support and Mexico reconquering lost territory.",
+   "source_url": "https://www.archives.gov/milestone-documents/zimmermann-telegram",
+   "quote": "make war together, make peace together, generous financial support and an understanding on our part that Mexico is to reconquer the lost territory in Texas, New Mexico, and Arizona.",
+   "verified": true,
+   "why": "quote found on the page"
+  },
+  {
+   "id": "f3",
+   "claim": "The British waited before presenting the telegram to President Wilson.",
+   "source_url": "https://www.archives.gov/milestone-documents/zimmermann-telegram",
+   "quote": "the British waited to present the telegram to President Wilson.",
+   "verified": true,
+   "why": "quote found on the page"
+  },
+  {
+   "id": "f4",
+   "claim": "Britain released the telegram to Wilson on February 24, and the American press published the news on March 1.",
+   "source_url": "https://www.archives.gov/milestone-documents/zimmermann-telegram",
+   "quote": "On February 24 Britain released the Zimmermann telegram to Wilson, and news of the telegram was published widely in the American press on March 1.",
+   "verified": true,
+   "why": "quote found on the page"
+  },
+  {
+   "id": "f5",
+   "claim": "The message was at first widely believed to be a British forgery.",
+   "source_url": "https://en.wikipedia.org/wiki/Zimmermann_telegram",
+   "quote": "the message was at first widely believed to be an elaborate forgery created by British intelligence.",
+   "verified": true,
+   "why": "quote found on the page"
+  },
+  {
+   "id": "f6",
+   "claim": "On March 3, 1917, Zimmermann said it was true.",
+   "source_url": "https://en.wikipedia.org/wiki/Zimmermann_telegram",
+   "quote": "At a press conference on March 3, 1917, he told an American journalist, \"I cannot deny it. It is true.\"",
+   "verified": true,
+   "why": "quote found on the page"
+  },
+  {
+   "id": "f7",
+   "claim": "On April 6, 1917, Congress declared war on Germany; the telegram had helped draw the United States into the war.",
+   "source_url": "https://www.archives.gov/milestone-documents/zimmermann-telegram",
+   "quote": "On April 6, 1917, the United States Congress formally declared war on Germany and its allies. The Zimmermann telegram clearly had helped draw the United States into the war",
+   "verified": true,
+   "why": "quote found on the page"
+  }
+ ],
+ "result": {
+  "script": "channels/ch05-history/scripts/auto/2026-12-24-1-the-secret-telegram-that-backed-mexico-to-retake-texas.md",
+  "problems": []
  }
 }

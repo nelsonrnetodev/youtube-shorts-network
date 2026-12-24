@@ -1,0 +1,59 @@
+# Autopilot run — 2026-12-24
+
+## Intake
+
+- video 84 channels/ch01-space/scripts/auto/2026-12-24-1-on-mercury-one-day-lasts-two-years.md: script QA passed
+- video 85 channels/ch02-engineering/scripts/auto/2026-12-24-1-the-hidden-piston-that-tightens-your-seatbelt-in-a-crash.md: script QA passed
+- video 86 channels/ch03-business/scripts/auto/2026-12-24-1-netflix-s-8-billion-bet-on-original-shows.md: script QA passed
+- video 87 channels/ch04-futuretech/scripts/auto/2026-12-24-1-dna-can-store-your-data-writing-it-is-the-hard-part.md: script QA passed
+- video 88 channels/ch05-history/scripts/auto/2026-12-24-1-the-secret-telegram-that-backed-mexico-to-retake-texas.md: script QA passed
+- video 89 channels/ch06-food/scripts/auto/2026-12-24-1-why-paneer-won-t-melt-in-a-hot-pan.md: script QA passed
+- video 90 channels/ch07-maps/scripts/auto/2026-12-24-1-this-island-changes-hands-every-6-months.md: script QA passed
+- video 91 channels/ch08-words/scripts/auto/2026-12-24-1-your-window-is-really-a-wind-eye.md: script QA passed
+- video 92 channels/ch09-horror/scripts/auto/2026-12-24-1-the-photo-shows-me-outside-i-never-left.md: script QA passed
+- video 93 channels/ch10-psychology/scripts/auto/2026-12-24-1-can-a-pen-in-your-mouth-make-cartoons-funnier.md: script QA passed
+
+## Agents
+
+- ch01-space 2026-12-24-1.json: script channels/ch01-space/scripts/auto/2026-12-24-1-on-mercury-one-day-lasts-two-years.md
+- ch02-engineering 2026-12-24-1.json: script channels/ch02-engineering/scripts/auto/2026-12-24-1-the-hidden-piston-that-tightens-your-seatbelt-in-a-crash.md
+- ch03-business 2026-12-24-1.json: script channels/ch03-business/scripts/auto/2026-12-24-1-netflix-s-8-billion-bet-on-original-shows.md
+- ch04-futuretech 2026-12-24-1.json: script channels/ch04-futuretech/scripts/auto/2026-12-24-1-dna-can-store-your-data-writing-it-is-the-hard-part.md
+- ch05-history 2026-12-24-1.json: script channels/ch05-history/scripts/auto/2026-12-24-1-the-secret-telegram-that-backed-mexico-to-retake-texas.md
+- ch06-food 2026-12-24-1.json: script channels/ch06-food/scripts/auto/2026-12-24-1-why-paneer-won-t-melt-in-a-hot-pan.md
+- ch07-maps 2026-12-24-1.json: script channels/ch07-maps/scripts/auto/2026-12-24-1-this-island-changes-hands-every-6-months.md
+- ch08-words 2026-12-24-1.json: script channels/ch08-words/scripts/auto/2026-12-24-1-your-window-is-really-a-wind-eye.md
+- ch09-horror 2026-12-24-1.json: script channels/ch09-horror/scripts/auto/2026-12-24-1-the-photo-shows-me-outside-i-never-left.md
+- ch10-psychology 2026-12-24-1.json: script channels/ch10-psychology/scripts/auto/2026-12-24-1-can-a-pen-in-your-mouth-make-cartoons-funnier.md
+- Shorts still to write (free slots today, minus those in hand): ch01-space 0, ch02-engineering 0, ch03-business 0, ch04-futuretech 0, ch05-history 0, ch06-food 0, ch07-maps 0, ch08-words 0, ch09-horror 0, ch10-psychology 0
+
+## Produce
+
+- video 84 (ch01-space): rendered renders/ch01-space/2026-12-24-1-on-mercury-one-day-lasts-two-years.mp4 ($0.016, OpenAI voice onyx: no OpenRouter credit)
+- render limit (1) reached; 9 left for tomorrow
+
+## QA
+
+- video 84: passed — waiting for your sign-off
+- video 84: approved automatically — automated (P-26): reviewer agent claude-code (opus) + QA gate
+
+## Schedule
+
+- ch01-space video 84 -> 2026-12-24T23:00:00Z On Mercury, One Day Lasts Two Years
+
+## Publish
+
+- OK live video 84 ch01-space 2026-12-24T23:00:00Z Fnumnjay0v0
+
+## Today
+
+- ch01-space: today 20:00: filled · published 9, qa_failed 3
+- ch02-engineering: today 20:00: EMPTY · published 8, scripted 1
+- ch03-business: today 20:00: EMPTY · published 6, rejected 1, scripted 1
+- ch04-futuretech: today 20:00: EMPTY · published 8, scripted 1
+- ch05-history: today 20:00: EMPTY · published 7, qa_failed 1, rejected 1, scripted 1
+- ch06-food: today 20:00: EMPTY · published 6, qa_failed 1, scripted 1
+- ch07-maps: today 20:00: EMPTY · published 7, qa_failed 1, rejected 1, scripted 1
+- ch08-words: today 20:00: EMPTY · published 7, qa_failed 1, rejected 1, scripted 1
+- ch09-horror: today 20:00: EMPTY · published 6, qa_failed 1, rejected 1, scripted 1
+- ch10-psychology: today 20:00: EMPTY · published 6, qa_failed 1, scripted 1

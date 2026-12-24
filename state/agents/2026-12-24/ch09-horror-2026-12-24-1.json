@@ -163,5 +163,9 @@
     "narration": "Three hours ago, he was out there, and someone was in here, taking his picture. I never left. Then I hear the door downstairs open. He didn't knock. He has my key."
    }
   ]
+ },
+ "result": {
+  "script": "channels/ch09-horror/scripts/auto/2026-12-24-1-the-photo-shows-me-outside-i-never-left.md",
+  "problems": []
  }
 }

@@ -188,5 +188,59 @@
     "narration": "Then a later analysis spotted a difference: cameras pointed at the participants. With no camera, the original result showed up again. So cameras may matter, and your pen smile is still debated."
    }
   ]
+ },
+ "facts_checked": [
+  {
+   "id": "f1",
+   "claim": "Fritz Strack, Leonard L. Martin and Sabine Stepper ran the study in 1988.",
+   "source_url": "https://en.wikipedia.org/wiki/Facial_feedback_hypothesis",
+   "quote": "was conducted by Fritz Strack, Leonard L. Martin, and Sabine Stepper in 1988.",
+   "verified": true,
+   "why": "quote found on the page"
+  },
+  {
+   "id": "f2",
+   "claim": "Participants held a pen between their teeth, inducing a smile, or their lips, inducing a frown, while viewing cartoons.",
+   "source_url": "https://en.wikipedia.org/wiki/Facial_feedback_hypothesis",
+   "quote": "asking each participant to hold a pen in between their teeth (inducing a smile) or between their lips (inducing a frown) while instructed to view comedic cartoons.",
+   "verified": true,
+   "why": "quote found on the page"
+  },
+  {
+   "id": "f3",
+   "claim": "Participants were told the study was about accomplishing tasks without hands or arms.",
+   "source_url": "https://en.wikipedia.org/wiki/Facial_feedback_hypothesis",
+   "quote": "Told they were taking part in a study to determine the difficulty for people without the use of their hands or arms to accomplish certain tasks",
+   "verified": true,
+   "why": "quote found on the page"
+  },
+  {
+   "id": "f4",
+   "claim": "The teeth group reported significantly higher amusement than the lips group.",
+   "source_url": "https://en.wikipedia.org/wiki/Facial_feedback_hypothesis",
+   "quote": "participants in the Teeth condition reported significantly higher amusement ratings than those in the Lips condition.",
+   "verified": true,
+   "why": "quote found on the page"
+  },
+  {
+   "id": "f5",
+   "claim": "A 2016 replication in 17 labs did not find systematic effects of facial feedback.",
+   "source_url": "https://en.wikipedia.org/wiki/Facial_feedback_hypothesis",
+   "quote": "voiced in 2016 when a replication series of the original 1988 experiment coordinated by Eric-Jan Wagenmakers and conducted in 17 labs did not find systematic effects of facial feedback.",
+   "verified": true,
+   "why": "quote found on the page"
+  },
+  {
+   "id": "f6",
+   "claim": "A later analysis identified cameras on participants as a difference and replicated the original results with no camera.",
+   "source_url": "https://en.wikipedia.org/wiki/Facial_feedback_hypothesis",
+   "quote": "identified a significant methodological discrepancy (camera directed on participants) and replicated the original results under the no-camera condition.",
+   "verified": true,
+   "why": "quote found on the page"
+  }
+ ],
+ "result": {
+  "script": "channels/ch10-psychology/scripts/auto/2026-12-24-1-can-a-pen-in-your-mouth-make-cartoons-funnier.md",
+  "problems": []
  }
 }

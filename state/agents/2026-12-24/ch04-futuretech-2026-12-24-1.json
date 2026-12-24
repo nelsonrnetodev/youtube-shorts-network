@@ -190,5 +190,67 @@
     "narration": "Yet high cost and very slow reading and writing still severely limit practical use. Our Readiness Meter says: Lab. Roomy, but hard to fill."
    }
   ]
+ },
+ "facts_checked": [
+  {
+   "id": "f1",
+   "claim": "DNA is extremely dense (up to about 1 exabyte per cubic millimeter) and durable (half-life of over 500 years).",
+   "source_url": "https://www.microsoft.com/en-us/research/project/dna-storage/",
+   "quote": "it is extremely dense (up to about 1 exabyte per cubic millimeter) and durable (half-life of over 500 years)",
+   "verified": true,
+   "why": "quote found on the page"
+  },
+  {
+   "id": "f2",
+   "claim": "DNA data storage encodes and decodes binary data to and from synthesized strands of DNA.",
+   "source_url": "https://en.wikipedia.org/wiki/DNA_digital_data_storage",
+   "quote": "DNA digital data storage is the process of encoding and decoding binary data to and from synthesized strands of DNA.",
+   "verified": true,
+   "why": "quote found on the page"
+  },
+  {
+   "id": "f3",
+   "claim": "The work uses advances in synthesizing, manipulating and sequencing DNA to develop archival storage.",
+   "source_url": "https://www.microsoft.com/en-us/research/project/dna-storage/",
+   "quote": "by leveraging biotechnology advances in synthesizing, manipulating and sequencing DNA to develop archival storage",
+   "verified": true,
+   "why": "quote found on the page"
+  },
+  {
+   "id": "f4",
+   "claim": "One DNA storage method cost $7000 to synthesize 2 megabytes of data and $2000 to read it.",
+   "source_url": "https://en.wikipedia.org/wiki/DNA_digital_data_storage",
+   "quote": "The method was not ready for large-scale use, as it costs $7000 to synthesize 2 megabytes of data and another $2000 to read it.",
+   "verified": true,
+   "why": "quote found on the page"
+  },
+  {
+   "id": "f7",
+   "claim": "The DNA Fountain method was published in March 2017.",
+   "source_url": "https://en.wikipedia.org/wiki/DNA_digital_data_storage",
+   "quote": "In March 2017, Yaniv Erlich and Dina Zielinski of Columbia University and the New York Genome Center published a method known as DNA Fountain",
+   "verified": true,
+   "why": "quote found on the page"
+  },
+  {
+   "id": "f5",
+   "claim": "In March 2019 the University of Washington and Microsoft team announced a fully automated system to encode and decode data in DNA.",
+   "source_url": "https://en.wikipedia.org/wiki/DNA_digital_data_storage",
+   "quote": "In March 2019, the same team announced they have demonstrated a fully automated system to encode and decode data in DNA.",
+   "verified": true,
+   "why": "quote found on the page"
+  },
+  {
+   "id": "f6",
+   "claim": "Practical use is severely limited by high cost and very slow read and write times.",
+   "source_url": "https://en.wikipedia.org/wiki/DNA_digital_data_storage",
+   "quote": "its practical use is currently severely limited because of its high cost and very slow read and write times.",
+   "verified": true,
+   "why": "quote found on the page"
+  }
+ ],
+ "result": {
+  "script": "channels/ch04-futuretech/scripts/auto/2026-12-24-1-dna-can-store-your-data-writing-it-is-the-hard-part.md",
+  "problems": []
  }
 }

@@ -184,5 +184,43 @@
     "narration": "Our drawing can replay it. A real one, fired by gas, works only once."
    }
   ]
+ },
+ "facts_checked": [
+  {
+   "id": "f1",
+   "claim": "Pretensioners tighten the seatbelt almost instantaneously during a crash to reduce slack.",
+   "source_url": "https://en.wikipedia.org/wiki/Seat_belt#Pretensioners",
+   "quote": "In the event of a crash, a pretensioner will tighten the belt almost instantaneously. This reduces the motion of the occupant in a violent crash.",
+   "verified": true,
+   "why": "quote found on the page"
+  },
+  {
+   "id": "f2",
+   "claim": "Pretensioners lower the risk of submarining, where a passenger slides forward under a loosely fitted seat belt.",
+   "source_url": "https://en.wikipedia.org/wiki/Seat_belt#Pretensioners",
+   "quote": "Pretensioners also lower the risk of \"submarining\", which occurs when a passenger slides forward under a loosely fitted seat belt.",
+   "verified": true,
+   "why": "quote found on the page"
+  },
+  {
+   "id": "f3",
+   "claim": "Pretensioners are triggered by sensors in the car's body and often use explosively expanding gas to retract the belt.",
+   "source_url": "https://en.wikipedia.org/wiki/Seat_belt#Pretensioners",
+   "quote": "Like airbags, pretensioners are triggered by sensors in the car's body, and many pretensioners have used explosively expanding gas to drive a piston that retracts the belt.",
+   "verified": true,
+   "why": "quote found on the page"
+  },
+  {
+   "id": "f4",
+   "claim": "Electric pretensioners can operate repeatedly and for a sustained period, unlike pyrotechnic pretensioners that operate only once.",
+   "source_url": "https://en.wikipedia.org/wiki/Seat_belt#Pretensioners",
+   "quote": "Pre-emptive systems generally use electric pretensioners, which can operate repeatedly and for a sustained period, rather than pyrotechnic pretensioners, which can only operate a single time.",
+   "verified": true,
+   "why": "quote found on the page"
+  }
+ ],
+ "result": {
+  "script": "channels/ch02-engineering/scripts/auto/2026-12-24-1-the-hidden-piston-that-tightens-your-seatbelt-in-a-crash.md",
+  "problems": []
  }
 }
