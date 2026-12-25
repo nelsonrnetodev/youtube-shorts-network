@@ -1,0 +1,14 @@
+{
+ "source": "OpenAI gpt-4o-mini-tts, stock voice 'fable'",
+ "provider": "openai",
+ "model": "gpt-4o-mini-tts",
+ "voice": "fable",
+ "timing_source": "transcription",
+ "characters": 923,
+ "cache": "data/narration/7bf4f7187180a2f0.raw.mp3",
+ "kind": "ai_voice",
+ "script": "/home/runner/work/youtube-shorts-network/youtube-shorts-network/channels/ch05-history/scripts/auto/2026-12-25-1-the-longitude-shipwreck-has-a-latitude-twist.md",
+ "duration_s": 70.43,
+ "engine": "OpenMotion native (HyperFrames 0.9.7 + GSAP 3.15.0)",
+ "inputs_sha": "108de256d5123a68372052b090a0f43df131859a5e68d3d40ad088750ce91529"
+}
