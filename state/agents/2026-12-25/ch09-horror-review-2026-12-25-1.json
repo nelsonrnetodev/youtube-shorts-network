@@ -73,11 +73,46 @@
    }
   ]
  },
- "review": {},
+ "review": {
+  "verdict": "reject",
+  "scores": {
+   "accuracy": 8,
+   "originality": 3,
+   "hook": 5,
+   "clarity": 5,
+   "brand_fit": 5,
+   "policy": 8,
+   "visuals": 3
+  },
+  "issues": [
+   "The whole premise is a crossed-out rule, which the channel has already used in four published films, most recently on December 20 and 23; that idea is resting.",
+   "Removing the crossed-out rule leaves no story.",
+   "The ending explains the rule and then fades to a general statement: no payoff.",
+   "The library never appears: all three place shots show the same hallway with 'view=...' printed on screen."
+  ],
+  "edits": []
+ },
  "revisions": 0,
  "agents": {
   "researcher": "openai gpt-4.1-mini",
   "writer": "openai gpt-4.1-mini",
   "reviewer": "claude-code (opus)"
+ },
+ "dev": {
+  "date": "2026-12-25",
+  "props": [
+   "rulebook"
+  ],
+  "directions": "083d622743a3310c",
+  "ok": true,
+  "problems": [],
+  "preview": "renders/previews/2026-12-25/ch09-horror-2026-12-25-1/sheet.jpg",
+  "agent": "claude-code (opus)"
+ },
+ "result": {
+  "script": "",
+  "problems": [
+   "reviewer did not pass it: reject {'accuracy': 8, 'originality': 3, 'hook': 5, 'clarity': 5, 'brand_fit': 5, 'policy': 8, 'visuals': 3}"
+  ]
  }
 }

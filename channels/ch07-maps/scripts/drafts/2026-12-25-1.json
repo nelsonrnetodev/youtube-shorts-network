@@ -1,0 +1,169 @@
+{
+ "channel": "ch07-maps",
+ "date": "2026-12-25",
+ "topic": {
+  "working_title": "The US State Closest to Africa",
+  "pillar": "Geography Explains",
+  "format": "F1",
+  "hook": "H4",
+  "angle": "The closest place in the United States to Africa is a lighthouse in Maine, not somewhere in Florida.",
+  "why_it_works": "Wait-really distance fact with a great-circle map.",
+  "facts": [
+   {
+    "id": "f1",
+    "claim": "Quoddy Head Lighthouse in Maine is the closest place in the United States to Africa and Europe.",
+    "source_url": "https://en.wikipedia.org/wiki/Maine",
+    "quote": "Its Quoddy Head Lighthouse is also the closest place in the United States to Africa and Europe."
+   },
+   {
+    "id": "f2",
+    "claim": "Quoddy Head State Park is the closest geographic point in the United States to Africa.",
+    "source_url": "https://en.wikipedia.org/wiki/Quoddy_Head_State_Park",
+    "quote": "Quoddy Head State Park is also the closest geographic point in the United States to the African continent."
+   },
+   {
+    "id": "f3",
+    "claim": "West Quoddy Head is the easternmost point of land in the 48 contiguous states.",
+    "source_url": "https://en.wikipedia.org/wiki/Maine",
+    "quote": "West Quoddy Head in Lubec is the easternmost point of land in the 48 contiguous states."
+   },
+   {
+    "id": "f4",
+    "claim": "The shorter great-circle arc is the shortest surface path between two points on a sphere.",
+    "source_url": "https://en.wikipedia.org/wiki/Great_circle",
+    "quote": "The shorter of the two great-circle arcs between two distinct points on the sphere is called the minor arc, and is the shortest surface-path between them."
+   },
+   {
+    "id": "f5",
+    "claim": "A great-circle line becomes a curve on a Mercator chart.",
+    "source_url": "https://en.wikipedia.org/wiki/Great-circle_navigation",
+    "quote": "A straight line drawn on a gnomonic chart is a portion of a great circle. When this is transferred to a Mercator chart, it becomes a curve."
+   }
+  ]
+ },
+ "draft": {
+  "title": "The US State Closest to Africa Isn't Florida",
+  "format": "F1",
+  "hook": "H4",
+  "pillar": "Geography Explains",
+  "unique_insight": "The US state closest to Africa is Maine, at a lighthouse on the easternmost land of the 48 contiguous states, not Florida",
+  "description": "Which US state comes closest to Africa? Not Florida. The answer is Maine, at Quoddy Head Lighthouse, and a great circle shows the path. Source: Wikipedia (Maine, Quoddy Head State Park, Great circle).",
+  "tags": [
+   "geography",
+   "maps",
+   "Maine",
+   "Africa",
+   "great circle"
+  ],
+  "fact_ids": [
+   "f1",
+   "f2",
+   "f3",
+   "f4",
+   "f5"
+  ],
+  "scenes": [
+   {
+    "direction": "[locate: Florida | closest to Africa? ; lon=-80.2 ; lat=25.8 ; focus=United States of America ; span=7]",
+    "narration": "Which US state is closest to Africa? Florida is a natural guess. It's also the wrong one."
+   },
+   {
+    "direction": "[locate: Quoddy Head | Maine ; lon=-66.95 ; lat=44.81 ; focus=United States of America ; span=7]",
+    "narration": "Go north. A long way north, to Maine, and a lighthouse at Quoddy Head. No other state comes closer to Africa."
+   },
+   {
+    "direction": "[locate: Easternmost | 48 states ; lon=-66.95 ; lat=44.81 ; focus=United States of America ; span=40]",
+    "narration": "See how far east it sits. West Quoddy Head is the easternmost point of land in the 48 contiguous states."
+   },
+   {
+    "direction": "[route: Maine to Africa | great circle ; from=-66.95,44.81 ; to=-9.27,32.54 ; focus=United States of America,Morocco]",
+    "narration": "Now draw the trip from Maine to Africa. On a globe, the shortest path between two points follows a great circle. Put that same path on a flat Mercator map, and it becomes a curve."
+   },
+   {
+    "direction": "[reveal: Maine, not Florida ; lon=-66.95 ; lat=44.81 ; focus=United States of America,Morocco]",
+    "narration": "So the American state on Africa's doorstep isn't Florida. It's Maine, at the foot of a lighthouse."
+   }
+  ]
+ },
+ "review": {
+  "verdict": "pass",
+  "scores": {
+   "accuracy": 9,
+   "originality": 8,
+   "hook": 9,
+   "clarity": 9,
+   "brand_fit": 9,
+   "policy": 10,
+   "visuals": 8
+  },
+  "issues": [
+   "The closing globe pins Maine, so Africa sits at its edge; the route shot carries the Maine-Africa relation"
+  ],
+  "edits": [
+   "Claims only 'closest state', never 'closest place in the US'",
+   "Removed 'thanks to a lighthouse' as a cause",
+   "Easternmost shot now pins Quoddy Head",
+   "Route is titled Maine to Africa",
+   "Closing pin moved from Morocco to Maine"
+  ]
+ },
+ "revisions": 0,
+ "agents": {
+  "researcher": "claude-code (sonnet)",
+  "writer": "claude-code (sonnet)",
+  "reviewer": "claude-code (opus)"
+ },
+ "dev": {
+  "date": "2026-12-25",
+  "props": [],
+  "directions": "9f3947b655d2dc66",
+  "ok": true,
+  "problems": [],
+  "preview": "renders/previews/2026-12-25/ch07-maps-2026-12-25-9/sheet.jpg",
+  "agent": "claude-code (opus)"
+ },
+ "previous_draft": {
+  "title": "The US State Closest to Africa Isn't Florida",
+  "format": "F1",
+  "hook": "H4",
+  "pillar": "Geography Explains",
+  "unique_insight": "The US state closest to Africa is Maine, at a lighthouse on the easternmost land of the 48 contiguous states, not Florida",
+  "description": "Which US state comes closest to Africa? Not Florida. The answer is Maine, at Quoddy Head Lighthouse, and a great circle shows the path. Source: Wikipedia (Maine, Quoddy Head State Park, Great circle).",
+  "tags": [
+   "geography",
+   "maps",
+   "Maine",
+   "Africa",
+   "great circle"
+  ],
+  "fact_ids": [
+   "f1",
+   "f2",
+   "f3",
+   "f4",
+   "f5"
+  ],
+  "scenes": [
+   {
+    "direction": "[locate: Florida | closest to Africa? ; lon=-80.2 ; lat=25.8 ; focus=United States of America ; span=7]",
+    "narration": "Which US state is closest to Africa? Florida is a natural guess. It's also the wrong one."
+   },
+   {
+    "direction": "[locate: Quoddy Head | Maine ; lon=-66.95 ; lat=44.81 ; focus=United States of America ; span=7]",
+    "narration": "Go north. A long way north, to Maine, and a lighthouse at Quoddy Head. No other state comes closer to Africa."
+   },
+   {
+    "direction": "[locate: Easternmost | 48 states ; lon=-66.95 ; lat=44.81 ; focus=United States of America ; span=40]",
+    "narration": "See how far east it sits. West Quoddy Head is the easternmost point of land in the 48 contiguous states."
+   },
+   {
+    "direction": "[route: Maine to Africa | great circle ; from=-66.95,44.81 ; to=-9.27,32.54 ; focus=United States of America,Morocco]",
+    "narration": "Now draw the trip from Maine to Africa. On a globe, the shortest path between two points follows a great circle. Put that same path on a flat Mercator map, and it becomes a curve."
+   },
+   {
+    "direction": "[reveal: Maine, not Florida ; lon=-66.95 ; lat=44.81 ; focus=United States of America,Morocco]",
+    "narration": "So the American state on Africa's doorstep isn't Florida. It's Maine, at the foot of a lighthouse."
+   }
+  ]
+ }
+}

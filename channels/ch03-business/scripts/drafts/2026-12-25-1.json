@@ -1,0 +1,192 @@
+{
+ "channel": "ch03-business",
+ "date": "2026-12-25",
+ "topic": {
+  "working_title": "Before Tesla Made Cars, It Sold Battery Packs",
+  "pillar": "Origin Stories",
+  "format": "F3",
+  "hook": "H5",
+  "angle": "Tesla started by selling battery packs for electric sports cars before launching its iconic electric vehicles.",
+  "why_it_works": "Uncommon origin story of a famous brand revealing an unexpected early business decision.",
+  "props": [
+   {
+    "id": "box",
+    "new": false,
+    "what": "battery pack box for an electric car",
+    "look": "rectangular box with a grid pattern on top suggesting cells",
+    "moves": "box opens slightly showing inner layers"
+   },
+   {
+    "id": "car",
+    "new": false,
+    "what": "sleek futuristic sports car representing Tesla Roadster",
+    "look": "low and wide car silhouette with sharp headlights",
+    "moves": "car drives slowly into frame"
+   }
+  ],
+  "facts": [
+   {
+    "id": "f1",
+    "claim": "Tesla's initial strategy was to produce high-price, low-volume electric sports cars to lower battery costs progressively.",
+    "source_url": "https://en.wikipedia.org/wiki/Tesla,_Inc.#Founding_and_early_years",
+    "quote": "In 2006, Musk stated that Tesla's strategy was to first produce high-price, low-volume vehicles, such as sports cars, for which customers are less sensitive to price. This would allow it to progressively bring down the cost of batteries,"
+   },
+   {
+    "id": "f2",
+    "claim": "The first-generation Tesla Roadster was a two-seat sports car rebuilt from the Lotus Elise chassis and produced from 2008 to 2012.",
+    "source_url": "https://en.wikipedia.org/wiki/Tesla,_Inc.#Founding_and_early_years",
+    "quote": "The first generation Tesla Roadster [ 141 ] was a two-seat sports car, rebuilt from the Lotus Elise chassis. [ 142 ] It was produced from 2008 to 2012."
+   },
+   {
+    "id": "f3",
+    "claim": "Tesla supplied battery packs for Freightliner Trucks in 2010.",
+    "source_url": "https://en.wikipedia.org/wiki/Tesla,_Inc.#Founding_and_early_years",
+    "quote": "Tesla supplied battery packs for Freightliner Trucks in 2010. [ 308 ] [ 309 ] The company also built electric-powertrain components for the Mercedes-Benz A-Class E-Cell , wit ..."
+   },
+   {
+    "id": "f4",
+    "claim": "Tesla's first electric car, the Roadster, was the first highway-legal serial production electric car to use lithium-ion battery cells.",
+    "source_url": "https://en.wikipedia.org/wiki/Tesla,_Inc.#Founding_and_early_years",
+    "quote": "The Roadster was the first highway-legal serial production electric car to use lithium-ion battery cells, and the first production all-electric car to travel more than 200 miles (320 km) per charge."
+   }
+  ]
+ },
+ "draft": {
+  "title": "Why Tesla's First Car Was a Two-Seat Sports Car",
+  "format": "F3",
+  "hook": "H5",
+  "pillar": "Origin Stories",
+  "unique_insight": "Tesla opened with an expensive two-seater because sports car buyers mind the price less, which gave it room to bring battery costs down",
+  "description": "Tesla's first car was the Roadster, a two-seat sports car rebuilt from the Lotus Elise chassis and produced from 2008 to 2012. The strategy stated in 2006: start with high-price, low-volume vehicles, and bring down the cost of batteries along the way. Source: Wikipedia (Tesla, Inc.).",
+  "tags": [
+   "Tesla",
+   "Tesla Roadster",
+   "business history",
+   "origin story",
+   "electric cars"
+  ],
+  "fact_ids": [
+   "f1",
+   "f2",
+   "f3",
+   "f4"
+  ],
+  "scenes": [
+   {
+    "direction": "[object: Two seats | a sports car ; obj=car]",
+    "narration": "Tesla's first car had two seats. It was a sports car, rebuilt from the chassis of a Lotus Elise. And that was no accident."
+   },
+   {
+    "direction": "[ledger: 2006 | high price, low volume ; obj=coin]",
+    "narration": "In 2006, Elon Musk laid out the strategy: start with high-price, low-volume vehicles, such as sports cars."
+   },
+   {
+    "direction": "[object: The buyers | less sensitive to price ; obj=bag]",
+    "narration": "Why sports cars? Because the people who buy them are less sensitive to price."
+   },
+   {
+    "direction": "[flow: Sports cars | Batteries | the cost of batteries ; obj=car ; to=box]",
+    "narration": "The payoff was meant to be the battery. High-priced cars would let Tesla bring down the cost of batteries, step by step."
+   },
+   {
+    "direction": "[ledger: 2008 | the Roadster ; obj=car]",
+    "narration": "In 2008, the Roadster went into production: the first highway-legal, serial production electric car to use lithium-ion cells."
+   },
+   {
+    "direction": "[ledger: 2010 | battery packs for trucks ; obj=box]",
+    "narration": "And in 2010, Tesla supplied battery packs for trucks too, for Freightliner."
+   },
+   {
+    "direction": "[span: 2008 | first Roadster | 2012 | last Roadster ; obj=car ; a=car ; b=car]",
+    "narration": "The Roadster ran from 2008 to 2012. Tesla didn't start with a car for everyone. It started with buyers who worry less about the price."
+   }
+  ]
+ },
+ "review": {
+  "verdict": "pass",
+  "scores": {
+   "accuracy": 9,
+   "originality": 8,
+   "hook": 7,
+   "clarity": 9,
+   "brand_fit": 8,
+   "policy": 9,
+   "visuals": 7
+  },
+  "issues": [
+   "The paper car is a generic model, not a two-seat Roadster",
+   "No sales figure in the verified facts"
+  ],
+  "edits": [
+   "False premise removed (battery packs before cars): the Roadster came first",
+   "New title and story: why the first car was a sports car",
+   "Freightliner claim and the garbled quote trimmed to what the source says"
+  ]
+ },
+ "revisions": 0,
+ "agents": {
+  "researcher": "openai gpt-4.1-mini",
+  "writer": "openai gpt-4.1-mini",
+  "reviewer": "claude-code (opus)"
+ },
+ "dev": {
+  "date": "2026-12-25",
+  "props": [],
+  "directions": "f0583daba709b979",
+  "ok": true,
+  "problems": [],
+  "preview": "renders/previews/2026-12-25/ch03-business-2026-12-25-1/sheet.jpg",
+  "agent": "claude-code (opus)"
+ },
+ "previous_draft": {
+  "title": "Why Tesla's First Car Was a Two-Seat Sports Car",
+  "format": "F3",
+  "hook": "H5",
+  "pillar": "Origin Stories",
+  "unique_insight": "Tesla opened with an expensive two-seater because sports car buyers mind the price less, which gave it room to bring battery costs down",
+  "description": "Tesla's first car was the Roadster, a two-seat sports car rebuilt from the Lotus Elise chassis and produced from 2008 to 2012. The strategy stated in 2006: start with high-price, low-volume vehicles, and bring down the cost of batteries along the way. Source: Wikipedia (Tesla, Inc.).",
+  "tags": [
+   "Tesla",
+   "Tesla Roadster",
+   "business history",
+   "origin story",
+   "electric cars"
+  ],
+  "fact_ids": [
+   "f1",
+   "f2",
+   "f3",
+   "f4"
+  ],
+  "scenes": [
+   {
+    "direction": "[object: Two seats | a sports car ; obj=car]",
+    "narration": "Tesla's first car had two seats. It was a sports car, rebuilt from the chassis of a Lotus Elise. And that was no accident."
+   },
+   {
+    "direction": "[ledger: 2006 | high price, low volume ; obj=coin]",
+    "narration": "In 2006, Elon Musk laid out the strategy: start with high-price, low-volume vehicles, such as sports cars."
+   },
+   {
+    "direction": "[object: The buyers | less sensitive to price ; obj=bag]",
+    "narration": "Why sports cars? Because the people who buy them are less sensitive to price."
+   },
+   {
+    "direction": "[flow: Sports cars | Batteries | the cost of batteries ; obj=car ; to=box]",
+    "narration": "The payoff was meant to be the battery. High-priced cars would let Tesla bring down the cost of batteries, step by step."
+   },
+   {
+    "direction": "[ledger: 2008 | the Roadster ; obj=car]",
+    "narration": "In 2008, the Roadster went into production: the first highway-legal, serial production electric car to use lithium-ion cells."
+   },
+   {
+    "direction": "[ledger: 2010 | battery packs for trucks ; obj=box]",
+    "narration": "And in 2010, Tesla supplied battery packs for trucks too, for Freightliner."
+   },
+   {
+    "direction": "[span: 2008 | first Roadster | 2012 | last Roadster ; obj=car ; a=car ; b=car]",
+    "narration": "The Roadster ran from 2008 to 2012. Tesla didn't start with a car for everyone. It started with buyers who worry less about the price."
+   }
+  ]
+ }
+}

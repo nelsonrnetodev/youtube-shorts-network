@@ -1,0 +1,207 @@
+{
+ "channel": "ch06-food",
+ "date": "2026-12-25",
+ "topic": {
+  "working_title": "Why Swiss Cheese Started Losing Its Holes",
+  "pillar": "Food Physics",
+  "format": "F1",
+  "hook": "H1",
+  "angle": "Cleaner milk carried fewer dust particles, so Swiss cheese got fewer and smaller holes.",
+  "why_it_works": "A familiar shape with a surprising twist.",
+  "facts": [
+   {
+    "id": "f1",
+    "claim": "The eyes are bubbles of carbon dioxide gas made by bacteria in the cheese.",
+    "source_url": "https://en.wikipedia.org/wiki/Eyes_(cheese)",
+    "quote": "The eyes are formed by bubbles of carbon dioxide gas during the cheesemaking process. The gas is produced by various species of bacteria in the cheese."
+   },
+   {
+    "id": "f2",
+    "claim": "In Swiss-type cheeses, propionic acid bacteria turn lactic acid into propionic acid and carbon dioxide.",
+    "source_url": "https://en.wikipedia.org/wiki/Eyes_(cheese)",
+    "quote": "These bacteria transform lactic acid into propionic acid and carbon dioxide"
+   },
+   {
+    "id": "f3",
+    "claim": "The gas collects at weak points in the curd and forms the bubbles that become eyes.",
+    "source_url": "https://en.wikipedia.org/wiki/Eyes_(cheese)",
+    "quote": "The CO 2 so produced accumulates at weak points in the curd , where it forms the bubbles that become the cheese's eyes."
+   },
+   {
+    "id": "f4",
+    "claim": "The number and size of eyes declined as higher hygiene reduced dust particles around which bubbles form.",
+    "source_url": "https://en.wikipedia.org/wiki/Eyes_(cheese)",
+    "quote": "This was due to increased hygiene standards, which reduced the number of dust particles in the milk around which gas bubbles form."
+   },
+   {
+    "id": "f5",
+    "claim": "The holes are due to microscopic hay dust in the milk as well as bacterial activity.",
+    "source_url": "https://en.wikipedia.org/wiki/Emmental_cheese",
+    "quote": "the presence of the holes is due to microscopic hay dust that has been introduced into the milk during milking as well as bacterial activity."
+   },
+   {
+    "id": "f6",
+    "claim": "Adding hay flower powder restores the holes; it was forbidden in Swiss cheeses until 2025.",
+    "source_url": "https://en.wikipedia.org/wiki/Emmental_cheese",
+    "quote": "Holes can be restored to their former size and prevalence by adding hay flower powder to the milk; this is done in Germany and France, but such additives were forbidden in Swiss cheeses until 2025."
+   },
+   {
+    "id": "f7",
+    "claim": "Some of the carbon dioxide is lost from the cheese.",
+    "source_url": "https://en.wikipedia.org/wiki/Eyes_(cheese)",
+    "quote": "about 20 L of CO 2 remain in the eyes, while 60 L remain dissolved in the cheese mass and 40 L are lost from the cheese."
+   },
+   {
+    "id": "f8",
+    "claim": "Cheese without eyes is known as blind.",
+    "source_url": "https://en.wikipedia.org/wiki/Swiss_cheese_(North_America)",
+    "quote": "Cheese without eyes is known as \"blind\"."
+   }
+  ],
+  "props": [
+   {
+    "id": "swiss-cheese",
+    "new": true,
+    "what": "a wedge of Swiss cheese (Emmental type) with its eyes",
+    "look": "pale yellow wedge with large round holes on the cut face and a few on top",
+    "moves": "the holes open up or shrink with the story: many, then few, and none on the blind piece"
+   }
+  ]
+ },
+ "draft": {
+  "title": "Why Swiss Cheese Started Losing Its Holes",
+  "format": "F1",
+  "hook": "H1",
+  "pillar": "Food Physics",
+  "unique_insight": "Milk that got cleaner gave gas bubbles fewer dust specks to form around.",
+  "description": "Why did Swiss cheese get fewer and smaller holes? Meet the gas-making bacteria and the tiny specks of hay dust behind them.",
+  "tags": [
+   "swiss cheese",
+   "food science",
+   "cheese holes",
+   "kitchen chemistry"
+  ],
+  "fact_ids": [
+   "f1",
+   "f3",
+   "f4",
+   "f5",
+   "f6",
+   "f7",
+   "f8"
+  ],
+  "scenes": [
+   {
+    "direction": "[hero: Swiss cheese | cleaner milk ; food=swiss-cheese]",
+    "narration": "Swiss cheese started losing its holes. One surprising reason? Cleaner milk."
+   },
+   {
+    "direction": "[inside: Eyes | carbon dioxide ; part=air ; food=swiss-cheese]",
+    "narration": "Those holes are called eyes. They're round bubbles of carbon dioxide gas, formed during cheesemaking."
+   },
+   {
+    "direction": "[puff: Bacteria | some escapes ; food=swiss-cheese]",
+    "narration": "Bacteria living in the cheese make the gas. Some escapes. Some collects at weak points in the curd and blows the bubbles."
+   },
+   {
+    "direction": "[hero: Better hygiene | less dust ; food=swiss-cheese]",
+    "narration": "And those bubbles form around tiny specks of dust. Better hygiene meant less dust in the milk, so fewer, smaller holes."
+   },
+   {
+    "direction": "[inside: Hay dust | 2025 ; part=grain ; food=swiss-cheese]",
+    "narration": "The missing helper? Microscopic hay dust. Adding hay flower powder can restore the holes, but in cheeses made in Switzerland, it was forbidden until 2025."
+   },
+   {
+    "direction": "[reveal: Blind cheese ; food=swiss-cheese]",
+    "narration": "And a cheese with no eyes at all? It has the perfect name. It's known as blind."
+   }
+  ]
+ },
+ "review": {
+  "verdict": "pass",
+  "scores": {
+   "accuracy": 9,
+   "originality": 8,
+   "hook": 9,
+   "clarity": 9,
+   "brand_fit": 9,
+   "policy": 10,
+   "visuals": 7
+  },
+  "issues": [
+   "'Swiss cheeses couldn't use it' was ambiguous: the ban covered cheeses from Switzerland, not the style.",
+   "The dust step was stated loosely."
+  ],
+  "edits": [
+   "Worded the 2025 line as its quote does.",
+   "Said where the bacteria live and what the bubbles form around.",
+   "The last line now pays off 'eyes' with 'blind'."
+  ]
+ },
+ "revisions": 0,
+ "agents": {
+  "researcher": "claude-code (sonnet)",
+  "writer": "claude-code (sonnet)",
+  "reviewer": "claude-code (opus)"
+ },
+ "dev": {
+  "date": "2026-12-25",
+  "props": [
+   "swiss-cheese"
+  ],
+  "directions": "a461db8e77d960c3",
+  "ok": true,
+  "problems": [],
+  "preview": "renders/previews/2026-12-25/ch06-food-2026-12-25-9/sheet.jpg",
+  "agent": "claude-code (opus)"
+ },
+ "previous_draft": {
+  "title": "Why Swiss Cheese Started Losing Its Holes",
+  "format": "F1",
+  "hook": "H1",
+  "pillar": "Food Physics",
+  "unique_insight": "Milk that got cleaner gave gas bubbles fewer dust specks to form around.",
+  "description": "Why did Swiss cheese get fewer and smaller holes? Meet the gas-making bacteria and the tiny specks of hay dust behind them.",
+  "tags": [
+   "swiss cheese",
+   "food science",
+   "cheese holes",
+   "kitchen chemistry"
+  ],
+  "fact_ids": [
+   "f1",
+   "f3",
+   "f4",
+   "f5",
+   "f6",
+   "f7",
+   "f8"
+  ],
+  "scenes": [
+   {
+    "direction": "[hero: Swiss cheese | cleaner milk ; food=swiss-cheese]",
+    "narration": "Swiss cheese started losing its holes. One surprising reason? Cleaner milk."
+   },
+   {
+    "direction": "[inside: Eyes | carbon dioxide ; part=air ; food=swiss-cheese]",
+    "narration": "Those holes are called eyes. They're round bubbles of carbon dioxide gas, formed during cheesemaking."
+   },
+   {
+    "direction": "[puff: Bacteria | some escapes ; food=swiss-cheese]",
+    "narration": "Bacteria living in the cheese make the gas. Some escapes. Some collects at weak points in the curd and blows the bubbles."
+   },
+   {
+    "direction": "[hero: Better hygiene | less dust ; food=swiss-cheese]",
+    "narration": "And those bubbles form around tiny specks of dust. Better hygiene meant less dust in the milk, so fewer, smaller holes."
+   },
+   {
+    "direction": "[inside: Hay dust | 2025 ; part=grain ; food=swiss-cheese]",
+    "narration": "The missing helper? Microscopic hay dust. Adding hay flower powder can restore the holes, but in cheeses made in Switzerland, it was forbidden until 2025."
+   },
+   {
+    "direction": "[reveal: Blind cheese ; food=swiss-cheese]",
+    "narration": "And a cheese with no eyes at all? It has the perfect name. It's known as blind."
+   }
+  ]
+ }
+}

@@ -105,11 +105,44 @@
    }
   ]
  },
- "review": {},
+ "review": {
+  "verdict": "reject",
+  "scores": {
+   "accuracy": 2,
+   "originality": 5,
+   "hook": 5,
+   "clarity": 5,
+   "brand_fit": 6,
+   "policy": 8,
+   "visuals": 5
+  },
+  "issues": [
+   "The central claims (flanges spread tension, prevent slipping, snapping and bridge failure) have no verified fact behind them",
+   "The facts cover castle drawbridges, windlasses and counterweights in general and never mention pulleys, so rewording cannot fix it"
+  ],
+  "edits": []
+ },
  "revisions": 0,
  "agents": {
   "researcher": "openai gpt-4.1-mini",
   "writer": "openai gpt-4.1-mini",
   "reviewer": "claude-code (opus)"
+ },
+ "dev": {
+  "date": "2026-12-25",
+  "props": [
+   "drawbridge-pulley"
+  ],
+  "directions": "db42dfd8ff3d16eb",
+  "ok": true,
+  "problems": [],
+  "preview": "renders/previews/2026-12-25/ch02-engineering-2026-12-25-1/sheet.jpg",
+  "agent": "claude-code (opus)"
+ },
+ "result": {
+  "script": "",
+  "problems": [
+   "reviewer did not pass it: reject {'accuracy': 2, 'originality': 5, 'hook': 5, 'clarity': 5, 'brand_fit': 6, 'policy': 8, 'visuals': 5}"
+  ]
  }
 }

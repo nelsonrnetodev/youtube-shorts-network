@@ -1,0 +1,168 @@
+{
+ "channel": "ch09-horror",
+ "date": "2026-12-25",
+ "topic": {
+  "working_title": "Found Note on Platform B",
+  "pillar": "Found Notes & Tapes",
+  "format": "F4",
+  "hook": "H4",
+  "premise": "Ezra Vale guards Platform B at night. A note under the bench reports, in the past tense, what happens at 3:12 a.m.: a train stops, no one gets off, the guard gets on. He decides to stay off it.",
+  "wrong_detail": "The note describes 3:12 a.m. as already past, before 3:12.",
+  "twist": "He never boards, but the platform itself moves off, and someone asks for his ticket.",
+  "why_it_works": "Subway platforms are liminal, isolated at night, with inherent tension. The physical note is a tangible clue and a storytelling device. The vague future-reference creates suspense and mystery, perfect for a found note story with atmospheric sound design.",
+  "props": [
+   {
+    "id": "note",
+    "new": true,
+    "what": "crumpled piece of paper with a handwritten message and timecode 3:12 a.m.",
+    "look": "yellowed rough paper with uneven edges and smudged ink",
+    "moves": "note slowly unfolds and the ink subtly shifts to reveal text"
+   },
+   {
+    "id": "clock",
+    "new": false,
+    "what": "a station clock showing 3:12 a.m.",
+    "look": "round analog clock with grainy VHS static overlay"
+   }
+  ]
+ },
+ "draft": {
+  "title": "A Note From the Future on Platform B",
+  "format": "F4",
+  "hook": "H4",
+  "pillar": "Found Notes & Tapes",
+  "unique_insight": "The guard refuses to board the train the note says he boarded, and the platform itself departs with him on it.",
+  "description": "Ezra Vale guards an empty platform at night. Under the bench is a note about 3:12 a.m., written as if it has already happened. All stories are original fiction.",
+  "tags": [
+   "horror",
+   "scary story",
+   "original fiction",
+   "found note",
+   "empty platform",
+   "night shift",
+   "Ezra Vale",
+   "after three twelve"
+  ],
+  "fact_ids": [],
+  "scenes": [
+   {
+    "direction": "[closer: The note ; obj=note]",
+    "narration": "This note says what happened here at 3:12 a.m. But it isn't 3:12 yet."
+   },
+   {
+    "direction": "[scene: Platform B | the night shift ; view=platform ; figure=none]",
+    "narration": "My name is Ezra Vale. I guard Platform B at night, alone. The last train left hours ago. The note was under the bench."
+   },
+   {
+    "direction": "[note: Night log | The train stopped. | No one got off. | The guard got on.]",
+    "narration": "I copied it into my night log, word for word. The train stopped. No one got off. The guard got on."
+   },
+   {
+    "direction": "[closer: My lantern ; obj=lantern ; note=stay off]",
+    "narration": "I am the only guard. So I picked up my lantern and made up my mind. Whatever stops here, I stay off it."
+   },
+   {
+    "direction": "[clock: 3:12 | The waiting room]",
+    "narration": "In the old waiting room, the clock reached 3:12. Then the pendulum stopped."
+   },
+   {
+    "direction": "[scene: Platform B | no one got off ; view=platform ; figure=none ; light=torch]",
+    "narration": "In the dark, I heard a train stop. I heard its doors open. No one got off. I didn't take one step."
+   },
+   {
+    "direction": "[reveal: Tickets, please. ; view=platform ; match=the guard got on ; series=Ezra Vale · The Note on Platform B]",
+    "narration": "The doors closed. I was still on Platform B. Then the platform began to move. And behind me, in the dark, someone said: Tickets, please."
+   }
+  ]
+ },
+ "review": {
+  "verdict": "pass",
+  "scores": {
+   "accuracy": 10,
+   "originality": 8,
+   "hook": 9,
+   "clarity": 8,
+   "brand_fit": 9,
+   "policy": 10,
+   "visuals": 7
+  },
+  "issues": [
+   "The opening line was about an elevator.",
+   "The note never said what would happen and the ending did not pay off.",
+   "Placeholder labels were on screen; the clock was wrongly a station clock.",
+   "The self-warning repeated the published toll booth film."
+  ],
+  "edits": [
+   "New premise: the note reports the night in the past tense, before it happens.",
+   "Ending pays off 'The guard got on'.",
+   "The clean sheet is now Ezra's night log.",
+   "Real labels in every shot; the clock hangs in the waiting room."
+  ]
+ },
+ "revisions": 0,
+ "agents": {
+  "researcher": "openai gpt-4.1-mini",
+  "writer": "openai gpt-4.1-mini",
+  "reviewer": "claude-code (opus)"
+ },
+ "dev": {
+  "date": "2026-12-25",
+  "props": [
+   "note"
+  ],
+  "directions": "d9cdd8d955a2307e",
+  "ok": true,
+  "problems": [],
+  "preview": "renders/previews/2026-12-25/ch09-horror-2026-12-25-2/sheet.jpg",
+  "agent": "claude-code (opus)"
+ },
+ "previous_draft": {
+  "title": "A Note From the Future on Platform B",
+  "format": "F4",
+  "hook": "H4",
+  "pillar": "Found Notes & Tapes",
+  "unique_insight": "The guard refuses to board the train the note says he boarded, and the platform itself departs with him on it.",
+  "description": "Ezra Vale guards an empty platform at night. Under the bench is a note about 3:12 a.m., written as if it has already happened. All stories are original fiction.",
+  "tags": [
+   "horror",
+   "scary story",
+   "original fiction",
+   "found note",
+   "empty platform",
+   "night shift",
+   "Ezra Vale",
+   "after three twelve"
+  ],
+  "fact_ids": [],
+  "scenes": [
+   {
+    "direction": "[closer: The note ; obj=note]",
+    "narration": "This note says what happened here at 3:12 a.m. But it isn't 3:12 yet."
+   },
+   {
+    "direction": "[scene: Platform B | the night shift ; view=platform ; figure=none]",
+    "narration": "My name is Ezra Vale. I guard Platform B at night, alone. The last train left hours ago. The note was under the bench."
+   },
+   {
+    "direction": "[note: Night log | The train stopped. | No one got off. | The guard got on.]",
+    "narration": "I copied it into my night log, word for word. The train stopped. No one got off. The guard got on."
+   },
+   {
+    "direction": "[closer: My lantern ; obj=lantern ; note=stay off]",
+    "narration": "I am the only guard. So I picked up my lantern and made up my mind. Whatever stops here, I stay off it."
+   },
+   {
+    "direction": "[clock: 3:12 | The waiting room]",
+    "narration": "In the old waiting room, the clock reached 3:12. Then the pendulum stopped."
+   },
+   {
+    "direction": "[scene: Platform B | no one got off ; view=platform ; figure=none ; light=torch]",
+    "narration": "In the dark, I heard a train stop. I heard its doors open. No one got off. I didn't take one step."
+   },
+   {
+    "direction": "[reveal: Tickets, please. ; view=platform ; match=the guard got on ; series=Ezra Vale · The Note on Platform B]",
+    "narration": "The doors closed. I was still on Platform B. Then the platform began to move. And behind me, in the dark, someone said: Tickets, please."
+   }
+  ]
+ }
+}

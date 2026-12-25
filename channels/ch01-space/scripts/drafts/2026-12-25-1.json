@@ -1,0 +1,190 @@
+{
+ "channel": "ch01-space",
+ "date": "2026-12-25",
+ "topic": {
+  "working_title": "You Just Landed on Europa: The Ocean Moon Beneath the Ice",
+  "pillar": "Hostile Worlds",
+  "format": "F2",
+  "hook": "H2",
+  "angle": "Imagine stepping onto Europa’s icy surface and what it would feel like with its extreme cold and subsurface ocean.",
+  "why_it_works": "Europa is one of the most intriguing moons for astrobiology, and placing the viewer in its environment with sensory details highlights both danger and wonder without exaggeration.",
+  "props": [
+   {
+    "id": "europa-ice",
+    "new": true,
+    "what": "surface ice terrain of Europa",
+    "look": "rough, cracked white-blue ice cover with running fissures and ridges",
+    "moves": "cracks slowly widening, faint glow beneath representing ocean"
+   },
+   {
+    "id": "astronaut",
+    "new": false,
+    "what": "astronaut in a modern space suit",
+    "look": "white bulky suit with reflective visor",
+    "moves": "footsteps crunch the ice, breath visible in frigid air"
+   }
+  ],
+  "facts": [
+   {
+    "id": "f1",
+    "claim": "Europa has a subsurface ocean about 100 km thick beneath an icy crust",
+    "source_url": "https://en.wikipedia.org/wiki/Europa_(moon)",
+    "quote": "It is estimated that Europa has an outer layer of water around 100 km (62 mi) thick – a part frozen as its crust and a part as a liquid ocean underneath the ice."
+   },
+   {
+    "id": "f2",
+    "claim": "Europa's surface temperature averages about −160 °C (−260 °F) at the equator and −220 °C (−370 °F) at the poles",
+    "source_url": "https://en.wikipedia.org/wiki/Europa_(moon)",
+    "quote": "Europa's surface temperature averages about 110 K (−160 °C ; −260 °F ) at the equator and only 50 K (−220 °C; −370 °F) at the poles, keeping Europa's icy crust as hard as granite."
+   },
+   {
+    "id": "f3",
+    "claim": "Heat from tidal flexing caused by Europa's eccentric orbit keeps the subsurface ocean liquid",
+    "source_url": "https://en.wikipedia.org/wiki/Europa_(moon)",
+    "quote": "The scientific consensus is that a layer of liquid water exists beneath Europa's surface, and that heat from tidal flexing allows the subsurface ocean to remain liquid."
+   },
+   {
+    "id": "f4",
+    "claim": "Scientists detected water vapor plumes on Europa, possibly from erupting cryogeysers",
+    "source_url": "https://en.wikipedia.org/wiki/Europa_(moon)",
+    "quote": "In May 2018, astronomers provided supporting evidence of water plume activity on Europa, based on an updated analysis of data obtained from the Galileo space probe... Such plume activity could help researchers in a search for life from the subsurface Europan ocean without having to land on the moon."
+   }
+  ]
+ },
+ "draft": {
+  "title": "You Just Landed on Europa. The Ground Is the Lid of an Ocean",
+  "format": "F2",
+  "hook": "H2",
+  "pillar": "Hostile Worlds",
+  "unique_insight": "On Europa the granite-hard ground you stand on is only the frozen top of one deep layer of water, kept liquid below by tides",
+  "description": "A second-person landing on Europa, a moon of Jupiter: ice as hard as granite, an average of minus 160 degrees Celsius at the equator and minus 220 at the poles, and a liquid ocean underneath, kept from freezing by tidal flexing. Source: Wikipedia (Europa).",
+  "tags": [
+   "Europa",
+   "Jupiter moon",
+   "icy moons",
+   "subsurface ocean",
+   "hostile worlds"
+  ],
+  "fact_ids": [
+   "f1",
+   "f2",
+   "f3"
+  ],
+  "scenes": [
+   {
+    "direction": "[surface: Europa, an icy moon | the lid of an ocean ; temp=−160°C]",
+    "narration": "You just landed on Europa, a moon of Jupiter, and the ground under your boots is the lid of an ocean. Here at the equator, it averages minus 160 degrees Celsius."
+   },
+   {
+    "direction": "[body: You | minus 220 ; type=astronaut]",
+    "narration": "And that's the mild part. Walk to one of the poles, and it gets worse: the average is minus 220."
+   },
+   {
+    "direction": "[surface: Europa, an icy moon | as hard as granite ; temp=−220°C]",
+    "narration": "That cold does something to the ice. The crust you're standing on is as hard as granite."
+   },
+   {
+    "direction": "[readout: 100 | ice on top, ocean below ; body=moon ; suffix= km]",
+    "narration": "But the cold isn't the strange part. Europa's outer layer is around 100 kilometers of water. The top is frozen into crust. Underneath, it's a liquid ocean."
+   },
+   {
+    "direction": "[body: Jupiter | the planet it circles ; type=jupiter]",
+    "narration": "So why hasn't that ocean frozen solid? The answer is the planet it circles."
+   },
+   {
+    "direction": "[orbit: Jupiter | Europa | tides flex the moon ; orbiter=moon]",
+    "narration": "Europa's path around Jupiter isn't a perfect circle, so tides flex the moon, over and over. That flexing makes heat, and the heat keeps the ocean liquid."
+   },
+   {
+    "direction": "[reveal: You landed on a lid ; body=astronaut]",
+    "narration": "So stand still for a second. Granite-hard ice on top, a hidden ocean below. You didn't land on the ground. You landed on a lid."
+   }
+  ]
+ },
+ "review": {
+  "verdict": "pass",
+  "scores": {
+   "accuracy": 9,
+   "originality": 8,
+   "hook": 9,
+   "clarity": 9,
+   "brand_fit": 9,
+   "policy": 10,
+   "visuals": 7
+  },
+  "issues": [
+   "The channel's generic grey moon stands in for Europa; a cratered globe shows once"
+  ],
+  "edits": [
+   "Rebuilt around one idea (the ground is the lid of an ocean)",
+   "Removed unsupported lines: breath in the air, glowing cracks, most inviting sea, ocean 100 km deep",
+   "Stage-direction labels replaced by spoken words",
+   "Orange-sky surface replaced by a black airless sky"
+  ]
+ },
+ "revisions": 0,
+ "agents": {
+  "researcher": "openai gpt-4.1-mini",
+  "writer": "openai gpt-4.1-mini",
+  "reviewer": "claude-code (opus)"
+ },
+ "dev": {
+  "date": "2026-12-25",
+  "props": [],
+  "directions": "68734a12496f46f1",
+  "ok": true,
+  "problems": [],
+  "preview": "renders/previews/2026-12-25/ch01-space-2026-12-25-1/sheet.jpg",
+  "agent": "claude-code (opus)"
+ },
+ "previous_draft": {
+  "title": "You Just Landed on Europa. The Ground Is the Lid of an Ocean",
+  "format": "F2",
+  "hook": "H2",
+  "pillar": "Hostile Worlds",
+  "unique_insight": "On Europa the granite-hard ground you stand on is only the frozen top of one deep layer of water, kept liquid below by tides",
+  "description": "A second-person landing on Europa, a moon of Jupiter: ice as hard as granite, an average of minus 160 degrees Celsius at the equator and minus 220 at the poles, and a liquid ocean underneath, kept from freezing by tidal flexing. Source: Wikipedia (Europa).",
+  "tags": [
+   "Europa",
+   "Jupiter moon",
+   "icy moons",
+   "subsurface ocean",
+   "hostile worlds"
+  ],
+  "fact_ids": [
+   "f1",
+   "f2",
+   "f3"
+  ],
+  "scenes": [
+   {
+    "direction": "[surface: Europa, an icy moon | the lid of an ocean ; temp=−160°C]",
+    "narration": "You just landed on Europa, a moon of Jupiter, and the ground under your boots is the lid of an ocean. Here at the equator, it averages minus 160 degrees Celsius."
+   },
+   {
+    "direction": "[body: You | minus 220 ; type=astronaut]",
+    "narration": "And that's the mild part. Walk to one of the poles, and it gets worse: the average is minus 220."
+   },
+   {
+    "direction": "[surface: Europa, an icy moon | as hard as granite ; temp=−220°C]",
+    "narration": "That cold does something to the ice. The crust you're standing on is as hard as granite."
+   },
+   {
+    "direction": "[readout: 100 | ice on top, ocean below ; body=moon ; suffix= km]",
+    "narration": "But the cold isn't the strange part. Europa's outer layer is around 100 kilometers of water. The top is frozen into crust. Underneath, it's a liquid ocean."
+   },
+   {
+    "direction": "[body: Jupiter | the planet it circles ; type=jupiter]",
+    "narration": "So why hasn't that ocean frozen solid? The answer is the planet it circles."
+   },
+   {
+    "direction": "[orbit: Jupiter | Europa | tides flex the moon ; orbiter=moon]",
+    "narration": "Europa's path around Jupiter isn't a perfect circle, so tides flex the moon, over and over. That flexing makes heat, and the heat keeps the ocean liquid."
+   },
+   {
+    "direction": "[reveal: You landed on a lid ; body=astronaut]",
+    "narration": "So stand still for a second. Granite-hard ice on top, a hidden ocean below. You didn't land on the ground. You landed on a lid."
+   }
+  ]
+ }
+}

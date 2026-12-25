@@ -1,0 +1,200 @@
+{
+ "channel": "ch08-words",
+ "date": "2026-12-25",
+ "topic": {
+  "working_title": "The N that moved between apron and nickname",
+  "pillar": "Everyday Words",
+  "format": "F1",
+  "hook": "H2",
+  "angle": "The letter n slid between a word and its article: apron lost one, nickname gained one.",
+  "why_it_works": "Two everyday words, one visible letter jump.",
+  "facts": [
+   {
+    "id": "f1",
+    "claim": "Apron comes from Old French napron.",
+    "source_url": "https://en.wikipedia.org/wiki/Apron",
+    "quote": "The word comes from Old French napron"
+   },
+   {
+    "id": "f7",
+    "claim": "Napron meant a small piece of cloth.",
+    "source_url": "https://en.wikipedia.org/wiki/Apron",
+    "quote": "meaning a small piece of cloth."
+   },
+   {
+    "id": "f2",
+    "claim": "Over time a napron became an apron.",
+    "source_url": "https://en.wikipedia.org/wiki/Apron",
+    "quote": "Over time \"a napron\" became \"an apron\", a linguistic evolution called rebracketing."
+   },
+   {
+    "id": "f3",
+    "claim": "In English, this kind of slip comes mainly from confusion between a and an.",
+    "source_url": "https://en.wikipedia.org/wiki/Rebracketing",
+    "quote": "the primary reason of juncture loss in English is the confusion between \"a\" and \"an\"."
+   },
+   {
+    "id": "f4",
+    "claim": "Medieval words were often written very close together.",
+    "source_url": "https://en.wikipedia.org/wiki/Rebracketing",
+    "quote": "words were often written so close together that for some Middle English scholars it was hard to tell"
+   },
+   {
+    "id": "f5",
+    "claim": "Ekename meant additional name.",
+    "source_url": "https://en.wikipedia.org/wiki/Nickname",
+    "quote": "meaning \"additional name\", was attested as early as 1303"
+   },
+   {
+    "id": "f6",
+    "claim": "By the 15th century an ekename was rephrased as a nekename.",
+    "source_url": "https://en.wikipedia.org/wiki/Nickname",
+    "quote": "By the 15th century, rebracketing of the phrase \"an ekename\" led to its rephrasing as \"a nekename\"."
+   }
+  ]
+ },
+ "draft": {
+  "title": "Your Apron Lost an N. Your Nickname Got One.",
+  "format": "F1",
+  "hook": "H2",
+  "pillar": "Everyday Words",
+  "unique_insight": "Apron and nickname are the same slip in opposite directions: the N stayed put while the gap between article and word moved",
+  "description": "Apron was once napron, and nickname was once ekename. One lost an N and one gained it, mainly because English mixes up a and an. The slip is called rebracketing. Source: Wikipedia (Apron, Nickname, Rebracketing).",
+  "tags": [
+   "etymology",
+   "word origins",
+   "apron",
+   "nickname",
+   "english language"
+  ],
+  "fact_ids": [
+   "f1",
+   "f2",
+   "f3",
+   "f4",
+   "f5",
+   "f6",
+   "f7"
+  ],
+  "scenes": [
+   {
+    "direction": "[word: nickname | apron lost an N ; mark=n ; gloss=gained one]",
+    "narration": "Your apron lost an N. Your nickname gained one. Same slip, opposite directions."
+   },
+   {
+    "direction": "[word: napron | Old French ; mark=n ; gloss=small piece of cloth]",
+    "narration": "Apron comes from Old French napron, a small piece of cloth. It had an N at the front."
+   },
+   {
+    "direction": "[morph: a napron | an apron ; lang=old gap,new gap]",
+    "narration": "Over time, a napron became an apron. Say both out loud, and they nearly match. The N stayed put. The gap moved."
+   },
+   {
+    "direction": "[word: a and an | so close together]",
+    "narration": "The primary reason? English confuses \"a\" and \"an\". And medieval script often ran words so close together, they were hard to tell apart."
+   },
+   {
+    "direction": "[word: ekename ; mark=eke ; gloss=additional]",
+    "narration": "Nickname went the other way. It started as eke name, meaning an additional name."
+   },
+   {
+    "direction": "[morph: an ekename | anekename | a nekename ; lang=old gap,no gap,new gap]",
+    "narration": "By the 15th century, the gap had slipped here too. The N left the article and stuck to the word."
+   },
+   {
+    "direction": "[reveal: additional name ; word=nickname ; mark=n ; ghost=n]",
+    "narration": "So a nickname is just an additional name, still wearing the N it took from the word in front."
+   }
+  ]
+ },
+ "review": {
+  "verdict": "pass",
+  "scores": {
+   "accuracy": 9,
+   "originality": 8,
+   "hook": 9,
+   "clarity": 9,
+   "brand_fit": 9,
+   "policy": 10,
+   "visuals": 8
+  },
+  "issues": [
+   "a napron / an apron sound nearly alike in any voice; the screen carries the split and the narration says so"
+  ],
+  "edits": [
+   "Both morphs now show the N holding while the gap moves",
+   "'an ekename' and 'a nekename' moved from narration to screen",
+   "Cause kept as the primary reason",
+   "Added the idea that the gap moved, not the letter"
+  ]
+ },
+ "revisions": 0,
+ "agents": {
+  "researcher": "claude-code (sonnet)",
+  "writer": "claude-code (sonnet)",
+  "reviewer": "claude-code (opus)"
+ },
+ "dev": {
+  "date": "2026-12-25",
+  "props": [],
+  "directions": "0deca0cad46014dc",
+  "ok": true,
+  "problems": [],
+  "preview": "renders/previews/2026-12-25/ch08-words-2026-12-25-9/sheet.jpg",
+  "agent": "claude-code (opus)"
+ },
+ "previous_draft": {
+  "title": "Your Apron Lost an N. Your Nickname Got One.",
+  "format": "F1",
+  "hook": "H2",
+  "pillar": "Everyday Words",
+  "unique_insight": "Apron and nickname are the same slip in opposite directions: the N stayed put while the gap between article and word moved",
+  "description": "Apron was once napron, and nickname was once ekename. One lost an N and one gained it, mainly because English mixes up a and an. The slip is called rebracketing. Source: Wikipedia (Apron, Nickname, Rebracketing).",
+  "tags": [
+   "etymology",
+   "word origins",
+   "apron",
+   "nickname",
+   "english language"
+  ],
+  "fact_ids": [
+   "f1",
+   "f2",
+   "f3",
+   "f4",
+   "f5",
+   "f6",
+   "f7"
+  ],
+  "scenes": [
+   {
+    "direction": "[word: nickname | apron lost an N ; mark=n ; gloss=gained one]",
+    "narration": "Your apron lost an N. Your nickname gained one. Same slip, opposite directions."
+   },
+   {
+    "direction": "[word: napron | Old French ; mark=n ; gloss=small piece of cloth]",
+    "narration": "Apron comes from Old French napron, a small piece of cloth. It had an N at the front."
+   },
+   {
+    "direction": "[morph: a napron | an apron ; lang=old gap,new gap]",
+    "narration": "Over time, a napron became an apron. Say both out loud, and they nearly match. The N stayed put. The gap moved."
+   },
+   {
+    "direction": "[word: a and an | so close together]",
+    "narration": "The primary reason? English confuses \"a\" and \"an\". And medieval script often ran words so close together, they were hard to tell apart."
+   },
+   {
+    "direction": "[word: ekename ; mark=eke ; gloss=additional]",
+    "narration": "Nickname went the other way. It started as eke name, meaning an additional name."
+   },
+   {
+    "direction": "[morph: an ekename | anekename | a nekename ; lang=old gap,no gap,new gap]",
+    "narration": "By the 15th century, the gap had slipped here too. The N left the article and stuck to the word."
+   },
+   {
+    "direction": "[reveal: additional name ; word=nickname ; mark=n ; ghost=n]",
+    "narration": "So a nickname is just an additional name, still wearing the N it took from the word in front."
+   }
+  ]
+ }
+}

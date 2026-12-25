@@ -98,11 +98,47 @@
    }
   ]
  },
- "review": {},
+ "review": {
+  "verdict": "reject",
+  "scores": {
+   "accuracy": 4,
+   "originality": 5,
+   "hook": 3,
+   "clarity": 4,
+   "brand_fit": 2,
+   "policy": 5,
+   "visuals": 2
+  },
+  "issues": [
+   "No named published study: the facts give no researchers, year, sample, result or replication status, which every film of this channel needs.",
+   "The hook asks viewers to count cookies, but the film never shows a cookie count or pays it off; the title promises 'cookie shifts' that do not exist.",
+   "The counting hook repeats the published 'Count the Passes' gorilla film.",
+   "The word-list experiment is acted out with a cookie in every shot, and a raw 'short label' placeholder is on screen."
+  ],
+  "edits": []
+ },
  "revisions": 0,
  "agents": {
   "researcher": "openai gpt-4.1-mini",
   "writer": "openai gpt-4.1-mini",
   "reviewer": "claude-code (opus)"
+ },
+ "dev": {
+  "date": "2026-12-25",
+  "props": [
+   "cookie",
+   "pen-face"
+  ],
+  "directions": "e23e5c757a10fb7d",
+  "ok": true,
+  "problems": [],
+  "preview": "renders/previews/2026-12-25/ch10-psychology-2026-12-25-1/sheet.jpg",
+  "agent": "claude-code (opus)"
+ },
+ "result": {
+  "script": "",
+  "problems": [
+   "reviewer did not pass it: reject {'accuracy': 4, 'originality': 5, 'hook': 3, 'clarity': 4, 'brand_fit': 2, 'policy': 5, 'visuals': 2}"
+  ]
  }
 }
