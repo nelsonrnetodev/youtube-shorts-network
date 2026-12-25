@@ -196,5 +196,67 @@
     "narration": "So a nickname is just an additional name, still wearing the N it took from the word in front."
    }
   ]
+ },
+ "facts_checked": [
+  {
+   "id": "f1",
+   "claim": "Apron comes from Old French napron.",
+   "source_url": "https://en.wikipedia.org/wiki/Apron",
+   "quote": "The word comes from Old French napron",
+   "verified": true,
+   "why": "quote found on the page"
+  },
+  {
+   "id": "f7",
+   "claim": "Napron meant a small piece of cloth.",
+   "source_url": "https://en.wikipedia.org/wiki/Apron",
+   "quote": "meaning a small piece of cloth.",
+   "verified": true,
+   "why": "quote found on the page"
+  },
+  {
+   "id": "f2",
+   "claim": "Over time a napron became an apron.",
+   "source_url": "https://en.wikipedia.org/wiki/Apron",
+   "quote": "Over time \"a napron\" became \"an apron\", a linguistic evolution called rebracketing.",
+   "verified": true,
+   "why": "quote found on the page"
+  },
+  {
+   "id": "f3",
+   "claim": "In English, this kind of slip comes mainly from confusion between a and an.",
+   "source_url": "https://en.wikipedia.org/wiki/Rebracketing",
+   "quote": "the primary reason of juncture loss in English is the confusion between \"a\" and \"an\".",
+   "verified": true,
+   "why": "quote found on the page"
+  },
+  {
+   "id": "f4",
+   "claim": "Medieval words were often written very close together.",
+   "source_url": "https://en.wikipedia.org/wiki/Rebracketing",
+   "quote": "words were often written so close together that for some Middle English scholars it was hard to tell",
+   "verified": true,
+   "why": "quote found on the page"
+  },
+  {
+   "id": "f5",
+   "claim": "Ekename meant additional name.",
+   "source_url": "https://en.wikipedia.org/wiki/Nickname",
+   "quote": "meaning \"additional name\", was attested as early as 1303",
+   "verified": true,
+   "why": "quote found on the page"
+  },
+  {
+   "id": "f6",
+   "claim": "By the 15th century an ekename was rephrased as a nekename.",
+   "source_url": "https://en.wikipedia.org/wiki/Nickname",
+   "quote": "By the 15th century, rebracketing of the phrase \"an ekename\" led to its rephrasing as \"a nekename\".",
+   "verified": true,
+   "why": "quote found on the page"
+  }
+ ],
+ "result": {
+  "script": "channels/ch08-words/scripts/auto/2026-12-25-1-your-apron-lost-an-n-your-nickname-got-one.md",
+  "problems": []
  }
 }

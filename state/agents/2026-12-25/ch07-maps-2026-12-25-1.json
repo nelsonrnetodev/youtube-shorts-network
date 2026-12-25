@@ -165,5 +165,51 @@
     "narration": "So the American state on Africa's doorstep isn't Florida. It's Maine, at the foot of a lighthouse."
    }
   ]
+ },
+ "facts_checked": [
+  {
+   "id": "f1",
+   "claim": "Quoddy Head Lighthouse in Maine is the closest place in the United States to Africa and Europe.",
+   "source_url": "https://en.wikipedia.org/wiki/Maine",
+   "quote": "Its Quoddy Head Lighthouse is also the closest place in the United States to Africa and Europe.",
+   "verified": true,
+   "why": "quote found on the page"
+  },
+  {
+   "id": "f2",
+   "claim": "Quoddy Head State Park is the closest geographic point in the United States to Africa.",
+   "source_url": "https://en.wikipedia.org/wiki/Quoddy_Head_State_Park",
+   "quote": "Quoddy Head State Park is also the closest geographic point in the United States to the African continent.",
+   "verified": true,
+   "why": "quote found on the page"
+  },
+  {
+   "id": "f3",
+   "claim": "West Quoddy Head is the easternmost point of land in the 48 contiguous states.",
+   "source_url": "https://en.wikipedia.org/wiki/Maine",
+   "quote": "West Quoddy Head in Lubec is the easternmost point of land in the 48 contiguous states.",
+   "verified": true,
+   "why": "quote found on the page"
+  },
+  {
+   "id": "f4",
+   "claim": "The shorter great-circle arc is the shortest surface path between two points on a sphere.",
+   "source_url": "https://en.wikipedia.org/wiki/Great_circle",
+   "quote": "The shorter of the two great-circle arcs between two distinct points on the sphere is called the minor arc, and is the shortest surface-path between them.",
+   "verified": false,
+   "why": "quote not found on the page"
+  },
+  {
+   "id": "f5",
+   "claim": "A great-circle line becomes a curve on a Mercator chart.",
+   "source_url": "https://en.wikipedia.org/wiki/Great-circle_navigation",
+   "quote": "A straight line drawn on a gnomonic chart is a portion of a great circle. When this is transferred to a Mercator chart, it becomes a curve.",
+   "verified": false,
+   "why": "quote not found on the page"
+  }
+ ],
+ "result": {
+  "script": "channels/ch07-maps/scripts/auto/2026-12-25-1-the-us-state-closest-to-africa-isn-t-florida.md",
+  "problems": []
  }
 }

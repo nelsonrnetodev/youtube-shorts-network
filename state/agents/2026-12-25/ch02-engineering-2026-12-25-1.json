@@ -183,5 +183,43 @@
     "narration": "So every line you write depends on one tiny fit. Not too tight, not too loose."
    }
   ]
+ },
+ "facts_checked": [
+  {
+   "id": "f1",
+   "claim": "Early ballpoint pens had issues with ink flow; if the ball socket was too tight or ink too thick, no ink reached paper, if too loose or thin, the pen would leak or smear.",
+   "source_url": "https://en.wikipedia.org/wiki/Ballpoint_pen",
+   "quote": "If the ball socket was too tight or the ink too thick, it would not reach the paper. If the socket was too loose or the ink too thin, the pen would leak, or the ink would smear",
+   "verified": true,
+   "why": "quote found on the page"
+  },
+  {
+   "id": "f2",
+   "claim": "Bíró's innovation combined viscous ink with a ball-and-socket mechanism to allow controlled ink flow and prevent drying inside the reservoir.",
+   "source_url": "https://en.wikipedia.org/wiki/Ballpoint_pen",
+   "quote": "Bíró's innovation successfully coupled viscous ink with a ball-and-socket mechanism that allowed controlled flow while preventing ink from drying inside the reservoir.",
+   "verified": true,
+   "why": "quote found on the page"
+  },
+  {
+   "id": "f3",
+   "claim": "Ballpoint pen ink is a paste containing around 25 to 40 percent dye suspended in solvents and fatty acids, commonly benzyl alcohol or phenoxyethanol.",
+   "source_url": "https://en.wikipedia.org/wiki/Ballpoint_pen",
+   "quote": "Ballpoint pen ink is normally a paste containing around 25 to 40 percent dye. The dyes are suspended in a mixture of solvents and fatty acids. The most common of the solvents are benzyl alcohol or phenoxyethanol",
+   "verified": true,
+   "why": "quote found on the page"
+  },
+  {
+   "id": "f4",
+   "claim": "Ballpoint tips are fitted with balls whose diameter can vary from 0.28 mm to 1.6 mm.",
+   "source_url": "https://en.wikipedia.org/wiki/Ballpoint_pen",
+   "quote": "Ballpoint tips are fitted with balls whose diameter can vary from 0.28 mm to 1.6 mm.",
+   "verified": true,
+   "why": "quote found on the page"
+  }
+ ],
+ "result": {
+  "script": "channels/ch02-engineering/scripts/auto/2026-12-25-1-too-tight-no-ink-too-loose-a-leak-inside-a-ballpoint-pen.md",
+  "problems": []
  }
 }

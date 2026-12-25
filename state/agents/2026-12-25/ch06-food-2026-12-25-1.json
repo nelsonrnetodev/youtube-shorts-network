@@ -203,5 +203,75 @@
     "narration": "And a cheese with no eyes at all? It has the perfect name. It's known as blind."
    }
   ]
+ },
+ "facts_checked": [
+  {
+   "id": "f1",
+   "claim": "The eyes are bubbles of carbon dioxide gas made by bacteria in the cheese.",
+   "source_url": "https://en.wikipedia.org/wiki/Eyes_(cheese)",
+   "quote": "The eyes are formed by bubbles of carbon dioxide gas during the cheesemaking process. The gas is produced by various species of bacteria in the cheese.",
+   "verified": true,
+   "why": "quote found on the page"
+  },
+  {
+   "id": "f2",
+   "claim": "In Swiss-type cheeses, propionic acid bacteria turn lactic acid into propionic acid and carbon dioxide.",
+   "source_url": "https://en.wikipedia.org/wiki/Eyes_(cheese)",
+   "quote": "These bacteria transform lactic acid into propionic acid and carbon dioxide",
+   "verified": true,
+   "why": "quote found on the page"
+  },
+  {
+   "id": "f3",
+   "claim": "The gas collects at weak points in the curd and forms the bubbles that become eyes.",
+   "source_url": "https://en.wikipedia.org/wiki/Eyes_(cheese)",
+   "quote": "The CO 2 so produced accumulates at weak points in the curd , where it forms the bubbles that become the cheese's eyes.",
+   "verified": true,
+   "why": "quote found on the page"
+  },
+  {
+   "id": "f4",
+   "claim": "The number and size of eyes declined as higher hygiene reduced dust particles around which bubbles form.",
+   "source_url": "https://en.wikipedia.org/wiki/Eyes_(cheese)",
+   "quote": "This was due to increased hygiene standards, which reduced the number of dust particles in the milk around which gas bubbles form.",
+   "verified": true,
+   "why": "quote found on the page"
+  },
+  {
+   "id": "f5",
+   "claim": "The holes are due to microscopic hay dust in the milk as well as bacterial activity.",
+   "source_url": "https://en.wikipedia.org/wiki/Emmental_cheese",
+   "quote": "the presence of the holes is due to microscopic hay dust that has been introduced into the milk during milking as well as bacterial activity.",
+   "verified": true,
+   "why": "quote found on the page"
+  },
+  {
+   "id": "f6",
+   "claim": "Adding hay flower powder restores the holes; it was forbidden in Swiss cheeses until 2025.",
+   "source_url": "https://en.wikipedia.org/wiki/Emmental_cheese",
+   "quote": "Holes can be restored to their former size and prevalence by adding hay flower powder to the milk; this is done in Germany and France, but such additives were forbidden in Swiss cheeses until 2025.",
+   "verified": true,
+   "why": "quote found on the page"
+  },
+  {
+   "id": "f7",
+   "claim": "Some of the carbon dioxide is lost from the cheese.",
+   "source_url": "https://en.wikipedia.org/wiki/Eyes_(cheese)",
+   "quote": "about 20 L of CO 2 remain in the eyes, while 60 L remain dissolved in the cheese mass and 40 L are lost from the cheese.",
+   "verified": true,
+   "why": "quote found on the page"
+  },
+  {
+   "id": "f8",
+   "claim": "Cheese without eyes is known as blind.",
+   "source_url": "https://en.wikipedia.org/wiki/Swiss_cheese_(North_America)",
+   "quote": "Cheese without eyes is known as \"blind\".",
+   "verified": true,
+   "why": "quote found on the page"
+  }
+ ],
+ "result": {
+  "script": "channels/ch06-food/scripts/auto/2026-12-25-1-why-swiss-cheese-started-losing-its-holes.md",
+  "problems": []
  }
 }

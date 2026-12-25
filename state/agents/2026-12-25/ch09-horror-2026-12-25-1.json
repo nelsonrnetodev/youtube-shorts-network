@@ -164,5 +164,9 @@
     "narration": "The doors closed. I was still on Platform B. Then the platform began to move. And behind me, in the dark, someone said: Tickets, please."
    }
   ]
+ },
+ "result": {
+  "script": "channels/ch09-horror/scripts/auto/2026-12-25-1-a-note-from-the-future-on-platform-b.md",
+  "problems": []
  }
 }

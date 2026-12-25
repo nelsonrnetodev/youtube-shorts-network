@@ -188,5 +188,43 @@
     "narration": "The Roadster ran from 2008 to 2012. Tesla didn't start with a car for everyone. It started with buyers who worry less about the price."
    }
   ]
+ },
+ "facts_checked": [
+  {
+   "id": "f1",
+   "claim": "Tesla's initial strategy was to produce high-price, low-volume electric sports cars to lower battery costs progressively.",
+   "source_url": "https://en.wikipedia.org/wiki/Tesla,_Inc.#Founding_and_early_years",
+   "quote": "In 2006, Musk stated that Tesla's strategy was to first produce high-price, low-volume vehicles, such as sports cars, for which customers are less sensitive to price. This would allow it to progressively bring down the cost of batteries,",
+   "verified": true,
+   "why": "quote found on the page"
+  },
+  {
+   "id": "f2",
+   "claim": "The first-generation Tesla Roadster was a two-seat sports car rebuilt from the Lotus Elise chassis and produced from 2008 to 2012.",
+   "source_url": "https://en.wikipedia.org/wiki/Tesla,_Inc.#Founding_and_early_years",
+   "quote": "The first generation Tesla Roadster [ 141 ] was a two-seat sports car, rebuilt from the Lotus Elise chassis. [ 142 ] It was produced from 2008 to 2012.",
+   "verified": true,
+   "why": "quote found on the page"
+  },
+  {
+   "id": "f3",
+   "claim": "Tesla supplied battery packs for Freightliner Trucks in 2010.",
+   "source_url": "https://en.wikipedia.org/wiki/Tesla,_Inc.#Founding_and_early_years",
+   "quote": "Tesla supplied battery packs for Freightliner Trucks in 2010. [ 308 ] [ 309 ] The company also built electric-powertrain components for the Mercedes-Benz A-Class E-Cell , wit ...",
+   "verified": true,
+   "why": "quote found on the page"
+  },
+  {
+   "id": "f4",
+   "claim": "Tesla's first electric car, the Roadster, was the first highway-legal serial production electric car to use lithium-ion battery cells.",
+   "source_url": "https://en.wikipedia.org/wiki/Tesla,_Inc.#Founding_and_early_years",
+   "quote": "The Roadster was the first highway-legal serial production electric car to use lithium-ion battery cells, and the first production all-electric car to travel more than 200 miles (320 km) per charge.",
+   "verified": true,
+   "why": "quote found on the page"
+  }
+ ],
+ "result": {
+  "script": "channels/ch03-business/scripts/auto/2026-12-25-1-why-tesla-s-first-car-was-a-two-seat-sports-car.md",
+  "problems": []
  }
 }

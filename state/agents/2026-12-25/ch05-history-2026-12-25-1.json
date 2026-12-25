@@ -216,5 +216,83 @@
     "narration": "If he's right, then the wreck tied to longitude was a mistake in the other direction: north-south, not east-west."
    }
   ]
+ },
+ "facts_checked": [
+  {
+   "id": "f1",
+   "claim": "Four Royal Navy warships struck rocks off the Isles of Scilly on 22 October 1707.",
+   "source_url": "https://en.wikipedia.org/wiki/Scilly_naval_disaster_of_1707",
+   "quote": "the loss of four warships of a Royal Navy fleet off the Isles of Scilly near the British mainland when they struck rocks on 22 October 1707.",
+   "verified": true,
+   "why": "quote found on the page"
+  },
+  {
+   "id": "f2",
+   "claim": "At about 8 pm the flagship and other vessels found themselves among the rocks.",
+   "source_url": "https://en.wikipedia.org/wiki/Scilly_naval_disaster_of_1707",
+   "quote": "until at about 8 pm the flagship and several other vessels found themselves among the rocks",
+   "verified": true,
+   "why": "quote found on the page"
+  },
+  {
+   "id": "f3",
+   "claim": "Estimates of the dead run from 1,400 to over 2,000.",
+   "source_url": "https://en.wikipedia.org/wiki/Scilly_naval_disaster_of_1707",
+   "quote": "Statements vary from 1,400 to over 2,000,",
+   "verified": true,
+   "why": "quote found on the page"
+  },
+  {
+   "id": "f4",
+   "claim": "Factors include position calculation, chart errors and inadequate compasses.",
+   "source_url": "https://en.wikipedia.org/wiki/Scilly_naval_disaster_of_1707",
+   "quote": "navigators' inability to accurately calculate their positions, errors in the available charts and pilot books, and inadequate compasses.",
+   "verified": false,
+   "why": "quote not found on the page"
+  },
+  {
+   "id": "f5",
+   "claim": "The disaster may have contributed to concern that led to the 1714 Longitude Act.",
+   "source_url": "https://en.wikipedia.org/wiki/Scilly_naval_disaster_of_1707",
+   "quote": "the scale of the disaster may have contributed to concern about the problem in general, which ultimately led to the Longitude Act in 1714.",
+   "verified": true,
+   "why": "quote found on the page"
+  },
+  {
+   "id": "f6",
+   "claim": "Parliament offered rewards of up to 20,000 pounds under the Longitude Act.",
+   "source_url": "https://en.wikipedia.org/wiki/John_Harrison",
+   "quote": "the British Parliament was offering financial rewards of up to £20,000",
+   "verified": true,
+   "why": "quote found on the page"
+  },
+  {
+   "id": "f7",
+   "claim": "John Harrison worked for many years and turned to sea watches.",
+   "source_url": "https://en.wikipedia.org/wiki/John_Harrison",
+   "quote": "worked over many years on improved designs, making several advances in time-keeping technology, finally turning to what were called sea watches.",
+   "verified": true,
+   "why": "quote found on the page"
+  },
+  {
+   "id": "f8",
+   "claim": "Harrison never received the full reward.",
+   "source_url": "https://en.wikipedia.org/wiki/John_Harrison",
+   "quote": "though Harrison never received the full reward due to political rivalries.",
+   "verified": true,
+   "why": "quote found on the page"
+  },
+  {
+   "id": "f9",
+   "claim": "W.E. May considers the error one of latitude, due more to chart inaccuracy than observations.",
+   "source_url": "https://en.wikipedia.org/wiki/Scilly_naval_disaster_of_1707",
+   "quote": "May considers the error to have been one of latitude, but due more to the inaccuracy of the charts than to the ships' observations.",
+   "verified": true,
+   "why": "quote found on the page"
+  }
+ ],
+ "result": {
+  "script": "channels/ch05-history/scripts/auto/2026-12-25-1-the-longitude-shipwreck-has-a-latitude-twist.md",
+  "problems": []
  }
 }

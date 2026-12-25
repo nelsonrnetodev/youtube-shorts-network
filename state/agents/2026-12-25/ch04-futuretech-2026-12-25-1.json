@@ -198,5 +198,59 @@
     "narration": "So our verdict on the Readiness Meter: Pilot. The car can drive itself. Just not everywhere."
    }
   ]
+ },
+ "facts_checked": [
+  {
+   "id": "f1",
+   "claim": "Waymo picked city streets in Phoenix and San Francisco for its Level 4 robotaxi service; until January 2026 Mercedes-Benz offered Level 3 in highway traffic jams at up to 40 miles per hour",
+   "source_url": "https://en.wikipedia.org/wiki/Autonomous_car",
+   "quote": "Waymo picked specific ODDs (city streets in Phoenix and San Francisco) for their Level 4 robotaxi service. Up until January 2026, Mercedes Benz offered Level 3 service in highway traffic jams at speeds up to 40 miles per hour (64 km/h).",
+   "verified": true,
+   "why": "quote found on the page"
+  },
+  {
+   "id": "f2",
+   "claim": "Current autonomous systems are designed to recognize operational design domains and adjust behavior accordingly",
+   "source_url": "https://en.wikipedia.org/wiki/Autonomous_car",
+   "quote": "Some systems recognize the ODD and modify their behavior accordingly. For example, an autonomous car might recognize that traffic is heavy and disable its automated lane change feature.",
+   "verified": true,
+   "why": "quote found on the page"
+  },
+  {
+   "id": "f3",
+   "claim": "In 2020 Waymo was the first to offer rides in driverless taxis in limited geographic areas; as of late 2025 no system had achieved full autonomy in all domains",
+   "source_url": "https://en.wikipedia.org/wiki/Self-driving_car",
+   "quote": "In 2020, Waymo was the first to offer rides in driverless taxis in the operational design domain (ODD) of limited geographic areas, but as of late 2025 [ update ] , no system has achieved full autonomy in all domains",
+   "verified": true,
+   "why": "quote found on the page"
+  },
+  {
+   "id": "f4",
+   "claim": "In January 2026 Mercedes removed its automated driving feature from its cars in favor of an upcoming Level 2 capability",
+   "source_url": "https://en.wikipedia.org/wiki/Self-driving_car",
+   "quote": "In January 2026, Mercedes removed the feature from its cars in favor of an upcoming Level 2 capability.",
+   "verified": true,
+   "why": "quote found on the page"
+  },
+  {
+   "id": "f5",
+   "claim": "In 2024 companies such as Waymo offered robotaxi services in parts of the US without safety drivers",
+   "source_url": "https://en.wikipedia.org/wiki/Self-driving_car",
+   "quote": "In 2024, companies such as Waymo began offering robotaxi services in parts of the US with fully autonomous vehicles without safety drivers.",
+   "verified": true,
+   "why": "quote found on the page"
+  },
+  {
+   "id": "f6",
+   "claim": "An operational design domain is the set of conditions, including geography and time of day, an automated system operates in",
+   "source_url": "https://en.wikipedia.org/wiki/Operational_design_domain",
+   "quote": "The context is defined by a set of conditions, including environmental, geographical, time of day, and other conditions.",
+   "verified": true,
+   "why": "quote found on the page"
+  }
+ ],
+ "result": {
+  "script": "channels/ch04-futuretech/scripts/auto/2026-12-25-1-self-driving-cars-work-in-cities-just-not-everywhere.md",
+  "problems": []
  }
 }

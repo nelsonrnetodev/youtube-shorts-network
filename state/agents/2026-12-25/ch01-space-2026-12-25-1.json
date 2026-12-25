@@ -186,5 +186,43 @@
     "narration": "So stand still for a second. Granite-hard ice on top, a hidden ocean below. You didn't land on the ground. You landed on a lid."
    }
   ]
+ },
+ "facts_checked": [
+  {
+   "id": "f1",
+   "claim": "Europa has a subsurface ocean about 100 km thick beneath an icy crust",
+   "source_url": "https://en.wikipedia.org/wiki/Europa_(moon)",
+   "quote": "It is estimated that Europa has an outer layer of water around 100 km (62 mi) thick – a part frozen as its crust and a part as a liquid ocean underneath the ice.",
+   "verified": true,
+   "why": "quote found on the page"
+  },
+  {
+   "id": "f2",
+   "claim": "Europa's surface temperature averages about −160 °C (−260 °F) at the equator and −220 °C (−370 °F) at the poles",
+   "source_url": "https://en.wikipedia.org/wiki/Europa_(moon)",
+   "quote": "Europa's surface temperature averages about 110 K (−160 °C ; −260 °F ) at the equator and only 50 K (−220 °C; −370 °F) at the poles, keeping Europa's icy crust as hard as granite.",
+   "verified": true,
+   "why": "quote found on the page"
+  },
+  {
+   "id": "f3",
+   "claim": "Heat from tidal flexing caused by Europa's eccentric orbit keeps the subsurface ocean liquid",
+   "source_url": "https://en.wikipedia.org/wiki/Europa_(moon)",
+   "quote": "The scientific consensus is that a layer of liquid water exists beneath Europa's surface, and that heat from tidal flexing allows the subsurface ocean to remain liquid.",
+   "verified": true,
+   "why": "quote found on the page"
+  },
+  {
+   "id": "f4",
+   "claim": "Scientists detected water vapor plumes on Europa, possibly from erupting cryogeysers",
+   "source_url": "https://en.wikipedia.org/wiki/Europa_(moon)",
+   "quote": "In May 2018, astronomers provided supporting evidence of water plume activity on Europa, based on an updated analysis of data obtained from the Galileo space probe... Such plume activity could help researchers in a search for life from the subsurface Europan ocean without having to land on the moon.",
+   "verified": true,
+   "why": "quote found on the page"
+  }
+ ],
+ "result": {
+  "script": "channels/ch01-space/scripts/auto/2026-12-25-1-you-just-landed-on-europa-the-ground-is-the-lid-of-an-ocean.md",
+  "problems": []
  }
 }
