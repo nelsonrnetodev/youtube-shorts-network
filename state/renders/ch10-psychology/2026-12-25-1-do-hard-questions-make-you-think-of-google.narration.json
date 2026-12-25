@@ -1,0 +1,14 @@
+{
+ "source": "OpenAI gpt-4o-mini-tts, stock voice 'marin'",
+ "provider": "openai",
+ "model": "gpt-4o-mini-tts",
+ "voice": "marin",
+ "timing_source": "transcription",
+ "characters": 937,
+ "cache": "data/narration/c239945de8ffedfc.raw.mp3",
+ "kind": "ai_voice",
+ "script": "/home/runner/work/youtube-shorts-network/youtube-shorts-network/channels/ch10-psychology/scripts/auto/2026-12-25-1-do-hard-questions-make-you-think-of-google.md",
+ "duration_s": 64.9,
+ "engine": "OpenMotion native (HyperFrames 0.9.7 + GSAP 3.15.0)",
+ "inputs_sha": "5842dc6d1a31e3719ee11a5200a0afa0f7b9a92c2f1a54d658e86b3b21f6db1a"
+}

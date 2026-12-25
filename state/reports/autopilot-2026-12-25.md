@@ -425,3 +425,48 @@
 - ch08-words: today 20:00: filled · published 9, qa_failed 1, rejected 1
 - ch09-horror: today 20:00: filled · published 8, qa_failed 1, rejected 1
 - ch10-psychology: today 20:00: EMPTY · published 7, qa_failed 1, scripted 1
+
+---
+
+## Step at 12:30 UTC
+
+# Autopilot run — 2026-12-25
+
+## Intake
+
+- no new script files
+
+## Agents
+
+- no new drafts from the agents
+- Shorts still to write (free slots today, minus those in hand): ch01-space 0, ch02-engineering 0, ch03-business 0, ch04-futuretech 0, ch05-history 0, ch06-food 0, ch07-maps 0, ch08-words 0, ch09-horror 0, ch10-psychology 0
+
+## Produce
+
+- video 103 (ch10-psychology): rendered renders/ch10-psychology/2026-12-25-1-do-hard-questions-make-you-think-of-google.mp4 ($0.028, OpenAI voice marin: no OpenRouter credit)
+
+## QA
+
+- video 103: passed — waiting for your sign-off
+- video 103: approved automatically — automated (P-26): reviewer agent claude-code (opus) + QA gate
+
+## Schedule
+
+- ch10-psychology video 103 -> 2026-12-25T23:00:00Z Do Hard Questions Make You Think of Google?
+
+## Publish
+
+- OK live video 103 ch10-psychology 2026-12-25T23:00:00Z d-6mUV_XqV0
+
+## Today
+
+- ch01-space: today 20:00: filled · published 10, qa_failed 3
+- ch02-engineering: today 20:00: filled · published 10
+- ch03-business: today 20:00: filled · published 8, rejected 1
+- ch04-futuretech: today 20:00: filled · published 10
+- ch05-history: today 20:00: filled · published 9, qa_failed 1, rejected 1
+- ch06-food: today 20:00: filled · published 8, qa_failed 1
+- ch07-maps: today 20:00: filled · published 9, qa_failed 1, rejected 1
+- ch08-words: today 20:00: filled · published 9, qa_failed 1, rejected 1
+- ch09-horror: today 20:00: filled · published 8, qa_failed 1, rejected 1
+- ch10-psychology: today 20:00: filled · published 8, qa_failed 1
