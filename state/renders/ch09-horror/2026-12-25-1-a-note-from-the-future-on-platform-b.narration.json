@@ -1,0 +1,14 @@
+{
+ "source": "OpenAI gpt-4o-mini-tts, stock voice 'ballad'",
+ "provider": "openai",
+ "model": "gpt-4o-mini-tts",
+ "voice": "ballad",
+ "timing_source": "transcription",
+ "characters": 709,
+ "cache": "data/narration/876c0c5e411df501.raw.mp3",
+ "kind": "ai_voice",
+ "script": "/home/runner/work/youtube-shorts-network/youtube-shorts-network/channels/ch09-horror/scripts/auto/2026-12-25-1-a-note-from-the-future-on-platform-b.md",
+ "duration_s": 64.03,
+ "engine": "OpenMotion native (HyperFrames 0.9.7 + GSAP 3.15.0)",
+ "inputs_sha": "5ff3fd1f1eddf7cfdfe5bcb4a412f4a4837e50d76b90f14894547d30c3ab43c7"
+}
