@@ -1,0 +1,111 @@
+{
+ "channel": "ch01-space",
+ "date": "2026-12-25",
+ "topic": {
+  "working_title": "You Just Landed on Europa: The Ocean Moon Beneath the Ice",
+  "pillar": "Hostile Worlds",
+  "format": "F2",
+  "hook": "H2",
+  "angle": "Imagine stepping onto Europa’s icy surface and what it would feel like with its extreme cold and subsurface ocean.",
+  "why_it_works": "Europa is one of the most intriguing moons for astrobiology, and placing the viewer in its environment with sensory details highlights both danger and wonder without exaggeration.",
+  "props": [
+   {
+    "id": "europa-ice",
+    "new": true,
+    "what": "surface ice terrain of Europa",
+    "look": "rough, cracked white-blue ice cover with running fissures and ridges",
+    "moves": "cracks slowly widening, faint glow beneath representing ocean"
+   },
+   {
+    "id": "astronaut",
+    "new": false,
+    "what": "astronaut in a modern space suit",
+    "look": "white bulky suit with reflective visor",
+    "moves": "footsteps crunch the ice, breath visible in frigid air"
+   }
+  ],
+  "facts": [
+   {
+    "id": "f1",
+    "claim": "Europa has a subsurface ocean about 100 km thick beneath an icy crust",
+    "source_url": "https://en.wikipedia.org/wiki/Europa_(moon)",
+    "quote": "It is estimated that Europa has an outer layer of water around 100 km (62 mi) thick – a part frozen as its crust and a part as a liquid ocean underneath the ice."
+   },
+   {
+    "id": "f2",
+    "claim": "Europa's surface temperature averages about −160 °C (−260 °F) at the equator and −220 °C (−370 °F) at the poles",
+    "source_url": "https://en.wikipedia.org/wiki/Europa_(moon)",
+    "quote": "Europa's surface temperature averages about 110 K (−160 °C ; −260 °F ) at the equator and only 50 K (−220 °C; −370 °F) at the poles, keeping Europa's icy crust as hard as granite."
+   },
+   {
+    "id": "f3",
+    "claim": "Heat from tidal flexing caused by Europa's eccentric orbit keeps the subsurface ocean liquid",
+    "source_url": "https://en.wikipedia.org/wiki/Europa_(moon)",
+    "quote": "The scientific consensus is that a layer of liquid water exists beneath Europa's surface, and that heat from tidal flexing allows the subsurface ocean to remain liquid."
+   },
+   {
+    "id": "f4",
+    "claim": "Scientists detected water vapor plumes on Europa, possibly from erupting cryogeysers",
+    "source_url": "https://en.wikipedia.org/wiki/Europa_(moon)",
+    "quote": "In May 2018, astronomers provided supporting evidence of water plume activity on Europa, based on an updated analysis of data obtained from the Galileo space probe... Such plume activity could help researchers in a search for life from the subsurface Europan ocean without having to land on the moon."
+   }
+  ]
+ },
+ "draft": {
+  "title": "You Just Landed on Europa: Feel the Ocean Moon’s Frozen Surface",
+  "format": "F2",
+  "hook": "H2",
+  "pillar": "Hostile Worlds",
+  "unique_insight": "Walking on Europa means braving extreme cold over a vast subsurface ocean",
+  "description": "Step onto Europa’s ice and experience its bitter cold and hidden ocean below. Discover what standing there really feels like, based on real science.",
+  "tags": [
+   "Europa",
+   "space exploration",
+   "icy moons",
+   "subsurface ocean",
+   "extreme environments"
+  ],
+  "fact_ids": [
+   "f1",
+   "f2",
+   "f3"
+  ],
+  "scenes": [
+   {
+    "direction": "[body: europa-ice | surface ice terrain of Europa ; type=rocky]",
+    "narration": "You just landed on Europa, Jupiter’s icy moon."
+   },
+   {
+    "direction": "[body: astronaut | astronaut in a modern space suit ; type=astronaut]",
+    "narration": "The surface is a frozen crust of rough, cracked ice."
+   },
+   {
+    "direction": "[surface: europa-ice | icy crust ; temp=−160°C ; pressure=very low]",
+    "narration": "The temperature here averages minus 160 degrees Celsius at the equator."
+   },
+   {
+    "direction": "[body: europa-ice | fissures with ocean glow ; type=rocky]",
+    "narration": "Beneath the thick ice, a hidden ocean swells about 100 kilometers deep."
+   },
+   {
+    "direction": "[body: europa-ice | widening cracks revealing faint ocean glow ; type=rocky]",
+    "narration": "Heat from Jupiter’s gravity keeps this ocean liquid, despite the cold."
+   },
+   {
+    "direction": "[body: astronaut | astronaut footsteps crunching ice ; type=astronaut]",
+    "narration": "Your boots crunch the icy surface, breath visible in this frigid air."
+   },
+   {
+    "direction": "[reveal: Europa’s ocean world locked beneath layers of ice ; body=europa-ice]",
+    "narration": "Europa’s frozen shell hides a vast ocean — the most inviting alien sea in our solar system."
+   }
+  ]
+ },
+ "review": {},
+ "revisions": 0,
+ "agents": {
+  "researcher": "openai gpt-4.1-mini",
+  "writer": "openai gpt-4.1-mini",
+  "reviewer": "claude-code (opus)"
+ }
+}

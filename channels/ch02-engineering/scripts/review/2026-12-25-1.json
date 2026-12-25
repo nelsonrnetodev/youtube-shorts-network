@@ -1,0 +1,115 @@
+{
+ "channel": "ch02-engineering",
+ "date": "2026-12-25",
+ "topic": {
+  "working_title": "Why Drawbridge Pulleys Look So Bulky",
+  "pillar": "Infrastructure",
+  "format": "F3",
+  "hook": "H4",
+  "angle": "Those thick pulleys on a drawbridge aren’t just style — their shape prevents cables from slipping and breaking under load.",
+  "why_it_works": "The large flanged pulleys distribute cable tension and prevent slippage under heavy, shifting weight, crucial for safe and reliable drawbridge operation.",
+  "props": [
+   {
+    "id": "drawbridge-pulley",
+    "new": true,
+    "what": "the big pulley wheel with side flanges on a classic bascule drawbridge",
+    "look": "circular wheel with thick rim and raised flanges on edges mounted on the bridge arm",
+    "moves": "pulley wheel spins as the bridge arm lifts and lowers, cable loops over it"
+   }
+  ],
+  "facts": [
+   {
+    "id": "f1",
+    "claim": "Drawbridges are raised or lowered using ropes or chains attached to a windlass in a chamber in the gatehouse above the gate-passage.",
+    "source_url": "https://en.wikipedia.org/wiki/Drawbridge",
+    "quote": "The bridge would be raised or lowered using ropes or chains attached to a windlass in a chamber in the gatehouse above the gate-passage."
+   },
+   {
+    "id": "f2",
+    "claim": "Only a very light bridge could be raised without any form of counterweight, so some form of bascule arrangement is normally found.",
+    "source_url": "https://en.wikipedia.org/wiki/Drawbridge",
+    "quote": "Only a very light bridge could be raised in this way without any form of counterweight, so some form of bascule arrangement is normally found."
+   },
+   {
+    "id": "f3",
+    "claim": "By the 14th century, a bascule arrangement was provided by lifting arms (called 'gaffs') whose ends were linked by chains to the lifting part of the bridge.",
+    "source_url": "https://en.wikipedia.org/wiki/Drawbridge",
+    "quote": "By the 14th century, a bascule arrangement was provided by lifting arms (called \"gaffs\") above and parallel to the bridge deck whose ends were linked by chains to the lifting part of the bridge."
+   },
+   {
+    "id": "f4",
+    "claim": "The raising chains could themselves be attached to counterweights to help lift the drawbridge.",
+    "source_url": "https://en.wikipedia.org/wiki/Drawbridge",
+    "quote": "The raising chains could themselves be attached to counterweights."
+   },
+   {
+    "id": "f5",
+    "claim": "The bridge may extend into the gate-passage beyond the pivot point, either over a pit into which the internal portion can swing or in the form of counterweighted beams that drop into slots in the floor.",
+    "source_url": "https://en.wikipedia.org/wiki/Drawbridge",
+    "quote": "The bridge may extend into the gate-passage beyond the pivot point, either over a pit into which the internal portion can swing (providing a further obstacle to attack), or in the form of counterweighted beams that drop into slots in the floor."
+   }
+  ]
+ },
+ "draft": {
+  "title": "Why Drawbridge Pulleys Are So Bulky",
+  "format": "F3",
+  "hook": "H4",
+  "pillar": "Infrastructure",
+  "unique_insight": "Large flanged pulleys prevent cable slippage and breakage under heavy loads",
+  "description": "Drawbridge pulleys aren't just bulky for looks. Their shape prevents cables from slipping and breaking under heavy, shifting weight, ensuring reliable operation.",
+  "tags": [
+   "drawbridge",
+   "pulley",
+   "engineering",
+   "infrastructure",
+   "mechanism"
+  ],
+  "fact_ids": [
+   "f1",
+   "f2",
+   "f3",
+   "f4"
+  ],
+  "scenes": [
+   {
+    "direction": "[view: pulley | thick flanged drawbridge pulley ; state=idle ; obj=drawbridge-pulley]",
+    "narration": "Drawbridge pulleys are thick and bulky. It’s not just style."
+   },
+   {
+    "direction": "[cut: pulley | layer one shell ; obj=drawbridge-pulley]",
+    "narration": "Layer one shows the big wheel. Thick rims with raised flanges on the edges."
+   },
+   {
+    "direction": "[view: pulley | layer two mechanism spinning ; obj=drawbridge-pulley ; parts=wheel]",
+    "narration": "Layer two reveals this pulley spins as the bridge arm lifts and lowers, guiding cables smoothly over it."
+   },
+   {
+    "direction": "[explode: pulley | layer three clever trick ; obj=drawbridge-pulley]",
+    "narration": "Layer three: the clever trick. The flanges spread cable tension, stopping slippage or breakage under heavy, shifting loads."
+   },
+   {
+    "direction": "[steps: pulley working | cables tightening | pulley rotating ; obj=drawbridge-pulley]",
+    "narration": "Without flanges, cables could slip or snap. That risks the whole bridge failing while moving heavy counterweights."
+   },
+   {
+    "direction": "[load: 4 | heavy bridge load ; obj=drawbridge-pulley]",
+    "narration": "Drawbridges use ropes or chains, often linked to counterweights or lifting arms, to safely move heavy sections."
+   },
+   {
+    "direction": "[view: pulley | full pulley and cable system ; obj=drawbridge-pulley]",
+    "narration": "That bulky shape is crucial for safe operation under big loads and constant movement."
+   },
+   {
+    "direction": "[reveal: Thick pulleys stop cable slips and protect the bridge ; obj=drawbridge-pulley]",
+    "narration": "Thick flanged pulleys stop cable slippage and damage, making drawbridges work smoothly every time."
+   }
+  ]
+ },
+ "review": {},
+ "revisions": 0,
+ "agents": {
+  "researcher": "openai gpt-4.1-mini",
+  "writer": "openai gpt-4.1-mini",
+  "reviewer": "claude-code (opus)"
+ }
+}

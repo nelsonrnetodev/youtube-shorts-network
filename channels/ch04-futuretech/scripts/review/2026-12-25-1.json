@@ -1,0 +1,118 @@
+{
+ "channel": "ch04-futuretech",
+ "date": "2026-12-25",
+ "topic": {
+  "working_title": "Why Autonomous Cars Can't Solve The Last Mile Alone",
+  "pillar": "Robots & Autonomy",
+  "format": "F1",
+  "hook": "H1",
+  "angle": "Self-driving prototypes excel on highways but urban unpredictable conditions remain unsolved",
+  "why_it_works": "Shows LIDAR and sensor fusion working in controlled settings but highlights challenges with unexpected human behavior and complex city environments",
+  "props": [
+   {
+    "id": "car",
+    "new": false,
+    "what": "Autonomous test vehicle",
+    "look": "a sedan with roof-mounted LIDAR sensor",
+    "moves": "360-degree scanning light beams from LIDAR"
+   },
+   {
+    "id": "drone",
+    "new": false,
+    "what": "A drone capturing traffic data",
+    "look": "small quadcopter with camera",
+    "moves": "circle flying over a city street"
+   }
+  ],
+  "facts": [
+   {
+    "id": "f1",
+    "claim": "Autonomous cars manage highway driving well but struggle with urban unpredictable conditions",
+    "source_url": "https://en.wikipedia.org/wiki/Autonomous_car",
+    "quote": "Waymo picked specific ODDs (city streets in Phoenix and San Francisco) for their Level 4 robotaxi service. Up until January 2026, Mercedes Benz offered Level 3 service in highway traffic jams at speeds up to 40 miles per hour (64 km/h)."
+   },
+   {
+    "id": "f2",
+    "claim": "Current autonomous systems are designed to recognize operational design domains and adjust behavior accordingly",
+    "source_url": "https://en.wikipedia.org/wiki/Autonomous_car",
+    "quote": "Some systems recognize the ODD and modify their behavior accordingly. For example, an autonomous car might recognize that traffic is heavy and disable its automated lane change feature."
+   },
+   {
+    "id": "f3",
+    "claim": "Level 4 automation is limited to specific service areas and does not handle all urban conditions",
+    "source_url": "https://www.nhtsa.gov/technology-innovation/automated-vehicles-safety",
+    "quote": "Level 4 High Automation System is fully responsible for driving tasks within limited service areas while occupants act only as passengers and do not need to be engaged. The system can only operate the vehicle in limited service areas, not universally."
+   },
+   {
+    "id": "f4",
+    "claim": "Currently, fully autonomous vehicles that operate without human input are not available for consumer purchase",
+    "source_url": "https://www.nhtsa.gov/technology-innovation/automated-vehicles-safety",
+    "quote": "THESE TECHNOLOGIES ARE NOT AVAILABLE ON TODAY’S VEHICLES FOR CONSUMER PURCHASE."
+   },
+   {
+    "id": "f5",
+    "claim": "Higher levels of automation promise safety benefits by removing human error but remain under development",
+    "source_url": "https://www.nhtsa.gov/technology-innovation/automated-vehicles-safety",
+    "quote": "Higher levels of automation, referred to as automated driving systems, remove the human driver from the chain of events that can lead to a crash. While these systems are not available to consumers today, the advantages of this developing technology could be far-reaching."
+   }
+  ]
+ },
+ "draft": {
+  "title": "Why Self-Driving Cars Still Struggle in Cities",
+  "format": "F1",
+  "hook": "H1",
+  "pillar": "Robots & Autonomy",
+  "unique_insight": "Unpredictable urban conditions limit autonomous cars more than tech capabilities",
+  "description": "Autonomous cars perform well on highways but struggle in urban environments. We break down why their core systems face tough city challenges and what limits their readiness today.",
+  "tags": [
+   "autonomous cars",
+   "self-driving",
+   "urban mobility",
+   "robotaxi",
+   "driverless cars"
+  ],
+  "fact_ids": [
+   "f1",
+   "f2",
+   "f3",
+   "f4"
+  ],
+  "scenes": [
+   {
+    "direction": "[device: car | autonomous test vehicle ; obj=car]",
+    "narration": "Everyone says self-driving cars will solve last mile trips. Our meter says... not yet."
+   },
+   {
+    "direction": "[device: car | lidar sensor scanning around roof ; obj=car]",
+    "narration": "Autonomous cars manage highway driving well, scanning surroundings with LIDAR and multiple sensors."
+   },
+   {
+    "direction": "[device: drone | quadcopter circling above city street ; obj=drone]",
+    "narration": "But urban streets pose unpredictable human movements and complex scenes that confuse these systems."
+   },
+   {
+    "direction": "[device: car | close-up screen showing operational design domain adjustments]",
+    "narration": "The cars recognize their operational design domain and tweak behavior, like disabling some features in heavy traffic."
+   },
+   {
+    "direction": "[quote: \"Fully autonomous Level 4 cars only run in limited zones\" | NHTSA]",
+    "narration": "Level 4 automation is limited to small service areas — full citywide autonomy isn’t here yet."
+   },
+   {
+    "direction": "[device: car | stopped with driver monitoring active ; obj=car]",
+    "narration": "Currently, no fully autonomous vehicles run without human backup on general urban roads."
+   },
+   {
+    "direction": "[meter: Pilot ; stages=Idea,Lab,Pilot,Scale,Everyday]",
+    "narration": "Public evidence shows urban autonomy remains a tough challenge. Our Readiness Meter sets it at Pilot."
+   }
+  ]
+ },
+ "review": {},
+ "revisions": 0,
+ "agents": {
+  "researcher": "openai gpt-4.1-mini",
+  "writer": "openai gpt-4.1-mini",
+  "reviewer": "claude-code (opus)"
+ }
+}

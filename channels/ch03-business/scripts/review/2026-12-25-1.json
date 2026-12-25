@@ -1,0 +1,107 @@
+{
+ "channel": "ch03-business",
+ "date": "2026-12-25",
+ "topic": {
+  "working_title": "Before Tesla Made Cars, It Sold Battery Packs",
+  "pillar": "Origin Stories",
+  "format": "F3",
+  "hook": "H5",
+  "angle": "Tesla started by selling battery packs for electric sports cars before launching its iconic electric vehicles.",
+  "why_it_works": "Uncommon origin story of a famous brand revealing an unexpected early business decision.",
+  "props": [
+   {
+    "id": "box",
+    "new": false,
+    "what": "battery pack box for an electric car",
+    "look": "rectangular box with a grid pattern on top suggesting cells",
+    "moves": "box opens slightly showing inner layers"
+   },
+   {
+    "id": "car",
+    "new": false,
+    "what": "sleek futuristic sports car representing Tesla Roadster",
+    "look": "low and wide car silhouette with sharp headlights",
+    "moves": "car drives slowly into frame"
+   }
+  ],
+  "facts": [
+   {
+    "id": "f1",
+    "claim": "Tesla's initial strategy was to produce high-price, low-volume electric sports cars to lower battery costs progressively.",
+    "source_url": "https://en.wikipedia.org/wiki/Tesla,_Inc.#Founding_and_early_years",
+    "quote": "In 2006, Musk stated that Tesla's strategy was to first produce high-price, low-volume vehicles, such as sports cars, for which customers are less sensitive to price. This would allow it to progressively bring down the cost of batteries, which in turn would a\u001e e Model S and X vehicles."
+   },
+   {
+    "id": "f2",
+    "claim": "The first-generation Tesla Roadster was a two-seat sports car rebuilt from the Lotus Elise chassis and produced from 2008 to 2012.",
+    "source_url": "https://en.wikipedia.org/wiki/Tesla,_Inc.#Founding_and_early_years",
+    "quote": "The first generation Tesla Roadster [ 141 ] was a two-seat sports car, rebuilt from the Lotus Elise chassis. [ 142 ] It was produced from 2008 to 2012."
+   },
+   {
+    "id": "f3",
+    "claim": "Tesla supplied battery packs for Freightliner Trucks in 2010 before launching its own vehicles.",
+    "source_url": "https://en.wikipedia.org/wiki/Tesla,_Inc.#Founding_and_early_years",
+    "quote": "Tesla supplied battery packs for Freightliner Trucks in 2010. [ 308 ] [ 309 ] The company also built electric-powertrain components for the Mercedes-Benz A-Class E-Cell , wit ..."
+   },
+   {
+    "id": "f4",
+    "claim": "Tesla's first electric car, the Roadster, was the first highway-legal serial production electric car to use lithium-ion battery cells.",
+    "source_url": "https://en.wikipedia.org/wiki/Tesla,_Inc.#Founding_and_early_years",
+    "quote": "The Roadster was the first highway-legal serial production electric car to use lithium-ion battery cells, and the first production all-electric car to travel more than 200 miles (320 km) per charge."
+   }
+  ]
+ },
+ "draft": {
+  "title": "Before Tesla Made Cars, It Sold Battery Packs",
+  "format": "F3",
+  "hook": "H5",
+  "pillar": "Origin Stories",
+  "unique_insight": "Tesla’s first business was selling battery packs before its cars existed",
+  "description": "Tesla didn’t start by selling cars. Before the Roadster, it supplied battery packs to other vehicles, shaping its future in electric cars. This short reveals that twist.",
+  "tags": [
+   "Tesla",
+   "Origin Story",
+   "Electric Cars",
+   "Battery Packs"
+  ],
+  "fact_ids": [
+   "f1",
+   "f2",
+   "f3",
+   "f4"
+  ],
+  "scenes": [
+   {
+    "direction": "[object: box | battery pack box ; obj=box]",
+    "narration": "Before Tesla made its famous cars, it sold battery packs for electric sports cars."
+   },
+   {
+    "direction": "[ledger: 2010 | Tesla supplied battery packs to Freightliner Trucks ; obj=box]",
+    "narration": "In 2010, Tesla supplied battery packs to Freightliner Trucks, building a foundation in battery technology."
+   },
+   {
+    "direction": "[object: car | futuristic sports car ; obj=car]",
+    "narration": "Its own path started with the Roadster, a two-seat electric sports car based on the Lotus Elise chassis."
+   },
+   {
+    "direction": "[ledger: 2008 | start of Roadster production ; obj=car]",
+    "narration": "Produced from 2008 to 2012, the Roadster was the first highway-legal electric car using lithium-ion cells."
+   },
+   {
+    "direction": "[flow: box | car | battery tech to car ; to=car]",
+    "narration": "Tesla’s strategy was clear: sell high-price, low-volume sports cars to cut battery costs over time."
+   },
+   {
+    "direction": "[span: 2006 | Tesla’s early strategy | 2012 | Roadster’s legacy ; a=box ; b=car ; gap=development]",
+    "narration": "Starting with battery packs and the Roadster led Tesla to revolutionize electric cars today."
+   }
+  ]
+ },
+ "review": {},
+ "revisions": 0,
+ "agents": {
+  "researcher": "openai gpt-4.1-mini",
+  "writer": "openai gpt-4.1-mini",
+  "reviewer": "claude-code (opus)"
+ }
+}

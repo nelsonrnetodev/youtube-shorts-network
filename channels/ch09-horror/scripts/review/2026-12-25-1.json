@@ -1,0 +1,83 @@
+{
+ "channel": "ch09-horror",
+ "date": "2026-12-25",
+ "topic": {
+  "working_title": "Rule Four of the Night Library",
+  "pillar": "The Rules",
+  "format": "F3",
+  "hook": "H1",
+  "premise": "Ezra takes the night shift at an old library where patrons must follow strict reading rules. He finds the handbook listing four rules; the fourth is crossed out but still legible. When a shadowy figure breaks the crossed-out rule, the library’s reality fractures in unsettling ways.",
+  "wrong_detail": "Rule four is crossed out but clearly written, defying the notion it’s obsolete.",
+  "twist": "The crossed-out rule is the only one truly protecting the library; breaking it lets the wrong visitors inside.",
+  "why_it_works": "Libraries at night are perfect liminal places, lending a quiet but sinister vibe. The rulebook prop emphasizes authority and mystery. The crossed-out rule offers an impossible boundary, creating suspense and an eerie escalation.",
+  "props": [
+   {
+    "id": "rulebook",
+    "new": false,
+    "what": "the handbook listing the library's strange rules",
+    "look": "worn book with taped binding and handwritten list of rules, one line visibly crossed out",
+    "moves": "page slowly flips open to rule four then to shadows creeping on pages"
+   },
+   {
+    "id": "library-desk",
+    "new": true,
+    "what": "wooden librarian desk, with a dim desk lamp casting shadows",
+    "look": "antique desk cluttered with index cards, a ledger, and a brass bell",
+    "moves": "lamp dimming and flickering subtly, casting moving shadows"
+   }
+  ]
+ },
+ "draft": {
+  "title": "Rule Four of the Night Library: The Crossed-Out Warning",
+  "format": "F3",
+  "hook": "H1",
+  "pillar": "The Rules",
+  "unique_insight": "The crossed-out rule is the real protection against chaos in the library.",
+  "description": "Ezra takes the night shift at an old library, discovering its strict rules and the mystery of a crossed-out rule that shouldn’t have been removed. When that rule is broken, the library’s reality begins to unravel.",
+  "tags": [
+   "horror",
+   "library",
+   "rules",
+   "night shift",
+   "original horror"
+  ],
+  "fact_ids": [],
+  "scenes": [
+   {
+    "direction": "[closer: the handbook listing the library's strange rules ; obj=rulebook ; note=Rules 1-4 listed]",
+    "narration": "Rule one of the night library: no loud noises after midnight. Rule two: do not read aloud. Rule three: no removing books from the shelves."
+   },
+   {
+    "direction": "[crossed: Rule four - Do not answer if the shadow speaks]",
+    "narration": "Rule four was crossed out. But the ink is fresh. It still says: 'Do not answer if the shadow speaks.'"
+   },
+   {
+    "direction": "[scene: Place | view=desk ; figure=none ; at=rules ; light=torch]",
+    "narration": "I’m Ezra Vale, on the night shift. The wooden desk creaks under the dim lamp as I flip through the handbook again, unease settling."
+   },
+   {
+    "direction": "[scene: Place | view=shelves ; figure=far ; at=shadow ; light=torch]",
+    "narration": "A shadow slipped behind the bookshelves. I heard the whisper—soft, inviting. I shouldn’t have answered."
+   },
+   {
+    "direction": "[scene: Place | view=hallway ; figure=near ; at=fracture ; light=torch]",
+    "narration": "Suddenly, the library twisted. Walls bent and shelves multiplied. Nothing followed the rules. Nothing was safe."
+   },
+   {
+    "direction": "[closer: the handbook pages flipping to the crossed-out rule ; obj=rulebook]",
+    "narration": "That crossed-out rule was the only thing holding it all together. Breaking it led the wrong visitors inside."
+   },
+   {
+    "direction": "[reveal: The crossed-out rule was the only true protection ; view=hallway ; match=Rule four crossed out ; series=Ezra Vale · Rule Four]",
+    "narration": "And now the library’s secrets aren’t just stories anymore. I’m Ezra Vale, and I won’t answer the shadow again."
+   }
+  ]
+ },
+ "review": {},
+ "revisions": 0,
+ "agents": {
+  "researcher": "openai gpt-4.1-mini",
+  "writer": "openai gpt-4.1-mini",
+  "reviewer": "claude-code (opus)"
+ }
+}

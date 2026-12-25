@@ -1,0 +1,105 @@
+{
+ "channel": "ch02-engineering",
+ "date": "2026-12-25",
+ "topic": {
+  "working_title": "How a Ballpoint Pen Delivers Ink Without a Spill",
+  "pillar": "Everyday Objects",
+  "format": "F1",
+  "hook": "H1",
+  "angle": "The clever ball-and-socket at a pen’s tip controls ink flow with no mess.",
+  "why_it_works": "Ballpoint pen tips use a tiny metal ball that rolls to transfer ink evenly while preventing leaks, a simple yet effective solution to write smoothly anywhere.",
+  "props": [
+   {
+    "id": "ballpoint-pen",
+    "new": true,
+    "what": "the classic retractable ballpoint pen assembly",
+    "look": "slim elongated tube with a metal ball tip at the narrow end and a retract button on the back",
+    "moves": "tip assembly rotates slightly, ink flows around the ball, clicker pushes and retracts tip"
+   }
+  ],
+  "facts": [
+   {
+    "id": "f1",
+    "claim": "Early ballpoint pens had issues with ink flow; if the ball socket was too tight or ink too thick, no ink reached paper, if too loose or thin, the pen would leak or smear.",
+    "source_url": "https://en.wikipedia.org/wiki/Ballpoint_pen",
+    "quote": "If the ball socket was too tight or the ink too thick, it would not reach the paper. If the socket was too loose or the ink too thin, the pen would leak, or the ink would smear"
+   },
+   {
+    "id": "f2",
+    "claim": "Bíró's innovation combined viscous ink with a ball-and-socket mechanism to allow controlled ink flow and prevent drying inside the reservoir.",
+    "source_url": "https://en.wikipedia.org/wiki/Ballpoint_pen",
+    "quote": "Bíró's innovation successfully coupled viscous ink with a ball-and-socket mechanism that allowed controlled flow while preventing ink from drying inside the reservoir."
+   },
+   {
+    "id": "f3",
+    "claim": "Ballpoint pen ink is a paste containing around 25 to 40 percent dye suspended in solvents and fatty acids, commonly benzyl alcohol or phenoxyethanol.",
+    "source_url": "https://en.wikipedia.org/wiki/Ballpoint_pen",
+    "quote": "Ballpoint pen ink is normally a paste containing around 25 to 40 percent dye. The dyes are suspended in a mixture of solvents and fatty acids. The most common of the solvents are benzyl alcohol or phenoxyethanol"
+   },
+   {
+    "id": "f4",
+    "claim": "Ballpoint tips are fitted with balls whose diameter can vary from 0.28 mm to 1.6 mm.",
+    "source_url": "https://en.wikipedia.org/wiki/Ballpoint_pen",
+    "quote": "Ballpoint tips are fitted with balls whose diameter can vary from 0.28 mm to 1.6 mm."
+   }
+  ]
+ },
+ "draft": {
+  "title": "How a Ballpoint Pen Delivers Ink Without a Spill",
+  "format": "F1",
+  "hook": "H1",
+  "pillar": "Everyday Objects",
+  "unique_insight": "A tiny metal ball controls ink flow perfectly to stop leaks and smears",
+  "description": "See inside a classic ballpoint pen to discover how its tiny metal ball at the tip controls ink flow without spilling or drying out. This clever ball-and-socket design solves an everyday writing problem with a precise, simple trick.",
+  "tags": [
+   "ballpoint pen",
+   "ink flow",
+   "mechanism cutaway",
+   "everyday engineering",
+   "engineering design"
+  ],
+  "fact_ids": [
+   "f1",
+   "f2",
+   "f3",
+   "f4"
+  ],
+  "scenes": [
+   {
+    "direction": "[view: tip | metal ball tip ; state=idle ; obj=ballpoint-pen]",
+    "narration": "You use this twenty times a day and have no idea what's inside."
+   },
+   {
+    "direction": "[cut: shell | outer tube ; state=snap ; obj=ballpoint-pen]",
+    "narration": "Layer one: the pen’s slim shell holds ink safely inside a sealed tube."
+   },
+   {
+    "direction": "[explode: mechanism ; obj=ballpoint-pen]",
+    "narration": "Layer two: the metal ball spins in its socket, rolling to transfer ink smoothly."
+   },
+   {
+    "direction": "[view: ball | tiny metal ball ; state=engaged ; obj=ballpoint-pen]",
+    "narration": "The ball diameter varies from 0.28 to 1.6 millimeters, balancing flow and precision."
+   },
+   {
+    "direction": "[view: ink flow | ink paste moves ; obj=ballpoint-pen]",
+    "narration": "Ink here is a paste with 25 to 40 percent dye, suspended in solvents to keep it flowing."
+   },
+   {
+    "direction": "[explode: clever trick ; obj=ballpoint-pen]",
+    "narration": "Layer three—the clever trick: the ball-and-socket lets ink flow only as it rolls, stopping leaks and smears."
+   },
+   {
+    "direction": "[reveal: pen tip rolling ink smoothly ; part=ball]",
+    "narration": "This tiny metal ball controls ink flow perfectly, so your pen writes without a mess."
+   }
+  ]
+ },
+ "review": {},
+ "revisions": 0,
+ "agents": {
+  "researcher": "openai gpt-4.1-mini",
+  "writer": "openai gpt-4.1-mini",
+  "reviewer": "claude-code (opus)"
+ }
+}

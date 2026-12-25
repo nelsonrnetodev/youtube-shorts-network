@@ -1,0 +1,88 @@
+{
+ "channel": "ch09-horror",
+ "date": "2026-12-25",
+ "topic": {
+  "working_title": "Found Note on Platform B",
+  "pillar": "Found Notes & Tapes",
+  "format": "F4",
+  "hook": "H4",
+  "premise": "Ezra, the night platform guard, finds a crumpled note pinned under the bench at the empty subway platform. The note's timestamped 3:12 a.m., but the message refers to future events nobody should know yet. As he reads it, the lights flicker and a distant announcement speaks his name.",
+  "wrong_detail": "The note mentions an event not yet happened and addresses Ezra directly.",
+  "twist": "The note is from someone—or something—from the future warning him about what comes at 3:12 a.m.",
+  "why_it_works": "Subway platforms are liminal, isolated at night, with inherent tension. The physical note is a tangible clue and a storytelling device. The vague future-reference creates suspense and mystery, perfect for a found note story with atmospheric sound design.",
+  "props": [
+   {
+    "id": "note",
+    "new": true,
+    "what": "crumpled piece of paper with a handwritten message and timecode 3:12 a.m.",
+    "look": "yellowed rough paper with uneven edges and smudged ink",
+    "moves": "note slowly unfolds and the ink subtly shifts to reveal text"
+   },
+   {
+    "id": "subway-platform",
+    "new": true,
+    "what": "empty subway platform with flickering lights and distant speakers",
+    "look": "grimy tiled walls, concrete benches, rusted rails"
+   },
+   {
+    "id": "clock",
+    "new": false,
+    "what": "a station clock showing 3:12 a.m.",
+    "look": "round analog clock with grainy VHS static overlay"
+   }
+  ]
+ },
+ "draft": {
+  "title": "A Note From the Future on Platform B",
+  "format": "F4",
+  "hook": "H4",
+  "pillar": "Found Notes & Tapes",
+  "unique_insight": "A crumpled note warns Ezra of future events at 3:12 a.m.",
+  "description": "Ezra Vale finds a mysterious note on an empty subway platform, timed 3:12 a.m., predicting an event yet to happen and calling his name. The flickering lights and distant announcements deepen the unsettling mystery.",
+  "tags": [
+   "horror",
+   "found notes",
+   "subway",
+   "mystery",
+   "3:12 a.m."
+  ],
+  "fact_ids": [],
+  "scenes": [
+   {
+    "direction": "[scene: Place | short label ; view=platform ; figure=none ; at=note ; light=moon]",
+    "narration": "There's a button in this elevator for a floor that isn't on the building plans."
+   },
+   {
+    "direction": "[closer: note ; obj=note]",
+    "narration": "I found this crumpled note pinned beneath a bench on Platform B. The paper is yellowed, edges uneven, ink smudged. It’s timestamped 3:12 a.m."
+   },
+   {
+    "direction": "[note: Heading | At 3:12 a.m. | Ezra Vale – beware what comes next | You don't have much time]",
+    "narration": "The message speaks directly to me—Ezra Vale."
+   },
+   {
+    "direction": "[scene: Place | short label ; view=platform ; figure=none ; at=lights ; light=moon]",
+    "narration": "The note describes an event that hasn't happened yet. The lights flicker as I read each line."
+   },
+   {
+    "direction": "[scene: Place | short label ; view=speakers ; figure=none ; at=announcement ; light=moon]",
+    "narration": "Then a distant announcement speaks my name. It’s faint but clear—Ezra Vale."
+   },
+   {
+    "direction": "[clock: 3:12 | station clock]",
+    "narration": "The station clock ticks to 3:12 a.m. The exact moment on the note."
+   },
+   {
+    "direction": "[reveal: The warning is from my future self | view=platform ; match=You don't have much time ; series=Ezra Vale · Found Note on Platform B]",
+    "narration": "The warning wasn’t from the past or present. It came from someone—or something—from the future, telling me what’s coming at 3:12 a.m."
+   }
+  ]
+ },
+ "review": {},
+ "revisions": 0,
+ "agents": {
+  "researcher": "openai gpt-4.1-mini",
+  "writer": "openai gpt-4.1-mini",
+  "reviewer": "claude-code (opus)"
+ }
+}

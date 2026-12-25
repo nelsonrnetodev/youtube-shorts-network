@@ -1,0 +1,108 @@
+{
+ "channel": "ch10-psychology",
+ "date": "2026-12-25",
+ "topic": {
+  "working_title": "Does Your Brain Trick You to Remember Things That Never Happened?",
+  "pillar": "Memory & Perception",
+  "format": "F1",
+  "hook": "H2",
+  "angle": "People often recall fake details implanted by suggestion—memory isn’t a perfect recording.",
+  "why_it_works": "False memory experiments fascinate because they challenge trust in memory, a deeply personal topic, and are well documented in psychological literature.",
+  "props": [
+   {
+    "id": "pen-face",
+    "new": false,
+    "what": "Participants recalling or recognizing false details",
+    "look": "A thoughtful cartoon face with pen poised over a notebook, indicating memory recall.",
+    "moves": "Animated blinking and hesitant expression as false memories are suggested or questioned."
+   },
+   {
+    "id": "cookie",
+    "new": false,
+    "what": "An object used to cue memory or recognition tasks",
+    "look": "Simple cookie shape to represent a tangible memory cue.",
+    "moves": "Cookie appearing and disappearing to illustrate how memory cues influence recall."
+   }
+  ],
+  "facts": [
+   {
+    "id": "f1",
+    "claim": "People often falsely remember a related but never-presented word due to brain source-monitoring failure.",
+    "source_url": "https://en.wikipedia.org/wiki/False_memory",
+    "quote": "studying related words activates associated concepts in semantic memory, including a related word, called the critical lure, that was never presented. If the brain fails to correctly monitor the source of that activation in episodic memory, people may mistakenly remember the critical lure as something they actually saw or heard."
+   },
+   {
+    "id": "f2",
+    "claim": "Exposure to misinformation, especially online, can implant false memories.",
+    "source_url": "https://en.wikipedia.org/wiki/False_memory",
+    "quote": "A 2022 research suggested that exposure to misinformation in digital environments can even further contribute to the formation of false memories, people are surrounded by repetitive and a mix of true and fabricated information on internet."
+   },
+   {
+    "id": "f3",
+    "claim": "Repeated suggestion can cause people to recall events that never happened.",
+    "source_url": "https://en.wikipedia.org/wiki/False_memory",
+    "quote": "This is essentially a repeated suggestion pattern. The person whose memory is to be 'recovered' is persistently said to have gone through an experience even if it may have not happened. This strategy can cause the person to recall the event as having occurred, despite its falsehood."
+   },
+   {
+    "id": "f4",
+    "claim": "Memory recalls can add, subtract, or alter details each time an event is remembered.",
+    "source_url": "https://en.wikipedia.org/wiki/False_memory",
+    "quote": "Every time the mind summons the encoded experience, it can add details, subtract others and even alter the tone and point of the story. That reassembly, in turn, is freshly stored again, so that the next time it comes to mind it contains those edits. Using memory changes memory, as cognitive scientists say."
+   }
+  ]
+ },
+ "draft": {
+  "title": "Count the cookie shifts: How false memories form",
+  "format": "F1",
+  "hook": "H2",
+  "pillar": "Memory & Perception",
+  "unique_insight": "Memory can recall details that never actually happened due to source-monitoring errors.",
+  "description": "Try to count how many times the cookie appears. This experiment reveals why our memories often include false details, showing how the brain confuses real and imagined events.",
+  "tags": [
+   "memory",
+   "psychology",
+   "false memory"
+  ],
+  "fact_ids": [
+   "f1",
+   "f4"
+  ],
+  "scenes": [
+   {
+    "direction": "[test: short label ; item=cookie]",
+    "narration": "Count how many times the cookie appears, then see if your memory tricks you."
+   },
+   {
+    "direction": "[test: study list ; item=pen-face]",
+    "narration": "Researchers showed participants a list of related words—but not one key word."
+   },
+   {
+    "direction": "[test: memory recall ; item=pen-face]",
+    "narration": "When asked later, many falsely claimed they saw that missing word."
+   },
+   {
+    "direction": "[crowd: recalling words | falsely remembering the missing one | doubting memories]",
+    "narration": "People incorrectly remember the related-but-absent word as if it really happened."
+   },
+   {
+    "direction": "[scale: semantic association | actual experience ; q=What causes false recall?]",
+    "narration": "Semantic links activate the idea, but the brain sometimes confuses its source."
+   },
+   {
+    "direction": "[test: recalling details ; item=pen-face]",
+    "narration": "Each time you recall a memory, you can add or change details without meaning to."
+   },
+   {
+    "direction": "[reveal: The verdict ; line=Memory is creative, not a perfect recording]",
+    "narration": "So your brain can trick you into remembering things that never really happened."
+   }
+  ]
+ },
+ "review": {},
+ "revisions": 0,
+ "agents": {
+  "researcher": "openai gpt-4.1-mini",
+  "writer": "openai gpt-4.1-mini",
+  "reviewer": "claude-code (opus)"
+ }
+}
