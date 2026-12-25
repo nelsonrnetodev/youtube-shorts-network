@@ -1,0 +1,14 @@
+{
+ "source": "OpenAI gpt-4o-mini-tts, stock voice 'ash'",
+ "provider": "openai",
+ "model": "gpt-4o-mini-tts",
+ "voice": "ash",
+ "timing_source": "transcription",
+ "characters": 774,
+ "cache": "data/narration/11efae489857426b.raw.mp3",
+ "kind": "ai_voice",
+ "script": "/home/runner/work/youtube-shorts-network/youtube-shorts-network/channels/ch02-engineering/scripts/auto/2026-12-25-1-too-tight-no-ink-too-loose-a-leak-inside-a-ballpoint-pen.md",
+ "duration_s": 60.33,
+ "engine": "OpenMotion native (HyperFrames 0.9.7 + GSAP 3.15.0)",
+ "inputs_sha": "e566a4a6de97575b6e9c5f64bf753ec16d5ca1ec74f6e07980aa20970fe4be1f"
+}
