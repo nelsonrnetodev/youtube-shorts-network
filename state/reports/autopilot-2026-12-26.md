@@ -57,3 +57,49 @@
 - ch08-words: today 20:00: EMPTY · published 9, qa_failed 1, rejected 1, scripted 1
 - ch09-horror: today 20:00: EMPTY · published 8, qa_failed 1, rejected 1, scripted 1
 - ch10-psychology: today 20:00: EMPTY · published 8, qa_failed 1, scripted 1
+
+---
+
+## Step at 11:53 UTC
+
+# Autopilot run — 2026-12-26
+
+## Intake
+
+- no new script files
+
+## Agents
+
+- no new drafts from the agents
+- Shorts still to write (free slots today, minus those in hand): ch01-space 0, ch02-engineering 0, ch03-business 0, ch04-futuretech 0, ch05-history 0, ch06-food 0, ch07-maps 0, ch08-words 0, ch09-horror 0, ch10-psychology 0
+
+## Produce
+
+- video 105 (ch02-engineering): rendered renders/ch02-engineering/2026-12-26-1-no-fan-no-pump-how-a-gas-burner-pulls-in-its-own-air.mp4 ($0.022, OpenAI voice ash: no OpenRouter credit)
+- render limit (1) reached; 8 left for tomorrow
+
+## QA
+
+- video 105: passed — waiting for your sign-off
+- video 105: approved automatically — automated (P-26): reviewer agent claude-code (opus) + QA gate
+
+## Schedule
+
+- ch02-engineering video 105 -> 2026-12-26T23:00:00Z No Fan, No Pump: How a Gas Burner Pulls In Its Own Air
+
+## Publish
+
+- OK live video 105 ch02-engineering 2026-12-26T23:00:00Z m99tm6Yw_-s
+
+## Today
+
+- ch01-space: today 20:00: filled · published 11, qa_failed 3
+- ch02-engineering: today 20:00: filled · published 11
+- ch03-business: today 20:00: EMPTY · published 8, rejected 1, scripted 1
+- ch04-futuretech: today 20:00: EMPTY · published 10, scripted 1
+- ch05-history: today 20:00: EMPTY · published 9, qa_failed 1, rejected 1, scripted 1
+- ch06-food: today 20:00: EMPTY · published 8, qa_failed 1, scripted 1
+- ch07-maps: today 20:00: EMPTY · published 9, qa_failed 1, rejected 1, scripted 1
+- ch08-words: today 20:00: EMPTY · published 9, qa_failed 1, rejected 1, scripted 1
+- ch09-horror: today 20:00: EMPTY · published 8, qa_failed 1, rejected 1, scripted 1
+- ch10-psychology: today 20:00: EMPTY · published 8, qa_failed 1, scripted 1
