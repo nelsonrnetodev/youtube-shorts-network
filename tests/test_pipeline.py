@@ -309,7 +309,7 @@ def test_analytics_store_and_tiers_need_data(con):
                "rows": [["2027-03-01", 1200, 900, 12, 1], ["2027-03-02", 1500, 1100, 15, 2]]}
     urls = []
     n = ingest_channel(con, CH, "tok", end=date(2027, 3, 2), days=2, fetch=lambda u, t: (urls.append(u), payload)[1])
-    assert n == 2 and "creatorContentType%3D%3DSHORTS" in urls[0]
+    assert n == 2 and "filters" not in urls[0]   # the API refuses creatorContentType here
     assert con.execute("SELECT SUM(engaged_views) FROM metrics_daily").fetchone()[0] == 2000
     recs = {r.channel_id: r.action for r in tiers.review(con, date(2027, 3, 3))}
     assert set(recs.values()) == {"insufficient_data"}

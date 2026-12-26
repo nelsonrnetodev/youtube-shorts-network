@@ -141,6 +141,12 @@ retention:
 cta:
   shorts: "Related-video link to the next Readiness Report episode"
   community: "Viewers vote the next technology in comments and posts"
+  subscribe:   # the spoken subscribe call of every film, rotated (P-43): show = on screen, say = spoken
+    - {show: "Hype or ready?", say: "Subscribe to know what is hype and what is ready."}
+    - {show: "Tomorrow, tested daily", say: "Subscribe, and we test another future tomorrow."}
+    - {show: "The next reading", say: "Subscribe for the next readiness reading."}
+    - {show: "Is it real yet?", say: "Subscribe to find out when it gets real."}
+    - {show: "Future, minus the hype", say: "Subscribe for the future, minus the hype."}
 growth:
   - "Conference calendar (CES in January, major AI and chip events) for timely explainers with original analysis"
   - "Yearly 'Readiness Report' tentpole as a 5-episode Shorts Series"

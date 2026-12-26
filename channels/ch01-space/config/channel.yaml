@@ -148,6 +148,12 @@ retention:
 cta:
   shorts: "Series CTA only ('Scale Shock #12 — next: the nearest star'), plus related-video link to the previous episode"
   community: "Posts tab polls ('which mission next?'); pinned comment with the source list"
+  subscribe:   # the spoken subscribe call of every film, rotated (P-43): show = on screen, say = spoken
+    - {show: "The universe, daily", say: "Subscribe, and the universe gets a little bigger every day."}
+    - {show: "Next stop: tomorrow", say: "Subscribe. Tomorrow we land somewhere else."}
+    - {show: "One world a day", say: "Subscribe for one new world every day."}
+    - {show: "Bigger tomorrow", say: "Subscribe, because tomorrow is even bigger."}
+    - {show: "Keep exploring", say: "Subscribe and keep exploring with us."}
 growth:
   - "Event calendar: Aug 2 2027 total solar eclipse, Perseids (Aug), Geminids (Dec), launches and mission milestones"
   - "48-hour explainer rule for major NASA/ESA releases (original analysis, never reading the press release)"

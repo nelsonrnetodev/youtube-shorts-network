@@ -14,6 +14,12 @@ FACTS4 = [{k: f[k] for k in ("claim", "source_url", "quote")} for f in FACTS[:3]
     {"claim": "Invented.", "source_url": "https://example.org/a", "quote": "This sentence is not on the page at all."}]
 
 
+@pytest.fixture(autouse=True)
+def no_past_films(monkeypatch):
+    """The channel's real published films change every day; these tests are not about variety (test_variety.py is)."""
+    monkeypatch.setattr("core.agents.variety.past", lambda *a, **k: [])
+
+
 def fake_api(writer_draft=None, log=None):
     def t(url, body):
         if url.endswith("/models"):

@@ -19,7 +19,7 @@ def rec(directions, props=()):
 @pytest.mark.parametrize("channel", sorted(fc.PROP_API))
 def test_every_prop_contract_matches_its_kit(channel):
     src = (ROOT / "motion" / "lib" / "film" / f"{channel}.js").read_text(encoding="utf-8")
-    assert "adopt" in src.split(f'F.kits["{channel}"]')[1].split("\n")[0], "the kit must take props"
+    assert "adopt" in src.split(f'F.kits["{channel}"] = ')[1].split("\n  };")[0], "the kit must take props"
     for name in fc.PROP_API[channel]["native"]:
         assert name in src, f"{name} is listed as native but the kit never names it"
 

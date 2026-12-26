@@ -144,6 +144,12 @@ retention:
 cta:
   shorts: "'Turning Point #N' series + related-video link to the next episode of the era"
   community: "Pinned comment asks for the next topic; Posts tab with the sources"
+  subscribe:   # the spoken subscribe call of every film, rotated (P-43): show = on screen, say = spoken
+    - {show: "One turning point a day", say: "Subscribe for one turning point every day."}
+    - {show: "Tiny detail, huge ending", say: "Subscribe. Tomorrow, another tiny detail changes everything."}
+    - {show: "What if one minute...", say: "Subscribe for the next minute that changed history."}
+    - {show: "History turns daily", say: "Subscribe, because history turns again tomorrow."}
+    - {show: "The next hinge", say: "Subscribe and see what history hinges on next."}
 growth:
   - "'On this day' anniversary calendar (each date reused yearly)"
   - "Era playlists (Cold War, Medieval, Ancient)"

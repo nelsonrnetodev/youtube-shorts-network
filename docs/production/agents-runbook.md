@@ -61,6 +61,9 @@ this instruction:
 >    you edited it, otherwise `null`).
 > 3. Run `python -m core.cli agents apply-review F --review /tmp/review-<file name>`. If it reports a
 >    blocking problem, you may fix the draft once more and apply again; then move on.
+> Look at the contact sheet as a viewer would: does the first frame stop a thumb, does the middle surprise, is it
+> clearly different from the channel's last films listed in the brief? Fix every "too similar:" and "no twist" problem
+> by reordering or changing shots and rewording inside the verified facts, not by rejecting.
 > Never add facts, never call a paid API, never edit other files. Reply with one line per file:
 > file, verdict, title.
 

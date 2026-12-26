@@ -139,6 +139,12 @@ retention:
 cta:
   shorts: "'Comment a word for us to trace' + related-video link to the next Series episode"
   community: "Posts tab polls: 'Which word next?'"
+  subscribe:   # the spoken subscribe call of every film, rotated (P-43): show = on screen, say = spoken
+    - {show: "One word a day", say: "Subscribe for one strange word every day."}
+    - {show: "What did it mean?", say: "Subscribe to find out what the next word was hiding."}
+    - {show: "Next word: tomorrow", say: "Subscribe. Tomorrow, another word gives up its secret."}
+    - {show: "Words are time machines", say: "Subscribe, because every word is a time machine."}
+    - {show: "You say it daily", say: "Subscribe, and hear your own words differently."}
 growth:
   - "Viewer word requests (community-driven series)"
   - "Themed weeks (food words, sea words, Halloween words)"

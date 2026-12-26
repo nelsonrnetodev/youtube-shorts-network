@@ -7,7 +7,13 @@
  */
 (function () {
   const F = window.F, E = F.ease, W = F.W, H = F.H, TAU = F.TAU;
-  const C = { blush: "#FFD6E0", sky: "#C1E1FF", butter: "#FFF1B5", mint: "#B5EAD7", ink: "#2D2A32", rose: "#D9346B", wall: "#F6F1FA" };
+  // the channel's own colours, then this channel's other looks (P-43: films rotate them)
+  const C = F.palette({ blush: "#FFD6E0", sky: "#C1E1FF", butter: "#FFF1B5", mint: "#B5EAD7", ink: "#2D2A32", rose: "#D9346B", wall: "#F6F1FA", floor: "#EDE4F2", panel: "#E9F0FD" }, {
+    sunny: { wall: "#FFD84F", floor: "#F5B82E", panel: "#FFF0B8", sky: "#8FD3FF", rose: "#D81E5B" },
+    pool: { wall: "#7FD1F5", floor: "#4FB3E0", panel: "#D2F1FF", sky: "#FFFFFF", rose: "#E0245E" },
+    coral: { wall: "#FF9C8A", floor: "#F27A68", panel: "#FFD3CA", sky: "#9ADBFF", rose: "#8E1547" },
+    grape: { wall: "#A78BE8", floor: "#8A6AD4", panel: "#D9CBFA", sky: "#9BE3FF", rose: "#C2185B" },
+  });
   const BODY = [C.blush, C.sky, C.butter, C.mint, "#E5D4FF", "#FFE0C2"];
   const FONT = { d: "Baloo 2", t: "Nunito" };
   const FLOOR = 1180;
@@ -16,8 +22,8 @@
   const room = (g, t, o = {}) => {
     g.fillStyle = o.wall || C.wall; g.fillRect(0, 0, W, H);
     // soft wall panels and a floor
-    for (let k = 0; k < 4; k++) { g.fillStyle = F.rgba(C.sky, 0.25); F.rrect(g, 60 + k * 250, 330, 210, 560, 40); g.fill(); }
-    g.fillStyle = "#EDE4F2"; g.fillRect(0, FLOOR, W, H - FLOOR);
+    for (let k = 0; k < 4; k++) { g.fillStyle = C.panel; F.rrect(g, 60 + k * 250, 330, 210, 560, 40); g.fill(); }
+    g.fillStyle = C.floor; g.fillRect(0, FLOOR, W, H - FLOOR);
     g.strokeStyle = C.ink; g.lineWidth = 6; g.beginPath(); g.moveTo(0, FLOOR); g.lineTo(W, FLOOR); g.stroke();
     // a floating dust of dots so the room is never frozen
     F.each(14, 4, (i, a, b) => { const y = 300 + ((b + t * 0.03) % 1) * 850; F.circle(g, a * W, y, 4, F.rgba(C.ink, 0.08)); });
@@ -62,25 +68,34 @@
   const shots = {};
   /** [test: label ; item=marshmallow] — one child, one treat, one timer */
   shots.test = (g, s, t, e) => {
-    const [sp0, sp1] = F.spoken(s); room(g, t);
-    const z = F.lerp(1.25, 1.0, E.io2(e.p)); g.save(); g.translate(W / 2, FLOOR); g.scale(z, z); g.translate(-W / 2, -FLOOR);
-    // table
-    g.fillStyle = C.mint; g.strokeStyle = C.ink; g.lineWidth = 6; F.rrect(g, 200, 960, 680, 60, 24); g.fill(); g.stroke(); g.fillRect(260, 1020, 30, 160); g.fillRect(790, 1020, 30, 160); g.strokeRect(260, 1020, 30, 160); g.strokeRect(790, 1020, 30, 160);
-    const wob = Math.sin(t * 5) * 0.06 * F.seg(t, sp0 + 0.8, sp1);
-    blob(g, 380, 960, 120, C.sky, t, { look: 0.9 + Math.sin(t * 3) * 0.1, tilt: wob, seed: 1, mouth: -1 });
-    treat(g, 700, 960, 2.2, t);   // the prop contract promises 2.2x; 1.4 left the item unreadable on a phone (2026-12-21)
-    if (String(F.kv(s, "timer", "yes")).toLowerCase() !== "no") timerDial(g, 830, 560, 90, F.tw(t, sp0, sp1, E.lin) * 0.6, t);   // timer=no: not every test is timed
+    const [sp0, sp1] = F.spoken(s), v = F.vary(s, 4); room(g, t);
+    // the mood is the writer's (mood=happy|sad|neutral), else it changes from shot to shot
+    const mood = { happy: 1, sad: -1, neutral: 0 }[F.kv(s, "mood", "")], mouth = mood == null ? (F.look ? [1, -1, 0][(s.i + v) % 3] : -1) : mood;
+    const z = F.lerp(1.25, 1.0, E.io2(e.p)), wob = Math.sin(t * 5) * 0.06 * F.seg(t, sp0 + 0.8, sp1), look = 0.9 + Math.sin(t * 3) * 0.1;
+    const table = (x, w) => { g.fillStyle = C.mint; g.strokeStyle = C.ink; g.lineWidth = 6; F.rrect(g, x, 960, w, 60, 24); g.fill(); g.stroke(); for (const lx of [x + 60, x + w - 90]) { g.fillRect(lx, 1020, 30, 160); g.strokeRect(lx, 1020, 30, 160); } };
+    const dial = (x, y) => { const k = F.kv(s, "timer", F.look ? "" : "yes").toLowerCase(); if (k === "yes" || (k !== "no" && s.words.some((w) => /^(second|minute|hour|timer|clock|wait)/i.test(w.text)))) timerDial(g, x, y, 90, F.tw(t, sp0, sp1, E.lin) * 0.6, t); };
+    const thought = (x0, x1, y) => F.each(5, 3, (i) => { const p = F.seg(t, sp0 + 0.6 + i * 0.12, sp0 + 0.9 + i * 0.12); if (p > 0) F.circle(g, F.lerp(x0, x1, i / 4), y - Math.sin(i / 4 * Math.PI) * 60, 9 * E.back(p), C.ink); });
+    g.save(); g.translate(W / 2, FLOOR); g.scale(z, z); g.translate(-W / 2, -FLOOR);
+    if (v === 1) {          // the thing is the hero: huge, and small people look up at it
+      treat(g, W / 2, 1000 + 8 * Math.sin(t * 2), 5.6 * (0.9 + 0.1 * E.back(F.seg(t, s.t0, s.t0 + 0.5))), t);
+      [170, 400, 690, 920].forEach((x, k) => blob(g, x, FLOOR + 40 + (k % 2) * 26 - Math.abs(Math.sin(t * 4 + k)) * 14, 74, BODY[(k + s.i) % BODY.length], t, { seed: k + 3, look: (W / 2 - x) / 420, mouth: k % 2 ? mouth : 0 }));
+    } else if (v === 2) {   // face to face over the table
+      table(170, 740); blob(g, 230, 960, 128, C.sky, t, { look: 0.9, tilt: wob, seed: 1, mouth }); blob(g, 850, 960, 128, C.blush, t, { look: -0.9, tilt: -wob, seed: 4, mouth: -mouth }); treat(g, W / 2, 960, 2.6, t); dial(W / 2, 560);
+    } else if (v === 3) {   // close-up, mirrored: the face fills one side
+      blob(g, 790, FLOOR + 60, 270, C.butter, t, { look: -0.9 + Math.sin(t * 3) * 0.1, tilt: wob * 0.6, seed: 2, mouth }); treat(g, 290, FLOOR - 10, 4.6, t); thought(640, 400, 700); dial(210, 470);
+    } else {
+      table(200, 680); blob(g, 380, 960, 150, C.sky, t, { look, tilt: wob, seed: 1, mouth }); treat(g, 720, 960, 3, t); dial(850, 540); thought(490, 650, 720);
+    }
     g.restore();
-    pill(g, F.arg(s, 0, ""), W / 2, 340, F.seg(t, sp0 + 0.3, sp0 + 0.8), C.butter, 64);
-    // a dotted thought from the child to the treat
-    F.each(5, 3, (i) => { const p = F.seg(t, sp0 + 0.6 + i * 0.12, sp0 + 0.9 + i * 0.12); if (p > 0) F.circle(g, 470 + i * 46, 760 - Math.sin(i / 4 * Math.PI) * 60, 9 * E.back(p), C.ink); });
+    pill(g, F.arg(s, 0, ""), W / 2, 340, F.seg(t, sp0 + 0.3, sp0 + 0.8), C.butter === C.wall ? C.mint : C.butter, 64);
   };
   /** [date: 1972 | label] — the calendar on the lab wall flips to the year; the researcher arrives */
   shots.date = (g, s, t, e) => {
     const [sp0, sp1] = F.spoken(s), y1 = F.int(F.arg(s, 0, "1970"), 1970), y0 = F.int(F.kv(s, "from", ""), y1 - 6);
     room(g, t);
     const cue = F.cueText(s, F.arg(s, 0, ""), F.lerp(sp0, sp1, 0.6)), fl = F.tw(t, s.t0 + 0.2, cue, E.io2), yr = Math.round(F.lerp(y0, y1, fl));
-    g.save(); g.translate(W / 2 + 120, 640); g.rotate(-0.04);
+    const mir = F.vary(s, 2) ? -1 : 1, X = (x) => (mir < 0 ? W - x : x);
+    g.save(); g.translate(X(W / 2 + 90), 640); g.rotate(-0.04 * mir); g.scale(1.32, 1.32);
     g.fillStyle = "#FFFFFF"; g.strokeStyle = C.ink; g.lineWidth = 6; F.rrect(g, -230, -230, 460, 420, 30); g.fill(); g.stroke();
     g.fillStyle = C.rose; F.rrect(g, -230, -230, 460, 90, 30); g.fill(); g.stroke();
     for (const x of [-120, 120]) { F.circle(g, x, -230, 16, C.ink); }
@@ -89,15 +104,15 @@
     if (fl > 0 && fl < 1) F.each(4, Math.floor(fl * 20), (i, a) => { const k = (fl * 4 + i * 0.25) % 1; g.save(); g.translate(k * 300, -k * 260); g.rotate(k * 2); g.globalAlpha = 1 - k; g.fillStyle = "#FFFFFF"; F.rrect(g, -120, -100, 240, 200, 20); g.fill(); g.stroke(); g.restore(); });
     g.restore();
     const arrive = F.tw(t, s.t0, s.t0 + 1.2, E.out3);
-    blob(g, F.lerp(-120, 230, arrive), FLOOR, 110, C.butter, t, { coat: true, seed: 3, look: 0.6 });
+    blob(g, X(F.lerp(-160, 230, arrive)), FLOOR, 165, C.butter, t, { coat: true, seed: 3, look: 0.6 * mir, mouth: 1 });
     // clipboard
-    g.save(); g.translate(F.lerp(-120, 230, arrive) + 90, FLOOR - 110); g.rotate(0.2); g.fillStyle = "#FFFFFF"; g.strokeStyle = C.ink; g.lineWidth = 5; F.rrect(g, -30, -45, 60, 80, 8); g.fill(); g.stroke(); g.restore();
-    treat(g, 700, FLOOR, 1.1 * F.seg(t, cue, cue + 0.3), t); treat(g, 790, FLOOR, 1.1 * F.seg(t, cue + 0.1, cue + 0.4), t);
+    g.save(); g.translate(X(F.lerp(-160, 230, arrive) + 135), FLOOR - 160); g.rotate(0.2 * mir); g.scale(1.5, 1.5); g.fillStyle = "#FFFFFF"; g.strokeStyle = C.ink; g.lineWidth = 5; F.rrect(g, -30, -45, 60, 80, 8); g.fill(); g.stroke(); g.restore();
+    treat(g, X(620), FLOOR, 2.1 * F.seg(t, cue, cue + 0.3), t); treat(g, X(830), FLOOR, 2.1 * F.seg(t, cue + 0.1, cue + 0.4), t);
     pill(g, F.arg(s, 1, ""), W / 2, 1300, F.seg(t, cue + 0.2, cue + 0.7), C.mint, 46, 0.02);
   };
   /** [link: Waited longer | Higher scores ; note=illustration] — the children walk into a scatter plot */
   shots.link = (g, s, t, e) => {
-    const [sp0, sp1] = F.spoken(s); room(g, t, { wall: "#F9F6FC" });
+    const [sp0, sp1] = F.spoken(s); room(g, t, {});
     const x0 = 170, x1 = W - 120, y0 = 1120, y1 = 420, n = 26, go = F.tw(t, s.t0, F.lerp(sp0, sp1, 0.6), E.lin);
     F.stroke(g, [[x0, y1 - 40], [x0, y0], [x1 + 30, y0]], C.ink, 7, F.seg(t, s.t0, s.t0 + 0.8));
     F.text(g, F.arg(s, 0, "").toUpperCase(), (x0 + x1) / 2, y0 + 70, { family: FONT.d, size: 36, weight: 800, color: C.ink, align: "center", alpha: F.seg(t, s.t0 + 0.5, s.t0 + 1) });
@@ -123,9 +138,10 @@
     });
     g.restore();
     // the effect: a bar that halves
+    if (!F.look || steps.length > 2) {   // only when the script states what happened to the effect
     const bw = F.lerp(640, 320, half); g.fillStyle = C.rose; g.strokeStyle = C.ink; g.lineWidth = 6; F.rrect(g, 220, 1250, bw * F.seg(t, s.t0, s.t0 + 0.8), 70, 35); g.fill(); g.stroke();
     if (half > 0) { g.setLineDash([16, 12]); g.strokeRect(220, 1250, 640, 70); g.setLineDash([]); }
-    F.text(g, "EFFECT", 220, 1225, { family: FONT.d, size: 30, weight: 800, color: C.ink });
+    F.text(g, "EFFECT", 220, 1225, { family: FONT.d, size: 30, weight: 800, color: C.ink }); }
     steps.forEach((st, k) => pill(g, `${k + 1}. ${st}`, W / 2 + (k - 1) * 0, 330 + k * 0, F.seg(t, cues[k], cues[k] + 0.4) * (k === steps.length - 1 || t < (cues[k + 1] || 1e9) - 0.1 ? 1 : 0), [C.butter, C.mint, C.blush][k % 3], 50));
     const tm = F.kv(s, "times", ""); if (tm) pill(g, `×${tm}`, W - 170, 470, F.seg(t, cues[0] + 0.6, cues[0] + 1), "#FFFFFF", 44, 0.08);
   };
@@ -160,7 +176,7 @@
       g.fillStyle = "#FFFFFF"; g.strokeStyle = C.ink; g.lineWidth = 6; F.rrect(g, 400, r.y - 20, 560, 70, 35); g.fill(); g.stroke();
       g.fillStyle = F.rgba(k ? C.rose : "#3BA77B", 0.9); F.rrect(g, 406, r.y - 14, Math.max(30, 548 * r.frac), 58, 29); g.fill();
       F.text(g, r.lbl.toUpperCase(), 400, r.y - 40, { family: FONT.d, size: 34, weight: 800, color: C.ink });
-      if (k === 1 && done) pill(g, `1/${ratio}`, 400 + 548 / ratio + 80, r.y + 14, F.seg(t, 0, 1), "#FFFFFF", 36, 0.05);
+      if (k === 1 && done && F.kv(s, "ratio", F.look ? "" : "4")) pill(g, `1/${ratio}`, 400 + 548 / ratio + 80, r.y + 14, F.seg(t, 0, 1), "#FFFFFF", 36, 0.05);
     });
     const np = F.seg(t, F.lerp(sp0, sp1, 0.85), F.lerp(sp0, sp1, 0.95));
     if (np > 0) pill(g, `${F.num(n.v, n.dec)}${suf}`, 820, 520, np, C.butter, 64, -0.06);
@@ -168,18 +184,21 @@
   };
   /** [reveal: Partly replicated ; left=one marshmallow ; right=a whole future] — the scale that never tips */
   shots.reveal = (g, s, t, e) => {
-    const [sp0, sp1] = F.spoken(s); room(g, t, { wall: "#FFF7FA" });
+    const [sp0, sp1] = F.spoken(s); room(g, t, {});
     const w0 = F.arg(s, 0, "").split(" ")[0], st0 = F.cueText(s, w0, sp0 + 0.8), stamp = F.seg(t, st0, st0 + 0.3);
     const rp = F.tw(t, F.lerp(sp0, sp1, 0.5), F.lerp(sp0, sp1, 0.8), E.io2), lt = t - s.t0;
     // slow push toward the treat while the road opens, then a gentle pull back to show the whole crowd
     const z = F.lerp(1, 1.14, E.io2(F.seg(t, s.t0, F.lerp(sp0, sp1, 0.5)))) - 0.1 * E.io2(rp), dr = F.drift(t, 14, 7, 0.4);
     F.cam(g, { x: W / 2 + dr.x, y: 980 + dr.y - 40 * rp, z, oy: 980 }, 1, () => {
       // a sun that rises at the end of the road: "a whole future", bigger than one treat
-      if (rp > 0) { g.fillStyle = F.rgba(C.butter, 0.9 * rp); F.circle(g, W / 2, 640 - 90 * rp, 120 + 40 * rp + 6 * Math.sin(t * 3)); g.fill();
+      const end = F.look ? (F.look.n || 0) % 3 : 0;   // three endings: the open road, a podium, a party
+      if (end === 1) { g.fillStyle = C.mint; g.strokeStyle = C.ink; g.lineWidth = 6; F.rrect(g, W / 2 - 190, 960, 380, 230, 20); g.fill(); g.stroke(); F.rrect(g, W / 2 - 230, 930, 460, 50, 20); g.fill(); g.stroke(); }
+      if (end === 2) F.each(46, 12, (i, a, b, c) => { const y = ((b + lt * (0.12 + c * 0.1)) % 1) * FLOOR; g.save(); g.translate(a * W + Math.sin(t * 2 + i) * 20, y); g.rotate(t * 2 + i); g.fillStyle = [C.rose, C.mint, C.sky, "#FFFFFF"][i % 4]; g.fillRect(-12, -7, 24, 14); g.restore(); });
+      if (rp > 0 && end === 0) { g.fillStyle = F.rgba(C.butter, 0.9 * rp); F.circle(g, W / 2, 640 - 90 * rp, 120 + 40 * rp + 6 * Math.sin(t * 3)); g.fill();
         g.strokeStyle = F.rgba(C.butter, 0.6 * rp); g.lineWidth = 8; for (let k = 0; k < 12; k++) { const an = k / 12 * Math.PI * 2 + lt * 0.3, r0 = 190 + 40 * rp; g.beginPath(); g.moveTo(W / 2 + Math.cos(an) * r0, 550 + Math.sin(an) * r0 - 90 * rp + 90); g.lineTo(W / 2 + Math.cos(an) * (r0 + 50), 550 + Math.sin(an) * (r0 + 50) - 90 * rp + 90); g.stroke(); }
         g.fillStyle = F.rgba(C.sky, 0.75); g.beginPath(); g.moveTo(W / 2 - 340 * rp, FLOOR); g.lineTo(W / 2 + 340 * rp, FLOOR); g.lineTo(W / 2 + 22, FLOOR - 560 * rp); g.lineTo(W / 2 - 22, FLOOR - 560 * rp); g.closePath(); g.fill();
         g.strokeStyle = "#FFFFFF"; g.lineWidth = 8; g.setLineDash([40, 40]); g.lineDashOffset = -lt * 120; g.beginPath(); g.moveTo(W / 2, FLOOR); g.lineTo(W / 2, FLOOR - 540 * rp); g.stroke(); g.setLineDash([]); }
-      treat(g, W / 2, 960 + 8 * Math.sin(t * 2.2), 2.2 + 0.05 * Math.sin(t * 2), t);
+      treat(g, W / 2, (end === 1 ? 930 : 960) + 8 * Math.sin(t * 2.2) * (end === 1 ? 0 : 1), (end ? 3.8 : 2.2) + 0.05 * Math.sin(t * 2), t);
       // the crowd from the study hops in from both sides, all looking at the treat, then up the road
       PEOPLE.slice(0, 11).forEach((pp, k) => {
         const side = k < 6 ? -1 : 1, hx = 90 + k * 92, enter = E.out3(F.seg(t, s.t0 + 0.15 * (k % 6), s.t0 + 1.1 + 0.15 * (k % 6)));
@@ -209,5 +228,6 @@
   };
   const API = { C, FONT, blob, shadowEl };
   const adopt = (n, fn) => { TREATS[n] = fn; };
-  F.kits["ch10-psychology"] = { shots, transition, overlay, prepare, adopt, api: API, fallback: "test", xfade: 0.5, ground: C.wall };
+  F.kits["ch10-psychology"] = { dull: ["date", "scale"], theme: { bg: C.wall, ink: C.ink, hot: C.rose, family: FONT.d, weight: 800, text: FONT.d, textWeight: 800 },
+    shots, transition, overlay, prepare, adopt, api: API, fallback: "test", xfade: 0.5, ground: C.wall };
 })();

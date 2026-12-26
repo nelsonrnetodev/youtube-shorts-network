@@ -8,11 +8,17 @@
  */
 (function () {
   const F = window.F, E = F.ease, W = F.W, H = F.H, TAU = F.TAU;
-  const C = { pitch: "#050607", bone: "#E9E2D3", red: "#C4202F", ink: "#1A140D", warm: "#F2C98A", moon: "#9FB4CC" };
+  // the channel's own colours, then this channel's other looks (P-43: films rotate them)
+  const C = F.palette({ pitch: "#050607", bone: "#E9E2D3", red: "#C4202F", ink: "#1A140D", warm: "#F2C98A", moon: "#9FB4CC" }, {
+    moonlit: { pitch: "#03070D", bone: "#DCE7F2", red: "#D12A3A", warm: "#A8C6E8", moon: "#8FB6E6" },
+    sodium: { pitch: "#0B0500", bone: "#FFE3BF", red: "#FF4A1C", warm: "#FFAA4D", moon: "#C79A6B" },
+    sickly: { pitch: "#030805", bone: "#E2F0D9", red: "#C9252B", warm: "#C6E38C", moon: "#86B59A" },
+    darkroom: { pitch: "#0A0102", bone: "#FFD9D4", red: "#FF2B2B", warm: "#FF6A55", moon: "#B0585C" },
+  });
   const FONT = { d: "Cormorant Garamond", u: "Inter" };
   const hex = (h) => [parseInt(h.slice(1, 3), 16) / 255, parseInt(h.slice(3, 5), 16) / 255, parseInt(h.slice(5, 7), 16) / 255];
   const css = (c, a = 1) => `rgba(${(F.clamp(c[0]) * 255) | 0},${(F.clamp(c[1]) * 255) | 0},${(F.clamp(c[2]) * 255) | 0},${a})`;
-  const LAMP = hex("#FFD49A"), MOON = hex("#8FA6C8"), SODIUM = hex("#FFB464"), TORCH = hex("#FFF1D6"), SCREEN = hex("#BFD8FF");
+  const LAMP = hex(F.byLook("#FFD49A", { moonlit: "#A9CBF5", sodium: "#FF9A3D", sickly: "#C9EE86", darkroom: "#FF4B3A" })), MOON = hex(F.byLook("#8FA6C8", { moonlit: "#7FB0F0", sodium: "#A9805A", sickly: "#7FB894", darkroom: "#A04A52" })), SODIUM = hex("#FFB464"), TORCH = hex("#FFF1D6"), SCREEN = hex("#BFD8FF");
 
   // ---------------------------------------------------------------- a tiny 3D stage
   const cam = { x: 0, y: 1.6, z: 0, yaw: 0, f: 1100, hy: 900 };
@@ -526,10 +532,10 @@
       if (t > f3) { const fz = set(view).near; glow(g, W / 2, 760, 820, LAMP, 0.16); figure(g, fz[0] * 0.3, 0, cam.z + 1.5, { a: 1, eyes: 1, fog: 0.05 }); }
       const mt = F.kv(s, "match", ""); if (mt) { const m = F.seg(t, F.lerp(sp0, f1, 0.6), F.lerp(sp0, f1, 0.6) + 0.5); F.text(g, mt.toUpperCase(), W / 2, 1240, { family: FONT.d, size: 46, weight: 700, color: C.red, ls: 6, align: "center", alpha: m * (1 - F.seg(t, f1, f1 + 0.1)), shadow: "rgba(0,0,0,0.9)", blur: 14 }); }
       F.vignette(g, 0.8, "#000", 0.3);
-    } else if (t < card) {
+    } else if (t < card || F.followShot) {   // the end title is the subscribe call when the film has one (P-43)
       g.fillStyle = "#030304"; g.fillRect(0, 0, W, H); fogBank(g, t, 1000, 0.25, 0.2, 2);
       const o = { family: FONT.d, size: 78, weight: 400, style: "italic" }, wr = F.wrap(g, F.arg(s, 0, ""), 880, o);
-      const a = F.seg(t, lost + 0.3, lost + 1.1) * (1 - F.seg(t, card - 0.45, card));
+      const a = F.seg(t, lost + 0.3, lost + 1.1) * (F.followShot ? 1 : 1 - F.seg(t, card - 0.45, card));
       wr.slice(0, 3).forEach((l, k) => F.text(g, l, W / 2, 860 - (wr.length - 1) * 44 + k * 88, { ...o, color: C.bone, align: "center", alpha: a }));
     } else {
       // end title, as a film closes: the channel name lit from behind, a red rule drawn under it
@@ -558,5 +564,6 @@
   };
   const API = { C, FONT, LAMP, MOON, glow, paperTex, woodTex };
   const adopt = (n, fn) => { OBJ[n] = (g, t, o) => fn(g, t, o || {}, API); };
-  F.kits["ch09-horror"] = { shots, transition, overlay, adopt, api: API, fallback: "scene", xfade: 0.5, ground: C.pitch };
+  F.kits["ch09-horror"] = { dull: ["note", "crossed"], theme: { bg: C.pitch, ink: C.bone, hot: F.mix(C.red, "#000000", 0.42), hotText: C.red, family: FONT.d, weight: 700, text: FONT.u, textWeight: 600 },
+    shots, transition, overlay, adopt, api: API, fallback: "scene", xfade: 0.5, ground: C.pitch };
 })();

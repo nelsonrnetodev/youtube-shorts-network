@@ -55,7 +55,7 @@ def _record(path: Path) -> dict:
 
 
 def directions_sha(d: dict) -> str:
-    return hashlib.sha256("\n".join(s["direction"] for s in d["draft"]["scenes"]).encode()).hexdigest()[:16]
+    return hashlib.sha256(("\n".join(s["direction"] for s in d["draft"]["scenes"]) + str((d["draft"].get("opening") or {}).get("text", ""))).encode()).hexdigest()[:16]
 
 
 def needed(d: dict) -> tuple[list[str], dict[str, dict]]:
@@ -147,9 +147,9 @@ def lint(channel: str, pid: str) -> list[str]:
 
 
 def sheet(stills: Path, out: Path, cols: int = 4, width: int = 270) -> Path | None:
-    """A contact sheet of the middle frame of every shot (and the end of the last one)."""
+    """A contact sheet: the opening, the middle frame of every shot, the twist card and the last frame."""
     from PIL import Image
-    frames = sorted(stills.glob("s*-middle.png")) + sorted(stills.glob("s*-end.png"))[-1:]
+    frames = [*stills.glob("s00-opening.png"), *sorted(stills.glob("s*-middle.png")), *stills.glob("s98-twist.png"), *sorted(stills.glob("s*-end.png"))[-1:]]
     if not frames:
         return None
     ims = [Image.open(f).convert("RGB") for f in frames]

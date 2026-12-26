@@ -34,7 +34,7 @@ from pathlib import Path
 
 import yaml
 
-from core.agents import roles, sources
+from core.agents import roles, sources, variety
 from core.production.motion import film_catalog
 from core.channels.channel_config import ROOT, channel_dirs, load
 
@@ -124,6 +124,11 @@ def script_text(cfg: dict, draft: dict, topic: dict, review: dict, models: dict,
         "agents": {"date": today, "models": models, "review": {"verdict": review.get("verdict"), "scores": review.get("scores")},
                    "facts": [{"claim": f["claim"], "source_url": f["source_url"], "quote": f["quote"]} for f in used]},
     }
+    if roles.film(cfg):   # how this film looks, chosen against the channel's last ones and kept with the script (P-43)
+        history = variety.past(cfg["id"], skip_title=str(draft["title"]))
+        draft = variety.repair(draft, cfg, history)
+        meta["shape"] = draft.get("shape", "")
+        meta["look"] = variety.look(cfg["id"], draft, history)
     body = "\n".join(f"{s['direction']}\n{s['narration']}" for s in draft["scenes"])
     return "---\n" + yaml.safe_dump(meta, sort_keys=False, allow_unicode=True, width=1000) + "---\n" + body + "\n"
 
@@ -133,7 +138,8 @@ HARD = ("not in the verified facts", "bad direction", "non-English", "no verifie
         # film shots and the horror series (P-32, P-34, P-35)
         "last scene must be", "must be a number", "is not on the map", "on-screen text too long", "is not a valid number",
         "must be lon,lat", "must be a time", "has no arguments", "neither drawn", "new props",
-        "never says his name", "'my name'", "labels the story", "preview fails")
+        "never says his name", "'my name'", "labels the story", "preview fails",
+        "opening line: numbers", variety.SIMILAR)
 
 
 def drafts_dir(channel: str) -> Path:
@@ -178,8 +184,11 @@ def check(path: Path, *, fetch=None, verify: bool = False) -> tuple[dict, list[s
     return d, problems, topic, draft
 
 
-def blocking(problems: list[str]) -> list[str]:
-    return [p for p in problems if any(h in p for h in HARD) or p.startswith("reviewer did not pass")]
+def blocking(problems: list[str], *, similar: bool = True) -> list[str]:
+    """The problems that stop a draft. Being too similar to the last films stops it while it can still be
+    edited (writer, reviewer); on the runner (similar=False) it is only recorded, never a reason for an empty slot."""
+    return [p for p in problems if (any(h in p for h in HARD) or p.startswith("reviewer did not pass"))
+            and (similar or not p.startswith(variety.SIMILAR))]
 
 
 def finalize(path: Path, *, fetch=None, today: str | None = None, out_dir: Path | None = None,
@@ -196,7 +205,7 @@ def finalize(path: Path, *, fetch=None, today: str | None = None, out_dir: Path 
     res.channel = d.get("channel", "")
     res.problems = problems
     today = today or d.get("date") or date.today().isoformat()
-    if not blocking(problems) and draft:
+    if not blocking(problems, similar=False) and draft:
         cfg = load(ROOT / "channels" / res.channel)
         out = out_dir or ROOT / "channels" / res.channel / "scripts" / "auto"
         out.mkdir(parents=True, exist_ok=True)

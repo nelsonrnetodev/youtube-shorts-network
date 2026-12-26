@@ -153,6 +153,12 @@ retention:
 cta:
   shorts: "'Episode N+1 is next in the series' + related-video link to the next episode"
   community: "Pinned comment for theories; Posts tab with in-world clues between episodes"
+  subscribe:   # the spoken subscribe call of every film, rotated (P-43): show = on screen, say = spoken
+    - {show: "My next shift: tomorrow", say: "Subscribe. I am back on shift tomorrow night."}
+    - {show: "Do not let me go alone", say: "Subscribe. I would rather not do tomorrow night alone."}
+    - {show: "Same hour, tomorrow", say: "Subscribe, if you can stay awake until tomorrow night."}
+    - {show: "Someone should know", say: "Subscribe. Someone should know where I am tomorrow."}
+    - {show: "Leave a light on", say: "Subscribe, and leave a light on for me tomorrow."}
 growth:
   - "Halloween (October) and winter folklore (December) tentpoles"
   - "In-world lore: recurring 3:12 a.m. detail rewards long-time viewers and drives theory comments"

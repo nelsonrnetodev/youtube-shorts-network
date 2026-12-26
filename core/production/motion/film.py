@@ -42,15 +42,26 @@ def shots(plan: dict) -> list[dict]:
     return out
 
 
+def turn(plan: dict) -> dict | None:
+    """The line that turns the story, slammed on screen when it is said (P-43): word indexes and its start."""
+    from core.agents.variety import twist
+    ws = plan["words"]
+    story = [w for w in ws if plan["scenes"][w["scene"]]["type"] != film_catalog.FOLLOW]
+    hit = twist([w["text"] for w in story], [(w["start"], w["end"]) for w in story]) if plan.get("look") and len(story) > 3 else None
+    return {"a": hit[0], "b": hit[1], "whole": hit[2], "at": ws[hit[0]]["start"]} if hit else None
+
+
 def design(plan: dict) -> Comp:
     ch = plan["channel"]
     if not kit_path(ch).exists():
         raise FileNotFoundError(f"no film kit for {ch}: {kit_path(ch)}")
     c = Comp(plan, title=plan.get("title", ""))
     data = {"channel": ch, "title": plan.get("title", ""), "total": c.total, "fiction": plan.get("fiction", False),
+            "look": plan.get("look"), "name": plan.get("name", ""), "turn": turn(plan),
             "shots": shots(plan), "words": [{"text": w["text"], "start": w["start"], "end": w["end"]} for w in plan["words"]]}
     c.files["data/film.js"] = "window.FILM_DATA = " + json.dumps(data, ensure_ascii=False, separators=(",", ":")) + ";\n"
     c.files["lib/film/core.js"] = (LIB / "core.js").read_text(encoding="utf-8")
+    c.files["lib/film/show.js"] = (LIB / "show.js").read_text(encoding="utf-8")   # openings, twist, subscribe call (P-43)
     c.files[f"lib/film/{ch}.js"] = kit_path(ch).read_text(encoding="utf-8")
     families = sorted({f["family"] for f in plan["theme"]["fonts"]})
     extra = ""
@@ -68,6 +79,7 @@ def design(plan: dict) -> Comp:
     c.head.append('<meta http-equiv="Content-Security-Policy" content="connect-src \'none\'; worker-src \'none\'; '
                   'frame-src \'none\'; object-src \'none\'; form-action \'none\'">\n  '
                   '<script src="data/film.js"></script>' + extra + '\n  <script src="lib/film/core.js"></script>\n'
+                  '  <script src="lib/film/show.js"></script>\n'
                   f'  <script src="lib/film/{ch}.js"></script>' + props)
     c.css.append("    #film { position: absolute; left: 0; top: 0; width: %dpx; height: %dpx; }\n"
                  "    .fontwarm { position: absolute; left: -9999px; top: 0; opacity: 0; }" % (W, H))
@@ -78,7 +90,18 @@ def design(plan: dict) -> Comp:
     c.raw_tween(0, c.total, f'tl.to(CLOCK,{{t:{c.total},duration:{c.total},ease:"none",'
                             f'onUpdate:function(){{F.render(CLOCK.t);}}}},0);')
     sound = film_catalog.SOUND.get(ch, {})
+    if plan.get("look"):   # the opening lands, the twist hits, the subscribe button is pressed
+        c.hit(0.05, "thud", 0.9)
+        if data["turn"]:
+            c.hit(max(0.0, data["turn"]["at"] - 0.1), "whoosh", 0.9)
+            c.hit(data["turn"]["at"], "thud", 1.0)
     for k, sc in enumerate(plan["scenes"]):
+        if sc["type"] == film_catalog.FOLLOW:
+            c.hit(sc["start"], "whoosh", 0.8)
+            ws = plan["words"][sc["firstWord"]: sc["lastWord"] + 1]
+            said = next((w["start"] for w in ws if w["text"].lower().startswith("subscribe")), sc["start"] + 0.8)
+            c.hit(min(said + 0.62, c.total - 0.9), "pop", 1.0)
+            continue
         if k:
             c.hit(sc["start"], sound.get("cut", "whoosh"), sound.get("cut_gain", 0.8))
         kind_hit = sound.get(sc["type"])

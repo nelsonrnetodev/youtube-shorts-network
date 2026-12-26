@@ -2,7 +2,7 @@
 
 One page with every rule that applies **today**, and the decision it comes from. The decision log
 ([`00-decision-log.md`](00-decision-log.md)) keeps the history; when this page and an older doc disagree,
-this page and the newest decision win. Last consolidated: 2026-12-21 (after P-40).
+this page and the newest decision win. Last consolidated: 2026-12-26 (after P-43).
 
 ## 1. Network rules 1–12
 
@@ -43,8 +43,11 @@ here from the README ground rules and approved decisions, so every citation now 
 | Facts | A fact counts only if its quote is on the downloaded page and its numbers are in the quote; ≥ 3 verified facts per topic. | P-26 | `sources.verify` |
 | Approval | No human sign-off: QA gate + reviewer agent, recorded as automated. | P-26 (replaces P-18 sign-off) | `production.auto_approve` |
 | Film design | One film language per channel (own kit, shots, closing shot); the explainer is only a fallback for a channel without a kit. | P-31, P-32, P-33 | `motion/lib/film/` |
+| Variety | Films of one channel never look or run alike: the look rotates by itself (stored as `look` in the script); same first shot, shot sequence, title start or story shape as the last films is sent back. | P-43 | `core/agents/variety.py` |
+| Attention | Giant hook line in the first 2 s, a short twist slammed on screen in the middle, the answer held to the end, no picture for more than 30 words, retention score 7 or more. | P-43 | `variety.py`, `show.js`, `roles.PASS_MIN` |
+| Subscribe call | Every film ends on one spoken subscribe sentence (at most 12 words, rotated) with the button pressed on screen. | P-43 | `cta.subscribe` in each `channel.yaml` |
 | Robustness | Every film is preflighted in Chromium before narration is bought; a failing script is skipped. | P-32 | `preflight.py` |
-| Horror | Told by Ezra Vale in first person; ends on the AFTER THREE TWELVE end title; the fiction label lives in description and About. | P-34 | `roles.validate` |
+| Horror | Told by Ezra Vale in first person; ends on his own subscribe call (P-43; the end title card before it); the fiction label lives in description and About. | P-34 | `roles.validate` |
 | Narration | AI voice via OpenRouter (Eleven v4), one distinct voice per channel, −14 LUFS; budget $0.70 a day, reserve $0.05 (was $0.50; owner 2026-12-22). Without OpenRouter credit, OpenAI narrates with its own stock voices, only until `openai_narration_until` (2027-01-05, P-41/P-42). | P-22, P-24, P-38, P-41 | `production.*` |
 | Metadata | No links in title, description or tags (QA S10, upload refuses). | P-37 | `qa.py`, `publish.py` |
 | Publishing | Official API only, private + `publishAt`; cap 40 uploads a day; `publishAt` ≥ 20 min ahead. | P-18, P-27 | `publishing.*` |

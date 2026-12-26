@@ -19,12 +19,15 @@ from __future__ import annotations
 import re
 from dataclasses import dataclass, field
 
+import yaml
+
+from core.channels.channel_config import ROOT
 from core.pipeline.scripts import Script, wpm_for
 from core.production.motion import film_catalog
 
 SCENE_TYPES = {"title", "word", "route", "number", "date", "card", "tape", "map",
                "hook", "icon", "compare", "steps", "quote", "reveal"}   # last row: explainer design (P-27)
-SCENE_TYPES |= film_catalog.kinds()   # film design (P-31): each channel's own shot kinds
+SCENE_TYPES |= film_catalog.kinds() | {film_catalog.FOLLOW}   # film design (P-31): each channel's own shot kinds
 DIRECTION_LINE = re.compile(r"^\s*\[([a-z]+):\s*(.*?)\]\s*$")
 INLINE_NOTE = re.compile(r"\[[^\]]*\]")
 WORD = re.compile(r"\S+")
@@ -110,6 +113,15 @@ def _proportional(tokens: list[tuple[str, int]], duration: float) -> list[tuple[
     return out
 
 
+def brand_name(channel: str) -> str:
+    """The channel's public name, shown on the subscribe call."""
+    try:
+        text = (ROOT / "channels" / channel / "brand" / "brand.yaml").read_text(encoding="utf-8")
+    except OSError:
+        return ""
+    return str(yaml.safe_load(text).get("name") or "")
+
+
 def build(s: Script, cfg: dict, theme: dict, *, timings: list[tuple[float, float]] | None = None,
           audio: str | None = None, audio_duration: float | None = None, preview: bool = False) -> dict:
     scenes = scenes_of(s)
@@ -130,7 +142,8 @@ def build(s: Script, cfg: dict, theme: dict, *, timings: list[tuple[float, float
     for i, sc in enumerate(scenes):
         nxt = scenes[i + 1].start if i + 1 < len(scenes) else None
         last = words[sc.words[-1]]["end"] if sc.words else sc.start + 1.0
-        sc.end = nxt if nxt is not None else last + TAIL_S + film_catalog.END_HOLD.get(s.channel, 0.0)
+        hold = 0.0 if sc.type == film_catalog.FOLLOW else film_catalog.END_HOLD.get(s.channel, 0.0)
+        sc.end = nxt if nxt is not None else last + TAIL_S + hold
     scenes[0].start = 0.0
     total = max(scenes[-1].end, (audio_duration or 0) + 0.3)
     series = s.meta.get("series") or None
@@ -142,6 +155,8 @@ def build(s: Script, cfg: dict, theme: dict, *, timings: list[tuple[float, float
         "theme": theme,
         "series": series,
         "fiction": s.meta.get("fiction") is True,
+        "look": s.meta.get("look") or None,      # this film's own look (P-43); None draws the kit as it was
+        "name": brand_name(s.channel),
         "preview": preview,
         "audio": audio,
         "scenes": [{"type": sc.type, "args": sc.args, "kv": sc.kv, "text": sc.text,

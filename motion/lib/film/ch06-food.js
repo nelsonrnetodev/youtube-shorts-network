@@ -7,7 +7,13 @@
  */
 (function () {
   const F = window.F, E = F.ease, W = F.W, H = F.H, TAU = F.TAU;
-  const C = { tomato: "#FF5A5F", mustard: "#FFC145", mint: "#2EC4B6", cream: "#FFF8E7", grape: "#3D2C8D", hull: "#F2A541", starch: "#FFF1C9" };
+  // the channel's own colours, then this channel's other looks (P-43: films rotate them)
+  const C = F.palette({ tomato: "#FF5A5F", mustard: "#FFC145", mint: "#2EC4B6", cream: "#FFF8E7", grape: "#3D2C8D", hull: "#F2A541", starch: "#FFF1C9", heat: "#FFE1CF" }, {
+    mint: { cream: "#BDEFE3", mustard: "#FFD23F", mint: "#12908A", heat: "#FFD9A8" },
+    bubblegum: { cream: "#FFC2D4", mustard: "#FFE066", tomato: "#F0384B", heat: "#FFB08F" },
+    lemon: { cream: "#FFE14D", mustard: "#FF9F1C", tomato: "#F2413D", heat: "#FFB347" },
+    sky: { cream: "#A9D8FF", mustard: "#FFD84D", tomato: "#FF5147", heat: "#FFC9A3" },
+  });
   const FONT = { d: "Fredoka", t: "Nunito" };
   const CY = 800;
 
@@ -93,7 +99,7 @@
     };
     if (open <= 0) { riso(g, (c) => P(c, r), skinCol, { sx: r * 0.4, sy: r * 0.2 }); extras(r); shine(g, r); return; }
     // two halves slide apart; the inside is printed on the cut face
-    const off = open * r * 0.75;
+    const off = open * r * (F.look ? 0.5 : 0.75);
     for (const sd of [-1, 1]) {
       g.save(); g.translate(sd * off, 0); g.rotate(sd * open * 0.12);
       g.beginPath(); g.rect(sd < 0 ? -r * 1.3 : 0, -r * 1.4, r * 1.3, r * 2.6); g.clip();
@@ -159,7 +165,7 @@
   };
   /** [inside: label | value ; part=water|starch|hull] — the hero splits open, the camera dives into the cut */
   shots.inside = (g, s, t, e) => {
-    const [sp0, sp1] = F.spoken(s), part = F.kv(s, "part", "water"); ground(g, t, SKIN.test(part) ? "#FFE9D6" : C.cream);
+    const [sp0, sp1] = F.spoken(s), part = F.kv(s, "part", "water"); ground(g, t, SKIN.test(part) ? F.mix(C.cream, C.heat, 0.55) : C.cream);
     const open = F.tw(t, s.t0, s.t0 + 0.8, E.spring), z = F.lerp(1.1, SKIN.test(part) ? 1.3 : 1.75, E.io3(F.tw(t, sp0 + 0.4, sp1)));
     hero(g, t, s, e, { open: SKIN.test(part) ? 0.25 * open : open, z, hl: part, bounce: false, y: CY + 40 });
     sticker(g, F.arg(s, 0, ""), W / 2, 330, F.seg(t, sp0 + 0.3, sp0 + 0.9), SKIN.test(part) ? C.tomato : C.mint, -0.04);
@@ -174,7 +180,7 @@
     const [sp0, sp1] = F.spoken(s), steps = s.args.filter(Boolean);
     const cues = steps.map((x, k) => F.cueText(s, x, F.lerp(sp0, sp1, k / steps.length)));
     const heat = F.tw(t, cues[0], sp1, E.lin), steam = F.tw(t, cues[1] || sp0 + 1, cues[2] || sp1, E.io2), press = F.tw(t, cues[2] || sp1 - 1, sp1, E.in2);
-    ground(g, t, F.mix(C.cream, "#FFE1CF", heat));
+    ground(g, t, F.mix(C.cream, C.heat, heat));
     // pan and flames
     g.save(); g.translate(W / 2, 1180);
     F.each(9, 6, (i, a, b) => { const x = -330 + i * 82, h = (90 + 80 * Math.abs(Math.sin(t * 7 + i * 1.7))) * F.clamp(heat * 3);
@@ -192,7 +198,7 @@
   shots.gauge = (g, s, t, e) => {
     const [sp0, sp1] = F.spoken(s), n = F.pnum(F.arg(s, 0, "0")), suf = F.kv(s, "suffix", "");
     const pop = FOOD.after ? F.cueText(s, F.kv(s, "at", FOOD.after === "popcorn" ? "pop" : ""), sp1 - 0.3) : 1e9, sw = F.tw(t, sp0, Math.min(pop - 0.3, sp0 + 2.2), E.io2);
-    ground(g, t, F.mix("#FFE1CF", C.mustard, F.seg(t, pop, pop + 0.15) * (1 - F.seg(t, pop + 0.15, pop + 0.8))));
+    ground(g, t, F.mix(C.heat, C.mustard, F.seg(t, pop, pop + 0.15) * (1 - F.seg(t, pop + 0.15, pop + 0.8))));
     if (t < pop) hero(g, t, s, e, { heat: 0.8, steam: 1, open: 0, z: 1.1 + 0.15 * sw, y: CY + 330, rot: Math.sin(t * 40) * 0.05 * sw, bounce: false });
     else { const b = F.tw(t, pop, pop + 0.5, E.out5); g.save(); g.translate(W / 2, CY + 330); after(g, 230, t, 0.3 + 0.9 * b);
       F.each(18, 9, (i, a, c) => { const ang = a * TAU, r = 200 + b * 600; g.save(); g.globalAlpha = 1 - b; g.translate(Math.cos(ang) * r, Math.sin(ang) * r); g.rotate(ang); riso(g, (cc) => cc.ellipse(0, 0, 26, 12, 0, 0, TAU), c > 0.5 ? C.hull : C.tomato, { shade: false, lw: 3 }); g.restore(); }); g.restore();
@@ -260,5 +266,6 @@
   const API = { C, FONT, TAU };
   const adopt = (n, fn) => { const d = fn(API) || {}; if (typeof d.path !== "function") throw new Error("a food prop returns { path(c, r), skin, flesh }");
     FOODS[n] = { skin: C.hull, flesh: C.starch, ...d }; };
-  F.kits["ch06-food"] = { shots, transition, overlay, prepare, adopt, api: API, fallback: "hero", xfade: 0.45, ground: C.cream };
+  F.kits["ch06-food"] = { theme: { bg: C.cream, ink: C.grape, hot: C.tomato, hotInk: "#FFFFFF", family: FONT.d, weight: 700, text: FONT.d, textWeight: 700 },
+    shots, transition, overlay, prepare, adopt, api: API, fallback: "hero", xfade: 0.45, ground: C.cream };
 })();

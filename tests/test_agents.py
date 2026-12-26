@@ -31,7 +31,7 @@ NARR = [
     "On most maps, Greenland looks as big as Africa. It is not even close.",
     "Africa is about 14 times bigger than Greenland.",
     "Greenland covers about 2,166,086 square kilometres, Africa about 30.37 million square kilometres of land.",
-    "The reason is the Mercator projection. It keeps shapes and directions right, so sailors loved it, but it pays for that "
+    "But the map cheats. The Mercator projection keeps shapes right, so sailors loved it, and it pays for that "
     "by stretching everything far from the equator.",
     "The closer a place is to the poles, the bigger it looks, and Greenland sits right up near the top of the world.",
     "So next time you look at a world map, remember that the size you see is the map talking, not the planet.",
@@ -44,6 +44,12 @@ FILM_DIRS = ["[locate: Greenland | as big as Africa? ; lon=-42 ; lat=72 ; focus=
              "[locate: Africa | 30.37 million km² ; lon=20 ; lat=5 ; focus=Greenland]",
              "[swap: Keeps shapes | Stretches the poles]", "[border: Near the poles ; a=Greenland ; b=Canada]",
              "[reveal: Maps distort size]"]
+
+
+@pytest.fixture(autouse=True)
+def no_past_films(monkeypatch):
+    """The channel's real published films change every day; these tests are not about variety (test_variety.py is)."""
+    monkeypatch.setattr("core.agents.variety.past", lambda *a, **k: [])
 
 
 def draft(film=True, **over):

@@ -7,7 +7,13 @@
  */
 (function () {
   const F = window.F, E = F.ease, W = F.W, H = F.H, TAU = F.TAU;
-  const C = { paper: "#F4F1EA", navy: "#1D3557", red: "#E63946", glass: "#A8DADC", harbor: "#457B9D", sand: "#E9E1CF" };
+  // the channel's own colours, then this channel's other looks (P-43: films rotate them)
+  const C = F.palette({ paper: "#F4F1EA", navy: "#1D3557", red: "#E63946", glass: "#A8DADC", harbor: "#457B9D", sand: "#E9E1CF" }, {
+    night: { paper: "#122743", navy: "#EAF2FF", red: "#FFB703", glass: "#1F4B73", harbor: "#6FB1E0", sand: "#25436A" },
+    terra: { paper: "#F6C9A0", navy: "#3B1F1B", red: "#C1121F", glass: "#8CC3BE", harbor: "#2F6F73", sand: "#EDB483" },
+    mint: { paper: "#CFEFD9", navy: "#123D33", red: "#E4572E", glass: "#8FD0E0", harbor: "#2A7F9E", sand: "#B4DFC3" },
+    plum: { paper: "#3A1D4F", navy: "#FFF0FA", red: "#FF5C8A", glass: "#5B3A7A", harbor: "#C39BE8", sand: "#54306E" },
+  });
   const FONT = { d: "Archivo", t: "Inter Tight" };
   const CY = 860;
   const d3 = window.d3, topo = window.topojson;
@@ -368,5 +374,6 @@
     F.captions(g, t, { family: FONT.d, size: 50, weight: 900, color: C.navy, hi: C.red, y: 1520, maxWords: 3, maxChars: 18, enter: "rise", upper: true, ls: 1, stroke: C.paper, lw: 14 });
     F.grain(g, t, 0.04, 17);
   };
-  F.kits["ch07-maps"] = { shots, transition, overlay, fallback: "locate", xfade: 0.55, ground: C.paper };
+  F.kits["ch07-maps"] = { theme: { bg: C.paper, ink: C.navy, hot: C.red, family: FONT.d, weight: 900, upper: true, text: FONT.d, textWeight: 800 },
+    shots, transition, overlay, fallback: "locate", xfade: 0.55, ground: C.paper };
 })();

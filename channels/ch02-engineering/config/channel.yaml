@@ -145,6 +145,12 @@ retention:
 cta:
   shorts: "'Next cutaway: [object]' text + related-video link to the next Invention Story episode"
   community: "Posts tab: viewers vote the next object; pinned comment lists sources"
+  subscribe:   # the spoken subscribe call of every film, rotated (P-43): show = on screen, say = spoken
+    - {show: "Opened up daily", say: "Subscribe, and we open up another machine tomorrow."}
+    - {show: "See inside everything", say: "Subscribe to see inside the things you use."}
+    - {show: "Another machine tomorrow", say: "Subscribe. Tomorrow we take something else apart."}
+    - {show: "How it works, daily", say: "Subscribe for one hidden mechanism every day."}
+    - {show: "Look inside", say: "Subscribe, and never look at a machine the same way."}
 growth:
   - "Search-friendly titles on evergreen 'how does X work' questions"
   - "Viewer-request series from comments ('You asked: how does X work?')"

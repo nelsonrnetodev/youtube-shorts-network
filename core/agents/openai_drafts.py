@@ -241,7 +241,7 @@ def draft_channel(channel: str, wanted: int, client: Client, *, con: sqlite3.Con
             system, user = roles.writer_prompt(cfg, brand, topic, words, hard, draft)
             draft = client.ask(system, user, step=f"{channel} writer fix", max_output=8000)
             fixed, problems = roles.validate(draft, cfg, topic, words)
-            hard = agents.blocking(problems)
+            hard = agents.blocking(problems, similar=False)   # still too similar: the reviewer reorders it
         if hard:
             run.notes.append(f"{draft.get('title') or topic.get('working_title')}: dropped, {'; '.join(hard)[:200]}")
             continue
@@ -310,8 +310,9 @@ def accept(need: dict[str, int], *, today: str | None = None) -> list[str]:
         except (ValueError, KeyError, OSError) as e:
             lines.append(f"{p.name}: unreadable ({e})")
             continue
-        hard = agents.blocking(problems)
+        hard = agents.blocking(problems, similar=False)
         sc = sum(float(v) for v in ((d.get("review") or {}).get("scores") or {}).values())
+        sc -= 5 * (len(agents.blocking(problems)) - len(hard))   # between two good drafts, the one unlike the last films
         if hard:
             _drop(p, d, hard, today)
             lines.append(f"{d['channel']} {p.name}: dropped, {'; '.join(hard)[:200]}")

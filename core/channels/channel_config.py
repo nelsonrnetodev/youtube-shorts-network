@@ -96,6 +96,9 @@ def validate(cfg: dict, folder: str | None = None) -> list[str]:
         errs.append(f"{cid}: story_engine.arc needs at least 4 beats (hook, stakes, turn, payoff)")
     if "longform" in cfg["cta"] or not cfg["cta"].get("shorts") or not cfg["cta"].get("community"):
         errs.append(f"{cid}: cta must have 'shorts' and 'community' (no 'longform', D-06)")
+    lines = cfg["cta"].get("subscribe") or []
+    if len(lines) < 4 or any("subscribe" not in str(x.get("say", "")).lower() or len(str(x.get("say", "")).split()) > 12 or not x.get("show") for x in lines):
+        errs.append(f"{cid}: cta.subscribe needs 4+ lines with 'show' and a 'say' of at most 12 words that contains 'subscribe' (P-43)")
     for k, v in cfg["cadence"].items():
         if re.search(r"long[- ]?form", str(v), re.I):
             errs.append(f"{cid}: cadence.{k} mentions long-form (D-06: Shorts-only)")

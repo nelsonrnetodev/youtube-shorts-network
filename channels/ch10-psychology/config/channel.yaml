@@ -143,6 +143,12 @@ retention:
 cta:
   shorts: "'Which experiment next?' prompt + related-video link to the next Series episode"
   community: "Posts tab polls and mini-quizzes"
+  subscribe:   # the spoken subscribe call of every film, rotated (P-43): show = on screen, say = spoken
+    - {show: "One brain bug a day", say: "Subscribe, and catch one brain bug every day."}
+    - {show: "Your brain, tomorrow", say: "Subscribe. Tomorrow we test your brain again."}
+    - {show: "Would you pass?", say: "Subscribe to see if you would pass the next test."}
+    - {show: "More bugs tomorrow", say: "Subscribe, because your brain has more bugs than this."}
+    - {show: "Join the experiment", say: "Subscribe, and join the next experiment tomorrow."}
 growth:
   - "Back-to-school and New Year 'habits' tentpoles (science only, no advice)"
   - "Recurring cast becomes recognizable brand IP"

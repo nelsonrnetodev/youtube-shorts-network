@@ -6,19 +6,25 @@
  */
 (function () {
   const F = window.F, E = F.ease, W = F.W, H = F.H, TAU = F.TAU;
-  const C = {
+  // the channel's own colours, then this channel's other looks (P-43: films rotate them)
+  const C = F.palette({
     wood: "#2A1C14", wood2: "#3A271C", ivory: "#F4ECDC", ivory2: "#E6DAC2", ink: "#1E1A17", gilt: "#D6AE5A", gilt2: "#A8812F",
     bord: "#8E2433", bord2: "#5E1621", jade: "#2F6B57", lamp: "#FFD9A0",
-  };
+  }, {
+    baize: { wood: "#0F3D2C", wood2: "#17543D", bord: "#B23A2E", bord2: "#7A2219", jade: "#D98E2B", gilt: "#F0C75E" },
+    navy: { wood: "#152A4E", wood2: "#1F3B6B", bord: "#C2452D", bord2: "#852A19", jade: "#2C8C99", gilt: "#F2C14E" },
+    oxblood: { wood: "#5A1220", wood2: "#76202F", bord: "#1F3A5F", bord2: "#132640", jade: "#3E7C59", gilt: "#F0BE62" },
+    slate: { wood: "#3C4650", wood2: "#4E5A66", bord: "#D1495B", bord2: "#94303F", jade: "#2E9E83", gilt: "#FFD166" },
+  });
   const FONT = { d: "Playfair Display", t: "Inter" };
   const OY = 820, TAPE = -470, STEP = 1250;
 
   // ---------------------------------------------------------------- the table
   const woodTex = () => F.texture("wood", 512, 1024, (g, w, h) => {
-    const img = g.createImageData(w, h);
+    const img = g.createImageData(w, h), tint = F.rgb(C.wood);
     for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) {
       const n = F.fbm(x / 140, y / 9, 3, 4), ring = Math.sin((x / 22) + n * 6) * 0.5 + 0.5, k = (y * w + x) * 4, v = 0.55 + ring * 0.3 + n * 0.25;
-      img.data[k] = 42 * v + 8; img.data[k + 1] = 28 * v + 4; img.data[k + 2] = 20 * v + 2; img.data[k + 3] = 255;
+      img.data[k] = tint[0] * v + 8; img.data[k + 1] = tint[1] * v + 4; img.data[k + 2] = tint[2] * v + 2; img.data[k + 3] = 255;
     }
     g.putImageData(img, 0, 0);
   });
@@ -266,7 +272,7 @@
     }));
     lamp(g);
     const num = F.parseNum(F.arg(s, 0, "")) || { v: 0, dec: 0, head: "", tail: "" };
-    F.text(g, (s.kv.unit || "") + num.head + F.num(num.v * p, num.dec) + num.tail, W / 2, 330, { family: FONT.d, size: 120, weight: 900, color: C.gilt, align: "center" });
+    F.text(g, (s.kv.unit || "") + num.head + F.num(num.v * p, num.dec) + num.tail, W / 2, 330, { family: FONT.d, size: 120, weight: 900, color: F.look ? C.bord : C.gilt, align: "center" });
     slip(g, W / 2, OY + 480, F.arg(s, 1, ""), F.seg(t, sp0 + 0.5, sp0 + 1.1));
   };
   /** [span: 1889 | Nintendo | 1903 | first powered flight] — two markers on the tape; the gap between them is measured */
@@ -307,5 +313,6 @@
   };
   const API = { C, FONT, shadow, motif, card };
   const adopt = (n, fn) => { OBJ[n] = (g, p, t) => fn(g, p, t, API); };
-  F.kits["ch03-business"] = { shots, transition, overlay, prepare, adopt, api: API, fallback: "object", xfade: 0.5, ground: C.wood };
+  F.kits["ch03-business"] = { dull: ["stack"], theme: { bg: C.wood, ink: C.ivory, hot: C.gilt, family: FONT.d, weight: 900, text: FONT.t, textWeight: 700 },
+    shots, transition, overlay, prepare, adopt, api: API, fallback: "object", xfade: 0.5, ground: C.wood };
 })();

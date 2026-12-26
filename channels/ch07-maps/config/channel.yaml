@@ -142,6 +142,12 @@ retention:
 cta:
   shorts: "'Comment your country' prompt + related-video link to the next Series episode"
   community: "Community posts with map quizzes between uploads"
+  subscribe:   # the spoken subscribe call of every film, rotated (P-43): show = on screen, say = spoken
+    - {show: "A new map every day", say: "Subscribe for a new map every day."}
+    - {show: "Next pin: tomorrow", say: "Subscribe. Tomorrow we drop another pin."}
+    - {show: "The world is weirder", say: "Subscribe, because the map gets weirder tomorrow."}
+    - {show: "Borders get stranger", say: "Subscribe for the next strange line on the map."}
+    - {show: "One map at a time", say: "Subscribe, and see the world one map at a time."}
 growth:
   - "Country-specific episodes to trigger national sharing"
   - "Map quizzes in Posts tab (counts toward activity) between uploads"

@@ -54,8 +54,11 @@ One canvas per video, drawn as a pure function of time. `core/production/motion/
 - **Per-channel language** (`motion/lib/film/<channel>.js`): shots, transition, overlay (captions), fallback shot, ground
   colour. The manual for each language is in `docs/production/art-direction/<channel>.md`.
 - **Directions**: `[kind: arg | arg ; key=value]`; the kinds of each channel are in `film_catalog.CATALOG` and are what the
-  writer agent is offered. A kind of another channel is refused by `roles.validate`; the last scene must be the channel's
-  closing shot (`film_catalog.closing`).
+  writer agent is offered. A kind of another channel is refused by `roles.validate`; the last story scene must be one of the
+  channel's closing shots (`film_catalog.closings`), followed by `[follow: on-screen words]`, the subscribe call.
+- **Show layer** (`motion/lib/film/show.js`, P-43), drawn over every kit when the script has a `look`: opening poster, twist
+  card, payoff poster, subscribe card, framing, cuts and caption treatments, plus the kit's colour looks (`F.palette`).
+  `core/agents/variety.py` chooses the look; old scripts without one draw as before.
 - **Speed**: never use `ctx.filter` blur per frame (it made ch03 take 10+ min); use a cached blurred texture.
 - **Review**: `film_snap.py`-style stills at chosen times and a full render with a motion-per-second trace; any stretch of
   1.5 s or more with almost no motion is fixed before a film is accepted.

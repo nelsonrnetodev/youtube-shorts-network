@@ -7,7 +7,13 @@
  */
 (function () {
   const F = window.F, E = F.ease, W = F.W, H = F.H, TAU = F.TAU;
-  const C = { cream: "#F7F3E9", ink: "#111111", red: "#D7263D", pencil: "#6B6B6B", rule: "#D9D2C2" };
+  // the channel's own colours, then this channel's other looks (P-43: films rotate them)
+  const C = F.palette({ cream: "#F7F3E9", ink: "#111111", red: "#D7263D", pencil: "#6B6B6B", rule: "#D9D2C2" }, {
+    ink: { cream: "#16161A", ink: "#F7F3E9", red: "#FF5A4D", pencil: "#A9A6A0", rule: "#3A3A42" },
+    poster: { cream: "#E63B2E", ink: "#FFF6E6", red: "#FFD84D", pencil: "#FFC9BC", rule: "#C22C20" },
+    cobalt: { cream: "#1D3FBB", ink: "#F4F6FF", red: "#FFCE3A", pencil: "#B2C2FF", rule: "#1A3699" },
+    butter: { cream: "#FFD95A", ink: "#1B1A17", red: "#C2185B", pencil: "#7A6A2E", rule: "#EBC23B" },
+  });
   const FONT = { d: "Fraunces", m: "DM Mono" };
   const CY = 820;
 
@@ -206,5 +212,6 @@
   };
   const API = { C, FONT };
   const adopt = (n, fn) => { LINES[n] = () => { const pts = fn(API); return Array.isArray(pts) && pts.length > 1 && pts.every((q) => q && isFinite(q[0]) && isFinite(q[1])) ? pts : LINES.hourglass(); }; };
-  F.kits["ch08-words"] = { shots, transition, overlay, adopt, api: API, fallback: "word", xfade: 0.5, ground: C.cream };
+  F.kits["ch08-words"] = { theme: { bg: C.cream, ink: C.ink, hot: C.red, family: FONT.d, weight: 900, text: FONT.d, textWeight: 900 },
+    shots, transition, overlay, adopt, api: API, fallback: "word", xfade: 0.5, ground: C.cream };
 })();

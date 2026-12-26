@@ -5,10 +5,16 @@
  */
 (function () {
   const F = window.F, E = F.ease, W = F.W, H = F.H, TAU = F.TAU;
-  const C = {
+  // the channel's own colours, then this channel's other looks (P-43: films rotate them)
+  const C = F.palette({
     void: "#070A1F", deep: "#0E1336", ring1: "#151C4A", ring2: "#1F2A63",
     cream: "#FFF3DC", mist: "#8C95C9", cyan: "#58D8FF", cyanDim: "#2D7FA6", amber: "#FFB347", sun: "#FFC861", flare: "#FF8A2A",
-  };
+  }, {
+    ember: { void: "#1C0710", deep: "#3B0D1A", ring1: "#571527", ring2: "#7A2136", cream: "#FFEFD9", mist: "#E0A79B", cyan: "#FFC94D", cyanDim: "#B9772A", amber: "#FF7A59" },
+    aurora: { void: "#01191A", deep: "#063B38", ring1: "#0B4F49", ring2: "#127066", cream: "#F0FFF4", mist: "#8CC9BA", cyan: "#7DFFB2", cyanDim: "#2E9C74", amber: "#FFD166" },
+    nebula: { void: "#170427", deep: "#3A0B55", ring1: "#4D1570", ring2: "#6B2395", cream: "#FFF0FB", mist: "#C7A0DC", cyan: "#FF8BE0", cyanDim: "#A34791", amber: "#FFC15A" },
+    dusk: { void: "#0B2C5E", deep: "#D9694A", ring1: "#2B4F86", ring2: "#44689E", cream: "#FFF6E4", mist: "#C9D6F0", cyan: "#FFE08A", cyanDim: "#C79A4B", amber: "#FFB08A" },
+  });
   const FONT = { d: "Space Grotesk", t: "Inter" };
   const CY = 790; // subject centre (above the caption band and the Shorts UI)
   /** camera whose world origin is the screen: (dx, dy) offsets, z zoom, r roll; the subject stays on CY */
@@ -553,5 +559,6 @@
 
   const API = { C, FONT, sphere: (g, type, x, y, r, t) => sphere(g, type, x, y, r, t), craft, astronaut };
   const adopt = (n, fn) => { KNOWN.add(n); BODY[n] = fn; };
-  F.kits["ch01-space"] = { shots, transition, overlay, adopt, api: API, fallback: "body", xfade: 0.7, ground: C.void };
+  F.kits["ch01-space"] = { dull: ["surface", "readout", "travel", "scale"], theme: { bg: C.void, ink: C.cream, hot: C.amber, hotText: C.cyan, family: FONT.d, weight: 700, text: FONT.t, textWeight: 600 },
+    shots, transition, overlay, adopt, api: API, fallback: "body", xfade: 0.7, ground: C.void };
 })();

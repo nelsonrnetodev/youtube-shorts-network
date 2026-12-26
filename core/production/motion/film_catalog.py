@@ -10,6 +10,8 @@ import re
 from pathlib import Path
 
 # kind -> (arguments, what the viewer sees). The first kind is the channel's fallback.
+FOLLOW = "follow"   # the subscribe call: every channel's last scene, drawn by the show layer (motion/lib/film/show.js, P-43)
+
 CATALOG: dict[str, dict[str, tuple[str, str]]] = {
     "ch01-space": {
         "body": ("World | short label ; type=earth|moon|mars|venus|jupiter|saturn|neptune|rocky|sun|pea|craft|comet|blackhole|reddwarf|redgiant|bluegiant|astronaut",
@@ -210,11 +212,31 @@ LOOK: dict[str, str] = {
 END_HOLD = {"ch09-horror": 3.2}
 
 UNSHOWN = {"lon", "lat", "from", "to", "span"}
+# The colour looks of each kit (its F.palette table), rotated per film (P-43); "base" is the channel's first palette
+LOOKS: dict[str, list[str]] = {
+    "ch01-space": ["base", "ember", "aurora", "nebula", "dusk"],
+    "ch02-engineering": ["base", "blueprint", "signal", "graphite", "mint"],
+    "ch03-business": ["base", "baize", "navy", "oxblood", "slate"],
+    "ch04-futuretech": ["base", "amber", "ice", "acid", "crimson"],
+    "ch05-history": ["base", "cyanotype", "sanguine", "scraper", "sage"],
+    "ch06-food": ["base", "mint", "bubblegum", "lemon", "sky"],
+    "ch07-maps": ["base", "night", "terra", "mint", "plum"],
+    "ch08-words": ["base", "ink", "poster", "cobalt", "butter"],
+    "ch09-horror": ["base", "moonlit", "sodium", "sickly", "darkroom"],
+    "ch10-psychology": ["base", "sunny", "pool", "coral", "grape"],
+}
+# Shots a film may close on besides the usual one
+CLOSINGS: dict[str, list[str]] = {"ch03-business": ["span", "stack", "object"], "ch04-futuretech": ["meter", "energy", "device"]}
 CLOSE: dict[str, str] = {"ch03-business": "span", "ch04-futuretech": "meter"}
 
 
 def closing(channel: str) -> str:
     return CLOSE.get(channel, "reveal")
+
+
+def closings(channel: str) -> list[str]:
+    """Every shot this channel may end its story on (the subscribe call comes after it)."""
+    return CLOSINGS.get(channel, [closing(channel)])
 
 
 def assets(channel: str) -> list[str]:
@@ -238,7 +260,7 @@ def check(channel: str, kind: str) -> str | None:
     """An error message when `kind` is not a shot this channel can draw."""
     if channel not in CATALOG:
         return f"{channel} has no film kit"
-    if kind not in CATALOG[channel]:
+    if kind != FOLLOW and kind not in CATALOG[channel]:
         return f"'{kind}' is not a {channel} shot; use one of: {', '.join(CATALOG[channel])}"
     return None
 

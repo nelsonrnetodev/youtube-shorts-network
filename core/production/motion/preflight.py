@@ -84,6 +84,15 @@ def check_project(project: Path, shots: list[dict], *, keep: Path | None = None)
                 if keep:
                     keep.mkdir(parents=True, exist_ok=True)
                     page.screenshot(path=str(keep / f"s{s['i'] + 1:02d}-{tag}.png"))
+        # the show layer (P-43): the very first frame and the twist are drawn too
+        turn = page.evaluate("() => window.F.turnAt")
+        for tag, t in (("opening", 0.0), *((("twist", turn + 0.5),) if turn is not None and turn > 0 else ())):
+            page.evaluate("t => window.F.render(t)", t)
+            rep.samples += 1
+            if page.evaluate(STATS_JS) < 1.5:
+                rep.blank.append(f"{tag} at {t:.1f}s")
+            if keep:
+                page.screenshot(path=str(keep / f"{'s00' if tag == 'opening' else 's98'}-{tag}.png"))
         rep.errors = list(dict.fromkeys(page.evaluate("() => window.__FILM_ERRORS.slice()") + page_errors))
         b.close()
         # a text cut in one sample only (a camera passing over it) is motion; cut at middle AND end, it is a defect

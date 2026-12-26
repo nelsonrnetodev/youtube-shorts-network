@@ -197,7 +197,7 @@
     if (p <= 0) return 0;
     const size = o.size || 48, w = F.measure(g, s, o);
     const x0 = o.align === "center" ? x - w / 2 : o.align === "right" ? x - w : x;
-    g.save(); g.beginPath(); g.rect(x0 - 20, y - size * 1.15, w + 40, size * 1.45); g.clip();
+    g.save(); g.beginPath(); g.rect(x0 - 240, y - size * 1.15, w + 480, size * 1.45); g.clip();
     F.text(g, s, x, y + (1 - E.out3(p)) * size * 1.2, o); g.restore(); return w;
   };
   F.typed = (s, p) => s.slice(0, Math.round(String(s).length * F.clamp(p)));
@@ -320,6 +320,8 @@
   };
   /** st: {family, size, weight, color, hi, y, box, boxColor, upper, maxWords, maxChars, align, x, enter: 'rise'|'pop'|'type'|'cut', stroke, lw} */
   F.captions = (g, t, st) => {
+    if (F.quiet && F.quiet(t)) return;
+    if (F.capStyle) st = F.capStyle(st);
     const gs = capGroups(st.maxWords || 5, st.maxChars || 28);
     let gi = -1;
     for (let k = 0; k < gs.length; k++) if (t >= gs[k][0].start - 0.06) gi = k;
@@ -342,8 +344,12 @@
       if (st.enter === "type" ? t < w.start - 0.02 : false) { x += widths[k] + space; return; }
       const p = st.enter === "cut" ? 1 : E.out3(appear);
       const dy = st.enter === "rise" || !st.enter ? (1 - p) * o.size * 0.35 : 0;
-      F.text(g, w.s, x, y + dy, { ...o, color: lit ? st.hi || st.color : st.color, alpha: st.enter === "cut" ? 1 : 0.25 + 0.75 * p,
-        stroke: st.stroke, lw: st.lw, shadow: st.shadow, blur: st.blur });
+      const pop = st.enter === "pop" ? 1 + 0.3 * (1 - p) : 1;
+      if (lit && st.tag) { g.fillStyle = st.tag; F.rrect(g, x - 12, y - o.size * 0.86, widths[k] + 24, o.size * 1.14, 12); g.fill(); }
+      if (pop !== 1) { g.save(); g.translate(x + widths[k] / 2, y); g.scale(pop, pop); g.translate(-x - widths[k] / 2, -y); }
+      F.text(g, w.s, x, y + dy, { ...o, color: lit ? (st.tag ? st.tagInk : st.hi || st.color) : st.color, alpha: st.enter === "cut" ? 1 : 0.25 + 0.75 * p,
+        stroke: lit && st.tag ? null : st.stroke, lw: st.lw, shadow: lit && st.tag ? null : st.shadow, blur: st.blur });
+      if (pop !== 1) g.restore();
       if (lit && st.underline) { g.fillStyle = st.underline; g.fillRect(x, y + 10, widths[k] * E.out3(F.seg(t, w.start, w.start + 0.18)), 6); }
       x += widths[k] + space;
     });
@@ -353,10 +359,13 @@
   let cv = null, g = null, bufA = null, bufB = null;
   F.ctx = () => g;
   const shotIndex = (t) => { let i = 0; for (let k = 0; k < D.shots.length; k++) if (t >= D.shots[k].t0) i = k; return i; };
-  F.drawShot = (ctx, kit, s, t) => {
+  F.drawShot = (ctx, kit, s, t, still = false) => {
     const fn = kit.shots[s.kind] || kit.shots[kit.fallback];
     const dur = Math.max(0.01, s.t1 - s.t0);
     ctx.save();
+    const z = F.punch && !still ? F.punch(s, t) : 1;   // the show layer's punch-ins (P-43)
+    const [fz, fr] = F.framing ? F.framing() : [1, 0];
+    if (z * fz !== 1 || fr) { ctx.translate(W / 2, 800); if (fr) ctx.rotate(fr); ctx.scale(z * fz, z * fz); ctx.translate(-W / 2, -800); }
     const e = { lt: t - s.t0, dur, p: F.clamp((t - s.t0) / dur), kit, F };
     try { fn(ctx, s, t, e); }
     catch (err) {   // never leave a stale or empty frame: redraw with the kit's fallback shot, else its ground
@@ -408,16 +417,18 @@
     else if (pv && t < s.t0 + X / 2) { A = pv; B = s; p = F.seg(t, s.t0 - X / 2, s.t0 + X / 2); }
     g.setTransform(1, 0, 0, 1, 0, 0); g.globalAlpha = 1; g.globalCompositeOperation = "source-over";
     g.fillStyle = kit.ground || "#000"; g.fillRect(0, 0, W, H);
-    if (A && kit.transition && p > 0 && p < 1) {
+    const cut = (B && F.cutFor && F.cutFor(B)) || kit.transition;   // this film's cut, or the kit's own
+    if (A && cut && p > 0 && p < 1) {
       const a = bufA.getContext("2d"), b = bufB.getContext("2d");
       a.setTransform(1, 0, 0, 1, 0, 0); b.setTransform(1, 0, 0, 1, 0, 0);
       a.clearRect(0, 0, W, H); b.clearRect(0, 0, W, H);
       F.drawShot(a, kit, A, t); F.drawShot(b, kit, B, t);
-      g.save(); try { kit.transition(g, bufA, bufB, E.io3(p), { A, B, t, p }); } catch (err) { F.fail("transition " + A.i, err); g.drawImage(p < 0.5 ? bufA : bufB, 0, 0); } g.restore();
+      g.save(); try { cut(g, bufA, bufB, E.io3(p), { A, B, t, p }); } catch (err) { F.fail("transition " + A.i, err); g.drawImage(p < 0.5 ? bufA : bufB, 0, 0); } g.restore();
     } else {
       F.drawShot(g, kit, p >= 1 && B ? B : s, t);
     }
     if (kit.overlay) { g.save(); try { kit.overlay(g, t, s); } catch (err) { F.fail("overlay", err); } g.restore(); }
+    if (F.show) { g.save(); try { F.show(g, t); } catch (err) { F.fail("show", err); } g.restore(); }
   };
   F.start = () => {
     cv = document.getElementById("film");

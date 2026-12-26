@@ -144,6 +144,12 @@ retention:
 cta:
   shorts: "Series tags (One Decision #N) + related-video link to the next Case File episode"
   community: "Pinned comment: 'Which company's decision should we open next?'"
+  subscribe:   # the spoken subscribe call of every film, rotated (P-43): show = on screen, say = spoken
+    - {show: "One decision a day", say: "Subscribe for one business decision every day."}
+    - {show: "What did it cost?", say: "Subscribe. Tomorrow, another decision and its price."}
+    - {show: "The next gamble", say: "Subscribe to see who gambles next."}
+    - {show: "Open the ledger daily", say: "Subscribe, and we open the ledger again tomorrow."}
+    - {show: "Smart move or disaster?", say: "Subscribe, and judge the next big move yourself."}
 growth:
   - "News-hook rule: when a company makes headlines, publish its 'one decision' within 72 h"
   - "Series by industry (airlines, retail, games) to build playlists"

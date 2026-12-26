@@ -10,6 +10,7 @@ from __future__ import annotations
 import json
 import re
 
+from core.agents import variety
 from core.production.motion import explainer, film_catalog
 
 NETWORK_RULES = """Network rules (non-negotiable):
@@ -187,9 +188,10 @@ def film(cfg: dict) -> bool:
 def scene_rules(cfg: dict) -> tuple[str, str, str]:
     """(scene order rule, what the picture is, the scene list) for the writer and the reviewer."""
     if film(cfg):
-        ch, close = cfg["id"], film_catalog.closing(cfg["id"])
-        order = (f"Scene 1 is the hook: open on the most striking shot for the first sentence. The last scene is a [{close}: ...] "
-                 f"shot (the payoff). Never use the same shot kind more than twice in a row")
+        ch, close = cfg["id"], " or ".join(f"[{k}: ...]" for k in film_catalog.closings(cfg["id"]))
+        order = (f"Scene 1 is the hook: open on the most striking shot for the first sentence. The story ends on a {close} "
+                 f"shot (the payoff), and after it comes the [{film_catalog.FOLLOW}: ...] scene. Never use the same shot kind twice in a row "
+                 "unless the picture changes completely")
         look = (f"The video is drawn in code in this channel's own film language: {film_catalog.LOOK[ch]}. Each shot is a "
                 "moving scene, not a slide: choose the shot that SHOWS the action of the sentence, and keep on-screen text to "
                 "a few words (the narration carries the explanation). There are NO photos, real footage or third-party "
@@ -218,6 +220,7 @@ def writer_prompt(cfg: dict, brand: dict, topic: dict, words: tuple[int, int], f
     facts = "" if is_fic else ("Verified facts (the ONLY facts you may state; cite their ids):\n" +
                                json.dumps([{k: f[k] for k in ("id", "claim", "quote", "source_url")} for f in topic["facts"]],
                                           ensure_ascii=False))
+    opening_json = '"shape": "...", "opening": {"kind": "...", "text": "..."}, ' if film(cfg) else ""
     fix = ""
     if feedback:
         fix = ("\n\nThe reviewer sent the previous draft back. Fix every point, keep what worked:\n- " + "\n- ".join(feedback) +
@@ -231,7 +234,7 @@ Write one Short.
 - Narration: {words[0]}-{words[1]} words in total, in the channel's tone and narration direction. First sentence is the hook
   (use the channel hook template named in "hook"). Short spoken sentences. Write numbers as digits ("1.3 million", "109").
   End with a line that pays off the hook{'. Never say "this is fiction" or "true story": the description labels it and the film closes on the channel end title' if is_fic else ''}.
-- 5 to 8 scenes. {order}. Pick the scene type that SHOWS what the narration
+- {"6 to 9" if film(cfg) else "5 to 8"} scenes. {order}. Pick the scene type that SHOWS what the narration
   says at that moment. Every on-screen word or number must also be spoken in that scene's narration.
 - {'No facts are needed: it is an original story. No real people, brands or places presented as real events.' + chr(10) + '  The narrator is ' + PROTAGONIST + ', in first person. He says his own name at least once, and wherever the story shows or speaks his name (a tag, a note, a voice, a message) it is written ' + PROTAGONIST + ', never "my name".' if is_fic else 'Every factual sentence must be supported by the verified facts; list the fact ids you used.'}
 - Title: under 70 characters, curiosity without deceit, no hashtags, no all-caps words.
@@ -241,9 +244,9 @@ Write one Short.
   or rounded. Do not compute new figures (ratios, "26 times", differences): unverifiable arithmetic is not allowed.
 
 {scene_help}
-
+{chr(10) + variety.prompt(cfg, variety.past(cfg["id"])) + chr(10) if film(cfg) else ""}
 Reply with JSON only:
-{{"title": "...", "format": "{topic.get('format', 'F1')}", "hook": "{topic.get('hook', 'H1')}", "pillar": "...",
+{{"title": "...", {opening_json}"format": "{topic.get('format', 'F1')}", "hook": "{topic.get('hook', 'H1')}", "pillar": "...",
   "unique_insight": "the one idea only this video has, in one sentence of 8+ words",
   "description": "1-2 sentences, NO links, URLs or website addresses (sources are added by name later)", "tags": ["...", "..."], "fact_ids": ["f1"],
   "scenes": [{{"direction": "[{'kind' if film(cfg) else 'hook'}: ...]", "narration": "..."}}]}}{fix}"""
@@ -264,6 +267,8 @@ def reviewer_prompt(cfg: dict, brand: dict, topic: dict, draft: dict, problems: 
 
 {scene_rules(cfg)[2] if film(cfg) else ""}
 
+{variety.prompt(cfg, variety.past(cfg["id"], skip_title=str(draft.get("title", "")))) if film(cfg) else ""}
+
 Draft (JSON): {json.dumps(draft, ensure_ascii=False)}
 Problems found by the automatic checks: {json.dumps(problems)}
 
@@ -276,6 +281,9 @@ Score each 1-10 and decide:
 - policy: YouTube policies and the network rules (title true to the video, no advice, no gore/profanity)
 - visuals: each scene direction shows what is being said at that moment; on-screen words are spoken; shots vary and
   tell the story with action, not slides of text
+- retention: the opening line stops a thumb, every scene adds something new, the twist lands in the middle, the answer is held
+  back until the payoff, the subscribe call is short; and the film is clearly different from the channel's last ones
+  (a problem that starts with "too similar:" must be fixed: reorder or change shots, reword the title)
 You are also the editor, and there is no second round (P-30): if a problem can be fixed by rewording within the
 verified facts (an overstated line, an unspoken on-screen word, a weak hook, a line that is too long), fix it yourself
 in the draft with the smallest edit that works, keep the writer's voice, then score the FIXED draft. Never add a fact,
@@ -284,11 +292,11 @@ a number or a source that is not in the verified facts. Verdict "pass" if the fi
 
 Reply with JSON only (with "draft": the full fixed draft, the same JSON shape as above, or null if unchanged):
 {{"verdict": "pass|reject", "scores": {{"accuracy": 0, "originality": 0, "hook": 0, "clarity": 0, "brand_fit": 0,
-  "policy": 0, "visuals": 0}}, "issues": ["..."], "edits": ["what you changed"], "draft": null}}"""
+  "policy": 0, "visuals": 0, "retention": 0}}, "issues": ["..."], "edits": ["what you changed"], "draft": null}}"""
     return system, user
 
 
-PASS_MIN = {"accuracy": 8, "policy": 9, "originality": 7, "hook": 7, "clarity": 7, "brand_fit": 7, "visuals": 7}
+PASS_MIN = {"accuracy": 8, "policy": 9, "originality": 7, "hook": 7, "clarity": 7, "brand_fit": 7, "visuals": 7, "retention": 7}
 
 
 def passes(review: dict) -> bool:
@@ -305,9 +313,13 @@ ALLOWED = {"hook", "icon", "number", "compare", "steps", "date", "quote", "revea
 def validate(draft: dict, cfg: dict, topic: dict, words: tuple[int, int]) -> tuple[dict, list[str]]:
     """Repairs what is safe to repair (unknown icon -> a known one) and lists what is not."""
     problems: list[str] = []
+    history = variety.past(cfg["id"], skip_title=str(draft.get("title", ""))) if film(cfg) else []
+    if film(cfg):   # the opening line and the subscribe call are never missing (P-43)
+        draft = variety.repair(draft, cfg, history)
     scenes = draft.get("scenes") or []
-    if not 4 <= len(scenes) <= 10:
-        problems.append(f"{len(scenes)} scenes (need 5-8)")
+    story = [s for s in scenes if not str(s.get("direction", "")).strip().startswith(f"[{film_catalog.FOLLOW}:")]
+    if not 4 <= len(story) <= 10:
+        problems.append(f"{len(story)} scenes (need 5-9)")
     icons = set(icon_choices())
     facts = {f["id"]: f for f in topic.get("facts", [])}
     fact_numbers = set()
@@ -326,8 +338,8 @@ def validate(draft: dict, cfg: dict, topic: dict, words: tuple[int, int]) -> tup
             if film(cfg):
                 if "=" in body.split(";")[0]:
                     problems.append(f"scene {k + 1}: '=' inside an argument (use ; key=value)")
-                if k == len(scenes) - 1 and kind != film_catalog.closing(cfg["id"]):
-                    problems.append(f"last scene must be a {film_catalog.closing(cfg['id'])} shot")
+                if k == len(story) - 1 and kind not in film_catalog.closings(cfg["id"]):
+                    problems.append(f"last scene must be a {' or '.join(film_catalog.closings(cfg['id']))} shot (before the subscribe call)")
                 # shot schema (P-31): repair names the kit can draw, flag what the shot cannot show
                 body, _notes, bad_args = film_catalog.review(cfg["id"], kind, body)
                 problems += [f"scene {k + 1}: {x}" for x in bad_args]
@@ -373,7 +385,13 @@ def validate(draft: dict, cfg: dict, topic: dict, words: tuple[int, int]) -> tup
                 problems.append(f"prop {p!r} is neither drawn by the channel nor described in the topic's props")
         if len(new) > MAX_NEW_PROPS:
             problems.append(f"{len(new)} new props (at most {MAX_NEW_PROPS} per video)")
-    n = sum(len(re.findall(r"[A-Za-z0-9']+", s["narration"])) for s in fixed)
+    if film(cfg):
+        problems += variety.problems(draft, cfg, history)
+        text = draft["opening"]["text"]
+        missing = [] if fiction(cfg) else sorted(n for n in {x.replace(",", "") for x in re.findall(r"\d+(?:[.,]\d+)*", text)} if _counts(n) and not supported(n, fact_numbers))
+        if missing:
+            problems.append(f"opening line: numbers {missing} are not in the verified facts")
+    n = sum(len(re.findall(r"[A-Za-z0-9']+", s["narration"])) for s in fixed if not s["direction"].startswith(f"[{film_catalog.FOLLOW}:"))
     if not words[0] * 0.85 <= n <= words[1] * 1.15:
         problems.append(f"narration is {n} words (target {words[0]}-{words[1]})")
     title = str(draft.get("title", ""))

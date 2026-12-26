@@ -1,6 +1,7 @@
 """Daily metrics from the YouTube Analytics API (v2), Shorts only.
 
-Two reports per channel, both filtered to `creatorContentType==SHORTS`:
+Two reports per channel. Neither filters by content type: every upload of these channels is a Short, and the
+API refused `creatorContentType==SHORTS` on the daily report (HTTP 400, every day until 2026-12-26):
 * channel totals by day  -> metrics_daily(youtube_id='')
 * each video uploaded by this pipeline in the last 90 days, by day -> metrics_daily(youtube_id=...)
 
@@ -45,9 +46,9 @@ def get(url: str, token: str) -> dict:
         raise AnalyticsError(f"HTTP {e.code}: {e.read()[:300].decode(errors='replace')}") from None
 
 
-def report_url(start: date, end: date, metrics: list[str], filters: str) -> str:
+def report_url(start: date, end: date, metrics: list[str], filters: str = "") -> str:
     q = {"ids": "channel==MINE", "startDate": start.isoformat(), "endDate": end.isoformat(),
-         "metrics": ",".join(metrics), "dimensions": "day", "filters": filters, "sort": "day"}
+         "metrics": ",".join(metrics), "dimensions": "day", "sort": "day", **({"filters": filters} if filters else {})}
     return API + "?" + urllib.parse.urlencode(q)
 
 
@@ -75,12 +76,11 @@ def ingest_channel(con: sqlite3.Connection, channel_id: str, token: str, *, end:
     end = end or date.today() - timedelta(days=1)
     start = end - timedelta(days=days - 1)
     metrics = METRICS + (["estimatedRevenue"] if revenue else [])
-    n = store(con, channel_id, "", rows(fetch(report_url(start, end, metrics, "creatorContentType==SHORTS"), token)))
+    n = store(con, channel_id, "", rows(fetch(report_url(start, end, metrics), token)))
     since = (end - timedelta(days=90)).isoformat()
     vids = con.execute("SELECT youtube_id FROM videos WHERE channel_id=? AND youtube_id IS NOT NULL AND publish_at>=?",
                        (channel_id, since)).fetchall()
     for v in vids:
-        # Per-video reports do not take creatorContentType; every pipeline video is a Short.
         url = report_url(start, end, [m for m in metrics if m != "estimatedRevenue"], f"video=={v['youtube_id']}")
         n += store(con, channel_id, v["youtube_id"], rows(fetch(url, token)))
     log(con, "metrics_ingested", f"{n} rows {start}..{end}", channel_id)

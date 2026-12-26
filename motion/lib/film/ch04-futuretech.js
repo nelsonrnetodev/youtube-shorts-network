@@ -7,19 +7,29 @@
  */
 (function () {
   const F = window.F, E = F.ease, W = F.W, H = F.H, TAU = F.TAU;
-  const C = { night: "#07050F", uv: "#7B2FF7", mint: "#00F5A0", lav: "#E6E6FA", mag: "#FF2E88", deep: "#140A2E" };
+  // the channel's own colours, then this channel's other looks (P-43: films rotate them)
+  const C = F.palette({ night: "#07050F", uv: "#7B2FF7", mint: "#00F5A0", lav: "#E6E6FA", mag: "#FF2E88", deep: "#140A2E" }, {
+    amber: { night: "#140900", uv: "#FF6A00", mint: "#FFD23F", lav: "#FFF1DC", mag: "#FF3D3D", deep: "#331500" },
+    ice: { night: "#00101C", uv: "#0094FF", mint: "#7DF9FF", lav: "#E8F7FF", mag: "#FF5DA2", deep: "#00304F" },
+    acid: { night: "#06140A", uv: "#1FA34A", mint: "#D4FF3A", lav: "#F1FFE6", mag: "#FF7A1A", deep: "#0C3318" },
+    crimson: { night: "#17030B", uv: "#FF1F5A", mint: "#FFE1E8", lav: "#FFEFF3", mag: "#33D6FF", deep: "#420A20" },
+  });
   const FONT = { d: "Sora", n: "Orbitron" };
   const CY = 760, PAD = 1240, FOCAL = 1500;
 
   // ---------------------------------------------------------------- the lab
   const lab = (g, t, o = {}) => {
     const hz = o.hz == null ? 1010 : o.hz, tilt = o.tilt || 0;
-    const sky = g.createLinearGradient(0, 0, 0, hz); sky.addColorStop(0, C.night); sky.addColorStop(1, "#1A0B3A");
+    const sky = g.createLinearGradient(0, 0, 0, hz); sky.addColorStop(0, C.night); sky.addColorStop(1, F.mix(C.night, C.uv, 0.2));
     g.fillStyle = sky; g.fillRect(0, 0, W, hz + 2);
-    const fl = g.createLinearGradient(0, hz, 0, H); fl.addColorStop(0, "#160A30"); fl.addColorStop(1, "#05030B");
+    const fl = g.createLinearGradient(0, hz, 0, H); fl.addColorStop(0, F.mix(C.night, C.uv, 0.16)); fl.addColorStop(1, F.mix(C.night, "#000000", 0.35));
     g.fillStyle = fl; g.fillRect(0, hz, W, H - hz);
     // perspective floor grid, crawling toward the viewer (continuous motion)
     g.save(); g.globalCompositeOperation = "lighter";
+    const room = F.look ? (F.look.n || 0) % 3 : 0;   // three labs: the grid floor, a ring tunnel, a wall of signal dots
+    if (room === 1) for (let k = 0; k < 11; k++) { const d = ((k + t * 0.3) % 11) / 11, r = 60 + 1300 * d * d; g.strokeStyle = F.rgba(C.uv, 0.42 * d); g.lineWidth = 2 + 7 * d; g.save(); g.translate(W / 2, CY); g.rotate(d * 2 + t * 0.08); g.beginPath(); for (let q = 0; q <= 6; q++) g.lineTo(Math.cos(q / 6 * TAU) * r, Math.sin(q / 6 * TAU) * r); g.stroke(); g.restore(); }
+    if (room === 2) for (let y = 0; y < 27; y++) for (let x = 0; x < 15; x++) { const a = 0.10 + 0.42 * Math.pow(0.5 + 0.5 * Math.sin(x * 0.7 - y * 0.45 + t * 1.6), 4); g.fillStyle = F.rgba(C.uv, a); g.fillRect(36 + x * 72 - 4, 30 + y * 72 - 4, 8 + a * 14, 8 + a * 14); }
+    if (room === 0) {
     const vx = W / 2 + tilt * 200;
     for (let k = -14; k <= 14; k++) {
       g.strokeStyle = F.rgba(C.uv, 0.22); g.lineWidth = 2; g.beginPath(); g.moveTo(vx, hz); g.lineTo(W / 2 + k * 260, H + 200); g.stroke();
@@ -28,6 +38,7 @@
     for (let k = 0; k < 14; k++) {
       const d = (k + crawl) / 14, y = hz + (H - hz) * d * d;
       g.strokeStyle = F.rgba(C.uv, 0.08 + 0.25 * d); g.lineWidth = 1 + 2 * d; g.beginPath(); g.moveTo(0, y); g.lineTo(W, y); g.stroke();
+    }
     }
     // horizon glow
     const hg = g.createRadialGradient(W / 2, hz, 10, W / 2, hz, 700); hg.addColorStop(0, F.rgba(C.uv, 0.35)); hg.addColorStop(1, "rgba(0,0,0,0)");
@@ -136,14 +147,14 @@
   /** draw a point cloud; a = assembly 0..1 (0 scattered, 1 formed), out = dissolve 0..1 */
   const cloud = (g, pts, v, a, t, o = {}) => {
     g.save(); g.globalCompositeOperation = "lighter";
-    const col = o.color || C.mint, alt = o.alt || C.lav, sz = o.size || 3.2;
+    const col = o.color || C.mint, alt = o.alt || C.lav, sz = (o.size || 3.2) * (F.look ? 1.5 : 1);   // a phone needs heavier points (P-43)
     for (const q of pts) {
       const k = E.io3(F.clamp((a - q.d) / 0.45)), out = o.out ? E.in3(F.clamp((o.out - q.d * 0.6) / 0.4)) : 0;
       const j = Math.sin(t * 3 + q.c * 40) * 2.5;
       let p = [F.lerp(q.s[0], q.p[0], k) + j, F.lerp(q.s[1], q.p[1], k), F.lerp(q.s[2], q.p[2], k)];
       if (out > 0) p = [F.lerp(p[0], q.s[0] * 0.6, out), F.lerp(p[1], p[1] - 900, out), F.lerp(p[2], q.s[2], out)];
       const [x, y, s, z] = proj(p, v); if (s <= 0 || y < -50 || y > H + 50) continue;
-      const lum = F.clamp(0.25 + 0.75 * (1 - (z + 300) / 700)) * (0.35 + 0.65 * k) * (1 - out);
+      const lum = F.clamp((F.look ? 0.5 : 0.25) + 0.75 * (1 - (z + 300) / 700)) * (0.35 + 0.65 * k) * (1 - out);
       g.fillStyle = F.rgba(q.c > 0.86 ? alt : col, lum); const r = sz * s * (k < 1 ? 1.6 - 0.6 * k : 1); g.fillRect(x - r / 2, y - r / 2, r, r);
     }
     g.restore();
@@ -354,5 +365,6 @@
   };
   const API = { C, FONT, TAU };
   const adopt = (n, fn) => { KNOWN_SHAPES.add(n); PTS[n] = fn; };
-  F.kits["ch04-futuretech"] = { shots, transition, overlay, adopt, api: API, fallback: "device", xfade: 0.4, ground: C.night };
+  F.kits["ch04-futuretech"] = { dull: ["date", "quote", "bars"], theme: { bg: C.night, ink: C.lav, hot: C.uv, hotText: C.mint, family: FONT.d, weight: 700, text: FONT.d, textWeight: 700 },
+    shots, transition, overlay, adopt, api: API, fallback: "device", xfade: 0.4, ground: C.night };
 })();

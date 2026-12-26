@@ -39,7 +39,8 @@ Their instructions are generated from the channel's own config and the network r
   - every figure shown or spoken (10 or more, or with decimals) is in a verified fact; rounding within 1% is allowed;
   - nothing refers to images, photos or footage, because the video is motion graphics only;
   - icons exist;
-  - the hook comes first and the reveal last;
+  - the hook comes first, the channel's closing shot ends the story and the `[follow: ...]` subscribe scene comes after it (added by the code when missing);
+  - it differs from the channel's last films ("too similar:" problems) and turns in the middle (`core/agents/variety.py`, P-43);
   - the length fits the format;
   - the text is English.
 - **Review thresholds.** The reviewer must give accuracy ≥ 8, policy ≥ 9 and every other score ≥ 7.

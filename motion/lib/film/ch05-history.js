@@ -7,16 +7,24 @@
  */
 (function () {
   const F = window.F, E = F.ease, W = F.W, H = F.H, TAU = F.TAU;
-  const C = { parch: "#E8DCC2", parch2: "#D9C9A6", ink: "#2E2418", red: "#8C1C13", brass: "#B8860B", dust: "#5C5346" };
+  // the channel's own colours, then this channel's other looks (P-43: films rotate them)
+  const C = F.palette({ parch: "#E8DCC2", parch2: "#D9C9A6", ink: "#2E2418", red: "#8C1C13", brass: "#B8860B", dust: "#5C5346" }, {
+    cyanotype: { parch: "#1B4470", parch2: "#153659", ink: "#EAF2FA", red: "#FFB347", brass: "#E8C468", dust: "#B7CCE2" },
+    sanguine: { parch: "#F1D3BE", parch2: "#E3BC9F", ink: "#6E2114", red: "#1F4E5F", brass: "#B5651D", dust: "#8E5646" },
+    scraper: { parch: "#1D1A16", parch2: "#2A261F", ink: "#F0E6CF", red: "#E0523C", brass: "#D9A441", dust: "#A89C86" },
+    sage: { parch: "#CBD5B8", parch2: "#B6C3A0", ink: "#1F3024", red: "#A3341F", brass: "#9A7B1C", dust: "#4F6152" },
+  });
+  const PLATE = F.shade(C.parch, 0.1);   // the page under a drawn shape
+  const CARD = F.shade(C.parch, F.rgb(C.parch)[1] < 110 ? -0.32 : 0.35);   // slips, ribbons and the lens: lighter paper, or darker on a dark page
   const FONT = { d: "Libre Baskerville", t: "Special Elite" };
   const CY = 800;
 
   // ---------------------------------------------------------------- paper
   const parchTex = () => F.texture("parch", 540, 960, (g, w, h) => {
-    const img = g.createImageData(w, h);
+    const img = g.createImageData(w, h), tint = F.rgb(C.parch);
     for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) {
       const n = F.fbm(x / 90, y / 90, 2, 4), f = F.fbm(x / 3, y / 40, 5, 2), k = (y * w + x) * 4, v = 0.95 + n * 0.05 + f * 0.035;
-      img.data[k] = 232 * v; img.data[k + 1] = 220 * v; img.data[k + 2] = 194 * v; img.data[k + 3] = 255;
+      img.data[k] = tint[0] * v; img.data[k + 1] = tint[1] * v; img.data[k + 2] = tint[2] * v; img.data[k + 3] = 255;
     }
     g.putImageData(img, 0, 0);
   });
@@ -27,7 +35,7 @@
     g.strokeStyle = F.rgba(C.red, 0.35); g.lineWidth = 2; g.beginPath(); g.moveTo(92, 0); g.lineTo(92, H); g.moveTo(100, 0); g.lineTo(100, H); g.stroke();
     if (o.page != null) F.text(g, `— ${["I", "II", "III", "IV", "V", "VI", "VII", "VIII", "IX", "X", "XI", "XII"][o.page % 12]} —`, W / 2, 250, { family: FONT.d, size: 30, weight: 400, style: "italic", color: F.rgba(C.ink, 0.6), align: "center" });
   };
-  const vign = (g) => F.vignette(g, 0.42, "#3A2A14", 0.5);
+  const vign = (g) => F.vignette(g, 0.42, F.mix(C.parch, "#000000", 0.75), 0.5);
   /** the engraved plate: double rule, corner ornaments and a sky of fine horizontal lines */
   const frame = (g, t, p, o = {}) => {
     const x0 = 120, y0 = o.y0 || 300, x1 = W - 120, y1 = o.y1 || 1330;
@@ -39,7 +47,7 @@
     for (const [cx, cy] of [[x0, y0], [x1, y0], [x1, y1], [x0, y1]]) { const a = F.seg(p, 0.7, 1); if (a > 0) { F.circle(g, cx, cy, 16 * a, C.parch, C.ink, 3); F.circle(g, cx, cy, 6 * a, C.red); } }
   };
   /** knock the sky out under a shape so the engraving reads as solid */
-  const solid = (g, path, a = 1) => { if (a <= 0) return; g.save(); g.globalAlpha *= F.clamp(a); g.fillStyle = "#EADFC6"; g.beginPath(); path(g); g.fill(); g.restore(); };
+  const solid = (g, path, a = 1) => { if (a <= 0) return; g.save(); g.globalAlpha *= F.clamp(a); g.fillStyle = PLATE; g.beginPath(); path(g); g.fill(); g.restore(); };
   const SIZE = { trajectory: 0.66, burn: 0.8, ship: 0.85, crowd: 0.85, tower: 0.95, gear: 0.95 };
 
   // ---------------------------------------------------------------- engraving primitives
@@ -219,7 +227,7 @@
   // ---------------------------------------------------------------- archival paper
   const sheet = (g, x, y, w, h, rot, fn) => {
     g.save(); g.translate(x, y); g.rotate(rot);
-    g.shadowColor = "rgba(40,25,5,0.35)"; g.shadowBlur = 24; g.shadowOffsetY = 10; g.fillStyle = "#F4ECD8"; g.fillRect(-w / 2, -h / 2, w, h); g.shadowColor = "transparent";
+    g.shadowColor = "rgba(40,25,5,0.35)"; g.shadowBlur = 24; g.shadowOffsetY = 10; g.fillStyle = CARD; g.fillRect(-w / 2, -h / 2, w, h); g.shadowColor = "transparent";
     g.strokeStyle = F.rgba(C.dust, 0.25); g.lineWidth = 1; for (let yy = -h / 2 + 60; yy < h / 2; yy += 44) { g.beginPath(); g.moveTo(-w / 2 + 30, yy); g.lineTo(w / 2 - 30, yy); g.stroke(); }
     fn(g, w, h); g.restore();
   };
@@ -236,7 +244,7 @@
     if (p <= 0) return; const o = { family: FONT.d, size, weight: 700 }, w = Math.min(900, F.measure(g, txt, o) + 120), z = F.fit(g, txt, 840, o);
     g.save(); g.globalAlpha = F.clamp(p * 2);
     const half = (w / 2) * E.out3(p);
-    g.fillStyle = "#F1E6CC"; g.beginPath(); g.moveTo(W / 2 - half - 40, y - 60); g.lineTo(W / 2 + half + 40, y - 60); g.lineTo(W / 2 + half + 10, y + 1); g.lineTo(W / 2 + half + 40, y + 50); g.lineTo(W / 2 - half - 40, y + 50); g.lineTo(W / 2 - half - 10, y + 1); g.closePath(); g.fill();
+    g.fillStyle = CARD; g.beginPath(); g.moveTo(W / 2 - half - 40, y - 60); g.lineTo(W / 2 + half + 40, y - 60); g.lineTo(W / 2 + half + 10, y + 1); g.lineTo(W / 2 + half + 40, y + 50); g.lineTo(W / 2 - half - 40, y + 50); g.lineTo(W / 2 - half - 10, y + 1); g.closePath(); g.fill();
     g.strokeStyle = C.ink; g.lineWidth = 3; g.stroke();
     g.beginPath(); g.rect(W / 2 - half, y - 70, half * 2, 130); g.clip();
     F.text(g, txt, W / 2, y + 20, { ...o, size: z, color: C.ink, align: "center" }); g.restore();
@@ -244,7 +252,7 @@
   /** brass loupe: magnifies whatever draw(g) paints, around screen point (lx, ly) */
   const loupe = (g, lx, ly, r, mag, draw) => {
     g.save(); g.beginPath(); g.arc(lx, ly, r, 0, TAU); g.clip();
-    g.fillStyle = "#EFE3C8"; g.fillRect(lx - r, ly - r, r * 2, r * 2);
+    g.fillStyle = CARD; g.fillRect(lx - r, ly - r, r * 2, r * 2);
     g.translate(lx, ly); g.scale(mag, mag); g.translate(-lx, -ly); const wt = F.watch; F.watch = false; draw(g); F.watch = wt;   // clipped by the lens: not a cut text
     g.restore();
     const gl = g.createRadialGradient(lx - r * 0.4, ly - r * 0.4, 0, lx, ly, r); gl.addColorStop(0, "rgba(255,255,255,0.25)"); gl.addColorStop(0.7, "rgba(255,255,255,0)"); gl.addColorStop(1, "rgba(60,40,10,0.25)");
@@ -279,7 +287,7 @@
     const [sp0] = F.spoken(s); paper(g, t, { page: s.i });
     camPlate(g, t, s, e, F.kv(s, "draw", "gear"), { z0: 1.12, z1: 0.96, etch: 0.75 });
     cartouche(g, F.arg(s, 0, ""), 300, F.seg(t, sp0 + 0.2, sp0 + 1.0));
-    const l = F.arg(s, 1, ""); if (l) F.text(g, F.typed(l, F.seg(t, sp0 + 1.0, sp0 + 2.2)), W / 2, 1300, { family: FONT.d, size: 42, weight: 400, style: "italic", color: C.ink, align: "center", stroke: "#EADFC6", lw: 10 });
+    const l = F.arg(s, 1, ""); if (l) F.text(g, F.typed(l, F.seg(t, sp0 + 1.0, sp0 + 2.2)), W / 2, 1300, { family: FONT.d, size: 42, weight: 400, style: "italic", color: C.ink, align: "center", stroke: PLATE, lw: 10 });
     vign(g);
   };
   /** [split: Ground | English units | Onboard | Metric] — two archival sheets disagree */
@@ -306,7 +314,7 @@
     g.save(); g.globalAlpha = 0.35; g.translate(W / 2, CY); g.scale(0.9, 0.9); plate(g, F.kv(s, "draw", "document"), 1, t, { fly: 0.55 }); g.restore();
     const feed = F.tw(t, s.t0, sp1, E.lin), len = 260 + feed * 900, rot = -0.04;
     g.save(); g.translate(W / 2, 330); g.rotate(rot);
-    g.shadowColor = "rgba(40,25,5,0.3)"; g.shadowBlur = 18; g.fillStyle = "#F7F0DC"; g.fillRect(-330, 0, 660, len); g.shadowColor = "transparent";
+    g.shadowColor = "rgba(40,25,5,0.3)"; g.shadowBlur = 18; g.fillStyle = CARD; g.fillRect(-330, 0, 660, len); g.shadowColor = "transparent";
     for (let y = 30; y < len; y += 36) { g.fillStyle = F.rgba(C.dust, 0.25); F.circle(g, -280, y, 5, F.rgba(C.dust, 0.25)); F.circle(g, 280, y, 5, F.rgba(C.dust, 0.25)); }
     const lines = [F.kv(s, "head", "TELEGRAM"), F.arg(s, 1, ""), "", F.arg(s, 0, "").toUpperCase()];
     lines.forEach((l, k) => { const y0 = len - 120 - (lines.length - 1 - k) * 70; if (y0 < 40) return; typed(g, l, -250, y0, F.seg(t, sp0 + k * 0.6, sp0 + k * 0.6 + 1.2), k === 3 ? 58 : 40, k === 3 ? C.red : C.ink); });
@@ -390,10 +398,11 @@
     g.fillStyle = "#CDB98E"; g.fillRect(0, y + 22, W, 26); g.fillStyle = "rgba(255,255,255,0.35)"; g.fillRect(0, y + 26, W, 6);
   };
   const overlay = (g, t) => {
-    F.captions(g, t, { family: FONT.d, size: 50, weight: 700, color: C.ink, hi: C.red, y: 1500, maxWords: 4, maxChars: 24, enter: "rise", box: 0.82, boxColor: "rgba(244,236,216,0.9)", radius: 2, pad: 20 });
+    F.captions(g, t, { family: FONT.d, size: 50, weight: 700, color: C.ink, hi: C.red, y: 1500, maxWords: 4, maxChars: 24, enter: "rise", box: 0.82, boxColor: PLATE, radius: 2, pad: 20 });
     F.grain(g, t, 0.05, 15);
   };
   const API = { C, FONT, solid, ink, hatch, cross };
   const adopt = (n, fn) => { PLATES[n] = (g, p, t, o) => fn(g, p, t, API, o); };
-  F.kits["ch05-history"] = { shots, transition, overlay, adopt, api: API, fallback: "plate", xfade: 0.6, ground: C.parch };
+  F.kits["ch05-history"] = { dull: ["telex", "split", "loupe"], theme: { bg: C.parch, ink: C.ink, hot: C.red, family: FONT.d, weight: 700, text: FONT.d, textWeight: 700 },
+    shots, transition, overlay, adopt, api: API, fallback: "plate", xfade: 0.6, ground: C.parch };
 })();

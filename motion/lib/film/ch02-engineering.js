@@ -6,11 +6,17 @@
  */
 (function () {
   const F = window.F, E = F.ease, W = F.W, H = F.H, TAU = F.TAU;
-  const C = {
+  // the channel's own colours, then this channel's other looks (P-43: films rotate them)
+  const C = F.palette({
     paper: "#EFEBE2", paper2: "#E4DED2", grid: "rgba(40,48,60,0.07)", ink: "#26292E", ink2: "#5B616B", faint: "#9AA0A8",
     face: "#F7F4EC", side: "#DCD8CF", top: "#EEEBE4",
     load: "#E8A33A", motion: "#1E9E95", safe: "#3C63DB", fail: "#E2483F",
-  };
+  }, {
+    blueprint: { paper: "#123A6B", paper2: "#0E2F58", grid: "rgba(220,235,255,0.10)", ink: "#F2F7FF", ink2: "#B4CBE8", faint: "#7FA0C8", face: "#2C5C94", side: "#1F4A7D", top: "#3A6DA8", load: "#FFC145", motion: "#5FE3D3", safe: "#9DB8FF", fail: "#FF6B60" },
+    signal: { paper: "#FFC83D", paper2: "#F2B51F", grid: "rgba(60,40,0,0.10)", ink: "#1E1A12", ink2: "#5A4A1C", faint: "#8F7530", face: "#FFF3CF", side: "#EBD79B", top: "#FFE9B0", load: "#E4572E", motion: "#0F7F78", safe: "#2647B8", fail: "#C2281D" },
+    graphite: { paper: "#1D2026", paper2: "#15181D", grid: "rgba(255,255,255,0.06)", ink: "#F3F1EA", ink2: "#B3B7BF", faint: "#757B85", face: "#4A505B", side: "#363B44", top: "#5A616D", load: "#FFB02E", motion: "#35D0BF", safe: "#7C9BFF", fail: "#FF5A4F" },
+    mint: { paper: "#BFE8D6", paper2: "#A9DBC6", grid: "rgba(10,60,50,0.08)", ink: "#12332C", ink2: "#3D665C", faint: "#6F978C", face: "#F2FBF6", side: "#CFE9DE", top: "#E2F5EC", load: "#E8752B", motion: "#0E7C86", safe: "#3450C8", fail: "#D23A3A" },
+  });
   const FONT = { d: "IBM Plex Sans Condensed", m: "IBM Plex Mono" };
   const OY = 760; // where the camera puts its target
 
@@ -457,5 +463,6 @@
     F.grain(g, t, 0.035, 5);
   };
 
-  F.kits["ch02-engineering"] = { shots, transition, overlay, prepare, adopt, api: API, fallback: "view", xfade: 0.55, ground: C.paper };
+  F.kits["ch02-engineering"] = { theme: { bg: C.paper, ink: C.ink, hot: C.load, hotText: C.fail, family: FONT.d, weight: 700, upper: true, text: FONT.d, textWeight: 700 },
+    shots, transition, overlay, prepare, adopt, api: API, fallback: "view", xfade: 0.55, ground: C.paper };
 })();
