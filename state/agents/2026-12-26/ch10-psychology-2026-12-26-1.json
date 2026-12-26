@@ -138,5 +138,67 @@
   "problems": [],
   "preview": "renders/previews/2026-12-26/ch10-psychology-2026-12-26-9/sheet.jpg",
   "agent": "claude-code (opus)"
+ },
+ "facts_checked": [
+  {
+   "id": "f1",
+   "claim": "Kahneman, Knetsch and Thaler gave Cornell University undergraduates a mug, then offered them the chance to sell it or trade it for pens.",
+   "source_url": "https://en.wikipedia.org/wiki/Endowment_effect",
+   "quote": "in which Cornell University undergraduates were given a mug and then offered the chance to sell it or trade it for an equally valued alternative (pens).",
+   "verified": true,
+   "why": "quote found on the page"
+  },
+  {
+   "id": "f2",
+   "claim": "In the 1990 mug experiments, sellers demanded about $7 while buyers were willing to pay about $3.",
+   "source_url": "https://en.wikipedia.org/wiki/Endowment_effect",
+   "quote": "(1990) classic mug experiments (where sellers demanded about $7 to part with their mug whereas buyers were only willing to pay, on average, about $3 to acquire a mug)",
+   "verified": true,
+   "why": "quote found on the page"
+  },
+  {
+   "id": "f3",
+   "claim": "Shogren and colleagues ran an experiment with mugs and chocolate bars and found little evidence of the effect for goods with substitutes.",
+   "source_url": "https://en.wikipedia.org/wiki/Endowment_effect",
+   "quote": "They performed a more robust experiment with the same goods used by Kahneman, Knetsch and Thaler (chocolate bars and mugs) and found little evidence of the endowment effect in substitutable goods",
+   "verified": true,
+   "why": "quote found on the page"
+  },
+  {
+   "id": "f4",
+   "claim": "The Shogren study was published in 1994.",
+   "source_url": "https://en.wikipedia.org/wiki/Endowment_effect",
+   "quote": "Kliebenstein, James B. (1994). \"Resolving Differences in Willingness to Pay and Willingness to Accept\"",
+   "verified": true,
+   "why": "quote found on the page"
+  },
+  {
+   "id": "f5",
+   "claim": "Plott and Zeiler argued the gap stems from faulty experimental designs.",
+   "source_url": "https://en.wikipedia.org/wiki/Endowment_effect",
+   "quote": "rather such disparities stem from faulty experimental designs.",
+   "verified": true,
+   "why": "quote found on the page"
+  },
+  {
+   "id": "f6",
+   "claim": "One account holds that owning a good creates an attachment that drives the effect.",
+   "source_url": "https://en.wikipedia.org/wiki/Endowment_effect",
+   "quote": "attachment or association with the self-induced by owning a good is responsible for the endowment effect",
+   "verified": true,
+   "why": "quote found on the page"
+  },
+  {
+   "id": "f7",
+   "claim": "Later work by Morewedge and colleagues supports that account, as does work by Maddux and colleagues.",
+   "source_url": "https://en.wikipedia.org/wiki/Endowment_effect",
+   "quote": "provides support for these theories, as does work by Maddux et al. (2010).",
+   "verified": true,
+   "why": "quote found on the page"
+  }
+ ],
+ "result": {
+  "script": "channels/ch10-psychology/scripts/auto/2026-12-26-1-does-a-mug-get-pricier-once-it-s-yours.md",
+  "problems": []
  }
 }

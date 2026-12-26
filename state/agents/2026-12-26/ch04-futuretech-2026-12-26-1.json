@@ -186,5 +186,43 @@
     "narration": "Our verdict on the Readiness Meter: Pilot. Dropping a package was the easy promise. Getting permission was the hard part."
    }
   ]
+ },
+ "facts_checked": [
+  {
+   "id": "f1",
+   "claim": "In August 2016 the FAA adopted Part 107 rules that allowed limited commercial drone use, restricted to the pilot's line of sight and not over people, so delivery to populated areas still required a waiver.",
+   "source_url": "https://en.wikipedia.org/wiki/Delivery_drones",
+   "quote": "In August 2016, the FAA adopted Part 107 rules that allowed limited commercial use by right. Drone operation under these rules is restricted to line-of-sight of the pilot and is not allowed over people, implying many applications, like delivery to populated areas, still requires a waiver.",
+   "verified": true,
+   "why": "quote found on the page"
+  },
+  {
+   "id": "f2",
+   "claim": "In December 2013 Amazon announced it was planning rapid delivery by drone; regulatory approval was among the perceived hurdles.",
+   "source_url": "https://en.wikipedia.org/wiki/Delivery_drones",
+   "quote": "founder Jeff Bezos' December 2013 announcement that Amazon was planning rapid delivery of lightweight commercial products using UAVs. Amazon's press release was met with skepticism, with perceived hurdles including federal and state regulatory approval, public safety, reliability, individual privacy, operator training and certification, security (hacking), payload thievery, and logistical challenges.",
+   "verified": true,
+   "why": "quote found on the page"
+  },
+  {
+   "id": "f3",
+   "claim": "In 2019 the FAA began certifying drone delivery companies under charter airline Part 135 rules, with some accommodations such as not carrying the pilot manual on board.",
+   "source_url": "https://en.wikipedia.org/wiki/Delivery_drones",
+   "quote": "In 2019, the FAA began certifying drone delivery companies under conventional charter airline Part 135 rules, with some accommodations for drones (such as that the pilot manual did not need to be carried on board).",
+   "verified": true,
+   "why": "quote found on the page"
+  },
+  {
+   "id": "f4",
+   "claim": "In June 2014 the FAA listed delivering packages to people for a fee among activities not permitted under its regulations.",
+   "source_url": "https://en.wikipedia.org/wiki/Delivery_drones",
+   "quote": "In June 2014, the FAA published a document that listed activities not permitted under its regulations, including commercial use, which the organization stated included \"delivering packages to people for a fee\"",
+   "verified": true,
+   "why": "quote found on the page"
+  }
+ ],
+ "result": {
+  "script": "channels/ch04-futuretech/scripts/auto/2026-12-26-1-why-delivery-drones-are-certified-like-charter-airlines.md",
+  "problems": []
  }
 }

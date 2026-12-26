@@ -184,5 +184,67 @@
     "narration": "And it has plenty of company. Of the sixty nearest stars, fifty are red dwarfs. So from Earth, the Sun's nearest neighbor is too faint for the naked eye."
    }
   ]
+ },
+ "facts_checked": [
+  {
+   "id": "f1",
+   "claim": "Proxima Centauri is a small, low-mass star, too faint to be seen with the naked eye",
+   "source_url": "https://en.wikipedia.org/wiki/Proxima_Centauri",
+   "quote": "Red dwarfs such as Proxima Centauri are too faint to be seen with the naked eye.",
+   "verified": true,
+   "why": "quote found on the page"
+  },
+  {
+   "id": "f2",
+   "claim": "Red dwarf Proxima Centauri, among the Sun's nearest stellar neighbors, is 4.24 light-years away",
+   "source_url": "https://science.nasa.gov/sun/facts/",
+   "quote": "red dwarf star Proxima Centauri is 4.24 light-years away",
+   "verified": true,
+   "why": "quote found on the page"
+  },
+  {
+   "id": "f3",
+   "claim": "A light-year is the distance light travels in one year, about 6 trillion miles",
+   "source_url": "https://science.nasa.gov/sun/facts/",
+   "quote": "A light-year is the distance light travels in one year, which equals about 6 trillion miles",
+   "verified": true,
+   "why": "quote found on the page"
+  },
+  {
+   "id": "f4",
+   "claim": "Proxima's diameter is about 1/7 that of the Sun, or 1.5 times that of Jupiter",
+   "source_url": "https://en.wikipedia.org/wiki/Proxima_Centauri",
+   "quote": "can be calculated to be about 1/7 that of the Sun, or 1.5 times that of Jupiter.",
+   "verified": true,
+   "why": "quote found on the page"
+  },
+  {
+   "id": "f5",
+   "claim": "Proxima will be a main-sequence star for another four trillion years",
+   "source_url": "https://en.wikipedia.org/wiki/Proxima_Centauri",
+   "quote": "mean that it will be a main-sequence star for another four trillion years.",
+   "verified": true,
+   "why": "quote found on the page"
+  },
+  {
+   "id": "f6",
+   "claim": "Proxima, the star nearest to the Sun, is a red dwarf, as are fifty of the sixty nearest stars",
+   "source_url": "https://en.wikipedia.org/wiki/Red_dwarf",
+   "quote": "is a red dwarf, as are fifty of the sixty nearest stars",
+   "verified": true,
+   "why": "quote found on the page"
+  },
+  {
+   "id": "f7",
+   "claim": "The Sun is about 10 times wider than Jupiter",
+   "source_url": "https://science.nasa.gov/sun/facts/",
+   "quote": "The Sun is about 100 times wider than Earth and about 10 times wider than Jupiter",
+   "verified": true,
+   "why": "quote found on the page"
+  }
+ ],
+ "result": {
+  "script": "channels/ch01-space/scripts/auto/2026-12-26-1-the-closest-star-to-the-sun-is-invisible-to-the-naked-eye.md",
+  "problems": []
  }
 }

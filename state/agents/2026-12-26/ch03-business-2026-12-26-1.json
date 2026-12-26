@@ -220,5 +220,83 @@
     "narration": "In 1981, it wanted quick cash. By 2007, it was counting the cost. What it had sold was flights for life."
    }
   ]
+ },
+ "facts_checked": [
+  {
+   "id": "f1",
+   "claim": "American Airlines launched the AAirpass program in 1981.",
+   "source_url": "https://en.wikipedia.org/wiki/AAirpass",
+   "quote": "offered by American Airlines to frequent flyers launched in 1981",
+   "verified": true,
+   "why": "quote found on the page"
+  },
+  {
+   "id": "f2",
+   "claim": "Unlimited first class lifetime membership was priced at $250,000, with a companion pass for an additional $150,000.",
+   "source_url": "https://en.wikipedia.org/wiki/AAirpass",
+   "quote": "Lifetime membership was priced at $250,000, with the option to purchase a companion pass for an additional $150,000.",
+   "verified": true,
+   "why": "quote found on the page"
+  },
+  {
+   "id": "f3",
+   "claim": "The program launched when the airline was struggling and needed a quick infusion of cash.",
+   "source_url": "https://en.wikipedia.org/wiki/AAirpass",
+   "quote": "The program was launched at a time when the airline was struggling financially and in need of a quick infusion of cash.",
+   "verified": true,
+   "why": "quote found on the page"
+  },
+  {
+   "id": "f4",
+   "claim": "The price of the pass had increased to $1.01 million in 1993.",
+   "source_url": "https://en.wikipedia.org/wiki/AAirpass",
+   "quote": "and $1.01 million in 1993",
+   "verified": true,
+   "why": "quote found on the page"
+  },
+  {
+   "id": "f5",
+   "claim": "A reported total of 66 unlimited AAirpasses were sold.",
+   "source_url": "https://en.wikipedia.org/wiki/AAirpass",
+   "quote": "A total of 66 AAirpasses are reported to have been sold under the unlimited travel conditions",
+   "verified": true,
+   "why": "quote found on the page"
+  },
+  {
+   "id": "f6",
+   "claim": "In 2007 American assigned a unit to investigate AAirpass holders during financial instability.",
+   "source_url": "https://en.wikipedia.org/wiki/AAirpass",
+   "quote": "In 2007, during a period of financial instability for the airline, American Airlines assigned a \"revenue integrity unit\" to investigate AAirpass holders.",
+   "verified": true,
+   "why": "quote found on the page"
+  },
+  {
+   "id": "f7",
+   "claim": "The airline's investigators concluded two pass holders were costing it more than $1 million annually.",
+   "source_url": "https://en.wikipedia.org/wiki/AAirpass",
+   "quote": "were costing the airline more than $1 million annually.",
+   "verified": true,
+   "why": "quote found on the page"
+  },
+  {
+   "id": "f10",
+   "claim": "Sales of unlimited passes ended in 1994, except a one-time offer in 2004.",
+   "source_url": "https://en.wikipedia.org/wiki/AAirpass",
+   "quote": "The airline ended sales of the unlimited passes in 1994 except for a one-time offer in the 2004 Neiman Marcus Christmas catalog",
+   "verified": true,
+   "why": "quote found on the page"
+  },
+  {
+   "id": "f11",
+   "claim": "Existing unlimited AAirpass memberships remain valid.",
+   "source_url": "https://en.wikipedia.org/wiki/AAirpass",
+   "quote": "Existing unlimited AAirpass memberships remain valid.",
+   "verified": true,
+   "why": "quote found on the page"
+  }
+ ],
+ "result": {
+  "script": "channels/ch03-business/scripts/auto/2026-12-26-1-american-airlines-sold-lifetime-first-class-then-came-the-bi.md",
+  "problems": []
  }
 }

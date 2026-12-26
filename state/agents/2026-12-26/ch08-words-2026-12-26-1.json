@@ -193,5 +193,67 @@
     "narration": "So that s is no family heirloom. It's a Latin costume."
    }
   ]
+ },
+ "facts_checked": [
+  {
+   "id": "f1",
+   "claim": "From the 16th century on, some scholars of Greek and Latin added silent letters to link English words to Latin or Greek ones.",
+   "source_url": "https://en.wikipedia.org/wiki/English-language_spelling_reform",
+   "quote": "From the 16th century onward, English writers who were scholars of Greek and Latin literature tried to link English words to their Graeco-Latin counterparts.",
+   "verified": true,
+   "why": "quote found on the page"
+  },
+  {
+   "id": "f2",
+   "claim": "Iland became island because it was wrongly thought to come from Latin insula.",
+   "source_url": "https://en.wikipedia.org/wiki/English-language_spelling_reform",
+   "quote": "iland became island (as it was wrongly thought to come from Latin insula)",
+   "verified": true,
+   "why": "quote found on the page"
+  },
+  {
+   "id": "f3",
+   "claim": "Island derives from Middle English iland.",
+   "source_url": "https://en.wikipedia.org/wiki/Island",
+   "quote": "The word island derives from Middle English iland",
+   "verified": true,
+   "why": "quote found on the page"
+  },
+  {
+   "id": "f7",
+   "claim": "The Old English form was built from a word meaning island plus the suffix land.",
+   "source_url": "https://en.wikipedia.org/wiki/Island",
+   "quote": "similarly meaning 'island' when used independently, and with the suffix -land",
+   "verified": true,
+   "why": "quote found on the page"
+  },
+  {
+   "id": "f4",
+   "claim": "Det became debt to link it to Latin debitum.",
+   "source_url": "https://en.wikipedia.org/wiki/English-language_spelling_reform",
+   "quote": "det became debt (to link it to Latin debitum)",
+   "verified": true,
+   "why": "quote found on the page"
+  },
+  {
+   "id": "f5",
+   "claim": "In 1934 the Chicago Tribune introduced respelled words including iland.",
+   "source_url": "https://en.wikipedia.org/wiki/English-language_spelling_reform",
+   "quote": "Over a two-month spell in 1934, it introduced 80 respelled words, including tho, thru, thoro, agast, burocrat, frate, harth, herse, iland",
+   "verified": true,
+   "why": "quote found on the page"
+  },
+  {
+   "id": "f6",
+   "claim": "The newspaper later phased out its respelled words.",
+   "source_url": "https://en.wikipedia.org/wiki/English-language_spelling_reform",
+   "quote": "Over the next 40 years, however, the newspaper gradually phased out the respelled words.",
+   "verified": true,
+   "why": "quote found on the page"
+  }
+ ],
+ "result": {
+  "script": "channels/ch08-words/scripts/auto/2026-12-26-1-the-s-in-island-got-there-by-mistake.md",
+  "problems": []
  }
 }

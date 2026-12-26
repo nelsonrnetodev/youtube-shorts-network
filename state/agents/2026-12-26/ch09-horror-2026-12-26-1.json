@@ -168,5 +168,9 @@
     "narration": "At the fifth house, someone is waiting behind the door. I keep my hands down. I will not knock. Then, from inside the bag, something knocks for me."
    }
   ]
+ },
+ "result": {
+  "script": "channels/ch09-horror/scripts/auto/2026-12-26-1-my-delivery-bag-gets-heavier-at-every-stop.md",
+  "problems": []
  }
 }

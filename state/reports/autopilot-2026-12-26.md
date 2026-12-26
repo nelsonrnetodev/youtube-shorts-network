@@ -1,0 +1,59 @@
+# Autopilot run — 2026-12-26
+
+## Intake
+
+- video 104 channels/ch01-space/scripts/auto/2026-12-26-1-the-closest-star-to-the-sun-is-invisible-to-the-naked-eye.md: script QA passed
+- video 105 channels/ch02-engineering/scripts/auto/2026-12-26-1-no-fan-no-pump-how-a-gas-burner-pulls-in-its-own-air.md: script QA passed
+- video 106 channels/ch03-business/scripts/auto/2026-12-26-1-american-airlines-sold-lifetime-first-class-then-came-the-bi.md: script QA passed
+- video 107 channels/ch04-futuretech/scripts/auto/2026-12-26-1-why-delivery-drones-are-certified-like-charter-airlines.md: script QA passed
+- video 108 channels/ch05-history/scripts/auto/2026-12-26-1-the-reporter-who-admitted-faking-the-chicago-fire-cow-story.md: script QA passed
+- video 109 channels/ch06-food/scripts/auto/2026-12-26-1-why-whipped-cream-holds-its-shape.md: script QA passed
+- video 110 channels/ch07-maps/scripts/auto/2026-12-26-1-china-is-almost-5-time-zones-wide-it-uses-1.md: script QA passed
+- video 111 channels/ch08-words/scripts/auto/2026-12-26-1-the-s-in-island-got-there-by-mistake.md: script QA passed
+- video 112 channels/ch09-horror/scripts/auto/2026-12-26-1-my-delivery-bag-gets-heavier-at-every-stop.md: script QA passed
+- video 113 channels/ch10-psychology/scripts/auto/2026-12-26-1-does-a-mug-get-pricier-once-it-s-yours.md: script QA passed
+
+## Agents
+
+- ch01-space 2026-12-26-1.json: script channels/ch01-space/scripts/auto/2026-12-26-1-the-closest-star-to-the-sun-is-invisible-to-the-naked-eye.md
+- ch02-engineering 2026-12-26-1.json: script channels/ch02-engineering/scripts/auto/2026-12-26-1-no-fan-no-pump-how-a-gas-burner-pulls-in-its-own-air.md
+- ch03-business 2026-12-26-1.json: script channels/ch03-business/scripts/auto/2026-12-26-1-american-airlines-sold-lifetime-first-class-then-came-the-bi.md
+- ch04-futuretech 2026-12-26-1.json: script channels/ch04-futuretech/scripts/auto/2026-12-26-1-why-delivery-drones-are-certified-like-charter-airlines.md
+- ch05-history 2026-12-26-1.json: script channels/ch05-history/scripts/auto/2026-12-26-1-the-reporter-who-admitted-faking-the-chicago-fire-cow-story.md
+- ch06-food 2026-12-26-1.json: script channels/ch06-food/scripts/auto/2026-12-26-1-why-whipped-cream-holds-its-shape.md
+- ch07-maps 2026-12-26-1.json: script channels/ch07-maps/scripts/auto/2026-12-26-1-china-is-almost-5-time-zones-wide-it-uses-1.md
+- ch08-words 2026-12-26-1.json: script channels/ch08-words/scripts/auto/2026-12-26-1-the-s-in-island-got-there-by-mistake.md
+- ch09-horror 2026-12-26-1.json: script channels/ch09-horror/scripts/auto/2026-12-26-1-my-delivery-bag-gets-heavier-at-every-stop.md
+- ch10-psychology 2026-12-26-1.json: script channels/ch10-psychology/scripts/auto/2026-12-26-1-does-a-mug-get-pricier-once-it-s-yours.md
+- Shorts still to write (free slots today, minus those in hand): ch01-space 0, ch02-engineering 0, ch03-business 0, ch04-futuretech 0, ch05-history 0, ch06-food 0, ch07-maps 0, ch08-words 0, ch09-horror 0, ch10-psychology 0
+
+## Produce
+
+- video 104 (ch01-space): rendered renders/ch01-space/2026-12-26-1-the-closest-star-to-the-sun-is-invisible-to-the-naked-eye.mp4 ($0.018, OpenAI voice onyx: no OpenRouter credit)
+- render limit (1) reached; 9 left for tomorrow
+
+## QA
+
+- video 104: passed — waiting for your sign-off
+- video 104: approved automatically — automated (P-26): reviewer agent claude-code (opus) + QA gate
+
+## Schedule
+
+- ch01-space video 104 -> 2026-12-26T23:00:00Z The Closest Star to the Sun Is Invisible to the Naked Eye
+
+## Publish
+
+- OK live video 104 ch01-space 2026-12-26T23:00:00Z KzeohBHjREw
+
+## Today
+
+- ch01-space: today 20:00: filled · published 11, qa_failed 3
+- ch02-engineering: today 20:00: EMPTY · published 10, scripted 1
+- ch03-business: today 20:00: EMPTY · published 8, rejected 1, scripted 1
+- ch04-futuretech: today 20:00: EMPTY · published 10, scripted 1
+- ch05-history: today 20:00: EMPTY · published 9, qa_failed 1, rejected 1, scripted 1
+- ch06-food: today 20:00: EMPTY · published 8, qa_failed 1, scripted 1
+- ch07-maps: today 20:00: EMPTY · published 9, qa_failed 1, rejected 1, scripted 1
+- ch08-words: today 20:00: EMPTY · published 9, qa_failed 1, rejected 1, scripted 1
+- ch09-horror: today 20:00: EMPTY · published 8, qa_failed 1, rejected 1, scripted 1
+- ch10-psychology: today 20:00: EMPTY · published 8, qa_failed 1, scripted 1

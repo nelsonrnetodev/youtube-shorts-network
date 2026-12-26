@@ -187,5 +187,43 @@
     "narration": "And low-fat cream? Not enough fat to whip effectively. No bodyguards, no fluff."
    }
   ]
+ },
+ "facts_checked": [
+  {
+   "id": "f1",
+   "claim": "Whipped cream holds its shape because fat molecules contribute to forming stable air bubbles around the air.",
+   "source_url": "https://en.wikipedia.org/wiki/Whipped_cream",
+   "quote": "Cream with high butterfat content—typically 30%–36%—is used for whipping, as fat globules contribute to forming stable air bubbles . [ 50 ] During whipping, partially coalesced fat molecules create a stabilized network that traps air bubbles.",
+   "verified": true,
+   "why": "quote found on the page"
+  },
+  {
+   "id": "f2",
+   "claim": "The volume of cream roughly doubles when whipped due to the trapped air bubbles.",
+   "source_url": "https://en.wikipedia.org/wiki/Whipped_cream",
+   "quote": "The resulting colloid has about twice the volume of the original cream.",
+   "verified": true,
+   "why": "quote found on the page"
+  },
+  {
+   "id": "f3",
+   "claim": "If whipping is continued too long, the fat droplets stick together destroying the foam and forming butter.",
+   "source_url": "https://en.wikipedia.org/wiki/Whipped_cream",
+   "quote": "If whipping is prolonged further, the fat droplets stick together, destroying the colloid and forming butter .",
+   "verified": true,
+   "why": "quote found on the page"
+  },
+  {
+   "id": "f4",
+   "claim": "Low-fat creams lack enough fat to whip effectively and hold shape.",
+   "source_url": "https://en.wikipedia.org/wiki/Whipped_cream",
+   "quote": "Low-fat cream, or milk, does not have enough fat to whip effectively.",
+   "verified": true,
+   "why": "quote found on the page"
+  }
+ ],
+ "result": {
+  "script": "channels/ch06-food/scripts/auto/2026-12-26-1-why-whipped-cream-holds-its-shape.md",
+  "problems": []
  }
 }

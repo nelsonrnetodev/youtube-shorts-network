@@ -246,5 +246,107 @@
     "narration": "The council cleared the O'Learys. And, officially, even the cow."
    }
   ]
+ },
+ "facts_checked": [
+  {
+   "id": "f1",
+   "claim": "On October 8, 1871, a fire began in the O'Leary family's barn in Chicago.",
+   "source_url": "https://en.wikipedia.org/wiki/Catherine_O%27Leary",
+   "quote": "On the evening of October 8, 1871, a fire began in the O'Leary family's barn on DeKoven Street.",
+   "verified": true,
+   "why": "quote found on the page"
+  },
+  {
+   "id": "f2",
+   "claim": "The fire destroyed 17,000 structures.",
+   "source_url": "https://en.wikipedia.org/wiki/Great_Chicago_Fire",
+   "quote": "destroyed 17,000 structures across roughly 3.3 square miles",
+   "verified": true,
+   "why": "quote found on the page"
+  },
+  {
+   "id": "f3",
+   "claim": "More than 100,000 residents were left homeless.",
+   "source_url": "https://en.wikipedia.org/wiki/Great_Chicago_Fire",
+   "quote": "left more than 100,000 residents homeless",
+   "verified": true,
+   "why": "quote found on the page"
+  },
+  {
+   "id": "f4",
+   "claim": "Journalist Michael Ahern published a story that a cow kicked over a lantern while being milked.",
+   "source_url": "https://en.wikipedia.org/wiki/Catherine_O%27Leary",
+   "quote": "journalist Michael Ahern published a story claiming that the fire had started when a cow kicked over a lantern while it was being milked",
+   "verified": true,
+   "why": "quote found on the page"
+  },
+  {
+   "id": "f5",
+   "claim": "O'Leary became associated with the fire because it began on her property.",
+   "source_url": "https://en.wikipedia.org/wiki/Catherine_O%27Leary",
+   "quote": "she soon became associated with the incident because the fire began on her property",
+   "verified": true,
+   "why": "quote found on the page"
+  },
+  {
+   "id": "f6",
+   "claim": "The O'Leary family said they were in bed before the fire started.",
+   "source_url": "https://en.wikipedia.org/wiki/Great_Chicago_Fire",
+   "quote": "The O'Leary family denied this, stating that they were in bed before the fire started",
+   "verified": true,
+   "why": "quote found on the page"
+  },
+  {
+   "id": "f7",
+   "claim": "The official investigation could not determine the exact cause.",
+   "source_url": "https://en.wikipedia.org/wiki/Catherine_O%27Leary",
+   "quote": "The official investigation into the fire concluded that its exact cause could not be determined.",
+   "verified": true,
+   "why": "quote found on the page"
+  },
+  {
+   "id": "f8",
+   "claim": "In 1893, Ahern admitted he had fabricated the story.",
+   "source_url": "https://en.wikipedia.org/wiki/Catherine_O%27Leary",
+   "quote": "In 1893, Ahern admitted that he had fabricated the story.",
+   "verified": true,
+   "why": "quote found on the page"
+  },
+  {
+   "id": "f9",
+   "claim": "In 1997, the Chicago City Council formally exonerated O'Leary.",
+   "source_url": "https://en.wikipedia.org/wiki/Catherine_O%27Leary",
+   "quote": "In 1997, the Chicago City Council formally exonerated O'Leary of any responsibility for the fire",
+   "verified": true,
+   "why": "quote found on the page"
+  },
+  {
+   "id": "f10",
+   "claim": "Catherine O'Leary died in 1895.",
+   "source_url": "https://en.wikipedia.org/wiki/Catherine_O%27Leary",
+   "quote": "She died on July 3, 1895, aged 68",
+   "verified": true,
+   "why": "quote found on the page"
+  },
+  {
+   "id": "f11",
+   "claim": "The council exonerated the O'Learys and the cow.",
+   "source_url": "https://en.wikipedia.org/wiki/Great_Chicago_Fire",
+   "quote": "Chicago's city council officially exonerated them—and the cow—in 1997",
+   "verified": true,
+   "why": "quote found on the page"
+  },
+  {
+   "id": "f12",
+   "claim": "The retraction did not put the legend to rest.",
+   "source_url": "https://en.wikipedia.org/wiki/Great_Chicago_Fire",
+   "quote": "even his confession was unable to put the legend to rest",
+   "verified": true,
+   "why": "quote found on the page"
+  }
+ ],
+ "result": {
+  "script": "channels/ch05-history/scripts/auto/2026-12-26-1-the-reporter-who-admitted-faking-the-chicago-fire-cow-story.md",
+  "problems": []
  }
 }
