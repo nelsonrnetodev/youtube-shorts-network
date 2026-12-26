@@ -1,0 +1,104 @@
+{
+ "channel": "ch04-futuretech",
+ "date": "2026-12-26",
+ "topic": {
+  "working_title": "Delivery Drones: Why They Still Can’t Everywhere",
+  "pillar": "Robots & Autonomy",
+  "format": "F2",
+  "hook": "H3",
+  "angle": "Delivery drones promised rapid parcel drops; public evidence shows navigation and regulation remain big hurdles.",
+  "why_it_works": "Shows the famous promise of ubiquitous drone delivery with footage-style diagrams, then explains the GPS and airspace control wall, concluding with a realistic readiness rating.",
+  "props": [
+   {
+    "id": "drone",
+    "new": false,
+    "what": "A quadcopter drone carrying a package",
+    "look": "A boxy drone with four rotors and a small parcel underneath",
+    "moves": "Drone flies into view, then attempts navigational adjustments with GPS signals and obstacles shown"
+   }
+  ],
+  "facts": [
+   {
+    "id": "f1",
+    "claim": "Delivery drones are limited by regulations that restrict them to line-of-sight operation and require pilot certification.",
+    "source_url": "https://en.wikipedia.org/wiki/Delivery_drones",
+    "quote": "The FAA restricts drones to line-of-sight of the pilot and is not allowed over people, implying many applications, like delivery to populated areas, still requires a waiver. They also require the UAVs weigh less than 55 lb (25 kg), fly up to a maximum of 400 feet (120 m), at a speed of no greater than 100 miles per hour (160 km/h), only be operated during daytime, and that drone operators must also qualify for flying certificates and be at least 16 years old."
+   },
+   {
+    "id": "f2",
+    "claim": "Navigation and regulatory hurdles prevent delivery drones from operating everywhere as initially promised.",
+    "source_url": "https://en.wikipedia.org/wiki/Delivery_drones",
+    "quote": "Amazon's press release was met with skepticism, with perceived hurdles including federal and state regulatory approval, public safety, reliability, individual privacy, operator training and certification, security (hacking), payload thievery, and logistical challenges."
+   },
+   {
+    "id": "f3",
+    "claim": "The FAA collaborates with industry and communities to advance drone operations and integrate them into the national airspace.",
+    "source_url": "https://www.faa.gov/uas",
+    "quote": "The FAA collaborates with industry and communities to advance drone operations and integrate them into the national airspace."
+   },
+   {
+    "id": "f4",
+    "claim": "Drone safety is regulated and the FAA provides rules and resources for operating drones legally and safely.",
+    "source_url": "https://www.faa.gov/uas",
+    "quote": "All drone pilots, new or experienced, benefit from rules and safety tips to help you fly safe. More importantly, drone safety is the law."
+   }
+  ]
+ },
+ "draft": {
+  "title": "Why Delivery Drones Still Can’t Fly Everywhere",
+  "format": "F2",
+  "hook": "H3",
+  "pillar": "Robots & Autonomy",
+  "unique_insight": "Strict line-of-sight and certification rules limit delivery drones’ reach today",
+  "description": "Delivery drones promised fast parcel drops everywhere, but GPS limits and regulations keep them grounded. Public evidence shows they remain mostly pilot-controlled, not ready for full-scale delivery.",
+  "tags": [
+   "delivery drones",
+   "drone regulations",
+   "drone navigation",
+   "autonomous flight",
+   "Readiness Meter"
+  ],
+  "fact_ids": [
+   "f1",
+   "f2",
+   "f4"
+  ],
+  "scenes": [
+   {
+    "direction": "[device: drone | quadcopter drone with parcel ; obj=drone]",
+    "narration": "Delivery drones promised quick packages dropped anywhere."
+   },
+   {
+    "direction": "[device: drone | drone flies with GPS satellites and signals ; obj=drone]",
+    "narration": "But GPS and airspace control remain tricky. Most drones fly only within pilot sight."
+   },
+   {
+    "direction": "[bars: 55 | max weight lb | 400 | max altitude ft ; unit=imperial]",
+    "narration": "Rules cap drones at 55 pounds and 400 feet altitude. Pilots need certification."
+   },
+   {
+    "direction": "[quote: \"FAA restricts drones to line-of-sight and requires pilot certification\" | Wikipedia]",
+    "narration": "The FAA requires drone pilots to keep drones in line-of-sight and be qualified."
+   },
+   {
+    "direction": "[device: drone | drone dodges people and building icons ; obj=drone]",
+    "narration": "This stops drones from flying over crowds or busy areas, limiting delivery zones."
+   },
+   {
+    "direction": "[device: drone | drone tries flying beyond horizon with signals and obstacles ; obj=drone]",
+    "narration": "Flying safely beyond pilot view stays a big safety and tech challenge."
+   },
+   {
+    "direction": "[meter: Pilot ; stages=Idea,Lab,Pilot,Scale,Everyday]",
+    "narration": "Public evidence puts delivery drones mostly at pilot stage, far from everyday use."
+   }
+  ]
+ },
+ "review": {},
+ "revisions": 0,
+ "agents": {
+  "researcher": "openai gpt-4.1-mini",
+  "writer": "openai gpt-4.1-mini",
+  "reviewer": "claude-code (opus)"
+ }
+}

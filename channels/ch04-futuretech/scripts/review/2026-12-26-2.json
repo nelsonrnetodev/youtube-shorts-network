@@ -1,0 +1,101 @@
+{
+ "channel": "ch04-futuretech",
+ "date": "2026-12-26",
+ "topic": {
+  "working_title": "Brain-Computer Interfaces: The Real Signal Behind Mind Controls",
+  "pillar": "Human Interfaces",
+  "format": "F1",
+  "hook": "H1",
+  "angle": "Brain-computer interfaces detect neural signals with electrodes, but isolating meaningful commands is the big challenge.",
+  "why_it_works": "The video can show a brain with electrode arrays and zoom into how electrical signals convert to control commands, ending with a readiness verdict for practical clinical and consumer use.",
+  "props": [
+   {
+    "id": "brain",
+    "new": false,
+    "what": "Simplified human brain silhouette with electrode array on the surface",
+    "look": "Side profile of brain with dots or grid representing sensors on the outer cortex",
+    "moves": "Sensors flash as brain signals are detected and arrows trace data flow to a simplified computer interface"
+   }
+  ],
+  "facts": [
+   {
+    "id": "f1",
+    "claim": "Brain-computer interfaces measure brain activity and translate it into meaningful outputs allowing interaction with external systems like computers or robotic limbs.",
+    "source_url": "https://en.wikipedia.org/wiki/Brain%E2%80%93computer_interface",
+    "quote": "A brain–computer interface ( BCI ), sometimes called a brain–machine interface ( BMI ), is a system that measures brain activity and translates it into functionally useful outputs, allowing interaction with an external or internal system, most commonly a computer or robotic limb."
+   },
+   {
+    "id": "f2",
+    "claim": "Invasive BCIs require implanting electrodes under the scalp to increase signal accuracy.",
+    "source_url": "https://en.wikipedia.org/wiki/Brain%E2%80%93computer_interface",
+    "quote": "Invasive BCI requires surgery to implant electrodes under the scalp for accessing brain signals. The main advantage is to increase accuracy."
+   },
+   {
+    "id": "f3",
+    "claim": "Recording from groups of neurons (neural ensembles) enables capturing complex motor commands for controlling external devices.",
+    "source_url": "https://en.wikipedia.org/wiki/Brain%E2%80%93computer_interface",
+    "quote": "Several groups have been able to capture complex brain motor cortex signals by recording from neural ensembles (groups of neurons) and using these to control external devices."
+   },
+   {
+    "id": "f4",
+    "claim": "BCI systems can adapt in a secondary implicit control loop to improve usability during human-computer interaction.",
+    "source_url": "https://en.wikipedia.org/wiki/Brain%E2%80%93computer_interface",
+    "quote": "In a secondary, implicit control loop, the system adapts to its user, improving its usability."
+   }
+  ]
+ },
+ "draft": {
+  "title": "Brain-Computer Interfaces: The Real Signal Behind Mind Controls",
+  "format": "F1",
+  "hook": "H1",
+  "pillar": "Human Interfaces",
+  "unique_insight": "Isolating clear commands from brain signals is the main challenge for BCIs",
+  "description": "Brain-computer interfaces translate brain signals into commands for devices. We explain how they work and rate their readiness for real-world use.",
+  "tags": [
+   "brain-computer interface",
+   "BCI",
+   "neural signals",
+   "human interfaces",
+   "prototype"
+  ],
+  "fact_ids": [
+   "f1",
+   "f2",
+   "f3",
+   "f4"
+  ],
+  "scenes": [
+   {
+    "direction": "[device: brain | brain with electrodes ; obj=brain]",
+    "narration": "Everyone says brain-computer interfaces will change how we control computers. Our meter says... not yet."
+   },
+   {
+    "direction": "[device: brain | electrodes flashing ; obj=brain]",
+    "narration": "A BCI measures brain activity using electrodes that detect electrical signals from neurons."
+   },
+   {
+    "direction": "[device: screen | data flow arrows ; obj=brain]",
+    "narration": "In invasive BCIs, electrodes are implanted under the scalp to capture cleaner signals, improving accuracy."
+   },
+   {
+    "direction": "[device: screen | motor control commands]",
+    "narration": "By recording groups of neurons, BCIs can decode complex motor commands to control robotic limbs or cursors."
+   },
+   {
+    "direction": "[device: screen | adaptive interface]",
+    "narration": "The system adapts to the user in a hidden feedback loop, gradually improving control and usability."
+   },
+   {
+    "direction": "[meter: Pilot ; stages=Idea,Lab,Pilot,Scale,Everyday]",
+    "narration": "Public evidence shows BCIs work but face major challenges isolating meaningful commands. The readiness meter points to pilot stage today."
+   }
+  ]
+ },
+ "review": {},
+ "revisions": 0,
+ "agents": {
+  "researcher": "openai gpt-4.1-mini",
+  "writer": "openai gpt-4.1-mini",
+  "reviewer": "claude-code (opus)"
+ }
+}

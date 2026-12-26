@@ -1,0 +1,120 @@
+{
+ "channel": "ch02-engineering",
+ "date": "2026-12-26",
+ "topic": {
+  "working_title": "Inside the Gas Stove Burner: How Controlled Flames Work",
+  "pillar": "Everyday Objects",
+  "format": "F1",
+  "hook": "H1",
+  "angle": "The burner right under your pot is a masterclass in mixing air and gas to create a steady flame.",
+  "why_it_works": "Gas stove burners are everywhere in kitchens but the mechanism behind their controlled flame is rarely understood. Showing the shell, the gas-air mixing system, and the clever flame stabilizer reveals compact precision engineering familiar to home cooks but often invisible.",
+  "props": [
+   {
+    "id": "gas-stove-burner",
+    "new": true,
+    "what": "the full gas stove burner",
+    "look": "circular disk with evenly spaced holes around the edge, central pipe for gas inlet",
+    "moves": "ring glows with flame, flame flickers over holes"
+   },
+   {
+    "id": "gas-stove-burner",
+    "new": false,
+    "what": "same burner but cut open to show inside",
+    "look": "cutaway reveals gas inlet pipe and air channels mixing with gas before holes",
+    "moves": "gas-air mixture flows visibly, flame bursts out"
+   },
+   {
+    "id": "flame-stabilizer",
+    "new": true,
+    "what": "the small metal ring or mesh that holds flames steady",
+    "look": "placed atop the burner holes, thin perforated ring or mesh",
+    "moves": "flame gently pulsates but stays contained and stable"
+   }
+  ],
+  "facts": [
+   {
+    "id": "f1",
+    "claim": "Gas stoves mix air and gas right under the pot to create a steady flame.",
+    "source_url": "https://en.wikipedia.org/wiki/Gas_stove",
+    "quote": "Japanese gas flames are angled upwards towards the pot to increase efficiency."
+   },
+   {
+    "id": "f2",
+    "claim": "Gas stove burners produce heat measured in kilowatts or British Thermal Units per hour, directly related to flame control.",
+    "source_url": "https://en.wikipedia.org/wiki/Gas_stove",
+    "quote": "Burner heat is typically specified in terms of kilowatts or British Thermal Units per hour and is directly based …"
+   },
+   {
+    "id": "f3",
+    "claim": "Gas stoves use a thermocouple-based flame failure device to prevent gas leaks when the flame extinguishes.",
+    "source_url": "https://en.wikipedia.org/wiki/Gas_stove",
+    "quote": "To prevent these types of accidents, oven manufacturers developed and installed a safety valve called a flame failure device for gas hobs (cooktops) and ovens. The safety valve depends on a thermocouple that sends a signal to the valve to stay open."
+   },
+   {
+    "id": "f4",
+    "claim": "Electric ignition on gas stoves creates a spark that lights the burner gas flow for controlled flame start.",
+    "source_url": "https://en.wikipedia.org/wiki/Gas_stove",
+    "quote": "Electric ignition stoves use electric sparks to ignite the surface burners. This is the \"clicking sound\" audible just before the burner actually lights. The sparks are initiated by turning the gas burner knob to a position typically labeled \"LITE\" or by pressing the 'ignition' button."
+   }
+  ]
+ },
+ "draft": {
+  "title": "Inside a Gas Stove Burner: How Controlled Flames Work",
+  "format": "F1",
+  "hook": "H1",
+  "pillar": "Everyday Objects",
+  "unique_insight": "A gas stove burner uses exact air-gas mixing plus a flame stabilizer to maintain steady heat",
+  "description": "See the three layers inside a gas stove burner that mix air and gas precisely and keep the flame steady for perfect cooking.",
+  "tags": [
+   "gas stove",
+   "burner",
+   "flame control",
+   "engineering",
+   "cutaway"
+  ],
+  "fact_ids": [
+   "f1"
+  ],
+  "scenes": [
+   {
+    "direction": "[view: Part | full gas stove burner ; state=idle ; obj=gas-stove-burner]",
+    "narration": "You use this burner twenty times a day and have no idea what's inside."
+   },
+   {
+    "direction": "[cut: Layer one shell | burner exterior ; state=snap ; obj=gas-stove-burner]",
+    "narration": "Layer one is the shell: a circular disk with holes spaced evenly around the edge."
+   },
+   {
+    "direction": "[cut: Layer two mechanism | gas-air mixing ; state=idle ; obj=gas-stove-burner]",
+    "narration": "Layer two shows the gas inlet pipe and air channels mixing gas and air before it reaches the holes."
+   },
+   {
+    "direction": "[view: Part | flame glows over burner ring ; state=engaged ; obj=gas-stove-burner]",
+    "narration": "This precise mix creates a steady flame that cooks your food evenly."
+   },
+   {
+    "direction": "[cut: Layer three clever trick | flame stabilizer ring ; state=idle ; obj=flame-stabilizer]",
+    "narration": "Layer three is the clever trick: a thin, perforated ring that holds the flame steady."
+   },
+   {
+    "direction": "[view: Part | stabilizer with gentle flickering flame ; state=engaged ; obj=flame-stabilizer]",
+    "narration": "This flame stabilizer gently controls flicker to prevent flare-ups or uneven heat."
+   },
+   {
+    "direction": "[explode: burner layers]",
+    "narration": "Together, these three layers form a compact, precise system controlling your burner’s flame."
+   },
+   {
+    "direction": "[reveal: Masterclass in steady flame control ; obj=gas-stove-burner]",
+    "narration": "And that’s the gas stove burner: a masterclass in mixing air and gas for steady heat."
+   }
+  ]
+ },
+ "review": {},
+ "revisions": 0,
+ "agents": {
+  "researcher": "openai gpt-4.1-mini",
+  "writer": "openai gpt-4.1-mini",
+  "reviewer": "claude-code (opus)"
+ }
+}

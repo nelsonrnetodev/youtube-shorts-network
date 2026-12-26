@@ -1,0 +1,120 @@
+{
+ "channel": "ch03-business",
+ "date": "2026-12-26",
+ "topic": {
+  "working_title": "Blockbuster’s $50 Million Decision That Could Have Killed Netflix",
+  "pillar": "Fatal Decisions",
+  "format": "F1",
+  "hook": "H1",
+  "angle": "Blockbuster turned down buying Netflix for $50 million and it cost them the streaming throne.",
+  "why_it_works": "A famous missed acquisition that is well-known but rarely told in precise numbers, emphasizing the cost of hesitation with firm data.",
+  "props": [
+   {
+    "id": "tv-screen",
+    "new": false,
+    "what": "A TV screen playing a DVD menu to signify Blockbuster's core business",
+    "look": "a retro TV with a rounded rectangular screen and simple controls",
+    "moves": "screen flickers as a menu navigates through options"
+   },
+   {
+    "id": "box",
+    "new": false,
+    "what": "A DVD box to represent physical rentals",
+    "look": "a simple rectangular box with a visible removable cover",
+    "moves": "box slowly spins and tilts to show corners"
+   }
+  ],
+  "facts": [
+   {
+    "id": "f1",
+    "claim": "Blockbuster turned down buying Netflix for $50 million in 2000.",
+    "source_url": "https://en.wikipedia.org/wiki/Blockbuster_(company)#Decline_and_bankruptcy",
+    "quote": "Blockbuster was caught flat-footed by many of these changes. It could have purchased Netflix for $50 million in 2000, but passed."
+   },
+   {
+    "id": "f2",
+    "claim": "Netflix founder Reed Hastings was assessed a $40 late fee at Blockbuster in 1997.",
+    "source_url": "https://en.wikipedia.org/wiki/Blockbuster_(company)#Decline_and_bankruptcy",
+    "quote": "In 1997, a man named Reed Hastings returned a late copy of Apollo 13 to his local Blockbuster. He was assessed a $40 fee. Two years later, he founded Netflix."
+   },
+   {
+    "id": "f3",
+    "claim": "Blockbuster's attempt to compete with Netflix especially through mail rental services eventually failed.",
+    "source_url": "https://en.wikipedia.org/wiki/Blockbuster_(company)#Decline_and_bankruptcy",
+    "quote": "As Netflix rose, Blockbuster's attempts to compete on Netflix's terms—especially through the mail—foundered."
+   },
+   {
+    "id": "f4",
+    "claim": "Blockbuster launched a major campaign called \"Total Access\" in 2007 to compete with Netflix.",
+    "source_url": "https://en.wikipedia.org/wiki/Blockbuster_(company)#Decline_and_bankruptcy",
+    "quote": "A billion-dollar campaign called \"Total Access\" was introduced in 2007 as a strategy against Netflix. Through Blockbuster Online, customers could rent a DVD online and receive a new movie for free when they returned it to a Blockbuster store."
+   },
+   {
+    "id": "f5",
+    "claim": "Blockbuster's decision to pass on buying Netflix cost it the streaming throne.",
+    "source_url": "https://en.wikipedia.org/wiki/Blockbuster_(company)#Decline_and_bankruptcy",
+    "quote": "Blockbuster was caught flat-footed by many of these changes. It could have purchased Netflix for $50 million in 2000, but passed. As Netflix rose, Blockbuster's attempts to compete ... foundered."
+   }
+  ]
+ },
+ "draft": {
+  "title": "Blockbuster’s $50 Million Chance to Buy Netflix in 2000",
+  "format": "F1",
+  "hook": "H1",
+  "pillar": "Fatal Decisions",
+  "unique_insight": "Blockbuster’s decision to pass on Netflix cost the company the streaming market.",
+  "description": "In 2000, Blockbuster had the chance to buy Netflix for $50 million—but they said no. This decision ultimately cost them the streaming throne as Netflix rose to dominance.",
+  "tags": [
+   "Blockbuster",
+   "Netflix",
+   "Business Decisions",
+   "Streaming",
+   "Failed Acquisition"
+  ],
+  "fact_ids": [
+   "f1",
+   "f5"
+  ],
+  "scenes": [
+   {
+    "direction": "[ledger: 2000 | Blockbuster rejects Netflix offer ; obj=tv-screen]",
+    "narration": "In 2000, Blockbuster could have bought Netflix for 50 million dollars."
+   },
+   {
+    "direction": "[object: box | Netflix DVD box ; obj=box]",
+    "narration": "Netflix was still primarily a DVD mail rental service back then."
+   },
+   {
+    "direction": "[flow: box | tv-screen | missed opportunity ; to=tv-screen]",
+    "narration": "Blockbuster’s leadership passed on the deal, doubting Netflix’s model."
+   },
+   {
+    "direction": "[ledger: 2007 | Blockbuster’s \"Total Access\" campaign ; obj=tv-screen]",
+    "narration": "By 2007, Blockbuster launched a billion-dollar campaign to compete with Netflix."
+   },
+   {
+    "direction": "[object: tv-screen | Streaming not Blockbuster’s strength ; obj=tv-screen]",
+    "narration": "But competing on Netflix’s terms — like mail rentals and streaming — failed."
+   },
+   {
+    "direction": "[stack: 50 | Cost of missed acquisition ; vs=stock]",
+    "narration": "The 50 million dollar decision cost Blockbuster the streaming throne."
+   },
+   {
+    "direction": "[span: 2000 | missed Netflix buy | 2007 | Blockbuster’s campaign ; a=box ; b=tv-screen ; gap=7 years]",
+    "narration": "In just seven years, Blockbuster went from owner chance to a defensive stand."
+   },
+   {
+    "direction": "[span: 2000 | Netflix offer | 2024 | Streaming giant rise ; a=box ; b=tv-screen ; gap=Netflix rise]",
+    "narration": "One decision cost them everything — here’s how Netflix took the throne."
+   }
+  ]
+ },
+ "review": {},
+ "revisions": 0,
+ "agents": {
+  "researcher": "openai gpt-4.1-mini",
+  "writer": "openai gpt-4.1-mini",
+  "reviewer": "claude-code (opus)"
+ }
+}

@@ -1,0 +1,96 @@
+{
+ "channel": "ch09-horror",
+ "date": "2026-12-26",
+ "topic": {
+  "working_title": "Rule Two for the Night Courier: Never Deliver at 3:12 A.M.",
+  "pillar": "Rules Horror",
+  "format": "F3",
+  "hook": "H1",
+  "premise": "Ezra narrates his shift as a night courier delivering packages to a ghostly industrial complex. The strange rules keep him safe, until he breaks the last forbidden one.",
+  "wrong_detail": "The clock on the receiver's door freezes at 3:12 a.m., no matter the actual time.",
+  "twist": "The packages are not parcels but lost souls; breaking the rule traps Ezra within the complex’s clock time loop.",
+  "why_it_works": "A confined, eerie location combined with supernatural time distortion fits the channel’s analog horror grain and sound design, reinforcing mystery and dread.",
+  "props": [
+   {
+    "id": "clock-door",
+    "new": true,
+    "what": "An old metal industrial door with a built-in clock face.",
+    "look": "Round clock embedded in rusted metal door with steampunk gauge details.",
+    "moves": "Clock hands freeze sharply at 3:12 whenever Ezra approaches."
+   },
+   {
+    "id": "package-tag",
+    "new": false,
+    "what": "A worn paper tag attached to parcels, stamped with timecode and coded warnings.",
+    "look": "Rectangular tag with rough edges and a smudged timecode in red.",
+    "moves": "Sways slightly as parcel is handled, glowing subtly when rule broken."
+   },
+   {
+    "id": "night-courier-bag",
+    "new": true,
+    "what": "Worn leather messenger bag carrying strange parcels.",
+    "look": "Overstuffed with bulging envelopes and small boxes, brass clasps.",
+    "moves": "Shifts and creaks like it’s heavier than it seems."
+   }
+  ]
+ },
+ "draft": {
+  "title": "Rule Two for the Night Courier: Never Deliver at 3:12 A.M.",
+  "format": "F3",
+  "hook": "H1",
+  "pillar": "Rules Horror",
+  "unique_insight": "Breaking a supernatural rule traps a night courier in a time loop at 3:12 a.m.",
+  "description": "Ezra Vale shares the eerie rules of his night courier job, where packages are lost souls and time freezes at 3:12 a.m. A forbidden rule leads to a chilling consequence.",
+  "tags": [
+   "night courier",
+   "rules horror",
+   "time loop",
+   "supernatural",
+   "3:12 a.m."
+  ],
+  "fact_ids": [
+   "f1"
+  ],
+  "scenes": [
+   {
+    "direction": "[scene: Place | short label ; view=door ; figure=none ; at=clock ; light=torch]",
+    "narration": "Rule two of the night courier: never deliver at 3:12 a.m."
+   },
+   {
+    "direction": "[note: Heading | Night Courier Rules | 1. Never approach before midnight | 2. Never deliver at 3:12 a.m.]",
+    "narration": "I’m Ezra Vale, and these are the rules that keep me safe during my night shifts."
+   },
+   {
+    "direction": "[closer: worn leather messenger bag ; obj=night-courier-bag ; note=worn leather tag]",
+    "narration": "My bag creaks under strange parcels—envelopes, small boxes—all tagged with smudged red timecodes."
+   },
+   {
+    "direction": "[scene: Place | short label ; view=door ; figure=none ; at=clock ; light=torch]",
+    "narration": "Each receiver’s door has a clock that freezes at 3:12 a.m., no matter the real time."
+   },
+   {
+    "direction": "[clock: 3:12 | frozen clock hands]",
+    "narration": "Whatever time it is, these hands never move past three twelve when I’m near."
+   },
+   {
+    "direction": "[closer: worn paper tag attached to parcel ; obj=package-tag ; note=red timecode glow]",
+    "narration": "They’re not parcels. They’re lost souls, trapped by the rules etched into every tag."
+   },
+   {
+    "direction": "[scene: Place | short label ; view=door ; figure=none ; at=clock ; light=torch]",
+    "narration": "Last night, I broke the final rule. The clock stopped, and I didn’t leave. Now, I’m stuck."
+   },
+   {
+    "direction": "[reveal: I’m trapped inside 3:12 | view=door ; match=red line ; series=Ezra Vale · Rule Two for the Night Courier]",
+    "narration": "I’m Ezra Vale, trapped behind the clock’s frozen hands. This is the price of breaking rule two."
+   }
+  ]
+ },
+ "review": {},
+ "revisions": 0,
+ "agents": {
+  "researcher": "openai gpt-4.1-mini",
+  "writer": "openai gpt-4.1-mini",
+  "reviewer": "claude-code (opus)"
+ }
+}

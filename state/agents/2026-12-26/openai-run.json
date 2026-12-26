@@ -1,0 +1,552 @@
+{
+ "date": "2026-12-26",
+ "model": "gpt-4.1-mini",
+ "budget_usd": 0.6,
+ "channels": {
+  "ch07-maps": {
+   "wanted": 1,
+   "written": [],
+   "notes": [
+    "The tiny country with more lakes than land: 3 facts on the pages, 4 needed",
+    "Half the world’s internet traffic goes under this sea: 0 facts on the pages, 4 needed",
+    "The single circle where over half of humanity lives: no source page could be downloaded",
+    "The one American city almost surrounded by another country: 3 facts on the pages, 4 needed"
+   ]
+  },
+  "ch08-words": {
+   "wanted": 1,
+   "written": [],
+   "notes": [
+    "Why 'Nightmare' Once Meant a Terrifying Demon, Not Just a Bad Dream: 3 facts on the pages, 4 needed",
+    "How Today's 'Salary' Really Comes From a Roman Word for Payment, Not Salt: 2 facts on the pages, 4 needed",
+    "Why 'Quiz' Might Have Started as a Joke Word in 18th Century Dublin: 3 facts on the pages, 4 needed",
+    "How 'Clue' Traveled from a Ball of Yarn to a Hint in English: 1 facts on the pages, 4 needed"
+   ]
+  },
+  "ch09-horror": {
+   "wanted": 1,
+   "written": [
+    "channels/ch09-horror/scripts/review/2026-12-26-1.json",
+    "channels/ch09-horror/scripts/review/2026-12-26-2.json"
+   ],
+   "notes": []
+  },
+  "ch10-psychology": {
+   "wanted": 1,
+   "written": [],
+   "notes": [
+    "The Spotlight Effect: Why You Think Everyone’s Watching You: 3 facts on the pages, 4 needed",
+    "Can You Really Spot a Liar? The Truth About Lie Detection Tests: 3 facts on the pages, 4 needed",
+    "Why Most People Pick the Wrong Line — Asch's Conformity Test: dropped, scene 4: numbers ['10'] are not in the verified facts",
+    "Why Your Memory Changes After You Hear New Details: dropped, scene 5: numbers ['10'] are not in the verified facts"
+   ]
+  },
+  "ch01-space": {
+   "wanted": 1,
+   "written": [],
+   "notes": [
+    "If the Milky Way Were a City, the Solar System Is a Single House: 3 facts on the pages, 4 needed",
+    "If the Hubble Space Telescope Was a Giant Eye, It Sees Stars a Million Times Fainter Than the Naked Eye: 3 facts on the pages, 4 needed",
+    "You Just Landed on Io: Jupiter’s Volcanic Fireball, and Here’s What You’d Feel: 2 facts on the pages, 4 needed",
+    "If Light from the Nearest Star Took 4 Years, How Far Would You Travel Walking?: 0 facts on the pages, 4 needed"
+   ]
+  },
+  "ch02-engineering": {
+   "wanted": 1,
+   "written": [
+    "channels/ch02-engineering/scripts/review/2026-12-26-1.json"
+   ],
+   "notes": [
+    "How the Common Clothespin Grips Clothes Without Springs: 3 facts on the pages, 4 needed",
+    "Inside the Hydraulic Car Jack: Lifting with Liquid Pressure: 3 facts on the pages, 4 needed",
+    "Why Modern Airplane Windows Are Round, Not Square: no source page could be downloaded"
+   ]
+  },
+  "ch03-business": {
+   "wanted": 1,
+   "written": [
+    "channels/ch03-business/scripts/review/2026-12-26-1.json"
+   ],
+   "notes": [
+    "In 1997, Apple Had Only 90 Days to Live Until This $150 Million Investment: no source page could be downloaded",
+    "Why Starbucks Tried Charging $7 for a Coffee in 2018: 0 facts on the pages, 4 needed",
+    "Before It Was Google, It Was Backrub: The Alphabet Origin Pivot: 2 facts on the pages, 4 needed"
+   ]
+  },
+  "ch04-futuretech": {
+   "wanted": 1,
+   "written": [
+    "channels/ch04-futuretech/scripts/review/2026-12-26-1.json",
+    "channels/ch04-futuretech/scripts/review/2026-12-26-2.json"
+   ],
+   "notes": [
+    "Solid-State Batteries: How Close Are They to Replacing Lithium-Ion?: 2 facts on the pages, 4 needed",
+    "Quantum Computing’s Strange Bits: How Qubits Work: 3 facts on the pages, 4 needed"
+   ]
+  },
+  "ch05-history": {
+   "wanted": 1,
+   "written": [],
+   "notes": [
+    "The Typo That Made the U.S. State of Maine: no source page could be downloaded",
+    "The Letter That Launched the French Revolution: 1 facts on the pages, 4 needed",
+    "The One Word That Delayed the Moon Landing: 1 facts on the pages, 4 needed",
+    "The Mistaken Map That Changed World War I: 0 facts on the pages, 4 needed"
+   ]
+  },
+  "ch06-food": {
+   "wanted": 1,
+   "written": [
+    "channels/ch06-food/scripts/review/2026-12-26-1.json"
+   ],
+   "notes": [
+    "Why Pickles Turn Crisp, Not Soggy: 0 facts on the pages, 4 needed",
+    "Why Salt Cracks Ice Faster Than Heat: 2 facts on the pages, 4 needed",
+    "Why Carbonation Makes Your Soda Sting Your Tongue: 1 facts on the pages, 4 needed"
+   ]
+  }
+ },
+ "spent_usd": 0.1041,
+ "calls": [
+  {
+   "step": "ch07-maps scout",
+   "model": "gpt-4.1-mini",
+   "input_tokens": 1947,
+   "output_tokens": 804,
+   "searches": 0,
+   "usd": 0.00207
+  },
+  {
+   "step": "ch07-maps facts",
+   "model": "gpt-4.1-mini",
+   "input_tokens": 2340,
+   "output_tokens": 195,
+   "searches": 0,
+   "usd": 0.00125
+  },
+  {
+   "step": "ch07-maps facts",
+   "model": "gpt-4.1-mini",
+   "input_tokens": 410,
+   "output_tokens": 133,
+   "searches": 0,
+   "usd": 0.00038
+  },
+  {
+   "step": "ch07-maps facts",
+   "model": "gpt-4.1-mini",
+   "input_tokens": 2390,
+   "output_tokens": 223,
+   "searches": 0,
+   "usd": 0.00131
+  },
+  {
+   "step": "ch08-words scout",
+   "model": "gpt-4.1-mini",
+   "input_tokens": 2165,
+   "output_tokens": 957,
+   "searches": 0,
+   "usd": 0.0024
+  },
+  {
+   "step": "ch08-words facts",
+   "model": "gpt-4.1-mini",
+   "input_tokens": 2430,
+   "output_tokens": 394,
+   "searches": 0,
+   "usd": 0.0016
+  },
+  {
+   "step": "ch08-words facts",
+   "model": "gpt-4.1-mini",
+   "input_tokens": 2196,
+   "output_tokens": 243,
+   "searches": 0,
+   "usd": 0.00127
+  },
+  {
+   "step": "ch08-words facts",
+   "model": "gpt-4.1-mini",
+   "input_tokens": 2417,
+   "output_tokens": 392,
+   "searches": 0,
+   "usd": 0.00159
+  },
+  {
+   "step": "ch08-words facts",
+   "model": "gpt-4.1-mini",
+   "input_tokens": 3275,
+   "output_tokens": 81,
+   "searches": 0,
+   "usd": 0.00144
+  },
+  {
+   "step": "ch09-horror scout",
+   "model": "gpt-4.1-mini",
+   "input_tokens": 2651,
+   "output_tokens": 1615,
+   "searches": 0,
+   "usd": 0.00364
+  },
+  {
+   "step": "ch09-horror writer",
+   "model": "gpt-4.1-mini",
+   "input_tokens": 3251,
+   "output_tokens": 556,
+   "searches": 0,
+   "usd": 0.00219
+  },
+  {
+   "step": "ch09-horror writer",
+   "model": "gpt-4.1-mini",
+   "input_tokens": 3220,
+   "output_tokens": 495,
+   "searches": 0,
+   "usd": 0.00208
+  },
+  {
+   "step": "ch10-psychology scout",
+   "model": "gpt-4.1-mini",
+   "input_tokens": 2256,
+   "output_tokens": 1110,
+   "searches": 0,
+   "usd": 0.00268
+  },
+  {
+   "step": "ch10-psychology facts",
+   "model": "gpt-4.1-mini",
+   "input_tokens": 3794,
+   "output_tokens": 377,
+   "searches": 0,
+   "usd": 0.00212
+  },
+  {
+   "step": "ch10-psychology facts",
+   "model": "gpt-4.1-mini",
+   "input_tokens": 2106,
+   "output_tokens": 508,
+   "searches": 0,
+   "usd": 0.00166
+  },
+  {
+   "step": "ch10-psychology facts",
+   "model": "gpt-4.1-mini",
+   "input_tokens": 2162,
+   "output_tokens": 358,
+   "searches": 0,
+   "usd": 0.00144
+  },
+  {
+   "step": "ch10-psychology facts",
+   "model": "gpt-4.1-mini",
+   "input_tokens": 2245,
+   "output_tokens": 344,
+   "searches": 0,
+   "usd": 0.00145
+  },
+  {
+   "step": "ch10-psychology writer",
+   "model": "gpt-4.1-mini",
+   "input_tokens": 2952,
+   "output_tokens": 525,
+   "searches": 0,
+   "usd": 0.00202
+  },
+  {
+   "step": "ch10-psychology writer fix",
+   "model": "gpt-4.1-mini",
+   "input_tokens": 3547,
+   "output_tokens": 500,
+   "searches": 0,
+   "usd": 0.00222
+  },
+  {
+   "step": "ch10-psychology writer",
+   "model": "gpt-4.1-mini",
+   "input_tokens": 2906,
+   "output_tokens": 441,
+   "searches": 0,
+   "usd": 0.00187
+  },
+  {
+   "step": "ch10-psychology writer fix",
+   "model": "gpt-4.1-mini",
+   "input_tokens": 3416,
+   "output_tokens": 473,
+   "searches": 0,
+   "usd": 0.00212
+  },
+  {
+   "step": "ch01-space scout",
+   "model": "gpt-4.1-mini",
+   "input_tokens": 2407,
+   "output_tokens": 1172,
+   "searches": 0,
+   "usd": 0.00284
+  },
+  {
+   "step": "ch01-space facts",
+   "model": "gpt-4.1-mini",
+   "input_tokens": 2580,
+   "output_tokens": 385,
+   "searches": 0,
+   "usd": 0.00165
+  },
+  {
+   "step": "ch01-space facts",
+   "model": "gpt-4.1-mini",
+   "input_tokens": 5951,
+   "output_tokens": 325,
+   "searches": 0,
+   "usd": 0.0029
+  },
+  {
+   "step": "ch01-space facts",
+   "model": "gpt-4.1-mini",
+   "input_tokens": 4341,
+   "output_tokens": 406,
+   "searches": 0,
+   "usd": 0.00239
+  },
+  {
+   "step": "ch01-space facts",
+   "model": "gpt-4.1-mini",
+   "input_tokens": 4539,
+   "output_tokens": 403,
+   "searches": 0,
+   "usd": 0.00246
+  },
+  {
+   "step": "ch02-engineering scout",
+   "model": "gpt-4.1-mini",
+   "input_tokens": 2361,
+   "output_tokens": 1094,
+   "searches": 0,
+   "usd": 0.00269
+  },
+  {
+   "step": "ch02-engineering facts",
+   "model": "gpt-4.1-mini",
+   "input_tokens": 2190,
+   "output_tokens": 332,
+   "searches": 0,
+   "usd": 0.00141
+  },
+  {
+   "step": "ch02-engineering facts",
+   "model": "gpt-4.1-mini",
+   "input_tokens": 2327,
+   "output_tokens": 382,
+   "searches": 0,
+   "usd": 0.00154
+  },
+  {
+   "step": "ch02-engineering facts",
+   "model": "gpt-4.1-mini",
+   "input_tokens": 2235,
+   "output_tokens": 394,
+   "searches": 0,
+   "usd": 0.00152
+  },
+  {
+   "step": "ch02-engineering writer",
+   "model": "gpt-4.1-mini",
+   "input_tokens": 3100,
+   "output_tokens": 516,
+   "searches": 0,
+   "usd": 0.00207
+  },
+  {
+   "step": "ch02-engineering writer fix",
+   "model": "gpt-4.1-mini",
+   "input_tokens": 3711,
+   "output_tokens": 485,
+   "searches": 0,
+   "usd": 0.00226
+  },
+  {
+   "step": "ch03-business scout",
+   "model": "gpt-4.1-mini",
+   "input_tokens": 2206,
+   "output_tokens": 899,
+   "searches": 0,
+   "usd": 0.00232
+  },
+  {
+   "step": "ch03-business facts",
+   "model": "gpt-4.1-mini",
+   "input_tokens": 2329,
+   "output_tokens": 436,
+   "searches": 0,
+   "usd": 0.00163
+  },
+  {
+   "step": "ch03-business facts",
+   "model": "gpt-4.1-mini",
+   "input_tokens": 2703,
+   "output_tokens": 104,
+   "searches": 0,
+   "usd": 0.00125
+  },
+  {
+   "step": "ch03-business facts",
+   "model": "gpt-4.1-mini",
+   "input_tokens": 2328,
+   "output_tokens": 308,
+   "searches": 0,
+   "usd": 0.00142
+  },
+  {
+   "step": "ch03-business writer",
+   "model": "gpt-4.1-mini",
+   "input_tokens": 3012,
+   "output_tokens": 472,
+   "searches": 0,
+   "usd": 0.00196
+  },
+  {
+   "step": "ch04-futuretech scout",
+   "model": "gpt-4.1-mini",
+   "input_tokens": 2238,
+   "output_tokens": 1024,
+   "searches": 0,
+   "usd": 0.00253
+  },
+  {
+   "step": "ch04-futuretech facts",
+   "model": "gpt-4.1-mini",
+   "input_tokens": 2231,
+   "output_tokens": 421,
+   "searches": 0,
+   "usd": 0.00157
+  },
+  {
+   "step": "ch04-futuretech facts",
+   "model": "gpt-4.1-mini",
+   "input_tokens": 2372,
+   "output_tokens": 445,
+   "searches": 0,
+   "usd": 0.00166
+  },
+  {
+   "step": "ch04-futuretech facts",
+   "model": "gpt-4.1-mini",
+   "input_tokens": 3703,
+   "output_tokens": 376,
+   "searches": 0,
+   "usd": 0.00208
+  },
+  {
+   "step": "ch04-futuretech facts",
+   "model": "gpt-4.1-mini",
+   "input_tokens": 2332,
+   "output_tokens": 408,
+   "searches": 0,
+   "usd": 0.00159
+  },
+  {
+   "step": "ch04-futuretech writer",
+   "model": "gpt-4.1-mini",
+   "input_tokens": 2903,
+   "output_tokens": 432,
+   "searches": 0,
+   "usd": 0.00185
+  },
+  {
+   "step": "ch04-futuretech writer fix",
+   "model": "gpt-4.1-mini",
+   "input_tokens": 3452,
+   "output_tokens": 450,
+   "searches": 0,
+   "usd": 0.0021
+  },
+  {
+   "step": "ch04-futuretech writer",
+   "model": "gpt-4.1-mini",
+   "input_tokens": 2870,
+   "output_tokens": 359,
+   "searches": 0,
+   "usd": 0.00172
+  },
+  {
+   "step": "ch05-history scout",
+   "model": "gpt-4.1-mini",
+   "input_tokens": 2219,
+   "output_tokens": 1023,
+   "searches": 0,
+   "usd": 0.00252
+  },
+  {
+   "step": "ch05-history facts",
+   "model": "gpt-4.1-mini",
+   "input_tokens": 2397,
+   "output_tokens": 212,
+   "searches": 0,
+   "usd": 0.0013
+  },
+  {
+   "step": "ch05-history facts",
+   "model": "gpt-4.1-mini",
+   "input_tokens": 4167,
+   "output_tokens": 175,
+   "searches": 0,
+   "usd": 0.00195
+  },
+  {
+   "step": "ch05-history facts",
+   "model": "gpt-4.1-mini",
+   "input_tokens": 2478,
+   "output_tokens": 473,
+   "searches": 0,
+   "usd": 0.00175
+  },
+  {
+   "step": "ch06-food scout",
+   "model": "gpt-4.1-mini",
+   "input_tokens": 2130,
+   "output_tokens": 1008,
+   "searches": 0,
+   "usd": 0.00246
+  },
+  {
+   "step": "ch06-food facts",
+   "model": "gpt-4.1-mini",
+   "input_tokens": 1514,
+   "output_tokens": 6,
+   "searches": 0,
+   "usd": 0.00062
+  },
+  {
+   "step": "ch06-food facts",
+   "model": "gpt-4.1-mini",
+   "input_tokens": 2399,
+   "output_tokens": 476,
+   "searches": 0,
+   "usd": 0.00172
+  },
+  {
+   "step": "ch06-food facts",
+   "model": "gpt-4.1-mini",
+   "input_tokens": 4500,
+   "output_tokens": 262,
+   "searches": 0,
+   "usd": 0.00222
+  },
+  {
+   "step": "ch06-food facts",
+   "model": "gpt-4.1-mini",
+   "input_tokens": 2555,
+   "output_tokens": 278,
+   "searches": 0,
+   "usd": 0.00147
+  },
+  {
+   "step": "ch06-food writer",
+   "model": "gpt-4.1-mini",
+   "input_tokens": 2728,
+   "output_tokens": 484,
+   "searches": 0,
+   "usd": 0.00187
+  }
+ ]
+}

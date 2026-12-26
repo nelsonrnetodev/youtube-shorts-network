@@ -1,0 +1,89 @@
+{
+ "channel": "ch09-horror",
+ "date": "2026-12-26",
+ "topic": {
+  "working_title": "You Hear Your Old Name Called from the Empty Forest",
+  "pillar": "POV Nightmares",
+  "format": "F2",
+  "hook": "H3",
+  "premise": "On a remote forest night shift, Ezra hears his full name whispered from all directions, but no one’s there to answer. The clearer the voice, the closer it gets.",
+  "wrong_detail": "The forest paths behind him seem rearranged whenever he turns around.",
+  "twist": "Ezra realizes he’s been walking in loops inside the forest, and the voice is himself from a future trapped loop.",
+  "why_it_works": "Forests are classic liminal spaces and the repeating name adds an intimate, unsettling layer. Visuals support analog horror mood with dark woods and shifting paths.",
+  "props": [
+   {
+    "id": "forest-path",
+    "new": true,
+    "what": "Dark, narrow forest paths with twisted, bending branches.",
+    "look": "Dappled moonlight through trees, dense undergrowth, low visibility.",
+    "moves": "Paths subtly bend or fork differently each time camera shifts."
+   },
+   {
+    "id": "lantern",
+    "new": false,
+    "what": "Old hanging lantern Ezra carries for light.",
+    "look": "Rustic metal frame with flickering yellow flame.",
+    "moves": "Light flickers and the shadows warp as voices approach."
+   },
+   {
+    "id": "echo-calls",
+    "new": true,
+    "what": "The faint visual effect of voice soundwaves in air.",
+    "look": "Subtle ripple distortions appearing when name is whispered.",
+    "moves": "Ripples expand and contract in rhythm with name calls."
+   }
+  ]
+ },
+ "draft": {
+  "title": "You Hear Your Old Name Called from the Empty Forest",
+  "format": "F2",
+  "hook": "H3",
+  "pillar": "POV Nightmares",
+  "unique_insight": "A whispered name reveals a trapped loop in a shifting forest path.",
+  "description": "Ezra Vale takes a night shift deep in a remote forest where his own name echoes from nowhere. As the paths around him rearrange, a chilling discovery unfolds.",
+  "tags": [
+   "forest",
+   "name whisper",
+   "night shift",
+   "horror short"
+  ],
+  "fact_ids": [],
+  "scenes": [
+   {
+    "direction": "[scene: Place | forest ; view=forest ; figure=none ; at=call ; light=lantern]",
+    "narration": "You've been alone on this forest path all night. Then, I hear my full name whispered from all directions."
+   },
+   {
+    "direction": "[closer: old hanging lantern ; obj=lantern]",
+    "narration": "I carry this old lantern, flickering shadows stretch down twisted branches. The voice sounds clearer, closer, but no one responds."
+   },
+   {
+    "direction": "[scene: Place | forest ; view=forest ; figure=none ; at=turn ; light=lantern]",
+    "narration": "Every time I turn, the forest paths behind me seem rearranged — bends and forks weren't there before."
+   },
+   {
+    "direction": "[scene: Place | forest ; view=forest ; figure=none ; at=follow ; light=lantern]",
+    "narration": "It feels like the woods are alive, twisting around me. The voice grows louder, echoing: Ezra Vale."
+   },
+   {
+    "direction": "[closer: forest path with rippling voice soundwaves ; obj=forest-path]",
+    "narration": "Voices ripple in the cold air like a distorted pulse. The name repeats in a rhythm that never ends."
+   },
+   {
+    "direction": "[scene: Place | forest ; view=forest ; figure=none ; at=realize ; light=lantern]",
+    "narration": "Then I realize — I've been walking in circles, trapped in this endless loop. The voice is mine, from a trapped future."
+   },
+   {
+    "direction": "[reveal: \"The voice is me, lost in the loop.\" ; view=forest ; match=red line ; series=Ezra Vale · You Hear Your Old Name Called from the Empty Forest]",
+    "narration": "My name called from nowhere, my footsteps leading me nowhere. I am both the hunter and the hunted."
+   }
+  ]
+ },
+ "review": {},
+ "revisions": 0,
+ "agents": {
+  "researcher": "openai gpt-4.1-mini",
+  "writer": "openai gpt-4.1-mini",
+  "reviewer": "claude-code (opus)"
+ }
+}
