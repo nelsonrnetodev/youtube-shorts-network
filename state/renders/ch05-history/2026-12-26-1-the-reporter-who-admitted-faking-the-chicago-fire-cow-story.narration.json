@@ -1,0 +1,14 @@
+{
+ "source": "OpenAI gpt-4o-mini-tts, stock voice 'fable'",
+ "provider": "openai",
+ "model": "gpt-4o-mini-tts",
+ "voice": "fable",
+ "timing_source": "transcription",
+ "characters": 675,
+ "cache": "data/narration/6dfb0cb4b6af6fbd.raw.mp3",
+ "kind": "ai_voice",
+ "script": "/home/runner/work/youtube-shorts-network/youtube-shorts-network/channels/ch05-history/scripts/auto/2026-12-26-1-the-reporter-who-admitted-faking-the-chicago-fire-cow-story.md",
+ "duration_s": 50.2,
+ "engine": "OpenMotion native (HyperFrames 0.9.7 + GSAP 3.15.0)",
+ "inputs_sha": "2ad85e7cade415ae18621d75023258ccdcc51e029d6a5ff0ebff6a75d723d211"
+}
