@@ -1,0 +1,14 @@
+{
+ "source": "OpenAI gpt-4o-mini-tts, stock voice 'echo'",
+ "provider": "openai",
+ "model": "gpt-4o-mini-tts",
+ "voice": "echo",
+ "timing_source": "transcription",
+ "characters": 695,
+ "cache": "data/narration/02a51389aa80f2da.raw.mp3",
+ "kind": "ai_voice",
+ "script": "/home/runner/work/youtube-shorts-network/youtube-shorts-network/channels/ch07-maps/scripts/auto/2026-12-26-1-china-is-almost-5-time-zones-wide-it-uses-1.md",
+ "duration_s": 49.2,
+ "engine": "OpenMotion native (HyperFrames 0.9.7 + GSAP 3.15.0)",
+ "inputs_sha": "89f091084c51dfab2be1385c833d40c10b592d843fccd4aeb8bdbad9a401593e"
+}
