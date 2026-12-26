@@ -110,11 +110,46 @@
    }
   ]
  },
- "review": {},
+ "review": {
+  "verdict": "reject",
+  "scores": {
+   "accuracy": 4,
+   "originality": 2,
+   "hook": 7,
+   "clarity": 5,
+   "brand_fit": 5,
+   "policy": 7,
+   "visuals": 4
+  },
+  "issues": [
+   "Near-repeat of this channel's own Short of 2026-12-19, 'Blockbuster Passed on Netflix for $50 Million': same decision, same opening sentence, same 2007 Total Access campaign. The remaining facts give no new angle.",
+   "Unsupported claims: leadership 'doubting Netflix's model', the 2024 date, 'streaming throne' and failure at streaming; no quote supports them.",
+   "Visuals: a crate labelled 'box' stands for Netflix, TV for Blockbuster; span shots overlap and cut props at the frame edge.",
+   "Narration is 92 words, under the 120-160 target."
+  ],
+  "edits": []
+ },
  "revisions": 0,
  "agents": {
   "researcher": "openai gpt-4.1-mini",
   "writer": "openai gpt-4.1-mini",
   "reviewer": "claude-code (opus)"
+ },
+ "dev": {
+  "date": "2026-12-26",
+  "props": [
+   "tv-screen"
+  ],
+  "directions": "0b527105671e131e",
+  "ok": true,
+  "problems": [],
+  "preview": "renders/previews/2026-12-26/ch03-business-2026-12-26-1/sheet.jpg",
+  "agent": "claude-code (opus)"
+ },
+ "result": {
+  "script": "",
+  "problems": [
+   "reviewer did not pass it: reject {'accuracy': 4, 'originality': 2, 'hook': 7, 'clarity': 5, 'brand_fit': 5, 'policy': 7, 'visuals': 4}"
+  ]
  }
 }

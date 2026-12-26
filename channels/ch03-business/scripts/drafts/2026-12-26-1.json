@@ -1,0 +1,224 @@
+{
+ "channel": "ch03-business",
+ "date": "2026-12-26",
+ "topic": {
+  "working_title": "American Airlines sold unlimited first class for life",
+  "pillar": "Price Psychology",
+  "format": "F1",
+  "hook": "H2",
+  "angle": "A pass sold to raise quick cash became a cost the airline later fought over.",
+  "why_it_works": "Clear decision, surprising consequence, sourced figures.",
+  "facts": [
+   {
+    "id": "f1",
+    "claim": "American Airlines launched the AAirpass program in 1981.",
+    "source_url": "https://en.wikipedia.org/wiki/AAirpass",
+    "quote": "offered by American Airlines to frequent flyers launched in 1981"
+   },
+   {
+    "id": "f2",
+    "claim": "Unlimited first class lifetime membership was priced at $250,000, with a companion pass for an additional $150,000.",
+    "source_url": "https://en.wikipedia.org/wiki/AAirpass",
+    "quote": "Lifetime membership was priced at $250,000, with the option to purchase a companion pass for an additional $150,000."
+   },
+   {
+    "id": "f3",
+    "claim": "The program launched when the airline was struggling and needed a quick infusion of cash.",
+    "source_url": "https://en.wikipedia.org/wiki/AAirpass",
+    "quote": "The program was launched at a time when the airline was struggling financially and in need of a quick infusion of cash."
+   },
+   {
+    "id": "f4",
+    "claim": "The price of the pass had increased to $1.01 million in 1993.",
+    "source_url": "https://en.wikipedia.org/wiki/AAirpass",
+    "quote": "and $1.01 million in 1993"
+   },
+   {
+    "id": "f5",
+    "claim": "A reported total of 66 unlimited AAirpasses were sold.",
+    "source_url": "https://en.wikipedia.org/wiki/AAirpass",
+    "quote": "A total of 66 AAirpasses are reported to have been sold under the unlimited travel conditions"
+   },
+   {
+    "id": "f6",
+    "claim": "In 2007 American assigned a unit to investigate AAirpass holders during financial instability.",
+    "source_url": "https://en.wikipedia.org/wiki/AAirpass",
+    "quote": "In 2007, during a period of financial instability for the airline, American Airlines assigned a \"revenue integrity unit\" to investigate AAirpass holders."
+   },
+   {
+    "id": "f7",
+    "claim": "The airline's investigators concluded two pass holders were costing it more than $1 million annually.",
+    "source_url": "https://en.wikipedia.org/wiki/AAirpass",
+    "quote": "were costing the airline more than $1 million annually."
+   },
+   {
+    "id": "f10",
+    "claim": "Sales of unlimited passes ended in 1994, except a one-time offer in 2004.",
+    "source_url": "https://en.wikipedia.org/wiki/AAirpass",
+    "quote": "The airline ended sales of the unlimited passes in 1994 except for a one-time offer in the 2004 Neiman Marcus Christmas catalog"
+   },
+   {
+    "id": "f11",
+    "claim": "Existing unlimited AAirpass memberships remain valid.",
+    "source_url": "https://en.wikipedia.org/wiki/AAirpass",
+    "quote": "Existing unlimited AAirpass memberships remain valid."
+   }
+  ]
+ },
+ "draft": {
+  "title": "American Airlines Sold Lifetime First Class. Then Came the Bill",
+  "format": "F1",
+  "hook": "H2",
+  "pillar": "Price Psychology",
+  "unique_insight": "A pass sold to raise quick cash kept costing the airline decades later.",
+  "description": "In 1981, American Airlines sold unlimited first class travel for life to raise quick cash. Here is what the pass cost, and what the airline later said it was costing.",
+  "tags": [
+   "American Airlines",
+   "AAirpass",
+   "business history",
+   "pricing",
+   "airlines"
+  ],
+  "fact_ids": [
+   "f1",
+   "f2",
+   "f3",
+   "f4",
+   "f5",
+   "f6",
+   "f7",
+   "f10",
+   "f11"
+  ],
+  "scenes": [
+   {
+    "direction": "[object: American Airlines | lifetime pass $250,000 ; obj=memberscard]",
+    "narration": "In 1981, American Airlines sold a lifetime pass, with unlimited first class flights, for $250,000."
+   },
+   {
+    "direction": "[flow: Flyers | American | quick cash ; obj=memberscard ; to=jetliner]",
+    "narration": "The airline was struggling, and needed quick cash. Flyers could supply it."
+   },
+   {
+    "direction": "[object: Companion pass | $150,000 ; obj=memberscard]",
+    "narration": "Another $150,000 bought a companion pass, so someone else could come along."
+   },
+   {
+    "direction": "[ledger: 1993 | $1.01 million ; obj=coin]",
+    "narration": "By 1993, the price of that same promise had climbed to $1.01 million."
+   },
+   {
+    "direction": "[ledger: 1994 | sales ended ; obj=memberscard]",
+    "narration": "In 1994, regular sales ended. But existing passes stayed valid."
+   },
+   {
+    "direction": "[ledger: 2007 | investigation ; obj=jetliner]",
+    "narration": "In 2007, with finances shaky, American began investigating its pass holders."
+   },
+   {
+    "direction": "[flow: American | 2 flyers | $1 million a year ; obj=jetliner ; to=memberscard]",
+    "narration": "Its investigators concluded that just 2 flyers were costing it more than $1 million a year. That's 2 flyers, in a program that had reportedly sold 66 unlimited passes."
+   },
+   {
+    "direction": "[span: 1981 | quick cash | 2007 | the cost ; a=coin ; b=coin ; obj=memberscard]",
+    "narration": "In 1981, it wanted quick cash. By 2007, it was counting the cost. What it had sold was flights for life."
+   }
+  ]
+ },
+ "review": {
+  "verdict": "pass",
+  "scores": {
+   "accuracy": 9,
+   "originality": 8,
+   "hook": 8,
+   "clarity": 8,
+   "brand_fit": 9,
+   "policy": 9,
+   "visuals": 7
+  },
+  "issues": [
+   "All facts from one Wikipedia page"
+  ],
+  "edits": [
+   "Dropped f8 and f9 and every line about the fraud accusation, removal and lawsuit: they concern private people and the story works without them",
+   "The $1 million a year stays attributed to the airline's investigators",
+   "'Still valid' became 'stayed valid', placed in 1994",
+   "New closing span without the overlapping jet"
+  ]
+ },
+ "revisions": 0,
+ "agents": {
+  "researcher": "claude-code (sonnet)",
+  "writer": "claude-code (sonnet)",
+  "reviewer": "claude-code (opus)"
+ },
+ "dev": {
+  "date": "2026-12-26",
+  "props": [],
+  "directions": "564d397e2bdf8052",
+  "ok": true,
+  "problems": [],
+  "preview": "renders/previews/2026-12-26/ch03-business-2026-12-26-9/sheet.jpg",
+  "agent": "claude-code (opus)"
+ },
+ "previous_draft": {
+  "title": "American Airlines Sold Lifetime First Class. Then Came the Bill",
+  "format": "F1",
+  "hook": "H2",
+  "pillar": "Price Psychology",
+  "unique_insight": "A pass sold to raise quick cash kept costing the airline decades later.",
+  "description": "In 1981, American Airlines sold unlimited first class travel for life to raise quick cash. Here is what the pass cost, and what the airline later said it was costing.",
+  "tags": [
+   "American Airlines",
+   "AAirpass",
+   "business history",
+   "pricing",
+   "airlines"
+  ],
+  "fact_ids": [
+   "f1",
+   "f2",
+   "f3",
+   "f4",
+   "f5",
+   "f6",
+   "f7",
+   "f10",
+   "f11"
+  ],
+  "scenes": [
+   {
+    "direction": "[object: American Airlines | lifetime pass $250,000 ; obj=memberscard]",
+    "narration": "In 1981, American Airlines sold a lifetime pass, with unlimited first class flights, for $250,000."
+   },
+   {
+    "direction": "[flow: Flyers | American | quick cash ; obj=memberscard ; to=jetliner]",
+    "narration": "The airline was struggling, and needed quick cash. Flyers could supply it."
+   },
+   {
+    "direction": "[object: Companion pass | $150,000 ; obj=memberscard]",
+    "narration": "Another $150,000 bought a companion pass, so someone else could come along."
+   },
+   {
+    "direction": "[ledger: 1993 | $1.01 million ; obj=coin]",
+    "narration": "By 1993, the price of that same promise had climbed to $1.01 million."
+   },
+   {
+    "direction": "[ledger: 1994 | sales ended ; obj=memberscard]",
+    "narration": "In 1994, regular sales ended. But existing passes stayed valid."
+   },
+   {
+    "direction": "[ledger: 2007 | investigation ; obj=jetliner]",
+    "narration": "In 2007, with finances shaky, American began investigating its pass holders."
+   },
+   {
+    "direction": "[flow: American | 2 flyers | $1 million a year ; obj=jetliner ; to=memberscard]",
+    "narration": "Its investigators concluded that just 2 flyers were costing it more than $1 million a year. That's 2 flyers, in a program that had reportedly sold 66 unlimited passes."
+   },
+   {
+    "direction": "[span: 1981 | quick cash | 2007 | the cost ; a=coin ; b=coin ; obj=memberscard]",
+    "narration": "In 1981, it wanted quick cash. By 2007, it was counting the cost. What it had sold was flights for life."
+   }
+  ]
+ }
+}

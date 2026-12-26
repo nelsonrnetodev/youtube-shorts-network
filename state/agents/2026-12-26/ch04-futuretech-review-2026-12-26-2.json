@@ -91,11 +91,43 @@
    }
   ]
  },
- "review": {},
+ "review": {
+  "verdict": "reject",
+  "scores": {
+   "accuracy": 7,
+   "originality": 3,
+   "hook": 5,
+   "clarity": 6,
+   "brand_fit": 7,
+   "policy": 9,
+   "visuals": 4
+  },
+  "issues": [
+   "Near-repeat: the channel published 'Brain-Computer Interfaces: How Brain Signals Move Machines' on 2026-12-19, with the same opening line, the same Wikipedia page and three of the same four facts.",
+   "Its only new fact (the system adapts to its user) does not carry a film.",
+   "The main claim, that isolating commands is the big challenge, has no supporting quote."
+  ],
+  "edits": []
+ },
  "revisions": 0,
  "agents": {
   "researcher": "openai gpt-4.1-mini",
   "writer": "openai gpt-4.1-mini",
   "reviewer": "claude-code (opus)"
+ },
+ "dev": {
+  "date": "2026-12-26",
+  "props": [],
+  "directions": "d6404cb651b75e76",
+  "ok": true,
+  "problems": [],
+  "preview": "renders/previews/2026-12-26/ch04-futuretech-2026-12-26-2/sheet.jpg",
+  "agent": "claude-code (opus)"
+ },
+ "result": {
+  "script": "",
+  "problems": [
+   "reviewer did not pass it: reject {'accuracy': 7, 'originality': 3, 'hook': 5, 'clarity': 6, 'brand_fit': 7, 'policy': 9, 'visuals': 4}"
+  ]
  }
 }

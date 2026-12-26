@@ -79,11 +79,36 @@
    }
   ]
  },
- "review": {},
+ "review": {
+  "verdict": "reject",
+  "scores": {
+   "accuracy": 10,
+   "originality": 3,
+   "hook": 5,
+   "clarity": 5,
+   "brand_fit": 6,
+   "policy": 10,
+   "visuals": 4
+  },
+  "issues": [
+   "Only one ch09 film is needed and the night courier has the stronger premise.",
+   "The voice is Ezra's own from a future loop: the second-Ezra twist already used in the toll booth, elevator and photo films.",
+   "Night shift in a forest with shifting paths repeats the lookout films of 2026-12-20 and 2026-12-24.",
+   "The narration switches from 'you' to 'I', and the title promises an old name that the story never explains."
+  ],
+  "edits": []
+ },
  "revisions": 0,
  "agents": {
   "researcher": "openai gpt-4.1-mini",
   "writer": "openai gpt-4.1-mini",
   "reviewer": "claude-code (opus)"
+ },
+ "result": {
+  "script": "",
+  "problems": [
+   "reviewer did not pass it: reject {'accuracy': 10, 'originality': 3, 'hook': 5, 'clarity': 5, 'brand_fit': 6, 'policy': 10, 'visuals': 4}",
+   "preview fails: the developer has not built this film yet (agents apply-dev)"
+  ]
  }
 }

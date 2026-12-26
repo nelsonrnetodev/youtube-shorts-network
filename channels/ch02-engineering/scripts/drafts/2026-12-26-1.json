@@ -1,0 +1,191 @@
+{
+ "channel": "ch02-engineering",
+ "date": "2026-12-26",
+ "topic": {
+  "working_title": "No Fan, No Pump: How a Gas Burner Pulls In Its Own Air",
+  "pillar": "Everyday Objects",
+  "format": "F1",
+  "hook": "H1",
+  "angle": "A burner has no fan: gas pressure alone draws the air in through the inspirator.",
+  "why_it_works": "Gas stove burners are everywhere in kitchens but the mechanism behind their controlled flame is rarely understood. Showing the shell, the gas-air mixing system, and the clever flame stabilizer reveals compact precision engineering familiar to home cooks but often invisible.",
+  "props": [
+   {
+    "id": "gas-stove-burner",
+    "new": true,
+    "what": "the full gas stove burner",
+    "look": "circular disk with evenly spaced holes around the edge, central pipe for gas inlet",
+    "moves": "ring glows with flame, flame flickers over holes"
+   }
+  ],
+  "facts": [
+   {
+    "id": "f1",
+    "claim": "An inspirator mixes fuel gas with air using only the pressure of the gas; it is the most simple and common mixing device for gas stoves and furnaces.",
+    "source_url": "https://en.wikipedia.org/wiki/Inspirator",
+    "quote": "Only the pressure of the fuel gas is used to draw in and mix the air. They are the most simple and common type of mixing device for gas stoves and furnaces."
+   },
+   {
+    "id": "f2",
+    "claim": "In an inspirator a gas pipe ends in an orifice, and the gas blows into a wider tube in front of it that usually narrows.",
+    "source_url": "https://en.wikipedia.org/wiki/Inspirator",
+    "quote": "The first is a fuel gas pipe with an orifice at the end where the gas comes out. Then in front of this there is another section of tubing with a larger diameter that the gas blows into. Usually (but not always) this second piece of tubing is tapered so that it starts getting narrower downstream from the orifice."
+   },
+   {
+    "id": "f3",
+    "claim": "Inspirators mix air and flammable gas in gas stoves and Bunsen burners.",
+    "source_url": "https://en.wikipedia.org/wiki/Venturi_effect",
+    "quote": "Inspirators mix air and flammable gas in grills , gas stoves and Bunsen burners"
+   },
+   {
+    "id": "f4",
+    "claim": "Electric ignition stoves use sparks to light the burners; that is the clicking sound just before the burner lights.",
+    "source_url": "https://en.wikipedia.org/wiki/Gas_stove",
+    "quote": "Electric ignition stoves use electric sparks to ignite the surface burners. This is the \"clicking sound\" audible just before the burner actually lights. The sparks are initiated by turning the gas burner knob to a position typically labeled \"LITE\" or by pressing the 'ignition' button."
+   }
+  ]
+ },
+ "draft": {
+  "title": "No Fan, No Pump: How a Gas Burner Pulls In Its Own Air",
+  "format": "F1",
+  "hook": "H1",
+  "pillar": "Everyday Objects",
+  "unique_insight": "A gas burner needs no fan: the pressure of the gas alone draws in the air it burns with.",
+  "description": "A cutaway of a typical gas stove burner. The gas jet, the mixing tube and the flame ring, and how the pressure of the gas alone draws in the air. Source: Wikipedia.",
+  "tags": [
+   "gas stove",
+   "burner",
+   "inspirator",
+   "venturi",
+   "engineering",
+   "cutaway"
+  ],
+  "fact_ids": [
+   "f1",
+   "f2",
+   "f3",
+   "f4"
+  ],
+  "scenes": [
+   {
+    "direction": "[view: Flame ring | no fan ; state=engaged ; obj=gas-stove-burner]",
+    "narration": "The flame on a gas stove needs air. But this burner has no fan, and no pump. The gas pulls in its own air."
+   },
+   {
+    "direction": "[cut: Gas jet | the orifice ; state=idle ; obj=gas-stove-burner]",
+    "narration": "Start at the bottom, with the gas jet. The gas pipe ends in an orifice, a hole where the gas comes out."
+   },
+   {
+    "direction": "[cut: Mixing tube | gas meets air ; state=idle ; obj=gas-stove-burner]",
+    "narration": "Right in front of it is a second, wider tube, usually narrowing as it goes. The gas blows into it, and this is where gas meets air."
+   },
+   {
+    "direction": "[view: Mixing tube | the inspirator ; state=idle ; obj=gas-stove-burner]",
+    "narration": "Engineers call this the inspirator. Only the pressure of the gas draws the air in and mixes it."
+   },
+   {
+    "direction": "[view: Flame ring | the clicking sound ; state=engaged ; obj=gas-stove-burner]",
+    "narration": "At the top, on many stoves, an electric spark lights the mix. That is the clicking sound, just before the flame."
+   },
+   {
+    "direction": "[explode: Four parts]",
+    "narration": "So on paper, it all comes down to four parts. Flame ring, shell, mixing tube, gas jet."
+   },
+   {
+    "direction": "[reveal: The gas brings the air ; part=mixing tube ; obj=gas-stove-burner]",
+    "narration": "Bunsen burners mix gas and air the same way. No fan. No pump. The gas brings the air."
+   }
+  ]
+ },
+ "review": {
+  "verdict": "pass",
+  "scores": {
+   "accuracy": 9,
+   "originality": 8,
+   "hook": 8,
+   "clarity": 9,
+   "brand_fit": 9,
+   "policy": 10,
+   "visuals": 7
+  },
+  "issues": [
+   "No fact supported the flame stabilizer, the flare-ups, the even cooking or the air-gas mixing; f1's quote was about the angle of Japanese flames.",
+   "Shots lit the wrong part, one broke the burner open as a failure, and labels were stage directions.",
+   "'Twenty times a day' and 'masterclass' were filler."
+  ],
+  "edits": [
+   "Stabilizer layer dropped; the film now explains how gas pressure alone draws in the air.",
+   "f1 to f3 re-sourced to verbatim quotes on Wikipedia (Inspirator, Venturi effect); f4 kept.",
+   "Each shot lights the part being named, with short spoken labels; no snap.",
+   "There are no handling steps, so nothing reads as advice to open an appliance."
+  ]
+ },
+ "revisions": 0,
+ "agents": {
+  "researcher": "openai gpt-4.1-mini",
+  "writer": "openai gpt-4.1-mini",
+  "reviewer": "claude-code (opus)"
+ },
+ "dev": {
+  "date": "2026-12-26",
+  "props": [
+   "gas-stove-burner"
+  ],
+  "directions": "ddb1355a2b9be45c",
+  "ok": true,
+  "problems": [],
+  "preview": "renders/previews/2026-12-26/ch02-engineering-2026-12-26-1/sheet.jpg",
+  "agent": "claude-code (opus)"
+ },
+ "previous_draft": {
+  "title": "No Fan, No Pump: How a Gas Burner Pulls In Its Own Air",
+  "format": "F1",
+  "hook": "H1",
+  "pillar": "Everyday Objects",
+  "unique_insight": "A gas burner needs no fan: the pressure of the gas alone draws in the air it burns with.",
+  "description": "A cutaway of a typical gas stove burner. The gas jet, the mixing tube and the flame ring, and how the pressure of the gas alone draws in the air. Source: Wikipedia.",
+  "tags": [
+   "gas stove",
+   "burner",
+   "inspirator",
+   "venturi",
+   "engineering",
+   "cutaway"
+  ],
+  "fact_ids": [
+   "f1",
+   "f2",
+   "f3",
+   "f4"
+  ],
+  "scenes": [
+   {
+    "direction": "[view: Flame ring | no fan ; state=engaged ; obj=gas-stove-burner]",
+    "narration": "The flame on a gas stove needs air. But this burner has no fan, and no pump. The gas pulls in its own air."
+   },
+   {
+    "direction": "[cut: Gas jet | the orifice ; state=idle ; obj=gas-stove-burner]",
+    "narration": "Start at the bottom, with the gas jet. The gas pipe ends in an orifice, a hole where the gas comes out."
+   },
+   {
+    "direction": "[cut: Mixing tube | gas meets air ; state=idle ; obj=gas-stove-burner]",
+    "narration": "Right in front of it is a second, wider tube, usually narrowing as it goes. The gas blows into it, and this is where gas meets air."
+   },
+   {
+    "direction": "[view: Mixing tube | the inspirator ; state=idle ; obj=gas-stove-burner]",
+    "narration": "Engineers call this the inspirator. Only the pressure of the gas draws the air in and mixes it."
+   },
+   {
+    "direction": "[view: Flame ring | the clicking sound ; state=engaged ; obj=gas-stove-burner]",
+    "narration": "At the top, on many stoves, an electric spark lights the mix. That is the clicking sound, just before the flame."
+   },
+   {
+    "direction": "[explode: Four parts]",
+    "narration": "So on paper, it all comes down to four parts. Flame ring, shell, mixing tube, gas jet."
+   },
+   {
+    "direction": "[reveal: The gas brings the air ; part=mixing tube ; obj=gas-stove-burner]",
+    "narration": "Bunsen burners mix gas and air the same way. No fan. No pump. The gas brings the air."
+   }
+  ]
+ }
+}

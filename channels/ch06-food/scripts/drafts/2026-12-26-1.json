@@ -1,0 +1,191 @@
+{
+ "channel": "ch06-food",
+ "date": "2026-12-26",
+ "topic": {
+  "working_title": "Why Whipped Cream Holds Its Shape: Tiny Molecule Mascots at Work",
+  "pillar": "Food Physics",
+  "format": "F1",
+  "hook": "H2",
+  "angle": "Whipped cream is a stable foam thanks to fat molecules surrounding air bubbles like tiny bodyguards.",
+  "why_it_works": "During whipping, fat globules in cream partially coalesce and form a network that traps air bubbles. The fat acts like molecular scaffolding stabilizing the foam and preventing bubbles from collapsing quickly.",
+  "props": [
+   {
+    "id": "whipped-cream",
+    "new": true,
+    "what": "white cream that is whipped from a runny pool into a stiff mound",
+    "look": "white with soft shading; a smooth flat pool when liquid, a soft mound of fluted folds with a curled peak when whipped",
+    "moves": "puffs up and thickens as air goes in, then holds its shape; turns lumpy when whipped too long; the low-fat version stays flat and runny"
+   },
+   {
+    "id": "reaction-bubble",
+    "new": false,
+    "what": "fat network stabilizing foam",
+    "look": "brown fat mascots linking and surrounding white air bubbles",
+    "moves": "fat mascots link arms to hold air bubbles tightly"
+   }
+  ],
+  "facts": [
+   {
+    "id": "f1",
+    "claim": "Whipped cream holds its shape because fat molecules contribute to forming stable air bubbles around the air.",
+    "source_url": "https://en.wikipedia.org/wiki/Whipped_cream",
+    "quote": "Cream with high butterfat content—typically 30%–36%—is used for whipping, as fat globules contribute to forming stable air bubbles . [ 50 ] During whipping, partially coalesced fat molecules create a stabilized network that traps air bubbles."
+   },
+   {
+    "id": "f2",
+    "claim": "The volume of cream roughly doubles when whipped due to the trapped air bubbles.",
+    "source_url": "https://en.wikipedia.org/wiki/Whipped_cream",
+    "quote": "The resulting colloid has about twice the volume of the original cream."
+   },
+   {
+    "id": "f3",
+    "claim": "If whipping is continued too long, the fat droplets stick together destroying the foam and forming butter.",
+    "source_url": "https://en.wikipedia.org/wiki/Whipped_cream",
+    "quote": "If whipping is prolonged further, the fat droplets stick together, destroying the colloid and forming butter ."
+   },
+   {
+    "id": "f4",
+    "claim": "Low-fat creams lack enough fat to whip effectively and hold shape.",
+    "source_url": "https://en.wikipedia.org/wiki/Whipped_cream",
+    "quote": "Low-fat cream, or milk, does not have enough fat to whip effectively."
+   }
+  ]
+ },
+ "draft": {
+  "title": "Why Whipped Cream Holds Its Shape",
+  "format": "F1",
+  "hook": "H2",
+  "pillar": "Food Physics",
+  "unique_insight": "Whipped cream stands up because partly joined fat builds a network that traps air bubbles.",
+  "description": "Whipped cream is air held in place by fat. See how the fat links up around the bubbles, why whipping too long gives you butter, and why low-fat cream won't whip well.",
+  "tags": [
+   "whipped cream",
+   "food science",
+   "kitchen chemistry",
+   "food physics",
+   "butterfat"
+  ],
+  "fact_ids": [
+   "f1",
+   "f2",
+   "f3",
+   "f4"
+  ],
+  "scenes": [
+   {
+    "direction": "[hero: Cream | holds its shape ; food=whipped-cream]",
+    "narration": "Why does whipped cream hold its shape? Zoom in. It's a crowd of air bubbles, held in place by fat."
+   },
+   {
+    "direction": "[inside: Air | bubbles ; part=air ; food=whipped-cream]",
+    "narration": "Whipping fills the cream with air. But tiny bubbles need bodyguards, or the foam won't stay."
+   },
+   {
+    "direction": "[inside: Fat | network ; part=fat ; food=whipped-cream]",
+    "narration": "Enter the fat. As you whip, it partly joins together, like bodyguards linking arms. That builds a network, and the air bubbles are trapped inside."
+   },
+   {
+    "direction": "[puff: Foam | twice the volume ; ruler=yes ; food=whipped-cream]",
+    "narration": "Now you have a foam, with about twice the volume of the cream you started with."
+   },
+   {
+    "direction": "[hero: 30 to 36% | butterfat ; food=whipped-cream]",
+    "narration": "That's why the carton matters. Cream for whipping is typically 30 to 36 percent butterfat."
+   },
+   {
+    "direction": "[inside: Too long | butter ; part=butter ; food=whipped-cream]",
+    "narration": "But don't get carried away. Whip too long, and the fat droplets stick together. The foam is destroyed, and you've made butter."
+   },
+   {
+    "direction": "[reveal: Not enough fat ; food=whipped-cream]",
+    "narration": "And low-fat cream? Not enough fat to whip effectively. No bodyguards, no fluff."
+   }
+  ]
+ },
+ "review": {
+  "verdict": "pass",
+  "scores": {
+   "accuracy": 9,
+   "originality": 8,
+   "hook": 8,
+   "clarity": 9,
+   "brand_fit": 9,
+   "policy": 10,
+   "visuals": 8
+  },
+  "issues": [
+   "The size shot's ruler shows height, not volume; the narration only says 'about twice the volume'."
+  ],
+  "edits": [
+   "Script rewritten in the first review; whipped-cream prop now fixes the visuals"
+  ]
+ },
+ "revisions": 0,
+ "agents": {
+  "researcher": "openai gpt-4.1-mini",
+  "writer": "openai gpt-4.1-mini",
+  "reviewer": "claude-code (opus)"
+ },
+ "dev": {
+  "date": "2026-12-26",
+  "props": [
+   "whipped-cream"
+  ],
+  "directions": "c0b1c570c8015697",
+  "ok": true,
+  "problems": [],
+  "preview": "renders/previews/2026-12-26/ch06-food-2026-12-26-1/sheet.jpg",
+  "agent": "claude-code (opus)"
+ },
+ "previous_draft": {
+  "title": "Why Whipped Cream Holds Its Shape",
+  "format": "F1",
+  "hook": "H2",
+  "pillar": "Food Physics",
+  "unique_insight": "Whipped cream stands up because partly joined fat builds a network that traps air bubbles.",
+  "description": "Whipped cream is air held in place by fat. See how the fat links up around the bubbles, why whipping too long gives you butter, and why low-fat cream won't whip well.",
+  "tags": [
+   "whipped cream",
+   "food science",
+   "kitchen chemistry",
+   "food physics",
+   "butterfat"
+  ],
+  "fact_ids": [
+   "f1",
+   "f2",
+   "f3",
+   "f4"
+  ],
+  "scenes": [
+   {
+    "direction": "[hero: Cream | holds its shape ; food=whipped-cream]",
+    "narration": "Why does whipped cream hold its shape? Zoom in. It's a crowd of air bubbles, held in place by fat."
+   },
+   {
+    "direction": "[inside: Air | bubbles ; part=air ; food=whipped-cream]",
+    "narration": "Whipping fills the cream with air. But tiny bubbles need bodyguards, or the foam won't stay."
+   },
+   {
+    "direction": "[inside: Fat | network ; part=fat ; food=whipped-cream]",
+    "narration": "Enter the fat. As you whip, it partly joins together, like bodyguards linking arms. That builds a network, and the air bubbles are trapped inside."
+   },
+   {
+    "direction": "[puff: Foam | twice the volume ; ruler=yes ; food=whipped-cream]",
+    "narration": "Now you have a foam, with about twice the volume of the cream you started with."
+   },
+   {
+    "direction": "[hero: 30 to 36% | butterfat ; food=whipped-cream]",
+    "narration": "That's why the carton matters. Cream for whipping is typically 30 to 36 percent butterfat."
+   },
+   {
+    "direction": "[inside: Too long | butter ; part=butter ; food=whipped-cream]",
+    "narration": "But don't get carried away. Whip too long, and the fat droplets stick together. The foam is destroyed, and you've made butter."
+   },
+   {
+    "direction": "[reveal: Not enough fat ; food=whipped-cream]",
+    "narration": "And low-fat cream? Not enough fat to whip effectively. No bodyguards, no fluff."
+   }
+  ]
+ }
+}

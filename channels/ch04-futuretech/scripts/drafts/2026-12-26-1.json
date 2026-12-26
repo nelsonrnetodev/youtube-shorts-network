@@ -1,0 +1,190 @@
+{
+ "channel": "ch04-futuretech",
+ "date": "2026-12-26",
+ "topic": {
+  "working_title": "Why Delivery Drones Are Certified Like Charter Airlines",
+  "pillar": "Robots & Autonomy",
+  "format": "F2",
+  "hook": "H3",
+  "angle": "Drone delivery was promised in 2013; the wall was permission, and the answer was charter airline rules.",
+  "why_it_works": "Shows the famous promise of ubiquitous drone delivery with footage-style diagrams, then explains the GPS and airspace control wall, concluding with a realistic readiness rating.",
+  "props": [
+   {
+    "id": "drone",
+    "new": false,
+    "what": "A quadcopter drone",
+    "look": "A drone with four rotors",
+    "moves": "Hovers over the projector pad"
+   }
+  ],
+  "facts": [
+   {
+    "id": "f1",
+    "claim": "In August 2016 the FAA adopted Part 107 rules that allowed limited commercial drone use, restricted to the pilot's line of sight and not over people, so delivery to populated areas still required a waiver.",
+    "source_url": "https://en.wikipedia.org/wiki/Delivery_drones",
+    "quote": "In August 2016, the FAA adopted Part 107 rules that allowed limited commercial use by right. Drone operation under these rules is restricted to line-of-sight of the pilot and is not allowed over people, implying many applications, like delivery to populated areas, still requires a waiver."
+   },
+   {
+    "id": "f2",
+    "claim": "In December 2013 Amazon announced it was planning rapid delivery by drone; regulatory approval was among the perceived hurdles.",
+    "source_url": "https://en.wikipedia.org/wiki/Delivery_drones",
+    "quote": "founder Jeff Bezos' December 2013 announcement that Amazon was planning rapid delivery of lightweight commercial products using UAVs. Amazon's press release was met with skepticism, with perceived hurdles including federal and state regulatory approval, public safety, reliability, individual privacy, operator training and certification, security (hacking), payload thievery, and logistical challenges."
+   },
+   {
+    "id": "f3",
+    "claim": "In 2019 the FAA began certifying drone delivery companies under charter airline Part 135 rules, with some accommodations such as not carrying the pilot manual on board.",
+    "source_url": "https://en.wikipedia.org/wiki/Delivery_drones",
+    "quote": "In 2019, the FAA began certifying drone delivery companies under conventional charter airline Part 135 rules, with some accommodations for drones (such as that the pilot manual did not need to be carried on board)."
+   },
+   {
+    "id": "f4",
+    "claim": "In June 2014 the FAA listed delivering packages to people for a fee among activities not permitted under its regulations.",
+    "source_url": "https://en.wikipedia.org/wiki/Delivery_drones",
+    "quote": "In June 2014, the FAA published a document that listed activities not permitted under its regulations, including commercial use, which the organization stated included \"delivering packages to people for a fee\""
+   }
+  ]
+ },
+ "draft": {
+  "title": "Why Delivery Drones Are Certified Like Charter Airlines",
+  "format": "F2",
+  "hook": "H3",
+  "pillar": "Robots & Autonomy",
+  "unique_insight": "For drone delivery in the United States, the wall was permission: the companies ended up certified under rules written for charter airlines.",
+  "description": "Amazon announced drone delivery in 2013. Then came the rulebook. How United States drone delivery companies ended up certified under charter airline rules, and where the technology lands on our Readiness Meter. Source: Wikipedia.",
+  "tags": [
+   "delivery drones",
+   "drone delivery",
+   "FAA",
+   "drone regulations",
+   "Part 135",
+   "future tech"
+  ],
+  "fact_ids": [
+   "f1",
+   "f2",
+   "f3",
+   "f4"
+  ],
+  "scenes": [
+   {
+    "direction": "[device: Delivery drone | charter airline rules ; obj=drone]",
+    "narration": "This drone just wants to drop off a package. But in the United States, the company flying it is certified under charter airline rules."
+   },
+   {
+    "direction": "[date: 2013 | Amazon announces its plan ; from=2008]",
+    "narration": "It started with a promise. In December 2013, Amazon announced its plan for rapid delivery by drone."
+   },
+   {
+    "direction": "[quote: delivering packages to people for a fee | FAA, 2014: not permitted]",
+    "narration": "Then came the rulebook. In June 2014, the FAA listed what was not permitted. On that list: delivering packages to people for a fee."
+   },
+   {
+    "direction": "[date: 2016 | limited commercial use ; from=2013]",
+    "narration": "In 2016, new rules allowed limited commercial use. But the pilot had to keep the drone in sight, and it could not fly over people."
+   },
+   {
+    "direction": "[device: Waiver | populated areas ; obj=lock]",
+    "narration": "That is a problem for a delivery. Reaching populated areas still took a special waiver."
+   },
+   {
+    "direction": "[device: Part 135 | no pilot manual on board ; obj=drone]",
+    "narration": "So in 2019, the FAA began certifying delivery companies under Part 135, the charter airline rules. With a few accommodations. The drone does not need a pilot manual on board."
+   },
+   {
+    "direction": "[meter: Pilot ; stages=Idea,Lab,Pilot,Scale,Everyday]",
+    "narration": "Our verdict on the Readiness Meter: Pilot. Dropping a package was the easy promise. Getting permission was the hard part."
+   }
+  ]
+ },
+ "review": {
+  "verdict": "pass",
+  "scores": {
+   "accuracy": 9,
+   "originality": 8,
+   "hook": 8,
+   "clarity": 9,
+   "brand_fit": 8,
+   "policy": 10,
+   "visuals": 7
+  },
+  "issues": [
+   "The original twist (works, just not everywhere) repeated the 2026-12-25 self-driving film.",
+   "It stated the 2016 FAA limits as today's rules, although the same page says they were later changed; GPS limits had no source.",
+   "The quote on screen was not a real quote, and 55 pounds against 400 feet is not a comparison.",
+   "Stage directions were shown as labels.",
+   "faa.gov (f3, f4) cannot be opened here."
+  ],
+  "edits": [
+   "New angle within the same page: from a 2013 promise to charter airline certification.",
+   "f1 now carries the page's own wording and its 2016 date; f3 and f4 re-sourced from faa.gov to the same Wikipedia page.",
+   "Real attributed quote, dated shots, short labels that are spoken."
+  ]
+ },
+ "revisions": 0,
+ "agents": {
+  "researcher": "openai gpt-4.1-mini",
+  "writer": "openai gpt-4.1-mini",
+  "reviewer": "claude-code (opus)"
+ },
+ "dev": {
+  "date": "2026-12-26",
+  "props": [],
+  "directions": "06153df9ad30c3d7",
+  "ok": true,
+  "problems": [],
+  "preview": "renders/previews/2026-12-26/ch04-futuretech-2026-12-26-1/sheet.jpg",
+  "agent": "claude-code (opus)"
+ },
+ "previous_draft": {
+  "title": "Why Delivery Drones Are Certified Like Charter Airlines",
+  "format": "F2",
+  "hook": "H3",
+  "pillar": "Robots & Autonomy",
+  "unique_insight": "For drone delivery in the United States, the wall was permission: the companies ended up certified under rules written for charter airlines.",
+  "description": "Amazon announced drone delivery in 2013. Then came the rulebook. How United States drone delivery companies ended up certified under charter airline rules, and where the technology lands on our Readiness Meter. Source: Wikipedia.",
+  "tags": [
+   "delivery drones",
+   "drone delivery",
+   "FAA",
+   "drone regulations",
+   "Part 135",
+   "future tech"
+  ],
+  "fact_ids": [
+   "f1",
+   "f2",
+   "f3",
+   "f4"
+  ],
+  "scenes": [
+   {
+    "direction": "[device: Delivery drone | charter airline rules ; obj=drone]",
+    "narration": "This drone just wants to drop off a package. But in the United States, the company flying it is certified under charter airline rules."
+   },
+   {
+    "direction": "[date: 2013 | Amazon announces its plan ; from=2008]",
+    "narration": "It started with a promise. In December 2013, Amazon announced its plan for rapid delivery by drone."
+   },
+   {
+    "direction": "[quote: delivering packages to people for a fee | FAA, 2014: not permitted]",
+    "narration": "Then came the rulebook. In June 2014, the FAA listed what was not permitted. On that list: delivering packages to people for a fee."
+   },
+   {
+    "direction": "[date: 2016 | limited commercial use ; from=2013]",
+    "narration": "In 2016, new rules allowed limited commercial use. But the pilot had to keep the drone in sight, and it could not fly over people."
+   },
+   {
+    "direction": "[device: Waiver | populated areas ; obj=lock]",
+    "narration": "That is a problem for a delivery. Reaching populated areas still took a special waiver."
+   },
+   {
+    "direction": "[device: Part 135 | no pilot manual on board ; obj=drone]",
+    "narration": "So in 2019, the FAA began certifying delivery companies under Part 135, the charter airline rules. With a few accommodations. The drone does not need a pilot manual on board."
+   },
+   {
+    "direction": "[meter: Pilot ; stages=Idea,Lab,Pilot,Scale,Everyday]",
+    "narration": "Our verdict on the Readiness Meter: Pilot. Dropping a package was the easy promise. Getting permission was the hard part."
+   }
+  ]
+ }
+}

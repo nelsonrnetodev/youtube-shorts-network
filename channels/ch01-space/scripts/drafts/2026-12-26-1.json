@@ -1,0 +1,188 @@
+{
+ "channel": "ch01-space",
+ "date": "2026-12-26",
+ "topic": {
+  "working_title": "The closest star you cannot see",
+  "pillar": "Scale Shock",
+  "format": "F1",
+  "hook": "H1",
+  "angle": "The Sun's closest stellar neighbor is a small red dwarf too faint for the naked eye.",
+  "why_it_works": "A surprising, repeatable fact with clear size and distance comparisons.",
+  "facts": [
+   {
+    "id": "f1",
+    "claim": "Proxima Centauri is a small, low-mass star, too faint to be seen with the naked eye",
+    "source_url": "https://en.wikipedia.org/wiki/Proxima_Centauri",
+    "quote": "Red dwarfs such as Proxima Centauri are too faint to be seen with the naked eye."
+   },
+   {
+    "id": "f2",
+    "claim": "Red dwarf Proxima Centauri, among the Sun's nearest stellar neighbors, is 4.24 light-years away",
+    "source_url": "https://science.nasa.gov/sun/facts/",
+    "quote": "red dwarf star Proxima Centauri is 4.24 light-years away"
+   },
+   {
+    "id": "f3",
+    "claim": "A light-year is the distance light travels in one year, about 6 trillion miles",
+    "source_url": "https://science.nasa.gov/sun/facts/",
+    "quote": "A light-year is the distance light travels in one year, which equals about 6 trillion miles"
+   },
+   {
+    "id": "f4",
+    "claim": "Proxima's diameter is about 1/7 that of the Sun, or 1.5 times that of Jupiter",
+    "source_url": "https://en.wikipedia.org/wiki/Proxima_Centauri",
+    "quote": "can be calculated to be about 1/7 that of the Sun, or 1.5 times that of Jupiter."
+   },
+   {
+    "id": "f5",
+    "claim": "Proxima will be a main-sequence star for another four trillion years",
+    "source_url": "https://en.wikipedia.org/wiki/Proxima_Centauri",
+    "quote": "mean that it will be a main-sequence star for another four trillion years."
+   },
+   {
+    "id": "f6",
+    "claim": "Proxima, the star nearest to the Sun, is a red dwarf, as are fifty of the sixty nearest stars",
+    "source_url": "https://en.wikipedia.org/wiki/Red_dwarf",
+    "quote": "is a red dwarf, as are fifty of the sixty nearest stars"
+   },
+   {
+    "id": "f7",
+    "claim": "The Sun is about 10 times wider than Jupiter",
+    "source_url": "https://science.nasa.gov/sun/facts/",
+    "quote": "The Sun is about 100 times wider than Earth and about 10 times wider than Jupiter"
+   }
+  ]
+ },
+ "draft": {
+  "title": "The Closest Star to the Sun Is Invisible to the Naked Eye",
+  "format": "F1",
+  "hook": "H1",
+  "pillar": "Scale Shock",
+  "unique_insight": "The Sun's closest stellar neighbor is too faint for your eyes to find at all.",
+  "description": "The star nearest to the Sun is a small red dwarf too faint for the naked eye. Here is how far away it is, how small it is and how long it should last.",
+  "tags": [
+   "Proxima Centauri",
+   "red dwarf",
+   "nearest star",
+   "light-year",
+   "space scale"
+  ],
+  "fact_ids": [
+   "f1",
+   "f2",
+   "f3",
+   "f4",
+   "f5",
+   "f6",
+   "f7"
+  ],
+  "scenes": [
+   {
+    "direction": "[body: Proxima ; type=reddwarf]",
+    "narration": "The star nearest to the Sun is too faint to see with the naked eye. It is a red dwarf called Proxima Centauri."
+   },
+   {
+    "direction": "[readout: 4.24 | light-years away ; body=red dwarf]",
+    "narration": "From the Sun, Proxima is 4.24 light-years away. A single light-year is about 6 trillion miles."
+   },
+   {
+    "direction": "[lineup: Jupiter | 1 | Red dwarf | 1.5 | Sun | 10 ; mark=Red dwarf]",
+    "narration": "Now put it next to Jupiter. This red dwarf is only about 1.5 times as wide. And next to the Sun, it is only about one-seventh as wide."
+   },
+   {
+    "direction": "[readout: 4 | trillion years ; body=red dwarf]",
+    "narration": "But small does not mean short-lived. Proxima should remain a main-sequence star for another 4 trillion years."
+   },
+   {
+    "direction": "[reveal: Too faint for the naked eye ; body=earth]",
+    "narration": "And it has plenty of company. Of the sixty nearest stars, fifty are red dwarfs. So from Earth, the Sun's nearest neighbor is too faint for the naked eye."
+   }
+  ]
+ },
+ "review": {
+  "verdict": "pass",
+  "scores": {
+   "accuracy": 9,
+   "originality": 8,
+   "hook": 8,
+   "clarity": 9,
+   "brand_fit": 9,
+   "policy": 10,
+   "visuals": 7
+  },
+  "issues": [
+   "'You can't see' needed the limit the source gives: the naked eye.",
+   "The travel shot drew Proxima as large as the Sun, the lineup swept past a huge Sun during 'this red dwarf', and the leader line crossed the first label.",
+   "The end card's ring could be read as Proxima's orbit.",
+   "'another 4 trillion more years' said it twice."
+  ],
+  "edits": [
+   "Title, hook and ending now say 'naked eye'.",
+   "Hook keeps one short name tag, clear of the leader line.",
+   "Distance is read on a dial over Proxima instead of the misleading travel shot.",
+   "Lineup runs Jupiter, red dwarf, Sun, in the order spoken.",
+   "The end card pulls back from Earth, so the ring is Earth's own orbit."
+  ]
+ },
+ "revisions": 0,
+ "agents": {
+  "researcher": "claude-code (sonnet)",
+  "writer": "claude-code (sonnet)",
+  "reviewer": "claude-code (opus)"
+ },
+ "dev": {
+  "date": "2026-12-26",
+  "props": [],
+  "directions": "723f1402fe2740b5",
+  "ok": true,
+  "problems": [],
+  "preview": "renders/previews/2026-12-26/ch01-space-2026-12-26-9/sheet.jpg",
+  "agent": "claude-code (opus)"
+ },
+ "previous_draft": {
+  "title": "The Closest Star to the Sun Is Invisible to the Naked Eye",
+  "format": "F1",
+  "hook": "H1",
+  "pillar": "Scale Shock",
+  "unique_insight": "The Sun's closest stellar neighbor is too faint for your eyes to find at all.",
+  "description": "The star nearest to the Sun is a small red dwarf too faint for the naked eye. Here is how far away it is, how small it is and how long it should last.",
+  "tags": [
+   "Proxima Centauri",
+   "red dwarf",
+   "nearest star",
+   "light-year",
+   "space scale"
+  ],
+  "fact_ids": [
+   "f1",
+   "f2",
+   "f3",
+   "f4",
+   "f5",
+   "f6",
+   "f7"
+  ],
+  "scenes": [
+   {
+    "direction": "[body: Proxima ; type=reddwarf]",
+    "narration": "The star nearest to the Sun is too faint to see with the naked eye. It is a red dwarf called Proxima Centauri."
+   },
+   {
+    "direction": "[readout: 4.24 | light-years away ; body=red dwarf]",
+    "narration": "From the Sun, Proxima is 4.24 light-years away. A single light-year is about 6 trillion miles."
+   },
+   {
+    "direction": "[lineup: Jupiter | 1 | Red dwarf | 1.5 | Sun | 10 ; mark=Red dwarf]",
+    "narration": "Now put it next to Jupiter. This red dwarf is only about 1.5 times as wide. And next to the Sun, it is only about one-seventh as wide."
+   },
+   {
+    "direction": "[readout: 4 | trillion years ; body=red dwarf]",
+    "narration": "But small does not mean short-lived. Proxima should remain a main-sequence star for another 4 trillion years."
+   },
+   {
+    "direction": "[reveal: Too faint for the naked eye ; body=earth]",
+    "narration": "And it has plenty of company. Of the sixty nearest stars, fifty are red dwarfs. So from Earth, the Sun's nearest neighbor is too faint for the naked eye."
+   }
+  ]
+ }
+}

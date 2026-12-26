@@ -1,0 +1,197 @@
+{
+ "channel": "ch08-words",
+ "date": "2026-12-26",
+ "topic": {
+  "working_title": "The silent S in island was added by mistake",
+  "pillar": "English Is Weird",
+  "format": "F4",
+  "hook": "H5",
+  "angle": "The s in island was added because people wrongly linked it to Latin insula.",
+  "why_it_works": "An everyday spelling turns out to be a mistake.",
+  "facts": [
+   {
+    "id": "f1",
+    "claim": "From the 16th century on, some scholars of Greek and Latin added silent letters to link English words to Latin or Greek ones.",
+    "source_url": "https://en.wikipedia.org/wiki/English-language_spelling_reform",
+    "quote": "From the 16th century onward, English writers who were scholars of Greek and Latin literature tried to link English words to their Graeco-Latin counterparts."
+   },
+   {
+    "id": "f2",
+    "claim": "Iland became island because it was wrongly thought to come from Latin insula.",
+    "source_url": "https://en.wikipedia.org/wiki/English-language_spelling_reform",
+    "quote": "iland became island (as it was wrongly thought to come from Latin insula)"
+   },
+   {
+    "id": "f3",
+    "claim": "Island derives from Middle English iland.",
+    "source_url": "https://en.wikipedia.org/wiki/Island",
+    "quote": "The word island derives from Middle English iland"
+   },
+   {
+    "id": "f7",
+    "claim": "The Old English form was built from a word meaning island plus the suffix land.",
+    "source_url": "https://en.wikipedia.org/wiki/Island",
+    "quote": "similarly meaning 'island' when used independently, and with the suffix -land"
+   },
+   {
+    "id": "f4",
+    "claim": "Det became debt to link it to Latin debitum.",
+    "source_url": "https://en.wikipedia.org/wiki/English-language_spelling_reform",
+    "quote": "det became debt (to link it to Latin debitum)"
+   },
+   {
+    "id": "f5",
+    "claim": "In 1934 the Chicago Tribune introduced respelled words including iland.",
+    "source_url": "https://en.wikipedia.org/wiki/English-language_spelling_reform",
+    "quote": "Over a two-month spell in 1934, it introduced 80 respelled words, including tho, thru, thoro, agast, burocrat, frate, harth, herse, iland"
+   },
+   {
+    "id": "f6",
+    "claim": "The newspaper later phased out its respelled words.",
+    "source_url": "https://en.wikipedia.org/wiki/English-language_spelling_reform",
+    "quote": "Over the next 40 years, however, the newspaper gradually phased out the respelled words."
+   }
+  ]
+ },
+ "draft": {
+  "title": "The S in 'Island' Got There by Mistake",
+  "format": "F4",
+  "hook": "H5",
+  "pillar": "English Is Weird",
+  "unique_insight": "The silent s in island was added by a mistaken link to Latin.",
+  "description": "Why does island have a silent s? A short trip from Old English to a mistaken Latin family tie.",
+  "tags": [
+   "etymology",
+   "word origins",
+   "island",
+   "silent letters",
+   "English spelling"
+  ],
+  "fact_ids": [
+   "f1",
+   "f2",
+   "f3",
+   "f4",
+   "f5",
+   "f6",
+   "f7"
+  ],
+  "scenes": [
+   {
+    "direction": "[word: island | the silent s ; mark=s ; gloss=a mistake]",
+    "narration": "Why does island have a silent s? Blame a mistake."
+   },
+   {
+    "direction": "[morph: igland | iland ; lang=Old English,Middle English]",
+    "narration": "Old English built it from a word for island, plus land. Middle English trimmed it down. And still, there was no s."
+   },
+   {
+    "direction": "[word: insula | Latin ; mark=insula ; gloss=island]",
+    "narration": "From the 16th century on, some scholars eyed the Latin word for island."
+   },
+   {
+    "direction": "[morph: iland | island]",
+    "narration": "They thought ours came from it. Wrong! And yet a silent s slipped right in."
+   },
+   {
+    "direction": "[morph: det | debt]",
+    "narration": "Another word got a silent letter too. Debt took a b, to link it to Latin."
+   },
+   {
+    "direction": "[word: iland | Chicago Tribune, 1934]",
+    "narration": "In 1934, the Chicago Tribune printed it without the s again. Over time, the paper dropped its new spellings."
+   },
+   {
+    "direction": "[reveal: a costume ; word=island ; mark=s ; ghost=s]",
+    "narration": "So that s is no family heirloom. It's a Latin costume."
+   }
+  ]
+ },
+ "review": {
+  "verdict": "pass",
+  "scores": {
+   "accuracy": 9,
+   "originality": 8,
+   "hook": 8,
+   "clarity": 9,
+   "brand_fit": 9,
+   "policy": 10,
+   "visuals": 8
+  },
+  "issues": [],
+  "edits": [
+   "Reworded shots 2, 4 and 5 so each morph lands on its words (Middle English, the s, the b)",
+   "Debt line no longer hints that its b was a mistake",
+   "Reveal shortened to 'a costume' to clear the frame edges"
+  ]
+ },
+ "revisions": 0,
+ "agents": {
+  "researcher": "claude-code (sonnet)",
+  "writer": "claude-code (sonnet)",
+  "reviewer": "claude-code (opus)"
+ },
+ "dev": {
+  "date": "2026-12-26",
+  "props": [],
+  "directions": "5807a68aada327ba",
+  "ok": true,
+  "problems": [],
+  "preview": "renders/previews/2026-12-26/ch08-words-2026-12-26-9/sheet.jpg",
+  "agent": "claude-code (opus)"
+ },
+ "previous_draft": {
+  "title": "The S in 'Island' Got There by Mistake",
+  "format": "F4",
+  "hook": "H5",
+  "pillar": "English Is Weird",
+  "unique_insight": "The silent s in island was added by a mistaken link to Latin.",
+  "description": "Why does island have a silent s? A short trip from Old English to a mistaken Latin family tie.",
+  "tags": [
+   "etymology",
+   "word origins",
+   "island",
+   "silent letters",
+   "English spelling"
+  ],
+  "fact_ids": [
+   "f1",
+   "f2",
+   "f3",
+   "f4",
+   "f5",
+   "f6",
+   "f7"
+  ],
+  "scenes": [
+   {
+    "direction": "[word: island | the silent s ; mark=s ; gloss=a mistake]",
+    "narration": "Why does island have a silent s? Blame a mistake."
+   },
+   {
+    "direction": "[morph: igland | iland ; lang=Old English,Middle English]",
+    "narration": "Old English built it from a word for island, plus land. Middle English trimmed it down. And still, there was no s."
+   },
+   {
+    "direction": "[word: insula | Latin ; mark=insula ; gloss=island]",
+    "narration": "From the 16th century on, some scholars eyed the Latin word for island."
+   },
+   {
+    "direction": "[morph: iland | island]",
+    "narration": "They thought ours came from it. Wrong! And yet a silent s slipped right in."
+   },
+   {
+    "direction": "[morph: det | debt]",
+    "narration": "Another word got a silent letter too. Debt took a b, to link it to Latin."
+   },
+   {
+    "direction": "[word: iland | Chicago Tribune, 1934]",
+    "narration": "In 1934, the Chicago Tribune printed it without the s again. Over time, the paper dropped its new spellings."
+   },
+   {
+    "direction": "[reveal: a costume ; word=island ; mark=s ; ghost=s]",
+    "narration": "So that s is no family heirloom. It's a Latin costume."
+   }
+  ]
+ }
+}
