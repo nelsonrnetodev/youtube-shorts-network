@@ -330,7 +330,9 @@
     if (t > end || t > grp[grp.length - 1].end + 1.2) return;
     const o = { family: st.family, size: st.size || 54, weight: st.weight || 700, ls: st.ls || 0 };
     const words = grp.map((w) => ({ ...w, s: (st.upper ? w.text.toUpperCase() : w.text) }));
-    const space = F.measure(g, " ", o), widths = words.map((w) => F.measure(g, w.s, o));
+    const wide = () => words.reduce((n, w) => n + F.measure(g, w.s, o), 0) + F.measure(g, " ", o) * (words.length - 1);
+    if (st.align !== "left") { const room = W - 180, w0 = wide(); if (w0 > room) o.size = Math.floor(o.size * room / w0); }   // a long line shrinks, it is never cut
+    const space = F.measure(g, " ", o) * (st.tag ? 1.25 : 1), widths = words.map((w) => F.measure(g, w.s, o));
     const total = widths.reduce((a, b) => a + b, 0) + space * (words.length - 1);
     const cx = st.x == null ? W / 2 - 40 : st.x, x0 = st.align === "left" ? cx : cx - total / 2, y = st.y || 1450;
     if (st.box) {
