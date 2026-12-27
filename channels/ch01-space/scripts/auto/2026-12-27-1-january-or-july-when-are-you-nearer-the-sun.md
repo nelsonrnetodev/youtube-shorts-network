@@ -40,7 +40,16 @@ agents:
     writer: claude-code (sonnet)
     reviewer: claude-code (opus)
   review:
-    verdict: pending
+    verdict: pass
+    scores:
+      accuracy: 9
+      policy: 10
+      originality: 8
+      hook: 8
+      clarity: 9
+      brand_fit: 8
+      visuals: 7
+      retention: 7
   facts:
   - claim: Earth's perihelion occurs around 3 January and aphelion around 4 July
     source_url: https://en.wikipedia.org/wiki/Earth%27s_orbit

@@ -36,7 +36,16 @@ agents:
     writer: openai gpt-4.1-mini
     reviewer: claude-code (opus)
   review:
-    verdict: pending
+    verdict: pass
+    scores:
+      accuracy: 8
+      policy: 9
+      originality: 8
+      hook: 9
+      clarity: 8
+      brand_fit: 9
+      visuals: 7
+      retention: 7
   facts:
   - claim: In 1999 a team at the University of California, Berkeley decoded neuronal firings to reproduce images from cats.
     source_url: https://en.wikipedia.org/wiki/Brain%E2%80%93computer_interface

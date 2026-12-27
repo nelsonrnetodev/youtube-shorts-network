@@ -39,7 +39,16 @@ agents:
     writer: claude-code (sonnet)
     reviewer: claude-code (opus)
   review:
-    verdict: pending
+    verdict: pass
+    scores:
+      accuracy: 8
+      policy: 9
+      originality: 7
+      hook: 8
+      clarity: 8
+      brand_fit: 9
+      visuals: 8
+      retention: 7
   facts:
   - claim: Ripening apples give off ethylene gas, which triggers aging and more ethylene in nearby apples.
     source_url: https://en.wikipedia.org/wiki/Bad_apples

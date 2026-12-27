@@ -36,7 +36,16 @@ agents:
     writer: claude-code (sonnet)
     reviewer: claude-code (opus)
   review:
-    verdict: pending
+    verdict: pass
+    scores:
+      accuracy: 9
+      policy: 9
+      originality: 8
+      hook: 9
+      clarity: 9
+      brand_fit: 9
+      visuals: 7
+      retention: 7
   facts:
   - claim: The site team under Norman McLure noticed growing distortions in parts of the Quebec Bridge already in place.
     source_url: https://en.wikipedia.org/wiki/Quebec_Bridge

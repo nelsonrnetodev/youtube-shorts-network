@@ -39,7 +39,16 @@ agents:
     writer: openai gpt-4.1-mini
     reviewer: claude-code (opus)
   review:
-    verdict: pending
+    verdict: pass
+    scores:
+      accuracy: 8
+      policy: 9
+      originality: 7
+      hook: 8
+      clarity: 9
+      brand_fit: 9
+      visuals: 7
+      retention: 8
   facts:
   - claim: The first funding was given to a corporation that did not yet exist.
     source_url: https://en.wikipedia.org/wiki/History_of_Google
