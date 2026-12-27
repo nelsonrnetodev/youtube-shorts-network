@@ -233,5 +233,59 @@
     "narration": "Subscribe, and we open up another machine tomorrow."
    }
   ]
+ },
+ "facts_checked": [
+  {
+   "id": "f1",
+   "claim": "Increasing inflation pressure tends to decrease rolling resistance because the tire deforms less.",
+   "source_url": "https://en.wikipedia.org/wiki/Bicycle_tire",
+   "quote": "Although increasing inflation pressure tends to decrease rolling resistance because it reduces tire deformation",
+   "verified": true,
+   "why": "quote found on the page"
+  },
+  {
+   "id": "f2",
+   "claim": "On rough surfaces, more pressure tends to increase the vibration felt by bicycle and rider, and that energy is dissipated in them.",
+   "source_url": "https://en.wikipedia.org/wiki/Bicycle_tire",
+   "quote": "on rough surfaces increasing inflation pressure tends to increase the vibration experienced by the bicycle and rider, where that energy is dissipated in their less-than-perfectly inelastic deformation",
+   "verified": true,
+   "why": "quote found on the page"
+  },
+  {
+   "id": "f3",
+   "claim": "Above the guideline pressure there is less rolling resistance in the tire itself but larger total energy loss, through vibrations passed to the bike and especially the rider.",
+   "source_url": "https://en.wikipedia.org/wiki/Bicycle_tire",
+   "quote": "Pressures above this leads to less rolling resistance in the tire itself but to larger total energy dissipation caused by passing vibrations to the bike and especially the rider",
+   "verified": true,
+   "why": "quote found on the page"
+  },
+  {
+   "id": "f4",
+   "claim": "More pressure can end in slower speed or higher energy use.",
+   "source_url": "https://en.wikipedia.org/wiki/Bicycle_tire",
+   "quote": "increasing inflation pressure can lead to increasing total energy dissipation and either slower speed or higher energy consumption",
+   "verified": true,
+   "why": "quote found on the page"
+  },
+  {
+   "id": "f5",
+   "claim": "A bicycle tire gets stiffer as its inflation pressure goes up.",
+   "source_url": "https://en.wikipedia.org/wiki/Bicycle_tire",
+   "quote": "as with motorcycle and automobile tires, increases with inflation pressure",
+   "verified": true,
+   "why": "quote found on the page"
+  },
+  {
+   "id": "f6",
+   "claim": "A larger inflation pressure gives a smaller contact patch.",
+   "source_url": "https://en.wikipedia.org/wiki/Contact_patch",
+   "quote": "The larger the inflation pressure, the smaller the contact patch.",
+   "verified": true,
+   "why": "quote found on the page"
+  }
+ ],
+ "result": {
+  "script": "channels/ch02-engineering/scripts/auto/2026-12-27-1-rock-hard-or-a-bit-softer-which-bike-tire-is-faster.md",
+  "problems": []
  }
 }

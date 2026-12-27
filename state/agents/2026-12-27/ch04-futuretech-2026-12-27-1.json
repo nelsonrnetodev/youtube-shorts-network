@@ -261,5 +261,59 @@
     "narration": "Subscribe to know which future is real."
    }
   ]
+ },
+ "facts_checked": [
+  {
+   "id": "f1",
+   "claim": "In 1999 a team at the University of California, Berkeley decoded neuronal firings to reproduce images from cats.",
+   "source_url": "https://en.wikipedia.org/wiki/Brain%E2%80%93computer_interface",
+   "quote": "In 1999, Yang Dan et al. at University of California, Berkeley decoded neuronal firings to reproduce images from cats.",
+   "verified": true,
+   "why": "quote found on the page"
+  },
+  {
+   "id": "f2",
+   "claim": "Researchers targeted 177 brain cells in an area of the thalamus that decodes signals from the retina.",
+   "source_url": "https://en.wikipedia.org/wiki/Brain%E2%80%93computer_interface",
+   "quote": "Researchers targeted 177 brain cells in the thalamus lateral geniculate nucleus area, which decodes signals from the retina.",
+   "verified": true,
+   "why": "quote found on the page"
+  },
+  {
+   "id": "f3",
+   "claim": "The firings were recorded during eight short movies, and mathematical filters turned them back into recognizable scenes and moving objects.",
+   "source_url": "https://en.wikipedia.org/wiki/Brain%E2%80%93computer_interface",
+   "quote": "Neuron firings were recorded from watching eight short movies. Using mathematical filters, the researchers decoded the signals to reconstruct recognizable scenes and moving objects.",
+   "verified": true,
+   "why": "quote found on the page"
+  },
+  {
+   "id": "f4",
+   "claim": "The team used an array of electrodes embedded in the thalamus.",
+   "source_url": "https://en.wikipedia.org/wiki/Brain%E2%80%93computer_interface",
+   "quote": "The team used an array of electrodes embedded in the thalamus (which integrates the brain's sensory input).",
+   "verified": true,
+   "why": "quote found on the page"
+  },
+  {
+   "id": "f5",
+   "claim": "A 2011 study reconstructed videos watched by its subjects from fMRI brain scans.",
+   "source_url": "https://en.wikipedia.org/wiki/Brain%E2%80%93computer_interface",
+   "quote": "A 2011 study reported second-by-second reconstruction of videos watched by the study's subjects, from fMRI data.",
+   "verified": true,
+   "why": "quote found on the page"
+  },
+  {
+   "id": "f6",
+   "claim": "The result was a mash-up image that resembled the video the person had watched.",
+   "source_url": "https://en.wikipedia.org/wiki/Brain%E2%80%93computer_interface",
+   "quote": "These 100 one-second video extracts were then combined into a mash-up image that resembled the video.",
+   "verified": true,
+   "why": "quote found on the page"
+  }
+ ],
+ "result": {
+  "script": "channels/ch04-futuretech/scripts/auto/2026-12-27-1-scientists-rebuilt-a-movie-from-brain-cells-whose-brain.md",
+  "problems": []
  }
 }

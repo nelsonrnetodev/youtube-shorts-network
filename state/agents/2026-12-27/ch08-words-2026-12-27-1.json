@@ -246,5 +246,67 @@
     "narration": "Subscribe for one strange word every day."
    }
   ]
+ },
+ "facts_checked": [
+  {
+   "id": "f1",
+   "claim": "Medieval Genoa Latin avaria meant damage, loss and unusual expenses on a merchant sea voyage.",
+   "source_url": "https://en.wikipedia.org/wiki/Average",
+   "quote": "damage, loss and non-normal expenses arising in connection with a merchant sea voyage",
+   "verified": true,
+   "why": "quote found on the page"
+  },
+  {
+   "id": "f2",
+   "claim": "15th-century French avarie begot English averay (1491) and average (1502) with the same meaning.",
+   "source_url": "https://en.wikipedia.org/wiki/Average",
+   "quote": "15th-century French avarie had the same meaning, and it begot English \"averay\" (1491) and English \"average\" (1502) with the same meaning.",
+   "verified": true,
+   "why": "quote found on the page"
+  },
+  {
+   "id": "f3",
+   "claim": "If goods had to be thrown overboard in a bad storm, all merchants with goods on the ship bore the loss proportionately, not only the owner of the lost goods.",
+   "source_url": "https://en.wikipedia.org/wiki/Average",
+   "quote": "if the ship met a bad storm and some of the goods had to be thrown overboard to make the ship lighter and safer, then all merchants whose goods were on the ship were to suffer proportionately",
+   "verified": true,
+   "why": "quote found on the page"
+  },
+  {
+   "id": "f4",
+   "claim": "British insurers, creditors and merchants adopted the word for losses spread across assets with a mean proportion.",
+   "source_url": "https://en.wikipedia.org/wiki/Average",
+   "quote": "British insurers, creditors, and merchants for talking about their losses as being spread across their whole portfolio of assets and having a mean proportion.",
+   "verified": true,
+   "why": "quote found on the page"
+  },
+  {
+   "id": "f5",
+   "claim": "The calculations of general average gave rise to average meaning arithmetic mean.",
+   "source_url": "https://en.wikipedia.org/wiki/Average",
+   "quote": "The type of calculations used in adjusting general average gave rise to the use of \"average\" to mean \"arithmetic mean\".",
+   "verified": true,
+   "why": "quote found on the page"
+  },
+  {
+   "id": "f6",
+   "claim": "General average is the maritime principle that everyone in a sea venture shares a loss made to save the whole, in proportion.",
+   "source_url": "https://en.wikipedia.org/wiki/General_average",
+   "quote": "proportionately share any losses resulting from a voluntary sacrifice of part of the ship or cargo to save the whole in an emergency",
+   "verified": true,
+   "why": "quote found on the page"
+  },
+  {
+   "id": "f7",
+   "claim": "Average comes from French avarie; it first referred to damages and developed into the sense of arithmetic mean through this principle.",
+   "source_url": "https://en.wikipedia.org/wiki/General_average",
+   "quote": "originally referred to incurred damages, but the meaning of the word developed into the additional modern senses of equitable distribution and arithmetic mean due to the principle",
+   "verified": true,
+   "why": "quote found on the page"
+  }
+ ],
+ "result": {
+  "script": "channels/ch08-words/scripts/auto/2026-12-27-1-which-everyday-word-began-as-damage-at-sea.md",
+  "problems": []
  }
 }

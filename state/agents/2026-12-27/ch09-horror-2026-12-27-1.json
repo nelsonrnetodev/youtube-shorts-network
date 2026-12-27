@@ -189,5 +189,9 @@
     "narration": "Subscribe. I am back on shift tomorrow night."
    }
   ]
+ },
+ "result": {
+  "script": "channels/ch09-horror/scripts/auto/2026-12-27-1-the-library-clock-stopped-the-ticking-didn-t.md",
+  "problems": []
  }
 }

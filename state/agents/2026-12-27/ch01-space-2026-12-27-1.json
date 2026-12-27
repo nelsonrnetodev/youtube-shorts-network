@@ -278,5 +278,91 @@
     "narration": "Subscribe, and the universe gets a little bigger every day."
    }
   ]
+ },
+ "facts_checked": [
+  {
+   "id": "f1",
+   "claim": "Earth's perihelion occurs around 3 January and aphelion around 4 July",
+   "source_url": "https://en.wikipedia.org/wiki/Earth%27s_orbit",
+   "quote": "In modern times, Earth's perihelion occurs around 3 January, and the aphelion around 4 July.",
+   "verified": true,
+   "why": "quote found on the page"
+  },
+  {
+   "id": "f2",
+   "claim": "At its closest Earth is 91,400,000 miles from the Sun",
+   "source_url": "https://spaceplace.nasa.gov/seasons/en/",
+   "quote": "Earth's perihelion (point closest to Sun) = 91,400,000 miles from Sun",
+   "verified": true,
+   "why": "quote found on the page"
+  },
+  {
+   "id": "f3",
+   "claim": "At its farthest Earth is 94,500,000 miles from the Sun",
+   "source_url": "https://spaceplace.nasa.gov/seasons/en/",
+   "quote": "Earth's aphelion (point farthest from Sun) = 94,500,000 miles from Sun",
+   "verified": true,
+   "why": "quote found on the page"
+  },
+  {
+   "id": "f4",
+   "claim": "About 7% more solar energy reaches Earth at perihelion than at aphelion",
+   "source_url": "https://en.wikipedia.org/wiki/Earth%27s_orbit",
+   "quote": "an increase of about 7% in total solar energy reaching the Earth at perihelion relative to aphelion",
+   "verified": true,
+   "why": "quote found on the page"
+  },
+  {
+   "id": "f5",
+   "claim": "Earth as a whole is slightly warmer when farther from the Sun, because the north has more land, which warms more readily than sea",
+   "source_url": "https://en.wikipedia.org/wiki/Season",
+   "quote": "the Earth as a whole is actually slightly warmer when farther from the Sun. This is because the Northern Hemisphere has more land than the Southern, and land warms more readily than sea.",
+   "verified": true,
+   "why": "quote found on the page"
+  },
+  {
+   "id": "f6",
+   "claim": "Earth's axis is tilted 23.4 degrees and this causes the seasons",
+   "source_url": "https://science.nasa.gov/earth/facts/",
+   "quote": "axis of rotation is tilted 23.4 degrees with respect to the plane",
+   "verified": true,
+   "why": "quote found on the page"
+  },
+  {
+   "id": "f7",
+   "claim": "The low winter Sun and shorter daylight mean the tilt accounts for most seasonal variation",
+   "source_url": "https://en.wikipedia.org/wiki/Season",
+   "quote": "Between this effect and the shorter daylight hours, the axial tilt of the Earth accounts for most of the seasonal variation in climate",
+   "verified": true,
+   "why": "quote found on the page"
+  },
+  {
+   "id": "f8",
+   "claim": "Many people believe Earth is closer to the Sun in summer",
+   "source_url": "https://spaceplace.nasa.gov/seasons/en/",
+   "quote": "Many people believe that Earth is closer to the Sun in the summer and that is why it is hotter.",
+   "verified": true,
+   "why": "quote found on the page"
+  },
+  {
+   "id": "f9",
+   "claim": "The gap between the closest and farthest points is over 3 million miles.",
+   "source_url": "https://spaceplace.nasa.gov/seasons/en/",
+   "quote": "While that is a difference of over 3 million miles, relative to the entire distance",
+   "verified": true,
+   "why": "quote found on the page"
+  },
+  {
+   "id": "f10",
+   "claim": "When the North Pole points away from the Sun there is less sunlight in the north, leading to winter.",
+   "source_url": "https://spaceplace.nasa.gov/seasons/en/",
+   "quote": "When it is pointing away, there is less sunlight, leading to winter.",
+   "verified": true,
+   "why": "quote found on the page"
+  }
+ ],
+ "result": {
+  "script": "channels/ch01-space/scripts/auto/2026-12-27-1-january-or-july-when-are-you-nearer-the-sun.md",
+  "problems": []
  }
 }

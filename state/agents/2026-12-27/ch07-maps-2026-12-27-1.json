@@ -241,5 +241,91 @@
     "narration": "Subscribe for a new map every day."
    }
   ]
+ },
+ "facts_checked": [
+  {
+   "id": "f1",
+   "claim": "The French Guiana-Brazil border is the longest land border France shares with another country, although it is not in metropolitan France.",
+   "source_url": "https://en.wikipedia.org/wiki/Brazil%E2%80%93France_border",
+   "quote": "in length, it is the longest border France shares with another country, despite not being located in metropolitan France.",
+   "verified": true,
+   "why": "quote found on the page"
+  },
+  {
+   "id": "f2",
+   "claim": "The second longest is the border with Spain.",
+   "source_url": "https://en.wikipedia.org/wiki/Brazil%E2%80%93France_border",
+   "quote": "The second longest is the one with Spain",
+   "verified": true,
+   "why": "quote found on the page"
+  },
+  {
+   "id": "f3",
+   "claim": "The border between French Guiana and Brazil is 730 kilometres long.",
+   "source_url": "https://en.wikipedia.org/wiki/Brazil%E2%80%93France_border",
+   "quote": "At 730 kilometres (450 mi) in length",
+   "verified": true,
+   "why": "quote found on the page"
+  },
+  {
+   "id": "f4",
+   "claim": "French Guiana is part of France and forms part of the European Union.",
+   "source_url": "https://en.wikipedia.org/wiki/French_Guiana",
+   "quote": "French Guiana, as part of France, forms part of the European Union",
+   "verified": true,
+   "why": "quote found on the page"
+  },
+  {
+   "id": "f5",
+   "claim": "The Oyapock bridge was completed in August 2011 but stayed closed to traffic for years because of delays with Brazilian checkpoint facilities.",
+   "source_url": "https://en.wikipedia.org/wiki/Oyapock_River_Bridge",
+   "quote": "Its construction was completed in August 2011. However, due to delays in the construction of Brazilian checkpoint facilities, the bridge was not open to traffic for many years.",
+   "verified": true,
+   "why": "quote found on the page"
+  },
+  {
+   "id": "f6",
+   "claim": "The bridge was inaugurated on 18 March 2017.",
+   "source_url": "https://en.wikipedia.org/wiki/Oyapock_River_Bridge",
+   "quote": "The inauguration ceremony of the bridge finally took place on 18 March 2017.",
+   "verified": true,
+   "why": "quote found on the page"
+  },
+  {
+   "id": "f7",
+   "claim": "The France-Spain border is 623 km long.",
+   "source_url": "https://en.wikipedia.org/wiki/Geography_of_Spain",
+   "quote": "France : 623 km (387 mi)",
+   "verified": true,
+   "why": "quote found on the page"
+  },
+  {
+   "id": "f8",
+   "claim": "The Oyapock River Bridge is the only bridge crossing the France-Brazil border.",
+   "source_url": "https://en.wikipedia.org/wiki/Brazil%E2%80%93France_border",
+   "quote": "the only bridge crossing the border, which connects the towns",
+   "verified": true,
+   "why": "quote found on the page"
+  },
+  {
+   "id": "f10",
+   "claim": "The bridge is accessible to private cars and pedestrians.",
+   "source_url": "https://en.wikipedia.org/wiki/Oyapock_River_Bridge",
+   "quote": "accessible to both private cars and pedestrians",
+   "verified": true,
+   "why": "quote found on the page"
+  },
+  {
+   "id": "f9",
+   "claim": "The bridge is the first land crossing between French Guiana and any neighbor in northern South America.",
+   "source_url": "https://en.wikipedia.org/wiki/Oyapock_River_Bridge",
+   "quote": "first terrestrial crossing between French Guiana and any of its neighbors in northern South America",
+   "verified": true,
+   "why": "quote found on the page"
+  }
+ ],
+ "result": {
+  "script": "channels/ch07-maps/scripts/auto/2026-12-27-1-france-s-longest-border-is-not-the-one-you-think.md",
+  "problems": []
  }
 }

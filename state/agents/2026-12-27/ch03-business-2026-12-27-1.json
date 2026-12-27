@@ -292,5 +292,83 @@
     "narration": "Subscribe for one business decision every day."
    }
   ]
+ },
+ "facts_checked": [
+  {
+   "id": "f1",
+   "claim": "The first funding was given to a corporation that did not yet exist.",
+   "source_url": "https://en.wikipedia.org/wiki/History_of_Google",
+   "quote": "given to a corporation which did not yet exist",
+   "verified": true,
+   "why": "quote found on the page"
+  },
+  {
+   "id": "f2",
+   "claim": "The first $100,000 came from Andy Bechtolsheim in August 1998.",
+   "source_url": "https://en.wikipedia.org/wiki/Google",
+   "quote": "Google was initially funded by an August 1998 investment of $100,000 from Andy Bechtolsheim",
+   "verified": true,
+   "why": "quote found on the page"
+  },
+  {
+   "id": "f3",
+   "claim": "The investment pushed the founders to incorporate the company so they could use the money.",
+   "source_url": "https://en.wikipedia.org/wiki/Google",
+   "quote": "This initial investment served as a motivation to incorporate the company to be able to use the funds.",
+   "verified": true,
+   "why": "quote found on the page"
+  },
+  {
+   "id": "f4",
+   "claim": "The investors agreed after a brief meeting with a demo of the website.",
+   "source_url": "https://en.wikipedia.org/wiki/Google",
+   "quote": "After a brief meeting which included a demo of the website",
+   "verified": true,
+   "why": "quote found on the page"
+  },
+  {
+   "id": "f5",
+   "claim": "The founders used a friend's garage as their office for $1,700 a month.",
+   "source_url": "https://en.wikipedia.org/wiki/Susan_Wojcicki",
+   "quote": "garage as their office for $1,700 a month",
+   "verified": true,
+   "why": "quote found on the page"
+  },
+  {
+   "id": "f6",
+   "claim": "By the time Google went public, that investment was worth at least $1 billion.",
+   "source_url": "https://en.wikipedia.org/wiki/Andy_Bechtolsheim",
+   "quote": "this investment was worth at least $1 billion",
+   "verified": true,
+   "why": "quote found on the page"
+  },
+  {
+   "id": "f7",
+   "claim": "Google held its initial public offering in 2004.",
+   "source_url": "https://en.wikipedia.org/wiki/History_of_Google",
+   "quote": "making its initial public offering in 2004",
+   "verified": true,
+   "why": "quote found on the page"
+  },
+  {
+   "id": "f8",
+   "claim": "The garage belonged to their friend Susan Wojcicki.",
+   "source_url": "https://en.wikipedia.org/wiki/Google",
+   "quote": "garage as their office when the search engine was set up in 1998",
+   "verified": true,
+   "why": "quote found on the page"
+  },
+  {
+   "id": "f9",
+   "claim": "The founders formally incorporated the company on September 4, 1998.",
+   "source_url": "https://en.wikipedia.org/wiki/History_of_Google",
+   "quote": "on September 4, 1998",
+   "verified": true,
+   "why": "quote found on the page"
+  }
+ ],
+ "result": {
+  "script": "channels/ch03-business/scripts/auto/2026-12-27-1-he-paid-100-000-to-a-company-that-didn-t-exist.md",
+  "problems": []
  }
 }

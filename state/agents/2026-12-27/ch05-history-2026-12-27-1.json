@@ -279,5 +279,85 @@
     "narration": "Subscribe for one turning point every day."
    }
   ]
+ },
+ "facts_checked": [
+  {
+   "id": "f1",
+   "claim": "The site team under Norman McLure noticed growing distortions in parts of the Quebec Bridge already in place.",
+   "source_url": "https://en.wikipedia.org/wiki/Quebec_Bridge",
+   "quote": "the QBRC site engineering team under Norman McLure began noticing increasing distortions of key structural members already in place",
+   "verified": true,
+   "why": "quote found on the page"
+  },
+  {
+   "id": "f2",
+   "claim": "McLure wrote to Theodore Cooper, who at first replied that the problems were minor.",
+   "source_url": "https://en.wikipedia.org/wiki/Quebec_Bridge",
+   "quote": "at first replied that the problems were minor.",
+   "verified": true,
+   "why": "quote found on the page"
+  },
+  {
+   "id": "f3",
+   "claim": "McLure met Cooper in New York; Cooper agreed it was serious and telegraphed the Phoenix Bridge Company to add no more load.",
+   "source_url": "https://en.wikipedia.org/wiki/Quebec_Bridge",
+   "quote": "Cooper agreed that the issue was serious, and promptly telegraphed to the Phoenix Bridge Company: \"Add no more load to bridge till after due consideration of facts.\"",
+   "verified": true,
+   "why": "quote found on the page"
+  },
+  {
+   "id": "f5",
+   "claim": "Cooper's message was not passed on to Quebec in time.",
+   "source_url": "https://en.wikipedia.org/wiki/Quebec_Bridge",
+   "quote": "Cooper's message was not passed on to Quebec before it was too late.",
+   "verified": true,
+   "why": "quote found on the page"
+  },
+  {
+   "id": "f6",
+   "claim": "At 5:31 p.m. on 29 August 1907, minutes from quitting time, the south arm and part of the central section fell into the river in 15 seconds.",
+   "source_url": "https://en.wikipedia.org/wiki/Quebec_Bridge",
+   "quote": "At 5:31 p.m. on 29 August 1907, minutes away from quitting time, and after four years of construction, the south arm and part of the central section of the bridge collapsed into the St. Lawrence River in 15 seconds.",
+   "verified": true,
+   "why": "quote found on the page"
+  },
+  {
+   "id": "f7",
+   "claim": "Of the 86 workers on the bridge that day, 75 were killed.",
+   "source_url": "https://en.wikipedia.org/wiki/Quebec_Bridge",
+   "quote": "Of the 86 workers on the bridge that day, 75 were killed and the rest were injured",
+   "verified": true,
+   "why": "quote found on the page"
+  },
+  {
+   "id": "f8",
+   "claim": "Cooper was completely in charge of the works.",
+   "source_url": "https://en.wikipedia.org/wiki/Quebec_Bridge",
+   "quote": "Cooper was completely in charge of the works.",
+   "verified": true,
+   "why": "quote found on the page"
+  },
+  {
+   "id": "f9",
+   "claim": "McLure grew concerned and wrote repeatedly to the consulting engineer.",
+   "source_url": "https://en.wikipedia.org/wiki/Quebec_Bridge",
+   "quote": "McLure became increasingly concerned and wrote repeatedly to",
+   "verified": true,
+   "why": "quote found on the page"
+  },
+  {
+   "id": "f10",
+   "claim": "McLure went to New York and met Cooper around noon on 29 August.",
+   "source_url": "https://en.wikipedia.org/wiki/Quebec_Bridge",
+   "quote": "went to New York to meet with him two days later around noon on 29 August",
+   "verified": true,
+   "why": "quote found on the page"
+  }
+ ],
+ "result": {
+  "script": "channels/ch05-history/scripts/auto/2026-12-27-1-the-warning-was-sent-why-did-they-keep-working.md",
+  "problems": [
+   "narration is 129 words (target 77-108)"
+  ]
  }
 }
