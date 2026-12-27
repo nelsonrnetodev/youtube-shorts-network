@@ -64,7 +64,7 @@ agents:
     source_url: https://en.wikipedia.org/wiki/Self-control
     quote: there is conflicting evidence about whether ego depletion is a real effect; meta-analyses have mostly found no evidence that the effect exists
 question: Does saying no make you give up sooner afterwards?
-answer: didn't show up
+answer: it never showed up
 talk: 'Be honest: did saying no wear you out today?'
 ---
 [story: alone with chocolates]

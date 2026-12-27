@@ -73,7 +73,7 @@ Follow the wires. They lead to 177 brain cells, right where signals from the eye
 When those cells fire, math turns the firing back into pictures.
 
 [story: the viewer]
-And at the end of the wires, watching short movies, sits one of the cats.
+And at the end of the wires, watching short movies, sits a cat.
 
 [story: through its eyes]
 You've been looking at the world through a cat's eyes.

@@ -66,7 +66,7 @@ agents:
     source_url: https://en.wikipedia.org/wiki/Quebec_Bridge
     quote: went to New York to meet with him two days later around noon on 29 August
 question: Why were they still on the bridge after the warning was sent?
-answer: not passed on
+answer: nobody passes it on
 talk: 'Your boss says it''s minor: do you walk off, or stay?'
 ---
 [story: on the steel]
