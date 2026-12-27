@@ -1,0 +1,282 @@
+{
+ "channel": "ch01-space",
+ "date": "2026-12-27",
+ "topic": {
+  "working_title": "January or July: when are you nearer the Sun?",
+  "pillar": "Space Myths",
+  "format": "F4",
+  "hook": "H3",
+  "angle": "Earth is nearest the Sun in early January, yet the north is in winter because of the tilt.",
+  "why_it_works": "A guess the viewer makes in one second, wrong for many, and timely in early January.",
+  "facts": [
+   {
+    "id": "f1",
+    "claim": "Earth's perihelion occurs around 3 January and aphelion around 4 July",
+    "source_url": "https://en.wikipedia.org/wiki/Earth%27s_orbit",
+    "quote": "In modern times, Earth's perihelion occurs around 3 January, and the aphelion around 4 July."
+   },
+   {
+    "id": "f2",
+    "claim": "At its closest Earth is 91,400,000 miles from the Sun",
+    "source_url": "https://spaceplace.nasa.gov/seasons/en/",
+    "quote": "Earth's perihelion (point closest to Sun) = 91,400,000 miles from Sun"
+   },
+   {
+    "id": "f3",
+    "claim": "At its farthest Earth is 94,500,000 miles from the Sun",
+    "source_url": "https://spaceplace.nasa.gov/seasons/en/",
+    "quote": "Earth's aphelion (point farthest from Sun) = 94,500,000 miles from Sun"
+   },
+   {
+    "id": "f4",
+    "claim": "About 7% more solar energy reaches Earth at perihelion than at aphelion",
+    "source_url": "https://en.wikipedia.org/wiki/Earth%27s_orbit",
+    "quote": "an increase of about 7% in total solar energy reaching the Earth at perihelion relative to aphelion"
+   },
+   {
+    "id": "f5",
+    "claim": "Earth as a whole is slightly warmer when farther from the Sun, because the north has more land, which warms more readily than sea",
+    "source_url": "https://en.wikipedia.org/wiki/Season",
+    "quote": "the Earth as a whole is actually slightly warmer when farther from the Sun. This is because the Northern Hemisphere has more land than the Southern, and land warms more readily than sea."
+   },
+   {
+    "id": "f6",
+    "claim": "Earth's axis is tilted 23.4 degrees and this causes the seasons",
+    "source_url": "https://science.nasa.gov/earth/facts/",
+    "quote": "axis of rotation is tilted 23.4 degrees with respect to the plane"
+   },
+   {
+    "id": "f7",
+    "claim": "The low winter Sun and shorter daylight mean the tilt accounts for most seasonal variation",
+    "source_url": "https://en.wikipedia.org/wiki/Season",
+    "quote": "Between this effect and the shorter daylight hours, the axial tilt of the Earth accounts for most of the seasonal variation in climate"
+   },
+   {
+    "id": "f8",
+    "claim": "Many people believe Earth is closer to the Sun in summer",
+    "source_url": "https://spaceplace.nasa.gov/seasons/en/",
+    "quote": "Many people believe that Earth is closer to the Sun in the summer and that is why it is hotter."
+   },
+   {
+    "id": "f9",
+    "claim": "The gap between the closest and farthest points is over 3 million miles.",
+    "source_url": "https://spaceplace.nasa.gov/seasons/en/",
+    "quote": "While that is a difference of over 3 million miles, relative to the entire distance"
+   },
+   {
+    "id": "f10",
+    "claim": "When the North Pole points away from the Sun there is less sunlight in the north, leading to winter.",
+    "source_url": "https://spaceplace.nasa.gov/seasons/en/",
+    "quote": "When it is pointing away, there is less sunlight, leading to winter."
+   }
+  ],
+  "props": [
+   {
+    "id": "lean-january",
+    "new": true,
+    "what": "Sun on the left, Earth leaning right: the north pole points away from the Sun and lies in the dark",
+    "moves": "sunlight streams in from the left, Earth turns, the north pole pulses"
+   }
+  ]
+ },
+ "draft": {
+  "title": "January or July: When Are You Nearer the Sun?",
+  "question": "Why is it cold up north when Earth is nearest the Sun?",
+  "answer": "the tilt",
+  "talk": "Be honest: did you pick July?",
+  "shape": "quiz",
+  "opening": {
+   "kind": "versus",
+   "text": "January vs July"
+  },
+  "format": "F4",
+  "hook": "H3",
+  "pillar": "Space Myths",
+  "unique_insight": "Earth is nearest the Sun during northern winter, and warmer overall when farthest.",
+  "description": "Pick a month before you watch: when does Earth sit closer to the Sun? Then find out why the obvious answer feels so right.",
+  "tags": [
+   "earth",
+   "sun",
+   "seasons",
+   "space",
+   "astronomy"
+  ],
+  "fact_ids": [
+   "f1",
+   "f5",
+   "f6",
+   "f7",
+   "f9",
+   "f10"
+  ],
+  "scenes": [
+   {
+    "direction": "[orbit: Sun | Earth | closest when? ; orbiter=earth ; hit=Pick one]",
+    "narration": "When are you closest to the Sun, January or July? Pick one."
+   },
+   {
+    "direction": "[body: Sun | close ; type=sun ; hit=Hot means close]",
+    "narration": "July, right? It's northern summer. Hot means close."
+   },
+   {
+    "direction": "[orbit: Sun | Earth | early January ; orbiter=earth ; hit=early January]",
+    "narration": "Wrong. It's early January, in the middle of that winter."
+   },
+   {
+    "direction": "[travel: Sun | Earth ; what=light ; hit=3 million miles]",
+    "narration": "By July, you've drifted over 3 million miles farther out."
+   },
+   {
+    "direction": "[orbit: Sun | Earth | farther ; orbiter=earth ; hit=warmer]",
+    "narration": "But it gets stranger. Farther away, the whole planet is slightly warmer."
+   },
+   {
+    "direction": "[body: Earth | more land ; type=earth ; hit=more land]",
+    "narration": "How? The north has more land, and land warms up more easily than sea."
+   },
+   {
+    "direction": "[surface: Earth | sets early ; sun=set]",
+    "narration": "So it isn't distance. Then why does your winter sun hang low and leave early?"
+   },
+   {
+    "direction": "[body: The tilt | leaning away ; type=lean-january ; hit=It's the tilt]",
+    "narration": "It's the tilt. In January, the north leans away from the Sun."
+   },
+   {
+    "direction": "[reveal: Closer, but leaning away ; body=earth]",
+    "narration": "So you're closer, but leaning away. Be honest: did you pick July?"
+   },
+   {
+    "direction": "[follow: The universe, daily]",
+    "narration": "Subscribe, and the universe gets a little bigger every day."
+   }
+  ]
+ },
+ "review": {
+  "verdict": "pass",
+  "scores": {
+   "accuracy": 9,
+   "originality": 8,
+   "hook": 9,
+   "clarity": 9,
+   "brand_fit": 9,
+   "policy": 10,
+   "visuals": 8,
+   "retention": 9
+  },
+  "watch": {
+   "3": "July, obviously.",
+   "8": "Everybody says so. Is it a trap?",
+   "15": "January? But that is winter.",
+   "25": "Farther and warmer? Then what is distance even doing?",
+   "end": "It leans away. And yes, I picked July."
+  },
+  "issues": [
+   "Six figures in one film.",
+   "The tilt, the reveal, had a gauge instead of a picture.",
+   "The best line, warmer when farther, passed in half a scene."
+  ],
+  "edits": [
+   "One figure left: over 3 million miles.",
+   "The wrong guess is built up for a full scene before it breaks.",
+   "The warmer-when-farther twist has its own scene and the land its own answer.",
+   "New prop: Sun on the left, Earth leaning away, north pole in the dark."
+  ]
+ },
+ "revisions": 0,
+ "agents": {
+  "researcher": "claude-code (sonnet)",
+  "writer": "claude-code (sonnet)",
+  "reviewer": "claude-code (opus)"
+ },
+ "dev": {
+  "date": "2026-12-27",
+  "props": [
+   "lean-january"
+  ],
+  "directions": "0a1ea2f403cab2c2",
+  "ok": true,
+  "problems": [],
+  "preview": "renders/previews/2026-12-27/ch01-space-2026-12-27-9/sheet.jpg",
+  "agent": "claude-code (opus)"
+ },
+ "previous_draft": {
+  "title": "January or July: When Are You Nearer the Sun?",
+  "question": "Why is January cold up north when Earth is nearest the Sun?",
+  "answer": "the tilt",
+  "talk": "Be honest: did you pick July?",
+  "shape": "quiz",
+  "opening": {
+   "kind": "versus",
+   "text": "January vs July"
+  },
+  "format": "F4",
+  "hook": "H3",
+  "pillar": "Space Myths",
+  "unique_insight": "Earth is nearest the Sun during northern winter, and warmer overall when farthest.",
+  "description": "Pick a month before you watch: when does Earth sit closer to the Sun? The calendar, the distances and the tilt, in under a minute.",
+  "tags": [
+   "earth",
+   "sun",
+   "seasons",
+   "space",
+   "astronomy"
+  ],
+  "fact_ids": [
+   "f1",
+   "f2",
+   "f3",
+   "f4",
+   "f5",
+   "f6",
+   "f7",
+   "f8"
+  ],
+  "scenes": [
+   {
+    "direction": "[orbit: Sun | Earth | January or July ; orbiter=earth ; hit=Pick one]",
+    "narration": "Are you nearer the Sun in January or July? Pick one."
+   },
+   {
+    "direction": "[body: Sun | close ; type=sun]",
+    "narration": "Many people pick summer. Hot must mean close, right?"
+   },
+   {
+    "direction": "[orbit: Sun | Earth | 91,400,000 miles ; orbiter=earth ; hit=91,400,000 miles]",
+    "narration": "Wrong. In early January, Earth is about 91,400,000 miles from the Sun."
+   },
+   {
+    "direction": "[travel: Sun | Earth ; what=light ; hit=94,500,000 miles]",
+    "narration": "By early July, that stretches to 94,500,000 miles."
+   },
+   {
+    "direction": "[readout: 7 | percent more sunlight ; body=earth ; suffix=% ; hit=7 percent more]",
+    "narration": "So in January, the planet catches about 7 percent more sunlight."
+   },
+   {
+    "direction": "[orbit: Sun | Earth | warmer in July ; orbiter=earth ; hit=warmer in July]",
+    "narration": "But it gets stranger. The whole planet is slightly warmer in July."
+   },
+   {
+    "direction": "[body: Earth | more land ; type=earth ; hit=more land]",
+    "narration": "Why? There is more land up north, and land heats up more easily than sea."
+   },
+   {
+    "direction": "[readout: 23.4 | degrees of tilt ; body=earth ; suffix=° ; hit=the tilt]",
+    "narration": "So why the northern winter? It's the tilt. Earth leans 23.4 degrees."
+   },
+   {
+    "direction": "[surface: Earth | sets early ; sun=set ; hit=sets early]",
+    "narration": "In January, the north leans away. Your sun stays low and sets early."
+   },
+   {
+    "direction": "[reveal: Closer, but leaning away ; body=earth]",
+    "narration": "Up there, you're closer, but leaning away. Be honest: did you pick July?"
+   },
+   {
+    "direction": "[follow: The universe, daily]",
+    "narration": "Subscribe, and the universe gets a little bigger every day."
+   }
+  ]
+ }
+}

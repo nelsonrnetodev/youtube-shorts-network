@@ -1,0 +1,265 @@
+{
+ "channel": "ch04-futuretech",
+ "date": "2026-12-27",
+ "topic": {
+  "working_title": "The 1999 Lab That Rebuilt Movies From a Cat's Brain Cells",
+  "pillar": "Human Interfaces",
+  "format": "F3",
+  "hook": "H4",
+  "angle": "In 1999 scientists rebuilt movie scenes from the firing of 177 brain cells. The viewer was a cat; by 2011 it was people in a scanner.",
+  "why_it_works": "The viewer wants to know whose brain the movie came from; the answer is funny, then the same trick on people is not.",
+  "props": [
+   {
+    "id": "brain",
+    "new": false,
+    "what": "A brain made of light",
+    "look": "the channel's own brain hologram",
+    "moves": "turns slowly"
+   },
+   {
+    "id": "cat",
+    "new": true,
+    "what": "A cat's head from the front",
+    "look": "pointed ears, slit eyes, nose, long whiskers, all in points of light",
+    "moves": "assembles from light, turns slowly"
+   },
+   {
+    "id": "blurry-movie",
+    "new": true,
+    "what": "A monitor showing a coarse picture",
+    "look": "a tree on a hill in big soft blocks of light",
+    "moves": "assembles from light, turns slowly"
+   }
+  ],
+  "facts": [
+   {
+    "id": "f1",
+    "claim": "In 1999 a team at the University of California, Berkeley decoded neuronal firings to reproduce images from cats.",
+    "source_url": "https://en.wikipedia.org/wiki/Brain%E2%80%93computer_interface",
+    "quote": "In 1999, Yang Dan et al. at University of California, Berkeley decoded neuronal firings to reproduce images from cats."
+   },
+   {
+    "id": "f2",
+    "claim": "Researchers targeted 177 brain cells in an area of the thalamus that decodes signals from the retina.",
+    "source_url": "https://en.wikipedia.org/wiki/Brain%E2%80%93computer_interface",
+    "quote": "Researchers targeted 177 brain cells in the thalamus lateral geniculate nucleus area, which decodes signals from the retina."
+   },
+   {
+    "id": "f3",
+    "claim": "The firings were recorded during eight short movies, and mathematical filters turned them back into recognizable scenes and moving objects.",
+    "source_url": "https://en.wikipedia.org/wiki/Brain%E2%80%93computer_interface",
+    "quote": "Neuron firings were recorded from watching eight short movies. Using mathematical filters, the researchers decoded the signals to reconstruct recognizable scenes and moving objects."
+   },
+   {
+    "id": "f4",
+    "claim": "The team used an array of electrodes embedded in the thalamus.",
+    "source_url": "https://en.wikipedia.org/wiki/Brain%E2%80%93computer_interface",
+    "quote": "The team used an array of electrodes embedded in the thalamus (which integrates the brain's sensory input)."
+   },
+   {
+    "id": "f5",
+    "claim": "A 2011 study reconstructed videos watched by its subjects from fMRI brain scans.",
+    "source_url": "https://en.wikipedia.org/wiki/Brain%E2%80%93computer_interface",
+    "quote": "A 2011 study reported second-by-second reconstruction of videos watched by the study's subjects, from fMRI data."
+   },
+   {
+    "id": "f6",
+    "claim": "The result was a mash-up image that resembled the video the person had watched.",
+    "source_url": "https://en.wikipedia.org/wiki/Brain%E2%80%93computer_interface",
+    "quote": "These 100 one-second video extracts were then combined into a mash-up image that resembled the video."
+   }
+  ]
+ },
+ "draft": {
+  "title": "Scientists Rebuilt a Movie From Brain Cells. Whose Brain?",
+  "question": "Whose brain did the movie come out of?",
+  "answer": "a cat",
+  "talk": "Your phone or your eyes: which would you let a stranger watch?",
+  "shape": "you-are-there",
+  "opening": {
+   "kind": "statement",
+   "text": "This movie came out of a brain"
+  },
+  "format": "F3",
+  "hook": "H4",
+  "pillar": "Human Interfaces",
+  "unique_insight": "The movie was not a thought: it was what 177 cells responded to, and that was enough to rebuild a scene, and the viewer could not even talk.",
+  "description": "You are standing in a lab in 1999. The movie on the screen was rebuilt from brain cells, and you want to know who was watching. Then it was our turn. Your phone or your eyes: which would you let a stranger watch?",
+  "tags": [
+   "brain computer interface",
+   "neuroscience",
+   "neural decoding",
+   "brain cells",
+   "future tech"
+  ],
+  "fact_ids": [
+   "f1",
+   "f2",
+   "f3",
+   "f4",
+   "f5",
+   "f6"
+  ],
+  "scenes": [
+   {
+    "direction": "[date: 1999 | a movie out of a brain ; from=1990 ; hit=out of a brain]",
+    "narration": "It's 1999, and a movie is coming out of a brain."
+   },
+   {
+    "direction": "[device: The screen | who saw this? ; obj=blurry-movie]",
+    "narration": "You're in the lab, watching it. Things move. So who saw this?"
+   },
+   {
+    "direction": "[device: A patient? | your first guess ; obj=brain]",
+    "narration": "You guess a patient. Some brave volunteer. Wrong."
+   },
+   {
+    "direction": "[device: Electrodes | tapping the eyes' signal ; obj=chip ; hit=177 brain cells]",
+    "narration": "So follow the wires. They read 177 brain cells, right where signals from the eyes come in."
+   },
+   {
+    "direction": "[device: Eight movies | cells in, pictures out ; obj=blurry-movie ; hit=back into pictures]",
+    "narration": "They played eight short movies. Math turned the firing back into pictures."
+   },
+   {
+    "direction": "[quote: Is this what you saw? | you, to the viewer]",
+    "narration": "So you ask the viewer: is this what you saw? But it can't talk."
+   },
+   {
+    "direction": "[device: The viewer | meow ; obj=cat ; hit=a cat]",
+    "narration": "Because the viewer is a cat. You've been watching what its eyes told its brain."
+   },
+   {
+    "direction": "[date: 2011 | now it's people ; from=1999 ; hit=it was people]",
+    "narration": "Cute. Until 2011. Then it was people. Videos they watched, roughly rebuilt from brain scans."
+   },
+   {
+    "direction": "[meter: Lab ; stages=Idea,Lab,Pilot,Scale,Everyday]",
+    "narration": "Readiness Meter: Lab. They got what the eyes saw, not thoughts. Your phone or your eyes: which would you let a stranger watch?"
+   },
+   {
+    "direction": "[follow: Real or hype?]",
+    "narration": "Subscribe to know which future is real."
+   }
+  ]
+ },
+ "review": {
+  "verdict": "pass",
+  "scores": {
+   "accuracy": 9,
+   "originality": 9,
+   "hook": 9,
+   "clarity": 9,
+   "brand_fit": 8,
+   "policy": 9,
+   "visuals": 8,
+   "retention": 9
+  },
+  "watch": {
+   "3": "a movie out of a brain: how, and whose?",
+   "8": "who saw this? my guess is a patient",
+   "15": "wrong guess: 177 cells made this: how?",
+   "25": "the viewer can't talk: so what is it?",
+   "end": "a cat, then people in a scanner; I pick the phone"
+  },
+  "issues": [
+   "The first draft was a generic BCI list, a near-repeat of the channel's 19 December film, with a placeholder turn; f3's claim was not what its quote says."
+  ],
+  "edits": [
+   "New story from the experiment behind f3: the 1999 movie rebuilt from a cat's brain cells",
+   "Facts re-quoted from the same page",
+   "All shots, title, opening, question, answer and talk line new"
+  ]
+ },
+ "revisions": 0,
+ "agents": {
+  "researcher": "openai gpt-4.1-mini",
+  "writer": "openai gpt-4.1-mini",
+  "reviewer": "claude-code (opus)"
+ },
+ "dev": {
+  "date": "2026-12-27",
+  "props": [
+   "blurry-movie",
+   "cat"
+  ],
+  "directions": "d3dabe83621b27f9",
+  "ok": true,
+  "problems": [],
+  "preview": "renders/previews/2026-12-27/ch04-futuretech-2026-12-27-1/sheet.jpg",
+  "agent": "claude-code (opus)"
+ },
+ "previous_draft": {
+  "title": "Scientists Rebuilt a Movie From Brain Cells. Whose Brain?",
+  "question": "Whose brain did the movie come out of?",
+  "answer": "a cat",
+  "talk": "Your phone or your eyes: which would you let a stranger watch?",
+  "shape": "you-are-there",
+  "opening": {
+   "kind": "statement",
+   "text": "This movie came out of a brain"
+  },
+  "format": "F3",
+  "hook": "H4",
+  "pillar": "Human Interfaces",
+  "unique_insight": "The movie was not a thought: it was what 177 cells responded to, and that was enough to rebuild a scene, and the viewer could not even talk.",
+  "description": "You are standing in a lab in 1999. The movie on the screen was rebuilt from brain cells, and you want to know who was watching. Then it was our turn. Your phone or your eyes: which would you let a stranger watch?",
+  "tags": [
+   "brain computer interface",
+   "neuroscience",
+   "neural decoding",
+   "brain cells",
+   "future tech"
+  ],
+  "fact_ids": [
+   "f1",
+   "f2",
+   "f3",
+   "f4",
+   "f5",
+   "f6"
+  ],
+  "scenes": [
+   {
+    "direction": "[date: 1999 | a movie out of a brain ; from=1990 ; hit=out of a brain]",
+    "narration": "It's 1999, and a movie is coming out of a brain."
+   },
+   {
+    "direction": "[device: The screen | who saw this? ; obj=blurry-movie]",
+    "narration": "You're in the lab, watching it. Things move. So who saw this?"
+   },
+   {
+    "direction": "[device: A patient? | your first guess ; obj=brain]",
+    "narration": "You guess a patient. Some brave volunteer. Wrong."
+   },
+   {
+    "direction": "[device: Electrodes | tapping the eyes' signal ; obj=chip ; hit=177 brain cells]",
+    "narration": "So follow the wires. They read 177 brain cells, right where signals from the eyes come in."
+   },
+   {
+    "direction": "[device: Eight movies | cells in, pictures out ; obj=blurry-movie ; hit=back into pictures]",
+    "narration": "They played eight short movies. Math turned the firing back into pictures."
+   },
+   {
+    "direction": "[quote: Is this what you saw? | you, to the viewer]",
+    "narration": "So you ask the viewer: is this what you saw? But it can't talk."
+   },
+   {
+    "direction": "[device: The viewer | meow ; obj=cat ; hit=a cat]",
+    "narration": "Because the viewer is a cat. You've been watching what its eyes told its brain."
+   },
+   {
+    "direction": "[date: 2011 | now it's people ; from=1999 ; hit=it was people]",
+    "narration": "Cute. Until 2011. Then it was people. Videos they watched, roughly rebuilt from brain scans."
+   },
+   {
+    "direction": "[meter: Lab ; stages=Idea,Lab,Pilot,Scale,Everyday]",
+    "narration": "Readiness Meter: Lab. They got what the eyes saw, not thoughts. Your phone or your eyes: which would you let a stranger watch?"
+   },
+   {
+    "direction": "[follow: Real or hype?]",
+    "narration": "Subscribe to know which future is real."
+   }
+  ]
+ }
+}

@@ -1,0 +1,237 @@
+{
+ "channel": "ch02-engineering",
+ "date": "2026-12-27",
+ "topic": {
+  "working_title": "Why a Rock-Hard Bike Tire Can Waste Your Energy",
+  "pillar": "Everyday Objects",
+  "format": "F1",
+  "hook": "H1",
+  "angle": "Past a point, a harder tire moves the energy loss out of the rubber and into shaking the rider.",
+  "why_it_works": "Most riders believe harder is always faster.",
+  "facts": [
+   {
+    "id": "f1",
+    "claim": "Increasing inflation pressure tends to decrease rolling resistance because the tire deforms less.",
+    "source_url": "https://en.wikipedia.org/wiki/Bicycle_tire",
+    "quote": "Although increasing inflation pressure tends to decrease rolling resistance because it reduces tire deformation"
+   },
+   {
+    "id": "f2",
+    "claim": "On rough surfaces, more pressure tends to increase the vibration felt by bicycle and rider, and that energy is dissipated in them.",
+    "source_url": "https://en.wikipedia.org/wiki/Bicycle_tire",
+    "quote": "on rough surfaces increasing inflation pressure tends to increase the vibration experienced by the bicycle and rider, where that energy is dissipated in their less-than-perfectly inelastic deformation"
+   },
+   {
+    "id": "f3",
+    "claim": "Above the guideline pressure there is less rolling resistance in the tire itself but larger total energy loss, through vibrations passed to the bike and especially the rider.",
+    "source_url": "https://en.wikipedia.org/wiki/Bicycle_tire",
+    "quote": "Pressures above this leads to less rolling resistance in the tire itself but to larger total energy dissipation caused by passing vibrations to the bike and especially the rider"
+   },
+   {
+    "id": "f4",
+    "claim": "More pressure can end in slower speed or higher energy use.",
+    "source_url": "https://en.wikipedia.org/wiki/Bicycle_tire",
+    "quote": "increasing inflation pressure can lead to increasing total energy dissipation and either slower speed or higher energy consumption"
+   },
+   {
+    "id": "f5",
+    "claim": "A bicycle tire gets stiffer as its inflation pressure goes up.",
+    "source_url": "https://en.wikipedia.org/wiki/Bicycle_tire",
+    "quote": "as with motorcycle and automobile tires, increases with inflation pressure"
+   },
+   {
+    "id": "f6",
+    "claim": "A larger inflation pressure gives a smaller contact patch.",
+    "source_url": "https://en.wikipedia.org/wiki/Contact_patch",
+    "quote": "The larger the inflation pressure, the smaller the contact patch."
+   }
+  ],
+  "props": [
+   {
+    "id": "tire-duel",
+    "new": true,
+    "what": "six small models: two bikes (hard tires blue, softer teal), both contact patches side by side, a bike on smooth road, a hard wheel hopping over cobbles, the kick climbing through the bike, the rider who absorbs it",
+    "moves": "wheels roll, the hard wheel hops, red pulses climb, the rider shakes"
+   }
+  ]
+ },
+ "draft": {
+  "title": "Rock Hard or a Bit Softer: Which Bike Tire Is Faster?",
+  "question": "On a rough road, what does a rock-hard tire turn you into?",
+  "answer": "the shock absorber",
+  "talk": "Rock hard or a bit soft: how do you ride?",
+  "shape": "versus",
+  "opening": {
+   "kind": "versus",
+   "text": "Rock hard vs softer"
+  },
+  "format": "F1",
+  "hook": "H1",
+  "pillar": "Everyday Objects",
+  "unique_insight": "A hard tire hands the job of soaking up the road to the only soft part left on the bike: the rider.",
+  "description": "Two bikes, two tires, one race. On smooth road the answer is the one everybody gives. Then the road gets rough, and the energy goes somewhere you will feel.",
+  "tags": [
+   "bicycle tire",
+   "tire pressure",
+   "how things work",
+   "engineering",
+   "cycling"
+  ],
+  "fact_ids": [
+   "f1",
+   "f2",
+   "f3",
+   "f4",
+   "f5",
+   "f6"
+  ],
+  "scenes": [
+   {
+    "direction": "[cut: Two bikes | who wins? ; obj=tire-duel ; hit=Who wins]",
+    "narration": "Two bikes. One has rock hard tires, the other a bit softer. Who wins?"
+   },
+   {
+    "direction": "[view: The squash | barely squashes ; obj=tire-duel ; hit=barely squashes]",
+    "narration": "Rock hard, obviously. It barely squashes, so the tire itself wastes less."
+   },
+   {
+    "direction": "[view: Smooth road | that works ; obj=tire-duel]",
+    "narration": "And on a smooth road, that works. So you pump it even harder."
+   },
+   {
+    "direction": "[view: Real road | every bump ; obj=tire-duel ; hit=hardly gives]",
+    "narration": "But real roads are rough. A hard tire hardly gives, so every bump kicks it up."
+   },
+   {
+    "direction": "[view: The kick | going up ; obj=tire-duel ; hit=keeps going up]",
+    "narration": "And the kick keeps going up. Wheel. Frame. Saddle."
+   },
+   {
+    "direction": "[cut: Something soft ; obj=tire-duel ; hit=What is it]",
+    "narration": "The tire won't soak it up. So something soft on that bike has to. What is it?"
+   },
+   {
+    "direction": "[reveal: You're the shock absorber ; part=something soft ; obj=tire-duel]",
+    "narration": "You. You're the shock absorber. Past a point, that costs more than the tire saves. On rough roads, softer can win. Rock hard or a bit soft: how do you ride?"
+   },
+   {
+    "direction": "[follow: Another machine tomorrow]",
+    "narration": "Subscribe, and we open up another machine tomorrow."
+   }
+  ]
+ },
+ "review": {
+  "verdict": "pass",
+  "scores": {
+   "accuracy": 9,
+   "originality": 9,
+   "hook": 8,
+   "clarity": 9,
+   "brand_fit": 8,
+   "policy": 10,
+   "visuals": 8,
+   "retention": 9
+  },
+  "watch": {
+   "3": "Rock hard, surely. Am I right?",
+   "8": "I was right, so where is the catch?",
+   "15": "The road got rough and the tire will not give: what happens to the bump?",
+   "25": "It is climbing the bike. Where does it end up?",
+   "end": "In me. And I have to say how I ride."
+  },
+  "issues": [
+   "Title and first line gave the answer away.",
+   "Every shot was the same tire section.",
+   "The 15% line could be misread as a pressure drop or a lower rim.",
+   "Tread label was never spoken."
+  ],
+  "edits": [
+   "Rewritten as a race the viewer calls wrong, with the smooth road conceded first.",
+   "15% guideline and soft-tire lecture dropped.",
+   "One new prop file with six separate pictures: two bikes, both contact patches, smooth road, cobbles, the kick climbing, the rider.",
+   "Facts replaced by the source's full sentences on rough surfaces and total loss."
+  ]
+ },
+ "revisions": 0,
+ "agents": {
+  "researcher": "claude-code (sonnet)",
+  "writer": "claude-code (sonnet)",
+  "reviewer": "claude-code (opus)"
+ },
+ "dev": {
+  "date": "2026-12-27",
+  "props": [
+   "tire-duel"
+  ],
+  "directions": "60563af51046fa18",
+  "ok": true,
+  "problems": [],
+  "preview": "renders/previews/2026-12-27/ch02-engineering-2026-12-27-9/sheet.jpg",
+  "agent": "claude-code (opus)"
+ },
+ "previous_draft": {
+  "title": "Rock Hard or a Bit Softer: Which Bike Tire Is Faster?",
+  "question": "On a rough road, what does a rock-hard tire turn you into?",
+  "answer": "the shock absorber",
+  "talk": "Rock hard or a bit soft: how do you ride?",
+  "shape": "versus",
+  "opening": {
+   "kind": "versus",
+   "text": "Rock hard vs softer"
+  },
+  "format": "F1",
+  "hook": "H1",
+  "pillar": "Everyday Objects",
+  "unique_insight": "A hard tire hands the job of soaking up the road to the only soft part left on the bike: the rider.",
+  "description": "Two bikes, two tires, one race. On smooth road the answer is the one everybody gives. Then the road gets rough, and the energy goes somewhere you will feel.",
+  "tags": [
+   "bicycle tire",
+   "tire pressure",
+   "how things work",
+   "engineering",
+   "cycling"
+  ],
+  "fact_ids": [
+   "f1",
+   "f2",
+   "f3",
+   "f4",
+   "f5",
+   "f6"
+  ],
+  "scenes": [
+   {
+    "direction": "[cut: Two bikes | who wins? ; obj=tire-duel ; hit=Who wins]",
+    "narration": "Two bikes. One has rock hard tires, the other a bit softer. Who wins?"
+   },
+   {
+    "direction": "[view: The squash | barely squashes ; obj=tire-duel ; hit=barely squashes]",
+    "narration": "Rock hard, obviously. It barely squashes, so the tire itself wastes less."
+   },
+   {
+    "direction": "[view: Smooth road | that works ; obj=tire-duel]",
+    "narration": "And on a smooth road, that works. So you pump it even harder."
+   },
+   {
+    "direction": "[view: Real road | every bump ; obj=tire-duel ; hit=hardly gives]",
+    "narration": "But real roads are rough. A hard tire hardly gives, so every bump kicks it up."
+   },
+   {
+    "direction": "[view: The kick | going up ; obj=tire-duel ; hit=keeps going up]",
+    "narration": "And the kick keeps going up. Wheel. Frame. Saddle."
+   },
+   {
+    "direction": "[cut: Something soft | what is it? ; obj=tire-duel ; hit=What is it]",
+    "narration": "The tire won't soak it up. So something soft on that bike has to. What is it?"
+   },
+   {
+    "direction": "[reveal: You're the shock absorber ; part=something soft ; obj=tire-duel]",
+    "narration": "You. You're the shock absorber. Past a point, that costs more than the tire saves. On rough roads, softer can win. Rock hard or a bit soft: how do you ride?"
+   },
+   {
+    "direction": "[follow: Another machine tomorrow]",
+    "narration": "Subscribe, and we open up another machine tomorrow."
+   }
+  ]
+ }
+}

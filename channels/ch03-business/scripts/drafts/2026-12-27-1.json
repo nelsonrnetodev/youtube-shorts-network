@@ -1,0 +1,296 @@
+{
+ "channel": "ch03-business",
+ "date": "2026-12-27",
+ "topic": {
+  "working_title": "The $100,000 check to a company that did not exist",
+  "pillar": "Origin Stories",
+  "format": "F3",
+  "hook": "H5",
+  "angle": "An investor hands over $100,000 before there is a company to receive it; to use the money, the founders have to start one: Google.",
+  "why_it_works": "The viewer holds the pen: a real check, no company, and a price tag at the end that makes the choice sting.",
+  "props": [
+   {
+    "id": "check",
+    "new": true,
+    "what": "a handwritten bank check for $100,000 with an empty payee line",
+    "moves": "amount and signature write themselves, the payee box blinks with a question mark"
+   },
+   {
+    "id": "search-computer",
+    "new": true,
+    "what": "a late-nineties computer showing a bare search page",
+    "moves": "a query is typed, results drop in"
+   },
+   {
+    "id": "company-papers",
+    "new": true,
+    "what": "the founding papers of a new company",
+    "moves": "lines fill in, two signatures, a seal comes down"
+   },
+   {
+    "id": "coin-heap",
+    "new": true,
+    "what": "a small check at the foot of a hill of gold coins",
+    "moves": "the hill builds up and coins keep dropping onto it"
+   },
+   {
+    "id": "garage",
+    "new": true,
+    "what": "a cramped wooden garage with old computers",
+    "moves": "screens light up and data runs along the wires"
+   },
+   {
+    "id": "name-bar",
+    "new": true,
+    "what": "a search box in which the company's name is typed",
+    "moves": "letters appear one by one, the box pulses"
+   }
+  ],
+  "facts": [
+   {
+    "id": "f1",
+    "claim": "The first funding was given to a corporation that did not yet exist.",
+    "source_url": "https://en.wikipedia.org/wiki/History_of_Google",
+    "quote": "given to a corporation which did not yet exist"
+   },
+   {
+    "id": "f2",
+    "claim": "The first $100,000 came from Andy Bechtolsheim in August 1998.",
+    "source_url": "https://en.wikipedia.org/wiki/Google",
+    "quote": "Google was initially funded by an August 1998 investment of $100,000 from Andy Bechtolsheim"
+   },
+   {
+    "id": "f3",
+    "claim": "The investment pushed the founders to incorporate the company so they could use the money.",
+    "source_url": "https://en.wikipedia.org/wiki/Google",
+    "quote": "This initial investment served as a motivation to incorporate the company to be able to use the funds."
+   },
+   {
+    "id": "f4",
+    "claim": "The investors agreed after a brief meeting with a demo of the website.",
+    "source_url": "https://en.wikipedia.org/wiki/Google",
+    "quote": "After a brief meeting which included a demo of the website"
+   },
+   {
+    "id": "f5",
+    "claim": "The founders used a friend's garage as their office for $1,700 a month.",
+    "source_url": "https://en.wikipedia.org/wiki/Susan_Wojcicki",
+    "quote": "garage as their office for $1,700 a month"
+   },
+   {
+    "id": "f6",
+    "claim": "By the time Google went public, that investment was worth at least $1 billion.",
+    "source_url": "https://en.wikipedia.org/wiki/Andy_Bechtolsheim",
+    "quote": "this investment was worth at least $1 billion"
+   },
+   {
+    "id": "f7",
+    "claim": "Google held its initial public offering in 2004.",
+    "source_url": "https://en.wikipedia.org/wiki/History_of_Google",
+    "quote": "making its initial public offering in 2004"
+   },
+   {
+    "id": "f8",
+    "claim": "The garage belonged to their friend Susan Wojcicki.",
+    "source_url": "https://en.wikipedia.org/wiki/Google",
+    "quote": "garage as their office when the search engine was set up in 1998"
+   },
+   {
+    "id": "f9",
+    "claim": "The founders formally incorporated the company on September 4, 1998.",
+    "source_url": "https://en.wikipedia.org/wiki/History_of_Google",
+    "quote": "on September 4, 1998"
+   }
+  ]
+ },
+ "draft": {
+  "title": "He Paid $100,000 to a Company That Didn't Exist",
+  "question": "Which company was the check for?",
+  "answer": "Google",
+  "talk": "Would you have written that check?",
+  "shape": "you-are-there",
+  "opening": {
+   "kind": "number",
+   "text": "$100,000. To which company?"
+  },
+  "format": "F3",
+  "hook": "H5",
+  "pillar": "Origin Stories",
+  "unique_insight": "The money came first: the check gave the founders a reason to make the company real.",
+  "description": "A brief meeting, a quick demo, and a check with nobody to cash it. Put yourself in the investor's chair and guess the company before the end.",
+  "tags": [
+   "business story",
+   "startup",
+   "investing",
+   "company history",
+   "founders"
+  ],
+  "fact_ids": [
+   "f1",
+   "f2",
+   "f3",
+   "f4",
+   "f5",
+   "f6",
+   "f7",
+   "f8",
+   "f9"
+  ],
+  "scenes": [
+   {
+    "direction": "[ledger: 1998 | to which company? ; obj=check ; hit=doesn't exist]",
+    "narration": "It's 1998. You just wrote a check for $100,000. The company doesn't exist."
+   },
+   {
+    "direction": "[object: The demo | a quick demo ; obj=search-computer]",
+    "narration": "Two men showed you a website. A brief meeting, a quick demo, and you were in."
+   },
+   {
+    "direction": "[object: The check | no company yet ; obj=check ; hit=no company]",
+    "narration": "Deal done, right? But they can't use it. There's no company to take your money."
+   },
+   {
+    "direction": "[ledger: 1998 | make it real ; obj=company-papers ; hit=start one]",
+    "narration": "If they want your money, they have to start one. In September 1998, they do."
+   },
+   {
+    "direction": "[object: The office | $1,700 a month ; obj=garage ; hit=a friend's garage]",
+    "narration": "And the office of your new investment? A friend's garage, for $1,700 a month."
+   },
+   {
+    "direction": "[ledger: 2004 | worth how much? ; obj=coin-heap ; hit=At least $1 billion]",
+    "narration": "In 2004, that company goes public. Your check is now worth how much? At least $1 billion."
+   },
+   {
+    "direction": "[span: 1998 | no company | 2004 | on the stock market ; a=check ; b=name-bar ; obj=garage]",
+    "narration": "Google. That's who you paid before it existed. Would you have written that check?"
+   },
+   {
+    "direction": "[follow: One decision a day]",
+    "narration": "Subscribe for one business decision every day."
+   }
+  ]
+ },
+ "review": {
+  "verdict": "pass",
+  "scores": {
+   "accuracy": 9,
+   "originality": 8,
+   "hook": 9,
+   "clarity": 9,
+   "brand_fit": 9,
+   "policy": 10,
+   "visuals": 8,
+   "retention": 9
+  },
+  "watch": {
+   "3": "Why would I pay a company that is not there?",
+   "8": "So who were these two?",
+   "15": "The money is stuck. What do they do?",
+   "25": "A garage. Did I just burn my money?",
+   "end": "Google. A billion. Would I have signed?"
+  },
+  "issues": [
+   "A list of Google trivia, with the name in the first line.",
+   "Generic box and printing press drawn for a check, a doodle and a rename.",
+   "A 2000s phone over a 1998 story.",
+   "Four facts sat on a page the reviewer cannot open."
+  ],
+  "edits": [
+   "Rewritten as one story: the check, no company, the company made to use it, the garage, the billion, the name.",
+   "Google is held back to the last scene.",
+   "Five new props: check, coin heap, search computer, founding papers, name bar.",
+   "Facts re-sourced with verbatim quotes on pages that open."
+  ]
+ },
+ "revisions": 0,
+ "agents": {
+  "researcher": "openai gpt-4.1-mini",
+  "writer": "openai gpt-4.1-mini",
+  "reviewer": "claude-code (opus)"
+ },
+ "dev": {
+  "date": "2026-12-27",
+  "props": [
+   "check",
+   "coin-heap",
+   "company-papers",
+   "garage",
+   "name-bar",
+   "search-computer"
+  ],
+  "directions": "44fdd0daad81d0ac",
+  "ok": true,
+  "problems": [],
+  "preview": "renders/previews/2026-12-27/ch03-business-2026-12-27-1/sheet.jpg",
+  "agent": "claude-code (opus)"
+ },
+ "previous_draft": {
+  "title": "He Paid $100,000 to a Company That Didn't Exist",
+  "question": "Which company was the check for?",
+  "answer": "Google",
+  "talk": "Would you have written that check?",
+  "shape": "you-are-there",
+  "opening": {
+   "kind": "number",
+   "text": "$100,000. To which company?"
+  },
+  "format": "F3",
+  "hook": "H5",
+  "pillar": "Origin Stories",
+  "unique_insight": "The money came first: the check gave the founders a reason to make the company real.",
+  "description": "A brief meeting, a quick demo, and a check with nobody to cash it. Put yourself in the investor's chair and guess the company before the end.",
+  "tags": [
+   "business story",
+   "startup",
+   "investing",
+   "company history",
+   "founders"
+  ],
+  "fact_ids": [
+   "f1",
+   "f2",
+   "f3",
+   "f4",
+   "f5",
+   "f6",
+   "f7",
+   "f8",
+   "f9"
+  ],
+  "scenes": [
+   {
+    "direction": "[ledger: 1998 | to which company? ; obj=check ; hit=doesn't exist]",
+    "narration": "It's 1998. You just wrote a check for $100,000. The company doesn't exist."
+   },
+   {
+    "direction": "[object: The demo | a quick demo ; obj=search-computer]",
+    "narration": "Two men showed you a website. A brief meeting, a quick demo, and you were in."
+   },
+   {
+    "direction": "[object: The check | no company yet ; obj=check ; hit=no company]",
+    "narration": "Deal done, right? But they can't use it. There's no company to take your money."
+   },
+   {
+    "direction": "[ledger: 1998 | make it real ; obj=company-papers ; hit=start one]",
+    "narration": "If they want your money, they have to start one. In September 1998, they do."
+   },
+   {
+    "direction": "[object: The office | $1,700 a month ; obj=garage ; hit=a friend's garage]",
+    "narration": "And the office of your new investment? A friend's garage, for $1,700 a month."
+   },
+   {
+    "direction": "[stack: 1 billion | at least ; unit=$ ; obj=check ; hit=At least $1 billion]",
+    "narration": "Six years later, that company goes public. Your check is now worth how much? At least $1 billion."
+   },
+   {
+    "direction": "[span: 1998 | no company | 2004 | on the stock market ; a=check ; b=name-bar ; obj=garage]",
+    "narration": "Google. That's who you paid before it existed. Would you have written that check?"
+   },
+   {
+    "direction": "[follow: One decision a day]",
+    "narration": "Subscribe for one business decision every day."
+   }
+  ]
+ }
+}

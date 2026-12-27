@@ -366,6 +366,8 @@ def review(channel: str, kind: str, body: str) -> tuple[str, list[str], list[str
         if k in COUNTRY_KEYS.get(channel, set()):
             fixed = []
             for name in [x.strip() for x in v.split(",") if x.strip()]:
+                if name == "?" and kind == "border":   # the side the film is still hiding
+                    fixed.append(name); continue
                 c = country(name)
                 if c is None:
                     problems.append(f"[{kind}] country {name!r} is not on the map (use its common English name)")
@@ -413,6 +415,7 @@ PROP_API = {
     "ch02-engineering": {
         "key": "obj", "shots": "every shot (the film's one machine: put obj=<id> on the first shot)",
         "signature": "(api) => ({ parts: [{ name: 'Plug', kind: 'rod', draw(g, x, y, t, st, api) { ... } }, ... 2 to 6 parts] }) — "
+                     "a prop that draws only the named part, one model at a time, adds solo: true, and the camera stays near it; "
                      "each part is drawn around its anchor (x, y) of the model with api.box/prism/disc in true axonometric 3D "
                      "(about ±200 wide, ±130 tall); st = {base (fill colour), hl, fail, xray, spin, style}",
         "api": "C (palette: load amber, motion teal, safe blue, fail red), FONT, TAU, F, E, P(x, y, z), prism(g, poly, z0, z1, style), "

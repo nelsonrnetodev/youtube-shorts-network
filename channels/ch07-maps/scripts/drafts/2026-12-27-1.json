@@ -1,0 +1,245 @@
+{
+ "channel": "ch07-maps",
+ "date": "2026-12-27",
+ "topic": {
+  "working_title": "France's longest border is with Brazil",
+  "pillar": "Weird Borders",
+  "format": "F1",
+  "hook": "H1",
+  "angle": "France's longest land border is not in Europe: it is the 730 km line between French Guiana and Brazil.",
+  "why_it_works": "A guess almost everyone makes on a map of Europe, then broken on another continent.",
+  "facts": [
+   {
+    "id": "f1",
+    "claim": "The French Guiana-Brazil border is the longest land border France shares with another country, although it is not in metropolitan France.",
+    "source_url": "https://en.wikipedia.org/wiki/Brazil%E2%80%93France_border",
+    "quote": "in length, it is the longest border France shares with another country, despite not being located in metropolitan France."
+   },
+   {
+    "id": "f2",
+    "claim": "The second longest is the border with Spain.",
+    "source_url": "https://en.wikipedia.org/wiki/Brazil%E2%80%93France_border",
+    "quote": "The second longest is the one with Spain"
+   },
+   {
+    "id": "f3",
+    "claim": "The border between French Guiana and Brazil is 730 kilometres long.",
+    "source_url": "https://en.wikipedia.org/wiki/Brazil%E2%80%93France_border",
+    "quote": "At 730 kilometres (450 mi) in length"
+   },
+   {
+    "id": "f4",
+    "claim": "French Guiana is part of France and forms part of the European Union.",
+    "source_url": "https://en.wikipedia.org/wiki/French_Guiana",
+    "quote": "French Guiana, as part of France, forms part of the European Union"
+   },
+   {
+    "id": "f5",
+    "claim": "The Oyapock bridge was completed in August 2011 but stayed closed to traffic for years because of delays with Brazilian checkpoint facilities.",
+    "source_url": "https://en.wikipedia.org/wiki/Oyapock_River_Bridge",
+    "quote": "Its construction was completed in August 2011. However, due to delays in the construction of Brazilian checkpoint facilities, the bridge was not open to traffic for many years."
+   },
+   {
+    "id": "f6",
+    "claim": "The bridge was inaugurated on 18 March 2017.",
+    "source_url": "https://en.wikipedia.org/wiki/Oyapock_River_Bridge",
+    "quote": "The inauguration ceremony of the bridge finally took place on 18 March 2017."
+   },
+   {
+    "id": "f7",
+    "claim": "The France-Spain border is 623 km long.",
+    "source_url": "https://en.wikipedia.org/wiki/Geography_of_Spain",
+    "quote": "France : 623 km (387 mi)"
+   },
+   {
+    "id": "f8",
+    "claim": "The Oyapock River Bridge is the only bridge crossing the France-Brazil border.",
+    "source_url": "https://en.wikipedia.org/wiki/Brazil%E2%80%93France_border",
+    "quote": "the only bridge crossing the border, which connects the towns"
+   },
+   {
+    "id": "f10",
+    "claim": "The bridge is accessible to private cars and pedestrians.",
+    "source_url": "https://en.wikipedia.org/wiki/Oyapock_River_Bridge",
+    "quote": "accessible to both private cars and pedestrians"
+   },
+   {
+    "id": "f9",
+    "claim": "The bridge is the first land crossing between French Guiana and any neighbor in northern South America.",
+    "source_url": "https://en.wikipedia.org/wiki/Oyapock_River_Bridge",
+    "quote": "first terrestrial crossing between French Guiana and any of its neighbors in northern South America"
+   }
+  ]
+ },
+ "draft": {
+  "title": "France's Longest Border Is Not the One You Think",
+  "question": "Which country shares France's longest land border?",
+  "answer": "Brazil",
+  "talk": "Be honest: did you point at Spain?",
+  "shape": "quiz",
+  "opening": {
+   "kind": "question",
+   "text": "Who has France's longest border?"
+  },
+  "format": "F1",
+  "hook": "H1",
+  "pillar": "Weird Borders",
+  "unique_insight": "France's longest land border is on another continent, not anywhere in Europe.",
+  "description": "Most people hunt for France's longest border on a map of Europe. The answer is across an ocean, with just one bridge over it. Be honest: which country did you point at?",
+  "tags": [
+   "france",
+   "geography",
+   "maps",
+   "borders",
+   "french guiana"
+  ],
+  "fact_ids": [
+   "f1",
+   "f2",
+   "f3",
+   "f4",
+   "f5",
+   "f6",
+   "f7",
+   "f8"
+  ],
+  "scenes": [
+   {
+    "direction": "[highlight: Pick one | France's neighbours ; focus=France,Spain,Italy,Switzerland,Germany,Belgium]",
+    "narration": "Quick: point at one of France's neighbours. Go for the longest border."
+   },
+   {
+    "direction": "[highlight: Second place | 623 km ; focus=France,Spain ; line=France,Spain]",
+    "narration": "Did you say Spain? Good guess. That border runs 623 kilometres. And it only comes second."
+   },
+   {
+    "direction": "[locate: French Guiana | South America ; lon=-53.1 ; lat=4.0 ; span=8 ; focus=France ; hit=France too]",
+    "narration": "But France doesn't stop there. Cross the ocean, to South America. This is French Guiana. It's France too."
+   },
+   {
+    "direction": "[border: One bridge ; scene=road ; a=France ; b=? ; hit=just one bridge]",
+    "narration": "So who is on the other side? There's just one bridge across. Finished in 2011. Opened in 2017."
+   },
+   {
+    "direction": "[locate: The border | 730 km ; lon=-52.8 ; lat=2.6 ; span=3 ; focus=France,Brazil ; line=France,Brazil ; hit=Brazil]",
+    "narration": "It's Brazil. And this border runs 730 kilometres. That's first place."
+   },
+   {
+    "direction": "[reveal: South America ; focus=France,Brazil ; home=France ; lon=-52.8 ; lat=2.6]",
+    "narration": "So France's longest border isn't in Europe at all. Be honest: did you point at Spain?"
+   },
+   {
+    "direction": "[follow: A new map every day]",
+    "narration": "Subscribe for a new map every day."
+   }
+  ]
+ },
+ "review": {
+  "verdict": "pass",
+  "scores": {
+   "accuracy": 9,
+   "originality": 8,
+   "hook": 9,
+   "clarity": 9,
+   "brand_fit": 9,
+   "policy": 9,
+   "visuals": 8,
+   "retention": 9
+  },
+  "watch": {
+   "3": "I picked a neighbour: is it right?",
+   "8": "Spain is only second: who is first?",
+   "15": "France in South America: who lives next door?",
+   "25": "one bridge: to which country?",
+   "end": "Brazil; I admit what I pointed at"
+  },
+  "issues": [
+   "Brazil came before the last third, and its border was never shown.",
+   "'now takes cars' was more than the page supports."
+  ],
+  "edits": [
+   "The neighbour stays ??? until the end",
+   "Both borders drawn as thick lines when they are named",
+   "Shorter, one question per scene",
+   "The bridge: finished in 2011, opened in 2017, nothing more"
+  ]
+ },
+ "revisions": 0,
+ "agents": {
+  "researcher": "claude-code (sonnet)",
+  "writer": "claude-code (sonnet)",
+  "reviewer": "claude-code (opus)"
+ },
+ "dev": {
+  "date": "2026-12-27",
+  "props": [],
+  "directions": "8ed7cfd8342a6905",
+  "ok": true,
+  "problems": [],
+  "preview": "renders/previews/2026-12-27/ch07-maps-2026-12-27-9/sheet.jpg",
+  "agent": "claude-code (opus)"
+ },
+ "previous_draft": {
+  "title": "France's Longest Border Is Not the One You Think",
+  "question": "Which country shares France's longest land border?",
+  "answer": "Brazil",
+  "talk": "Be honest: did you point at Spain?",
+  "shape": "quiz",
+  "opening": {
+   "kind": "question",
+   "text": "Who has France's longest border?"
+  },
+  "format": "F1",
+  "hook": "H1",
+  "pillar": "Weird Borders",
+  "unique_insight": "France's longest land border is on another continent, not anywhere in Europe.",
+  "description": "Most people hunt for France's longest border on a map of Europe. The answer is across an ocean, with just one bridge over it. Be honest: which country did you point at?",
+  "tags": [
+   "france",
+   "geography",
+   "maps",
+   "borders",
+   "french guiana"
+  ],
+  "fact_ids": [
+   "f1",
+   "f2",
+   "f3",
+   "f4",
+   "f5",
+   "f6",
+   "f7",
+   "f8"
+  ],
+  "scenes": [
+   {
+    "direction": "[highlight: Pick one | France's neighbours ; focus=France,Spain,Italy,Switzerland,Germany,Belgium]",
+    "narration": "Quick: point at one of France's neighbours. Go for the longest border."
+   },
+   {
+    "direction": "[highlight: Second place | 623 km ; focus=France,Spain ; line=France,Spain]",
+    "narration": "Did you say Spain? Good guess. That border runs 623 kilometres. And it only comes second."
+   },
+   {
+    "direction": "[locate: French Guiana | South America ; lon=-53.1 ; lat=4.0 ; span=8 ; focus=France ; hit=France too]",
+    "narration": "But France doesn't stop there. Cross the ocean, to South America. This is French Guiana. It's France too."
+   },
+   {
+    "direction": "[border: One bridge ; scene=road ; a=France ; hit=just one bridge]",
+    "narration": "So who is on the other side? There's just one bridge across. Finished in 2011. Opened in 2017."
+   },
+   {
+    "direction": "[locate: The border | 730 km ; lon=-52.8 ; lat=2.6 ; span=3 ; focus=France,Brazil ; line=France,Brazil ; hit=Brazil]",
+    "narration": "It's Brazil. And this border runs 730 kilometres. That's first place."
+   },
+   {
+    "direction": "[reveal: South America ; focus=France,Brazil ; home=France ; lon=-52.8 ; lat=2.6]",
+    "narration": "So France's longest border isn't in Europe at all. Be honest: did you point at Spain?"
+   },
+   {
+    "direction": "[follow: A new map every day]",
+    "narration": "Subscribe for a new map every day."
+   }
+  ]
+ }
+}

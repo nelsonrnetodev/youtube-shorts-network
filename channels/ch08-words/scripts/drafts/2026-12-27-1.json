@@ -1,0 +1,250 @@
+{
+ "channel": "ch08-words",
+ "date": "2026-12-27",
+ "topic": {
+  "working_title": "Your average started as trouble at sea",
+  "pillar": "Everyday Words",
+  "format": "F1",
+  "hook": "H2",
+  "angle": "The word average began as a term for damage on merchant sea voyages before it meant the arithmetic mean.",
+  "why_it_works": "Everyone has an average; almost nobody links it to cargo thrown overboard.",
+  "facts": [
+   {
+    "id": "f1",
+    "claim": "Medieval Genoa Latin avaria meant damage, loss and unusual expenses on a merchant sea voyage.",
+    "source_url": "https://en.wikipedia.org/wiki/Average",
+    "quote": "damage, loss and non-normal expenses arising in connection with a merchant sea voyage"
+   },
+   {
+    "id": "f2",
+    "claim": "15th-century French avarie begot English averay (1491) and average (1502) with the same meaning.",
+    "source_url": "https://en.wikipedia.org/wiki/Average",
+    "quote": "15th-century French avarie had the same meaning, and it begot English \"averay\" (1491) and English \"average\" (1502) with the same meaning."
+   },
+   {
+    "id": "f3",
+    "claim": "If goods had to be thrown overboard in a bad storm, all merchants with goods on the ship bore the loss proportionately, not only the owner of the lost goods.",
+    "source_url": "https://en.wikipedia.org/wiki/Average",
+    "quote": "if the ship met a bad storm and some of the goods had to be thrown overboard to make the ship lighter and safer, then all merchants whose goods were on the ship were to suffer proportionately"
+   },
+   {
+    "id": "f4",
+    "claim": "British insurers, creditors and merchants adopted the word for losses spread across assets with a mean proportion.",
+    "source_url": "https://en.wikipedia.org/wiki/Average",
+    "quote": "British insurers, creditors, and merchants for talking about their losses as being spread across their whole portfolio of assets and having a mean proportion."
+   },
+   {
+    "id": "f5",
+    "claim": "The calculations of general average gave rise to average meaning arithmetic mean.",
+    "source_url": "https://en.wikipedia.org/wiki/Average",
+    "quote": "The type of calculations used in adjusting general average gave rise to the use of \"average\" to mean \"arithmetic mean\"."
+   },
+   {
+    "id": "f6",
+    "claim": "General average is the maritime principle that everyone in a sea venture shares a loss made to save the whole, in proportion.",
+    "source_url": "https://en.wikipedia.org/wiki/General_average",
+    "quote": "proportionately share any losses resulting from a voluntary sacrifice of part of the ship or cargo to save the whole in an emergency"
+   },
+   {
+    "id": "f7",
+    "claim": "Average comes from French avarie; it first referred to damages and developed into the sense of arithmetic mean through this principle.",
+    "source_url": "https://en.wikipedia.org/wiki/General_average",
+    "quote": "originally referred to incurred damages, but the meaning of the word developed into the additional modern senses of equitable distribution and arithmetic mean due to the principle"
+   }
+  ],
+  "props": [
+   {
+    "id": "cargo-overboard",
+    "new": true,
+    "what": "an old one-masted trading ship in rough water with crates falling off its stern",
+    "moves": "drawn as one pencil line"
+   }
+  ]
+ },
+ "draft": {
+  "title": "Which Everyday Word Began as Damage at Sea?",
+  "question": "Which word you use every day began as the name for damage at sea?",
+  "answer": "average",
+  "talk": "Be honest: would you have paid for his cargo?",
+  "shape": "quiz",
+  "opening": {
+   "kind": "statement",
+   "text": "His cargo sank. You pay."
+  },
+  "format": "F1",
+  "hook": "H2",
+  "pillar": "Everyday Words",
+  "unique_insight": "The word for the middle of a set of numbers began as the bill for cargo thrown off a ship, split between everyone with goods on board.",
+  "description": "A storm, a stranger's cargo and a bill with your name on it. The word it left behind is one you use all the time. Guess it before the last letter drops in.",
+  "tags": [
+   "etymology",
+   "word origins",
+   "guess the word",
+   "english words",
+   "language"
+  ],
+  "fact_ids": [
+   "f1",
+   "f2",
+   "f3",
+   "f5",
+   "f6",
+   "f7"
+  ],
+  "scenes": [
+   {
+    "direction": "[scene: a bad storm ; draw=cargo-overboard ; hit=Not yours]",
+    "narration": "In a storm, the crew throws a stranger's cargo overboard. Not yours."
+   },
+   {
+    "direction": "[scene: still dry ; draw=salt-sack]",
+    "narration": "Your goods are still dry. So it's his problem, right?"
+   },
+   {
+    "direction": "[scene: your share ; draw=contract ; hit=You pay too]",
+    "narration": "Wrong. Everyone with goods on that ship takes a share. You pay too."
+   },
+   {
+    "direction": "[scene: open your purse ; draw=coin-purse]",
+    "narration": "Unfair? His loss made the ship safer. Open your purse."
+   },
+   {
+    "direction": "[word: avarie | in French ; hit=Damage at sea]",
+    "narration": "But it had a name. Damage at sea. In French, it looked like this."
+   },
+   {
+    "direction": "[morph: avarie | averay ; lang=French,English]",
+    "narration": "Then English reshaped it. You still say this word all the time. Guess."
+   },
+   {
+    "direction": "[scene: one last clue ; draw=book]",
+    "narration": "One last clue. The math behind those shares gave it the meaning you learned in school."
+   },
+   {
+    "direction": "[reveal: average ; word=averay]",
+    "narration": "The word is average. Your average grade is named after a loss at sea. Be honest: would you have paid for his cargo?"
+   },
+   {
+    "direction": "[follow: One word a day]",
+    "narration": "Subscribe for one strange word every day."
+   }
+  ]
+ },
+ "review": {
+  "verdict": "pass",
+  "scores": {
+   "accuracy": 9,
+   "originality": 9,
+   "hook": 9,
+   "clarity": 8,
+   "brand_fit": 9,
+   "policy": 10,
+   "visuals": 8,
+   "retention": 8
+  },
+  "watch": {
+   "3": "Not my cargo, so why does the poster say I pay?",
+   "8": "Is the loss really only his problem?",
+   "15": "I pay too: how can that be fair?",
+   "25": "The French word is on screen: which English word is it?",
+   "end": "The word lands, my own grade is a sea loss, and I have to say whether I would have paid."
+  },
+  "issues": [
+   "The draft gave the word away in the title and first shot, then listed its history over three near-identical word cards.",
+   "The hourglass opener had nothing to do with the story."
+  ],
+  "edits": [
+   "Rewritten from the first word as a guess-the-word story with the viewer on board; the word average is withheld until the reveal.",
+   "Three average cards replaced by full-size drawings of sack, contract and purse; hourglass removed; ship opens the film.",
+   "Years and British insurers dropped; second page (General average) added for the shared loss and the change of meaning.",
+   "New title, opening, question, answer, description and talk line.",
+   "New one-line drawing cargo-overboard: a trading ship with three crates going over the side."
+  ]
+ },
+ "revisions": 0,
+ "agents": {
+  "researcher": "claude-code (sonnet)",
+  "writer": "claude-code (sonnet)",
+  "reviewer": "claude-code (opus)"
+ },
+ "dev": {
+  "date": "2026-12-27",
+  "props": [
+   "cargo-overboard"
+  ],
+  "directions": "ce1b71910c8e3d22",
+  "ok": true,
+  "problems": [],
+  "preview": "renders/previews/2026-12-27/ch08-words-2026-12-27-9/sheet.jpg",
+  "agent": "claude-code (opus)"
+ },
+ "previous_draft": {
+  "title": "Which Everyday Word Began as Damage at Sea?",
+  "question": "Which word you use every day began as the name for damage at sea?",
+  "answer": "average",
+  "talk": "Be honest: would you have paid for his cargo?",
+  "shape": "quiz",
+  "opening": {
+   "kind": "statement",
+   "text": "His cargo sank. You pay."
+  },
+  "format": "F1",
+  "hook": "H2",
+  "pillar": "Everyday Words",
+  "unique_insight": "The word for the middle of a set of numbers began as the bill for cargo thrown off a ship, split between everyone with goods on board.",
+  "description": "A storm, a stranger's cargo and a bill with your name on it. The word it left behind is one you use all the time. Guess it before the last letter drops in.",
+  "tags": [
+   "etymology",
+   "word origins",
+   "guess the word",
+   "english words",
+   "language"
+  ],
+  "fact_ids": [
+   "f1",
+   "f2",
+   "f3",
+   "f5",
+   "f6",
+   "f7"
+  ],
+  "scenes": [
+   {
+    "direction": "[scene: a bad storm ; draw=ship ; hit=Not yours]",
+    "narration": "In a storm, the crew throws a stranger's cargo overboard. Not yours."
+   },
+   {
+    "direction": "[scene: still dry ; draw=salt-sack]",
+    "narration": "Your goods are still dry. So the loss is his problem, right?"
+   },
+   {
+    "direction": "[scene: your share ; draw=contract ; hit=you pay too]",
+    "narration": "Wrong. Everyone with goods on that ship takes a share. So you pay too."
+   },
+   {
+    "direction": "[scene: open your purse ; draw=coin-purse]",
+    "narration": "Unfair? His loss made the ship safer for your goods. Open your purse."
+   },
+   {
+    "direction": "[word: avarie | see it yet? ; hit=Damage at sea]",
+    "narration": "But it had a name. Damage at sea. In French, it looked like this. See it yet?"
+   },
+   {
+    "direction": "[morph: avarie | averay ; lang=French,English]",
+    "narration": "Then English changed the ending. You say this word all the time. Guess."
+   },
+   {
+    "direction": "[word: averay | one last clue ; draw=book]",
+    "narration": "One last clue. The math behind those shares gave it the meaning you learned in school."
+   },
+   {
+    "direction": "[reveal: average ; word=averay]",
+    "narration": "The word is average. Your average grade is named after a loss at sea. Be honest: would you have paid for his cargo?"
+   },
+   {
+    "direction": "[follow: One word a day]",
+    "narration": "Subscribe for one strange word every day."
+   }
+  ]
+ }
+}

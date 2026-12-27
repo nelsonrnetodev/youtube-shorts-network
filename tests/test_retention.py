@@ -280,3 +280,14 @@ def test_a_border_is_drawn_as_a_line_and_a_bridge_crosses_water():
     assert kit.count("shared(g, s, t,") >= 2 and "topo.mesh(window.WORLD" in kit      # line=Country,Country on locate and highlight
     assert r"\b(bridge|river)\b" in kit
     assert "line=Country,Country" in fc.CATALOG["ch07-maps"]["locate"][0] and "line=Country,Country" in fc.CATALOG["ch07-maps"]["highlight"][0]
+
+
+def test_the_side_a_film_still_hides_may_be_a_question_mark():
+    from core.production.motion import film_catalog as fc
+    assert not fc.review("ch07-maps", "border", "Which side? ; a=France ; b=?")[2]
+    assert fc.review("ch07-maps", "border", "Which side? ; a=France ; b=Nowhereland")[2]
+
+
+def test_a_stamp_is_never_cut_into_strips():
+    from core.production.motion.beats import WHOLE
+    assert "stamp" in WHOLE["ch05-history"]

@@ -288,12 +288,12 @@
   };
   /** [border: Move to the Belgian side ; a=Netherlands ; b=Belgium] — a border line through a restaurant, seen from above */
   shots.border = (g, s, t, e) => {
-    const [sp0, sp1] = F.spoken(s), A = F.kv(s, "a", ""), B = F.kv(s, "b", ""); paper(g, t);
+    const [sp0, sp1] = F.spoken(s), A = F.kv(s, "a", ""), B = F.kv(s, "b", ""); paper(g, t); const sd = sides([A || B, B || A]), flip = F.look && A && sd(A, 0) === 0, CA = flip ? C.red : C.harbor, CB = flip ? C.harbor : C.red;   // the colours the two countries have on the maps
     const z = F.lerp(1.25, 1.0, E.io3(F.tw(t, s.t0, sp0 + 1.2))); g.save(); g.translate(W / 2, CY); g.scale(z, z); g.rotate(-0.05); g.translate(-W / 2, -CY);
     // floor tiles
     for (let y = 300; y < 1400; y += 90) for (let x = 60; x < W - 60; x += 90) { g.strokeStyle = F.rgba(C.navy, 0.12); g.lineWidth = 2; g.strokeRect(x, y, 90, 90); }
     const bx = W / 2 + 40, wig = (y) => bx + Math.sin(y * 0.01) * 30;
-    hatchClip(g, (c) => c.rect(0, 280, bx, 1140), F.rgba(C.harbor, 0.18), 18, -0.7, 2); hatchClip(g, (c) => c.rect(bx, 280, W, 1140), F.rgba(C.red, 0.16), 18, 0.7, 2);
+    hatchClip(g, (c) => c.rect(0, 280, bx, 1140), F.rgba(CA, 0.18), 18, -0.7, 2); hatchClip(g, (c) => c.rect(bx, 280, W, 1140), F.rgba(CB, 0.16), 18, 0.7, 2);
     const scene = String(s.kv.scene || "").trim() || (/\b(ice|frozen|froze)\b/i.test(s.text) ? "ice" : /\b(road|highway|bridge|drive|car|cars|truck|trucks|checkpoint|customs)\b/i.test(s.text) ? "road" : "town");
     if (scene !== "town") {   // the road crosses the line: a frozen lake with cracks, or tarmac with a gate
       const ice = scene === "ice", ry = 800, rx = (x) => ry + Math.sin(x * 0.004) * 90, line = []; for (let x = -200; x <= W + 200; x += 30) line.push([x, rx(x)]);
@@ -323,9 +323,9 @@
     }
     g.restore();
     // each name keeps to its own half of the page, so a long one never runs into the other
-    const half = (txt, x, p, col) => { const o = { family: FONT.d, size: 34, weight: 800, ls: 4 }, ws = txt.toUpperCase().split(" "), rows = []; for (const w of ws) { const q = rows.length ? rows[rows.length - 1] + " " + w : w; if (rows.length && F.measure(g, q, o) > 420) rows.push(w); else if (rows.length) rows[rows.length - 1] = q; else rows.push(w); }
+    const half = (txt, x, p, col) => { const o = { family: FONT.d, size: txt === "?" ? 190 : F.look ? 44 : 34, weight: 800, ls: 4 }, ws = txt.toUpperCase().split(" "), rows = []; for (const w of ws) { const q = rows.length ? rows[rows.length - 1] + " " + w : w; if (rows.length && F.measure(g, q, o) > 420) rows.push(w); else if (rows.length) rows[rows.length - 1] = q; else rows.push(w); }
       if (p > 0) rows.forEach((r, k) => F.text(g, F.typed(r, p), x, 330 + k * 42, { ...o, size: F.fit(g, r, 440, o), color: col, align: "center", stroke: C.paper, lw: 10 })); };
-    if (A) half(A, 270, F.seg(t, s.t0 + 0.2, s.t0 + 0.8), C.harbor); if (B) half(B, W - 270, F.seg(t, s.t0 + 0.3, s.t0 + 0.9), C.red);
+    if (A) half(A, 270, F.seg(t, s.t0 + 0.2, s.t0 + 0.8), CA); if (B) half(B, W - 270, F.seg(t, s.t0 + 0.3, s.t0 + 0.9), CB);
     // closing-time clock
     const cp = !F.look || (scene === "town" && /\b(clos\w+|hours?|midnight|o'clock|time zones?)\b/i.test(s.text)) ? F.seg(t, sp0 + 0.8, sp0 + 1.4) : 0; if (cp > 0) { g.save(); g.globalAlpha = cp; g.translate(W - 180, 1270); F.circle(g, 0, 0, 74, C.paper, C.navy, 5);
       const hh = (t * 0.6) % TAU; F.stroke(g, [[0, 0], [Math.cos(hh - 1.6) * 52, Math.sin(hh - 1.6) * 52]], C.red, 6); F.stroke(g, [[0, 0], [Math.cos(-0.6) * 36, Math.sin(-0.6) * 36]], C.navy, 7); g.restore(); }

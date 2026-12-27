@@ -1,0 +1,193 @@
+{
+ "channel": "ch09-horror",
+ "date": "2026-12-27",
+ "topic": {
+  "working_title": "The ticking in the library that kept time with him",
+  "pillar": "Liminal Places",
+  "format": "F2",
+  "hook": "H3",
+  "premise": "Ezra Vale locks up an old library at night. The clock stops, but something still ticks, and it goes faster when he climbs the stairs.",
+  "wrong_detail": "The ticking speeds up, slows down and jumps when he does.",
+  "twist": "He thinks a machine in the wall copies his heartbeat. He stops its pendulum with a finger and his chest goes quiet: his heart was following the machine.",
+  "why_it_works": "One sound, a little more wrong in every scene, and a last line that turns the first ones around.",
+  "props": [
+   {
+    "id": "mechanical-heart-box",
+    "new": true,
+    "what": "small rusted metal box embedded in wall with thin tubes and gears inside",
+    "look": "box about palm sized, with exposed gears rotating faintly, connects to a tiny pendulum inside wall",
+    "moves": "gears slowly turn, pendulum swings rhythmically, faint pulse light glows"
+   }
+  ]
+ },
+ "draft": {
+  "title": "The Library Clock Stopped. The Ticking Didn't.",
+  "question": "What is ticking in the library, and why does it keep time with him?",
+  "answer": "my heart was following it",
+  "talk": "Be honest: who would you trust with that box?",
+  "shape": "object",
+  "opening": {
+   "kind": "statement",
+   "text": "Nothing in here should tick"
+  },
+  "format": "F2",
+  "hook": "H3",
+  "pillar": "Liminal Places",
+  "unique_insight": "We think the machine in the wall listens to him; the last line shows who was keeping time for whom.",
+  "description": "Fiction. Ezra Vale locks up an old library at night. The clock stops, and still something ticks. It gets faster when he climbs the stairs. Original story. Who would you trust with that box?",
+  "tags": [
+   "horror",
+   "scary stories",
+   "short horror",
+   "library",
+   "creepy"
+  ],
+  "fact_ids": [],
+  "scenes": [
+   {
+    "direction": "[clock: 11:47 | it stopped]",
+    "narration": "The library clock stops at 11:47. The ticking doesn't."
+   },
+   {
+    "direction": "[scene: The library | closed for the night ; view=shelves ; figure=none]",
+    "narration": "My name is Ezra Vale. I lock up here at night, alone."
+   },
+   {
+    "direction": "[scene: The stairs | listen ; view=stairs ; figure=none ; hit=it slows down]",
+    "narration": "I climb the stairs. The ticking gets faster. I stop. It slows down."
+   },
+   {
+    "direction": "[scene: Second floor | nobody ; view=hallway ; figure=far ; at=falls ; hit=the ticking jumps too]",
+    "narration": "Behind me, a book falls. I jump. The ticking jumps too."
+   },
+   {
+    "direction": "[scene: The last shelf | listen ; view=shelves ; figure=none ; light=torch]",
+    "narration": "I put my ear to the wall. Tick. Tick. It has my heartbeat."
+   },
+   {
+    "direction": "[closer: In the wall ; obj=mechanical-heart-box ; hit=my birthday]",
+    "narration": "Then I break the plaster. A rusted box, full of gears. And a date scratched under it: my birthday."
+   },
+   {
+    "direction": "[closer: One finger ; obj=mechanical-heart-box ; hit=my chest goes quiet]",
+    "narration": "I stop the pendulum with one finger. And my chest goes quiet. I let go. It ticks again."
+   },
+   {
+    "direction": "[reveal: It was never following me. ; view=hallway ; series=Ezra Vale · The Library]",
+    "narration": "It was never following me. My heart was following it. Be honest: who would you trust with that box?"
+   },
+   {
+    "direction": "[follow: My next shift: tomorrow]",
+    "narration": "Subscribe. I am back on shift tomorrow night."
+   }
+  ]
+ },
+ "review": {
+  "verdict": "pass",
+  "scores": {
+   "accuracy": 9,
+   "originality": 8,
+   "hook": 9,
+   "clarity": 9,
+   "brand_fit": 9,
+   "policy": 9,
+   "visuals": 8,
+   "retention": 9
+  },
+  "watch": {
+   "3": "the clock stopped: what ticks?",
+   "8": "it gets faster when he climbs: is it following him?",
+   "15": "it jumps when he jumps: where is it?",
+   "25": "a box with his birthday on it: what if he stops it?",
+   "end": "his heart follows it; I answer with a name"
+  },
+  "issues": [
+   "The draft explained its own twist, switched between you and I, and used the 3:12 of other films."
+  ],
+  "edits": [
+   "New story from the first word, all in the first person",
+   "The box is seen only when the wall is broken",
+   "The last line turns the first scenes around",
+   "New title, opening, clock time and talk line"
+  ]
+ },
+ "revisions": 0,
+ "agents": {
+  "researcher": "openai gpt-4.1-mini",
+  "writer": "openai gpt-4.1-mini",
+  "reviewer": "claude-code (opus)"
+ },
+ "dev": {
+  "date": "2026-12-27",
+  "props": [
+   "mechanical-heart-box"
+  ],
+  "directions": "e3b07eef3764a7e3",
+  "ok": true,
+  "problems": [],
+  "preview": "renders/previews/2026-12-27/ch09-horror-2026-12-27-1/sheet.jpg",
+  "agent": "claude-code (opus)"
+ },
+ "previous_draft": {
+  "title": "The Library Clock Stopped. The Ticking Didn't.",
+  "question": "What is ticking in the library, and why does it keep time with him?",
+  "answer": "my heart was following it",
+  "talk": "Be honest: who would you trust with that box?",
+  "shape": "object",
+  "opening": {
+   "kind": "statement",
+   "text": "Nothing in here should tick"
+  },
+  "format": "F2",
+  "hook": "H3",
+  "pillar": "Liminal Places",
+  "unique_insight": "We think the machine in the wall listens to him; the last line shows who was keeping time for whom.",
+  "description": "Fiction. Ezra Vale locks up an old library at night. The clock stops, and still something ticks. It gets faster when he climbs the stairs. Original story. Who would you trust with that box?",
+  "tags": [
+   "horror",
+   "scary stories",
+   "short horror",
+   "library",
+   "creepy"
+  ],
+  "fact_ids": [],
+  "scenes": [
+   {
+    "direction": "[clock: 11:47 | it stopped]",
+    "narration": "The library clock stops at 11:47. The ticking doesn't."
+   },
+   {
+    "direction": "[scene: The library | closed for the night ; view=shelves ; figure=none]",
+    "narration": "My name is Ezra Vale. I lock up here at night, alone."
+   },
+   {
+    "direction": "[scene: The stairs | listen ; view=stairs ; figure=none ; hit=it slows down]",
+    "narration": "I climb the stairs. The ticking gets faster. I stop. It slows down."
+   },
+   {
+    "direction": "[scene: Second floor | nobody ; view=hallway ; figure=far ; at=falls ; hit=the ticking jumps too]",
+    "narration": "Behind me, a book falls. I jump. The ticking jumps too."
+   },
+   {
+    "direction": "[scene: The last shelf | listen ; view=shelves ; figure=none ; light=torch]",
+    "narration": "I put my ear to the wall. Tick. Tick. It has my heartbeat."
+   },
+   {
+    "direction": "[closer: In the wall ; obj=mechanical-heart-box ; hit=my birthday]",
+    "narration": "Then I break the plaster. A rusted box, full of gears. And a date scratched inside: my birthday."
+   },
+   {
+    "direction": "[closer: One finger ; obj=mechanical-heart-box ; hit=my chest goes quiet]",
+    "narration": "I stop the pendulum with one finger. And my chest goes quiet. I let go. It ticks again."
+   },
+   {
+    "direction": "[reveal: It was never following me. ; view=hallway ; series=Ezra Vale · The Library]",
+    "narration": "It was never following me. My heart was following it. Be honest: who would you trust with that box?"
+   },
+   {
+    "direction": "[follow: My next shift: tomorrow]",
+    "narration": "Subscribe. I am back on shift tomorrow night."
+   }
+  ]
+ }
+}

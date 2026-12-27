@@ -1,0 +1,267 @@
+{
+ "channel": "ch10-psychology",
+ "date": "2026-12-27",
+ "topic": {
+  "working_title": "Resist chocolate, give up sooner?",
+  "pillar": "Did It Replicate?",
+  "format": "F3",
+  "hook": "H4",
+  "angle": "A famous willpower finding did not show up when many labs tried it again.",
+  "why_it_works": "Everyone has resisted a treat.",
+  "facts": [
+   {
+    "id": "f1",
+    "claim": "A 1998 experiment by Baumeister, Bratslavsky, Muraven and Tice gave early evidence of ego depletion.",
+    "source_url": "https://en.wikipedia.org/wiki/Ego_depletion",
+    "quote": "An experiment by Baumeister, Ellen Bratslavsky, Mark Muraven, and Dianne Tice in 1998, demonstrated some of the first evidence"
+   },
+   {
+    "id": "f2",
+    "claim": "People who first resisted chocolates then persisted less on a hard, frustrating puzzle.",
+    "source_url": "https://en.wikipedia.org/wiki/Ego_depletion",
+    "quote": "people who initially resisted the temptation of chocolates were subsequently less able to persist on a difficult and frustrating puzzle task"
+   },
+   {
+    "id": "f8",
+    "claim": "Baumeister and his colleagues described self-control as being like a muscle that can get tired.",
+    "source_url": "https://en.wikipedia.org/wiki/Ego_depletion",
+    "quote": "proposed a model that described self-control like a muscle, which can become both strengthened and fatigued"
+   },
+   {
+    "id": "f9",
+    "claim": "Kathleen Vohs had argued for the idea together with Baumeister after the first failed replication.",
+    "source_url": "https://en.wikipedia.org/wiki/Ego_depletion",
+    "quote": "In response, Baumeister and Vohs argued that Baumeister's original protocol was rejected by the project coordinators"
+   },
+   {
+    "id": "f5",
+    "claim": "A later project led by Kathleen Vohs, with 36 labs and 3531 participants, also found no effect.",
+    "source_url": "https://en.wikipedia.org/wiki/Ego_depletion",
+    "quote": "led by Kathleen Vohs and involving 36 labs testing 3531 participants"
+   },
+   {
+    "id": "f6",
+    "claim": "The later project also failed to find an ego-depletion effect.",
+    "source_url": "https://en.wikipedia.org/wiki/Ego_depletion",
+    "quote": "also failed to find an ego-depletion effect"
+   },
+   {
+    "id": "f7",
+    "claim": "The conclusions of the later studies are not universally agreed upon.",
+    "source_url": "https://en.wikipedia.org/wiki/Ego_depletion",
+    "quote": "The ultimate validity and conclusions of those later studies are not universally agreed upon"
+   },
+   {
+    "id": "f10",
+    "claim": "Most meta-analyses have found no evidence that the effect exists, but the evidence is conflicting.",
+    "source_url": "https://en.wikipedia.org/wiki/Self-control",
+    "quote": "there is conflicting evidence about whether ego depletion is a real effect; meta-analyses have mostly found no evidence that the effect exists"
+   }
+  ],
+  "props": [
+   {
+    "id": "chocolate-box",
+    "new": true,
+    "what": "An open box of chocolates",
+    "look": "two rows of chocolates in paper cups, a red lid with a ribbon",
+    "moves": "one piece lifts now and then"
+   },
+   {
+    "id": "hard-puzzle",
+    "new": true,
+    "what": "A frustrating jigsaw",
+    "look": "one hole left and a last piece of the wrong shape",
+    "moves": "the piece tries, bumps and goes back"
+   },
+   {
+    "id": "tired-arm",
+    "new": true,
+    "what": "A flexed arm that gets tired",
+    "look": "cartoon arm with a muscle and sweat drops",
+    "moves": "pumps up, trembles, sinks"
+   }
+  ]
+ },
+ "draft": {
+  "title": "You Can't Have the Chocolate. Now Solve This Puzzle",
+  "question": "Does saying no make you give up sooner afterwards?",
+  "answer": "didn't show up",
+  "talk": "Be honest: what did you say no to today?",
+  "shape": "you-are-there",
+  "opening": {
+   "kind": "question",
+   "text": "Can you run out of willpower?"
+  },
+  "format": "F3",
+  "hook": "H4",
+  "pillar": "Did It Replicate?",
+  "unique_insight": "The people testing the idea again included one of its own defenders, and even then the tired willpower did not show up.",
+  "description": "A box of chocolates, one rule, and a maddening puzzle. A famous 1998 study by Roy Baumeister's team said that saying no wears you out. Then 36 labs tried it again. Be honest: what did you say no to today?",
+  "tags": [
+   "psychology",
+   "willpower",
+   "ego depletion",
+   "self control",
+   "replication"
+  ],
+  "fact_ids": [
+   "f1",
+   "f2",
+   "f8",
+   "f9",
+   "f5",
+   "f6",
+   "f7",
+   "f10"
+  ],
+  "scenes": [
+   {
+    "direction": "[scale: Chocolates | You ; item=chocolate-box ; mood=sad ; q=Not even one ; hit=can't have one]",
+    "narration": "You're in a lab with a box of chocolates. You can't have one."
+   },
+   {
+    "direction": "[test: Just say no ; item=chocolate-box ; who=alone ; mood=sad ; timer=yes]",
+    "narration": "You stare at them. You really want one. You say no."
+   },
+   {
+    "direction": "[test: Now the puzzle ; item=hard-puzzle ; who=alone ; mood=sad ; timer=no ; hit=when do you quit]",
+    "narration": "Next, a puzzle. It's hard. It's maddening. So when do you quit?"
+   },
+   {
+    "direction": "[date: 1998 | Baumeister's chocolate test ; item=chocolate-box ; hit=gave up sooner]",
+    "narration": "In 1998, a study tried this. People who said no to the chocolates gave up sooner."
+   },
+   {
+    "direction": "[test: Willpower is a muscle? ; item=tired-arm ; who=crowd ; mood=neutral ; timer=no]",
+    "narration": "So willpower had to be like a muscle. Say no, and it gets tired. Feels true, right?"
+   },
+   {
+    "direction": "[crowd: 36 labs | 3531 people ; hit=3531 people]",
+    "narration": "But then came the retest. 36 labs. 3531 people. And one of the idea's own defenders in charge."
+   },
+   {
+    "direction": "[reveal: It didn't show up ; item=chocolate-box]",
+    "narration": "The tired willpower? It didn't show up. Some scientists still disagree. But 36 labs couldn't make willpower run out. Be honest: what did you say no to today?"
+   },
+   {
+    "direction": "[follow: Another brain bug]",
+    "narration": "Subscribe for another brain bug tomorrow."
+   }
+  ]
+ },
+ "review": {
+  "verdict": "pass",
+  "scores": {
+   "accuracy": 9,
+   "originality": 8,
+   "hook": 9,
+   "clarity": 9,
+   "brand_fit": 9,
+   "policy": 9,
+   "visuals": 9,
+   "retention": 9
+  },
+  "watch": {
+   "3": "I can't have one: why?",
+   "8": "I said no; what is the puzzle for?",
+   "15": "they gave up sooner: am I like that too?",
+   "25": "3531 people and a believer in charge: will it hold?",
+   "end": "it didn't show up; I answer with one word"
+  },
+  "issues": [
+   "The middle was a list of four replications, and scene 2 gave the answer away."
+  ],
+  "edits": [
+   "The viewer sits the test first",
+   "One reversal with one number, led by a defender of the idea",
+   "Three new drawings: chocolates, jigsaw, tired arm",
+   "Honest ending kept: some scientists still disagree"
+  ]
+ },
+ "revisions": 0,
+ "agents": {
+  "researcher": "claude-code (sonnet)",
+  "writer": "claude-code (sonnet)",
+  "reviewer": "claude-code (opus)"
+ },
+ "dev": {
+  "date": "2026-12-27",
+  "props": [
+   "chocolate-box",
+   "hard-puzzle",
+   "tired-arm"
+  ],
+  "directions": "b13bc3b44044536b",
+  "ok": true,
+  "problems": [],
+  "preview": "renders/previews/2026-12-27/ch10-psychology-2026-12-27-9/sheet.jpg",
+  "agent": "claude-code (opus)"
+ },
+ "previous_draft": {
+  "title": "You Can't Have the Chocolate. Now Solve This Puzzle",
+  "question": "Does saying no make you give up sooner afterwards?",
+  "answer": "didn't show up",
+  "talk": "Be honest: what did you say no to today?",
+  "shape": "you-are-there",
+  "opening": {
+   "kind": "question",
+   "text": "Can you run out of willpower?"
+  },
+  "format": "F3",
+  "hook": "H4",
+  "pillar": "Did It Replicate?",
+  "unique_insight": "The people testing the idea again included one of its own defenders, and even then the tired willpower did not show up.",
+  "description": "A box of chocolates, one rule, and a maddening puzzle. A famous 1998 study by Roy Baumeister's team said that saying no wears you out. Then 36 labs tried it again. Be honest: what did you say no to today?",
+  "tags": [
+   "psychology",
+   "willpower",
+   "ego depletion",
+   "self control",
+   "replication"
+  ],
+  "fact_ids": [
+   "f1",
+   "f2",
+   "f8",
+   "f9",
+   "f5",
+   "f6",
+   "f7",
+   "f10"
+  ],
+  "scenes": [
+   {
+    "direction": "[scale: Chocolates | You ; item=chocolate-box ; mood=sad ; q=Not even one ; hit=can't have one]",
+    "narration": "You're in a lab with a box of chocolates. You can't have one."
+   },
+   {
+    "direction": "[test: Just say no ; item=chocolate-box ; who=alone ; mood=sad ; timer=yes]",
+    "narration": "You stare at them. You really want one. You say no."
+   },
+   {
+    "direction": "[test: Now the puzzle ; item=hard-puzzle ; who=alone ; mood=sad ; timer=no ; hit=when do you quit]",
+    "narration": "Next, a puzzle. It's hard. It's maddening. So when do you quit?"
+   },
+   {
+    "direction": "[date: 1998 | Baumeister's chocolate test ; item=chocolate-box ; hit=gave up sooner]",
+    "narration": "In 1998, a study tried this. People who said no to the chocolates gave up sooner."
+   },
+   {
+    "direction": "[test: Willpower is a muscle? ; item=tired-arm ; who=crowd ; mood=neutral ; timer=no]",
+    "narration": "So willpower had to be like a muscle. Say no, and it gets tired. Feels true, right?"
+   },
+   {
+    "direction": "[crowd: 36 labs | 3531 people ; hit=3531 people]",
+    "narration": "But then came the retest. 36 labs. 3531 people. And one of the idea's own defenders in charge."
+   },
+   {
+    "direction": "[reveal: It didn't show up ; item=chocolate-box]",
+    "narration": "The tired willpower? It didn't show up. Some scientists still disagree. But 36 labs couldn't make willpower run out. Be honest: what did you say no to today?"
+   },
+   {
+    "direction": "[follow: Another brain bug]",
+    "narration": "Subscribe for another brain bug tomorrow."
+   }
+  ]
+ }
+}

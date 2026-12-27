@@ -165,7 +165,7 @@
         default: box(g, x - 120, y - 85, -85, x + 120, y + 85, 85, S);
       }
     };
-    return { generic: true, items, parts,
+    return { generic: true, solo: !!(def && def.solo), items, parts,
       draw(g, t, st) {
         const ex = st.explode || 0, brk = st.brk || 0, fi = items.findIndex((it) => it.key === st.fail);
         const Y = (it, k) => it.y + (it.y - mid) * ex * 0.45 + (fi >= 0 && k > fi ? brk * 160 : 0);
@@ -242,6 +242,8 @@
     MODEL = assembly(names);
   };
   const frame = (part, zMul = 1) => { const a = MODEL.parts[part] || MODEL.parts.car, p = P(a[0], a[1], a[2]); return { x: p[0], y: p[1], z: a[3] * zMul, oy: OY }; };
+  /** where a move starts or ends: the whole machine, or, for a prop that draws one model at a time (solo), that model from a step back */
+  const far = (part, zMul = 1, from = "whole") => (MODEL.solo ? frame(part, 0.74) : frame(from, zMul));
   const between = (a, b, p) => ({ x: F.lerp(a.x, b.x, p), y: F.lerp(a.y, b.y, p), z: Math.exp(F.lerp(Math.log(a.z), Math.log(b.z), p)), oy: OY });
   const partOf = (name) => { const n = String(name).toLowerCase();
     if (MODEL.generic) { const it = MODEL.items.find((x) => x.key === n) || MODEL.items.find((x) => n.includes(x.key) || x.key.includes(n)) || MODEL.items.find((x) => x.kind === KIND(n)) || MODEL.items[0]; return it.key; }
@@ -262,7 +264,7 @@
   /** [view: Part | label ; state=idle|engaged] — the camera frames one part of the model */
   shots.view = (g, s, t, e) => {
     const part = partOf(F.arg(s, 0, "car")), [sp0] = F.spoken(s);
-    const cam = between(frame("whole"), frame(part), F.tw(t, s.t0, s.t0 + 1.6, E.io3)); cam.z *= 1 + 0.06 * e.p;
+    const cam = between(far(part), frame(part), F.tw(t, s.t0, s.t0 + 1.6, E.io3)); cam.z *= 1 + 0.06 * e.p;
     const st = { carY: Math.sin((t - s.t0) * 0.5) * 60, gov: t * 1.2, hl: part, clamp: s.kv.state === "engaged" ? 1 : 0 };
     scene(g, t, cam, st);
     const a = MODEL.parts[part], [x, y] = S(cam, a[0], a[1] + (part === "car" ? -150 : 0), a[2]);
@@ -278,7 +280,7 @@
     const fall = snap ? F.tw(t, ts, ts + 0.9, E.in2) : 0, clamp = snap ? F.tw(t, ts + 0.8, ts + 1.1, E.out3) : 1;
     const carY = snap ? fall * 220 - F.tw(t, ts + 1.0, ts + 1.4, E.out3) * 0 : 0;
     const shake = snap ? F.env(t, ts + 0.85, ts + 1.5, 0.05, 0.5) * 10 : 0;
-    const cam = between(frame("cables", 1.15), frame(part), F.tw(t, ts + 1.1, ts + 2.6, E.io3));
+    const cam = between(far(part, 1.15, "cables"), frame(part), F.tw(t, ts + 1.1, ts + 2.6, E.io3));
     cam.x += Math.sin(t * 60) * shake; cam.y += Math.cos(t * 53) * shake;
     const st = MODEL.generic
       ? { hl: part, fail: snap ? part : "", brk: snap ? F.tw(t, ts, ts + 0.6, E.out3) : 0, sparks: snap ? F.env(t, ts + 0.3, ts + 2.4, 0.1, 0.8) : 0, spin: snap ? 1 - fall : 1, xray: snap ? "" : part }
@@ -436,7 +438,7 @@
   shots.reveal = (g, s, t, e) => {
     const part = partOf(s.kv.part || F.arg(s, 0, "shoes")), [sp0, sp1] = F.spoken(s);
     const yaw = -0.55 + 0.6 * E.io2(F.seg(t, sp0 + 1.2, s.t1)); VIEW.yaw = yaw;   // the camera keeps orbiting to the last frame
-    const cam = between(frame(part), frame("whole", 1.05), F.tw(t, s.t0, sp0 + 2.4, E.io5));
+    const cam = between(MODEL.solo ? frame(part, 0.55) : frame(part), MODEL.solo ? frame(part, 0.6) : frame("whole", 1.05), F.tw(t, s.t0, sp0 + 2.4, E.io5));
     cam.z *= 1 - 0.08 * F.seg(t, sp0 + 2.4, s.t1);
     if (F.look && MODEL.generic) { const k = F.seg(t, s.t0, sp0 + 0.8); cam.z *= 1 - 0.13 * k; cam.y -= (200 / cam.z) * k; }   // the closing line stands clear above the machine
     scene(g, t, cam, { carY: Math.sin(t * 0.6) * 40, gov: t, hl: part, clamp: 1 }, yaw);

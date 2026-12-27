@@ -1,0 +1,283 @@
+{
+ "channel": "ch05-history",
+ "date": "2026-12-27",
+ "topic": {
+  "working_title": "The Quebec Bridge warning that did not arrive",
+  "pillar": "Tiny Mistakes",
+  "format": "F1",
+  "hook": "H1",
+  "angle": "A telegram to stop loading the bridge was sent the same day it fell, but was not passed on to the site in time.",
+  "why_it_works": "A clock race with a warning the viewer knows exists.",
+  "props": [
+   {
+    "id": "quebec-bridge",
+    "new": true,
+    "what": "The half-built Quebec Bridge",
+    "look": "a cantilever steel truss on one stone pier, its arm reaching over the river, a crane at the tip, no cables",
+    "moves": "etches itself; one lower member bows"
+   },
+   {
+    "id": "quebec-bridge-fallen",
+    "new": true,
+    "what": "The same arm falling into the river",
+    "look": "the same truss dropping off its pier into a tangle of steel, a dotted line where it stood",
+    "moves": "falls while it is etched"
+   },
+   {
+    "id": "telegram-desk",
+    "new": true,
+    "what": "The bridge company's desk with the telegram on it",
+    "look": "an office desk of the time, a telegram form, a telegraph key, a lamp, an empty chair",
+    "moves": "etches itself, the lamp flickers"
+   }
+  ],
+  "facts": [
+   {
+    "id": "f1",
+    "claim": "The site team under Norman McLure noticed growing distortions in parts of the Quebec Bridge already in place.",
+    "source_url": "https://en.wikipedia.org/wiki/Quebec_Bridge",
+    "quote": "the QBRC site engineering team under Norman McLure began noticing increasing distortions of key structural members already in place"
+   },
+   {
+    "id": "f2",
+    "claim": "McLure wrote to Theodore Cooper, who at first replied that the problems were minor.",
+    "source_url": "https://en.wikipedia.org/wiki/Quebec_Bridge",
+    "quote": "at first replied that the problems were minor."
+   },
+   {
+    "id": "f3",
+    "claim": "McLure met Cooper in New York; Cooper agreed it was serious and telegraphed the Phoenix Bridge Company to add no more load.",
+    "source_url": "https://en.wikipedia.org/wiki/Quebec_Bridge",
+    "quote": "Cooper agreed that the issue was serious, and promptly telegraphed to the Phoenix Bridge Company: \"Add no more load to bridge till after due consideration of facts.\""
+   },
+   {
+    "id": "f5",
+    "claim": "Cooper's message was not passed on to Quebec in time.",
+    "source_url": "https://en.wikipedia.org/wiki/Quebec_Bridge",
+    "quote": "Cooper's message was not passed on to Quebec before it was too late."
+   },
+   {
+    "id": "f6",
+    "claim": "At 5:31 p.m. on 29 August 1907, minutes from quitting time, the south arm and part of the central section fell into the river in 15 seconds.",
+    "source_url": "https://en.wikipedia.org/wiki/Quebec_Bridge",
+    "quote": "At 5:31 p.m. on 29 August 1907, minutes away from quitting time, and after four years of construction, the south arm and part of the central section of the bridge collapsed into the St. Lawrence River in 15 seconds."
+   },
+   {
+    "id": "f7",
+    "claim": "Of the 86 workers on the bridge that day, 75 were killed.",
+    "source_url": "https://en.wikipedia.org/wiki/Quebec_Bridge",
+    "quote": "Of the 86 workers on the bridge that day, 75 were killed and the rest were injured"
+   },
+   {
+    "id": "f8",
+    "claim": "Cooper was completely in charge of the works.",
+    "source_url": "https://en.wikipedia.org/wiki/Quebec_Bridge",
+    "quote": "Cooper was completely in charge of the works."
+   },
+   {
+    "id": "f9",
+    "claim": "McLure grew concerned and wrote repeatedly to the consulting engineer.",
+    "source_url": "https://en.wikipedia.org/wiki/Quebec_Bridge",
+    "quote": "McLure became increasingly concerned and wrote repeatedly to"
+   },
+   {
+    "id": "f10",
+    "claim": "McLure went to New York and met Cooper around noon on 29 August.",
+    "source_url": "https://en.wikipedia.org/wiki/Quebec_Bridge",
+    "quote": "went to New York to meet with him two days later around noon on 29 August"
+   }
+  ]
+ },
+ "draft": {
+  "title": "The Warning Was Sent. Why Did They Keep Working?",
+  "question": "Why were they still on the bridge after the warning was sent?",
+  "answer": "not passed on",
+  "talk": "Your boss says it's minor: do you walk off, or stay?",
+  "shape": "mystery",
+  "opening": {
+   "kind": "question",
+   "text": "Why is nobody stopping them?"
+  },
+  "format": "F1",
+  "hook": "H1",
+  "pillar": "Tiny Mistakes",
+  "unique_insight": "The warning had the right words but the wrong address: it went to the company, and the people standing on the steel never got it in time.",
+  "description": "Quebec, 1907. The steel of a giant bridge is bending, and a warning goes out by telegram. So why is the work still going on? Your boss says it's minor: do you walk off, or stay?",
+  "tags": [
+   "history",
+   "Quebec Bridge",
+   "engineering history",
+   "1907",
+   "telegram"
+  ],
+  "fact_ids": [
+   "f1",
+   "f2",
+   "f3",
+   "f5",
+   "f6",
+   "f7",
+   "f8",
+   "f9",
+   "f10"
+  ],
+  "scenes": [
+   {
+    "direction": "[plate: The bridge | Quebec, 1907 ; draw=quebec-bridge ; hit=steel is bending]",
+    "narration": "You work on a giant bridge over a river. And the steel is bending."
+   },
+   {
+    "direction": "[plate: The reply | nothing to worry about? ; draw=document ; hit=it's minor]",
+    "narration": "An engineer sees it and writes to the man in charge. His first answer: it's minor."
+   },
+   {
+    "direction": "[stamp: 29 August 1907 | New York ; draw=city]",
+    "narration": "It gets worse. So on 29 August, the engineer goes to New York in person."
+   },
+   {
+    "direction": "[telex: Add no more load | 29 August ; draw=quebec-bridge ; head=TELEGRAM]",
+    "narration": "Now the man in charge agrees. He sends a telegram: add no more load."
+   },
+   {
+    "direction": "[plate: Still at work | 86 on the bridge ; draw=quebec-bridge ; hit=86 workers]",
+    "narration": "So everyone is safe, right? But the work goes on. 86 workers are on that bridge."
+   },
+   {
+    "direction": "[stamp: 5:31 p.m. | 29 August 1907 ; draw=quebec-bridge-fallen ; hit=15 seconds]",
+    "narration": "5:31 p.m. Almost quitting time. The south side falls into the river in 15 seconds."
+   },
+   {
+    "direction": "[split: The warning | the company | The workers | the bridge ; a=telegram-desk ; b=crowd]",
+    "narration": "75 people are killed. So where was the warning? With the bridge company."
+   },
+   {
+    "direction": "[reveal: Right words, wrong place ; mark=telegram-desk]",
+    "narration": "It was not passed on to Quebec in time. Right words, wrong place. Your boss says it's minor: do you walk off, or stay?"
+   },
+   {
+    "direction": "[follow: One turning point a day]",
+    "narration": "Subscribe for one turning point every day."
+   }
+  ]
+ },
+ "review": {
+  "verdict": "pass",
+  "scores": {
+   "accuracy": 9,
+   "originality": 8,
+   "hook": 9,
+   "clarity": 9,
+   "brand_fit": 9,
+   "policy": 9,
+   "visuals": 9,
+   "retention": 9
+  },
+  "watch": {
+   "3": "the steel is bending: will it hold?",
+   "8": "the man in charge says it's minor: is he right?",
+   "15": "he sends the order: so are they saved?",
+   "25": "it fell anyway: where was the warning?",
+   "end": "with the company; I answer 'stay', and dislike it"
+  },
+  "issues": [
+   "The kit drew a suspension bridge; the train and the company were named before the reveal, which answered the question early."
+  ],
+  "edits": [
+   "Three new drawings: the cantilever, its fall, the company's desk with the telegram",
+   "The recipient of the telegram is held back until the reveal",
+   "86 on the bridge, 75 killed, both quoted from one sentence",
+   "New opening and talk line; no person is named or blamed"
+  ]
+ },
+ "revisions": 0,
+ "agents": {
+  "researcher": "claude-code (sonnet)",
+  "writer": "claude-code (sonnet)",
+  "reviewer": "claude-code (opus)"
+ },
+ "dev": {
+  "date": "2026-12-27",
+  "props": [
+   "quebec-bridge",
+   "quebec-bridge-fallen",
+   "telegram-desk"
+  ],
+  "directions": "8738649065b31603",
+  "ok": true,
+  "problems": [],
+  "preview": "renders/previews/2026-12-27/ch05-history-2026-12-27-9/sheet.jpg",
+  "agent": "claude-code (opus)"
+ },
+ "previous_draft": {
+  "title": "The Warning Was Sent. Why Did They Keep Working?",
+  "question": "Why were they still on the bridge after the warning was sent?",
+  "answer": "not passed on",
+  "talk": "Your boss says it's minor: do you walk off, or stay?",
+  "shape": "mystery",
+  "opening": {
+   "kind": "question",
+   "text": "Why is nobody stopping them?"
+  },
+  "format": "F1",
+  "hook": "H1",
+  "pillar": "Tiny Mistakes",
+  "unique_insight": "The warning had the right words but the wrong address: it went to the company, and the people standing on the steel never got it in time.",
+  "description": "Quebec, 1907. The steel of a giant bridge is bending, and a warning goes out by telegram. So why is the work still going on? Your boss says it's minor: do you walk off, or stay?",
+  "tags": [
+   "history",
+   "Quebec Bridge",
+   "engineering history",
+   "1907",
+   "telegram"
+  ],
+  "fact_ids": [
+   "f1",
+   "f2",
+   "f3",
+   "f5",
+   "f6",
+   "f7",
+   "f8",
+   "f9",
+   "f10"
+  ],
+  "scenes": [
+   {
+    "direction": "[plate: The bridge | Quebec, 1907 ; draw=quebec-bridge ; hit=steel is bending]",
+    "narration": "You work on a giant bridge over a river. And the steel is bending."
+   },
+   {
+    "direction": "[plate: The reply | nothing to worry about? ; draw=document ; hit=it's minor]",
+    "narration": "An engineer on site sees it. He writes to the man in charge. The first answer: it's minor."
+   },
+   {
+    "direction": "[stamp: 29 August 1907 | New York ; draw=city]",
+    "narration": "It gets worse. So on 29 August, the engineer goes to New York to say it in person."
+   },
+   {
+    "direction": "[telex: Add no more load | 29 August ; draw=quebec-bridge ; head=TELEGRAM]",
+    "narration": "Now the man in charge agrees. It's serious. He sends a telegram: add no more load."
+   },
+   {
+    "direction": "[plate: Still at work | 86 on the bridge ; draw=crowd ; hit=86 workers]",
+    "narration": "So everyone is safe, right? But the work goes on. 86 workers are still on the bridge."
+   },
+   {
+    "direction": "[stamp: 5:31 p.m. | 29 August 1907 ; draw=quebec-bridge-fallen ; hit=15 seconds]",
+    "narration": "5:31 p.m. Minutes before quitting time. The south side falls into the river in 15 seconds."
+   },
+   {
+    "direction": "[split: The warning | the company | The workers | the bridge ; a=telegram-desk ; b=crowd]",
+    "narration": "75 people are killed. So where was the warning? With the bridge company."
+   },
+   {
+    "direction": "[reveal: Right words, wrong place ; mark=telegram-desk]",
+    "narration": "It was not passed on to Quebec in time. The right words, in the wrong place. Your boss says it's minor: do you walk off, or stay?"
+   },
+   {
+    "direction": "[follow: One turning point a day]",
+    "narration": "Subscribe for one turning point every day."
+   }
+  ]
+ }
+}
