@@ -1,0 +1,14 @@
+{
+ "source": "OpenAI gpt-4o-mini-tts, stock voice 'echo'",
+ "provider": "openai",
+ "model": "gpt-4o-mini-tts",
+ "voice": "echo",
+ "timing_source": "transcription",
+ "characters": 558,
+ "cache": "data/narration/dfb5315cf8fe5bfb.raw.mp3",
+ "kind": "ai_voice",
+ "script": "/home/runner/work/youtube-shorts-network/youtube-shorts-network/channels/ch07-maps/scripts/auto/2026-12-27-1-france-s-longest-border-is-not-the-one-you-think.md",
+ "duration_s": 39.93,
+ "engine": "OpenMotion native (HyperFrames 0.9.7 + GSAP 3.15.0)",
+ "inputs_sha": "7b07de92c4148fe72a64ec407b6ba7cf255c0db766ee19e28e82b7438069a386"
+}
