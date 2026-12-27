@@ -79,7 +79,7 @@
     if (type === "moon" || type === "rocky" || type === "mars") {
       for (let k = 0; k < 70; k++) {
         const x = R() * half, y = 30 + R() * (h - 60), r = 2 + Math.pow(R(), 3) * 14;
-        for (const ox of [0, half]) {
+        for (const ox of [-half, 0, half, w]) {   // a crater on the seam is drawn on both sides of it
           F.circle(g, x + ox, y, r, "rgba(40,40,55,0.35)"); F.circle(g, x + ox - r * 0.2, y - r * 0.2, r * 0.75, "rgba(255,255,255,0.10)");
         }
       }
@@ -111,7 +111,8 @@
     for (let k = 0; k < n; k++) {
       const u1 = -1 + (2 * k) / n, u2 = -1 + (2 * (k + 1)) / n, um = (u1 + u2) / 2;
       // cull in canvas units with a wide margin: a camera (zoom, parallax) can bring these strips on screen
-      if (x + u2 * r < -W * 0.6 || x + u1 * r > W * 1.6) continue;
+      const M = g.getTransform(), ca = M.a * (x + u2 * r) + M.c * y + M.e, cb = M.a * (x + u1 * r) + M.c * y + M.e, tilt = Math.abs(M.c) * r;   // where it lands on the canvas: a travelling camera draws worlds far from 0
+      if (Math.max(ca, cb) + tilt < -W * 0.6 || Math.min(ca, cb) - tilt > W * 1.6) continue;
       const lon1 = Math.asin(F.clamp(u1, -1, 1)), lon2 = Math.asin(F.clamp(u2, -1, 1));
       let c = (((lon1 + rot) / TAU) % 1 + 1) % 1 * half, dc = Math.max(0.5, ((lon2 - lon1) / TAU) * half);
       const hh = r * Math.sqrt(Math.max(0, 1 - um * um)) + 1.5;
@@ -392,13 +393,14 @@
     const A = [0, 300], B = [2600, -500], ctrl = [1300, -620];
     const path = Array.from({ length: 80 }, (_, k) => { const u = k / 79; return [(1 - u) * (1 - u) * A[0] + 2 * (1 - u) * u * ctrl[0] + u * u * B[0], (1 - u) * (1 - u) * A[1] + 2 * (1 - u) * u * ctrl[1] + u * u * B[1]]; });
     const pt = F.tw(t, sp0 + 0.3, sp1 - 0.1, E.io3), [px, py] = F.along(path, pt);
-    const cam = { x: F.lerp(A[0] + 200, B[0] - 200, F.tw(t, sp0, sp1 + 0.3, E.io3)), y: F.lerp(A[1] - 100, B[1] + 100, F.tw(t, sp0, sp1 + 0.3, E.io3)), z: 0.62 };
+    const cam = { x: F.lerp(A[0] + 200, B[0] - 200, F.tw(t, sp0, sp1 + 0.3, E.io3)), y: F.lerp(A[1] - 100, B[1] + 100, F.tw(t, sp0, sp1 + 0.3, E.io3)), z: F.look ? F.lerp(0.72, 0.9, F.tw(t, F.lerp(sp0, sp1, 0.55), sp1 + 0.3, E.io2)) : 0.62 }, near = F.look ? 1.25 : 1;
     sky(g, t, { x: cam.x * 2, y: cam.y * 2, z: 1 });
     F.cam(g, cam, 1, () => {
       F.stroke(g, path, F.rgba(C.cyan, 0.35), 3, 1, { dash: [6, 18] });
-      F.stroke(g, path, C.cyan, 5, pt);
-      sphere(g, at, A[0], A[1], STAR[at] ? 260 : 150, t);
-      sphere(g, bt, B[0], B[1], STAR[bt] ? 260 : 120, t);
+      F.stroke(g, path, C.cyan, F.look ? 8 : 5, pt);
+      if (F.look) { g.save(); g.globalCompositeOperation = "lighter"; for (let k = 0; k < 46; k++) { const u = (k / 46 + t * 0.16) % 1; if (u > pt) continue; const [ax, ay] = F.along(path, u); F.circle(g, ax + Math.sin(k * 7.1) * 34, ay + Math.cos(k * 5.3 + t) * 34, 5 + (k % 4) * 3, F.rgba(k % 3 ? C.cyan : C.sun, 0.75)); } g.restore(); }   // the light itself streams along the way
+      sphere(g, at, A[0], A[1], (STAR[at] ? 260 : 150) * near, t);
+      sphere(g, bt, B[0], B[1], STAR[bt] ? 260 * near : F.look ? 270 : 120, t);
       if (pt > 0 && pt < 1) { g.save(); g.globalCompositeOperation = "lighter"; for (let k = 0; k < 4; k++) F.circle(g, px, py, 14 + k * 14, F.rgba(C.sun, 0.25 - k * 0.05)); g.restore(); F.circle(g, px, py, 10, "#fff"); }
     });
     const lbl = F.arg(s, 2, ""), pn = F.parseNum(lbl);
@@ -427,7 +429,7 @@
     g.fillStyle = gr; g.fillRect(0, 0, W, H);
     if (type === "moon") sky(g, t, { x: 0, y: camY, z: 1 }, { neb: 0.2, floor: "#05060F" });
     // dim sun behind the haze
-    const sx = (dusk >= 0 ? 700 : 760) - pan * 160, sy = down ? 1330 + 60 * e.p : dusk >= 0 ? F.lerp(560, 1010, dusk) - camY * 0.3 : 420 - camY * 0.3;
+    const sx = (dusk >= 0 ? 700 : 760) - pan * 160, sy = down ? 1330 + 60 * e.p : dusk >= 0 ? F.lerp(s.low ? 780 : 560, 1010, dusk) - camY * 0.3 : 420 - camY * 0.3;
     if (dusk >= 0) {
       const hal = (r, c, a) => { const q = g.createRadialGradient(sx, sy, 0, sx, sy, r); q.addColorStop(0, F.rgba(c, a)); q.addColorStop(0.35, F.rgba(c, a * 0.45)); q.addColorStop(1, F.rgba(c, 0)); g.fillStyle = q; g.fillRect(0, 0, W, H); };
       hal(900, glow[2], 0.75 * fade); hal(down ? 640 : 520, glow[1], 0.85 * fade); hal(190, glow[0], 0.95 * fade); F.circle(g, sx, sy, type === "mars" ? 40 : 60, "#FFFFFF");
@@ -545,7 +547,11 @@
   /** [reveal: line ; body=earth] — pull back from the world until it is one point of light */
   shots.reveal = (g, s, t, e) => {
     const type = typeOf(s.kv.body || "earth"), [sp0, sp1] = F.spoken(s);
-    const lines = F.wrap(g, F.arg(s, 0, ""), 860, { family: FONT.d, size: 96, weight: 700 });   // two lines of title push the world down, they never lie on it
+    const lines = F.wrap(g, F.arg(s, 0, ""), 860, { family: FONT.d, size: 96, weight: 700 });
+    if (s.kv.sun) {   // the story ends in this sky, not in front of a planet of another colour
+      shots.surface(g, { ...s, low: 1, args: [s.kv.body || "mars", ""] }, t, e);
+      lines.forEach((ln, k) => F.rise(g, ln, W / 2, 330 + k * 104, F.seg(t, sp0 + 0.2 + k * 0.15, sp0 + 0.9 + k * 0.15), { family: FONT.d, size: 96, weight: 700, color: C.cream, align: "center" })); return;
+    }   // two lines of title push the world down, they never lie on it
     const pz = F.tw(t, F.lerp(s.t0, sp1, 0.3), sp1 + 0.6, E.io2), tall = type === "astronaut" || type === "craft", r = Math.exp(F.lerp(Math.log(tall ? 230 : lines.length > 1 ? 340 : 430), Math.log(tall ? 90 : 118), pz)), cy = CY + (tall ? 70 : (lines.length - 1) * 80);
     const after = Math.max(0, t - sp1);   // once it is a point, the sky keeps receding and the marker keeps breathing
     sky(g, t, { x: after * 320 + pz * 60, y: after * 90, z: F.lerp(1.4, 1, pz) / (1 + after * 0.12) });

@@ -92,7 +92,7 @@
     pts.push([500, 200], [500, 260], [-500, 260]); return pts;
   };
   LINES.hourglass = () => [[-160, -300], [160, -300], [20, 0], [160, 300], [-160, 300], [-20, 0], [-160, -300]];
-  const oneLine = (g, name, p, t, col = C.ink) => { const pts = (LINES[name] || LINES.hourglass)(); F.stroke(g, F.wobble(pts, 3, 4, t), col, 5, p, { cap: "round", smooth: true }); };
+  const oneLine = (g, name, p, t, col = C.ink, lw = 5) => { const pts = (LINES[name] || LINES.hourglass)(); F.stroke(g, F.wobble(pts, 3, 4, t), col, lw, p, { cap: "round", smooth: true }); };
   const tally = (g, n, x0, y0, p, t) => {
     for (let k = 0; k < n; k++) {
       const q = F.clamp(p * n - k); if (q <= 0) break; const grp = Math.floor(k / 5), m = k % 5, gx = x0 + (grp % 4) * 210, gy = y0 + Math.floor(grp / 4) * 170;
@@ -117,6 +117,9 @@
       F.stroke(g, [[x0, CY + 110], [x0, CY + 140], [x1, CY + 140], [x1, CY + 110]], C.red, 5, F.clamp(mp));
       note(g, F.kv(s, "gloss", "?"), (x0 + x1) / 2, CY + 210, F.seg(mp, 0.5, 1), C.red, 42, "center"); }
     g.restore();
+    if (s.kv.draw) {   // what the word is about, drawn under it in one pencil line while it is said
+      const q = F.tw(t, F.cueText(s, F.kv(s, "gloss", s.kv.draw), F.lerp(sp0, sp1, 0.3)) - 0.5, sp1 - 0.1, E.io2); if (q > 0) { g.save(); g.translate(W / 2 + d.x, CY + 410 + Math.sin(t * 1.5) * 6); g.scale(0.5, 0.5); g.rotate(Math.sin(t * 1.1) * 0.02); oneLine(g, s.kv.draw, q, t, C.ink, 9); g.restore(); }
+    }
     const l = F.arg(s, 1, ""); if (l) F.text(g, l, W / 2, 470, { family: FONT.d, size: 54, weight: 600, style: "italic", color: C.ink, align: "center", alpha: F.seg(t, sp0 + 0.8, sp0 + 1.5) });
   };
   /** [scene: Wait before docking ; draw=ship|harbor|hourglass ; days=40] — a one-line pencil drawing with a day counter */
@@ -126,10 +129,11 @@
     const z = F.lerp(1.0, 1.15, E.io2(e.p));
     g.save(); g.translate(W / 2 - 40, CY + 40 + bob); g.scale(z, z); g.rotate(Math.sin(t * 1.2) * 0.02); oneLine(g, F.kv(s, "draw", "ship"), p, t); g.restore();
     // the quay on the right, far away: the ship has to wait
-    g.save(); g.translate(W - 120, CY + 220); F.stroke(g, F.wobble([[-60, -20], [-60, -200], [40, -200], [40, -260], [140, -260]], 2, 9), C.pencil, 4, F.seg(p, 0.5, 1)); g.restore();
+    if (/ship|harbou?r|boat/.test(F.kv(s, "draw", "ship"))) { g.save(); g.translate(W - 120, CY + 220); F.stroke(g, F.wobble([[-60, -20], [-60, -200], [40, -200], [40, -260], [140, -260]], 2, 9), C.pencil, 4, F.seg(p, 0.5, 1)); g.restore(); }
     F.rise(g, F.arg(s, 0, ""), W / 2, 420, F.seg(t, sp0 + 0.3, sp0 + 1.0), { family: FONT.d, size: 78, weight: 900, color: C.ink, align: "center" });
     const q = F.cueText(s, "long", F.lerp(sp0, sp1, 0.8)), qp = F.seg(t, q - 0.2, q + 0.3);
-    if (qp > 0) F.text(g, "?", W / 2 + 330, 1170, { family: FONT.d, size: 220 * E.back(qp), weight: 900, color: C.red, align: "center" });
+    if (qp > 0 && F.look) { g.save(); g.font = F.font(220 * E.back(qp), FONT.d, 900); g.textAlign = "center"; g.lineJoin = "round"; g.lineWidth = 46; g.strokeStyle = C.cream; g.strokeText("?", W / 2 + 380, 610); g.restore(); }   // the drawing stops short of the mark
+    if (qp > 0) F.text(g, "?", W / 2 + (F.look ? 380 : 330), F.look ? 610 : 1170, { family: FONT.d, size: 220 * E.back(qp), weight: 900, color: C.red, align: "center" });
   };
   /** [tally: 1377 | Ragusa | 30 ; word=trentine ; mark=trent] — days are counted in pencil tallies, then the word that counts them */
   shots.tally = (g, s, t, e) => {

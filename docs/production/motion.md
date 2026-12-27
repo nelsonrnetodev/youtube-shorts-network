@@ -68,6 +68,11 @@ One canvas per video, drawn as a pure function of time. `core/production/motion/
   **Asked phrases** (P-46): a `hit=` phrase is always shown when it is said; said last in its scene it holds over the cut (at most 0.3 s).
 - **Talk line** (P-46): `look.talk`, the last story sentence, is drawn by `drawTalk` as a comment being typed (a question) or a message
   being sent; `film.talk` times it by the narration and `beats` keeps everything else off the screen from then on.
+- **No weak stretch** (P-47): the flash twist builds the whole sentence (said words stay, dimmed); every view and every plain framing keeps
+  creeping in; `far` is 0.88. `reveal ; sun=set` (ch01) ends on the sunset, `word ; draw=` (ch08) draws what the word is about,
+  `locate ; pick=yes` lights one land at a time and `lost=` strikes one out (ch07).
+  What is counted is what is drawn: `stack ; obj=` piles up the things, not coins (ch03); `warship` is one ship, `fleet` is three
+  (ch05); `scale ; item=` puts the thing on the pan (ch10). A label lit for one scene never stays on the closing poster (`F.posing`).
 - **One scene, its own picture** (P-46): `food=` (ch06), `item=`, `who=two|alone|crowd`, `mood=` (ch10), `sun=set|down` (ch01),
   `land=`, `lines=yes` (ch07). `F.text` writes from the left unless `align` says otherwise, and `F.lost` is told so.
 - **No empty starts**: with a `look`, a scene enters 0.4 s ahead of its own clock (`F.drawShot`) and gives the time back in the next

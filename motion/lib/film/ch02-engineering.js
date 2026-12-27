@@ -138,7 +138,7 @@
     const list = own ? own.map((p) => p.name) : names.length ? names.slice(0, 6) : ["Input", "Mechanism", "Output"], n = list.length, gap = 300, top = -((n - 1) * gap) / 2 - 650;
     const parts = {}, items = list.map((nm, k) => { const d = own ? own[k] : {}; const it = { name: nm, key: nm.toLowerCase(), kind: d.kind || KIND(nm), draw: typeof d.draw === "function" ? d.draw : null, x: (k % 2 ? 1 : -1) * 70, y: top + k * gap }; parts[it.key] = [it.x, it.y, 0, 1.7]; return it; });
     const mid = top + ((n - 1) * gap) / 2;
-    parts.whole = [0, mid, 0, Math.min(0.95, 2.6 / n)]; parts.car = parts[items[0].key]; parts.platform = parts.whole; parts.cables = parts.whole;
+    parts.whole = [0, mid, 0, F.look ? Math.min(0.95, 3.3 / n) : Math.min(0.95, 2.6 / n)]; parts.car = parts[items[0].key]; parts.platform = parts.whole; parts.cables = parts.whole;
     const shape = (g, it, t, st, y) => {
       const x = it.x, fail = st.fail === it.key, hl = st.hl === it.key, xr = (st.xray || "").includes(it.key);
       const base = fail ? C.fail : hl ? C.load : { rotor: "#C9D4E0", motor: "#D3D7DE", gear: C.motion, wheel: "#C9CED6", rod: "#BFC6D0", tank: "#E2DED4", coil: "#D9A441", panel: "#C8D3E6", valve: C.safe, block: C.face }[it.kind];
@@ -203,7 +203,7 @@
   const tag = (g, s, x, y, a = 1, col = C.ink2, align = "left") => F.text(g, String(s).toUpperCase(), x, y, { family: FONT.m, size: 24, weight: 500, color: col, ls: 2, alpha: a, align });
   /** numbered callout: a leader from the part (x, y) to a label set against the left or right margin */
   const callout = (g, n, txt, x, y, side, ty, p, col = C.ink) => {
-    if (p <= 0) return;
+    if (p <= 0 || F.posing) return;   // a poster shows the machine, not the label of an earlier scene
     const o = { family: FONT.d, size: 44, weight: 700 }, size = F.fit(g, txt, 560, { ...o, lo: 30 }), w = F.measure(g, txt, { ...o, size });
     const left = side === "L", badge = n ? 60 : 0, x0 = left ? 80 : W - 150, end = left ? x0 + badge + w + 22 : x0 - badge - w - 22;
     F.stroke(g, [[x, y], [end + (left ? 30 : -30), ty], [end, ty]], col, 2.5, F.tw(p, 0, 0.6, E.out3));
@@ -438,7 +438,7 @@
     const yaw = -0.55 + 0.6 * E.io2(F.seg(t, sp0 + 1.2, s.t1)); VIEW.yaw = yaw;   // the camera keeps orbiting to the last frame
     const cam = between(frame(part), frame("whole", 1.05), F.tw(t, s.t0, sp0 + 2.4, E.io5));
     cam.z *= 1 - 0.08 * F.seg(t, sp0 + 2.4, s.t1);
-    if (F.look && MODEL.generic) cam.y -= (140 / cam.z) * F.seg(t, s.t0, sp0 + 0.8);   // the closing line stands clear above the machine
+    if (F.look && MODEL.generic) { const k = F.seg(t, s.t0, sp0 + 0.8); cam.z *= 1 - 0.13 * k; cam.y -= (200 / cam.z) * k; }   // the closing line stands clear above the machine
     scene(g, t, cam, { carY: Math.sin(t * 0.6) * 40, gov: t, hl: part, clamp: 1 }, yaw);
     const a = MODEL.parts[part], [x, y] = S(cam, a[0], a[1] + Math.sin(t * 0.6) * 40, a[2]), ph = (t * 0.7) % 1;
     F.circle(g, x, y, 30 + ph * 90, null, F.rgba(C.safe, 1 - ph), 3);

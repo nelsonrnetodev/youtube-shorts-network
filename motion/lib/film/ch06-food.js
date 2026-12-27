@@ -137,7 +137,7 @@
     if (/sugar|salt|crystal|sucrose/.test(p)) return "crystal"; if (/protein|gluten|fiber|fibre|muscle|strand/.test(p)) return "strand";
     if (/starch|grain|flour|granule/.test(p)) return "grain"; return "water"; };
   const kernel = (g, t, o) => food(g, t, o);
-  const shine = (g, r) => { g.save(); g.globalAlpha = 0.7; g.fillStyle = "#FFF8E7"; g.beginPath(); g.ellipse(-r * 0.35, -r * 0.5, r * 0.12, r * 0.3, 0.4, 0, TAU); g.fill(); g.restore(); };
+  const shine = (g, r) => { g.save(); if (F.look) { g.beginPath(); FOOD.path(g, r * 0.96); g.clip(); } g.globalAlpha = 0.7; g.fillStyle = "#FFF8E7"; g.beginPath(); g.ellipse(-r * 0.35, -r * 0.5, r * 0.12, r * 0.3, 0.4, 0, TAU); g.fill(); g.restore(); };
   const steamPuffs = (g, t, x, y, k, n = 10) => {
     if (k <= 0) return;
     F.each(n, 33, (i, a, b) => { const ph = (a + t * (0.35 + b * 0.3)) % 1, xx = x + (b - 0.5) * 200 + Math.sin(ph * 6 + i) * 40, yy = y - ph * 520, r = 24 + ph * 70;

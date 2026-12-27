@@ -221,3 +221,32 @@ def test_a_marked_phrase_is_never_split_between_two_views():
         shifted = words("So then " * k + "they opened 22 miles of ice as a road.", 0.0, 0.38)
         assert any(strong(p, "22 miles of ice") for p in pieces(shifted, "22 miles of ice"))
     assert any(strong(p, "22 miles of ice") for p in pieces(ws, "22 miles of ice"))
+
+
+# ---------------------------------------------------------------------- P-47: no weak stretch
+def test_the_full_screen_twist_shows_the_sentence_not_single_words():
+    js = (ROOT / "motion/lib/film/show.js").read_text(encoding="utf-8")
+    twist = js[js.index("} else if (v % 3 === 1) {   // full flash"):js.index("} else {   // a card drops in")]
+    assert "lay.lines.forEach" in twist and "turn.text" in twist
+
+
+def test_new_scene_keys_are_offered_to_the_writer_and_drawn():
+    src = {c: (ROOT / f"motion/lib/film/{c}.js").read_text(encoding="utf-8") for c in ("ch01-space", "ch07-maps", "ch08-words")}
+    assert "sun=set" in fc.CATALOG["ch01-space"]["reveal"][0] and "if (s.kv.sun)" in src["ch01-space"]
+    assert "draw=" in fc.CATALOG["ch08-words"]["word"][0] and "if (s.kv.draw)" in src["ch08-words"]
+    assert "pick=yes" in fc.CATALOG["ch07-maps"]["locate"][0] and "s.kv.pick" in src["ch07-maps"] and "LANDS[s.kv.lost]" in src["ch07-maps"]
+    for prop in ("contract", "oath", "tombstone"):
+        assert (ROOT / f"motion/lib/film/props/ch08-words/{prop}.js").exists()
+
+
+def test_what_is_counted_is_what_is_drawn():
+    src = {c: (ROOT / f"motion/lib/film/{c}.js").read_text(encoding="utf-8") for c in ("ch03-business", "ch05-history", "ch10-psychology")}
+    assert "obj=" in fc.CATALOG["ch03-business"]["stack"][0] and 's.kind === "stack" && s.kv.obj' in src["ch03-business"]
+    assert "PLATES.fleet" in src["ch05-history"] and "PLATES.warship" in src["ch05-history"]
+    assert "item=" in fc.CATALOG["ch10-psychology"]["scale"][0] and "if (s.kv.item) treat(" in src["ch10-psychology"]
+
+
+def test_a_label_of_one_scene_does_not_stay_on_the_closing_poster():
+    show = (ROOT / "motion/lib/film/show.js").read_text(encoding="utf-8")
+    assert "F.posing = true" in show and "F.posing = false" in show
+    assert "F.posing" in (ROOT / "motion/lib/film/ch02-engineering.js").read_text(encoding="utf-8")

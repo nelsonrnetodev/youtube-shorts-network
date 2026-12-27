@@ -69,7 +69,7 @@
     g.restore();
   };
   // flicker: a lamp that dips now and then; dips() also forces dips at given times
-  const flick = (t, seed, rate = 1) => { const n = F.noise(t * 7 * rate, seed); return n > 0.8 ? 0.15 : n > 0.72 ? 0.6 : 1; };
+  const flick = (t, seed, rate = 1) => { const n = F.noise(t * 7 * rate, seed); if (F.look && n > 0.8) return F.noise(t * 19, seed + 3) > 0.6 ? 0.35 : 0.8; return n > 0.8 ? 0.15 : n > 0.72 ? 0.6 : 1; };   // with a look the lamp stutters: the set never goes dark for a whole second
 
   // ---------------------------------------------------------------- the silhouette
   const BODY = [[30, 0], [72, -6], [58, -96], [130, -112], [122, -330], [136, -372], [164, -398], [170, -560], [162, -760], [112, -806], [40, -832],
@@ -126,7 +126,8 @@
     rect(c, [-0.9, 0.9, 5.02], [1.8, 0, 0], [0, 1.4, 0], 1, 1, [0.2, 0.27, 0.4], { emit: 1, win: 1, pane: 1 });
     rect(c, [-2.5, 0, 0], [0, 0, 5], [0, 2.6, 0], 10, 6, grey(0.34)); rect(c, [2.5, 0, 0], [0, 0, 5], [0, 2.6, 0], 10, 6, grey(0.34));
     rect(c, [2.49, 0, 1.2], [0, 0, 0.9], [0, 2.05, 0], 1, 2, grey(0.05));
-    box(c, -2.4, 0, 2.4, -0.6, 0.55, 4.7, grey(0.36, [0.95, 0.95, 1]), 2); box(c, -2.2, 0.55, 4.0, -0.8, 0.72, 4.6, grey(0.5), 1);
+    const bx = F.look ? 0.95 : 0; box(c, bx - 2.4, 0, 2.4, bx - 0.6, 0.55, 4.7, grey(0.36, [0.95, 0.95, 1]), 2); box(c, bx - 2.2, 0.55, 4.0, bx - 0.8, 0.72, 4.6, grey(0.5), 1);   // the bed stands in the picture, not at its edge
+    if (F.look) { box(c, bx - 2.42, 0.3, 2.35, bx - 0.58, 0.6, 3.7, grey(0.42, [1, 0.62, 0.55]), 2); box(c, bx - 2.45, 0, 4.7, bx - 0.55, 1.05, 4.8, grey(0.3, [1, 0.8, 0.62]), 1); }   // blanket and headboard
     L.push({ x: 0, y: 1.3, z: 4.4, r: 2.2, i: 0.9, col: MOON, flick: 0, seed: 3 });
     return { c, L, amb: [0.012, 0.014, 0.02], fog: 0.07, cam: { z0: 0.2, z1: 1.1, x: 0.6, y: 1.55 }, far: [0.75, 4.6], near: [-0.2, 2.6], back: "#06070A", rim: MOON, moonlit: [[-0.9, 0.9, 5], [0.9, 2.3, 5]] };
   };
@@ -431,6 +432,8 @@
   // ---------------------------------------------------------------- shots
   const shots = {};
   /** [scene: Place | short label ; view=hallway|stairs|room|door|forest|road|house|window|desk|shelves|platform ; figure=far|near|none ; at=cue word ; light=torch] */
+  /** a phone in a lit room must still show the set: the light goes up by a third, black stays black */
+  const expose = (g) => { if (!F.look) return; g.save(); g.setTransform(1, 0, 0, 1, 0, 0); g.globalCompositeOperation = "color-dodge"; g.fillStyle = "#4A4A4A"; g.fillRect(0, 0, W, H); g.restore(); };
   shots.scene = (g, s, t, e) => {
     const [sp0, sp1] = F.spoken(s), view = viewOf(F.kv(s, "view", F.arg(s, 0, ""))), fig = F.kv(s, "figure", "none") === "yes" ? "far" : F.kv(s, "figure", "none");
     const [a0, a1] = figureTimes(s, sp0, sp1), on = fig !== "none" && t > a0 && t < a1;
@@ -439,6 +442,7 @@
     const torch = F.kv(s, "light", "") === "torch" ? 1 : 0, open = view === "door" ? F.tw(t, s.t0 - 0.4, F.lerp(sp0, sp1, 0.5), E.out2 || E.io2) : 1;   // light through the gap from the first second
     stage(g, t, view, { p: F.seg(t, s.t0 - 0.3, s.t1 + 0.3), fig: on ? fig : "none", figA: 1, seed: s.i, dip, torch, open, out: dip ? 0.85 : 0 });
     if (view === "door") doorLeaf(g, open);
+    expose(g);
     plaque(g, F.arg(s, 0, ""), F.arg(s, 1, ""), F.seg(t, s.t0 + 0.4, s.t0 + 1.4) * (1 - F.seg(t, s.t1 - 0.6, s.t1)));
     F.vignette(g, 0.75, "#000", 0.32);
   };
@@ -499,7 +503,7 @@
     g.restore();
     beamLight(g, t, sx, sy, 400);
     plaque(g, F.arg(s, 0, ""), "", F.seg(t, found, found + 0.8));
-    F.vignette(g, 0.6, "#000", 0.32);
+    expose(g); F.vignette(g, 0.6, "#000", 0.32);
   };
   shots.enhance = shots.closer;
   /** [phone: Sender | the message ; time=3:12 AM] — a phone lights up in the dark with one message */
@@ -512,10 +516,11 @@
     const scr = g.createLinearGradient(0, -450, 0, 450); scr.addColorStop(0, `rgba(30,44,66,${on})`); scr.addColorStop(1, `rgba(10,14,22,${on})`); g.fillStyle = scr; F.rrect(g, -226, -452, 452, 904, 46); g.fill();
     if (on > 0) {
       F.text(g, F.kv(s, "time", ""), 0, -300, { family: FONT.u, size: 96, weight: 600, color: "#E8EEF6", align: "center", alpha: on });
-      const bp = F.seg(t, sp0 + 0.1, sp0 + 0.5); g.save(); g.globalAlpha = bp; F.rrect(g, -200, -170, 400, 300, 26); g.fillStyle = "rgba(236,241,248,0.14)"; g.fill();
-      F.text(g, F.arg(s, 0, "Unknown"), -170, -115, { family: FONT.u, size: 30, weight: 600, color: "#E8EEF6" });
-      const wr = F.wrap(g, F.arg(s, 1, ""), 340, { family: FONT.u, size: 30, weight: 600 }), tp = F.seg(t, sp0 + 0.4, Math.max(sp0 + 1.2, F.lerp(sp0, sp1, 0.7)));
-      wr.slice(0, 5).forEach((l, k) => F.text(g, F.typed(l, F.clamp(tp * wr.length - k)), -170, -62 + k * 40, { family: FONT.u, size: 30, weight: 600, color: "rgba(232,238,246,0.85)" })); g.restore();
+      const bp = F.seg(t, sp0 + 0.1, sp0 + 0.5); g.save(); g.globalAlpha = bp; F.rrect(g, -206, F.look ? -210 : -170, 412, F.look ? 400 : 300, 26); g.fillStyle = "rgba(236,241,248,0.14)"; g.fill();
+      const fs = F.look ? 50 : 30, y0 = F.look ? -135 : -115, st = F.look ? 60 : 40;   // the message is the story: it is read on a phone held in one hand
+      F.text(g, F.arg(s, 0, "Unknown"), -176, y0, { family: FONT.u, size: fs, weight: 600, color: "#E8EEF6" });
+      const wr = F.wrap(g, F.arg(s, 1, ""), F.look ? 356 : 340, { family: FONT.u, size: fs, weight: 600 }), tp = F.seg(t, sp0 + 0.4, Math.max(sp0 + 1.2, F.lerp(sp0, sp1, 0.7)));
+      wr.slice(0, 5).forEach((l, k) => F.text(g, F.typed(l, F.clamp(tp * wr.length - k)), -176, y0 + st * 1.25 + k * st, { family: FONT.u, size: fs, weight: 600, color: "rgba(232,238,246,0.85)" })); g.restore();
     }
     g.restore();
     glow(g, W / 2, 860, 900, SCREEN, 0.18 * on);
@@ -532,7 +537,7 @@
       const fig = t < f2 ? "far" : "near", out = off ? 0.93 : t > f3 ? 0.97 : 0;
       stage(g, t, view, { p: F.seg(t, s.t0, lost) * 0.6 + 0.4, fig, eyes: fig === "near" ? 0.8 : 0, seed: s.i + 9, out, dip: off ? 0.05 : 0, dz: t > f3 ? 0 : 0 });
       if (t > f3) { const fz = set(view).near; glow(g, W / 2, 760, 820, LAMP, 0.16); figure(g, fz[0] * 0.3, 0, cam.z + 1.5, { a: 1, eyes: 1, fog: 0.05 }); }
-      const mt = F.kv(s, "match", ""); if (mt) { const m = F.seg(t, F.lerp(sp0, f1, 0.6), F.lerp(sp0, f1, 0.6) + 0.5); F.text(g, mt.toUpperCase(), W / 2, 1240, { family: FONT.d, size: 46, weight: 700, color: C.red, ls: 6, align: "center", alpha: m * (1 - F.seg(t, f1, f1 + 0.1)), shadow: "rgba(0,0,0,0.9)", blur: 14 }); }
+      const mt = F.kv(s, "match", ""); if (mt) { const m = F.seg(t, F.lerp(sp0, f1, 0.6), F.lerp(sp0, f1, 0.6) + 0.5); F.text(g, mt.toUpperCase(), W / 2, F.look ? 330 : 1240, { family: FONT.d, size: 46, weight: 700, color: C.red, ls: 6, align: "center", alpha: m * (1 - F.seg(t, f1, f1 + 0.1)), shadow: "rgba(0,0,0,0.9)", blur: 14 }); }
       F.vignette(g, 0.8, "#000", 0.3);
     } else if (t < card || F.followShot) {   // the end title is the subscribe call when the film has one (P-43)
       g.fillStyle = "#030304"; g.fillRect(0, 0, W, H); fogBank(g, t, 1000, 0.25, 0.2, 2);

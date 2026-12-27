@@ -48,7 +48,7 @@
   };
   /** knock the sky out under a shape so the engraving reads as solid */
   const solid = (g, path, a = 1) => { if (a <= 0) return; g.save(); g.globalAlpha *= F.clamp(a); g.fillStyle = PLATE; g.beginPath(); path(g); g.fill(); g.restore(); };
-  const SIZE = { submarine: 0.6, warship: 0.66, torpedo: 0.62, trajectory: 0.66, burn: 0.8, ship: 0.85, crowd: 0.85, tower: 0.95, gear: 0.95 };
+  const SIZE = { submarine: 0.6, warship: 0.66, fleet: 0.66, map: 0.66, plane: 0.68, island: 0.82, torpedo: 0.62, trajectory: 0.66, burn: 0.8, ship: 0.85, crowd: 0.85, tower: 0.95, gear: 0.95 };
 
   // ---------------------------------------------------------------- engraving primitives
   const ink = (g, pts, p, lw = 3, col = C.ink, seed = 1) => F.stroke(g, F.wobble(pts, 1.6, seed), col, lw, p, { cap: "round" });
@@ -137,7 +137,7 @@
     F.each(16, 5, (i, a, b) => { const k = (a + t * 0.16) % 1; ink(g, ring(-460 - k * 60 + b * 90, 40 - k * 420, 5 + b * 9, 0, TAU, 14), e2, 2, F.rgba(C.ink, 1 - k)); });
     for (let k = 0; k < 4; k++) ink(g, Array.from({ length: 19 }, (_, j) => [-450 + j * 50, -420 + k * 24 + Math.sin(j * 1.2 + k + t * 1.5) * 8]), e1, 2);
   };
-  PLATES.warship = (g, p, t) => {   // a steel ship: stepped bridge, gun, mast and radar; two more behind it
+  PLATES.warship = (g, p, t, o = {}) => {   // a steel ship: stepped bridge, gun, mast and radar
     const e1 = F.seg(p, 0, 0.55), e2 = F.seg(p, 0.3, 1);
     const one = (x, y, k, lw) => { g.save(); g.translate(x, y + Math.sin(t * 1.1 + x) * 5); g.scale(k, k);
       const hull = [[-440, 40], [420, 20], [330, 170], [-400, 170], [-440, 40]], deck = [[-190, 38], [-190, -70], [-120, -70], [-120, -170], [70, -170], [90, -70], [170, -70], [180, 30]];
@@ -145,8 +145,9 @@
       ink(g, [[-20, -170], [-20, -400]], e1, lw); ink(g, [[-90, -300], [50, -300]], e1, lw - 1); const r = Math.cos(t * 2.2) * 70; ink(g, [[-20 - r, -400], [-20 + r, -400]], e1, lw + 3);
       ink(g, [[230, 26], [230, -30], [300, -30], [310, 22]], e1, lw); ink(g, [[296, -18], [420, -54]], e1, lw + 3); ink(g, [[-270, 36], [-270, -20], [-330, -20], [-340, 38]], e1, lw); ink(g, [[-326, -10], [-430, -40]], e1, lw + 3);
       for (let q = 0; q < 5; q++) if (e2 > 0.2) F.circle(g, -92 + q * 36, -124, 9, C.red); g.restore(); };
-    one(-250, -190, 0.42, 6); one(260, -210, 0.38, 6); one(0, 40, 1, 4.5); waves(g, p, 214, 7);
+    if (o.fleet) { one(-250, -190, 0.42, 6); one(260, -210, 0.38, 6); } one(0, 40, 1, 4.5); waves(g, p, 214, 7);
   };
+  PLATES.fleet = (g, p, t) => PLATES.warship(g, p, t, { fleet: true });   // three ships; draw=warship is one ship alone
   PLATES.torpedo = (g, p, t) => {   // the weapon itself, running, with a warning band
     const e1 = F.seg(p, 0, 0.55), e2 = F.seg(p, 0.3, 1); g.save(); g.rotate(-0.1); g.translate(Math.sin(t * 2) * 8, 0);
     const b = [[-330, -84], [250, -84]]; for (let k = 0; k <= 16; k++) { const a = -Math.PI / 2 + k / 16 * Math.PI; b.push([250 + Math.cos(a) * 170, Math.sin(a) * 84]); } b.push([-330, 84], [-420, 34], [-420, -34], [-330, -84]);
@@ -247,7 +248,7 @@
     const pr = t * 14; ink(g, [[430, -90 * Math.cos(pr)], [430, 90 * Math.cos(pr)]], e1, 6, C.ink);
   };
   // the writer names subjects freely: map words to the closest plate, unknown -> document
-  const ALIAS = [[/submarine|\bsub\b|u-?boat/, "submarine"], [/destroyer|warship|battleship|cruiser|frigate|carrier|navy|\bfleet/, "warship"], [/torpedo|missile|warhead|\bbomb|nuclear|nuke/, "torpedo"], [/orbit|satellite|probe|space|rocket/, "orbiter"], [/mars|planet|moon|earth|globe/, "mars"], [/path|route|course|journey|voyage|trajectory/, "trajectory"],
+  const ALIAS = [[/\bfleet|\bnavy|convoy|warships|destroyers|battleships/, "fleet"], [/submarine|\bsub\b|u-?boat/, "submarine"], [/destroyer|warship|battleship|cruiser|frigate|carrier/, "warship"], [/torpedo|missile|warhead|\bbomb|nuclear|nuke/, "torpedo"], [/orbit|satellite|probe|space|rocket/, "orbiter"], [/mars|planet|moon|earth|globe/, "mars"], [/path|route|course|journey|voyage|trajectory/, "trajectory"],
     [/burn|fire|flame|crash|explo/, "burn"], [/ship|boat|vessel|sail|fleet|titanic|navy/, "ship"], [/tower|pyramid|monument|temple|castle|wall/, "tower"],
     [/crowd|people|army|soldier|worker|protest|riot/, "crowd"], [/gear|machine|engine|clock|factory|invent/, "gear"], [/doc|letter|treaty|law|paper|book|decree|record|telegram|note|contract/, "document"],
     [/city|town|street|building|skyline|village/, "city"], [/king|queen|emperor|man|woman|person|leader|portrait|face|president|general|inventor/, "portrait"],
@@ -328,12 +329,12 @@
     const ta = Math.min(F.cueText(s, F.arg(s, 0, ""), sp0), sp0 + 0.3), tb = Math.min(F.cueText(s, F.arg(s, 2, ""), F.lerp(sp0, sp1, 0.45)), F.lerp(sp0, sp1, 0.45));   // never two empty sheets
     const pa = F.tw(t, s.t0 - 0.1, s.t0 + 0.6, E.out3), pb = F.tw(t, s.t0 + 0.2, s.t0 + 0.9, E.out3), z = F.lerp(1, 1.06, e.p);
     g.save(); g.translate(W / 2, CY); g.scale(z, z); g.translate(-W / 2, -CY);
-    sheet(g, 300 - (1 - pa) * 700, CY - 60, 440, 640, -0.06, (g2) => {
+    sheet(g, (F.look ? 325 : 300) - (1 - pa) * 700, CY - 60, F.look ? 426 : 440, 640, -0.06, (g2) => {
       typed(g2, F.arg(s, 0, "").toUpperCase(), -180, -230, F.seg(t, s.t0, s.t0 + 0.4), 44); typed(g2, F.arg(s, 1, ""), -180, -100, F.seg(t, ta + 0.4, ta + 1.4), 52, C.ink);
-      g2.save(); g2.translate(-20, 120); g2.scale(0.42, 0.42); plate(g2, F.kv(s, "a", "document"), F.seg(t, s.t0 - 0.2, s.t0 + 0.9), t); g2.restore(); });
-    sheet(g, 780 + (1 - pb) * 700, CY + 40, 440, 640, 0.05, (g2) => {
+      g2.save(); g2.translate(-6, F.look ? 110 : 120); g2.scale(F.look ? 0.5 : 0.42, F.look ? 0.5 : 0.42); plate(g2, F.kv(s, "a", "document"), F.seg(t, s.t0 - 0.2, s.t0 + 0.9), t); g2.restore(); });
+    sheet(g, (F.look ? 755 : 780) + (1 - pb) * 700, CY + 40, F.look ? 426 : 440, 640, 0.05, (g2) => {
       typed(g2, F.arg(s, 2, "").toUpperCase(), -180, -230, F.seg(t, s.t0 + 0.6, s.t0 + 1), 44); typed(g2, F.arg(s, 3, ""), -180, -100, F.seg(t, tb + 0.4, tb + 1.4), 52, C.ink);
-      g2.save(); g2.translate(0, 120); g2.scale(0.3, 0.3); plate(g2, F.kv(s, "b", "document"), F.seg(t, s.t0 + 0.5, s.t0 + 1.9), t); g2.restore(); });
+      g2.save(); g2.translate(0, F.look ? 110 : 120); g2.scale(F.look ? 0.44 : 0.3, F.look ? 0.44 : 0.3); plate(g2, F.kv(s, "b", "document"), F.seg(t, s.t0 + 0.5, s.t0 + 1.9), t); g2.restore(); });
     g.restore();
     // red-pencil "≠" scribbled between them
     const ne = F.seg(t, tb + 1.0, tb + 1.8);

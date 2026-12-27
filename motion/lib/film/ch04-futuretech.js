@@ -191,7 +191,8 @@
     F.text(g, txt, x, y, { family: FONT.n, size, weight: 700, color: F.rgba(col, alpha), align: "center", shadow: col, blur: 30 });
     g.restore();
   };
-  const view = (t, s, e, o = {}) => ({ yaw: (o.yaw || 0.5) + t * 0.35, pitch: F.lerp(o.p0 == null ? 0.55 : o.p0, o.p1 == null ? 0.3 : o.p1, E.io2(e.p)),
+  const view = (t, s, e, o = {}) => ({ yaw: F.look ? 0.6 * Math.sin(t * 0.8 + s.i * 1.7) : (o.yaw || 0.5) + t * 0.35,   // it swings, so a flat screen is never seen edge-on
+    pitch: F.lerp(o.p0 == null ? 0.55 : o.p0, o.p1 == null ? 0.3 : o.p1, E.io2(e.p)),
     z: F.lerp(o.z0 || 0.9, o.z1 || 1.12, E.io2(e.p)), cy: o.cy || CY, dz: 0 });
   const outOf = (t, s) => F.look ? F.seg(t, s.t1 - 0.12, s.t1 + 0.5) : F.seg(t, s.t1 - 0.45, s.t1 + 0.2);
 
@@ -337,7 +338,7 @@
       g.strokeStyle = F.rgba(lit ? (k === at ? C.mint : C.uv) : C.lav, lit ? 0.9 : 0.25); g.lineWidth = 34 * pts[0][2]; g.lineCap = "butt";
       g.beginPath(); pts.forEach(([x, y], i) => (i ? g.lineTo(x, y) : g.moveTo(x, y))); g.stroke();
       const [lx, ly] = proj([(R + 110) * Math.cos(ang(k)), 0, -(R + 110) * Math.sin(ang(k)) - 120], v);
-      F.text(g, stages[k].toUpperCase(), lx, ly + 10, { family: FONT.n, size: 30, weight: 700, color: F.rgba(k === at ? C.mint : C.lav, (k === at ? 1 : 0.55) * q), align: "center" });
+      F.text(g, stages[k].toUpperCase(), lx, ly + (F.look && (k === 0 || k === n - 1) ? 58 : 10), { family: FONT.n, size: 30, weight: 700, color: F.rgba(k === at ? C.mint : C.lav, (k === at ? 1 : 0.55) * q), align: "center" });
     }
     // needle sweeps past the target, settles back
     const sw = F.tw(t, sp0 + 0.6, sp0 + 2.2, E.spring), na = F.lerp(a0, ang(at), sw);

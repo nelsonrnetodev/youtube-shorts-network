@@ -84,11 +84,11 @@
       treat(g, W / 2, 1000 + 8 * Math.sin(t * 2), 5.6 * (0.9 + 0.1 * E.back(F.seg(t, s.t0, s.t0 + 0.5))), t);
       [170, 400, 690, 920].forEach((x, k) => blob(g, x, FLOOR + 40 + (k % 2) * 26 - Math.abs(Math.sin(t * 4 + k)) * 14, 74, BODY[(k + s.i) % BODY.length], t, { seed: k + 3, look: (W / 2 - x) / 420, mouth: k % 2 ? mouth : 0 }));
     } else if (v === 2) {   // face to face over the table
-      table(170, 740); blob(g, 230, 960, 128, C.sky, t, { look: 0.9, tilt: wob, seed: 1, mouth }); blob(g, 850, 960, 128, C.blush, t, { look: -0.9, tilt: -wob, seed: 4, mouth: mood == null ? -mouth : mouth }); treat(g, W / 2, 960, 2.6, t); dial(W / 2, 560);
+      table(170, 740); blob(g, F.look ? 285 : 230, 960, 124, C.sky, t, { look: 0.9, tilt: wob, seed: 1, mouth }); blob(g, F.look ? 795 : 850, 960, 124, C.blush, t, { look: -0.9, tilt: -wob, seed: 4, mouth: mood == null ? -mouth : mouth }); treat(g, W / 2, 960, F.look ? 2.3 : 2.6, t); dial(W / 2, 560);
     } else if (v === 3) {   // close-up, mirrored: the face fills one side
-      blob(g, 790, FLOOR + 60, 270, C.butter, t, { look: -0.9 + Math.sin(t * 3) * 0.1, tilt: wob * 0.6, seed: 2, mouth }); treat(g, 290, FLOOR - 10, 4.6, t); thought(640, 400, 700); dial(210, 470);
+      blob(g, 790, FLOOR + 60, 270, C.butter, t, { look: -0.9 + Math.sin(t * 3) * 0.1, tilt: wob * 0.6, seed: 2, mouth }); treat(g, 290, FLOOR - 10, 4.6, t); thought(640, 400, 700); dial(F.look ? 290 : 210, 470);
     } else {
-      table(200, 680); blob(g, 380, 960, 150, C.sky, t, { look, tilt: wob, seed: 1, mouth }); treat(g, 720, 960, 3, t); dial(850, 540); thought(490, 650, 720);
+      table(200, 680); blob(g, 380, 960, 150, C.sky, t, { look, tilt: wob, seed: 1, mouth }); treat(g, 720, 960, 3, t); dial(F.look ? 770 : 850, 540); thought(490, 650, 720);
     }
     g.restore();
     pill(g, F.arg(s, 0, ""), W / 2, 340, F.seg(t, sp0 + 0.3, sp0 + 0.8), C.butter === C.wall ? C.mint : C.butter, 64);
@@ -108,9 +108,9 @@
     if (fl > 0 && fl < 1) F.each(4, Math.floor(fl * 20), (i, a) => { const k = (fl * 4 + i * 0.25) % 1; g.save(); g.translate(k * 300, -k * 260); g.rotate(k * 2); g.globalAlpha = 1 - k; g.fillStyle = "#FFFFFF"; F.rrect(g, -120, -100, 240, 200, 20); g.fill(); g.stroke(); g.restore(); });
     g.restore();
     const arrive = F.tw(t, s.t0, s.t0 + 1.2, E.out3);
-    blob(g, X(F.lerp(-160, 230, arrive)), FLOOR, 165, C.butter, t, { coat: true, seed: 3, look: 0.6 * mir, mouth: 1 });
+    blob(g, X(F.lerp(-160, F.look ? 275 : 230, arrive)), FLOOR, 165, C.butter, t, { coat: true, seed: 3, look: 0.6 * mir, mouth: 1 });
     // clipboard
-    g.save(); g.translate(X(F.lerp(-160, 230, arrive) + 135), FLOOR - 160); g.rotate(0.2 * mir); g.scale(1.5, 1.5); g.fillStyle = "#FFFFFF"; g.strokeStyle = C.ink; g.lineWidth = 5; F.rrect(g, -30, -45, 60, 80, 8); g.fill(); g.stroke(); g.restore();
+    g.save(); g.translate(X(F.lerp(-160, F.look ? 275 : 230, arrive) + 135), FLOOR - 160); g.rotate(0.2 * mir); g.scale(1.5, 1.5); g.fillStyle = "#FFFFFF"; g.strokeStyle = C.ink; g.lineWidth = 5; F.rrect(g, -30, -45, 60, 80, 8); g.fill(); g.stroke(); g.restore();
     treat(g, X(620), FLOOR, 2.1 * F.seg(t, cue, cue + 0.3), t); treat(g, X(830), FLOOR, 2.1 * F.seg(t, cue + 0.1, cue + 0.4), t);
     pill(g, F.arg(s, 1, ""), W / 2, 1300, F.seg(t, cue + 0.2, cue + 0.7), C.mint, 46, 0.02);
   };
@@ -160,10 +160,11 @@
       g.fillStyle = k ? C.butter : C.mint; g.strokeStyle = C.ink; g.lineWidth = 6; g.beginPath(); g.ellipse(x, y + 205, 120, 26, 0, 0, TAU); g.fill(); g.stroke(); });
     // left pan: little houses of different sizes; right pan: a flexing blob (willpower)
     const [lx, ly] = ends[1], [rx, ry] = ends[0];
-    [[-60, 70], [10, 100], [70, 55]].forEach(([dx, h], k) => { const x = lx + dx, y = ly + 190; g.fillStyle = BODY[k + 1]; g.strokeStyle = C.ink; g.lineWidth = 4; g.fillRect(x - 26, y - h, 52, h); g.strokeRect(x - 26, y - h, 52, h);
+    if (s.kv.item) treat(g, lx, ly + 192, 1.9, t);   // the thing itself lies on the pan
+    else [[-60, 70], [10, 100], [70, 55]].forEach(([dx, h], k) => { const x = lx + dx, y = ly + 190; g.fillStyle = BODY[k + 1]; g.strokeStyle = C.ink; g.lineWidth = 4; g.fillRect(x - 26, y - h, 52, h); g.strokeRect(x - 26, y - h, 52, h);
       g.beginPath(); g.moveTo(x - 34, y - h); g.lineTo(x, y - h - 34); g.lineTo(x + 34, y - h); g.closePath(); g.fillStyle = C.rose; g.fill(); g.stroke(); });
-    blob(g, rx, ry + 190, 56, C.blush, t, { seed: 2, mouth: 1 });
-    const inX = (txt, x) => { const h = F.measure(g, txt, { family: FONT.d, size: 40, weight: 800 }) / 2 + 150; return F.clamp(x, h, W - h); };   // the whole label stays in the frame, in any view
+    blob(g, rx, ry + 190, F.look ? 66 : 56, C.blush, t, { seed: 2, mouth: { sad: -1, neutral: 0 }[F.kv(s, "mood", "")] || (s.kv.mood === "neutral" ? 0 : 1) });
+    const inX = (txt, x) => { const h = F.measure(g, txt, { family: FONT.d, size: 40, weight: 800 }) / 2 + 195; return F.clamp(x, h, W - h); };   // the whole label stays in the frame, in any view
     pill(g, F.arg(s, 0, ""), inX(F.arg(s, 0, ""), lx), ly + 320, F.seg(t, F.cueText(s, F.arg(s, 0, "").split(" ")[0], sp0), F.cueText(s, F.arg(s, 0, "").split(" ")[0], sp0) + 0.4), C.mint, 40, 0.02);
     pill(g, F.arg(s, 1, ""), inX(F.arg(s, 1, ""), rx), ry + 320, F.seg(t, F.cueText(s, F.arg(s, 1, "").split(" ")[0], sp1 - 0.6), F.cueText(s, F.arg(s, 1, "").split(" ")[0], sp1 - 0.6) + 0.4), C.blush, 40, -0.02);
     pill(g, F.kv(s, "q", "And the other half?"), W / 2, 340, F.seg(t, sp0, sp0 + 0.4), C.butter, 54);

@@ -9,7 +9,7 @@ scenes:
     narration: "You are deep in a submarine. Something explodes outside. Is it war?"
   - direction: "[plate: No radio | nobody can say ; draw=document ; hit=can't ask anyone]"
     narration: "You can't ask anyone. At this depth, no radio reaches you."
-  - direction: "[plate: Above you | 11 destroyers ; draw=warship]"
+  - direction: "[plate: Above you | 11 destroyers ; draw=fleet]"
     narration: "It is October 1962, near Cuba. Above you wait 11 American destroyers and an aircraft carrier."
   - direction: "[plate: The captain | launch ; draw=portrait]"
     narration: "Another blast. The captain thinks the war has begun. He wants to fire a torpedo."

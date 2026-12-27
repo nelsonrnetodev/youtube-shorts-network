@@ -47,6 +47,9 @@
     }
     return { size: 44, lines: F.wrap(g, s, w, { ...o, size: 44 }), lh: 44 * lh };
   };
+  /** the same, but no line is left with one tiny word ("Room / 9") while a smaller size would hold it together */
+  const whole = (g, s, w, h, o) => { const lone = (l) => l.lines.length > 1 && l.lines.some((x) => x.replace(/[^\p{L}\p{N}]/gu, "").length < 3); let lay = layout(g, s, w, h, o); if (!lone(lay)) return lay;
+    for (let m = lay.size - 6; m > Math.max(100, lay.size * 0.55); m -= 6) { const l = layout(g, s, w, h, { ...o, max: m }); if (!lone(l)) return l; } return lay; };
   const plain = (s) => F.norm(s);
   const STOP = new Set("the a an of and to in on is it its that this for with was are by as at from or be you your but not than into about why how what who when did does do so then".split(" "));
   /** the word worth colouring: a figure, else the longest one */
@@ -61,7 +64,7 @@
     const T = theme(), q = { family: T.family, weight: T.weight, style: T.style || "normal", ls: T.ls || 0, max: o.max, lh: o.lh };
     o.full = o.full || full;
     s = T.upper || o.upper ? String(s).toUpperCase() : String(s);
-    const lay = layout(g, s, box.w, box.h, q), key = o.key === false ? "" : keyWord(s), space = F.measure(g, " ", { ...q, size: lay.size });
+    const lay = whole(g, s, box.w, box.h, q), key = o.key === false ? "" : keyWord(s), space = F.measure(g, " ", { ...q, size: lay.size });
     const top = box.y + (box.h - lay.lines.length * lay.lh) * (o.valign == null ? 0.5 : o.valign);
     let n = 0; const total = s.split(/\s+/).length, step = Math.min(0.09, 0.5 / total);
     lay.lines.forEach((line, r) => {
@@ -85,7 +88,7 @@
   const bufs = {};
   const buf = (k) => { const c = bufs[k] || (bufs[k] = F.canvas()), x = c.getContext("2d"); x.setTransform(1, 0, 0, 1, 0, 0); x.globalAlpha = 1; x.globalCompositeOperation = "source-over"; x.clearRect(0, 0, W, H); return [c, x]; };
   /** the film's picture at time t of shot s (what the posters show in their window) */
-  const picture = (s, t) => { const kit = F.kits[D.channel], [c, x] = buf("pic"), w = F.watch; F.watch = false; x.fillStyle = kit.ground || "#000"; x.fillRect(0, 0, W, H); F.drawShot(x, kit, s, t, true); F.watch = w; return c; };
+  const picture = (s, t) => { const kit = F.kits[D.channel], [c, x] = buf("pic"), w = F.watch; F.watch = false; F.posing = true; x.fillStyle = kit.ground || "#000"; x.fillRect(0, 0, W, H); F.drawShot(x, kit, s, t, true); F.watch = w; F.posing = false; return c; };
   const cover = (g, c, x, y, w, h, z = 1, fy = 0.42) => {   // draw c so it covers the box, centred on its subject
     const s = Math.max(w / W, h / H) * z, dw = W * s, dh = H * s; g.drawImage(c, x + (w - dw) / 2, F.clamp(y + h / 2 - dh * fy, y + h - dh, y), dw, dh);
   };
@@ -221,10 +224,15 @@
     if (v % 3 === 0) {   // a tilted band sweeps across
       g.save(); g.translate((1 - a) * -W * 1.2 + b * W * 1.2, 0); g.translate(W / 2, 800); g.rotate(-0.06); g.fillStyle = T.hot; g.fillRect(-W, -235, 2 * W, 470); g.fillStyle = T.bg; g.fillRect(-W, -262, 2 * W, 14); g.fillRect(-W, 248, 2 * W, 14);
       big(g, turn.text, lt, { x: -440, y: -190, w: 880, h: 380 }, { color: T.hotInk, max: 190, key: false }); g.restore();
-    } else if (v % 3 === 1) {   // full flash, one word at a time
+    } else if (v % 3 === 1) {   // full flash: the sentence builds up as it is said (a lone "THE" on the whole screen says nothing)
       g.save(); g.globalAlpha = Math.min(1, a * 2) * (1 - b); g.fillStyle = T.hot; g.fillRect(0, 0, W, H);
-      let w = turn.words[0]; for (const x of turn.words) if (t >= x.start - 0.05) w = x; const p = E.out3(F.seg(t, w.start - 0.05, w.start + 0.12)), s = w.text.replace(/[.,;:—]$/, ""), txt = T.upper ? s.toUpperCase() : s, z = F.fit(g, txt, W - 160, { family: T.family, weight: T.weight, size: 420, lo: 90 });
-      g.translate(W / 2, 830); g.scale(1.1 - 0.1 * p, 1.1 - 0.1 * p); F.text(g, txt, 0, z * 0.34, { family: T.family, weight: T.weight, style: T.style || "normal", size: z, align: "center", free: true, color: T.hotInk }); g.restore();
+      const q = { family: T.family, weight: T.weight, style: T.style || "normal", ls: T.ls || 0, max: 330, lh: 1.04 }, txt = T.upper ? turn.text.toUpperCase() : turn.text, lay = layout(g, txt, 900, 1000, q), z = lay.size, sp = F.measure(g, " ", { ...q, size: z });
+      let n = 0; lay.lines.forEach((line, r) => { const ws = line.split(/\s+/), wd = ws.map((w) => F.measure(g, w, { ...q, size: z })); let x = (W - wd.reduce((m, w) => m + w, 0) - sp * (ws.length - 1)) / 2;
+        const y = 800 - (lay.lines.length * lay.lh) / 2 + r * lay.lh + z * 0.8;
+        ws.forEach((w, k) => { const said = turn.words[Math.min(n, turn.words.length - 1)], p = E.out3(F.seg(t, said.start - 0.05, said.start + 0.12)), last = n >= turn.words.length - 1 || t < turn.words[n + 1].start - 0.05; n++;
+          if (p > 0) { g.save(); g.translate(x + wd[k] / 2, y - z * 0.34); const m = 1 + 0.1 * (1 - p); g.scale(m, m); F.text(g, w, 0, z * 0.34, { ...q, size: z, align: "center", free: true, color: T.hotInk, alpha: p * (last ? 1 : 0.62) }); g.restore(); }
+          x += wd[k] + sp; }); });
+      g.restore();
     } else {   // a card drops in and is thrown out
       g.save(); g.fillStyle = `rgba(0,0,0,${0.5 * a * (1 - b)})`; g.fillRect(0, 0, W, H); g.translate(W / 2, 800 - (1 - a) * 1200 + b * 1500); g.rotate(0.05 - 0.09 * a + b * 0.3); g.fillStyle = T.bg; F.rrect(g, -455, -290, 910, 580, 28); g.fill(); g.strokeStyle = T.hot; g.lineWidth = 16; g.stroke();
       big(g, turn.text, lt, { x: -400, y: -240, w: 800, h: 480 }, { color: T.ink, hi: T.hotText || T.hot, max: 190 }); g.restore();
@@ -238,8 +246,8 @@
     const text = F.arg(last, 0, ""); if (!text || text.split(/\s+/).length > 9) return null;
     const [a, b] = F.spoken(last), end = storyEnd, t0 = F.clamp(F.cueText(last, text, F.lerp(a, b, 0.5)) - 0.12, Math.max(last.t0 + 0.9, end - 3), Math.max(last.t0 + 0.9, end - 1.5));   // a phrase said early in a long last scene must not freeze the film
     // the picture beside the closing line is the scene that talks about it, else the film's first scene (never whatever sat in the middle)
-    const key = new Set(text.toLowerCase().match(/[a-z0-9]{4,}/g) || []), rate = (s) => new Set((s.text.toLowerCase().match(/[a-z0-9]{4,}/g) || []).filter((w) => key.has(w))).size;
-    const pool = D.shots.filter((s) => s !== last && s.kind !== "follow"), pic = pool.reduce((m, s) => (rate(s) > rate(m) ? s : m), pool[0] || last);
+    const key = new Set(text.toLowerCase().match(/[a-z0-9]{4,}/g) || []), rate = (s) => new Set(((s.text + " " + s.args.join(" ")).toLowerCase().match(/[a-z0-9]{4,}/g) || []).filter((w) => key.has(w))).size;
+    const pool = D.shots.filter((s) => s !== last && s.kind !== "follow"), pic = pool.reduce((m, s) => (rate(s) > rate(m) || (rate(m) > 0 && rate(s) === rate(m)) ? s : m), pool[0] || last);
     return { text, t0, pic };
   })();
   const drawPayoff = (g, t) => {
@@ -258,7 +266,8 @@
     const q = { family: T.family, weight: T.weight, style: T.style || "normal", ls: T.ls || 0, max: 150, lh: 1.12 }, txt = T.upper ? talk.text.toUpperCase() : talk.text, lone = (l) => l.lines.length > 1 && l.lines.some((s) => s.length < 4);
     let lay = layout(g, txt, 790, 620, q); for (let m = lay.size - 6; m > 88 && lone(lay); m -= 6) { const l = layout(g, txt, 790, 620, { ...q, max: m }); if (!lone(l)) lay = l; }   // no line of one tiny word
     const h = lay.lines.length * lay.lh + 150, y0 = 700 - h / 2, side = L.n % 2 ? 1 : -1;
-    g.save(); g.translate(W / 2 + side * (1 - a) * 900, 700); g.rotate(side * (0.02 + 0.12 * (1 - a))); g.translate(-W / 2, -700);
+    const live = 1 + 0.045 * F.seg(lt, 0.2, 3.4);   // the bubble keeps coming closer and breathes while it is read
+    g.save(); g.translate(W / 2 + side * (1 - a) * 900, 700 + Math.sin(lt * 2.4) * 9 * a); g.rotate(side * (0.02 + 0.12 * (1 - a)) + Math.sin(lt * 1.7) * 0.012 * a); g.scale(live, live); g.translate(-W / 2, -700);
     g.shadowColor = "rgba(0,0,0,0.35)"; g.shadowBlur = 40; g.shadowOffsetY = 16; g.fillStyle = fill; F.rrect(g, 90, y0, 900, h, 70); g.fill();
     const tx = side > 0 ? 800 : 280; g.beginPath(); g.moveTo(tx - 60, y0 + h - 4); g.lineTo(tx + side * 70, y0 + h + 96); g.lineTo(tx + 60, y0 + h - 4); g.closePath(); g.fill(); g.shadowColor = "transparent";
     let n = 0; const sp = F.measure(g, " ", { ...q, size: lay.size });   // every word is there to be read, and lights up as it is said
@@ -296,8 +305,13 @@
     const lo = { family: T.text || T.family, weight: T.textWeight || T.weight }; F.text(g, label, 48, 32, { ...lo, size: F.fit(g, label, 470, { ...lo, size: 94, lo: 40 }), align: "center", free: true, color: ink }); g.restore();
     const hp = E.out3(F.seg(lt, click - 0.55, click - 0.1)), ho = E.in3(F.seg(lt, click + 0.35, click + 0.8)); if (hp > 0 && ho < 1) hand(g, x + 150 + (1 - hp) * 420 + ho * 300, y + 30 + (1 - hp) * 520 + ho * 500, 1.5 * press);
   };
-  const drawFollow = (g, t) => {
+  const drawFollow = (g, t) => {   // the last picture never stands still either: it pushes in to the end
     if (!follow || t < follow.t0 - 0.12) return false;
+    const z = 1 + 0.05 * F.seg(t, follow.t0 + 0.2, D.total), r = Math.sin((t - follow.t0) * 1.8) * 0.007 * F.seg(t, follow.t0 + 0.2, follow.t0 + 0.8);
+    if (((L && L.follow) || "card") === "mini") return followStage(g, t);   // it films the frame itself, so it moves inside
+    const [c, x] = buf("follow"); x.clearRect(0, 0, W, H); x.drawImage(g.canvas, 0, 0); g.save(); g.setTransform(1, 0, 0, 1, 0, 0); g.drawImage(c, 0, 0); g.translate(W / 2, 960); g.rotate(r); g.scale(z, z); g.translate(-W / 2, -960); followStage(g, t); g.restore(); return true;
+  };
+  const followStage = (g, t) => {
     const T = theme(), lt = t - follow.t0 + 0.12, dur = D.total - follow.t0, a = E.out5(F.seg(lt, 0, 0.32)), style = (L && L.follow) || "card", line = F.arg(follow, 0, "") || "New video every day";
     const click = F.clamp(Math.max(F.cue(follow, "subscribe", follow.t0 + 0.8) - follow.t0 + 0.62, dur * 0.5), 0.8, Math.max(0.8, dur - 0.9)), name = D.name || "", nm = { family: T.family, weight: T.weight, style: T.style || "normal" };
     const nameZ = (w, z) => F.fit(g, name, w, { ...nm, size: z, lo: 40 });
@@ -308,8 +322,8 @@
       g.save(); g.beginPath(); g.arc(W / 2, 1090, 1700 * a, 0, F.TAU); g.clip(); g.fillStyle = T.hot; g.fillRect(0, 0, W, H); g.save(); g.translate(W / 2, 1090); for (let k = 0; k < 5; k++) { const r = ((k / 5 + t * 0.22) % 1); F.circle(g, 0, 0, 200 + r * 1000, null, F.rgba(T.hotInk, 0.16 * (1 - r)), 26); } g.restore();
       F.text(g, name, W / 2, 380, { ...nm, size: nameZ(860, 84), align: "center", color: T.hotInk, alpha: 0.85 }); big(g, line, lt - 0.08, { x: 90, y: 430, w: W - 180, h: 470 }, { color: T.hotInk, max: 190, key: false }); button(g, W / 2, 1090, 1.12, lt, click, { ...T, hot: T.bg, ink: T.hotInk }, T.hot); g.restore();
     } else if (style === "mini") {   // the film shrinks into a window and keeps playing
-      const [c, x] = buf("mini"); x.drawImage(g.canvas, 0, 0); g.fillStyle = T.bg; g.fillRect(0, 0, W, H); const w = F.lerp(W, 640, a), h = F.lerp(H, 640, a), xx = (W - w) / 2, y = F.lerp(0, 200, a);
-      g.save(); F.rrect(g, xx, y, w, h, 44 * a); g.clip(); cover(g, c, xx, y, w, h, 1, F.lerp(0.5, 0.42, a)); g.restore(); g.strokeStyle = T.hot; g.lineWidth = 14 * a; F.rrect(g, xx, y, w, h, 44); if (a > 0.02) g.stroke();
+      const [c, x] = buf("mini"); x.drawImage(g.canvas, 0, 0); g.fillStyle = T.bg; g.fillRect(0, 0, W, H); const grow = 640 + 50 * F.seg(lt, 0.4, dur), w = F.lerp(W, grow, a), h = F.lerp(H, grow, a), xx = (W - w) / 2, y = F.lerp(0, 200 - (grow - 640) * 0.8, a) + Math.sin(lt * 2.2) * 8 * a;
+      g.save(); F.rrect(g, xx, y, w, h, 44 * a); g.clip(); cover(g, c, xx, y, w, h, 1, F.lerp(0.5, 0.385, a)); g.restore(); g.strokeStyle = T.hot; g.lineWidth = 14 * a; F.rrect(g, xx, y, w, h, 44); if (a > 0.02) g.stroke();
       g.save(); g.globalAlpha = a; big(g, line, lt - 0.12, { x: 90, y: 880, w: W - 180, h: 250 }, { color: T.ink, hi: T.hotText || T.hot, max: 130 }); g.restore(); button(g, W / 2, 1265, 1.05, lt - 0.05, click, T); F.text(g, name, W / 2, 1440, { ...nm, size: nameZ(800, 58), align: "center", color: T.ink, alpha: 0.75 * a });
     } else {   // "rows": the channel name runs behind the button
       g.save(); g.beginPath(); g.rect(0, H * (1 - a), W, H); g.clip(); g.fillStyle = T.bg; g.fillRect(0, 0, W, H); const s = name + "  •  ", z = 118, w = F.measure(g, s, { ...nm, size: z });
@@ -321,7 +335,7 @@
 
   // ------------------------------------------------------------------ framing, punch-ins and cuts
   // the views of a beat: [zoom, roll, x, y of the point that goes to the middle]
-  const VIEWS = { close: [1.62, 0, 540, 800], left: [1.45, 0.02, 400, 770], right: [1.45, 0.02, 680, 770], low: [1.4, 0, 540, 960], roll: [1.16, 0.075, 540, 800], mark: [1.06, 0, 540, 800], near: [1.2, -0.03, 540, 800], tilt: [1.02, 0.04, 540, 800], far: [0.8, 0.03, 540, 800], macro: [2.5, 0.05, 420, 790], macro2: [2.1, 0.04, 670, 790] };
+  const VIEWS = { close: [1.62, 0, 540, 800], left: [1.45, 0.02, 400, 770], right: [1.45, 0.02, 680, 770], low: [1.4, 0, 540, 960], roll: [1.16, 0.075, 540, 800], mark: [1.06, 0, 540, 800], near: [1.2, -0.03, 540, 800], tilt: [1.02, 0.04, 540, 800], far: [0.88, 0.03, 540, 800], macro: [2.5, 0.05, 420, 790], macro2: [2.1, 0.04, 670, 790] };
   const beatAt = (t) => { let b = null; for (const x of D.beats || []) { if (t >= x.t0 && t < x.t1) b = x; } return b; };
   const viewOf = (s, t) => { const b = beatAt(t); return b && VIEWS[b.view] && b.t0 >= s.t0 - 0.05 && b.t0 < s.t1 ? b : null; };
   F.isReframed = (s, t) => { const b = L && viewOf(s, t); return !!b && !["mark", "far", "near"].includes(b.view); };
@@ -364,9 +378,9 @@
   /** this film's framing of every picture: [zoom, roll] (F.text keeps any label on screen) */
   F.framing = (s, t, still) => {
     const f = (L && FRAMES[L.frame]) || FRAMES.straight, b = still || !s ? null : viewOf(s, t);
-    if (!b) { const c = still || !L ? null : beatAt(t); return c && c.view === "card" && c.whole ? [1, 0] : f; }   // the card tilts by itself and shows the whole width
+    if (!b) { const c = still || !L ? null : beatAt(t); if (!c || (c.view === "card" && c.whole)) return c ? [1, 0] : f; const q = F.seg(t, c.t0, c.t1); return [f[0] * (1 + 0.045 * (c.v % 2 ? 1 - q : q)), f[1]]; }   // the card tilts by itself and shows the whole width
     let v = VIEWS[b.view]; const kit = F.kits[D.channel] || {}; if (b.view === "near" && kit.fitZoom) v = [kit.fitZoom(buf("beat")[1], s), v[1], v[2], v[3]];
-    const a = E.out5(F.seg(t, b.t0, b.t0 + 0.1)), creep = 1 + 0.035 * F.seg(t, b.t0, b.t1), sd = b.v % 2 ? 1 : -1;
+    const a = E.out5(F.seg(t, b.t0, b.t0 + 0.1)), creep = 1 + (b.view === "near" ? 0.035 : 0.055) * F.seg(t, b.t0, b.t1), sd = b.v % 2 ? 1 : -1;
     return [F.lerp(f[0] * 1.02, v[0] * creep, a), F.lerp(f[1], v[1] * sd, a), F.lerp(W / 2, v[2], a), F.lerp(800, v[3], a)];
   };
   /** zoom of shot s at time t: each new sentence snaps to another framing, and the picture creeps in between */
