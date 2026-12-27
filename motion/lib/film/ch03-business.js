@@ -203,12 +203,14 @@
     }
     g.restore();
   };
+  /** a count of things (copies, cars), not money: the things themselves pile up */
+  const things = (s) => s.kv.obj && !/[$€£]|dollar/i.test(`${s.kv.unit || ""} ${F.arg(s, 0, "")} ${F.arg(s, 1, "")}`);
   const world = (g, t, cam, cur) => {
     table(g, cam);
     F.cam(g, { ...cam, oy: OY }, 1, () => {
       tape(g, cam, t);
       for (const a of ANCH) {
-        const s = a.s; if (F.look && ((s.kind === "span" && s === cur && s.kv.a && s.kv.b) || (s.kind === "stack" && s.kv.obj))) continue;   // the two things compared have the table to themselves
+        const s = a.s; if (F.look && ((s.kind === "span" && s === cur && s.kv.a && s.kv.b) || (s.kind === "stack" && things(s)))) continue;   // the two things compared have the table to themselves
         if (Math.abs(a.x - cam.x) > 1600 / (cam.z || 1)) continue;
         if (t < s.t0 - 0.2 && s !== cur) continue;
         const p = F.seg(t, s.t0 + 0.15, s.t0 + 1.4), obj = OBJ_OF(s);
@@ -266,12 +268,12 @@
     const [sp0, sp1] = F.spoken(s), a = (F.parseNum(F.arg(s, 0, "1")) || { v: 1 }).v, b = (F.parseNum(s.kv.vs || "0") || { v: 0 }).v;
     const cam = camAt(s.i, 0, 60, F.lerp(0.95, 1.05, e.p)); world(g, t, cam, s);
     const said = F.look ? F.cue(s, F.num((F.parseNum(F.arg(s, 0, "")) || { v: 0 }).v), sp1 - 0.6) : sp1, p = F.tw(t, sp0 + 0.2 - (F.look ? 0.6 : 0), Math.min(sp1 - 0.3, said + 0.5), E.io2);   // the count is over when the number is said
-    if (F.look && s.kv.obj) {   // the things themselves pile up on the table, not coins (copies are books, not money)
+    if (F.look && things(s)) {   // the things themselves pile up on the table, not coins (copies are books, not money)
       const N = 12, order = [5, 6, 1, 2, 9, 10, 4, 7, 0, 3, 8, 11];
       order.forEach((c, k) => { const q = F.seg(p * (N + 1), k, k + 1); if (q <= 0 && k) return; const x = W / 2 + ((c % 4) - 1.5) * 222, y = 560 + Math.floor(c / 4) * 270, z = 0.52 * (k ? E.back(q) : 1);
         g.save(); g.translate(x, y); g.rotate(((c * 37) % 9 - 4) * 0.025 + Math.sin(t * 1.6 + c) * 0.015); g.scale(z, z); drawObj(g, s.kv.obj, 1, t, ""); g.restore(); });
     }
-    const mx = Math.max(a, b, 1), stacks = F.look && s.kv.obj ? [] : b ? [[-200, a], [200, b]] : [[0, a]];
+    const mx = Math.max(a, b, 1), stacks = F.look && things(s) ? [] : b ? [[-200, a], [200, b]] : [[0, a]];
     F.cam(g, { ...cam, oy: OY }, 1, () => stacks.forEach(([dx, v]) => {
       const n = Math.max(1, Math.round((v / mx) * 26 * p));
       g.save(); g.translate(s.i * STEP + dx, 300); shadow(g, 200, 70, 0);

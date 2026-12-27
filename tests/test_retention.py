@@ -241,7 +241,7 @@ def test_new_scene_keys_are_offered_to_the_writer_and_drawn():
 
 def test_what_is_counted_is_what_is_drawn():
     src = {c: (ROOT / f"motion/lib/film/{c}.js").read_text(encoding="utf-8") for c in ("ch03-business", "ch05-history", "ch10-psychology")}
-    assert "obj=" in fc.CATALOG["ch03-business"]["stack"][0] and 's.kind === "stack" && s.kv.obj' in src["ch03-business"]
+    assert "obj=" in fc.CATALOG["ch03-business"]["stack"][0] and 's.kind === "stack" && things(s)' in src["ch03-business"]
     assert "PLATES.fleet" in src["ch05-history"] and "PLATES.warship" in src["ch05-history"]
     assert "item=" in fc.CATALOG["ch10-psychology"]["scale"][0] and "if (s.kv.item) treat(" in src["ch10-psychology"]
 
