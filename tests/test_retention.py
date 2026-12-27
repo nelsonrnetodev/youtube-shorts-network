@@ -131,6 +131,20 @@ def test_words_charts_and_timelines_are_never_cropped(channel, n):
             assert b["view"] != "bands"                                     # strips cut names in half
 
 
+def test_a_thing_that_is_alone_is_not_shown_three_times():
+    """2026-12-27: "completely alone", and the strips drew three warships."""
+    from core.production.motion.beats import LONELY
+    for said in ("This Dutch warship is completely alone.", "The last ship out of Java.", "One small ship."):
+        assert LONELY.search(said), said
+    assert not LONELY.search("The crew cut down trees.")
+    for channel in CHANNELS:
+        for n in range(1, 8):
+            p = plan(channel, retention.example(channel)["scenes"], n)
+            for b in beats(p):
+                sc = next(s for s in p["scenes"] if s["start"] - 0.06 <= b["t0"] < s["end"])
+                assert b["view"] != "bands" or not LONELY.search(sc["text"]), (channel, sc["text"])
+
+
 def test_the_opening_changes_under_the_viewer_within_a_second():
     from core.production.motion.film import second_blow
     assert second_blow({"words": words("This part of your seat belt works once", 0.1, 0.3)}) == pytest.approx(1.0)

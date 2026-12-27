@@ -22,6 +22,7 @@ OPENING = 2.0       # the opening poster has the screen until about here
 # Views in the order they are used; every channel starts at another place in the list, every film too
 FRAMINGS = ["close", "wide", "left", "low", "wide", "right", "roll"]
 PLATES = ["bands", "card", "mark"]
+LONELY = re.compile(r"\b(alone|lone|lonely|single|one|two|three|last|only)\b", re.I)      # three strips would show three of a thing the words count
 SPECIAL = {"ch08-words": {"names": "figures", "framings": ["near", "roll", "near", "wide"], "plates": ["card", "invert", "card"]},   # the word is the picture
            "ch07-maps": {"plates": ["card", "mark"], "fit": True},      # strips cut the place names in half
            "ch09-horror": {"framings": ["close", "wide", "left", "low", "right"], "plates": ["blackout"], "every": 11.0, "names": False}}
@@ -136,7 +137,7 @@ def beats(plan: dict, turn: dict | None = None, talk: dict | None = None) -> lis
             if k:   # the scene's first view is the picture itself, cut in by the film's own transition
                 if k % 3 == 2 and free and not (sc["type"] in empty and not whole and plates[p % len(plates)] in ("bands", "card")) and last_plate != sc["type"] + str(si):
                     view, last_plate, p = plates[p % len(plates)], sc["type"] + str(si), p + 1
-                    if view == "bands" and whole:
+                    if view == "bands" and (whole or LONELY.search(sc["text"])):
                         view = "card"
                 else:
                     view, f = framings[f % len(framings)], f + 1
