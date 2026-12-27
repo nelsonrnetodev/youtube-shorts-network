@@ -95,6 +95,59 @@
     g.putImageData(img, 0, 0);
   });
 
+  // ---------------------------------------------------------------- the real Earth (Natural Earth coastlines, public domain)
+  /** latitude/longitude colour map, painted once: sea, green and dry land, ice, a little cloud */
+  let EARTH = null;
+  const earthMap = () => {
+    if (EARTH) return EARTH;
+    const w = 2048, h = 1024, c = F.canvas(w, h), g = c.getContext("2d", { willReadFrequently: true }), T = window.WORLD, [kx, ky] = T.transform.scale, [dx, dy] = T.transform.translate;
+    const arcs = T.arcs.map((a) => { let x = 0, y = 0; return a.map(([p, q]) => [((x += p) * kx + dx + 180) / 360 * w, (90 - ((y += q) * ky + dy)) / 180 * h]); });
+    const ring = (ids) => {   // a coast that crosses the date line runs on past the edge of the map; one that circles the pole is closed along it
+      let px = null, off = 0, sx = 0;
+      for (const id of ids) { const a = id < 0 ? arcs[~id].slice().reverse() : arcs[id]; a.forEach(([x, y], k) => {
+        if (px === null) { g.moveTo(x, y); sx = px = x; return; } if (!k) return;
+        if (x + off - px > w / 2) off -= w; else if (x + off - px < -w / 2) off += w; px = x + off; g.lineTo(px, y); }); }
+      if (Math.abs(px - sx) > w / 2) { g.lineTo(px, h + 4); g.lineTo(sx, h + 4); }
+      g.closePath();
+    };
+    const sea = g.createLinearGradient(0, 0, 0, h); [[0, "#2B62B8"], [0.25, "#1D52B4"], [0.5, "#1C5FC4"], [0.75, "#1A4DAA"], [1, "#2B62B8"]].forEach(([k, q]) => sea.addColorStop(k, q)); g.fillStyle = sea; g.fillRect(0, 0, w, h);
+    const soil = g.createLinearGradient(0, 0, 0, h); [[0, "#E9F1F5"], [0.1, "#A9BFA6"], [0.17, "#5E9A5C"], [0.3, "#6FA653"], [0.355, "#CDB477"], [0.42, "#C9A964"], [0.46, "#5FA04E"], [0.54, "#3F9148"], [0.6, "#8FAF5C"], [0.65, "#C2A468"], [0.72, "#7FA65A"], [1, "#F2F7FA"]].forEach(([k, q]) => soil.addColorStop(k, q));
+    for (const f of T.objects.countries.geometries) {
+      const ice = /^(Greenland|Antarctica)$/.test((f.properties || {}).name || ""); g.fillStyle = g.strokeStyle = ice ? "#F2F7FA" : soil; g.lineWidth = 1.2;
+      for (const o of [-w, 0, w]) { g.save(); g.translate(o, 0); g.beginPath(); (f.type === "Polygon" ? [f.arcs] : f.arcs || []).forEach((poly) => poly.forEach(ring)); g.fill("evenodd"); g.stroke(); g.restore(); }
+    }
+    const img = g.getImageData(0, 0, w, h), d = img.data, cl = new Float32Array(512 * 256);
+    for (let y = 0; y < 256; y++) for (let x = 0; x < 512; x++) { const n = (q) => F.fbm(q / 40, y / 22, 77, 4), e = F.clamp((x - 420) / 92), v = e ? n(x) * (1 - e) + n(x - 512) * e : n(x); cl[y * 512 + x] = F.clamp((v - 0.12) * 2.4); }
+    for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) {
+      const k = (y * w + x) * 4, n = F.noise(x / 26, y / 26, 5) * 0.14 + 0.72, u = x / 4, v = y / 4, x0 = u | 0, y0 = Math.min(254, v | 0), fx = u - x0, fy = v - y0, at = (p, q) => cl[q * 512 + (p % 512)];
+      const a = ((at(x0, y0) * (1 - fx) + at(x0 + 1, y0) * fx) * (1 - fy) + (at(x0, y0 + 1) * (1 - fx) + at(x0 + 1, y0 + 1) * fx) * fy) * 0.5;
+      for (let q = 0; q < 3; q++) d[k + q] = d[k + q] * n * (1 - a) + 255 * a;
+    }
+    return (EARTH = { w, h, d });
+  };
+  const DISC = {};
+  /** the globe seen from outside: turned by `rot`, its axis leaning `lean` to the right, the north tipped `nod` towards the viewer */
+  const globe = (g, x, y, r, rot, lean, nod) => {
+    const M = earthMap(), scale = Math.hypot(g.getTransform().a, g.getTransform().b), N = [96, 240, 480, 720, 900].find((v) => v >= r * 2 * scale * 0.9) || 900, key = [N, lean, nod].join();
+    let D = DISC[key];
+    if (!D) {   // where each point of the disc lies on the globe: worked out once
+      const c = F.canvas(N, N), q = c.getContext("2d"), img = q.createImageData(N, N), lat = new Float32Array(N * N), lon = new Float32Array(N * N), cl = Math.cos(lean), sl = Math.sin(lean), cn = Math.cos(nod), sn = Math.sin(nod);
+      for (let j = 0; j < N; j++) for (let i = 0; i < N; i++) {
+        const u = (i + 0.5) / N * 2 - 1, v = 1 - (j + 0.5) / N * 2, k = j * N + i, rr = u * u + v * v; if (rr > 1.02) { lat[k] = -9; continue; }
+        const z = Math.sqrt(Math.max(0, 1 - rr)), a = u * cl - v * sl, b = u * sl + v * cl, b2 = b * cn + z * sn, z2 = z * cn - b * sn;
+        lat[k] = (0.5 - Math.asin(F.clamp(b2, -1, 1)) / Math.PI) * (M.h - 1); lon[k] = (Math.atan2(a, z2) / TAU + 0.5) * M.w; img.data[k * 4 + 3] = 255;
+      }
+      D = DISC[key] = { c, q, img, lat, lon };
+    }
+    const o = D.img.data, sh = ((rot / TAU) % 1 + 1) % 1 * M.w, W1 = M.w - 1;
+    for (let k = 0; k < N * N; k++) {
+      const la = D.lat[k]; if (la < 0) continue;
+      const lo = D.lon[k] + sh, x0 = lo | 0, y0 = la | 0, fx = lo - x0, fy = la - y0, A = (y0 * M.w + (x0 & W1)) * 4, B = (y0 * M.w + ((x0 + 1) & W1)) * 4, dn = y0 < M.h - 1 ? M.w * 4 : 0, p = k * 4;
+      for (let q = 0; q < 3; q++) { const m = M.d[A + q] + (M.d[B + q] - M.d[A + q]) * fx, n = M.d[A + dn + q] + (M.d[B + dn + q] - M.d[A + dn + q]) * fx; o[p + q] = m + (n - m) * fy; }
+    }
+    D.q.putImageData(D.img, 0, 0); g.drawImage(D.c, x - r, y - r, 2 * r, 2 * r);
+  };
+
   /** draw a lit sphere. o: {rot, light (radians, direction of the sun), lit (0..1 terminator sweep), atmos} */
   const sphere = (g, type, x, y, r, t, o = {}) => {
     if (r < 0.6) { F.circle(g, x, y, Math.max(r, 0.6), C.cream); return; }
@@ -104,11 +157,12 @@
     if (type === "craft") return craft(g, x, y, r, t);
     if (type === "astronaut") return astronaut(g, x, y, r, t);
     const rot = (o.rot == null ? t * 0.06 : o.rot), light = o.light == null ? -2.4 : o.light, lit = o.lit == null ? 1 : o.lit;
-    const tex = surface(type), half = tex.width / 2;
+    const real = type === "earth" && F.look && window.WORLD, tex = real ? null : surface(type), half = real ? 0 : tex.width / 2;
     if (type === "saturn") rings(g, x, y, r, true);
     g.save(); g.beginPath(); g.arc(x, y, r, 0, TAU); g.clip();
     const n = Math.max(24, Math.min(1400, Math.round(r / 1.3)));
-    for (let k = 0; k < n; k++) {
+    if (real) globe(g, x, y, r, rot - 0.25, 0.409, o.nod == null ? 0.3 : o.nod);   // 23.4 degrees: Earth is never drawn upright
+    for (let k = 0; k < n && !real; k++) {
       const u1 = -1 + (2 * k) / n, u2 = -1 + (2 * (k + 1)) / n, um = (u1 + u2) / 2;
       // cull in canvas units with a wide margin: a camera (zoom, parallax) can bring these strips on screen
       const M = g.getTransform(), ca = M.a * (x + u2 * r) + M.c * y + M.e, cb = M.a * (x + u1 * r) + M.c * y + M.e, tilt = Math.abs(M.c) * r;   // where it lands on the canvas: a travelling camera draws worlds far from 0
@@ -118,7 +172,7 @@
       const hh = r * Math.sqrt(Math.max(0, 1 - um * um)) + 1.5;
       g.drawImage(tex, c, 0, dc, tex.height, x + u1 * r, y - hh, (u2 - u1) * r + 0.8, hh * 2);
     }
-    if (type === "earth") {
+    if (type === "earth" && !real) {
       const cl = clouds(), cr = rot * 1.25 + 0.6;
       g.globalAlpha = 0.62;
       for (let k = 0; k < n; k++) {
@@ -290,7 +344,8 @@
       sphere(g, type, W / 2, CY, r, t, { lit });
       reticle(g, W / 2, CY, r + 40, t, F.tw(t, s.t0 + 0.4, s.t0 + 1.4));
       const lt = F.cueText(s, F.arg(s, 1, name), sp0 + 0.6);
-      leader(g, W / 2 + r * 0.55, CY + r * 0.83, 250, CY + r + 160, F.seg(t, lt - 0.1, lt + 0.5));
+      const lb = F.arg(s, 1, "");   // a line that points at no label is not drawn
+      if (!F.look || (lb && !F.reframed)) leader(g, W / 2 + r * 0.55, CY + r * 0.83, 250, CY + r + 160, F.seg(t, lt - 0.1, lt + 0.5));
     });
     const lt = F.cueText(s, F.arg(s, 1, name), sp0 + 0.6);
     label(g, name, F.arg(s, 1, ""), 120, CY + 520, F.seg(t, lt, lt + 0.7));
@@ -362,11 +417,12 @@
   /** [orbit: Earth | ISS | label] — something circles a world; the camera tilts the plane as it goes */
   shots.orbit = (g, s, t, e) => {
     const cn = F.arg(s, 0, "Earth"), on = F.arg(s, 1, "craft"), ct = typeOf(cn, s.kv.center), ot = typeOf(on, s.kv.orbiter || "craft");
-    const tilt = F.lerp(0.22, 0.42, F.smooth(e.p)), rx = 400, ry = rx * tilt, cx = W / 2, cy = CY, r = 190;
+    const tilt = F.lerp(0.22, 0.42, F.smooth(e.p)), rx = F.look ? 365 : 400, ry = rx * tilt, cx = W / 2, cy = CY, r = F.look ? 172 : 190;
     const cam = CAM(0, 0, F.lerp(0.95, 1.08, e.p), F.lerp(-0.08, 0.05, e.p));
     sky(g, t, cam);
     F.cam(g, cam, 1, () => {
-      const ang = (t - s.t0) * 0.9 + 0.4, ox = cx + Math.cos(ang) * rx, oy = cy + Math.sin(ang) * ry, front = Math.sin(ang) > 0;
+      const ang = F.look ? F.lerp(-0.35, Math.PI + 0.35, F.seg(t, s.t0, s.t1)) : (t - s.t0) * 0.9 + 0.4,   // it passes in front of the star, never hidden behind it
+        ox = cx + Math.cos(ang) * rx, oy = cy + Math.sin(ang) * ry, front = Math.sin(ang) > 0;
       const ring = (half) => { g.beginPath(); g.ellipse(cx, cy, rx, ry, 0, half ? 0 : Math.PI, half ? Math.PI : TAU); g.strokeStyle = F.rgba(C.cyan, 0.7); g.lineWidth = 2.5; g.setLineDash([10, 12]); g.stroke(); g.setLineDash([]); };
       ring(false);
       // trail behind the orbiter
@@ -377,7 +433,7 @@
       if (front) sphere(g, ot, ox, oy, 46, t);
       // falling-around arrows: velocity (cyan) and pull (amber)
       const pa = F.tw(t, F.cueText(s, F.arg(s, 2, on), s.t0 + 1), F.cueText(s, F.arg(s, 2, on), s.t0 + 1) + 0.6);
-      if (pa > 0) {
+      if (pa > 0 && (!F.look || /fall|pull|gravity|speed|sideways|miss/i.test(s.text || F.arg(s, 2, "")))) {   // the two arrows only where the words are about them
         const vx = -Math.sin(ang) * rx, vy = Math.cos(ang) * ry, vl = Math.hypot(vx, vy);
         F.stroke(g, [[ox, oy], [ox + vx / vl * 150 * pa, oy + vy / vl * 150 * pa]], C.cyan, 5);
         F.stroke(g, [[ox, oy], [F.lerp(ox, cx, 0.32 * pa), F.lerp(oy, cy, 0.32 * pa)]], C.amber, 5);
@@ -532,7 +588,7 @@
     const type = typeOf(s.kv.body || F.arg(s, 1, "")), num = F.parseNum(F.arg(s, 0, "0")) || { v: 0, dec: 0, head: "", tail: "" }, [sp0, sp1] = F.spoken(s);
     const cam = CAM(0, F.lerp(40, 0, e.p), F.lerp(1.0, 1.1, e.p));
     sky(g, t, cam);
-    F.cam(g, cam, 0.6, () => sphere(g, type, W / 2, CY + 760, 900, t, { lit: 1, rot: t * 0.02 }));
+    F.cam(g, cam, 0.6, () => sphere(g, type, W / 2, CY + 760, 900, t, { lit: 1, rot: t * 0.02, nod: -0.75 }));
     const p = F.tw(t, sp0 + 0.1, Math.min(sp1, sp0 + 2.2), E.out3), cx = W / 2, cy = CY - 120;
     g.save(); g.strokeStyle = F.rgba(C.cream, 0.18); g.lineWidth = 18; g.beginPath(); g.arc(cx, cy, 260, Math.PI * 0.75, Math.PI * 2.25); g.stroke();
     g.strokeStyle = C.cyan; g.beginPath(); g.arc(cx, cy, 260, Math.PI * 0.75, Math.PI * 0.75 + Math.PI * 1.5 * p); g.stroke();

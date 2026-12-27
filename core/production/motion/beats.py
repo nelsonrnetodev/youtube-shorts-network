@@ -28,7 +28,7 @@ SPECIAL = {"ch08-words": {"names": "figures", "framings": ["near", "roll", "near
            "ch09-horror": {"framings": ["close", "wide", "left", "low", "right"], "plates": ["blackout"], "every": 11.0, "names": False}}
 # Pictures that say something only when they are seen whole (a word, a chart, a timeline, a comparison): they are
 # tilted, brought nearer and put on a card, never cropped to a corner or cut in strips.
-WHOLE = {"ch01-space": {"scale", "lineup", "fill", "reveal"}, "ch02-engineering": {"scale", "load", "reveal"}, "ch03-business": {"span", "flow", "stack"},
+WHOLE = {"ch01-space": {"orbit", "scale", "lineup", "fill", "reveal"}, "ch02-engineering": {"scale", "load", "reveal"}, "ch03-business": {"span", "flow", "stack"},
          "ch04-futuretech": {"bars", "energy", "date", "meter"}, "ch05-history": {"split", "measure"}, "ch06-food": {"gauge", "heat", "reveal"},
          "ch07-maps": {"swap", "seal", "area", "count"}, "ch08-words": {"word", "morph", "tally", "scene", "reveal"},
          "ch10-psychology": {"wait", "scale", "link", "reveal", "date"}}

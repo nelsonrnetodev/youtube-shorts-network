@@ -105,6 +105,11 @@
     return proj;
   };
   // fit a window around the place, not the whole countries (some include far-away islands)
+  /** where a country's name goes: its mainland, or the largest part of it that is on this map (French Guiana on a map of South America) */
+  const inView = (f, proj) => {
+    const c = d3.geoCentroid(mainland(f)), on = ([x, y]) => x > 0 && x < W && y > 200 && y < 1450; if (!F.look || on(proj(c)) || f.geometry.type !== "MultiPolygon") return c;
+    let best = c, ba = 0; for (const p of f.geometry.coordinates) { const q = { type: "Polygon", coordinates: p }, a = d3.geoArea(q), m = d3.geoCentroid(q); if (a > ba && on(proj(m))) { ba = a; best = m; } } return best;
+  };
   const region = (key, names, lon, lat, span = 2.2) => {
     const fs = names.map(byName).filter(Boolean), box = { type: "MultiPoint", coordinates: [[lon - span, lat - span * 0.62], [lon + span, lat + span * 0.62]] };
     const proj = d3.geoMercator().fitExtent([[60, 300], [W - 60, 1380]], box);
@@ -175,11 +180,26 @@
   const shots = {};
   /** [locate: Baarle-Hertog | Belgian town ; lon=4.93 ; lat=51.44 ; focus=Belgium,Netherlands] */
   /** a country keeps its colour through the whole film (by the order the film names them), so the viewer never relearns the map */
+  let SIDE = null;
   const sides = (names) => {
     if (!F.look) return (n, k) => k % 2;
-    const order = []; for (const q of F.data.shots) for (const n of [...list(q.kv.focus || ""), q.kv.a, q.kv.b]) if (n && !order.includes(n)) order.push(n);
-    const all = names.map((n) => order.indexOf(n) % 2), same = names.length > 1 && all.every((v) => v === all[0]);
-    return (n, k) => (same || !order.includes(n) ? k % 2 : order.indexOf(n) % 2);
+    if (!SIDE) {   // two countries shown against each other always get two colours; the others alternate
+      SIDE = {}; const sets = F.data.shots.map((q) => [...new Set([...list(q.kv.focus || ""), q.kv.a, q.kv.b].map((n) => { const f = n && byName(n); return f && f.properties.name; }).filter(Boolean))]);
+      const pairs = sets.filter((x) => x.length === 2); let grew = true;
+      while (grew) { grew = false; for (const [a, b] of pairs) { if (SIDE[a] == null && SIDE[b] == null) continue; if (SIDE[a] == null) { SIDE[a] = 1 - SIDE[b]; grew = true; } else if (SIDE[b] == null) { SIDE[b] = 1 - SIDE[a]; grew = true; } }
+        if (!grew) { const p = pairs.find(([a]) => SIDE[a] == null); if (p) { SIDE[p[0]] = 0; SIDE[p[1]] = 1; grew = true; } } }
+      let n = 0; for (const x of sets) for (const c of x) if (SIDE[c] == null) SIDE[c] = n++ % 2;
+    }
+    const of = (n) => { const f = byName(n); return SIDE[f ? f.properties.name : n]; }, all = names.map(of), same = names.length > 1 && all.every((v) => v === all[0]);
+    return (n, k) => (same || of(n) == null ? k % 2 : of(n));
+  };
+  /** line=France,Brazil: the border the two share, plotted over the map in one thick stroke while it is being named */
+  const SHARED = {};
+  const shared = (g, s, t, key, proj, from, z) => {
+    const [a, b] = list(F.kv(s, "line", "")).map(byName).map((f) => f && f.properties.name); if (!F.look || !a || !b || !topo.mesh) return;
+    const k = key + a + b, ls = SHARED[k] || (SHARED[k] = topo.mesh(window.WORLD, window.WORLD.objects.countries, (p, q) => p !== q && [a, b].includes(p.properties.name) && [a, b].includes(q.properties.name)).coordinates.map((l) => l.map((c) => proj(c)).filter(Boolean)).filter((l) => l.length > 1));
+    const at = Math.max(from, F.cue(s, String(s.kv.hit || "border").split(" ")[0], from + 0.3) - 0.5), p = F.seg(t, at, at + 1.3); if (p <= 0) return;
+    plot(g, ls, C.paper, 24 / z, p); plot(g, ls, C.red, (14 + 3 * Math.sin(t * 5)) / z, p);
   };
   shots.locate = (g, s, t, e) => {
     const [sp0, sp1] = F.spoken(s), focus = list(F.kv(s, "focus", "")), cols = [F.mix(C.red, C.paper, 0.3), C.harbor], sd = sides(focus);
@@ -205,8 +225,9 @@
         hatchClip(g, ringsPath(rs), F.rgba(q ? C.harbor : C.red, 0.4), 12, q ? -0.7 : 0.7, 2, F.seg(t, cut + (F.look ? 0 : 0.3), cut + (F.look ? 0.8 : 1.4))); plot(g, rs, C.navy, F.look ? 7 : 4, F.seg(t, cut - (F.look ? 0.6 : 0), cut + (F.look ? 0.6 : 1.3))); });
       const Z = z * (1 + 0.15 * p), landAt = Math.max(s.t0, cut) + 0.2; zoomed = (q) => [px + (q[0] - px) * Z, py + (q[1] - py) * Z];
       lands(g, s, t, R.proj, landAt, Z, true);
+      shared(g, s, t, "loc" + R.key, R.proj, landAt, Z);
       g.restore();
-      if (!e.still) R.fs.forEach((f, k) => { const [cx, cy] = R.proj(d3.geoCentroid(mainland(f))), [sx, sy0] = safe(px + (cx - px) * Z, py + (cy - py) * Z), sy = F.look && Math.abs(sy0 - (py + 80)) < 95 ? py + (cy >= py ? 210 : -190) : sy0;   // never on the line of the place name
+      if (!e.still) R.fs.forEach((f, k) => { const [cx, cy] = R.proj(inView(f, R.proj)), [sx, sy0] = safe(px + (cx - px) * Z, py + (cy - py) * Z), sy = F.look && Math.abs(sy0 - (py + 80)) < 95 ? py + (cy >= py ? 210 : -190) : sy0;   // never on the line of the place name
         tag(g, f.properties.name, sx, sy, F.look ? F.seg(t, cut + 0.3, cut + 0.9) : F.seg(t, cut + 0.8, cut + 1.6), F.look ? C.navy : sd(f.properties.name, k) ? C.harbor : C.red, F.look ? 38 : 34); });
       if (s.kv.land) lands(g, s, t, R.proj, landAt, Z, false);
       else { const [sx, sy] = [px, py]; pin(g, sx, sy, F.seg(t, F.cueText(s, F.arg(s, 0, "").split(/[ -]/)[0], cut + 0.8), F.cueText(s, F.arg(s, 0, "").split(/[ -]/)[0], cut + 0.8) + 0.7), t, F.arg(s, 0, ""), 58); }
@@ -277,18 +298,22 @@
     if (scene !== "town") {   // the road crosses the line: a frozen lake with cracks, or tarmac with a gate
       const ice = scene === "ice", ry = 800, rx = (x) => ry + Math.sin(x * 0.004) * 90, line = []; for (let x = -200; x <= W + 200; x += 30) line.push([x, rx(x)]);
       if (ice) { g.fillStyle = F.mix(C.paper, "#FFFFFF", 0.55); g.fillRect(-200, 280, W + 400, 1140); F.each(16, 11, (i, a, b, c2) => { const x = a * W, y = 330 + b * 1040, q = 60 + c2 * 150, r = i * 1.7; F.stroke(g, [[x, y], [x + Math.cos(r) * q, y + Math.sin(r) * q * 0.6], [x + Math.cos(r + 0.7) * q * 1.6, y + Math.sin(r + 0.7) * q]], F.rgba(C.harbor, 0.55), 3); }); F.stroke(g, line, F.rgba(C.navy, 0.25), 290); }
+      const wet = F.look && !ice && /\b(bridge|river)\b/i.test(s.text);   // a bridge crosses water: the border runs down the middle of the river
+      if (wet) { const bank = []; for (let y = -400; y <= 2300; y += 20) bank.push([wig(y), y]); F.stroke(g, bank, C.navy, 452); F.stroke(g, bank, F.mix(C.harbor, C.paper, 0.35), 440);
+        F.each(50, 23, (i, a, b, c2) => { const y = -200 + ((b * 2300 + t * (50 + c2 * 40)) % 2300), x = wig(y) - 170 + a * 280; F.stroke(g, [[x, y], [x + 22, y - 8], [x + 46, y]], F.rgba("#FFFFFF", 0.75), 5); });
+        F.stroke(g, line, C.navy, 306); F.stroke(g, line, F.mix(C.paper, "#FFFFFF", 0.5), 292); }   // the deck and its two railings
       F.stroke(g, line, ice ? F.mix(C.harbor, "#FFFFFF", 0.62) : C.navy, ice ? 270 : 250); F.stroke(g, line, "#FFFFFF", 8, 1, { dash: [44, 40] });
       const car = (x, y, dir, col, k) => { const an = Math.atan(Math.cos(x * 0.004) * 0.36); g.save(); g.translate(x, y); g.rotate(an + (dir < 0 ? Math.PI : 0)); g.scale(k, k);
         g.fillStyle = F.rgba(C.navy, 0.25); F.rrect(g, -84, -42, 180, 96, 24); g.fill(); g.fillStyle = col; F.rrect(g, -90, -48, 180, 96, 26); g.fill(); g.strokeStyle = C.navy; g.lineWidth = 5; g.stroke();
         g.fillStyle = F.mix(C.paper, "#FFFFFF", 0.4); F.rrect(g, -34, -36, 78, 72, 14); g.fill(); g.stroke(); g.fillStyle = "#FFE9A8"; g.fillRect(80, -36, 12, 18); g.fillRect(80, 18, 12, 18); g.restore(); };
       const u = t - s.t0; for (let i = 0; i < 3; i++) { const x = ((u * 330 + i * 620 + 420) % 1760) - 340; car(x, rx(x) + 66, 1, [C.red, "#FFFFFF", C.sand][i], 1); const x2 = W + 340 - ((u * 260 + i * 700 + 160) % 1760); car(x2, rx(x2) - 66, -1, [C.harbor, C.sand, "#FFFFFF"][i], 0.95); }
-      if (!ice) for (const q of [-1, 1]) { g.fillStyle = "#FFFFFF"; g.strokeStyle = C.navy; g.lineWidth = 5; F.rrect(g, bx - 60 + q * 10, ry + q * 235 - 50, 120, 100, 14); g.fill(); g.stroke(); }
+      if (!ice && !wet) for (const q of [-1, 1]) { g.fillStyle = "#FFFFFF"; g.strokeStyle = C.navy; g.lineWidth = 5; F.rrect(g, bx - 60 + q * 10, ry + q * 235 - 50, 120, 100, 14); g.fill(); g.stroke(); }
     } else {
     // tables: the border cuts straight through them
       const tables = [[W / 2 - 10, 560], [W / 2 + 80, 980]];
       for (const [tx, ty] of tables) { F.circle(g, tx, ty, 150, "#FFFFFF", C.navy, 5); F.each(6, tx, (i) => { const a = (i / 6) * TAU; F.circle(g, tx + Math.cos(a) * 95, ty + Math.sin(a) * 95, 30, C.sand, C.navy, 3); }); }
     }
-    const bl = []; for (let y = 280; y <= 1420; y += 20) bl.push([wig(y), y]);
+    const long = F.look && scene === "road", bl = []; for (let y = long ? -400 : 280; y <= (long ? 2300 : 1420); y += 20) bl.push([wig(y), y]);
     F.stroke(g, bl, C.red, 8, F.tw(t, s.t0, s.t0 + 1.2), { dash: [26, 16] });
     if (scene === "town") {
     // diners: heads seen from above, shuffle across the line at the cue
@@ -404,6 +429,7 @@
     fs.forEach((f, k) => { const at = F.cueText(s, f.properties.name, F.lerp(sp0, sp1, 0.2 + 0.5 * k / Math.max(1, fs.length))), rs = rings(`${key}:${k}`, f, V.proj);
       g.save(); g.beginPath(); ringsPath(rs)(g); const q = sides(focus)(f.properties.name, k); g.fillStyle = F.look ? F.mix(C.paper, q ? C.harbor : F.mix(C.red, C.paper, 0.3), (q ? 0.25 : 0.3) + (q ? 0.28 : 0.35) * F.seg(t, at - 0.1, at + 0.5)) : C.paper; g.fill(); g.restore();
       hatchClip(g, ringsPath(rs), F.rgba(sides(focus)(f.properties.name, k) ? C.harbor : C.red, 0.55), 10, sides(focus)(f.properties.name, k) ? -0.7 : 0.7, 2.5, F.seg(t, at, at + 0.8)); plot(g, rs, C.navy, 4, F.seg(t, at - 0.2, at + 0.8)); });
+    shared(g, s, t, key, V.proj, s.t0 + 0.2, z);
     g.restore();
     fs.forEach((f, k) => { const at = F.cueText(s, f.properties.name, F.lerp(sp0, sp1, 0.2 + 0.5 * k / Math.max(1, fs.length))), [cx, cy] = V.proj(d3.geoCentroid(mainland(f))), [sx, sy] = safe(...zs(cx, cy, z));
       tag(g, f.properties.name, sx, sy, F.seg(t, at + 0.3, at + 1.0), F.look ? C.navy : k % 2 ? C.harbor : C.red, F.look ? 38 : 32); });

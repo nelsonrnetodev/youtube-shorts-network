@@ -264,3 +264,19 @@ def test_a_label_of_one_scene_does_not_stay_on_the_closing_poster():
     show = (ROOT / "motion/lib/film/show.js").read_text(encoding="utf-8")
     assert "F.posing = true" in show and "F.posing = false" in show
     assert "F.posing" in (ROOT / "motion/lib/film/ch02-engineering.js").read_text(encoding="utf-8")
+
+
+def test_earth_is_the_real_earth():
+    """2026-12-27: "more land up north" was said over a planet with invented continents."""
+    kit = (ROOT / "motion/lib/film/ch01-space.js").read_text(encoding="utf-8")
+    assert "world-atlas/countries-50m.json" in fc.LIBS["ch01-space"]
+    assert "globe(g, x, y, r, rot - 0.25, 0.409" in kit
+    assert "orbit" in WHOLE["ch01-space"]                                   # planet and star stay in sight together
+    assert any("natural-earth" in a for a in fc.assets("ch01-space"))
+
+
+def test_a_border_is_drawn_as_a_line_and_a_bridge_crosses_water():
+    kit = (ROOT / "motion/lib/film/ch07-maps.js").read_text(encoding="utf-8")
+    assert kit.count("shared(g, s, t,") >= 2 and "topo.mesh(window.WORLD" in kit      # line=Country,Country on locate and highlight
+    assert r"\b(bridge|river)\b" in kit
+    assert "line=Country,Country" in fc.CATALOG["ch07-maps"]["locate"][0] and "line=Country,Country" in fc.CATALOG["ch07-maps"]["highlight"][0]

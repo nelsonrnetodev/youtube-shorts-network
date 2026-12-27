@@ -126,3 +126,6 @@ channel palette and fonts (P-15) and original drawings; never copy another chann
 HyperFrames (Apache-2.0), OpenMotion skills (Apache-2.0), d3-geo / world-atlas (ISC), Lucide icons `lucide-static` 1.84.0 (ISC), Natural Earth (public domain),
 GSAP 3.15 (GreenSock "no charge" standard licence, https://gsap.com/standard-license — free including commercial
 use; its terms are not restated here: re-read them before any change of use). Fonts are the OFL/Apache files from P-15. Sound cues are synthesised by `sfx.py`.
+
+Earth in ch01 is the real one: Natural Earth coastlines on a globe that leans 23.4 degrees (`globe()` in `ch01-space.js`, also behind
+`api.sphere(g, "earth", ...)` in props). An orbiting body crosses in front of its star and stays in frame; a leader line is drawn only with its label.

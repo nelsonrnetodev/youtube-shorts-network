@@ -108,7 +108,7 @@ CATALOG: dict[str, dict[str, tuple[str, str]]] = {
                    "a bowl of the result; the camera finds the one that failed and circles it"),
     },
     "ch07-maps": {
-        "locate": ("Place | short label ; lon=4.93 ; lat=51.44 ; focus=Country,Country ; land=bir-tawil,halaib (only for these two disputed pieces) ; lines=yes (with land=: their two rival borders, 1899 and 1902) ; pick=yes (one piece at a time) ; lost=halaib (the piece given up)",
+        "locate": ("Place | short label ; lon=4.93 ; lat=51.44 ; focus=Country,Country ; land=bir-tawil,halaib (only for these two disputed pieces) ; lines=yes (with land=: their two rival borders, 1899 and 1902) ; pick=yes (one piece at a time) ; lost=halaib (the piece given up) ; line=Country,Country (the border the two share, drawn thick while it is named; use it whenever the words are about one border)",
                    "the globe spins to the place and dives into a real map of the focus countries; borders are pen-plotted and a pin drops"),
         "count": ("number | what they are ; mode=inner ; a=Country ; b=Country",
                   "schematic: pieces of one country appear inside another while a counter runs; mode=inner adds pieces inside the pieces and zooms in"),
@@ -117,8 +117,8 @@ CATALOG: dict[str, dict[str, tuple[str, str]]] = {
         "seal": ("year | treaty or event",
                  "every border on the schematic is inked over and a red wax seal with the year is pressed on"),
         "border": ("short label ; a=Country ; b=Country ; scene=town|road|ice",
-                   "top-down street-level scene: the border line runs through tables and people move across it (town), or a road crosses it with cars and a gate (road), or a ploughed road runs over a frozen lake (ice)"),
-        "highlight": ("Title | short label ; focus=Country,Country (up to 8)",
+                   "top-down street-level scene: the border line runs through tables and people move across it (town), or a road crosses it with cars and a gate (road; over a river when the words say bridge or river), or a ploughed road runs over a frozen lake (ice)"),
+        "highlight": ("Title | short label ; focus=Country,Country (up to 8) ; line=Country,Country (the border the two share, drawn thick while it is named)",
                       "a real map fitted to the countries; each is pen-plotted and hatched among its neighbours as its name is spoken"),
         "route": ("Title | distance or time as the script says it ; from=lon,lat ; to=lon,lat ; a=start name ; b=end name ; focus=Country,Country",
                   "a dashed great-circle path is plotted between two places on a real map, an arrow travels it and a pin drops at the end"),
@@ -174,7 +174,8 @@ CATALOG: dict[str, dict[str, tuple[str, str]]] = {
     },
 }
 # Browser libraries (paths under motion/node_modules) a kit loads; DATA_VARS wraps JSON as window globals.
-LIBS = {"ch07-maps": ["d3-array/dist/d3-array.min.js", "d3-geo/dist/d3-geo.min.js",
+LIBS = {"ch01-space": ["world-atlas/countries-50m.json"],      # the real coastlines on the turning Earth
+        "ch07-maps": ["d3-array/dist/d3-array.min.js", "d3-geo/dist/d3-geo.min.js",
                       "topojson-client/dist/topojson-client.min.js", "world-atlas/countries-50m.json"]}
 DATA_VARS = {"world-atlas/countries-50m.json": "WORLD"}
 # Models a ch02 film can be built on (kv obj= on any shot). One model per film.
