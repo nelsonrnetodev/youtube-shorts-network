@@ -55,7 +55,7 @@ STORY((S, q) => {
     { t: t.leans + 0.9, at: mid(0.58), az: -0.42, el: 0.16, d: 122, e: E.io2 },
     { t: t.lands - 0.2, at: mid(0.62), az: -0.38, el: 0.17, d: 108 }, { t: t.lands + 1.5, at: () => planetAt().lerp(yardAt(), 0.95), az: -0.3, el: 0.16, d: 42, e: E.io2 },
     { t: t.six - 0.35, at: () => planetAt().lerp(yardAt(), 0.95), az: -0.24, el: 0.16, d: 38 },
-    { t: t.leansAway - 0.1, at: mid(0.66), az: 0.36, el: 0.2, d: 96, e: E.io2 }, { t: t.low - 0.3, at: mid(0.68), az: 0.42, el: 0.19, d: 90 },
+    { t: t.leansAway - 0.1, at: mid(0.66), az: 0.36, el: 0.2, d: 96, e: E.io2 }, { t: t.low - 0.55, at: mid(0.68), az: 0.42, el: 0.19, d: 90 },
     { t: t.low + 0.75, at: face(1.12, 2.9, -0.4), az: 2.6, el: 0.2, d: 4.7, f: 50, e: E.io3 }, { t: t.graze + 0.3, at: face(1.12, 2.9, -0.4), az: 2.24, el: 0.19, d: 4.6, f: 50, e: E.lin },
     { t: t.never - 0.1, at: face(1.12, 2.9, -0.4), az: 2.2, el: 0.19, d: 4.5, f: 50 },
     { t: t.leaning, at: face(1.1, 2.6, 0.0), az: 0.9, el: 0.1, d: 4.7, f: 36, e: E.io2 },
@@ -95,7 +95,7 @@ const dusk = x > t.low - 0.4 ? 0.9 * S.on(x, t.low - 0.2, t.never + 1, 0.9, 1) :
       { text: "+3 million miles", to: () => far.getWorldPosition(new T.Vector3()), from: t.three, until: t.sweat - 0.7, dy: -260, dx: 0, bg: "#FFD166" },
       { text: "leans toward", to: () => axisG.localToWorld(new T.Vector3(0, R * 1.45, 0)), from: t.toward, until: t.lands + 0.4, dy: -140, dx: 0, bg: "#FF6B5E", color: "#FFFFFF" },
       { text: "leans away", to: () => axisG.localToWorld(new T.Vector3(0, R * 1.45, 0)), from: t.leansAway - 0.3, until: t.low, dy: -140, dx: 0, bg: "#FF6B5E", color: "#FFFFFF" },
-      { text: "low sun", to: () => sun.getWorldPosition(new T.Vector3()), from: t.low + 0.9, until: t.graze + 0.6, dy: -260, dx: 40, bg: "#FFD166" }],
+      { text: "low sun", to: () => sun.getWorldPosition(new T.Vector3()), from: t.low + 0.9, until: t.graze + 0.1, dy: -300, dx: 60, bg: "#FFD166" }],
     over(g, x) {   // the month, riding on the planet
       const k = Math.max(S.on(x, t.ride + 0.25, t.three - 0.35, 0.3, 0.3), S.on(x, t.six - 0.4, t.leansAway - 0.25, 0.3, 0.3)); if (k <= 0) return; const a = angle(x) % TAU, m = MON[Math.floor((a / TAU * 12 + 0.5)) % 12], [px, py] = S.screen(planetAt().add(new T.Vector3(0, R + 6, 0)));
       const o = { family: S.font.d, size: 84, weight: S.font.dw, color: "#FFFFFF", align: "center", shadow: "rgba(0,0,0,0.6)", blur: 20, alpha: k }; S.F.text(g, m, clamp(px, 260, 760), clamp(py - 70, 330, 1250), o); },

@@ -46,7 +46,7 @@ STORY((S, q) => {
   let meNow = 0, herNow = 0; const mid = (dx, y, z = 0, w = 1) => () => new T.Vector3(lerp(herNow, meNow, w) + dx, y, z);
   const cam = [
     { t: 0, at: [-0.5, 0.98, 0.5], az: 0.12, el: 0.1, d: 4.7, f: 36 },
-    { t: t.beat, at: [0.75, 1.0, 0.0], az: 0.12, el: 0.12, d: 11.4 },
+    { t: t.hard + 0.1, at: [0.5, 1.0, 0.0], az: 0.12, el: 0.12, d: 12.2 }, { t: t.beat + 0.55, at: [0.5, 1.0, 0.0], az: 0.1, el: 0.11, d: 11.8 },
     { t: t.hers + 0.5, at: [1.8, 0.92, -0.75], az: 0.1, el: 0.07, d: 4.6, e: E.io2 }, { t: t.squash, at: [1.4, 0.26, -0.75], az: 0.22, el: 0.04, d: 1.75 },
     { t: t.barely - 1.0, at: [1.4, 0.25, -0.75], az: 0.3, el: 0.04, d: 1.6 },
     { t: t.barely - 0.2, at: [0.56, 0.26, 0.75], az: 0.22, el: 0.04, d: 1.75, e: E.io2 }, { t: start + 0.1, at: () => new T.Vector3(meNow + 0.56, 0.3, 0.75), az: 0.3, el: 0.05, d: 1.8 },
@@ -57,7 +57,7 @@ STORY((S, q) => {
     { t: t.saddle, at: mid(-0.05, 1.05, 0.7), az: 0.3, el: 0.06, d: 4.6 },
     { t: t.youw, at: mid(0.0, 1.3, 0.7), az: 0.8, el: 0.04, d: 3.6 },
     { t: t.shake + 1.4, at: mid(0.0, 1.2, 0.6), az: 1.0, el: 0.05, d: 3.9 },
-    { t: t.her - 0.1, at: () => new T.Vector3(herNow + 0.15, 0.92, -0.75), az: 2.3, el: 0.07, d: 4.7, e: E.io3 }, { t: t.past - 0.5, at: () => new T.Vector3(herNow + 0.2, 0.88, -0.75), az: 2.15, el: 0.06, d: 4.3 },
+    { t: t.her - 0.1, at: () => new T.Vector3(herNow + 0.15, 0.78, -0.75), az: 2.3, el: 0.07, d: 5.0, e: E.io3 }, { t: t.past - 0.5, at: () => new T.Vector3(herNow + 0.2, 0.72, -0.75), az: 2.15, el: 0.06, d: 4.8 },
     { t: t.past + 0.7, at: mid(0.0, 0.95, 0, 0.5), az: 1.75, el: 0.12, d: 7.4 },
     { t: t.too + 0.6, at: mid(0.0, 1.0, 0, 0.45), az: 1.42, el: 0.12, d: 8.4 },
     { t: t.ride, at: mid(0.0, 1.45, 0, 0.45), az: 1.5, el: 0.07, d: 10.4 },
