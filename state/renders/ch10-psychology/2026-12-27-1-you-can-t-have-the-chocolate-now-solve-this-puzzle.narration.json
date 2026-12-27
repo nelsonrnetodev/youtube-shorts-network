@@ -1,0 +1,14 @@
+{
+ "source": "OpenAI gpt-4o-mini-tts, stock voice 'marin'",
+ "provider": "openai",
+ "model": "gpt-4o-mini-tts",
+ "voice": "marin",
+ "timing_source": "transcription",
+ "characters": 645,
+ "cache": "data/narration/e3eaa6595ed71f65.raw.mp3",
+ "kind": "ai_voice",
+ "script": "/home/runner/work/youtube-shorts-network/youtube-shorts-network/channels/ch10-psychology/scripts/auto/2026-12-27-1-you-can-t-have-the-chocolate-now-solve-this-puzzle.md",
+ "duration_s": 48.77,
+ "engine": "OpenMotion native (HyperFrames 0.9.7 + GSAP 3.15.0)",
+ "inputs_sha": "5d779b46658435be5d3db18a8121cc260e9932b94adaa880b1d139f01d89d5bf"
+}
