@@ -1,0 +1,14 @@
+{
+ "source": "OpenAI gpt-4o-mini-tts, stock voice 'alloy'",
+ "provider": "openai",
+ "model": "gpt-4o-mini-tts",
+ "voice": "alloy",
+ "timing_source": "transcription",
+ "characters": 739,
+ "cache": "data/narration/20d37bdd5389b0d8.raw.mp3",
+ "kind": "ai_voice",
+ "script": "/home/runner/work/youtube-shorts-network/youtube-shorts-network/channels/ch04-futuretech/scripts/auto/2026-12-27-1-scientists-rebuilt-a-movie-from-brain-cells-whose-brain.md",
+ "duration_s": 51.33,
+ "engine": "OpenMotion native (HyperFrames 0.9.7 + GSAP 3.15.0)",
+ "inputs_sha": "4bdde4adf693f502f2d913c7f5eeb42326dc3fdfaf65d7725d528f402d5b736f"
+}
