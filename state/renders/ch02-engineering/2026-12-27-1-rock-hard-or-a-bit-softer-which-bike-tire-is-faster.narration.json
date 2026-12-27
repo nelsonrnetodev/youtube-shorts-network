@@ -1,0 +1,14 @@
+{
+ "source": "OpenAI gpt-4o-mini-tts, stock voice 'ash'",
+ "provider": "openai",
+ "model": "gpt-4o-mini-tts",
+ "voice": "ash",
+ "timing_source": "transcription",
+ "characters": 629,
+ "cache": "data/narration/1b443d3ff81eac05.raw.mp3",
+ "kind": "ai_voice",
+ "script": "/home/runner/work/youtube-shorts-network/youtube-shorts-network/channels/ch02-engineering/scripts/auto/2026-12-27-1-rock-hard-or-a-bit-softer-which-bike-tire-is-faster.md",
+ "duration_s": 50.77,
+ "engine": "OpenMotion native (HyperFrames 0.9.7 + GSAP 3.15.0)",
+ "inputs_sha": "d241cd5a4f56de8d360cedf9e77fd5f4a076ac156c42323298e435956d8fed5a"
+}
