@@ -1,0 +1,22 @@
+# The standard script of this channel (P-44): shown to the writer and the reviewer as an example of rhythm, never reused as a topic.
+title: "Swiss Cheese Was Losing Its Holes. Guess What Was Missing"
+question: "Why were the holes disappearing?"
+answer: "hay dust"
+opening: {kind: question, text: "Who stole the holes?"}
+scenes:
+  - direction: "[hero: Swiss cheese | fewer holes ; food=swiss-cheese ; hit=The holes]"
+    narration: "Something was going missing from Swiss cheese. The holes."
+  - direction: "[inside: Holes | gas bubbles ; part=air ; food=swiss-cheese]"
+    narration: "You know it wasn't mice. A hole is a bubble. Bacteria in the cheese breathe out gas."
+  - direction: "[puff: Bacteria | gas ; food=swiss-cheese]"
+    narration: "So did the bacteria stop? That's what you'd guess. That wasn't it."
+  - direction: "[inside: A weak spot | where bubbles start ; part=air ; food=swiss-cheese ; hit=a weak spot]"
+    narration: "A bubble needs a place to start. It needs a weak spot in the curd."
+  - direction: "[hero: The milk | too clean ; food=drop ; hit=too clean]"
+    narration: "But the milk had changed. It was too clean."
+  - direction: "[inside: Hay dust | in the milk ; part=grain ; food=swiss-cheese ; hit=hay dust]"
+    narration: "Those weak spots were hay dust. Tiny specks that used to fall in the milk. Better hygiene took them away."
+  - direction: "[puff: Hay powder | holes ; ruler=yes ; food=swiss-cheese]"
+    narration: "Put a little hay powder back, and the holes come back. Swiss cheese makers couldn't do that until 2025."
+  - direction: "[reveal: A little bit of dirt ; food=swiss-cheese]"
+    narration: "So the most famous holes in food were always a little bit of dirt."

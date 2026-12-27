@@ -4,7 +4,8 @@
  *   look     the film's palette, caption treatment and set of cuts (FILM_DATA.look, rotated per film)
  *   opening  the hook in giant type over a picture of the film, from the very first frame (~2 s)
  *   turn     the spoken twist ("But ...") slammed on screen when it is said
- *   punch    a small camera punch-in at every new sentence, so no picture sits still
+ *   beats    a new view of the picture every ~2.5 s: re-framed, on a card, in bands, marked, or with the word being
+ *            said in giant type (FILM_DATA.beats, see core/production/motion/beats.py, P-44)
  *   payoff   the closing line as a poster (some films; the others keep the kit's own ending)
  *   follow   the subscribe call, over the closing picture, with a button that gets pressed
  *
@@ -212,8 +213,8 @@
       big(g, turn.text, lt, { x: -440, y: -190, w: 880, h: 380 }, { color: T.hotInk, max: 190, key: false }); g.restore();
     } else if (v % 3 === 1) {   // full flash, one word at a time
       g.save(); g.globalAlpha = Math.min(1, a * 2) * (1 - b); g.fillStyle = T.hot; g.fillRect(0, 0, W, H);
-      let w = turn.words[0]; for (const x of turn.words) if (t >= x.start - 0.05) w = x; const p = E.out3(F.seg(t, w.start - 0.05, w.start + 0.12)), s = w.text.replace(/[.,;:—]$/, ""), txt = T.upper ? s.toUpperCase() : s, z = F.fit(g, txt, W - 130, { family: T.family, weight: T.weight, size: 420, lo: 90 });
-      g.translate(W / 2, 830); g.scale(1.35 - 0.35 * p, 1.35 - 0.35 * p); F.text(g, txt, 0, z * 0.34, { family: T.family, weight: T.weight, style: T.style || "normal", size: z, align: "center", free: true, color: T.hotInk }); g.restore();
+      let w = turn.words[0]; for (const x of turn.words) if (t >= x.start - 0.05) w = x; const p = E.out3(F.seg(t, w.start - 0.05, w.start + 0.12)), s = w.text.replace(/[.,;:—]$/, ""), txt = T.upper ? s.toUpperCase() : s, z = F.fit(g, txt, W - 160, { family: T.family, weight: T.weight, size: 420, lo: 90 });
+      g.translate(W / 2, 830); g.scale(1.1 - 0.1 * p, 1.1 - 0.1 * p); F.text(g, txt, 0, z * 0.34, { family: T.family, weight: T.weight, style: T.style || "normal", size: z, align: "center", free: true, color: T.hotInk }); g.restore();
     } else {   // a card drops in and is thrown out
       g.save(); g.fillStyle = `rgba(0,0,0,${0.5 * a * (1 - b)})`; g.fillRect(0, 0, W, H); g.translate(W / 2, 800 - (1 - a) * 1200 + b * 1500); g.rotate(0.05 - 0.09 * a + b * 0.3); g.fillStyle = T.bg; F.rrect(g, -455, -290, 910, 580, 28); g.fill(); g.strokeStyle = T.hot; g.lineWidth = 16; g.stroke();
       big(g, turn.text, lt, { x: -400, y: -240, w: 800, h: 480 }, { color: T.ink, hi: T.hotText || T.hot, max: 190 }); g.restore();
@@ -252,7 +253,7 @@
   const drawFollow = (g, t) => {
     if (!follow || t < follow.t0 - 0.12) return false;
     const T = theme(), lt = t - follow.t0 + 0.12, dur = D.total - follow.t0, a = E.out5(F.seg(lt, 0, 0.32)), style = (L && L.follow) || "card", line = F.arg(follow, 0, "") || "New video every day";
-    const click = F.clamp(F.cue(follow, "subscribe", follow.t0 + 0.8) - follow.t0 + 0.62, 0.8, Math.max(0.8, dur - 0.9)), name = D.name || "", nm = { family: T.family, weight: T.weight, style: T.style || "normal" };
+    const click = F.clamp(Math.max(F.cue(follow, "subscribe", follow.t0 + 0.8) - follow.t0 + 0.62, dur * 0.5), 0.8, Math.max(0.8, dur - 0.9)), name = D.name || "", nm = { family: T.family, weight: T.weight, style: T.style || "normal" };
     const nameZ = (w, z) => F.fit(g, name, w, { ...nm, size: z, lo: 40 });
     if (style === "card") {
       g.fillStyle = `rgba(0,0,0,${0.55 * a})`; g.fillRect(0, 0, W, H); g.save(); g.translate(W / 2, 800 + (1 - a) * 1300); g.rotate((1 - a) * 0.2 - 0.025); g.fillStyle = T.bg; F.rrect(g, -455, -430, 910, 860, 44); g.fill(); g.fillStyle = T.hot; g.beginPath(); g.rect(-455, -430, 910, 26); g.fill();
@@ -273,14 +274,54 @@
   };
 
   // ------------------------------------------------------------------ framing, punch-ins and cuts
+  // the views of a beat: [zoom, roll, x, y of the point that goes to the middle]
+  const VIEWS = { close: [1.62, 0, 540, 800], left: [1.45, 0.02, 400, 770], right: [1.45, 0.02, 680, 770], low: [1.4, 0, 540, 960], roll: [1.16, 0.075, 540, 800], mark: [1.06, 0, 540, 800], far: [0.8, 0.03, 540, 800], macro: [2.5, 0.05, 420, 790], macro2: [2.1, 0.04, 670, 790] };
+  const beatAt = (t) => { let b = null; for (const x of D.beats || []) { if (t >= x.t0 && t < x.t1) b = x; } return b; };
+  const viewOf = (s, t) => { const b = beatAt(t); return b && VIEWS[b.view] && b.t0 >= s.t0 - 0.05 && b.t0 < s.t1 ? b : null; };
+  F.isReframed = (s, t) => { const b = L && viewOf(s, t); return !!b && b.view !== "mark" && b.view !== "far"; };
+  /** a sample time that is not inside a blackout (preflight) */
+  F.awake = (t) => { const b = L && beatAt(t); return b && b.view === "blackout" && t < b.t0 + 0.6 ? b.t0 + 0.6 : t; };
+  const scribble = (g, x, y, rx, ry, p, col, lw) => { g.strokeStyle = col; g.lineWidth = lw; g.lineCap = "round"; g.lineJoin = "round"; g.beginPath(); const N = 90, m = Math.max(2, Math.floor(N * p)); for (let k = 0; k <= m; k++) { const a = -2.2 + (k / N) * F.TAU * 1.12, w = 1 + 0.05 * Math.sin(k * 0.21) + 0.05 * (k / N); g.lineTo(x + Math.cos(a) * rx * w, y + Math.sin(a) * ry * w); } g.stroke(); };
+  /** the beat's treatment of the finished picture, under the captions */
+  F.compose = (g, t) => {
+    const b = L && beatAt(t); if (!b || (open && t < openEnd) || (turn && t > turn.t0 && t < turn.t1) || (follow && t >= follow.t0 - 0.12) || (pay && t >= pay.t0)) return;
+    const T = theme(), lt = t - b.t0, p = E.out5(F.seg(lt, 0, 0.2)), copy = () => { const [c, x] = buf("beat"); x.clearRect(0, 0, W, H); x.drawImage(g.canvas, 0, 0); return c; };
+    if (b.view === "bands") {   // three strips of the picture, sliding against each other
+      const c = copy(), n = 3, h = 1290 / n; g.fillStyle = T.hot; g.fillRect(0, 0, W, 1300); g.fillStyle = T.bg; g.fillRect(0, 1300, W, H - 1300);   // the captions keep a clean ground
+      for (let k = 0; k < n; k++) { const z = [1.2, 1.6, 1.2][k], d = k % 2 ? 1 : -1, sw = W / z, sh = (h - 18) / z, sx = (W - sw) / 2 + d * (30 - lt * 26), sy = 800 - sh / 2 + (k - 1) * 90; g.drawImage(c, F.clamp(sx, 0, W - sw), sy, sw, sh, (1 - p) * W * d, k * h + 9, W, h - 18); }
+    } else if (b.view === "card") {   // the picture on a card, the word above it
+      const c = copy(), dy = b.word ? 905 : 790; g.fillStyle = T.bg; g.fillRect(0, 0, W, H); g.save(); g.translate(W / 2, dy + (1 - p) * 700); g.rotate((b.v % 2 ? 1 : -1) * (0.035 + lt * 0.006)); g.fillStyle = T.hot; g.fillRect(-404, -404, 808, 808); g.beginPath(); g.rect(-380, -380, 760, 760); g.clip(); const z = 0.98 + lt * 0.03; g.drawImage(c, -540 * z, -800 * z, W * z, H * z); g.restore();
+      if (b.word) big(g, b.word, lt, { x: 70, y: 190, w: W - 140, h: 290 }, { color: T.hotText || T.hot, max: 230, key: false });
+    } else if (b.view === "invert") { g.globalCompositeOperation = "difference"; g.fillStyle = "#FFFFFF"; g.fillRect(0, 0, W, H); }
+    else if (b.view === "blackout") {   // the lamp dies and comes back on something closer
+      const k = lt < 0.34 ? 1 : lt < 0.42 ? 0.2 : lt < 0.52 ? 0.9 : 0; if (k) { g.fillStyle = `rgba(0,0,0,${k})`; g.fillRect(0, 0, W, H); }
+    } else if (b.view === "mark") scribble(g, W / 2, 800, 400, 380, F.seg(lt, 0.05, 0.5), T.hot, 20);
+    drawSlam(g, t, T);
+  };
+  const slams = (D.beats || []).map((b) => b.slam).filter(Boolean), slamAt = (t) => slams.find((s) => t >= s.at && t <= s.end);
+  const drawSlam = (g, t, T) => {
+    const s = slamAt(t); if (!s) return; g.globalCompositeOperation = "source-over";
+    const q = E.out5(F.seg(t, s.at, s.at + 0.14)), o = 1 - E.in3(F.seg(t, s.end - 0.12, s.end)), st = t - s.at, dread = D.channel === "ch09-horror";
+    g.globalAlpha = Math.min(1, q * 3) * o;
+    if (dread) { g.fillStyle = "rgba(0,0,0,0.82)"; g.fillRect(0, 0, W, H); big(g, s.text, st, { x: 80, y: 480, w: W - 160, h: 640 }, { color: T.hotText || T.hot, max: 330, key: false, shadow: T.hot, blur: 40 }); }
+    else if (s.v === 0) { g.fillStyle = T.hot; g.fillRect(0, 0, W, H); big(g, s.text, st, { x: 60, y: 380, w: W - 120, h: 840 }, { color: T.hotInk, max: 460, key: false }); }
+    else if (s.v === 1) { g.fillStyle = F.rgba(T.bg, 0.8); g.fillRect(0, 0, W, H); const c = T.hotText || T.hot; big(g, s.text, st, { x: 60, y: 380, w: W - 120, h: 840 }, { color: c, max: 460, key: false }); }
+    else { g.fillStyle = T.bg; g.fillRect(0, 0, W, H); const y = [150, 620, 1090]; y.forEach((yy, k) => { g.save(); g.globalAlpha *= k === 1 ? 1 : 0.22; big(g, s.text, st - k * 0.03, { x: 60, y: yy + (1 - q) * (k - 1) * 300, w: W - 120, h: 440 }, { color: k === 1 ? T.hotText || T.hot : T.ink, max: 360, key: false }); g.restore(); }); }
+  };
+  const slamOn = (t) => { const s = L && slamAt(t); return !!s && t < s.end - 0.06; };
   const FRAMES = { straight: [1, 0], close: [1.15, 0], tilt: [1.06, -0.026], lean: [1.06, 0.026] };
   F.frames = Object.keys(FRAMES);
   /** this film's framing of every picture: [zoom, roll] (F.text keeps any label on screen) */
-  F.framing = () => (L && FRAMES[L.frame]) || FRAMES.straight;
+  F.framing = (s, t, still) => {
+    const f = (L && FRAMES[L.frame]) || FRAMES.straight, b = still || !s ? null : viewOf(s, t); if (!b) return f;
+    const v = VIEWS[b.view]; const a = E.out5(F.seg(t, b.t0, b.t0 + 0.1)), creep = 1 + 0.035 * F.seg(t, b.t0, b.t1), sd = b.v % 2 ? 1 : -1;
+    return [F.lerp(f[0] * 1.02, v[0] * creep, a), F.lerp(f[1], v[1] * sd, a), F.lerp(W / 2, v[2], a), F.lerp(800, v[3], a)];
+  };
   /** zoom of shot s at time t: each new sentence snaps to another framing, and the picture creeps in between */
   F.punch = (s, t) => {
     if (!L || !s.words || !s.words.length) return 1;
     let n = 0, at = s.t0; for (let k = 1; k < s.words.length; k++) if (/[.?!:]$/.test(s.words[k - 1].text) && t >= s.words[k].start - 0.04) { n++; at = s.words[k].start - 0.04; }
+    if ((D.beats || []).length) return 1;   // the beats frame the picture now
     const z = (k) => ((k + s.i) % 2 ? 1.045 : 1.0), a = n ? z(n - 1) + 0.012 : z(0), b = z(n);
     return F.lerp(a, b, E.out5(F.seg(t, at, at + 0.16))) + 0.012 * F.seg(t, at, Math.max(at + 1, s.t1));
   };
@@ -299,13 +340,16 @@
   const CAPS = { own: { size: 1.16 }, loud: { size: 1.42, maxWords: 2, maxChars: 14, enter: "pop" }, tag: { size: 1.12, maxWords: 3, maxChars: 20, tag: true } };
   F.capLooks = Object.keys(CAPS);
   /** the kit's caption style, treated for this film */
-  F.capStyle = (st) => {
-    const v = L && CAPS[L.captions]; if (!v) return st; const o = { ...st, ...v, size: Math.max(64, Math.round((st.size || 54) * (v.size || 1))) };   // read on a phone, at arm's length
-    if (!v.maxChars) o.maxChars = Math.min(st.maxChars || 28, 22);
-    if (v.tag) { const T = theme(); o.tag = T.hot; o.tagInk = T.hotInk; o.underline = null; } return o;
+  F.capStyle = (st, t) => {
+    const v = L && CAPS[L.captions]; if (!v) return st; const o = { ...st, ...v, size: Math.max(D.channel === "ch09-horror" ? 72 : 78, Math.round((st.size || 54) * (v.size || 1))) };   // read on a phone, at arm's length
+    if (!v.maxChars) o.maxChars = Math.min(st.maxChars || 28, 18);
+    if (v.tag) { const T = theme(); o.tag = T.hot; o.tagInk = T.hotInk; o.underline = null; }
+    if (!o.box && !o.stroke) { o.stroke = F.rgba(lum(o.color || "#FFFFFF") > 0.5 ? "#0B0B10" : "#FFFFFF", 0.55); o.lw = 12; }   // readable over any picture the camera puts behind it
+    const b = beatAt(t); if (b && b.view === "invert" && !o.box) { o.color = "#FFFFFF"; o.hi = "#FFFFFF"; o.stroke = "rgba(0,0,0,0.5)"; }
+    return o;
   };
   /** true while the show layer has the words on screen itself (no captions under it) */
-  F.quiet = (t) => (open && t < openEnd - 0.16) || (turn && t > turn.t0 && t < turn.t1 - 0.05) || (follow && t >= follow.t0 - 0.12) || (pay && t >= pay.t0 + 0.1);
+  F.quiet = (t) => slamOn(t) || (open && t < openEnd - 0.16) || (turn && t > turn.t0 && t < turn.t1 - 0.05) || (follow && t >= follow.t0 - 0.12) || (pay && t >= pay.t0 + 0.1);
   F.show = (g, t) => { drawTurn(g, t); drawPayoff(g, t); drawFollow(g, t); drawOpening(g, t); };
   F.openEnd = openEnd;
 })();

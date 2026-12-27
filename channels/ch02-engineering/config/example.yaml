@@ -1,0 +1,22 @@
+# The standard script of this channel (P-44): shown to the writer and the reviewer as an example of rhythm, never reused as a topic.
+title: "Your Seatbelt Has a Part That Works Only Once"
+question: "What in your seatbelt works only once?"
+answer: "a small explosion"
+opening: {kind: statement, text: "This part works once"}
+scenes:
+  - direction: "[cut: Belt | works once ; obj=seatbelt-assembly ; hit=exactly once]"
+    narration: "Behind your seatbelt sits a part that works exactly once. You hope it never does."
+  - direction: "[view: Belt | slack ; obj=seatbelt-assembly]"
+    narration: "You think the belt just locks. But a locked belt can still be loose."
+  - direction: "[view: shell | sliding under ; obj=seatbelt-assembly ; hit=slide under it]"
+    narration: "And in a crash, a loose belt lets you slide under it. Engineers call that submarining."
+  - direction: "[explode: Belt ; obj=seatbelt-assembly]"
+    narration: "So the belt has to pull you back. Almost instantly. What is that fast?"
+  - direction: "[view: pretensioner | sensor ; obj=seatbelt-assembly]"
+    narration: "Then the crash comes. Sensors in the car's body feel it."
+  - direction: "[cut: pretensioner | gas drives a piston ; obj=seatbelt-assembly ; hit=a small explosion]"
+    narration: "And in many cars, the answer is a small explosion. Gas drives a piston. The piston yanks the belt tight."
+  - direction: "[view: Belt | pulled tight ; obj=seatbelt-assembly ; hit=One shot]"
+    narration: "The slack is gone, and you move less. But the charge is spent. One shot."
+  - direction: "[reveal: Hope it never fires ; part=pretensioner ; obj=seatbelt-assembly]"
+    narration: "So the calmest thing in your car is waiting to go off. For you."

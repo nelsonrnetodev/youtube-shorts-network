@@ -59,6 +59,10 @@ One canvas per video, drawn as a pure function of time. `core/production/motion/
 - **Show layer** (`motion/lib/film/show.js`, P-43), drawn over every kit when the script has a `look`: opening poster, twist
   card, payoff poster, subscribe card, framing, cuts and caption treatments, plus the kit's colour looks (`F.palette`).
   `core/agents/variety.py` chooses the look; old scripts without one draw as before.
+- **Beats** (`core/production/motion/beats.py`, P-44): each scene is cut at the breaths of the narration into views of about 1-2.7 s:
+  re-framed (`VIEWS` in `show.js`), on a card, in bands, marked, inverted (ch08) or blacked out (ch09), plus the `hit=` words slammed on
+  the whole screen. While a view is re-framed, `F.lost` hides labels that the edge or the captions would cut; a kit that draws a plate
+  behind a label asks `F.lost` first and passes `keep: true` to its text. Mostly empty shots go in the kit's `dull` list.
 - **Speed**: never use `ctx.filter` blur per frame (it made ch03 take 10+ min); use a cached blurred texture.
 - **Review**: `film_snap.py`-style stills at chosen times and a full render with a motion-per-second trace; any stretch of
   1.5 s or more with almost no motion is fixed before a film is accepted.

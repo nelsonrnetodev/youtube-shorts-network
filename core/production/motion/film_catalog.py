@@ -6,6 +6,7 @@ The writer agent sees the channel's list (core/agents/roles.py) and `check()` re
 the channel does not have. The drawing code is motion/lib/film/<channel>.js.
 """
 from __future__ import annotations
+import math
 import re
 from pathlib import Path
 
@@ -212,6 +213,7 @@ LOOK: dict[str, str] = {
 END_HOLD = {"ch09-horror": 3.2}
 
 UNSHOWN = {"lon", "lat", "from", "to", "span"}
+HIT = "hit"   # `; hit=words from this narration` on any shot: slammed on screen as they are said (P-44)
 # The colour looks of each kit (its F.palette table), rotated per film (P-43); "base" is the channel's first palette
 LOOKS: dict[str, list[str]] = {
     "ch01-space": ["base", "ember", "aurora", "nebula", "dusk"],
@@ -386,6 +388,14 @@ def review(channel: str, kind: str, body: str) -> tuple[str, list[str], list[str
             except ValueError:
                 problems.append(f"[{kind}] {k}= must be lon,lat (for example -9.14,38.72), got {v!r}")
         out_kv.append(f"{k}={v}")
+    if channel == "ch07-maps" and kind == "route":   # the atlas has no lakes or roads: a short hop is drawn on an empty page (P-44)
+        kv = dict(x.split("=", 1) for x in out_kv)
+        try:
+            (x0, y0), (x1, y1) = ([float(v) for v in kv[k].split(",")] for k in ("from", "to"))
+            if abs(y1 - y0) + abs(x1 - x0) * math.cos(math.radians((y0 + y1) / 2)) < 1:
+                problems.append("[route] is under about 100 km: the map is empty at that scale; show it with [border] or [locate]")
+        except (KeyError, ValueError):
+            pass
     if channel == "ch09-horror" and kind == "clock" and not re.search(r"\b\d{1,2}[:.]\d{2}\b", args[0] if args else ""):
         problems.append("[clock] argument 1 must be a time like 3:12")
     body = " | ".join(args) + "".join(f" ; {x}" for x in out_kv)

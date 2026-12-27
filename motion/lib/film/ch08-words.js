@@ -45,10 +45,10 @@
     const lift = o.lift || 0, col = o.color || C.ink, a = o.alpha == null ? 1 : o.alpha, rot = o.rot || 0;
     if (a <= 0) return;
     g.save(); g.translate(x, y - lift * 40); g.rotate(rot); g.globalAlpha *= a; const sc = 1 + lift * 0.08; g.scale(sc, sc);
-    if (lift > 0.02) { F.text(g, ch, 0, 0, { ...tfont(size), color: col, align: "center", shadow: `rgba(0,0,0,${0.28 * lift})`, blur: 10 + 30 * lift, sx: 8 * lift, sy: 26 * lift }); g.restore(); return; }
+    if (lift > 0.02) { F.text(g, ch, 0, 0, { ...tfont(size), free: true, keep: true, color: col, align: "center", shadow: `rgba(0,0,0,${0.28 * lift})`, blur: 10 + 30 * lift, sx: 8 * lift, sy: 26 * lift }); g.restore(); return; }
     // the impression: a light rim under the ink, as if pressed into the paper
-    if (lift < 0.5) F.text(g, ch, 2, 3, { ...tfont(size), color: F.rgba("#FFFFFF", 0.7 * (1 - lift * 2)), align: "center" });
-    F.text(g, ch, 0, 0, { ...tfont(size), color: col, align: "center" });
+    if (lift < 0.5) F.text(g, ch, 2, 3, { ...tfont(size), free: true, keep: true, color: F.rgba("#FFFFFF", 0.7 * (1 - lift * 2)), align: "center" });
+    F.text(g, ch, 0, 0, { ...tfont(size), free: true, keep: true, color: col, align: "center" });
     g.restore();
   };
   /** set a word with an optional marked substring that lifts and turns red */
@@ -109,7 +109,7 @@
     paper(g, t); ghost(g, t, word[0], s.i);
     const z = F.lerp(1.12, 1.0, E.io2(e.p)), d = F.drift(t, 6, s.i + 2);
     g.save(); g.translate(W / 2 + d.x, CY + d.y); g.scale(z, z); g.rotate(d.r * 4 - 0.03); g.translate(-W / 2, -CY);
-    const size = F.fit(g, word, W - 110, tfont(260));
+    const size = F.fit(g, word, W - 270, tfont(260));
     const mp = F.tw(t, F.lerp(sp0, sp1, 0.35), F.lerp(sp0, sp1, 0.55), E.back);
     const L = setWord(g, word, CY + 60, size, t, { arrive: F.seg(t, s.t0 - 0.1, s.t0 + 0.9), mark, markP: mp });
     // bracket and pencil note under the marked letters
@@ -165,7 +165,7 @@
     paper(g, t); ghost(g, t, words[0][0], s.i);
     const cues = words.map((w, k) => F.cueText(s, w, F.lerp(sp0, sp1, k / words.length)));
     let k = 0; for (let j = 0; j < words.length; j++) if (t >= cues[j] - 0.6) k = j;
-    const size = Math.min(...words.map((w) => F.fit(g, w, W - 110, tfont(240))));
+    const size = Math.min(...words.map((w) => F.fit(g, w, W - 270, tfont(240))));
     const d = F.drift(t, 5, 8); g.save(); g.translate(d.x, d.y);
     if (k === 0) setWord(g, words[0], CY + 60, size, t, { arrive: F.seg(t, s.t0 - 0.1, s.t0 + 0.8) });
     else morph(g, words[k - 1], words[k], CY + 60, size, F.seg(t, cues[k] - 0.6, cues[k] + 0.5), t);
@@ -182,11 +182,11 @@
     const [sp0, sp1] = F.spoken(s), word = F.kv(s, "word", "word"), mark = F.kv(s, "mark", ""); paper(g, t); ghost(g, t, F.kv(s, "ghost", "40"), s.i);
     // the page keeps breathing: a slow push and drift that carries to the last frame
     const dr = F.drift(t, 10, 21, 0.5), zc = 1 + 0.08 * E.io2(e.p); g.save(); g.translate(W / 2 + dr.x, CY + dr.y); g.scale(zc, zc); g.rotate(dr.r * 3); g.translate(-W / 2, -CY);
-    const size = F.fit(g, word, W - 160, tfont(200)), mp = F.tw(t, sp0 + 0.6, sp0 + 1.4, E.back), up = F.tw(t, F.lerp(sp0, sp1, 0.5), F.lerp(sp0, sp1, 0.7), E.io3);
+    const size = F.fit(g, word, W - 270, tfont(200)), mp = F.tw(t, sp0 + 0.6, sp0 + 1.4, E.back), up = F.tw(t, F.lerp(sp0, sp1, 0.5), F.lerp(sp0, sp1, 0.7), E.io3);
     g.save(); g.translate(0, -up * 160); setWord(g, word, CY, size, t, { arrive: F.seg(t, s.t0 - 0.1, s.t0 + 0.7), mark, markP: mp }); g.restore();
     const eq = F.seg(t, F.lerp(sp0, sp1, 0.6), F.lerp(sp0, sp1, 0.75));
     if (eq > 0) { F.text(g, "=", W / 2, CY + 120, { family: FONT.d, size: 120, weight: 900, color: C.pencil, align: "center", alpha: eq });
-      const fw = F.arg(s, 0, ""), fs = F.fit(g, fw, W - 160, tfont(170)); setWord(g, fw, CY + 330, fs, t, { arrive: F.seg(t, F.lerp(sp0, sp1, 0.66), F.lerp(sp0, sp1, 0.85)) }); }
+      const fw = F.arg(s, 0, ""), fs = F.fit(g, fw, W - 270, tfont(170)); setWord(g, fw, CY + 330, fs, t, { arrive: F.seg(t, F.lerp(sp0, sp1, 0.66), F.lerp(sp0, sp1, 0.85)) }); }
     // the pencil underline keeps being drawn and redrawn at the end
     const ul = F.seg(t, F.lerp(sp0, sp1, 0.85), sp1); if (ul > 0) F.stroke(g, F.wobble([[200, CY + 360], [W - 200, CY + 350]], 4, Math.floor(t * 2)), C.red, 9, ul, { cap: "round" });
     g.restore();
@@ -212,6 +212,6 @@
   };
   const API = { C, FONT };
   const adopt = (n, fn) => { LINES[n] = () => { const pts = fn(API); return Array.isArray(pts) && pts.length > 1 && pts.every((q) => q && isFinite(q[0]) && isFinite(q[1])) ? pts : LINES.hourglass(); }; };
-  F.kits["ch08-words"] = { theme: { bg: C.cream, ink: C.ink, hot: C.red, family: FONT.d, weight: 900, text: FONT.d, textWeight: 900 },
+  F.kits["ch08-words"] = { dull: ["reveal", "scene"], theme: { bg: C.cream, ink: C.ink, hot: C.red, family: FONT.d, weight: 900, text: FONT.d, textWeight: 900 },
     shots, transition, overlay, adopt, api: API, fallback: "word", xfade: 0.5, ground: C.cream };
 })();

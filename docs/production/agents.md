@@ -41,6 +41,8 @@ Their instructions are generated from the channel's own config and the network r
   - icons exist;
   - the hook comes first, the channel's closing shot ends the story and the `[follow: ...]` subscribe scene comes after it (added by the code when missing);
   - it differs from the channel's last films ("too similar:" problems) and turns in the middle (`core/agents/variety.py`, P-43);
+  - it holds the viewer ("loses viewers:" problems): one question, its answer late, short scenes and sentences, few dates and
+    figures, `hit=` words (`core/agents/retention.py`, P-44). The writer and the reviewer get the channel's example script;
   - the length fits the format;
   - the text is English.
 - **Review thresholds.** The reviewer must give accuracy ≥ 8, policy ≥ 9 and every other score ≥ 7.

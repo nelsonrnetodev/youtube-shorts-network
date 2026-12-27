@@ -48,8 +48,10 @@ FILM_DIRS = ["[locate: Greenland | as big as Africa? ; lon=-42 ; lat=72 ; focus=
 
 @pytest.fixture(autouse=True)
 def no_past_films(monkeypatch):
-    """The channel's real published films change every day; these tests are not about variety (test_variety.py is)."""
+    """The channel's real published films change every day; these tests are not about variety (test_variety.py is),
+    nor about how well the fixture draft holds a viewer (test_retention.py is)."""
     monkeypatch.setattr("core.agents.variety.past", lambda *a, **k: [])
+    monkeypatch.setattr("core.agents.retention.problems", lambda *a, **k: [])
 
 
 def draft(film=True, **over):

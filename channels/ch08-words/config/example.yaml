@@ -1,0 +1,22 @@
+# The standard script of this channel (P-44): shown to the writer and the reviewer as an example of rhythm, never reused as a topic.
+title: "Someone Just Called You Nice. Should You Be Angry?"
+question: "What were people really calling you when they said nice?"
+answer: "ignorant"
+opening: {kind: question, text: "Nice: an insult?"}
+scenes:
+  - direction: "[word: nice | a compliment? ; hit=an insult]"
+    narration: "Someone calls you nice. You smile. For a long time, that was an insult."
+  - direction: "[scene: say thank you? ; draw=hourglass]"
+    narration: "So go back in time. Someone says it to your face. What did they just call you?"
+  - direction: "[word: nice | not boring ; hit=Not boring]"
+    narration: "Boring? Weak? That's what most of us would guess. Not boring. Worse."
+  - direction: "[word: nice | hidden in Latin ; mark=ni ; gloss=not]"
+    narration: "The clue is older than English. It is hiding in Latin."
+  - direction: "[morph: nescius | nice ; lang=Latin,Old French ; century=12th century ; hit=ignorant]"
+    narration: "But one Latin word gives it away. Nescius. It means ignorant."
+  - direction: "[word: nice | timid, fussy ; hit=fussy]"
+    narration: "Then nice went soft. First it meant timid. Then fussy. Then careful."
+  - direction: "[word: nice | delightful ; mark=nice ; gloss=delightful]"
+    narration: "And only in 1769 did it turn sweet. Delightful. Kind came even later."
+  - direction: "[reveal: ask which century ; word=nice]"
+    narration: "So the next time someone calls you nice, say thank you. Then ask which century they mean."

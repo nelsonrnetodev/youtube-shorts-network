@@ -151,6 +151,7 @@
   F.font = (size, family, weight = 700, style = "normal") => `${style} ${weight} ${Math.round(size)}px "${family}"`;
   F.text = (g, s, x, y, o = {}) => {
     s = s == null ? "" : String(s);
+    if (F.inShot && s && !o.keep && F.lost(g, x, y, F.measure(g, s, o), o.align, o.size || 48)) return 0;
     if (/NaN|undefined|Infinity|\[object/.test(s)) { F.fail("bad text", s); s = s.replace(/NaN|undefined|Infinity|\[object \w+\]/g, "").trim(); }
     if (!isFinite(x) || !isFinite(y)) { F.fail("bad text position", s); return; }
     g.save();
@@ -170,9 +171,11 @@
       }
     }
     if (o.shadow) { g.shadowColor = o.shadow; g.shadowBlur = o.blur || 0; g.shadowOffsetX = o.sx || 0; g.shadowOffsetY = o.sy || 0; }
-    if (o.stroke) { g.lineJoin = "round"; g.strokeStyle = o.stroke; g.lineWidth = o.lw || 8; g.strokeText(s, x, y); }
+    // a label that floats over the picture keeps an edge of the ground colour (kit.edge), so it reads over light and dark parts
+    const edge = F.inShot && !o.stroke && F.edge && o.color !== F.edge ? F.edge : null;
+    if (o.stroke || edge) { g.lineJoin = "round"; g.strokeStyle = o.stroke || edge; g.lineWidth = o.stroke ? o.lw || 8 : Math.max(5, (o.size || 48) * 0.16); g.strokeText(s, x, y); }
     g.fillStyle = o.color || "#fff"; g.fillText(s, x, y);
-    if (F.watch && s && g.globalAlpha > 0.2) {   // preflight: text cut by the frame edge
+    if (F.watch && s && g.globalAlpha > 0.2 && !(o.free && F.reframed)) {   // preflight: text cut by the frame edge (a walk along the letters of a word is meant to crop)
       const m = g.getTransform(), al = g.textAlign, x0 = al === "center" ? x - w / 2 : al === "right" || al === "end" ? x - w : x;
       const a = m.a * x0 + m.c * y + m.e, b = m.a * (x0 + w) + m.c * y + m.e, sy = m.b * x0 + m.d * y + m.f;
       const lo = Math.min(a, b), hi = Math.max(a, b); if ((lo < -6 && hi > 6) || (lo < W - 6 && hi > W + 6)) F.warns.push({ kind: "offscreen", text: s, t: F.now, x0: Math.round(Math.min(a, b)), x1: Math.round(Math.max(a, b)), y: Math.round(sy) });
@@ -193,6 +196,20 @@
     if (cur) lines.push(cur); return lines;
   };
   /** text that rises out of its own baseline through a clip (p 0→1), exits when p goes back */
+  /** while a beat has re-framed the picture (P-44): is this label cut by the frame edge, or under the captions? Then it is
+   *  not drawn; it comes back with the wide view. Kits ask it before they draw the plate of a label. */
+  F.reframed = false; F.inShot = false; F.capLine = 1500;
+  F.lost = (g, x, y, w = 0, align = "center", size = 48) => {
+    if (!F.reframed && !F.inShot) return false;
+    const m = g.getTransform(); 
+    const Z = size * Math.hypot(m.a, m.b), x0 = align === "center" ? x - w / 2 : align === "right" || align === "end" ? x - w : x;
+    const at = (u) => [m.a * u + m.c * y + m.e, m.b * u + m.d * y + m.f], [ax, ay] = at(x0), [bx, by] = at(x0 + w), lo = Math.min(ax, bx), hi = Math.max(ax, bx);
+    if (Math.max(ay, by) > F.capLine - 100 && Math.min(ay, by) - Z * 0.74 < F.capLine + 24) return true;   // under the captions, in any view
+    if (!F.reframed) return false;
+    if (Math.min(ay, by) - Z * 0.74 < 12) return true;   // cut by the top edge
+    if (Z > 130) return false;                            // type this big is the picture itself: it may run off the sides
+    return lo < 14 || hi > W - 14 || (Math.max(ay, by) > 1320 && Math.min(ay, by) < 1640);
+  };
   F.rise = (g, s, x, y, p, o = {}) => {
     if (p <= 0) return 0;
     const size = o.size || 48, w = F.measure(g, s, o);
@@ -321,7 +338,8 @@
   /** st: {family, size, weight, color, hi, y, box, boxColor, upper, maxWords, maxChars, align, x, enter: 'rise'|'pop'|'type'|'cut', stroke, lw} */
   F.captions = (g, t, st) => {
     if (F.quiet && F.quiet(t)) return;
-    if (F.capStyle) st = F.capStyle(st);
+    if (F.capStyle) st = F.capStyle(st, t);
+    F.capLine = st.y || 1450;
     const gs = capGroups(st.maxWords || 5, st.maxChars || 28);
     let gi = -1;
     for (let k = 0; k < gs.length; k++) if (t >= gs[k][0].start - 0.06) gi = k;
@@ -366,9 +384,10 @@
     const dur = Math.max(0.01, s.t1 - s.t0);
     ctx.save();
     const z = F.punch && !still ? F.punch(s, t) : 1;   // the show layer's punch-ins (P-43)
-    const [fz, fr] = F.framing ? F.framing() : [1, 0];
-    if (z * fz !== 1 || fr) { ctx.translate(W / 2, 800); if (fr) ctx.rotate(fr); ctx.scale(z * fz, z * fz); ctx.translate(-W / 2, -800); }
+    const [fz, fr, fx, fy] = F.framing ? F.framing(s, t, still) : [1, 0];
+    if (z * fz !== 1 || fr) { ctx.translate(W / 2, 800); if (fr) ctx.rotate(fr); ctx.scale(z * fz, z * fz); ctx.translate(-(fx == null ? W / 2 : fx), -(fy == null ? 800 : fy)); }
     const e = { lt: t - s.t0, dur, p: F.clamp((t - s.t0) / dur), kit, F };
+    F.reframed = !!(F.isReframed && !still && F.isReframed(s, t)); F.inShot = !!F.look && !still;
     try { fn(ctx, s, t, e); }
     catch (err) {   // never leave a stale or empty frame: redraw with the kit's fallback shot, else its ground
       F.fail("shot " + s.i + " " + s.kind, err);
@@ -376,6 +395,7 @@
       const fb = kit.shots[kit.fallback];
       if (fb && fb !== fn) { try { fb(ctx, { ...s, kind: kit.fallback, args: s.args.slice(0, 1), kv: {} }, t, e); } catch (err2) { F.fail("fallback " + s.i, err2); } }
     }
+    F.reframed = F.inShot = false;
     ctx.restore();
   };
   /** every error is recorded once (window.__FILM_ERRORS) so the preflight check can refuse the film before rendering */
@@ -402,6 +422,7 @@
   };
   F.render = (t) => {
     const kit = F.kits[D.channel];
+    F.edge = kit && kit.edge;
     if (!kit || !g) return;
     t = F.clamp(t, 0, D.total - 0.001); F.now = t;
     if (!kit._adopted) {   // drawings the developer agent added for this channel join the kit's own library
@@ -429,6 +450,7 @@
     } else {
       F.drawShot(g, kit, p >= 1 && B ? B : s, t);
     }
+    if (F.compose) { g.save(); try { F.compose(g, t); } catch (err) { F.fail("compose", err); } g.restore(); }   // under the captions
     if (kit.overlay) { g.save(); try { kit.overlay(g, t, s); } catch (err) { F.fail("overlay", err); } g.restore(); }
     if (F.show) { g.save(); try { F.show(g, t); } catch (err) { F.fail("show", err); } g.restore(); }
   };

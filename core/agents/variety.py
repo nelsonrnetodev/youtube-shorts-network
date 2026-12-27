@@ -8,7 +8,7 @@ daily session, the runner and a re-render all see the same past and make the sam
                 poster; every one of them rotates, so consecutive films share almost nothing
 - `shapes()`    the way the story is told (myth, quiz, countdown...), least used first
 - `problems()`  what makes a draft too close to the last films (same first shot, same shot sequence,
-                same way of starting the title) and what would lose viewers (long scenes, no twist)
+                same way of starting the title, no twist)
 - `repair()`    guarantees the opening line and the spoken subscribe call
 - `prompt()`    the same rules, told to the writer and the reviewer with the last films listed
 """
@@ -20,12 +20,12 @@ from pathlib import Path
 
 import yaml
 
+from core.agents import retention
 from core.channels.channel_config import ROOT
 from core.production.motion import film_catalog
 
 KEEP = 8                    # films of the channel's past that count
 SAME = 0.85                 # shot sequences this alike read as the same film
-SCENE_WORDS = 30            # a longer scene leaves one picture on screen for more than ~11 s
 OPENING_WORDS = (2, 10)
 SIMILAR = "too similar:"    # prefix of the problems the writer and reviewer must fix, but that never empty a slot on the runner
 
@@ -177,7 +177,7 @@ def repair(draft: dict, cfg: dict, history: list[dict]) -> dict:
         x = subscribe_line(cfg, history)
         mine = {"direction": f"[{film_catalog.FOLLOW}: {x['show']}]", "narration": x["say"]}
     draft["scenes"] = scenes + [mine] if scenes else scenes
-    return draft
+    return retention.repair(draft)
 
 
 def problems(draft: dict, cfg: dict, history: list[dict]) -> list[str]:
@@ -199,10 +199,6 @@ def problems(draft: dict, cfg: dict, history: list[dict]) -> list[str]:
             out.append(f"{SIMILAR} the title starts with {first!r} like the last ones; start it another way")
         if draft.get("shape") and draft["shape"] in [h["shape"] for h in history[:2]]:
             out.append(f"{SIMILAR} the story is told as {draft['shape']!r} again; use another shape")
-    for k, s in enumerate(scenes):
-        n = len(str(s.get("narration", "")).split())
-        if n > SCENE_WORDS:
-            out.append(f"scene {k + 1}: {n} words on one picture (max {SCENE_WORDS}): split it, a still picture loses viewers")
     if twist([w for s in scenes for w in str(s.get("narration", "")).split()], None) is None:
         out.append("no twist: add a sentence of 2-5 words in the middle that turns the story (\"But there's a catch.\"); it is slammed on screen")
     return out
@@ -243,10 +239,10 @@ def prompt(cfg: dict, history: list[dict]) -> str:
   2-7 words, a line that opens a question the viewer needs answered, true to the video, not a copy of the title or of the
   first sentence. "kind" is {kinds_}. A figure in it must be a verified one.
 - First sentence: at most 12 words, straight into the strangest part. No greeting, no "did you know", no "in this video".
-- Every scene is one short beat: 8 to 22 words, then the picture changes. Never more than {SCENE_WORDS}.
 - In the middle of the video, one sentence of 2-5 words turns the story ("But there's a catch." "Then it stopped."). It starts
   with But, Then, Until, Yet or Except and is slammed on screen. Before it, the viewer thinks they know the answer.
-- Hold the answer back: the payoff comes in the last story scene, not before.
 - After the payoff, the last scene is the subscribe call: [{film_catalog.FOLLOW}: 2-5 words on screen] with one spoken sentence of
   at most 12 words that contains the word "subscribe" and says what the viewer gets tomorrow{", in the narrator's own voice" if fiction_channel(ch) else ""}.
-  Example: [{film_catalog.FOLLOW}: {x['show']}] "{x['say']}" It is short: no "like", no "hit the bell", no thanks for watching."""
+  Example: [{film_catalog.FOLLOW}: {x['show']}] "{x['say']}" It is short: no "like", no "hit the bell", no thanks for watching.
+
+{retention.prompt(cfg)}"""

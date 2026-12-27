@@ -37,6 +37,7 @@ LEAD_IN_S = 0.35        # silence before the first word
 SCENE_GAP_S = 0.30      # breath between scenes (estimate mode)
 SENTENCE_GAP_S = 0.18   # breath after . ! ? (estimate mode)
 TAIL_S = 1.4            # hold at the end, so the loop does not cut the last word
+TAIL_FOLLOW_S = 0.7     # after the subscribe call: a still card makes people swipe before the loop (P-44)
 
 
 @dataclass
@@ -143,7 +144,7 @@ def build(s: Script, cfg: dict, theme: dict, *, timings: list[tuple[float, float
         nxt = scenes[i + 1].start if i + 1 < len(scenes) else None
         last = words[sc.words[-1]]["end"] if sc.words else sc.start + 1.0
         hold = 0.0 if sc.type == film_catalog.FOLLOW else film_catalog.END_HOLD.get(s.channel, 0.0)
-        sc.end = nxt if nxt is not None else last + TAIL_S + hold
+        sc.end = nxt if nxt is not None else last + (TAIL_FOLLOW_S if sc.type == film_catalog.FOLLOW else TAIL_S) + hold
     scenes[0].start = 0.0
     total = max(scenes[-1].end, (audio_duration or 0) + 0.3)
     series = s.meta.get("series") or None

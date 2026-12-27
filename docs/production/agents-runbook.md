@@ -59,11 +59,13 @@ this instruction:
 > 1. Run `python -m core.cli agents brief --role reviewer --draft F` and follow it exactly.
 > 2. Write your JSON answer to `/tmp/review-<file name>` (with `"draft"` set to the full fixed draft if
 >    you edited it, otherwise `null`).
-> 3. Run `python -m core.cli agents apply-review F --review /tmp/review-<file name>`. If it reports a
->    blocking problem, you may fix the draft once more and apply again; then move on.
+> 3. Run `python -m core.cli agents apply-review F --review /tmp/review-<file name>`. It rebuilds the film. Read its new
+>    `stills/watch.jpg` (one frame a second, next to the contact sheet) as a stranger would: if you would swipe before 25
+>    seconds, or it reports a blocking problem, rewrite and apply again (at most 2 more times); then move on.
 > Look at the contact sheet as a viewer would: does the first frame stop a thumb, does the middle surprise, is it
-> clearly different from the channel's last films listed in the brief? Fix every "too similar:" and "no twist" problem
-> by reordering or changing shots and rewording inside the verified facts, not by rejecting.
+> clearly different from the channel's last films listed in the brief? Fix every "too similar:", "loses viewers:" and "no twist" problem
+> yourself, not by rejecting: most first drafts are lists of facts, so expect to rewrite the narration from the first word, inside the
+> verified facts, to the standard of the channel's example in the brief (`channels/<id>/config/example.yaml`).
 > Never add facts, never call a paid API, never edit other files. Reply with one line per file:
 > file, verdict, title.
 

@@ -51,9 +51,9 @@
   const prepare = (D) => { const k = D.shots.map((x) => x.kv.item || x.kv.treat).find(Boolean), n = String(k || "").toLowerCase().trim();
     treat = TREATS[n] ? (g, x, y, sc, t) => { g.save(); g.translate(x, y); shadowEl(g, 0, 4, 40 * sc); g.scale(sc, sc); TREATS[n](g, t, API); g.restore(); } : marsh; };
   const pill = (g, txt, x, y, p, col = C.butter, size = 52, rot = -0.03) => {
-    if (p <= 0) return; const o = { family: FONT.d, size, weight: 800 }, w = F.measure(g, txt, o) + 70, k = E.back(F.clamp(p));
+    if (p <= 0) return; const o = { family: FONT.d, size, weight: 800 }, w = F.measure(g, txt, o) + 70; if (F.lost(g, x, y, w)) return; const k = E.back(F.clamp(p));
     g.save(); g.translate(x, y); g.rotate(rot); g.scale(k, k); g.fillStyle = col; g.strokeStyle = C.ink; g.lineWidth = 5;
-    F.rrect(g, -w / 2, -size * 0.85, w, size * 1.4, size * 0.7); g.fill(); g.stroke(); F.text(g, txt, 0, size * 0.22, { ...o, color: C.ink, align: "center" }); g.restore();
+    F.rrect(g, -w / 2, -size * 0.85, w, size * 1.4, size * 0.7); g.fill(); g.stroke(); F.text(g, txt, 0, size * 0.22, { ...o, keep: true, color: C.ink, align: "center" }); g.restore();
   };
   const timerDial = (g, x, y, r, frac, t, col = C.rose) => {
     F.circle(g, x, y, r, "#FFFFFF", C.ink, 6);
@@ -68,7 +68,8 @@
   const shots = {};
   /** [test: label ; item=marshmallow] — one child, one treat, one timer */
   shots.test = (g, s, t, e) => {
-    const [sp0, sp1] = F.spoken(s), v = F.vary(s, 4); room(g, t);
+    const [sp0, sp1] = F.spoken(s), solo = /\b(alone|one person|by yourself|on your own)\b/i.test(s.text + " " + F.arg(s, 0, "")), duo = /\b(strangers?|two people|someone else|face to face)\b/i.test(s.text + " " + F.arg(s, 0, "")),
+      v = solo ? (F.vary(s, 2) ? 3 : 0) : duo ? 2 : F.vary(s, 4); room(g, t);   // "alone" is drawn alone, "strangers" together
     // the mood is the writer's (mood=happy|sad|neutral), else it changes from shot to shot
     const mood = { happy: 1, sad: -1, neutral: 0 }[F.kv(s, "mood", "")], mouth = mood == null ? (F.look ? [1, -1, 0][(s.i + v) % 3] : -1) : mood;
     const z = F.lerp(1.25, 1.0, E.io2(e.p)), wob = Math.sin(t * 5) * 0.06 * F.seg(t, sp0 + 0.8, sp1), look = 0.9 + Math.sin(t * 3) * 0.1;

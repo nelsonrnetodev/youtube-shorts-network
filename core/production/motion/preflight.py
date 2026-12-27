@@ -45,6 +45,17 @@ STATS_JS = """() => {
 }"""
 
 
+WATCH_JS = """([every, w, h, cols]) => {
+  const c = document.getElementById('film'), n = Math.floor(window.F.data.total / every) + 1, o = new OffscreenCanvas(cols * w, Math.ceil(n / cols) * h), g = o.getContext('2d');
+  g.imageSmoothingQuality = 'high';
+  for (let i = 0; i < n; i++) {
+    const x = (i % cols) * w, y = Math.floor(i / cols) * h; window.F.render(Math.min(i * every, window.F.data.total - 0.05)); g.drawImage(c, x, y, w - 3, h - 3);
+    g.fillStyle = '#000'; g.fillRect(x, y, 46, 20); g.fillStyle = '#fff'; g.font = '14px sans-serif'; g.fillText((i * every).toFixed(0) + 's', x + 5, y + 15);
+  }
+  return o.convertToBlob({ type: 'image/jpeg', quality: 0.86 }).then((b) => new Promise((r) => { const f = new FileReader(); f.onload = () => r(f.result.split(',')[1]); f.readAsDataURL(b); }));
+}"""
+
+
 def _launch(p):
     for exe in CHROME_CANDIDATES:
         if exe and Path(exe).exists():
@@ -71,7 +82,7 @@ def check_project(project: Path, shots: list[dict], *, keep: Path | None = None)
         for s in shots:
             t0, t1 = s["start"], s["end"]
             for tag, t in (("start", t0 + 0.35), ("middle", (t0 + t1) / 2), ("end", max(t0, t1 - 0.3))):
-                page.evaluate("t => { window.__FILM_WARNS.length = 0; window.F.render(t); }", t)
+                page.evaluate("t => { window.__FILM_WARNS.length = 0; window.F.render(window.F.awake ? window.F.awake(t) : t); }", t)
                 rep.samples += 1
                 sd = page.evaluate(STATS_JS)
                 if sd < 1.5:
@@ -93,6 +104,10 @@ def check_project(project: Path, shots: list[dict], *, keep: Path | None = None)
                 rep.blank.append(f"{tag} at {t:.1f}s")
             if keep:
                 page.screenshot(path=str(keep / f"{'s00' if tag == 'opening' else 's98'}-{tag}.png"))
+        if keep:   # the film second by second, as a viewer meets it (P-44): what the reviewer watches
+            import base64
+            keep.mkdir(parents=True, exist_ok=True)
+            (keep / "watch.jpg").write_bytes(base64.b64decode(page.evaluate(WATCH_JS, [1, 180, 320, 10])))
         rep.errors = list(dict.fromkeys(page.evaluate("() => window.__FILM_ERRORS.slice()") + page_errors))
         b.close()
         # a text cut in one sample only (a camera passing over it) is motion; cut at middle AND end, it is a defect

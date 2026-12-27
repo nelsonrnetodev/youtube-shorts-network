@@ -18,6 +18,7 @@ from __future__ import annotations
 import json
 
 from core.channels.channel_config import ROOT
+from core.production.motion.beats import beats
 from core.production.motion import film_catalog
 from core.production.motion.kit import H, W, Comp
 
@@ -55,9 +56,11 @@ def design(plan: dict) -> Comp:
     ch = plan["channel"]
     if not kit_path(ch).exists():
         raise FileNotFoundError(f"no film kit for {ch}: {kit_path(ch)}")
+    tw = turn(plan)
+    bt = beats(plan, tw)      # a new view every ~2.5 s (P-44)
     c = Comp(plan, title=plan.get("title", ""))
     data = {"channel": ch, "title": plan.get("title", ""), "total": c.total, "fiction": plan.get("fiction", False),
-            "look": plan.get("look"), "name": plan.get("name", ""), "turn": turn(plan),
+            "look": plan.get("look"), "name": plan.get("name", ""), "turn": tw, "beats": bt,
             "shots": shots(plan), "words": [{"text": w["text"], "start": w["start"], "end": w["end"]} for w in plan["words"]]}
     c.files["data/film.js"] = "window.FILM_DATA = " + json.dumps(data, ensure_ascii=False, separators=(",", ":")) + ";\n"
     c.files["lib/film/core.js"] = (LIB / "core.js").read_text(encoding="utf-8")
@@ -95,12 +98,19 @@ def design(plan: dict) -> Comp:
         if data["turn"]:
             c.hit(max(0.0, data["turn"]["at"] - 0.1), "whoosh", 0.9)
             c.hit(data["turn"]["at"], "thud", 1.0)
+        for b in bt:
+            if b.get("slam"):
+                c.hit(b["slam"]["at"], "thud" if b["slam"]["v"] == 0 else "pop", 0.75)
+            elif b["view"] in ("card", "bands", "invert", "blackout"):
+                c.hit(b["t0"], "whoosh", 0.55)
+            elif b["view"] != "wide":
+                c.hit(b["t0"], "tick", 0.5)
     for k, sc in enumerate(plan["scenes"]):
         if sc["type"] == film_catalog.FOLLOW:
             c.hit(sc["start"], "whoosh", 0.8)
             ws = plan["words"][sc["firstWord"]: sc["lastWord"] + 1]
             said = next((w["start"] for w in ws if w["text"].lower().startswith("subscribe")), sc["start"] + 0.8)
-            c.hit(min(said + 0.62, c.total - 0.9), "pop", 1.0)
+            c.hit(min(max(said + 0.62, sc["start"] + (c.total - sc["start"]) * 0.5), c.total - 0.9), "pop", 1.0)
             continue
         if k:
             c.hit(sc["start"], sound.get("cut", "whoosh"), sound.get("cut_gain", 0.8))

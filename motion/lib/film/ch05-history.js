@@ -233,10 +233,10 @@
   };
   const typed = (g, s, x, y, p, size = 44, col = C.ink, align = "left") => F.text(g, F.typed(s, p), x, y, { family: FONT.t, size, weight: 400, color: col, align });
   const stamp = (g, txt, sub, x, y, p, rot = -0.14) => {
-    if (p <= 0) return; g.save(); g.translate(x, y); g.rotate(rot); const k = F.lerp(1.7, 1, E.out3(p)); g.scale(k, k); g.globalAlpha = F.clamp(p * 1.4) * 0.92;
-    const o = { family: FONT.t, size: 64, weight: 400 }, w = Math.max(F.measure(g, txt, o), F.measure(g, sub, { ...o, size: 34 })) + 70;
+    if (p <= 0 || F.lost(g, x, y, 340)) return; g.save(); g.translate(x, y); g.rotate(rot); const k = F.lerp(1.7, 1, E.out3(p)); g.scale(k, k); g.globalAlpha = F.clamp(p * 1.4) * 0.92;
+    const o = { family: FONT.t, size: 64, weight: 400 }, w = Math.max(F.measure(g, txt, o), F.measure(g, sub, { ...o, keep: true, size: 34 })) + 70;
     g.strokeStyle = C.red; g.lineWidth = 7; F.rrect(g, -w / 2, -80, w, sub ? 160 : 110, 10); g.stroke(); g.lineWidth = 2; F.rrect(g, -w / 2 + 10, -70, w - 20, sub ? 140 : 90, 6); g.stroke();
-    F.text(g, txt, 0, 2, { ...o, color: C.red, align: "center" }); if (sub) F.text(g, sub.toUpperCase(), 0, 56, { ...o, size: 34, color: C.red, align: "center" });
+    F.text(g, txt, 0, 2, { ...o, keep: true, color: C.red, align: "center" }); if (sub) F.text(g, sub.toUpperCase(), 0, 56, { ...o, keep: true, size: 34, color: C.red, align: "center" });
     // ink voids
     g.globalCompositeOperation = "destination-out"; F.each(40, 5, (i, a, b, c) => F.circle(g, (a - 0.5) * w, (b - 0.5) * 150, 2 + c * 5, "rgba(0,0,0,0.6)")); g.restore();
   };
@@ -293,7 +293,7 @@
   /** [split: Ground | English units | Onboard | Metric] — two archival sheets disagree */
   shots.split = (g, s, t, e) => {
     const [sp0, sp1] = F.spoken(s); paper(g, t, { page: s.i });
-    const ta = F.cueText(s, F.arg(s, 0, ""), sp0), tb = F.cueText(s, F.arg(s, 2, ""), F.lerp(sp0, sp1, 0.55));
+    const ta = Math.min(F.cueText(s, F.arg(s, 0, ""), sp0), sp0 + 0.3), tb = Math.min(F.cueText(s, F.arg(s, 2, ""), F.lerp(sp0, sp1, 0.45)), F.lerp(sp0, sp1, 0.45));   // never two empty sheets
     const pa = F.tw(t, s.t0 - 0.1, s.t0 + 0.6, E.out3), pb = F.tw(t, s.t0 + 0.2, s.t0 + 0.9, E.out3), z = F.lerp(1, 1.06, e.p);
     g.save(); g.translate(W / 2, CY); g.scale(z, z); g.translate(-W / 2, -CY);
     sheet(g, 300 - (1 - pa) * 700, CY - 60, 440, 640, -0.06, (g2) => {
@@ -312,12 +312,12 @@
   shots.telex = (g, s, t, e) => {
     const [sp0, sp1] = F.spoken(s); paper(g, t, { page: s.i });
     g.save(); g.globalAlpha = 0.35; g.translate(W / 2, CY); g.scale(0.9, 0.9); plate(g, F.kv(s, "draw", "document"), 1, t, { fly: 0.55 }); g.restore();
-    const feed = F.tw(t, s.t0, sp1, E.lin), len = 260 + feed * 900, rot = -0.04;
+    const feed = F.tw(t, s.t0, sp1, E.lin), len = 420 + feed * 740, rot = -0.04;
     g.save(); g.translate(W / 2, 330); g.rotate(rot);
     g.shadowColor = "rgba(40,25,5,0.3)"; g.shadowBlur = 18; g.fillStyle = CARD; g.fillRect(-330, 0, 660, len); g.shadowColor = "transparent";
     for (let y = 30; y < len; y += 36) { g.fillStyle = F.rgba(C.dust, 0.25); F.circle(g, -280, y, 5, F.rgba(C.dust, 0.25)); F.circle(g, 280, y, 5, F.rgba(C.dust, 0.25)); }
     const lines = [F.kv(s, "head", "TELEGRAM"), F.arg(s, 1, ""), "", F.arg(s, 0, "").toUpperCase()];
-    lines.forEach((l, k) => { const y0 = len - 120 - (lines.length - 1 - k) * 70; if (y0 < 40) return; typed(g, l, -250, y0, F.seg(t, sp0 + k * 0.6, sp0 + k * 0.6 + 1.2), k === 3 ? 58 : 40, k === 3 ? C.red : C.ink); });
+    lines.forEach((l, k) => { const y0 = len - 120 - (lines.length - 1 - k) * 70; if (y0 < 40) return; typed(g, l, -250, y0, F.seg(t, sp0 + k * 0.3, sp0 + k * 0.3 + 0.9), k === 3 ? 58 : 40, k === 3 ? C.red : C.ink); });
     const ul = F.seg(t, F.cueText(s, "never", sp0 + 2), F.cueText(s, "never", sp0 + 2) + 0.8);
     ink(g, [[-255, len - 105], [250, len - 112]], ul, 7, C.red, 9);
     g.restore();

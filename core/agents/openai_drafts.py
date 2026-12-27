@@ -29,7 +29,7 @@ from typing import Callable
 
 import yaml
 
-from core.agents import roles, sources
+from core.agents import retention, roles, sources
 from core.agents import run as agents
 from core.channels.channel_config import ROOT, load
 
@@ -236,7 +236,8 @@ def draft_channel(channel: str, wanted: int, client: Client, *, con: sqlite3.Con
         system, user = roles.writer_prompt(cfg, brand, topic, words, None, None)
         draft = client.ask(system, user, step=f"{channel} writer", max_output=8000)
         fixed, problems = roles.validate(draft, cfg, topic, words)
-        hard = agents.blocking(problems)
+        # a draft that only loses viewers is not paid for twice: the Claude editor rewrites it for free (P-44)
+        hard = [p for p in agents.blocking(problems) if not p.startswith(retention.LOSES)]
         if hard:
             system, user = roles.writer_prompt(cfg, brand, topic, words, hard, draft)
             draft = client.ask(system, user, step=f"{channel} writer fix", max_output=8000)

@@ -464,5 +464,5 @@
   };
 
   F.kits["ch02-engineering"] = { theme: { bg: C.paper, ink: C.ink, hot: C.load, hotText: C.fail, family: FONT.d, weight: 700, upper: true, text: FONT.d, textWeight: 700 },
-    shots, transition, overlay, prepare, adopt, api: API, fallback: "view", xfade: 0.55, ground: C.paper };
+    shots, transition, overlay, prepare, adopt, api: API, fallback: "view", xfade: 0.55, ground: C.paper, edge: C.paper };
 })();

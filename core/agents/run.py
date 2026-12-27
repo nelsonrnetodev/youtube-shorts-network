@@ -34,7 +34,7 @@ from pathlib import Path
 
 import yaml
 
-from core.agents import roles, sources, variety
+from core.agents import retention, roles, sources, variety
 from core.production.motion import film_catalog
 from core.channels.channel_config import ROOT, channel_dirs, load
 
@@ -128,6 +128,7 @@ def script_text(cfg: dict, draft: dict, topic: dict, review: dict, models: dict,
         history = variety.past(cfg["id"], skip_title=str(draft["title"]))
         draft = variety.repair(draft, cfg, history)
         meta["shape"] = draft.get("shape", "")
+        meta["question"], meta["answer"] = str(draft.get("question") or ""), str(draft.get("answer") or "")
         meta["look"] = variety.look(cfg["id"], draft, history)
     body = "\n".join(f"{s['direction']}\n{s['narration']}" for s in draft["scenes"])
     return "---\n" + yaml.safe_dump(meta, sort_keys=False, allow_unicode=True, width=1000) + "---\n" + body + "\n"
@@ -139,7 +140,7 @@ HARD = ("not in the verified facts", "bad direction", "non-English", "no verifie
         "last scene must be", "must be a number", "is not on the map", "on-screen text too long", "is not a valid number",
         "must be lon,lat", "must be a time", "has no arguments", "neither drawn", "new props",
         "never says his name", "'my name'", "labels the story", "preview fails",
-        "opening line: numbers", variety.SIMILAR)
+        "opening line: numbers", variety.SIMILAR, retention.LOSES)
 
 
 def drafts_dir(channel: str) -> Path:
@@ -185,10 +186,10 @@ def check(path: Path, *, fetch=None, verify: bool = False) -> tuple[dict, list[s
 
 
 def blocking(problems: list[str], *, similar: bool = True) -> list[str]:
-    """The problems that stop a draft. Being too similar to the last films stops it while it can still be
+    """The problems that stop a draft. Being too similar to the last films, or losing viewers (P-44), stops it while it can still be
     edited (writer, reviewer); on the runner (similar=False) it is only recorded, never a reason for an empty slot."""
     return [p for p in problems if (any(h in p for h in HARD) or p.startswith("reviewer did not pass"))
-            and (similar or not p.startswith(variety.SIMILAR))]
+            and (similar or not p.startswith((variety.SIMILAR, retention.LOSES)))]
 
 
 def finalize(path: Path, *, fetch=None, today: str | None = None, out_dir: Path | None = None,
@@ -249,7 +250,9 @@ def brief(channel: str, role: str, *, count: int = 1, topic: dict | None = None,
         fixed, problems = roles.validate(draft, cfg, topic, words)
         system, user = roles.reviewer_prompt(cfg, brand, topic, fixed, problems)
         if preview:
-            user += (f"\n\nThe developer built the film. Open its contact sheet {preview} (Read the image: one frame per shot) "
+            watch = str(preview).rsplit("/", 1)[0] + "/stills/watch.jpg"
+            user += (f"\n\nThe developer built the film. First watch it: Read {watch}, one frame for every second, left to right, "
+                     f"and answer \"watch\" from it. Then open its contact sheet {preview} (one larger frame per shot) "
                      "and judge the visuals too: every shot readable on a phone, the props recognisable, nothing cut, "
                      "nothing that contradicts the narration. If you change a direction, run "
                      "`python -m core.cli agents apply-dev <draft>` again before applying your review.")

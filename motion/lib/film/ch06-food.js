@@ -140,11 +140,11 @@
       g.save(); g.globalAlpha = k * (1 - ph) * 0.8; riso(g, (c) => blobPath(c, r, i, t, 7), "#FFFFFF", { shade: false, lw: 4, mis: 4 }); g.restore(); });
   };
   const sticker = (g, txt, x, y, p, col = C.tomato, rot = -0.06, size = 56) => {
-    if (p <= 0) return; const o = { family: FONT.d, size, weight: 700 }, w = F.measure(g, txt, o) + 60, k = E.back(F.clamp(p));
+    if (p <= 0) return; const o = { family: FONT.d, size, weight: 700 }, w = F.measure(g, txt, o) + 60, k = E.back(F.clamp(p)); if (F.lost(g, x, y, w)) return;
     g.save(); g.translate(x, y); g.rotate(rot); g.scale(k, k);
     g.fillStyle = F.rgba(C.grape, 0.9); F.rrect(g, -w / 2 + 8, -size * 0.85 + 10, w, size * 1.5, 22); g.fill();
     g.fillStyle = col; F.rrect(g, -w / 2, -size * 0.85, w, size * 1.5, 22); g.fill();
-    F.text(g, txt, 0, size * 0.28, { ...o, color: col === C.mustard || col === C.cream ? C.grape : "#fff", align: "center" }); g.restore();
+    F.text(g, txt, 0, size * 0.28, { ...o, keep: true, color: col === C.mustard || col === C.cream ? C.grape : "#fff", align: "center" }); g.restore();
   };
   const hero = (g, t, s, e, o = {}) => {
     const d = F.drift(t, 10, s.i + 1), z = o.z || 1, drop = F.tw(t, s.t0 - 0.25, s.t0 + 0.35, E.in2), land = s.t0 + 0.35, [sx, sy] = o.bounce === false ? [1, 1] : squash(t, land, 0.22);
@@ -266,6 +266,6 @@
   const API = { C, FONT, TAU };
   const adopt = (n, fn) => { const d = fn(API) || {}; if (typeof d.path !== "function") throw new Error("a food prop returns { path(c, r), skin, flesh }");
     FOODS[n] = { skin: C.hull, flesh: C.starch, ...d }; };
-  F.kits["ch06-food"] = { theme: { bg: C.cream, ink: C.grape, hot: C.tomato, hotInk: "#FFFFFF", family: FONT.d, weight: 700, text: FONT.d, textWeight: 700 },
+  F.kits["ch06-food"] = { dull: ["inside"], theme: { bg: C.cream, ink: C.grape, hot: C.tomato, hotInk: "#FFFFFF", family: FONT.d, weight: 700, text: FONT.d, textWeight: 700 },
     shots, transition, overlay, prepare, adopt, api: API, fallback: "hero", xfade: 0.45, ground: C.cream };
 })();

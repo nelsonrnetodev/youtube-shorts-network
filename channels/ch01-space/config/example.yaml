@@ -1,0 +1,22 @@
+# The standard script of this channel (P-44): shown to the writer and the reviewer as an example of rhythm, never reused as a topic.
+title: "You Are Standing on a Giant Mountain and Can't See It"
+question: "Why can't you see a mountain you are standing on?"
+answer: "too big to see"
+opening: {kind: question, text: "Where is the mountain?"}
+scenes:
+  - direction: "[body: Mars | no mountain in sight ; type=mars ; hit=can't see it]"
+    narration: "You are standing on top of a giant mountain. And you can't see it."
+  - direction: "[surface: Mars | nothing in sight]"
+    narration: "Look left. Look right. Nothing says mountain. So what is hiding it? Dust?"
+  - direction: "[readout: 2.5 | times Everest ; body=mars ; suffix=× ; hit=2.5 times]"
+    narration: "It isn't small. This is Olympus Mons, on Mars. It rises about 2.5 times as high as Everest."
+  - direction: "[body: 600 kilometers | the size of Italy ; type=mars ; hit=600 kilometers]"
+    narration: "And it is wide. About 600 kilometers. It would cover Italy."
+  - direction: "[surface: Olympus Mons | five percent ; hit=your feet lie]"
+    narration: "But here, your feet lie. The ground climbs only 5 percent. It feels flat."
+  - direction: "[readout: 3 | kilometers to the horizon ; body=mars ; suffix=km ; hit=just 3 kilometers]"
+    narration: "Now find the horizon. On Mars it is just 3 kilometers away."
+  - direction: "[body: Mars | the slope goes on ; type=mars]"
+    narration: "The slope keeps falling long after your view has ended."
+  - direction: "[reveal: Too big to see ; body=mars]"
+    narration: "Nothing is hiding the mountain. It is too big to see. You would have to leave it to find it."

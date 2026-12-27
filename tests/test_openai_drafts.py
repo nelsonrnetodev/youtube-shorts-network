@@ -16,8 +16,10 @@ FACTS4 = [{k: f[k] for k in ("claim", "source_url", "quote")} for f in FACTS[:3]
 
 @pytest.fixture(autouse=True)
 def no_past_films(monkeypatch):
-    """The channel's real published films change every day; these tests are not about variety (test_variety.py is)."""
+    """The channel's real published films change every day; these tests are not about variety (test_variety.py is),
+    nor about how well the fixture draft holds a viewer (test_retention.py is)."""
     monkeypatch.setattr("core.agents.variety.past", lambda *a, **k: [])
+    monkeypatch.setattr("core.agents.retention.problems", lambda *a, **k: [])
 
 
 def fake_api(writer_draft=None, log=None):

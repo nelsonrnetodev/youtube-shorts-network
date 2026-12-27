@@ -1,0 +1,22 @@
+# The standard script of this channel (P-44): shown to the writer and the reviewer as an example of rhythm, never reused as a topic.
+title: "The Best Hard Drive We Know Is Already Inside You"
+question: "Why isn't your phone storing files in DNA?"
+answer: "you can't afford"
+opening: {kind: statement, text: "You are a hard drive"}
+scenes:
+  - direction: "[device: DNA | inside you ; obj=dna ; hit=inside you]"
+    narration: "One of the best hard drives we know was never built. It is inside you."
+  - direction: "[device: DNA | your files here ; obj=dna]"
+    narration: "It's DNA. And yes, scientists can already save files on it."
+  - direction: "[device: One speck | 1 exabyte ; obj=chip ; hit=1 exabyte]"
+    narration: "How much fits? A speck of one cubic millimeter could hold up to about 1 exabyte."
+  - direction: "[device: DNA | over 500 years ; obj=dna ; hit=over 500 years]"
+    narration: "And it lasts. Its half-life is over 500 years. Your phone would like a word."
+  - direction: "[device: Your phone | no DNA in it ; obj=screen]"
+    narration: "So why is there no DNA in your phone? It works. It's tiny. It lasts."
+  - direction: "[bars: 7000 | write | 2000 | read ; unit=dollars ; hit=$7,000]"
+    narration: "But then comes the bill. One method took $7,000 to write 2 megabytes. And $2,000 to read them back."
+  - direction: "[device: Slow | write and read ; obj=dna]"
+    narration: "And it is slow. Very slow, in both directions."
+  - direction: "[meter: Lab ; stages=Idea,Lab,Pilot,Scale,Everyday]"
+    narration: "Readiness Meter: Lab. You carry the perfect hard drive. For now, you can't afford to use it."

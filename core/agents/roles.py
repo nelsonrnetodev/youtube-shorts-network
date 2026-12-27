@@ -10,7 +10,7 @@ from __future__ import annotations
 import json
 import re
 
-from core.agents import variety
+from core.agents import retention, variety
 from core.production.motion import explainer, film_catalog
 
 NETWORK_RULES = """Network rules (non-negotiable):
@@ -220,7 +220,7 @@ def writer_prompt(cfg: dict, brand: dict, topic: dict, words: tuple[int, int], f
     facts = "" if is_fic else ("Verified facts (the ONLY facts you may state; cite their ids):\n" +
                                json.dumps([{k: f[k] for k in ("id", "claim", "quote", "source_url")} for f in topic["facts"]],
                                           ensure_ascii=False))
-    opening_json = '"shape": "...", "opening": {"kind": "...", "text": "..."}, ' if film(cfg) else ""
+    opening_json = '"question": "...", "answer": "...", "shape": "...", "opening": {"kind": "...", "text": "..."}, ' if film(cfg) else ""
     fix = ""
     if feedback:
         fix = ("\n\nThe reviewer sent the previous draft back. Fix every point, keep what worked:\n- " + "\n- ".join(feedback) +
@@ -234,7 +234,7 @@ Write one Short.
 - Narration: {words[0]}-{words[1]} words in total, in the channel's tone and narration direction. First sentence is the hook
   (use the channel hook template named in "hook"). Short spoken sentences. Write numbers as digits ("1.3 million", "109").
   End with a line that pays off the hook{'. Never say "this is fiction" or "true story": the description labels it and the film closes on the channel end title' if is_fic else ''}.
-- {"6 to 9" if film(cfg) else "5 to 8"} scenes. {order}. Pick the scene type that SHOWS what the narration
+- {"7 to 10" if film(cfg) else "5 to 8"} scenes. {order}. Pick the scene type that SHOWS what the narration
   says at that moment. Every on-screen word or number must also be spoken in that scene's narration.
 - {'No facts are needed: it is an original story. No real people, brands or places presented as real events.' + chr(10) + '  The narrator is ' + PROTAGONIST + ', in first person. He says his own name at least once, and wherever the story shows or speaks his name (a tag, a note, a voice, a message) it is written ' + PROTAGONIST + ', never "my name".' if is_fic else 'Every factual sentence must be supported by the verified facts; list the fact ids you used.'}
 - Title: under 70 characters, curiosity without deceit, no hashtags, no all-caps words.
@@ -281,18 +281,19 @@ Score each 1-10 and decide:
 - policy: YouTube policies and the network rules (title true to the video, no advice, no gore/profanity)
 - visuals: each scene direction shows what is being said at that moment; on-screen words are spoken; shots vary and
   tell the story with action, not slides of text
-- retention: the opening line stops a thumb, every scene adds something new, the twist lands in the middle, the answer is held
-  back until the payoff, the subscribe call is short; and the film is clearly different from the channel's last ones
-  (a problem that starts with "too similar:" must be fixed: reorder or change shots, reword the title)
-You are also the editor, and there is no second round (P-30): if a problem can be fixed by rewording within the
-verified facts (an overstated line, an unspoken on-screen word, a weak hook, a line that is too long), fix it yourself
-in the draft with the smallest edit that works, keep the writer's voice, then score the FIXED draft. Never add a fact,
+- retention: watch it as a stranger with a thumb on the screen. In "watch", for 3, 8, 15 and 25 seconds and the end, say what that
+  viewer is waiting for at that moment, in one line. If at any of them the honest answer is "nothing" or "they already know",
+  it scores below 7. The film must also be clearly different from the channel's last ones
+You are also the editor, and there is no second round (P-30). Accuracy fixes are small edits. For retention, fix it yourself with a free hand:
+rewrite the narration from the first word, drop facts, reorder scenes, change shots, title, opening, question and answer until you
+would stay to the end yourself, using only the verified facts. Rewrite whenever the draft reads like an encyclopedia entry or gives the
+answer away early; most first drafts do. Every problem that starts with "too similar:" or "loses viewers:" must be gone. Score the FIXED draft. Never add a fact,
 a number or a source that is not in the verified facts. Verdict "pass" if the fixed draft is ready to publish;
 "reject" if it needs something the facts do not give or the topic itself is wrong.
 
 Reply with JSON only (with "draft": the full fixed draft, the same JSON shape as above, or null if unchanged):
 {{"verdict": "pass|reject", "scores": {{"accuracy": 0, "originality": 0, "hook": 0, "clarity": 0, "brand_fit": 0,
-  "policy": 0, "visuals": 0, "retention": 0}}, "issues": ["..."], "edits": ["what you changed"], "draft": null}}"""
+  "policy": 0, "visuals": 0, "retention": 0}}, "watch": {{"3": "...", "8": "...", "15": "...", "25": "...", "end": "..."}}, "issues": ["..."], "edits": ["what you changed"], "draft": null}}"""
     return system, user
 
 
@@ -318,8 +319,8 @@ def validate(draft: dict, cfg: dict, topic: dict, words: tuple[int, int]) -> tup
         draft = variety.repair(draft, cfg, history)
     scenes = draft.get("scenes") or []
     story = [s for s in scenes if not str(s.get("direction", "")).strip().startswith(f"[{film_catalog.FOLLOW}:")]
-    if not 4 <= len(story) <= 10:
-        problems.append(f"{len(story)} scenes (need 5-9)")
+    if not 4 <= len(story) <= 11:
+        problems.append(f"{len(story)} scenes (need 5-10)")
     icons = set(icon_choices())
     facts = {f["id"]: f for f in topic.get("facts", [])}
     fact_numbers = set()
@@ -386,7 +387,7 @@ def validate(draft: dict, cfg: dict, topic: dict, words: tuple[int, int]) -> tup
         if len(new) > MAX_NEW_PROPS:
             problems.append(f"{len(new)} new props (at most {MAX_NEW_PROPS} per video)")
     if film(cfg):
-        problems += variety.problems(draft, cfg, history)
+        problems += variety.problems(draft, cfg, history) + retention.problems(draft, cfg)
         text = draft["opening"]["text"]
         missing = [] if fiction(cfg) else sorted(n for n in {x.replace(",", "") for x in re.findall(r"\d+(?:[.,]\d+)*", text)} if _counts(n) and not supported(n, fact_numbers))
         if missing:
@@ -463,12 +464,10 @@ def supported(shown: str, fact_numbers: set[str]) -> bool:
 
 
 def word_target(cfg: dict, fmt_id: str) -> tuple[int, int]:
-    """Words for the format's duration at the channel's pace, capped to 40-65 s (cost and retention)."""
+    """Words for the format's duration at the channel's pace, or the short length every film must keep (retention.SECONDS)."""
     pace = [float(x) for x in re.findall(r"\d+", str((cfg.get("narration") or {}).get("pace_wpm", "150")))] or [150.0]
     wpm = sum(pace) / len(pace)
     fmt = next((f for f in cfg.get("formats", []) if f["id"] == fmt_id), {})
     secs = [float(x) for x in re.findall(r"\d+", str(fmt.get("duration", "40-55s")))] or [40.0, 55.0]
-    lo, hi = max(35.0, min(secs)), min(65.0, max(secs))
-    if lo > hi:
-        lo = hi - 10
+    lo, hi = retention.seconds(cfg["id"]) if film(cfg) else (max(35.0, min(secs)), min(65.0, max(secs)))   # a film is as short as its story allows (P-44)
     return int(wpm * lo / 60), int(wpm * hi / 60)

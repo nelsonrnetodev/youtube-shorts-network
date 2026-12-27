@@ -168,12 +168,13 @@
   const slip = (g, x, y, txt, p, rot = -0.03, size = 46) => {
     if (p <= 0) return;
     const o = { family: FONT.t, size, weight: 700 }, w = Math.min(860, F.measure(g, txt, o) + 70);
+    if (F.lost(g, x, y, w)) return;
     g.save(); g.translate(x + (1 - E.out3(p)) * -500, y); g.rotate(rot);
     shadow(g, w, size * 2, 0.05, 4);
     g.fillStyle = C.ivory; g.fillRect(-w / 2, -size, w, size * 2);
     for (let k = -w / 2; k < w / 2; k += 14) { g.beginPath(); g.moveTo(k, size); g.lineTo(k + 7, size + 7); g.lineTo(k + 14, size); g.fillStyle = C.ivory; g.fill(); }
     F.circle(g, -w / 2 + 26, -size + 18, 9, C.gilt);
-    F.text(g, txt, 0, size * 0.36, { ...o, size: F.fit(g, txt, w - 60, { ...o, lo: 28 }), color: C.ink, align: "center" });
+    F.text(g, txt, 0, size * 0.36, { ...o, keep: true, size: F.fit(g, txt, w - 60, { ...o, lo: 28 }), color: C.ink, align: "center" });
     g.restore();
   };
 

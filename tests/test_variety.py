@@ -78,9 +78,8 @@ def test_problems_catch_a_repeated_film():
     out = variety.problems(d, cfg, [film(kinds, "Why A", "myth"), film(["swap"], "Why B")])
     assert sum(p.startswith(variety.SIMILAR) for p in out) == 4   # first shot, sequence, title, shape
     assert any(p.startswith("no twist") for p in out)
-    d["scenes"][2]["narration"] = "One two. But there's a catch. " + "word " * 40
-    out = variety.problems(d, cfg, [])
-    assert any("max 30" in p for p in out)
+    d["scenes"][2]["narration"] = "One two. But there's a catch."
+    assert not any(p.startswith("no twist") for p in variety.problems(d, cfg, []))
 
 
 def test_similarity_never_empties_a_slot_on_the_runner():

@@ -318,8 +318,8 @@
       F.stroke(g, [[x1, y], [x2, y]], C.cyan, 3);
       F.stroke(g, [[x1, y - 16], [x1, y + 16]], C.cyan, 3);
       const n = Math.min(40, Math.round(R)); for (let k = 0; k <= n * pm; k++) { const x = F.lerp(S(bx - R), S(bx + R), k / n); F.stroke(g, [[x, y - 8], [x, y + 8]], C.cyanDim, 2); }
-      const shown = Math.round(F.lerp(av, bv, pm));
-      F.text(g, F.num(shown, 0) + "×", W / 2, y + 100, { family: FONT.d, size: 92, weight: 700, color: C.cream, align: "center" });
+      const dec = bv / av < 10 && Math.abs(bv - Math.round(bv)) > 0.01 ? 1 : 0;   // 2.5 is never shown as 3
+      F.text(g, F.num(F.lerp(av, bv, pm), dec) + "×", W / 2, y + 100, { family: FONT.d, size: 92, weight: 700, color: C.cream, align: "center" });
       tag(g, s.kv.unit || `${an} widths`, W / 2, y + 150, F.seg(pm, 0.2, 0.6), "center");
     }
     // A's tag while we are close on it
@@ -508,7 +508,7 @@
   /** [reveal: line ; body=earth] — pull back from the world until it is one point of light */
   shots.reveal = (g, s, t, e) => {
     const type = typeOf(s.kv.body || "earth"), [sp0, sp1] = F.spoken(s);
-    const pz = F.tw(t, s.t0 + 0.2, sp1, E.io5), r = Math.exp(F.lerp(Math.log(420), Math.log(3), pz));
+    const pz = F.tw(t, F.lerp(s.t0, sp1, 0.3), sp1 + 0.6, E.io2), r = Math.exp(F.lerp(Math.log(420), Math.log(3), pz));
     const after = Math.max(0, t - sp1);   // once it is a point, the sky keeps receding and the marker keeps breathing
     sky(g, t, { x: after * 320 + pz * 60, y: after * 90, z: F.lerp(1.4, 1, pz) / (1 + after * 0.12) });
     sphere(g, type, W / 2, CY, r, t, { lit: 1 });
@@ -559,6 +559,6 @@
 
   const API = { C, FONT, sphere: (g, type, x, y, r, t) => sphere(g, type, x, y, r, t), craft, astronaut };
   const adopt = (n, fn) => { KNOWN.add(n); BODY[n] = fn; };
-  F.kits["ch01-space"] = { dull: ["surface", "readout", "travel", "scale"], theme: { bg: C.void, ink: C.cream, hot: C.amber, hotText: C.cyan, family: FONT.d, weight: 700, text: FONT.t, textWeight: 600 },
+  F.kits["ch01-space"] = { dull: ["surface", "readout", "travel", "scale", "reveal"], theme: { bg: C.void, ink: C.cream, hot: C.amber, hotText: C.cyan, family: FONT.d, weight: 700, text: FONT.t, textWeight: 600 },
     shots, transition, overlay, adopt, api: API, fallback: "body", xfade: 0.7, ground: C.void };
 })();
