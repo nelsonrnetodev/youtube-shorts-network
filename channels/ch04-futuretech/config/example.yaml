@@ -2,6 +2,7 @@
 title: "The Best Hard Drive We Know Is Already Inside You"
 question: "Why isn't your phone storing files in DNA?"
 answer: "you can't afford"
+talk: "What would you save inside you forever?"
 opening: {kind: statement, text: "You are a hard drive"}
 scenes:
   - direction: "[device: DNA | inside you ; obj=dna ; hit=inside you]"
@@ -19,4 +20,4 @@ scenes:
   - direction: "[device: Slow | write and read ; obj=dna]"
     narration: "And it is slow. Very slow, in both directions."
   - direction: "[meter: Lab ; stages=Idea,Lab,Pilot,Scale,Everyday]"
-    narration: "Readiness Meter: Lab. You carry the perfect hard drive. For now, you can't afford to use it."
+    narration: "Readiness Meter: Lab. You carry the perfect hard drive. For now, you can't afford to use it. What would you save inside you forever?"

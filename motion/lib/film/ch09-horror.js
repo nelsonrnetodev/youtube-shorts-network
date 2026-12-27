@@ -351,22 +351,24 @@
     g.save(); g.shadowColor = "rgba(0,0,0,0.75)"; g.shadowBlur = 50; g.shadowOffsetY = 18; g.drawImage(paperTex(), -410, -520); g.restore();
     // a pen left on the table
     g.save(); g.translate(300, 470); g.rotate(-0.5); g.fillStyle = "#0E0D0C"; F.rrect(g, -190, -11, 380, 22, 11); g.fill(); g.fillStyle = "#8C7A55"; g.fillRect(120, -11, 26, 22); g.restore();
-    let y = -400;
+    // a page with one or two short lines is written large, or it reads as an empty sheet
+    const few = F.look && lines.length <= 2 && lines.every((l) => String(l).length <= 22), pen = few ? { ...hand, size: hand.size * 1.55 } : hand;
+    let y = few ? -300 : -400;
     if (head) { const ho = { family: FONT.d, size: 42, weight: 700, ls: 6, lo: 26 }, hs = head.toUpperCase(), hz = F.fit(g, hs, 660, ho);
       const hl = hz > 30 ? [hs] : F.wrap(g, hs, 660, { ...ho, size: 36 }).slice(0, 3), hsz = hz > 30 ? hz : 36;
       hl.forEach((l, k) => F.text(g, l, -330, y + k * hsz * 1.25, { ...ho, size: hsz, color: "rgba(26,20,13,0.85)" })); y += (hl.length - 1) * hsz * 1.25;
       F.stroke(g, F.wobble([[-332, y + 18], [-332 + Math.min(660, Math.max(...hl.map((l) => F.measure(g, l, { ...ho, size: hsz }))) + 20), y + 22]], 2, 3), "rgba(26,20,13,0.7)", 3); y += 110; }
-    const cues = lines.map((l, k) => (k ? F.cueText(s, String(l).split(/\s+/).slice(0, 3).join(" "), F.lerp(sp0, sp1, k / lines.length)) : sp0));
+    const cues = lines.map((l, k) => (k ? F.cueText(s, String(l).split(/\s+/).slice(0, 3).join(" "), F.lerp(sp0, sp1, k / lines.length)) : F.look && !o.instant ? Math.min(s.t0 + 1.7, F.cueText(s, String(l).split(/\s+/).slice(0, 4).join(" "), sp0)) : sp0));
     let focusY = y;
     lines.forEach((ln, k) => {
-      const wr = F.wrap(g, ln, 660, hand), dur = Math.max(0.8, Math.min(3.2, String(ln).length * 0.045)), pk = o.instant ? 1 : F.seg(t, cues[k] - 0.1, cues[k] + dur);
+      const wr = F.wrap(g, ln, 660, pen), dur = Math.max(0.8, Math.min(3.2, String(ln).length * 0.045)), pk = o.instant ? 1 : F.seg(t, cues[k] - 0.1, cues[k] + dur);
       const y0 = y;
-      wr.forEach((wl, j) => { const pj = F.clamp(pk * wr.length - j); if (pj > 0) { F.text(g, F.typed(wl, pj), -330, y, { ...hand, color: "rgba(26,20,13,0.92)" }); if (pj < 1) focusY = y; } y += hand.size * 1.12; });
+      wr.forEach((wl, j) => { const pj = F.clamp(pk * wr.length - j); if (pj > 0) { F.text(g, F.typed(wl, pj), -330, y, { ...pen, color: "rgba(26,20,13,0.92)" }); if (pj < 1) focusY = y; } y += pen.size * 1.12; });
       if (pk > 0 && pk < 1) focusY = y0 + (y - y0) * pk;
-      if (o.cross === k) { const cp = F.seg(t, o.crossAt, o.crossAt + 0.7); for (let j = 0; j < wr.length; j++) F.stroke(g, F.wobble([[-345, y0 + j * hand.size * 1.12 - 20], [345, y0 + j * hand.size * 1.12 - 24]], 7, 10 + j), "#120D07", 11, F.clamp(cp * wr.length - j)); }
+      if (o.cross === k) { const cp = F.seg(t, o.crossAt, o.crossAt + 0.7); for (let j = 0; j < wr.length; j++) F.stroke(g, F.wobble([[-345, y0 + j * pen.size * 1.12 - 20], [few ? Math.min(345, -310 + F.measure(g, wr[j], pen)) : 345, y0 + j * pen.size * 1.12 - 24]], 7, 10 + j), "#120D07", 11, F.clamp(cp * wr.length - j)); }
       y += 30;
     });
-    if (o.annot) { const ap = F.seg(t, o.annotAt, o.annotAt + 1.2); if (ap > 0) { g.save(); g.translate(-300, y + 40); g.rotate(-0.06); F.text(g, F.typed(o.annot, ap), 0, 0, { ...hand, size: 54, color: C.red }); g.restore(); } }
+    if (o.annot) { const ap = F.seg(t, o.annotAt, o.annotAt + 1.2); if (ap > 0) { g.save(); g.translate(-300, y + 40); g.rotate(-0.06); F.text(g, F.typed(o.annot, ap), 0, 0, { ...pen, size: 54, color: C.red }); g.restore(); } }
     g.restore();
     beamLight(g, t, W / 2 + Math.sin(t * 0.7) * 60 + d.x * 2, F.clamp(820 + focusY * z + 60, 520, 1250), 470);
   };

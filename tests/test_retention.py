@@ -97,7 +97,7 @@ def test_no_view_stays_longer_than_a_few_seconds(channel, n):
     show = (ROOT / "motion/lib/film/show.js").read_text(encoding="utf-8")
     assert all(b["view"] == "wide" or b["view"] in show for b in bs)
     slams = [b["slam"] for b in bs if b.get("slam")]
-    assert all(y["at"] - x["at"] >= 2.4 for x, y in zip(slams, slams[1:]))
+    assert all(y["at"] - x["at"] >= 1.79 for x, y in zip(slams, slams[1:]))      # marked phrases are never lost (P-46), but never pile up
     if channel == "ch09-horror":
         asked = {s["kv"].get("hit") for s in p["scenes"]}
         assert all(s["text"] in asked for s in slams)                       # fear comes from the writer, not from a name in red
@@ -158,3 +158,66 @@ def test_every_font_face_is_loaded_before_it_is_drawn():
 def test_a_card_with_a_whole_picture_is_not_tilted_twice():
     show = (ROOT / "motion/lib/film/show.js").read_text(encoding="utf-8")
     assert "F.cardFrame" in show and "0.704" in show                        # the full width of the picture fits the card
+
+
+# ---------------------------------------------------------------------- P-46: the line for the viewer, and phrases never lost
+def test_the_talk_line_is_timed_by_its_own_words():
+    from core.production.motion.film import talk
+    scenes = [{"direction": "[surface: x]", "narration": "Mars is red. Its sunset is blue."},
+              {"direction": "[reveal: x]", "narration": "Dust did it. Red sunset or blue sunset: which one do you pick?"},
+              {"direction": "[follow: x]", "narration": "Subscribe for more."}]
+    p = plan("ch01-space", scenes)
+    p["look"]["talk"] = "Red sunset or blue sunset: which one do you pick?"
+    got = talk(p)
+    first = next(w for w in p["words"] if w["text"] == "Red")
+    assert got["t0"] == pytest.approx(first["start"] - 0.12, abs=0.01) and not got["send"] and len(got["at"]) == 10
+    p["look"]["talk"] = "Something nobody said?"
+    assert talk(p) is None                                                  # never drawn when it is not spoken
+
+
+@pytest.mark.parametrize("line,ok", [("Red sunset or blue sunset: which one do you pick?", True), ("Send this to someone who owes you one.", True),
+                                     ("What do you think?", False), ("Comment below which one you like?", False), ("That is how it works.", False)])
+def test_worn_or_idle_talk_lines_are_sent_back(line, ok):
+    good = line.endswith("?") or retention.SEND.search(line)
+    assert bool(good and not retention.STALE.search(line)) is ok
+
+
+@pytest.mark.parametrize("channel", CHANNELS)
+def test_every_example_ends_on_a_talk_line_that_passes_the_rules(channel):
+    ex = retention.example(channel)
+    assert ex["talk"] and len(ex["talk"].split()) <= retention.TALK_WORDS and not retention.STALE.search(ex["talk"])
+    story = [s for s in ex["scenes"] if not s["direction"].startswith("[follow")]
+    assert ex["talk"] in story[-1]["narration"]                             # said last, before the subscribe call
+    assert variety.look(channel, ex, [])["talk"] == ex["talk"]
+
+
+def test_an_asked_phrase_said_last_in_its_scene_reaches_the_screen():
+    """41 of 88 marked phrases, answers among them, never showed because they closed their scene."""
+    scenes = [{"direction": "[surface: x]", "narration": "You look up at the evening sky and the sun is slowly going down."},
+              {"direction": "[surface: x ; hit=turns blue]", "narration": "And around the sinking sun the whole sky turns blue."},
+              {"direction": "[planet: x]", "narration": "Fine dust in the thin air scatters the light forward."}]
+    p = plan("ch01-space", scenes)
+    end = p["scenes"][1]["end"]
+    shown = [b["slam"] for b in beats(p) if b.get("slam", {}).get("text") == "turns blue"] + [b for b in beats(p) if b.get("word") == "turns blue"]
+    assert shown and all(s.get("end", 0) <= end + 0.31 for s in shown)
+
+
+def test_nothing_else_is_slammed_over_the_talk_line():
+    p = plan("ch06-food", retention.example("ch06-food")["scenes"])
+    talk = {"t0": p["scenes"][-2]["start"] + 2.0}
+    assert all(b["slam"]["at"] < talk["t0"] for b in beats(p, None, talk) if b.get("slam"))
+
+
+def test_a_label_without_an_alignment_is_measured_from_the_left():
+    """Left-aligned handwriting was judged as centred and vanished in the nearer views."""
+    core = (ROOT / "motion/lib/film/core.js").read_text(encoding="utf-8")
+    assert 'F.measure(g, s, o), o.align || "left"' in core
+
+
+def test_a_marked_phrase_is_never_split_between_two_views():
+    from core.production.motion.beats import pieces
+    ws = words("In 2021 they opened exactly 22 miles of ice as a road.", 0.0, 0.38)
+    for k in range(12):
+        shifted = words("So then " * k + "they opened 22 miles of ice as a road.", 0.0, 0.38)
+        assert any(strong(p, "22 miles of ice") for p in pieces(shifted, "22 miles of ice"))
+    assert any(strong(p, "22 miles of ice") for p in pieces(ws, "22 miles of ice"))

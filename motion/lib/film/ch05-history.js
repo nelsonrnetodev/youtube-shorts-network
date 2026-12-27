@@ -401,12 +401,12 @@
   /** [reveal: Lost to a Unit Mix-up] — the broadsheet: every plate of the film on one page */
   shots.reveal = (g, s, t, e) => {
     const [sp0] = F.spoken(s); paper(g, t);
-    const names = F.data.shots.filter((x) => x.kind !== "reveal").map((x) => x.kv.draw || x.kv.a || x.kv.obj || (x.kv.ground === "planet" ? "mars" : "") || "document").slice(0, 6);
+    const names = F.data.shots.filter((x) => x.kind !== "reveal").map((x) => x.kv.draw || x.kv.a || x.kv.obj || (x.kv.ground === "planet" ? "mars" : "") || "document").filter((v, k, a) => !F.look || a.indexOf(v) === k).slice(0, 6), byName = names.indexOf(String(s.kv.mark || "").toLowerCase().trim());
     const lastPlate = F.data.shots.filter((x) => x.kind !== "reveal").slice(0, 6).map((x) => x.kind).lastIndexOf("plate");
-    const late = F.seg(t, sp0 + 1.4, s.t1), z = F.lerp(1.5, 1.0, E.io3(F.tw(t, s.t0, sp0 + 1.4))) * (1 + 0.12 * E.io2(late));
+    const late = F.seg(t, sp0 + 1.4, s.t1), z = F.lerp(1.5, 1.0, E.io3(F.tw(t, s.t0, sp0 + 1.4))) * (1 + (F.look ? 0.05 : 0.12) * E.io2(late));
     // after the pull-back, the eye travels down the broadsheet to the plate where it ended
-    const bi = F.kv(s, "mark", "") !== "" ? F.clamp(F.pnum(F.kv(s, "mark", "1")).v - 1, 0, Math.max(0, names.length - 1)) : Math.max(0, lastPlate), bx = 300 + (bi % 2) * 480, by = 560 + Math.floor(bi / 2) * 330;
-    g.save(); g.translate(W / 2, CY + 40); g.scale(z, z); g.translate(-W / 2 - (bx - W / 2) * 0.25 * E.io2(late), -(CY + 40) - (by - CY - 40) * 0.25 * E.io2(late));
+    const bi = byName >= 0 ? byName : F.look ? names.length - 1 : F.kv(s, "mark", "") !== "" ? F.clamp(F.pnum(F.kv(s, "mark", "1")).v - 1, 0, Math.max(0, names.length - 1)) : Math.max(0, lastPlate), bx = 300 + (bi % 2) * 480, by = 560 + Math.floor(bi / 2) * 330;
+    g.save(); g.translate(W / 2, CY + 40); g.scale(z, z); g.translate(-W / 2 - (bx - W / 2) * (F.look ? 0.1 : 0.25) * E.io2(late), -(CY + 40) - (by - CY - 40) * 0.25 * E.io2(late));
     names.forEach((nm, k) => {
       const cx = 300 + (k % 2) * 480, cy = 560 + Math.floor(k / 2) * 330;
       g.strokeStyle = C.ink; g.lineWidth = 3; g.strokeRect(cx - 220, cy - 150, 440, 300);

@@ -48,8 +48,11 @@
     F.rrect(g, -32 * s, -54 * s, 64 * s, 54 * s, 18 * s); g.fill(); g.stroke(); g.fillStyle = F.rgba(C.blush, 0.8); F.rrect(g, -32 * s, -54 * s, 64 * s, 16 * s, 12 * s); g.fill(); g.restore(); };
   // the treat of the film: the marshmallow, or a prop (g, t, api) drawn standing on y = 0 inside about 70 × 60 px
   const TREATS = {}; let treat = marsh;
-  const prepare = (D) => { const k = D.shots.map((x) => x.kv.item || x.kv.treat).find(Boolean), n = String(k || "").toLowerCase().trim();
-    treat = TREATS[n] ? (g, x, y, sc, t) => { g.save(); g.translate(x, y); shadowEl(g, 0, 4, 40 * sc); g.scale(sc, sc); TREATS[n](g, t, API); g.restore(); } : marsh; };
+  const THING = (n) => (TREATS[n] ? (g, x, y, sc, t) => { g.save(); g.translate(x, y); shadowEl(g, 0, 4, 40 * sc); g.scale(sc, sc); TREATS[n](g, t, API); g.restore(); } : marsh);
+  const prepare = (D) => {
+    if (!shots.byShot) { for (const n of Object.keys(shots)) { const fn = shots[n]; shots[n] = (g, s, t, e) => { const film = treat, own = String(s.kv.item || "").toLowerCase().trim(); if (own) treat = THING(own); try { fn(g, s, t, e); } finally { treat = film; } }; } Object.defineProperty(shots, "byShot", { value: true }); }   // a scene may be about another object than the film
+    const k = D.shots.map((x) => x.kv.item || x.kv.treat).find(Boolean), n = String(k || "").toLowerCase().trim();
+    treat = THING(n); };
   const pill = (g, txt, x, y, p, col = C.butter, size = 52, rot = -0.03) => {
     if (p <= 0) return; const o = { family: FONT.d, size, weight: 800 }, w = F.measure(g, txt, o) + 70; if (F.lost(g, x, y, w)) return; const k = E.back(F.clamp(p));
     g.save(); g.translate(x, y); g.rotate(rot); g.scale(k, k); g.fillStyle = col; g.strokeStyle = C.ink; g.lineWidth = 5;
@@ -68,8 +71,8 @@
   const shots = {};
   /** [test: label ; item=marshmallow] — one child, one treat, one timer */
   shots.test = (g, s, t, e) => {
-    const [sp0, sp1] = F.spoken(s), solo = /\b(alone|one person|by yourself|on your own)\b/i.test(s.text + " " + F.arg(s, 0, "")), duo = /\b(strangers?|two people|someone else|face to face)\b/i.test(s.text + " " + F.arg(s, 0, "")),
-      v = solo ? (F.vary(s, 2) ? 3 : 0) : duo ? 2 : F.vary(s, 4); room(g, t);   // "alone" is drawn alone, "strangers" together
+    const [sp0, sp1] = F.spoken(s), who = F.kv(s, "who", "").toLowerCase(), solo = who === "alone" || !who && /\b(alone|one person|by yourself|on your own)\b/i.test(s.text + " " + F.arg(s, 0, "")), duo = who === "two" || !who && /\b(strangers?|two people|someone else|face to face)\b/i.test(s.text + " " + F.arg(s, 0, "")),
+      v = who === "crowd" ? 1 : solo ? (F.vary(s, 2) ? 3 : 0) : duo ? 2 : F.vary(s, 4); room(g, t);   // "alone" is drawn alone, "strangers" together
     // the mood is the writer's (mood=happy|sad|neutral), else it changes from shot to shot
     const mood = { happy: 1, sad: -1, neutral: 0 }[F.kv(s, "mood", "")], mouth = mood == null ? (F.look ? [1, -1, 0][(s.i + v) % 3] : -1) : mood;
     const z = F.lerp(1.25, 1.0, E.io2(e.p)), wob = Math.sin(t * 5) * 0.06 * F.seg(t, sp0 + 0.8, sp1), look = 0.9 + Math.sin(t * 3) * 0.1;
@@ -81,7 +84,7 @@
       treat(g, W / 2, 1000 + 8 * Math.sin(t * 2), 5.6 * (0.9 + 0.1 * E.back(F.seg(t, s.t0, s.t0 + 0.5))), t);
       [170, 400, 690, 920].forEach((x, k) => blob(g, x, FLOOR + 40 + (k % 2) * 26 - Math.abs(Math.sin(t * 4 + k)) * 14, 74, BODY[(k + s.i) % BODY.length], t, { seed: k + 3, look: (W / 2 - x) / 420, mouth: k % 2 ? mouth : 0 }));
     } else if (v === 2) {   // face to face over the table
-      table(170, 740); blob(g, 230, 960, 128, C.sky, t, { look: 0.9, tilt: wob, seed: 1, mouth }); blob(g, 850, 960, 128, C.blush, t, { look: -0.9, tilt: -wob, seed: 4, mouth: -mouth }); treat(g, W / 2, 960, 2.6, t); dial(W / 2, 560);
+      table(170, 740); blob(g, 230, 960, 128, C.sky, t, { look: 0.9, tilt: wob, seed: 1, mouth }); blob(g, 850, 960, 128, C.blush, t, { look: -0.9, tilt: -wob, seed: 4, mouth: mood == null ? -mouth : mouth }); treat(g, W / 2, 960, 2.6, t); dial(W / 2, 560);
     } else if (v === 3) {   // close-up, mirrored: the face fills one side
       blob(g, 790, FLOOR + 60, 270, C.butter, t, { look: -0.9 + Math.sin(t * 3) * 0.1, tilt: wob * 0.6, seed: 2, mouth }); treat(g, 290, FLOOR - 10, 4.6, t); thought(640, 400, 700); dial(210, 470);
     } else {
@@ -160,8 +163,9 @@
     [[-60, 70], [10, 100], [70, 55]].forEach(([dx, h], k) => { const x = lx + dx, y = ly + 190; g.fillStyle = BODY[k + 1]; g.strokeStyle = C.ink; g.lineWidth = 4; g.fillRect(x - 26, y - h, 52, h); g.strokeRect(x - 26, y - h, 52, h);
       g.beginPath(); g.moveTo(x - 34, y - h); g.lineTo(x, y - h - 34); g.lineTo(x + 34, y - h); g.closePath(); g.fillStyle = C.rose; g.fill(); g.stroke(); });
     blob(g, rx, ry + 190, 56, C.blush, t, { seed: 2, mouth: 1 });
-    pill(g, F.arg(s, 0, ""), lx, ly + 320, F.seg(t, F.cueText(s, F.arg(s, 0, "").split(" ")[0], sp0), F.cueText(s, F.arg(s, 0, "").split(" ")[0], sp0) + 0.4), C.mint, 40, 0.02);
-    pill(g, F.arg(s, 1, ""), rx, ry + 320, F.seg(t, F.cueText(s, F.arg(s, 1, "").split(" ")[0], sp1 - 0.6), F.cueText(s, F.arg(s, 1, "").split(" ")[0], sp1 - 0.6) + 0.4), C.blush, 40, -0.02);
+    const inX = (txt, x) => { const h = F.measure(g, txt, { family: FONT.d, size: 40, weight: 800 }) / 2 + 150; return F.clamp(x, h, W - h); };   // the whole label stays in the frame, in any view
+    pill(g, F.arg(s, 0, ""), inX(F.arg(s, 0, ""), lx), ly + 320, F.seg(t, F.cueText(s, F.arg(s, 0, "").split(" ")[0], sp0), F.cueText(s, F.arg(s, 0, "").split(" ")[0], sp0) + 0.4), C.mint, 40, 0.02);
+    pill(g, F.arg(s, 1, ""), inX(F.arg(s, 1, ""), rx), ry + 320, F.seg(t, F.cueText(s, F.arg(s, 1, "").split(" ")[0], sp1 - 0.6), F.cueText(s, F.arg(s, 1, "").split(" ")[0], sp1 - 0.6) + 0.4), C.blush, 40, -0.02);
     pill(g, F.kv(s, "q", "And the other half?"), W / 2, 340, F.seg(t, sp0, sp0 + 0.4), C.butter, 54);
   };
   /** [wait: 12 | minutes waited ; suffix= min ; ratio=4 ; a=Promise kept ; b=Promise broken] — two timers race */

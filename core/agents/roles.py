@@ -220,7 +220,7 @@ def writer_prompt(cfg: dict, brand: dict, topic: dict, words: tuple[int, int], f
     facts = "" if is_fic else ("Verified facts (the ONLY facts you may state; cite their ids):\n" +
                                json.dumps([{k: f[k] for k in ("id", "claim", "quote", "source_url")} for f in topic["facts"]],
                                           ensure_ascii=False))
-    opening_json = '"question": "...", "answer": "...", "shape": "...", "opening": {"kind": "...", "text": "..."}, ' if film(cfg) else ""
+    opening_json = '"question": "...", "answer": "...", "talk": "...", "shape": "...", "opening": {"kind": "...", "text": "..."}, ' if film(cfg) else ""
     fix = ""
     if feedback:
         fix = ("\n\nThe reviewer sent the previous draft back. Fix every point, keep what worked:\n- " + "\n- ".join(feedback) +
@@ -283,7 +283,8 @@ Score each 1-10 and decide:
   tell the story with action, not slides of text
 - retention: watch it as a stranger with a thumb on the screen. In "watch", for 3, 8, 15 and 25 seconds and the end, say what that
   viewer is waiting for at that moment, in one line. If at any of them the honest answer is "nothing" or "they already know",
-  it scores below 7. The film must also be clearly different from the channel's last ones
+  it scores below 7. Then answer its "talk" line yourself: if you would not bother, or everybody would say the same, write a better one.
+  The film must also be clearly different from the channel's last ones
 You are also the editor, and there is no second round (P-30). Accuracy fixes are small edits. For retention, fix it yourself with a free hand:
 rewrite the narration from the first word, drop facts, reorder scenes, change shots, title, opening, question and answer until you
 would stay to the end yourself, using only the verified facts. Rewrite whenever the draft reads like an encyclopedia entry or gives the

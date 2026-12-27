@@ -63,6 +63,7 @@
     egg: { path: egg, skin: "#FFF1D6", flesh: "#FFFFFF", yolk: true, after: "fried" },
     bean: { path: (c, r) => c.ellipse(0, 0, r * 0.75, r * 1.05, 0, 0, TAU), skin: "#8A5A36", flesh: "#C9905C", crease: true },
     drop: { path: drop, skin: C.mint, flesh: "#BFF0EA", after: "splash" },
+    milk: { path: drop, skin: "#FFFFFF", flesh: "#F4F1FF", after: "splash" },
     loaf: { path: (c, r) => { c.moveTo(-r * 1.1, r * 0.7); c.lineTo(-r * 1.1, -r * 0.1); c.bezierCurveTo(-r * 1.1, -r * 1.0, r * 1.1, -r * 1.0, r * 1.1, -r * 0.1); c.lineTo(r * 1.1, r * 0.7); c.closePath(); }, skin: "#E0913F", flesh: "#FCE3B0", after: "risen" },
     fruit: { path: (c, r) => c.arc(0, 0, r * 0.95, 0, TAU), skin: C.tomato, flesh: "#FFD6C9", leaf: true, seeds: true },
     cheese: { path: (c, r) => { c.moveTo(-r * 1.1, r * 0.6); c.lineTo(r * 1.1, r * 0.6); c.lineTo(r * 1.1, -r * 0.2); c.lineTo(-r * 0.6, -r * 0.9); c.closePath(); }, skin: "#F7B731", flesh: "#FFE08A", holes: true },
@@ -71,12 +72,13 @@
   };
   // words a writer may use for the same thing
   const ALIAS = { popcorn: "kernel", corn: "kernel", seed: "kernel", grain: "kernel", rice: "kernel", coffee: "bean", cocoa: "bean", nut: "bean", almond: "bean", peanut: "bean",
-    milk: "drop", water: "drop", oil: "drop", honey: "drop", juice: "drop", sauce: "drop", wine: "drop", bread: "loaf", dough: "loaf", cake: "loaf",
+    water: "drop", oil: "drop", honey: "drop", juice: "drop", sauce: "drop", wine: "drop", bread: "loaf", dough: "loaf", cake: "loaf",
     apple: "fruit", tomato: "fruit", orange: "fruit", lemon: "fruit", chili: "fruit", pepper: "fruit", onion: "fruit", potato: "fruit", herb: "leaf", tea: "leaf", basil: "leaf", mint: "leaf",
     sugar: "cube", salt: "cube", chocolate: "cube", ice: "cube", butter: "cube", marshmallow: "cube" };
   const foodOf = (name) => { const n = String(name || "").toLowerCase().trim(); if (FOODS[n]) return n; for (const [k, v] of Object.entries(ALIAS)) if (n.includes(k)) return v; for (const k of Object.keys(FOODS)) if (n.includes(k)) return k; return "fruit"; };
   let FOOD = FOODS.kernel, FOOD_KEY = "kernel";
-  const prepare = (D) => { const k = D.shots.map((s) => s.kv.food).find(Boolean); FOOD_KEY = k ? foodOf(k) : "kernel"; FOOD = FOODS[FOOD_KEY]; };
+  const prepare = (D) => { const k = D.shots.map((s) => s.kv.food).find(Boolean); FOOD_KEY = k ? foodOf(k) : "kernel"; FOOD = FOODS[FOOD_KEY];
+    if (!shots.byShot) { for (const n of Object.keys(shots)) { const fn = shots[n]; shots[n] = (g, s, t, e) => { const film = FOOD; if (s.kv.food) FOOD = FOODS[foodOf(s.kv.food)]; try { fn(g, s, t, e); } finally { FOOD = film; } }; } Object.defineProperty(shots, "byShot", { value: true }); } };   // a scene may show another food than the film's
   /** what the ingredient turns into (popcorn, a fried egg, a splash, a risen loaf, a puddle); null if it does not change shape */
   const after = (g, r, t, grow = 1) => {
     switch (FOOD.after) {
@@ -93,11 +95,13 @@
     const r = o.r || 220, open = o.open || 0, heat = o.heat || 0, hl = o.hl || "", P = (c, rr) => FOOD.path(c, rr);
     const skinCol = F.mix(FOOD.skin, C.tomato, heat * 0.5), fleshCol = F.mix(FOOD.flesh, C.mustard, heat * 0.4);
     const extras = (rr) => {
+      if (FOOD.extra) FOOD.extra(g, rr, t);
       if (FOOD.leaf) { g.save(); g.translate(rr * 0.1, -rr * 0.95); g.rotate(0.5); riso(g, (c) => FOODS.leaf.path(c, rr * 0.28), "#4FB06D", { shade: false, lw: 4 }); g.restore(); }
       if (FOOD.crease) F.stroke(g, [[0, -rr * 0.9], [rr * 0.12, -rr * 0.3], [-rr * 0.1, rr * 0.3], [0, rr * 0.9]], C.grape, 7, 1, { smooth: true });
       if (FOOD.vein) F.stroke(g, [[0, -rr * 1.1], [0, rr * 1.1]], F.rgba(C.grape, 0.6), 5);
     };
     if (open <= 0) { riso(g, (c) => P(c, r), skinCol, { sx: r * 0.4, sy: r * 0.2 }); extras(r); shine(g, r); return; }
+    if (FOOD.cut) { FOOD.cut(g, r, t, String(hl).toLowerCase(), open); return; }   // a prop that knows what it looks like inside
     // two halves slide apart; the inside is printed on the cut face
     const off = open * r * (F.look ? 0.2 : 0.75);   // the cut faces stay in the middle of the frame, not a gap
     for (const sd of [-1, 1]) {

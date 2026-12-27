@@ -129,6 +129,9 @@ def script_text(cfg: dict, draft: dict, topic: dict, review: dict, models: dict,
         draft = variety.repair(draft, cfg, history)
         meta["shape"] = draft.get("shape", "")
         meta["question"], meta["answer"] = str(draft.get("question") or ""), str(draft.get("answer") or "")
+        meta["talk"] = str(draft.get("talk") or "").strip()
+        if meta["talk"] and meta["talk"] not in meta["description"]:   # the same line opens the conversation under the video (P-46)
+            meta["description"] = f"{meta['description']}\n\n{meta['talk']}".strip()
         meta["look"] = variety.look(cfg["id"], draft, history)
     body = "\n".join(f"{s['direction']}\n{s['narration']}" for s in draft["scenes"])
     return "---\n" + yaml.safe_dump(meta, sort_keys=False, allow_unicode=True, width=1000) + "---\n" + body + "\n"

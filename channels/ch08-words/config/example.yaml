@@ -2,6 +2,7 @@
 title: "Someone Just Called You Nice. Should You Be Angry?"
 question: "What were people really calling you when they said nice?"
 answer: "ignorant"
+talk: "Send this to someone nice."
 opening: {kind: question, text: "Nice: an insult?"}
 scenes:
   - direction: "[word: nice | a compliment? ; hit=an insult]"
@@ -19,4 +20,4 @@ scenes:
   - direction: "[word: nice | delightful ; mark=nice ; gloss=delightful]"
     narration: "And only in 1769 did it turn sweet. Delightful. Kind came even later."
   - direction: "[reveal: ask which century ; word=nice]"
-    narration: "So the next time someone calls you nice, say thank you. Then ask which century they mean."
+    narration: "So the next time someone calls you nice, say thank you. Then ask which century they mean. Send this to someone nice."

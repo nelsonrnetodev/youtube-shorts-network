@@ -420,15 +420,21 @@
     const cl = F.cue(s, "left", -1), cr = F.cue(s, "right", -1), pan = cl >= 0 || cr >= 0 ? F.lerp(0, -1, cl >= 0 ? F.tw(t, cl - 0.1, cl + 0.35, E.io2) : 0) + (cr >= 0 ? (cl >= 0 ? 2 : 1) * F.tw(t, cr - 0.1, cr + 0.5, E.io2) : 0) - F.tw(t, Math.max(cl, cr) + 1.1, Math.max(cl, cr) + 1.9, E.io2) * (cr > cl ? 1 : -1) : Math.sin((t - sp0) * 1.1) * 0.7;
     const skyc = { venus: ["#2A1406", "#B8571E", "#F2A04A"], mars: ["#1F1020", "#8E4A3A", "#D99A6C"], moon: ["#000", "#05060F", "#0B0E22"], earth: ["#0B2A6A", "#3F86E0", "#BFE0FF"] }[type] || ["#05060F", "#151C4A", "#2A2F5A"];
     const crane = F.tw(t, s.t0 - 0.3, s.t0 + 1.3, E.out3), camY = F.lerp(-420, 0, crane);
+    // sun=set: the sun goes down behind the ridges. On Mars the dust keeps the blue light around it, on Earth the red
+    const down = s.kv.sun === "down", dusk = down ? 1 : s.kv.sun === "set" ? F.tw(t, s.t0 - 0.2, s.t1, E.io2) : -1, fade = down ? F.lerp(1, 0.4, E.io2(e.p)) : 1, glow = type === "mars" ? ["#EAF6FF", "#7FC4FF", "#3E86D8"] : ["#FFF1C9", "#FFB04A", "#F0562E"];
+    if (dusk >= 0) { const to = type === "mars" ? ["#14121F", "#4B4350", "#6F88A6"] : ["#141536", "#7A3A5E", "#F08A4A"]; for (let k = 0; k < 3; k++) skyc[k] = F.mix(skyc[k], to[k], 0.45 + 0.55 * dusk); }
     const gr = g.createLinearGradient(0, 0, 0, H); gr.addColorStop(0, skyc[0]); gr.addColorStop(0.55, skyc[1]); gr.addColorStop(1, skyc[2]);
     g.fillStyle = gr; g.fillRect(0, 0, W, H);
     if (type === "moon") sky(g, t, { x: 0, y: camY, z: 1 }, { neb: 0.2, floor: "#05060F" });
     // dim sun behind the haze
-    const sx = 760 - pan * 160, sy = 420 - camY * 0.3;
-    g.save(); g.globalCompositeOperation = "lighter"; for (let k = 0; k < 4; k++) F.circle(g, sx, sy, 60 + k * 70, F.rgba("#FFE3A0", 0.10 - k * 0.02)); g.restore();
+    const sx = (dusk >= 0 ? 700 : 760) - pan * 160, sy = down ? 1330 + 60 * e.p : dusk >= 0 ? F.lerp(560, 1010, dusk) - camY * 0.3 : 420 - camY * 0.3;
+    if (dusk >= 0) {
+      const hal = (r, c, a) => { const q = g.createRadialGradient(sx, sy, 0, sx, sy, r); q.addColorStop(0, F.rgba(c, a)); q.addColorStop(0.35, F.rgba(c, a * 0.45)); q.addColorStop(1, F.rgba(c, 0)); g.fillStyle = q; g.fillRect(0, 0, W, H); };
+      hal(900, glow[2], 0.75 * fade); hal(down ? 640 : 520, glow[1], 0.85 * fade); hal(190, glow[0], 0.95 * fade); F.circle(g, sx, sy, type === "mars" ? 40 : 60, "#FFFFFF");
+    } else { g.save(); g.globalCompositeOperation = "lighter"; for (let k = 0; k < 4; k++) F.circle(g, sx, sy, 60 + k * 70, F.rgba("#FFE3A0", 0.10 - k * 0.02)); g.restore(); }
     // cloud decks (venus/mars dust)
     for (let L = 0; L < 3; L++) {
-      g.save(); g.globalAlpha = type === "moon" ? 0 : 0.18 + L * 0.06;
+      g.save(); g.globalAlpha = type === "moon" ? 0 : dusk >= 0 ? 0.05 : 0.18 + L * 0.06;
       g.fillStyle = L % 2 ? "#FFE1B0" : "#7A3A14";
       g.beginPath(); g.moveTo(0, 0);
       for (let x = 0; x <= W; x += 30) g.lineTo(x, 300 + L * 230 - camY * (0.2 + L * 0.15) + F.fbm(x / 260 + t * 0.05 * (L + 1), L, 3) * 70);
@@ -436,6 +442,7 @@
     }
     // ground: three ridges with parallax, then the near ground
     const ground = { venus: ["#3A1A08", "#5E2C10", "#7E4018"], mars: ["#4A1E14", "#7A3424", "#A24E33"], moon: ["#2A2B38", "#4A4C5E", "#7A7C90"], earth: ["#1E3A2A", "#2E5A3A", "#4E7A4A"] }[type] || ["#222", "#333", "#444"];
+    if (dusk >= 0) for (let k = 0; k < 3; k++) ground[k] = F.mix(ground[k], "#120D16", 0.35 + 0.3 * dusk);
     ground.forEach((col, L) => {
       const base = 1080 + L * 150 - camY * (0.4 + L * 0.3);
       g.fillStyle = col; g.beginPath(); g.moveTo(0, H);
@@ -451,7 +458,14 @@
     // dust on the wind: long streaks, so the air never stands still
     if (type !== "moon") F.each(26, 7, (i, a1, b1, c1) => { const v = 260 + c1 * 520, x = ((a1 * 1700 + t * v) % 1700) - 300, y = 640 + b1 * 900 - camY * 0.8; g.strokeStyle = F.rgba("#FFE1B8", 0.10 + c1 * 0.22); g.lineWidth = 2 + c1 * 4; g.lineCap = "round"; g.beginPath(); g.moveTo(x - pan * 300, y); g.lineTo(x + 70 + c1 * 160 - pan * 300, y - 6); g.stroke(); });
     // you: an astronaut who looks where the voice says; a place nobody can stand on keeps its probe
-    if (type === "venus" || !/\b(you|your|astronauts?|person|people|stand|standing|feet|walk|walked)\b/i.test(s.text) && !(cl >= 0 || cr >= 0)) {
+    if (type === "earth" && dusk >= 0) {   // home: a house with its lights on and a tree
+      const k = 1.15, bx = W / 2 - 130 - pan * 60, by = 1330 - camY * 1.1, D = "#150E18"; g.save(); g.translate(bx, by); g.scale(k, k); g.fillStyle = D;
+      g.fillRect(-130, -170, 260, 210); g.beginPath(); g.moveTo(-175, -160); g.lineTo(0, -300); g.lineTo(175, -160); g.closePath(); g.fill(); g.fillRect(70, -300, 38, 110);
+      g.fillStyle = "#FFC45C"; g.fillRect(-88, -118, 56, 60); g.fillRect(32, -118, 56, 60); g.fillStyle = D; g.fillRect(-62, -118, 5, 60); g.fillRect(58, -118, 5, 60);
+      g.strokeStyle = D; g.lineWidth = 24; g.lineCap = "round"; g.beginPath(); g.moveTo(330, 50); g.quadraticCurveTo(324, -90, 338, -210); g.stroke();
+      for (const [x, y, r] of [[330, -290, 92], [262, -226, 66], [402, -232, 70], [340, -200, 74]]) F.circle(g, x + Math.sin(t * 1.1 + x) * 4, y, r, D);
+      g.restore();
+    } else if (type === "venus" || !/\b(you|your|astronauts?|person|people|stand|standing|feet|walk|walked)\b/i.test(s.text) && !(cl >= 0 || cr >= 0)) {
       g.save(); g.translate(W / 2 - pan * 60, 1290 - camY * 1.1); g.scale(1.9, 1.9); g.fillStyle = "#1A0C06"; g.strokeStyle = "#1A0C06"; g.lineWidth = 7;
       g.beginPath(); g.ellipse(0, -70, 78, 56, 0, 0, TAU); g.fill(); g.fillRect(-100, -36, 200, 20); g.fillStyle = C.amber; g.fillRect(-34, -84, 68, 10);
       for (const d of [-1, 1]) { g.beginPath(); g.moveTo(d * 56, -24); g.lineTo(d * 118, 30); g.stroke(); }

@@ -21,6 +21,7 @@
   const follow = D.shots.find((s) => s.kind === "follow") || null;
   if (follow) D.shots = D.shots.filter((s) => s !== follow);
   F.followShot = follow;
+  const talk = (L && D.talk) || null, storyEnd = talk ? talk.t0 : follow ? follow.t0 : D.total;
   const last = D.shots[D.shots.length - 1] || null;
 
   /** a kit's palette for this film: its own colours, or one of its named variants */
@@ -235,7 +236,7 @@
   const pay = (() => {
     if (!L || !L.payoff || !P[L.payoff] || !last || last.kind !== "reveal") return null;
     const text = F.arg(last, 0, ""); if (!text || text.split(/\s+/).length > 9) return null;
-    const [a, b] = F.spoken(last), end = follow ? follow.t0 : D.total, t0 = F.clamp(F.cueText(last, text, F.lerp(a, b, 0.5)) - 0.12, Math.max(last.t0 + 0.9, end - 3), Math.max(last.t0 + 0.9, end - 1.5));   // a phrase said early in a long last scene must not freeze the film
+    const [a, b] = F.spoken(last), end = storyEnd, t0 = F.clamp(F.cueText(last, text, F.lerp(a, b, 0.5)) - 0.12, Math.max(last.t0 + 0.9, end - 3), Math.max(last.t0 + 0.9, end - 1.5));   // a phrase said early in a long last scene must not freeze the film
     // the picture beside the closing line is the scene that talks about it, else the film's first scene (never whatever sat in the middle)
     const key = new Set(text.toLowerCase().match(/[a-z0-9]{4,}/g) || []), rate = (s) => new Set((s.text.toLowerCase().match(/[a-z0-9]{4,}/g) || []).filter((w) => key.has(w))).size;
     const pool = D.shots.filter((s) => s !== last && s.kind !== "follow"), pic = pool.reduce((m, s) => (rate(s) > rate(m) ? s : m), pool[0] || last);
@@ -246,6 +247,39 @@
     const [c, x] = buf("post"), mid = pay.pic, p = E.out5(F.seg(t, pay.t0, pay.t0 + 0.28));
     P[L.payoff](x, pay.text, t - pay.t0 - 0.05, picture(mid, F.lerp(mid.t0, mid.t1, 0.7) + (t - pay.t0) * 0.5), theme(), { dur: 9 });
     g.save(); if (L.payoff === "window" || L.payoff === "slam") { g.beginPath(); g.arc(W / 2, 800, 1500 * p, 0, F.TAU); g.clip(); g.drawImage(c, 0, 0); } else g.drawImage(c, 0, H * (1 - p)); g.restore(); return true;
+  };
+
+  // ------------------------------------------------------------------ talk: the line the viewer answers or passes on (P-46)
+  /** drawn as what it asks for: a comment being typed under the film, or a message being sent to somebody */
+  const drawTalk = (g, t) => {
+    if (!talk || t < talk.t0 || (follow && t > follow.t0 + 0.4)) return false;
+    const T = theme(), lt = t - talk.t0, a = E.out5(F.seg(lt, 0, 0.26)), dark = lum(T.bg) < 0.5, fill = D.channel === "ch09-horror" ? "#D9CDB4" : dark ? "#FFFFFF" : "#111111", ink = on(fill), hot = lum(T.hot) > 0.72 && !dark ? T.ink : T.hot;
+    const [c, x] = buf("talk"); x.drawImage(g.canvas, 0, 0); g.fillStyle = T.bg; g.fillRect(0, 0, W, H); g.save(); g.globalAlpha = 1 - 0.88 * a; const z = 1 + 0.12 * a; g.translate(W / 2, 800); g.scale(z, z); g.drawImage(c, -W / 2, -800); g.restore();
+    const q = { family: T.family, weight: T.weight, style: T.style || "normal", ls: T.ls || 0, max: 150, lh: 1.12 }, txt = T.upper ? talk.text.toUpperCase() : talk.text, lone = (l) => l.lines.length > 1 && l.lines.some((s) => s.length < 4);
+    let lay = layout(g, txt, 790, 620, q); for (let m = lay.size - 6; m > 88 && lone(lay); m -= 6) { const l = layout(g, txt, 790, 620, { ...q, max: m }); if (!lone(l)) lay = l; }   // no line of one tiny word
+    const h = lay.lines.length * lay.lh + 150, y0 = 700 - h / 2, side = L.n % 2 ? 1 : -1;
+    g.save(); g.translate(W / 2 + side * (1 - a) * 900, 700); g.rotate(side * (0.02 + 0.12 * (1 - a))); g.translate(-W / 2, -700);
+    g.shadowColor = "rgba(0,0,0,0.35)"; g.shadowBlur = 40; g.shadowOffsetY = 16; g.fillStyle = fill; F.rrect(g, 90, y0, 900, h, 70); g.fill();
+    const tx = side > 0 ? 800 : 280; g.beginPath(); g.moveTo(tx - 60, y0 + h - 4); g.lineTo(tx + side * 70, y0 + h + 96); g.lineTo(tx + 60, y0 + h - 4); g.closePath(); g.fill(); g.shadowColor = "transparent";
+    let n = 0; const sp = F.measure(g, " ", { ...q, size: lay.size });   // every word is there to be read, and lights up as it is said
+    lay.lines.forEach((line, r) => {
+      const ws = line.split(/\s+/), wd = ws.map((w) => F.measure(g, w, { ...q, size: lay.size })); let wx = (W - wd.reduce((p, w) => p + w, 0) - sp * (ws.length - 1)) / 2;
+      ws.forEach((w, k) => { const at = talk.at[n++] || 0, on1 = F.seg(t, at - 0.04, at + 0.08), k1 = 1 + 0.12 * F.env(t, at - 0.04, at + 0.22, 0.08, 0.16);
+        g.save(); g.translate(wx + wd[k] / 2, y0 + 75 + r * lay.lh + lay.size * 0.5); g.scale(k1, k1); F.text(g, w, -wd[k] / 2, lay.size * 0.35, { ...q, size: lay.size, free: true, color: ink, alpha: 0.32 + 0.68 * on1 }); g.restore(); wx += wd[k] + sp; });
+    });
+    g.restore();
+    // underneath: the field where the answer goes, or the message on its way
+    const p = E.out3(F.seg(lt, 0.22, 0.5)), y = 1240 + (1 - p) * 500, lo = { family: T.text || T.family, weight: T.textWeight || T.weight };
+    g.save(); g.globalAlpha = p; g.fillStyle = fill; F.rrect(g, 90, y - 74, 900, 148, 74); g.fill(); F.circle(g, 172, y, 48, hot);
+    F.circle(g, 172, y - 13, 17, T.hotInk); g.fillStyle = T.hotInk; g.beginPath(); g.arc(172, y + 33, 28, Math.PI, 0); g.fill();
+    if (talk.send) {
+      const go = E.io3(F.seg(t, talk.at[talk.at.length - 1] - 0.1, talk.at[talk.at.length - 1] + 0.7)); F.text(g, go >= 1 ? "Sent" : "Send to a friend", 256, y + 20, { ...lo, size: 58, free: true, color: ink, alpha: go >= 1 ? 1 : 0.75 });
+      g.save(); g.translate(900 + go * 260, y - go * 420); g.rotate(-0.2 - go * 0.5); g.fillStyle = hot; g.beginPath(); g.moveTo(-44, -34); g.lineTo(52, 0); g.lineTo(-44, 36); g.lineTo(-26, 0); g.closePath(); g.fill(); g.restore();
+    } else {
+      F.text(g, "Your answer", 268, y + 20, { ...lo, size: 58, free: true, color: ink, alpha: 0.6 }); if (Math.floor(lt * 2.6) % 2 === 0) { g.fillStyle = hot; g.fillRect(250, y - 36, 7, 72); }
+      for (let k = 0; k < 3; k++) { const b = Math.max(0, Math.sin(lt * 7 - k * 0.8)); F.circle(g, 836 + k * 42, y - b * 16, 13, hot); }
+    }
+    g.restore(); return true;
   };
 
   // ------------------------------------------------------------------ follow: the subscribe call
@@ -287,7 +321,7 @@
 
   // ------------------------------------------------------------------ framing, punch-ins and cuts
   // the views of a beat: [zoom, roll, x, y of the point that goes to the middle]
-  const VIEWS = { close: [1.62, 0, 540, 800], left: [1.45, 0.02, 400, 770], right: [1.45, 0.02, 680, 770], low: [1.4, 0, 540, 960], roll: [1.16, 0.075, 540, 800], mark: [1.06, 0, 540, 800], near: [1.2, -0.03, 540, 800], far: [0.8, 0.03, 540, 800], macro: [2.5, 0.05, 420, 790], macro2: [2.1, 0.04, 670, 790] };
+  const VIEWS = { close: [1.62, 0, 540, 800], left: [1.45, 0.02, 400, 770], right: [1.45, 0.02, 680, 770], low: [1.4, 0, 540, 960], roll: [1.16, 0.075, 540, 800], mark: [1.06, 0, 540, 800], near: [1.2, -0.03, 540, 800], tilt: [1.02, 0.04, 540, 800], far: [0.8, 0.03, 540, 800], macro: [2.5, 0.05, 420, 790], macro2: [2.1, 0.04, 670, 790] };
   const beatAt = (t) => { let b = null; for (const x of D.beats || []) { if (t >= x.t0 && t < x.t1) b = x; } return b; };
   const viewOf = (s, t) => { const b = beatAt(t); return b && VIEWS[b.view] && b.t0 >= s.t0 - 0.05 && b.t0 < s.t1 ? b : null; };
   F.isReframed = (s, t) => { const b = L && viewOf(s, t); return !!b && !["mark", "far", "near"].includes(b.view); };
@@ -300,14 +334,14 @@
   const scribble = (g, x, y, rx, ry, p, col, lw) => { g.strokeStyle = col; g.lineWidth = lw; g.lineCap = "round"; g.lineJoin = "round"; g.beginPath(); const N = 90, m = Math.max(2, Math.floor(N * p)); for (let k = 0; k <= m; k++) { const a = -2.2 + (k / N) * F.TAU * 1.12, w = 1 + 0.05 * Math.sin(k * 0.21) + 0.05 * (k / N); g.lineTo(x + Math.cos(a) * rx * w, y + Math.sin(a) * ry * w); } g.stroke(); };
   /** the beat's treatment of the finished picture, under the captions */
   F.compose = (g, t) => {
-    const b = L && beatAt(t); if (!b || (open && t < openEnd) || (turn && t > turn.t0 && t < turn.t1) || (follow && t >= follow.t0 - 0.12) || (pay && t >= pay.t0)) return;
+    const b = L && beatAt(t); if (!b || (open && t < openEnd) || (turn && t > turn.t0 && t < turn.t1) || (follow && t >= follow.t0 - 0.12) || (pay && t >= pay.t0) || (talk && t >= talk.t0)) return;
     const T = theme(), lt = t - b.t0, p = E.out5(F.seg(lt, 0, 0.2)), copy = () => { const [c, x] = buf("beat"); x.clearRect(0, 0, W, H); x.drawImage(g.canvas, 0, 0); return c; };
     if (b.view === "bands") {   // three strips of the picture, sliding against each other
       const c = copy(), n = 3, h = 1290 / n; g.fillStyle = T.hot; g.fillRect(0, 0, W, 1300); g.fillStyle = T.bg; g.fillRect(0, 1300, W, H - 1300);   // the captions keep a clean ground
       for (let k = 0; k < n; k++) { const z = [1.2, 1.6, 1.2][k], d = k % 2 ? 1 : -1, sw = W / z, sh = (h - 18) / z, sx = (W - sw) / 2 + d * (30 - lt * 26), sy = 800 - sh / 2 + (k - 1) * 90; g.drawImage(c, F.clamp(sx, 0, W - sw), sy, sw, sh, (1 - p) * W * d, k * h + 9, W, h - 18); }
     } else if (b.view === "card") {   // the picture on a card, the word above it
       const c = copy(), x = c.getContext("2d"), dy = b.word ? 905 : 790; g.fillStyle = T.bg; g.fillRect(0, 0, W, H); g.save(); g.translate(W / 2, dy + (1 - p) * 700); g.rotate((b.v % 2 ? 1 : -1) * (0.035 + lt * 0.006)); g.fillStyle = T.hot; g.fillRect(-404, -404, 808, 808); g.beginPath(); g.rect(-380, -380, 760, 760); g.clip(); const z = cardZoom(x, b, t); g.drawImage(c, -540 * z, -cardY(b) * z, W * z, H * z); g.restore();
-      if (b.word) big(g, b.word, lt, { x: 70, y: 190, w: W - 140, h: 290 }, { color: T.hotText || T.hot, max: 230, key: false });
+      if (b.word && t >= (b.wordAt || 0)) big(g, b.word, t - Math.max(b.t0, b.wordAt || 0), { x: 70, y: 190, w: W - 140, h: 290 }, { color: T.hotText || T.hot, max: 230, key: false });
     } else if (b.view === "invert") { g.globalCompositeOperation = "difference"; g.fillStyle = "#FFFFFF"; g.fillRect(0, 0, W, H); }
     else if (b.view === "blackout") {   // the lamp dies and comes back on something closer
       const k = lt < 0.34 ? 1 : lt < 0.42 ? 0.2 : lt < 0.52 ? 0.9 : 0; if (k) { g.fillStyle = `rgba(0,0,0,${k})`; g.fillRect(0, 0, W, H); }
@@ -367,7 +401,7 @@
     return o;
   };
   /** true while the show layer has the words on screen itself (no captions under it) */
-  F.quiet = (t) => slamOn(t) || (open && t < openEnd - 0.16) || (turn && t > turn.t0 && t < turn.t1 - 0.05) || (follow && t >= follow.t0 - 0.12) || (pay && t >= pay.t0 + 0.1);
-  F.show = (g, t) => { drawTurn(g, t); drawPayoff(g, t); drawFollow(g, t); drawOpening(g, t); };
+  F.quiet = (t) => slamOn(t) || (open && t < openEnd - 0.16) || (turn && t > turn.t0 && t < turn.t1 - 0.05) || (follow && t >= follow.t0 - 0.12) || (pay && t >= pay.t0 + 0.1) || (talk && t >= talk.t0);
+  F.show = (g, t) => { drawTurn(g, t); drawPayoff(g, t); drawTalk(g, t); drawFollow(g, t); drawOpening(g, t); };
   F.openEnd = openEnd;
 })();

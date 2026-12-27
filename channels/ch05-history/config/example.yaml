@@ -2,6 +2,7 @@
 title: "Something Explodes Outside Your Submarine. Is It War?"
 question: "Is it war?"
 answer: "only a signal"
+talk: "Be honest: would you have said wait?"
 opening: {kind: question, text: "Is this war?"}
 scenes:
   - direction: "[stamp: 27 October 1962 | near Cuba ; draw=submarine ; hit=Is it war]"
@@ -19,4 +20,4 @@ scenes:
   - direction: "[plate: The surface | no war ; draw=submarine]"
     narration: "So the submarine rises. And those explosions?"
   - direction: "[reveal: Only a signal ; mark=5]"
-    narration: "They were only a signal: come up. One man said wait. He is credited with preventing a nuclear escalation."
+    narration: "They were only a signal: come up. One man said wait. He is credited with preventing a nuclear escalation. Be honest: would you have said wait?"

@@ -15,6 +15,7 @@ from core.production.motion import film_catalog
 LONGEST = 2.7       # no view stays longer than this
 SHORTEST = 1.05     # and none is a flicker
 SLAM = 0.95         # how long a word owns the screen
+SLAM_LEAST = 0.55   # an asked phrase said last in its scene holds over the cut, at least this long
 SLAM_EVERY = 5.0
 OPENING = 2.0       # the opening poster has the screen until about here
 
@@ -26,10 +27,11 @@ SPECIAL = {"ch08-words": {"names": "figures", "framings": ["near", "roll", "near
            "ch09-horror": {"framings": ["close", "wide", "left", "low", "right"], "plates": ["blackout"], "every": 11.0, "names": False}}
 # Pictures that say something only when they are seen whole (a word, a chart, a timeline, a comparison): they are
 # tilted, brought nearer and put on a card, never cropped to a corner or cut in strips.
-WHOLE = {"ch01-space": {"scale", "lineup", "fill"}, "ch02-engineering": {"scale", "load"}, "ch03-business": {"span", "flow", "stack"},
-         "ch04-futuretech": {"bars", "energy", "date", "meter"}, "ch05-history": {"split", "measure"}, "ch06-food": {"gauge", "heat"},
+WHOLE = {"ch01-space": {"scale", "lineup", "fill", "reveal"}, "ch02-engineering": {"scale", "load", "reveal"}, "ch03-business": {"span", "flow", "stack"},
+         "ch04-futuretech": {"bars", "energy", "date", "meter"}, "ch05-history": {"split", "measure"}, "ch06-food": {"gauge", "heat", "reveal"},
          "ch07-maps": {"swap", "seal", "area", "count"}, "ch08-words": {"word", "morph", "tally", "scene", "reveal"},
-         "ch10-psychology": {"wait", "scale", "link", "reveal"}}
+         "ch10-psychology": {"wait", "scale", "link", "reveal", "date"}}
+PAGES = {"note", "crossed"}      # a page fills the frame: any nearer and its first letters are off it
 WRITTEN = {"telex", "note", "crossed", "quote", "phone"}      # the words on it are the picture: turned and marked, never cropped
 STOP = set("""the a an of and to in on is it its that this for with was are by as at from or be been being you your but not than into
 about why how what who when where which did does do so then they them their there these those have has had can could would should will just only
@@ -83,11 +85,13 @@ def dull(channel: str) -> set[str]:
     return set(re.findall(r'"([a-z]+)"', m.group(1))) if m else set()
 
 
-def pieces(words: list[dict]) -> list[list[dict]]:
-    """The words of one scene, cut at breaths into views of SHORTEST-LONGEST seconds."""
+def pieces(words: list[dict], hit: str = "") -> list[list[dict]]:
+    """The words of one scene, cut at breaths into views of SHORTEST-LONGEST seconds, never inside the phrase `hit`."""
     out, cur = [], []
+    got = strong(words, hit) if hit else None
+    inside = range(got[0] + 1, got[0] + len(got[1].split())) if got else ()
     for k, w in enumerate(words):
-        if cur:
+        if cur and k not in inside:
             length, pause = w["start"] - cur[0]["start"], re.search(r"[.?!:;,—]$", cur[-1]["text"])
             if (pause and length >= SHORTEST) or (w["end"] - cur[0]["start"] > LONGEST and not (re.search(r"\d$", _plain(cur[-1]["text"])) and w["end"] - cur[0]["start"] < LONGEST + 0.7)):
                 out.append(cur)
@@ -101,7 +105,7 @@ def pieces(words: list[dict]) -> list[list[dict]]:
     return out
 
 
-def beats(plan: dict, turn: dict | None = None) -> list[dict]:
+def beats(plan: dict, turn: dict | None = None, talk: dict | None = None) -> list[dict]:
     look = plan.get("look")
     if not look or not plan["words"]:
         return []
@@ -112,15 +116,18 @@ def beats(plan: dict, turn: dict | None = None) -> list[dict]:
     quiet = [(-1.0, OPENING)]
     if turn:
         quiet.append((turn["at"] - 0.4, plan["words"][turn["b"]]["end"] + 0.35 if turn["whole"] else turn["at"] + 0.95))
+    if talk:
+        quiet.append((talk["t0"] - 0.5, 1e9))      # the line for the viewer is alone on screen
     out: list[dict] = []
     f, p, last_slam, last_plate, used = n, n, -9.0, "", set()
     story = [s for s in plan["scenes"] if s["type"] != film_catalog.FOLLOW]
     for si, sc in enumerate(story):
         if not sc["text"]:
             continue
-        whole = sc["type"] in WHOLE.get(ch, ())
+        kv = sc["kv"]
+        whole = sc["type"] in WHOLE.get(ch, ()) or str(kv.get("who", "")) == "two" or "," in str(kv.get("land", ""))      # two people, two pieces of land: both stay in sight
         asked = str(sc["kv"].get("hit", ""))
-        ps = pieces(plan["words"][sc["firstWord"]: sc["lastWord"] + 1])
+        ps = pieces(plan["words"][sc["firstWord"]: sc["lastWord"] + 1], asked)
         for k, ws in enumerate(ps):
             t0 = sc["start"] if k == 0 else ws[0]["start"] - 0.05
             t1 = ps[k + 1][0]["start"] - 0.05 if k + 1 < len(ps) else sc["end"]
@@ -134,21 +141,30 @@ def beats(plan: dict, turn: dict | None = None) -> list[dict]:
                 else:
                     view, f = framings[f % len(framings)], f + 1
                     if sc["type"] in WRITTEN or whole:
-                        turns = ["near", "roll", "wide"] if whole else ["roll", "wide"]
+                        turns = ["near", "roll", "wide"] if whole else ["tilt", "wide"] if sc["type"] in PAGES else ["roll", "wide"]
                         view = view if view in turns else turns[f % len(turns)]
                         if out and view == out[-1]["view"]:
                             view = turns[(turns.index(view) + 1) % len(turns)]
                     elif out and view == out[-1]["view"]:
                         view, f = framings[f % len(framings)], f + 1
             b = {"t0": round(t0, 3), "t1": round(t1, 3), "view": view, "v": len(out)} | ({"whole": True} if view == "card" and (whole or sp.get("fit")) else {})
-            hit = (strong(ws, asked) if asked or (si < len(story) - 1 and sp.get("names", True)) else None) if free else None
+            hit = (strong(ws, asked) if asked or (si < len(story) - 1 and sp.get("names", True)) else None) if free or asked else None
             if hit and not asked and sp.get("names") == "figures" and not re.search(r"\d", hit[1]):
                 hit = None      # "English" in giant letters says nothing on a channel about words
-            if view == "card" and hit:
-                b["word"] = hit[1]
+            if view == "card" and hit and free:
+                b["word"], b["wordAt"] = hit[1], round(ws[hit[0]]["start"] - 0.04, 3)      # above the card, when it is said
+            elif hit and asked and hit[1].lower() not in used:
+                # the writer's own phrase is never lost: said last in its scene (where the punch line is), it holds over the cut
+                at = ws[hit[0]]["start"] - 0.04
+                said = ws[min(len(ws), hit[0] + len(hit[1].split())) - 1]["end"]
+                end = min([max(at + SLAM, min(said, at + 1.6)), sc["end"] + 0.3] + [a for a, _ in quiet if a > at])
+                if end - at >= SLAM_LEAST and at - last_slam >= 1.8 and not any(a <= at < e for a, e in quiet):
+                    b["slam"] = {"at": round(at, 3), "end": round(end, 3), "text": hit[1], "v": (n + len(used)) % 3}
+                    last_slam = at
+                    used.add(hit[1].lower())
             elif hit and view not in PLATES and view not in ("invert", "blackout") and hit[1].lower() not in used:
                 at = ws[hit[0]]["start"] - 0.04
-                if (asked or at - last_slam >= sp.get("every", SLAM_EVERY)) and at - last_slam >= 2.5 and not any(a < at + SLAM and e > at for a, e in quiet) and at + SLAM < sc["end"] - 0.35:
+                if at - last_slam >= sp.get("every", SLAM_EVERY) and not any(a < at + SLAM and e > at for a, e in quiet) and at + SLAM < sc["end"] - 0.35:
                     b["slam"] = {"at": round(at, 3), "end": round(at + SLAM, 3), "text": hit[1], "v": (n + len(used)) % 3}
                     last_slam = at
                     used.add(hit[1].lower())

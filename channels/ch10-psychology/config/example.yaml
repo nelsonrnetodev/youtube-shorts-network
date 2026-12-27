@@ -2,6 +2,7 @@
 title: "Smoke Fills the Room. Would You Say Something?"
 question: "Would you report the smoke?"
 answer: "said nothing"
+talk: "Be honest: would you?"
 opening: {kind: question, text: "Would you speak up?"}
 scenes:
   - direction: "[test: Smoke ; item=smoke-vent ; timer=no ; hit=What do you do]"
@@ -18,5 +19,5 @@ scenes:
     narration: "It gets thicker. Eyes sting. People cough. Surely somebody speaks now?"
   - direction: "[wait: 5 | groups of 8 stayed silent ; share=5/8 ; a=silent ; b=spoke up ; hit=5 of 8 groups]"
     narration: "In 5 of 8 groups, everybody said nothing. Not one report."
-  - direction: "[reveal: Say it first ; line=Would you?]"
-    narration: "The smoke never changed. Only the company did. So if it's ever your room, say it first."
+  - direction: "[reveal: Say it first]"
+    narration: "The smoke never changed. Only the company did. So if it's ever your room, say it first. Be honest: would you?"

@@ -2,6 +2,7 @@
 title: "My Delivery Bag Is Getting Heavier"
 question: "What is in the bag?"
 answer: "Collect"
+talk: "Would you open it?"
 opening: {kind: statement, text: "Do not open the bag"}
 scenes:
   - direction: "[closer: The bag ; obj=bag ; note=getting heavier ; hit=getting heavier]"
@@ -21,4 +22,4 @@ scenes:
   - direction: "[scene: The fifth house | someone is waiting ; view=door ; figure=near ; at=waiting]"
     narration: "At the fifth house, someone is waiting behind the door. I keep my hands down. I will not knock."
   - direction: "[reveal: Something knocks for me. ; view=door ; match=collect ; series=Ezra Vale · The Night Courier]"
-    narration: "Then, from inside the bag, something knocks for me."
+    narration: "Then, from inside the bag, something knocks for me. Would you open it?"

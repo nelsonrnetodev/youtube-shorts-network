@@ -223,7 +223,7 @@
     if (p > 0.6) F.text(g, txt, (x1 + x2) / 2, (y1 + y2) / 2 - 14, { family: FONT.m, size: 30, weight: 600, color: C.ink, align: "center", alpha: F.seg(p, 0.6, 1) });
   };
   const fig = (g, s, t) => {
-    const a = F.seg(t, s.t0 + 0.1, s.t0 + 0.5);
+    const a = F.seg(t, s.t0 + 0.1, s.t0 + 0.5), m = g.getTransform(); if (F.inShot && m.a * 70 + m.c * 250 + m.e < 14) return;   // off the edge of a nearer view
     tag(g, `FIG. ${s.i + 1}`, 70, 250, a, C.ink);
     F.stroke(g, [[70, 266], [70 + 160 * a, 266]], C.ink, 2);
   };
@@ -255,6 +255,8 @@
   const S = (cam, x, y, z) => { const p = P(x, y, z); return F.toScreen(cam, 1, p[0], p[1]); };
 
   // ---------------------------------------------------------------- shots
+  /** left margin of a headline: wide enough for the nearer and tilted views */
+  const HX = () => (F.look ? 160 : 70);
   const shots = {};
 
   /** [view: Part | label ; state=idle|engaged] — the camera frames one part of the model */
@@ -285,7 +287,7 @@
     if (snap && t > ts && t < ts + 0.4) { const p = F.seg(t, ts, ts + 0.4); g.fillStyle = F.rgba(C.fail, 0.16 * (1 - p)); g.fillRect(0, 0, W, H); }
     const a = MODEL.parts[part], [x, y] = S(cam, a[0], a[1] + (MODEL.generic ? 0 : carY), a[2]);
     callout(g, "", F.arg(s, 1, ""), x, y, "L", OY + 540, F.seg(t, ts + 1.6, ts + 2.4), snap && MODEL.generic ? C.fail : C.safe);
-    F.rise(g, F.arg(s, 0, ""), 70, 330, F.seg(t, ts + 1.3, ts + 1.9), { family: FONT.d, size: 84, weight: 700, color: C.ink });
+    F.rise(g, F.arg(s, 0, ""), HX(), 330, F.seg(t, ts + 1.3, ts + 1.9), { family: FONT.d, size: 84, weight: 700, color: C.ink });
     fig(g, s, t);
   };
 
@@ -401,7 +403,7 @@
       scene(g, t, cam, { explode: ex, hl: part }, -0.7 + e.p * 0.25);
       MODEL.items.forEach((it, k) => { const p = MODEL.parts[it.key], [px, py] = S(cam, p[0] + (it.x > 0 ? 230 : -230), p[1] + (p[1] - MODEL.parts.whole[1]) * ex * 0.45, 0);
         tag(g, `${k + 1} ${it.name}`, px, py, F.seg(ex, 0.4 + k * 0.08, 0.7 + k * 0.08), it.key === part ? C.ink : C.ink2, it.x > 0 ? "left" : "right"); });
-      F.rise(g, F.arg(s, 0, ""), 70, 340, F.seg(t, sp0 + 0.4, sp0 + 1), { family: FONT.d, size: 72, weight: 700, color: C.ink });
+      F.rise(g, F.arg(s, 0, ""), HX(), 340, F.seg(t, sp0 + 0.4, sp0 + 1), { family: FONT.d, size: 72, weight: 700, color: C.ink });
       fig(g, s, t); return;
     }
     const cam = frame("shoes", 1.6); cam.z *= 1 + 0.05 * e.p;
@@ -414,7 +416,7 @@
     });
     const [x1, y1] = S(cam, 150 - 26 - ex * 80, 70, 0), [x2, y2] = S(cam, 150 + 26 + ex * 80, 70, 0);
     dim(g, x1, y1 + 60, x2, y2 + 60, "clamp", F.seg(ex, 0.5, 1));
-    F.rise(g, F.arg(s, 0, ""), 70, 340, F.seg(t, sp0 + 0.4, sp0 + 1), { family: FONT.d, size: 72, weight: 700, color: C.ink });
+    F.rise(g, F.arg(s, 0, ""), HX(), 340, F.seg(t, sp0 + 0.4, sp0 + 1), { family: FONT.d, size: 72, weight: 700, color: C.ink });
     fig(g, s, t);
   };
 
@@ -426,7 +428,7 @@
       const last = MODEL.generic ? MODEL.items[MODEL.items.length - 1] : null, [x, y] = last ? P(last.x + 300, last.y + 120, 60) : P(260, 0, 60); g.save(); g.translate(x, y); g.fillStyle = C.ink;
       F.circle(g, 0, -170, 16, C.ink); F.rrect(g, -18, -150, 36, 80, 12); g.fill(); g.fillRect(-14, -74, 11, 74); g.fillRect(3, -74, 11, 74); g.restore();
     });
-    F.rise(g, F.arg(s, 0, ""), 70, 340, F.seg(t, sp0 + 0.3, sp0 + 1), { family: FONT.d, size: 72, weight: 700, color: C.ink });
+    F.rise(g, F.arg(s, 0, ""), HX(), 340, F.seg(t, sp0 + 0.3, sp0 + 1), { family: FONT.d, size: 72, weight: 700, color: C.ink });
     fig(g, s, t);
   };
 
@@ -436,11 +438,13 @@
     const yaw = -0.55 + 0.6 * E.io2(F.seg(t, sp0 + 1.2, s.t1)); VIEW.yaw = yaw;   // the camera keeps orbiting to the last frame
     const cam = between(frame(part), frame("whole", 1.05), F.tw(t, s.t0, sp0 + 2.4, E.io5));
     cam.z *= 1 - 0.08 * F.seg(t, sp0 + 2.4, s.t1);
+    if (F.look && MODEL.generic) cam.y -= (140 / cam.z) * F.seg(t, s.t0, sp0 + 0.8);   // the closing line stands clear above the machine
     scene(g, t, cam, { carY: Math.sin(t * 0.6) * 40, gov: t, hl: part, clamp: 1 }, yaw);
     const a = MODEL.parts[part], [x, y] = S(cam, a[0], a[1] + Math.sin(t * 0.6) * 40, a[2]), ph = (t * 0.7) % 1;
     F.circle(g, x, y, 30 + ph * 90, null, F.rgba(C.safe, 1 - ph), 3);
-    const lines = F.wrap(g, F.arg(s, 0, ""), 900, { family: FONT.d, size: 88, weight: 700 });
-    lines.forEach((ln, k) => F.rise(g, ln, 70, 340 + k * 96, F.seg(t, sp0 + 0.2 + k * 0.2, sp0 + 0.9 + k * 0.2), { family: FONT.d, size: 88, weight: 700, color: C.ink }));
+    const size = F.look ? Math.max(58, F.fit(g, F.arg(s, 0, ""), 760, { family: FONT.d, size: 88, weight: 700, lo: 58 })) : 88;   // one line whenever it can be: a second one touches the machine
+    const lines = F.wrap(g, F.arg(s, 0, ""), F.look ? 770 : 900, { family: FONT.d, size, weight: 700 });
+    lines.forEach((ln, k) => F.rise(g, ln, HX(), (F.look ? 344 : 340) + k * size * 1.09, F.seg(t, sp0 + 0.2 + k * 0.2, sp0 + 0.9 + k * 0.2), { family: FONT.d, size, weight: 700, color: C.ink }));
     fig(g, s, t);
   };
   shots.title = shots.reveal;

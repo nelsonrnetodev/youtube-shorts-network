@@ -2,6 +2,7 @@
 title: "Your Seatbelt Has a Part That Works Only Once"
 question: "What in your seatbelt works only once?"
 answer: "a small explosion"
+talk: "Tell the person in your passenger seat."
 opening: {kind: statement, text: "This part works once"}
 scenes:
   - direction: "[cut: Belt | works once ; obj=seatbelt-assembly ; hit=exactly once]"
@@ -19,4 +20,4 @@ scenes:
   - direction: "[view: Belt | pulled tight ; obj=seatbelt-assembly ; hit=One shot]"
     narration: "The slack is gone, and you move less. But the charge is spent. One shot."
   - direction: "[reveal: Hope it never fires ; part=pretensioner ; obj=seatbelt-assembly]"
-    narration: "So the calmest thing in your car is waiting to go off. For you."
+    narration: "So the calmest thing in your car is waiting to go off. For you. Tell the person in your passenger seat."

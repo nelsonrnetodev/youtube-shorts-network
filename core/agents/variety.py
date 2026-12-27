@@ -138,6 +138,8 @@ def look(channel: str, draft: dict, history: list[dict]) -> dict:
     out = {"n": n, "palette": pal[n % len(pal)], "captions": CAPTIONS[n % 3], "cuts": CUTS[(n * 2 + n // 5) % 5],
            "frame": fr[(n + n // len(fr)) % len(fr)], "turn": (n + n // 3) % 3, "payoff": pay[(n * 2 + n // len(pay)) % len(pay)],
            "follow": fol[n % len(fol)], "open": {"style": opening_style(channel, opening, history), "text": str(opening.get("text", ""))}}
+    if draft.get("talk"):
+        out["talk"] = str(draft["talk"]).strip()      # the line handed to the viewer: drawn as a comment or a message (P-46)
     if out["follow"] == "mini":   # the film keeps playing in the small window: a poster in it would say the line twice
         out["payoff"] = None
     return out

@@ -79,7 +79,7 @@
       const up = E.back(F.seg(p, 0, 0.6));
       shadow(g, 520, 120, 0, 12);
       g.save(); g.translate(0, 60); g.scale(1, up); g.translate(0, -60);
-      g.fillStyle = C.ivory; g.fillRect(-250, -300, 500, 360); g.fillStyle = C.ink; g.fillRect(-270, -340, 540, 50);
+      g.fillStyle = C.ivory; g.fillRect(-250, -300, 500, 360); g.fillStyle = F.look ? C.bord : C.ink; g.fillRect(-270, -340, 540, 50);
       g.beginPath(); g.moveTo(-290, -340); g.lineTo(0, -430); g.lineTo(290, -340); g.closePath(); g.fill();
       g.fillStyle = C.bord; for (let k = 0; k < 5; k++) { const sway = Math.sin(t * 2 + k) * 4; F.rrect(g, -200 + k * 82 + sway, -280, 70, 150, 6); g.fill(); }
       g.fillStyle = C.wood2; g.fillRect(-60, -110, 120, 170);
@@ -168,7 +168,7 @@
   const slip = (g, x, y, txt, p, rot = -0.03, size = 46) => {
     if (p <= 0) return;
     const o = { family: FONT.t, size, weight: 700 }, w = Math.min(860, F.measure(g, txt, o) + 70);
-    if (F.lost(g, x, y, w)) return;
+    if (F.lost(g, x, y, w) || F.lost(g, x, y + size * 1.2, w)) return;   // whole, down to its torn edge
     g.save(); g.translate(x + (1 - E.out3(p)) * -500, y); g.rotate(rot);
     shadow(g, w, size * 2, 0.05, 4);
     g.fillStyle = C.ivory; g.fillRect(-w / 2, -size, w, size * 2);
@@ -208,7 +208,8 @@
     F.cam(g, { ...cam, oy: OY }, 1, () => {
       tape(g, cam, t);
       for (const a of ANCH) {
-        const s = a.s; if (Math.abs(a.x - cam.x) > 1600 / (cam.z || 1)) continue;
+        const s = a.s; if (F.look && s.kind === "span" && s === cur && s.kv.a && s.kv.b) continue;   // the two things compared have the table to themselves
+        if (Math.abs(a.x - cam.x) > 1600 / (cam.z || 1)) continue;
         if (t < s.t0 - 0.2 && s !== cur) continue;
         const p = F.seg(t, s.t0 + 0.15, s.t0 + 1.4), obj = OBJ_OF(s);
         g.save(); g.translate(a.x + (s.kind === "flow" ? -260 : 0), 120); g.scale(1.35, 1.35);
@@ -285,11 +286,11 @@
     F.cam(g, { ...cam, oy: OY }, 1, () => {
       const xa = s.i * STEP - 520, xb = s.i * STEP + 520, pm = F.tw(t, sp0 + 1, sp1 - 0.5, E.io3);
       for (const [x, y, lbl, k] of [[xa, ya, F.arg(s, 1, ""), 0], [xb, yb, F.arg(s, 3, ""), 1]]) {
-        const a = F.seg(t, sp0 + 0.4 + k * 0.8, sp0 + 0.9 + k * 0.8); if (a <= 0) continue;
+        const a = F.look ? F.seg(t, s.t0 - 0.1 + k * 0.7, s.t0 + 0.4 + k * 0.7) : F.seg(t, sp0 + 0.4 + k * 0.8, sp0 + 0.9 + k * 0.8); if (a <= 0) continue;
         g.save(); g.globalAlpha = a; F.stroke(g, [[x, TAPE - 140], [x, TAPE + 200]], C.gilt, 6);
         F.text(g, String(y), x, TAPE - 170, { family: FONT.d, size: 110, weight: 900, color: C.ivory, align: "center" });
         F.text(g, lbl, x, TAPE + 270, { family: FONT.t, size: 46, weight: 700, color: C.ivory, align: "center" }); g.restore();
-        g.save(); g.translate(x, 300); drawObj(g, (k ? s.kv.b : s.kv.a) || "box", a, t, lbl); g.restore();
+        g.save(); g.translate(x + (F.look ? (k ? -165 : 165) : 0), 270); if (F.look) g.scale(1.02, 1.02); drawObj(g, (k ? s.kv.b : s.kv.a) || "box", a, t, lbl); g.restore();
       }
       if (pm > 0) {
         const xm = F.lerp(xa, xb, pm); F.stroke(g, [[xa, TAPE + 120], [xm, TAPE + 120]], C.bord, 10);

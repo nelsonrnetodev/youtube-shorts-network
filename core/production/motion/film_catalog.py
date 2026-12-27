@@ -25,7 +25,7 @@ CATALOG: dict[str, dict[str, tuple[str, str]]] = {
                   "something circles a world on a tilted orbit; velocity and pull arrows appear on the label"),
         "travel": ("From | To | time or distance ; what=light|probe",
                    "a pulse crosses the gap on a curve, the camera tracks it, the number counts up"),
-        "surface": ("World | short label ; temp=465°C ; pressure=90×",
+        "surface": ("World | short label ; temp=465°C ; pressure=90× ; sun=set|down (only when the voice speaks of a sunset: blue on Mars, red on Earth; down = the sun is gone, a glow is left)",
                     "the camera cranes down into the world's sky onto its ground; gauges read the conditions"),
         "lineup": ("Name | size | Name | size | Name | size ; mark=Name",
                    "bodies in a row at true relative size; the camera trucks from the smallest to the largest"),
@@ -96,7 +96,7 @@ CATALOG: dict[str, dict[str, tuple[str, str]]] = {
     "ch06-food": {
         "hero": ("Name | short label",
                  "the hero ingredient drops onto the riso-printed page with squash and stretch; a sticker names it"),
-        "inside": ("label | value ; part=water|starch|hull ; food=kernel|egg|bean|drop|loaf|fruit|cheese|leaf|cube",
+        "inside": ("label | value ; part=water|starch|hull ; food=kernel|egg|bean|drop|milk|loaf|fruit|cheese|leaf|cube",
                    "the ingredient splits open and the camera dives into the cut face; the named part is highlighted"),
         "heat": ("Step one | Step two | Step three",
                  "the opened ingredient sits on a pan over flames: it heats, its water turns to steam, pressure arrows push out"),
@@ -108,7 +108,7 @@ CATALOG: dict[str, dict[str, tuple[str, str]]] = {
                    "a bowl of the result; the camera finds the one that failed and circles it"),
     },
     "ch07-maps": {
-        "locate": ("Place | short label ; lon=4.93 ; lat=51.44 ; focus=Country,Country",
+        "locate": ("Place | short label ; lon=4.93 ; lat=51.44 ; focus=Country,Country ; land=bir-tawil,halaib (only for these two disputed pieces) ; lines=yes (with land=: their two rival borders, 1899 and 1902)",
                    "the globe spins to the place and dives into a real map of the focus countries; borders are pen-plotted and a pin drops"),
         "count": ("number | what they are ; mode=inner ; a=Country ; b=Country",
                   "schematic: pieces of one country appear inside another while a counter runs; mode=inner adds pieces inside the pieces and zooms in"),
@@ -157,7 +157,7 @@ CATALOG: dict[str, dict[str, tuple[str, str]]] = {
                    "the last place: the lights fail three times, the figure is closer each time, then the closing line and the end title AFTER THREE TWELVE, as a film closes"),
     },
     "ch10-psychology": {
-        "test": ("short label ; item=the object of the experiment (a prop id) ; timer=no (only if the test is not timed)",
+        "test": ("short label ; item=the object of this scene (a prop id) ; who=two|alone|crowd ; mood=happy|sad|neutral ; timer=no (only if the test is not timed)",
                  "the experiment acted out: a blob subject at a table with its object and, unless timer=no, a timer (hook)"),
         "date": ("year | what happened ; from=earlier year",
                  "the lab wall calendar flips to the year while the researcher walks in"),
@@ -451,7 +451,7 @@ PROP_API = {
         "signature": "(api) => ({ path(c, r) { ...build a closed path of size r on c... }, skin: '#hex', flesh: '#hex' })",
         "api": "C, FONT, TAU",
         "study": "const FOODS = { ... } (each food is a riso-printed silhouette path with a skin and a flesh colour)",
-        "native": ["kernel", "egg", "bean", "drop", "loaf", "fruit", "cheese", "leaf", "cube"]},
+        "native": ["kernel", "egg", "bean", "drop", "milk", "loaf", "fruit", "cheese", "leaf", "cube"]},
     "ch08-words": {
         "key": "draw", "shots": "scene",
         "signature": "(api) => [[x, y], ...] — ONE continuous pencil line (200 to 900 points) within about ±500 px, "

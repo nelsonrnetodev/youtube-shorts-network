@@ -65,6 +65,11 @@ One canvas per video, drawn as a pure function of time. `core/production/motion/
   behind a label asks `F.lost` first and passes `keep: true` to its text. Mostly empty shots go in the kit's `dull` list.
   **Whole pictures**: words, charts, timelines and comparisons are listed in `beats.WHOLE`; they are tilted, brought `near`er (a kit's
   `fitZoom(g, s)` says how near) and fitted on a card, never cropped to a corner or cut in bands. Map cards are always fitted.
+  **Asked phrases** (P-46): a `hit=` phrase is always shown when it is said; said last in its scene it holds over the cut (at most 0.3 s).
+- **Talk line** (P-46): `look.talk`, the last story sentence, is drawn by `drawTalk` as a comment being typed (a question) or a message
+  being sent; `film.talk` times it by the narration and `beats` keeps everything else off the screen from then on.
+- **One scene, its own picture** (P-46): `food=` (ch06), `item=`, `who=two|alone|crowd`, `mood=` (ch10), `sun=set|down` (ch01),
+  `land=`, `lines=yes` (ch07). `F.text` writes from the left unless `align` says otherwise, and `F.lost` is told so.
 - **No empty starts**: with a `look`, a scene enters 0.4 s ahead of its own clock (`F.drawShot`) and gives the time back in the next
   second. The opening poster changes ground and picture on the word nearest 0.9 s (`film.second_blow`, `D.openHit`); the closing poster
   stays at most about 3 s and shows the scene that talks about its line. On maps a country keeps one colour through the film (`sides`).

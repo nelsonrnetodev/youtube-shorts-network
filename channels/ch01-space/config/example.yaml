@@ -2,6 +2,7 @@
 title: "You Are Standing on a Giant Mountain and Can't See It"
 question: "Why can't you see a mountain you are standing on?"
 answer: "too big to see"
+talk: "Would you climb a mountain you can't see?"
 opening: {kind: question, text: "Where is the mountain?"}
 scenes:
   - direction: "[body: Mars | no mountain in sight ; type=mars ; hit=can't see it]"
@@ -19,4 +20,4 @@ scenes:
   - direction: "[body: Mars | the slope goes on ; type=mars]"
     narration: "The slope keeps falling long after your view has ended."
   - direction: "[reveal: Too big to see ; body=mars]"
-    narration: "Nothing is hiding the mountain. It is too big to see. You would have to leave it to find it."
+    narration: "Nothing is hiding the mountain. It is too big to see. You would have to leave it to find it. Would you climb a mountain you can't see?"

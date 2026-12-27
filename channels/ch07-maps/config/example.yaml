@@ -2,6 +2,7 @@
 title: "These Americans Have to Leave America to Drive Home"
 question: "Who put a piece of Minnesota on the wrong side of the border?"
 answer: "a mistake"
+talk: "Fix the map, or keep the mistake?"
 opening: {kind: statement, text: "To get home, leave America"}
 scenes:
   - direction: "[locate: Northwest Angle | Minnesota ; lon=-95.15 ; lat=49.38 ; focus=United States of America,Canada ; hit=leave the country]"
@@ -19,4 +20,4 @@ scenes:
   - direction: "[border: Ice road ; scene=ice ; a=Canada ; b=United States of America ; hit=22 miles of ice]"
     narration: "Today there is one way around Canada. Wait for winter. In 2021, they opened 22 miles of ice as a road."
   - direction: "[reveal: The road melts ; focus=United States of America,Canada ; home=United States of America]"
-    narration: "So this corner of America is a mistake. And every spring, the only way around Canada melts."
+    narration: "So this corner of America is a mistake. And every spring, the only way around Canada melts. Fix the map, or keep the mistake?"

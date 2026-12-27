@@ -111,6 +111,31 @@
     return { proj, fs, key };
   };
 
+  // ---------------------------------------------------------------- disputed pieces of land (Natural Earth, public domain)
+  const LANDS = {"bir-tawil":[[33.18,22.0],[33.39,22.0],[33.63,22.0],[33.86,22.0],[34.08,22.0],[34.0,21.77],[33.87,21.75],[33.72,21.73],[33.56,21.71],[33.44,21.8],[33.3,21.9],[33.18,22.0]],"halaib":[[36.88,22.0],[36.65,22.0],[36.42,22.0],[36.18,22.0],[35.95,22.0],[35.72,22.0],[35.49,22.0],[35.25,22.0],[35.02,22.0],[34.79,22.0],[34.56,22.0],[34.32,22.0],[34.09,22.0],[34.15,22.19],[34.32,22.23],[34.5,22.26],[34.68,22.3],[34.78,22.5],[34.83,22.61],[34.86,22.68],[34.94,22.86],[35.21,22.79],[35.35,22.9],[35.49,23.02],[35.62,23.14],[35.64,23.11],[35.65,23.07],[35.67,22.98],[35.7,22.93],[35.74,22.88],[35.72,22.93],[35.76,22.92],[35.77,22.89],[35.78,22.84],[35.8,22.82],[35.82,22.8],[35.85,22.76],[35.89,22.74],[35.92,22.72],[35.96,22.7],[36.04,22.69],[36.12,22.68],[36.2,22.65],[36.23,22.64],[36.27,22.59],[36.29,22.57],[36.3,22.52],[36.31,22.49],[36.34,22.47],[36.37,22.45],[36.39,22.44],[36.43,22.43],[36.42,22.4],[36.44,22.36],[36.51,22.33],[36.54,22.31],[36.56,22.3],[36.62,22.25],[36.71,22.17],[36.75,22.16],[36.78,22.16],[36.81,22.12],[36.83,22.1],[36.87,22.07],[36.9,22.07],[36.9,22.03],[36.88,22.0]]};
+  const LAND_NAMES = { "bir-tawil": "Bir Tawil", halaib: "Hala'ib" };
+  /** the pieces a scene is about, filled in gold with their names; lines=yes plots the two rival borders as the voice says their years */
+  const lands = (g, s, t, proj, at, zoom, base) => {
+    const ids = list(F.kv(s, "land", "")).map((x) => x.toLowerCase()).filter((x) => LANDS[x]); if (!ids.length) return;
+    const pts = (co) => co.map((q) => proj(q)), both = s.kv.lines ? ["bir-tawil", "halaib"] : ids;
+    if (base) both.forEach((id) => {
+      const on = ids.includes(id), p = F.seg(t, at, at + 0.7), ring = pts(LANDS[id]), pulse = 0.5 + 0.5 * Math.sin(t * 4); if (!on) return;
+      g.save(); g.beginPath(); F.poly(g, ring); g.fillStyle = F.rgba("#FFD23F", (0.72 + 0.2 * pulse) * p); g.fill(); g.strokeStyle = C.navy; g.lineWidth = 6 / zoom; g.stroke(); g.restore();
+    });
+    if (base && s.kv.lines) {
+      const y99 = F.cue(s, "1899", at + 0.6), y02 = F.cue(s, "1902", at + 1.8), B = LANDS["bir-tawil"], Hl = LANDS.halaib, west = B.reduce((a, q, k) => (q[0] < B[a][0] ? k : a), 0), n = Hl.reduce((a, q, k) => (q[1] > Hl[a][1] ? k : a), 0), start = Hl.reduce((a, q, k) => (q[0] < Hl[a][0] ? k : a), 0);
+      const south = B.filter((q) => q[1] < 21.98).sort((a, b) => a[0] - b[0]), north = start <= n ? Hl.slice(start, n + 1) : Hl.slice(n, start + 1).reverse();
+      F.stroke(g, pts([[29, 22], [B[west][0], 22], [36.88, 22]]), C.navy, 13 / zoom, F.seg(t, y99 - 0.1, y99 + 0.9));
+      F.stroke(g, pts([B[west], ...south, ...north]), C.red, 13 / zoom, F.seg(t, y02 - 0.4, y02 + 0.4));
+    }
+    if (!base) {
+      const P = (q) => zoomed(proj(q), s);
+      if (!s.kv.lines) ids.forEach((id) => { const c = d3.geoCentroid({ type: "Polygon", coordinates: [LANDS[id].slice().reverse()] }), [x, y] = P(id === "bir-tawil" ? [33.67, 21.72] : [35.3, 22.42]); if (c) tag(g, LAND_NAMES[id], x, y + (id === "bir-tawil" ? 74 : 14), F.seg(t, at + 0.2, at + 0.8), C.navy, 50); });
+      else { const y99 = F.cue(s, "1899", at + 0.6), y02 = F.cue(s, "1902", at + 1.8), [x1, yy1] = P([32.95, 22]), [x2, yy2] = P([34.75, 22.5]); tag(g, "1899", x1, yy1 - 26, F.seg(t, y99, y99 + 0.4), C.navy, 58); tag(g, "1902", x2, yy2 - 70, F.seg(t, y02 - 0.25, y02), C.red, 58); }
+    }
+  };
+  let zoomed = (q) => q;
+
   // ---------------------------------------------------------------- schematic enclaves (same layout in every shot)
   const blob = (cx, cy, r, seed, n = 12) => { const pts = []; for (let k = 0; k < n; k++) { const a = (k / n) * TAU, rr = r * (0.72 + 0.4 * F.noise(k * 0.9, seed)); pts.push([cx + Math.cos(a) * rr, cy + Math.sin(a) * rr * 0.9]); } return pts; };
   const LAYOUT = (() => { const R = F.rng(1843), out = [];
@@ -153,7 +178,9 @@
     const [sp0, sp1] = F.spoken(s), focus = list(F.kv(s, "focus", "")), cols = [F.mix(C.red, C.paper, 0.3), C.harbor], sd = sides(focus);
     paper(g, t); if (!d3 || !feats().length) return;
     const [lon, lat] = place(s) || [0, 20];
-    const cut = F.lerp(s.t0, sp1, 0.42), phase = t < cut ? 0 : 1;
+    // a place next to one the film has already flown to: the map is there at once, the globe does not spin again
+    const been = F.look && F.data.shots.some((q) => q.i < s.i && q.kind === "locate" && place(q) && Math.hypot(place(q)[0] - lon, place(q)[1] - lat) < 6);
+    const cut = been ? s.t0 - 0.6 : F.lerp(s.t0, sp1, 0.42), phase = t < cut ? 0 : 1;
     if (!phase) {
       const p = F.seg(t, s.t0, cut), sc = F.lerp(420, 1500, E.in3(p)), rot = F.lerp(70, 0, E.out3(p));
       g.save(); globe(g, t, lon, lat, rot, sc, p, focus.map((n, k) => [n, cols[sd(n, k)]])); g.restore();
@@ -169,11 +196,13 @@
       }
       R.fs.forEach((f, k) => { const q = sd(f.properties.name, k), rs = rings(`${R.key}:${k}`, f, R.proj); g.save(); g.beginPath(); ringsPath(rs)(g); g.fillStyle = F.look ? F.mix(C.paper, cols[q], q ? 0.5 : 0.62) : C.paper; g.fill(); g.restore();   // the dive lands on the colours the globe had, never on a blank page
         hatchClip(g, ringsPath(rs), F.rgba(q ? C.harbor : C.red, 0.4), 12, q ? -0.7 : 0.7, 2, F.seg(t, cut + (F.look ? 0 : 0.3), cut + (F.look ? 0.8 : 1.4))); plot(g, rs, C.navy, F.look ? 7 : 4, F.seg(t, cut - (F.look ? 0.6 : 0), cut + (F.look ? 0.6 : 1.3))); });
+      const Z = z * (1 + 0.15 * p), landAt = Math.max(s.t0, cut) + 0.2; zoomed = (q) => [px + (q[0] - px) * Z, py + (q[1] - py) * Z];
+      lands(g, s, t, R.proj, landAt, Z, true);
       g.restore();
-      const Z = z * (1 + 0.15 * p);
       if (!e.still) R.fs.forEach((f, k) => { const [cx, cy] = R.proj(d3.geoCentroid(mainland(f))), [sx, sy0] = safe(px + (cx - px) * Z, py + (cy - py) * Z), sy = F.look && Math.abs(sy0 - (py + 80)) < 95 ? py + (cy >= py ? 210 : -190) : sy0;   // never on the line of the place name
         tag(g, f.properties.name, sx, sy, F.look ? F.seg(t, cut + 0.3, cut + 0.9) : F.seg(t, cut + 0.8, cut + 1.6), F.look ? C.navy : sd(f.properties.name, k) ? C.harbor : C.red, F.look ? 38 : 34); });
-      const [sx, sy] = [px, py]; pin(g, sx, sy, F.seg(t, F.cueText(s, F.arg(s, 0, "").split(/[ -]/)[0], cut + 0.8), F.cueText(s, F.arg(s, 0, "").split(/[ -]/)[0], cut + 0.8) + 0.7), t, F.arg(s, 0, ""), 58);
+      if (s.kv.land) lands(g, s, t, R.proj, landAt, Z, false);
+      else { const [sx, sy] = [px, py]; pin(g, sx, sy, F.seg(t, F.cueText(s, F.arg(s, 0, "").split(/[ -]/)[0], cut + 0.8), F.cueText(s, F.arg(s, 0, "").split(/[ -]/)[0], cut + 0.8) + 0.7), t, F.arg(s, 0, ""), 58); }
       compass(g, W - 150, 360, t);
     }
     if (s.i === 0) tag(g, F.arg(s, 1, ""), W / 2, 300, F.seg(t, s.t0 + 0.2, s.t0 + 1.2), C.navy, 40);
@@ -371,8 +400,9 @@
     g.restore();
     fs.forEach((f, k) => { const at = F.cueText(s, f.properties.name, F.lerp(sp0, sp1, 0.2 + 0.5 * k / Math.max(1, fs.length))), [cx, cy] = V.proj(d3.geoCentroid(mainland(f))), [sx, sy] = safe(...zs(cx, cy, z));
       tag(g, f.properties.name, sx, sy, F.seg(t, at + 0.3, at + 1.0), F.look ? C.navy : k % 2 ? C.harbor : C.red, F.look ? 38 : 32); });
-    tag(g, F.arg(s, 0, ""), W / 2, 300, F.seg(t, s.t0 + 0.2, s.t0 + 1.2), C.navy, 40);
-    const l = F.arg(s, 1, ""); if (l) tag(g, l, W / 2, 1340, F.seg(t, F.lerp(sp0, sp1, 0.5), F.lerp(sp0, sp1, 0.5) + 1), C.red, 36);
+    const again = (x) => F.look && focus.some((n) => n.toLowerCase() === x.toLowerCase());   // the country already carries its name
+    if (!again(F.arg(s, 0, ""))) tag(g, F.arg(s, 0, ""), W / 2, 300, F.seg(t, s.t0 + 0.2, s.t0 + 1.2), C.navy, 40);
+    const l = F.arg(s, 1, ""); if (l && !again(l)) tag(g, l, W / 2, 1340, F.seg(t, F.lerp(sp0, sp1, 0.5), F.lerp(sp0, sp1, 0.5) + 1), C.red, 36);
     compass(g, W - 150, 360, t);
   };
   /** reveal without pieces: the globe pulls back from the film's place, its countries filled, and the line is set */

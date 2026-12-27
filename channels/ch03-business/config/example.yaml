@@ -2,6 +2,7 @@
 title: "Would You Pay $250,000 to Fly First Class for Life?"
 question: "What did selling forever cost the airline?"
 answer: "$1 million a year"
+talk: "Would you have bought one?"
 opening: {kind: number, text: "$250,000. Fly forever."}
 scenes:
   - direction: "[object: One pass | every flight, for life ; obj=memberscard ; hit=for life]"
@@ -19,4 +20,4 @@ scenes:
   - direction: "[flow: American | 2 flyers | $1 million a year ; obj=jetliner ; to=memberscard ; hit=$1 million a year]"
     narration: "It found 2 flyers who were costing it more than $1 million a year."
   - direction: "[span: 1981 | quick cash | 2007 | the bill ; a=coin ; b=jetliner ; obj=memberscard]"
-    narration: "The airline got its quick cash. The passes that remain are still valid. Somewhere, forever is still flying."
+    narration: "The airline got its quick cash. The passes that remain are still valid. Somewhere, forever is still flying. Would you have bought one?"

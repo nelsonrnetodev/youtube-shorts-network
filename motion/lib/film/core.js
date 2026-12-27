@@ -151,7 +151,7 @@
   F.font = (size, family, weight = 700, style = "normal") => `${style} ${weight} ${Math.round(size)}px "${family}"`;
   F.text = (g, s, x, y, o = {}) => {
     s = s == null ? "" : String(s);
-    if (F.inShot && s && !o.keep && F.lost(g, x, y, F.measure(g, s, o), o.align, o.size || 48)) return 0;
+    if (F.inShot && s && !o.keep && F.lost(g, x, y, F.measure(g, s, o), o.align || "left", o.size || 48)) return 0;   // F.text writes from the left unless told otherwise
     if (/NaN|undefined|Infinity|\[object/.test(s)) { F.fail("bad text", s); s = s.replace(/NaN|undefined|Infinity|\[object \w+\]/g, "").trim(); }
     if (!isFinite(x) || !isFinite(y)) { F.fail("bad text position", s); return; }
     g.save();

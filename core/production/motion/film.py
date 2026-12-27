@@ -17,6 +17,7 @@ from __future__ import annotations
 
 import json
 
+from core.agents import retention
 from core.channels.channel_config import ROOT
 from core.production.motion.beats import beats
 from core.production.motion import film_catalog
@@ -57,15 +58,31 @@ def second_blow(plan: dict) -> float:
     return round(min((w["start"] for w in plan["words"] if 0.6 <= w["start"] <= 1.25), key=lambda x: abs(x - 0.9), default=0.9), 3)
 
 
+def talk(plan: dict) -> dict | None:
+    """The last line of the story, that the viewer answers or passes on (P-46), and when each of its words is said."""
+    text = str((plan.get("look") or {}).get("talk") or "")
+    story = [s for s in plan["scenes"] if s["type"] != film_catalog.FOLLOW and s["text"]]
+    if not text or not story:
+        return None
+    ws = plan["words"][: story[-1]["lastWord"] + 1]
+    at = retention.talk_at(text, [w for x in ws for w in retention._norm(x["text"])])
+    n = len(text.split())
+    if at < 0 or n > len(ws) - 1:
+        return None
+    ws = ws[-n:]
+    return {"text": text, "t0": round(ws[0]["start"] - 0.12, 3), "send": not text.endswith("?"), "at": [w["start"] for w in ws]}
+
+
 def design(plan: dict) -> Comp:
     ch = plan["channel"]
     if not kit_path(ch).exists():
         raise FileNotFoundError(f"no film kit for {ch}: {kit_path(ch)}")
     tw = turn(plan)
-    bt = beats(plan, tw)      # a new view every ~2.5 s (P-44)
+    tk = talk(plan)
+    bt = beats(plan, tw, tk)      # a new view every ~2.5 s (P-44)
     c = Comp(plan, title=plan.get("title", ""))
     data = {"channel": ch, "title": plan.get("title", ""), "total": c.total, "fiction": plan.get("fiction", False),
-            "look": plan.get("look"), "name": plan.get("name", ""), "turn": tw, "beats": bt, "openHit": second_blow(plan),
+            "look": plan.get("look"), "name": plan.get("name", ""), "turn": tw, "beats": bt, "openHit": second_blow(plan), "talk": tk,
             "shots": shots(plan), "words": [{"text": w["text"], "start": w["start"], "end": w["end"]} for w in plan["words"]]}
     c.files["data/film.js"] = "window.FILM_DATA = " + json.dumps(data, ensure_ascii=False, separators=(",", ":")) + ";\n"
     c.files["lib/film/core.js"] = (LIB / "core.js").read_text(encoding="utf-8")
