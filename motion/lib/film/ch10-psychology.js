@@ -132,7 +132,8 @@
   shots.crowd = (g, s, t, e) => {
     const [sp0, sp1] = F.spoken(s), steps = s.args.filter(Boolean), cues = steps.map((x, k) => F.cueText(s, x.split(" ")[0], F.lerp(sp0, sp1, k / steps.length)));
     room(g, t);
-    const big = F.tw(t, cues[0], cues[0] + 1.6, E.io2), div = F.seg(t, cues[1] || sp1, (cues[1] || sp1) + 1.0), half = F.tw(t, cues[2] || sp1, (cues[2] || sp1) + 1.0, E.io3);
+    const big = F.look ? F.tw(t, Math.min(cues[0], s.t0 + 0.2), cues[0] + 1.2, E.out3) : F.tw(t, cues[0], cues[0] + 1.6, E.io2),   // people arrive from the first moment, not when the first label is said
+      div = F.seg(t, cues[1] || sp1, (cues[1] || sp1) + 1.0), half = F.tw(t, cues[2] || sp1, (cues[2] || sp1) + 1.0, E.io3);
     const z = F.lerp(1.6, 0.85, big); g.save(); g.translate(W / 2, 900); g.scale(z, z); g.translate(-W / 2, -900);
     const n = Math.round(F.lerp(10, 110, big));
     PEOPLE.slice(0, n).forEach((pp, k) => {
@@ -146,7 +147,7 @@
     const bw = F.lerp(640, 320, half); g.fillStyle = C.rose; g.strokeStyle = C.ink; g.lineWidth = 6; F.rrect(g, 220, 1250, bw * F.seg(t, s.t0, s.t0 + 0.8), 70, 35); g.fill(); g.stroke();
     if (half > 0) { g.setLineDash([16, 12]); g.strokeRect(220, 1250, 640, 70); g.setLineDash([]); }
     F.text(g, "EFFECT", 220, 1225, { family: FONT.d, size: 30, weight: 800, color: C.ink }); }
-    steps.forEach((st, k) => pill(g, `${k + 1}. ${st}`, W / 2 + (k - 1) * 0, 330 + k * 0, F.seg(t, cues[k], cues[k] + 0.4) * (k === steps.length - 1 || t < (cues[k + 1] || 1e9) - 0.1 ? 1 : 0), [C.butter, C.mint, C.blush][k % 3], 50));
+    steps.forEach((st, k) => pill(g, F.look ? st : `${k + 1}. ${st}`, W / 2 + (k - 1) * 0, 330 + k * 0, F.seg(t, cues[k], cues[k] + 0.4) * (k === steps.length - 1 || t < (cues[k + 1] || 1e9) - 0.1 ? 1 : 0), [C.butter, C.mint, C.blush][k % 3], 50));
     const tm = F.kv(s, "times", ""); if (tm) pill(g, `×${tm}`, W - 170, 470, F.seg(t, cues[0] + 0.6, cues[0] + 1), "#FFFFFF", 44, 0.08);
   };
   /** [scale: Economic background | Willpower] — a balance tips toward what explains more */
