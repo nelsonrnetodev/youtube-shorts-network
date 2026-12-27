@@ -12,7 +12,7 @@ scenes:
     narration: "How much fits? A speck of one cubic millimeter could hold up to about 1 exabyte."
   - direction: "[device: DNA | over 500 years ; obj=dna ; hit=over 500 years]"
     narration: "And it lasts. Its half-life is over 500 years. Your phone would like a word."
-  - direction: "[device: Your phone | no DNA in it ; obj=screen]"
+  - direction: "[device: Your phone | no DNA in it ; obj=phone]"
     narration: "So why is there no DNA in your phone? It works. It's tiny. It lasts."
   - direction: "[bars: 7000 | write | 2000 | read ; unit=dollars ; hit=$7,000]"
     narration: "But then comes the bill. One method took $7,000 to write 2 megabytes. And $2,000 to read them back."

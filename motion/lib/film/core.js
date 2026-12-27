@@ -198,13 +198,14 @@
   /** text that rises out of its own baseline through a clip (p 0→1), exits when p goes back */
   /** while a beat has re-framed the picture (P-44): is this label cut by the frame edge, or under the captions? Then it is
    *  not drawn; it comes back with the wide view. Kits ask it before they draw the plate of a label. */
-  F.reframed = false; F.inShot = false; F.capLine = 1500;
+  F.reframed = false; F.inShot = false; F.frame = null; F.capLine = 1500;
   F.lost = (g, x, y, w = 0, align = "center", size = 48) => {
     if (!F.reframed && !F.inShot) return false;
     const m = g.getTransform(); 
     const Z = size * Math.hypot(m.a, m.b), x0 = align === "center" ? x - w / 2 : align === "right" || align === "end" ? x - w : x;
     const at = (u) => [m.a * u + m.c * y + m.e, m.b * u + m.d * y + m.f], [ax, ay] = at(x0), [bx, by] = at(x0 + w), lo = Math.min(ax, bx), hi = Math.max(ax, bx);
     if (Math.max(ay, by) > F.capLine - 100 && Math.min(ay, by) - Z * 0.74 < F.capLine + 24) return true;   // under the captions, in any view
+    if (F.frame && Z <= 130) { const f = F.frame; if ((f[0] > 1 && (lo < f[0] || hi > f[2])) || Math.min(ay, by) - Z * 0.74 < f[1] || Math.max(ay, by) > f[3]) return true; }   // cut by the edge of the card it is shown on
     if (!F.reframed) return false;
     if (Math.min(ay, by) - Z * 0.74 < 12) return true;   // cut by the top edge
     if (Z > 130) return false;                            // type this big is the picture itself: it may run off the sides
@@ -381,13 +382,16 @@
   const shotIndex = (t) => { let i = 0; for (let k = 0; k < D.shots.length; k++) if (t >= D.shots[k].t0) i = k; return i; };
   F.drawShot = (ctx, kit, s, t, still = false) => {
     const fn = kit.shots[s.kind] || kit.shots[kit.fallback];
-    const dur = Math.max(0.01, s.t1 - s.t0);
+    const dur = Math.max(0.01, s.t1 - s.t0), real = t;
+    // with a look, no scene opens on an empty page: its entrance starts 0.4 s in and gives the time back over the next second
+    if (F.look && s.i > 0 && !still) t += Math.min(0.4, dur * 0.12) * (1 - F.seg(t, s.t0 + 0.1, s.t0 + 1.1));
     ctx.save();
-    const z = F.punch && !still ? F.punch(s, t) : 1;   // the show layer's punch-ins (P-43)
-    const [fz, fr, fx, fy] = F.framing ? F.framing(s, t, still) : [1, 0];
+    const z = F.punch && !still ? F.punch(s, real) : 1;   // the show layer's punch-ins (P-43)
+    const [fz, fr, fx, fy] = F.framing ? F.framing(s, real, still) : [1, 0];
     if (z * fz !== 1 || fr) { ctx.translate(W / 2, 800); if (fr) ctx.rotate(fr); ctx.scale(z * fz, z * fz); ctx.translate(-(fx == null ? W / 2 : fx), -(fy == null ? 800 : fy)); }
-    const e = { lt: t - s.t0, dur, p: F.clamp((t - s.t0) / dur), kit, F };
-    F.reframed = !!(F.isReframed && !still && F.isReframed(s, t)); F.inShot = !!F.look && !still;
+    const e = { lt: t - s.t0, dur, p: F.clamp((t - s.t0) / dur), kit, F, still };
+    F.frame = F.look && !still && F.cardFrame ? F.cardFrame(s, real) : null;
+    F.reframed = !!(F.isReframed && !still && F.isReframed(s, real)); F.inShot = !!F.look && !still;
     try { fn(ctx, s, t, e); }
     catch (err) {   // never leave a stale or empty frame: redraw with the kit's fallback shot, else its ground
       F.fail("shot " + s.i + " " + s.kind, err);
@@ -395,7 +399,7 @@
       const fb = kit.shots[kit.fallback];
       if (fb && fb !== fn) { try { fb(ctx, { ...s, kind: kit.fallback, args: s.args.slice(0, 1), kv: {} }, t, e); } catch (err2) { F.fail("fallback " + s.i, err2); } }
     }
-    F.reframed = F.inShot = false;
+    F.reframed = F.inShot = false; F.frame = null;
     ctx.restore();
   };
   /** every error is recorded once (window.__FILM_ERRORS) so the preflight check can refuse the film before rendering */

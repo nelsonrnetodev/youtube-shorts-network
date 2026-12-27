@@ -217,7 +217,7 @@
         g.restore();
         if (s.kind === "ledger") { // the year stamp on the tape
           const sp = F.seg(t, F.cueText(s, s.args[0], s.t0 + 0.4), F.cueText(s, s.args[0], s.t0 + 0.4) + 0.3);
-          if (sp > 0) { g.save(); g.translate(a.x, TAPE); g.rotate(-0.08); const k = F.lerp(1.5, 1, E.out3(sp)); g.scale(k, k); g.globalAlpha = Math.min(1, sp * 1.5);
+          if (sp > 0 && !F.lost(g, a.x, TAPE + 30, 330, "center", 110)) { g.save(); g.translate(a.x, TAPE); g.rotate(-0.08); const k = F.lerp(1.5, 1, E.out3(sp)); g.scale(k, k); g.globalAlpha = Math.min(1, sp * 1.5);
             g.strokeStyle = C.bord; g.lineWidth = 7; F.rrect(g, -150, -62, 300, 124, 14); g.stroke();
             F.text(g, String(s.args[0]).match(/\d{4}/)?.[0] || s.args[0], 0, 30, { family: FONT.d, size: 92, weight: 900, color: C.bord, align: "center" }); g.restore(); }
         }
@@ -314,6 +314,6 @@
   };
   const API = { C, FONT, shadow, motif, card };
   const adopt = (n, fn) => { OBJ[n] = (g, p, t) => fn(g, p, t, API); };
-  F.kits["ch03-business"] = { dull: ["stack"], theme: { bg: C.wood, ink: C.ivory, hot: C.gilt, family: FONT.d, weight: 900, text: FONT.t, textWeight: 700 },
+  F.kits["ch03-business"] = { dull: ["stack", "span"], theme: { bg: C.wood, ink: C.ivory, hot: C.gilt, family: FONT.d, weight: 900, text: FONT.t, textWeight: 700 },
     shots, transition, overlay, prepare, adopt, api: API, fallback: "object", xfade: 0.5, ground: C.wood };
 })();

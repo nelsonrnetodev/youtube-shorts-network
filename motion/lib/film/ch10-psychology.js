@@ -168,16 +168,17 @@
   shots.wait = (g, s, t, e) => {
     const [sp0, sp1] = F.spoken(s), n = F.pnum(F.arg(s, 0, "10")), ratio = F.clamp(F.pnum(F.kv(s, "ratio", "4"), 4).v || 4, 1, 50), suf = F.kv(s, "suffix", "");
     room(g, t);
+    const [sa, sb] = String(s.kv.share || "").split("/").map(Number), part = sa > 0 && sb > sa ? sa / sb : 0;   // share=5/8: both bars are parts of one whole
     const run = F.tw(t, sp0 + 0.3, F.lerp(sp0, sp1, 0.85), E.lin);
-    const rows = [{ lbl: F.kv(s, "a", "Promise kept"), frac: run, col: C.mint, y: 620 }, { lbl: F.kv(s, "b", "Promise broken"), frac: Math.min(run, 1 / ratio), col: C.blush, y: 960 }];
+    const rows = [{ lbl: F.kv(s, "a", "Promise kept"), frac: part ? run * part : run, col: C.mint, y: 620 }, { lbl: F.kv(s, "b", "Promise broken"), frac: part ? run * (1 - part) : Math.min(run, 1 / ratio), col: C.blush, y: 960 }];
     rows.forEach((r, k) => {
-      const done = k === 1 && run >= 1 / ratio;
+      const done = k === 1 && (part ? run > 0.95 : run >= 1 / ratio);
       blob(g, 200, r.y + 60, 70, r.col, t, { seed: 5 + k, look: done ? -0.5 : 0.6, tilt: done ? -0.15 : Math.sin(t * 4 + k) * 0.04, mouth: done ? 1 : -1 });
       treat(g, 330, r.y + 60, done ? 0 : 0.9, t);
       g.fillStyle = "#FFFFFF"; g.strokeStyle = C.ink; g.lineWidth = 6; F.rrect(g, 400, r.y - 20, 560, 70, 35); g.fill(); g.stroke();
       g.fillStyle = F.rgba(k ? C.rose : "#3BA77B", 0.9); F.rrect(g, 406, r.y - 14, Math.max(30, 548 * r.frac), 58, 29); g.fill();
       F.text(g, r.lbl.toUpperCase(), 400, r.y - 40, { family: FONT.d, size: 34, weight: 800, color: C.ink });
-      if (k === 1 && done && F.kv(s, "ratio", F.look ? "" : "4")) pill(g, `1/${ratio}`, 400 + 548 / ratio + 80, r.y + 14, F.seg(t, 0, 1), "#FFFFFF", 36, 0.05);
+      if (k === 1 && done && !part && F.kv(s, "ratio", F.look ? "" : "4")) pill(g, `1/${ratio}`, 400 + 548 / ratio + 80, r.y + 14, F.seg(t, 0, 1), "#FFFFFF", 36, 0.05);
     });
     const np = F.seg(t, F.lerp(sp0, sp1, 0.85), F.lerp(sp0, sp1, 0.95));
     if (np > 0) pill(g, `${F.num(n.v, n.dec)}${suf}`, 820, 520, np, C.butter, 64, -0.06);
@@ -207,7 +208,7 @@
         blob(g, x, FLOOR + (k % 2) * 30 - hop, 34, pp.col, t, { seed: k, look: (W / 2 - hx) / 600 - 0.4 * rp });
       });
     });
-    if (stamp > 0) { g.save(); g.translate(W / 2, 340); g.rotate(-0.08 + 0.015 * Math.sin(t * 1.5)); const k = F.lerp(1.6, 1, E.out3(stamp)); g.scale(k, k); g.globalAlpha = stamp;
+    if (stamp > 0 && !F.lost(g, W / 2, 370, 740, "center", 120)) { g.save(); g.translate(W / 2, 340); g.rotate(-0.08 + 0.015 * Math.sin(t * 1.5)); const k = F.lerp(1.6, 1, E.out3(stamp)); g.scale(k, k); g.globalAlpha = stamp;
       g.strokeStyle = C.rose; g.lineWidth = 10; F.rrect(g, -360, -80, 720, 140, 70); g.stroke(); F.text(g, F.arg(s, 0, "").toUpperCase(), 0, 22, { family: FONT.d, size: 76, weight: 800, color: C.rose, align: "center" }); g.restore(); }
     const q = F.kv(s, "line", ""); if (q) pill(g, q, W / 2, 1320, F.seg(t, sp1 - 2.2, sp1 - 1.6), C.butter, 44);
   };

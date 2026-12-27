@@ -52,6 +52,11 @@ def turn(plan: dict) -> dict | None:
     return {"a": hit[0], "b": hit[1], "whole": hit[2], "at": ws[hit[0]]["start"]} if hit else None
 
 
+def second_blow(plan: dict) -> float:
+    """When the opening poster changes under the viewer: on the word said nearest to 0.9 s (P-44)."""
+    return round(min((w["start"] for w in plan["words"] if 0.6 <= w["start"] <= 1.25), key=lambda x: abs(x - 0.9), default=0.9), 3)
+
+
 def design(plan: dict) -> Comp:
     ch = plan["channel"]
     if not kit_path(ch).exists():
@@ -60,13 +65,13 @@ def design(plan: dict) -> Comp:
     bt = beats(plan, tw)      # a new view every ~2.5 s (P-44)
     c = Comp(plan, title=plan.get("title", ""))
     data = {"channel": ch, "title": plan.get("title", ""), "total": c.total, "fiction": plan.get("fiction", False),
-            "look": plan.get("look"), "name": plan.get("name", ""), "turn": tw, "beats": bt,
+            "look": plan.get("look"), "name": plan.get("name", ""), "turn": tw, "beats": bt, "openHit": second_blow(plan),
             "shots": shots(plan), "words": [{"text": w["text"], "start": w["start"], "end": w["end"]} for w in plan["words"]]}
     c.files["data/film.js"] = "window.FILM_DATA = " + json.dumps(data, ensure_ascii=False, separators=(",", ":")) + ";\n"
     c.files["lib/film/core.js"] = (LIB / "core.js").read_text(encoding="utf-8")
     c.files["lib/film/show.js"] = (LIB / "show.js").read_text(encoding="utf-8")   # openings, twist, subscribe call (P-43)
     c.files[f"lib/film/{ch}.js"] = kit_path(ch).read_text(encoding="utf-8")
-    families = sorted({f["family"] for f in plan["theme"]["fonts"]})
+    faces = sorted({(f["family"], str(f["weight"]).split()[0], f["style"]) for f in plan["theme"]["fonts"]})   # every weight: a canvas draws a face it has not loaded in a fallback letter
     extra = ""
     for rel in film_catalog.LIBS.get(ch, []):   # vendored browser libraries a kit needs (e.g. d3-geo for maps)
         name = "lib/vendor/" + rel.replace("/", "_")
@@ -86,7 +91,7 @@ def design(plan: dict) -> Comp:
                   f'  <script src="lib/film/{ch}.js"></script>' + props)
     c.css.append("    #film { position: absolute; left: 0; top: 0; width: %dpx; height: %dpx; }\n"
                  "    .fontwarm { position: absolute; left: -9999px; top: 0; opacity: 0; }" % (W, H))
-    warm = "".join(f'<span class="fontwarm" style="font-family:\'{f}\'">Aa1</span>' for f in families)
+    warm = "".join(f'<span class="fontwarm" style="font-family:\'{f}\';font-weight:{w};font-style:{st}">Aa1</span>' for f, w, st in faces)
     c.clip(f'<canvas id="film" width="{W}" height="{H}"></canvas>{warm}', 0, c.total, track=1, role="film", id="stage")
     c.scripts.append("const CLOCK = { t: 0 };\n    F.start();\n"
                      "    if (document.fonts) document.fonts.ready.then(() => F.render(CLOCK.t));")
@@ -95,6 +100,7 @@ def design(plan: dict) -> Comp:
     sound = film_catalog.SOUND.get(ch, {})
     if plan.get("look"):   # the opening lands, the twist hits, the subscribe button is pressed
         c.hit(0.05, "thud", 0.9)
+        c.hit(second_blow(plan), "thud", 0.8)
         if data["turn"]:
             c.hit(max(0.0, data["turn"]["at"] - 0.1), "whoosh", 0.9)
             c.hit(data["turn"]["at"], "thud", 1.0)

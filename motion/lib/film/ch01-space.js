@@ -408,15 +408,23 @@
   };
 
   /** [surface: Venus | label ; temp=465°C ; pressure=90×] — standing on the world, the crane comes down into its sky */
+  /** the world a ground shot stands on: its own name, `type=`, else the world the film is about ("Olympus Mons" is on Mars) */
+  const groundOf = (s, name) => {
+    const own = typeOf(name, s.kv.type || s.kv.body); if (own !== "rocky") return own;
+    const all = F.data.shots.map((q) => q.kv.type || q.kv.body || (q.kind === "surface" || q.kind === "body" ? F.arg(q, 0, "") : "")).filter(Boolean).map((x) => typeOf(x)).filter((x) => ["venus", "mars", "moon", "earth"].includes(x));
+    return all[0] || own;
+  };
   shots.surface = (g, s, t, e) => {
-    const name = F.arg(s, 0, "Venus"), type = typeOf(name), [sp0] = F.spoken(s);
+    const name = F.arg(s, 0, "Venus"), type = groundOf(s, name), [sp0, sp1] = F.spoken(s);
+    // the head turns on "left" and "right"; with neither, it scans the horizon
+    const cl = F.cue(s, "left", -1), cr = F.cue(s, "right", -1), pan = cl >= 0 || cr >= 0 ? F.lerp(0, -1, cl >= 0 ? F.tw(t, cl - 0.1, cl + 0.35, E.io2) : 0) + (cr >= 0 ? (cl >= 0 ? 2 : 1) * F.tw(t, cr - 0.1, cr + 0.5, E.io2) : 0) - F.tw(t, Math.max(cl, cr) + 1.1, Math.max(cl, cr) + 1.9, E.io2) * (cr > cl ? 1 : -1) : Math.sin((t - sp0) * 1.1) * 0.7;
     const skyc = { venus: ["#2A1406", "#B8571E", "#F2A04A"], mars: ["#1F1020", "#8E4A3A", "#D99A6C"], moon: ["#000", "#05060F", "#0B0E22"], earth: ["#0B2A6A", "#3F86E0", "#BFE0FF"] }[type] || ["#05060F", "#151C4A", "#2A2F5A"];
-    const crane = F.tw(t, s.t0, s.t0 + 2.4, E.io3), camY = F.lerp(-520, 0, crane);
+    const crane = F.tw(t, s.t0 - 0.3, s.t0 + 1.3, E.out3), camY = F.lerp(-420, 0, crane);
     const gr = g.createLinearGradient(0, 0, 0, H); gr.addColorStop(0, skyc[0]); gr.addColorStop(0.55, skyc[1]); gr.addColorStop(1, skyc[2]);
     g.fillStyle = gr; g.fillRect(0, 0, W, H);
     if (type === "moon") sky(g, t, { x: 0, y: camY, z: 1 }, { neb: 0.2, floor: "#05060F" });
     // dim sun behind the haze
-    const sx = 760, sy = 420 - camY * 0.3;
+    const sx = 760 - pan * 160, sy = 420 - camY * 0.3;
     g.save(); g.globalCompositeOperation = "lighter"; for (let k = 0; k < 4; k++) F.circle(g, sx, sy, 60 + k * 70, F.rgba("#FFE3A0", 0.10 - k * 0.02)); g.restore();
     // cloud decks (venus/mars dust)
     for (let L = 0; L < 3; L++) {
@@ -431,7 +439,7 @@
     ground.forEach((col, L) => {
       const base = 1080 + L * 150 - camY * (0.4 + L * 0.3);
       g.fillStyle = col; g.beginPath(); g.moveTo(0, H);
-      for (let x = 0; x <= W; x += 20) g.lineTo(x, base + F.fbm(x / (300 - L * 70), L * 3.7, 8, 4) * (120 - L * 30));
+      for (let x = 0; x <= W; x += 20) g.lineTo(x, base + F.fbm((x + pan * (220 + L * 240) + 2000) / (300 - L * 70), L * 3.7, 8, 4) * (120 - L * 30));
       g.lineTo(W, H); g.closePath(); g.fill();
     });
     // heat shimmer lines
@@ -440,12 +448,26 @@
       for (let x = 0; x <= W; x += 16) g.lineTo(x, y + Math.sin(x / 40 + t * 3 + k) * 4);
       g.strokeStyle = F.rgba("#FFD9A0", 0.08); g.lineWidth = 2; g.stroke();
     }
-    // lander
-    const lx = 300, ly = 1300 - camY * 1.1;
-    g.save(); g.translate(lx, ly); g.fillStyle = "#1A0C06"; g.strokeStyle = "#1A0C06"; g.lineWidth = 6;
-    g.beginPath(); g.ellipse(0, -60, 70, 46, 0, 0, TAU); g.fill(); g.fillRect(-90, -30, 180, 20);
-    for (const sxx of [-1, 1]) { g.beginPath(); g.moveTo(sxx * 50, -20); g.lineTo(sxx * 110, 30); g.stroke(); }
-    g.beginPath(); g.moveTo(0, -105); g.lineTo(0, -150); g.stroke(); F.circle(g, 0, -150, 8, "#1A0C06"); g.restore();
+    // dust on the wind: long streaks, so the air never stands still
+    if (type !== "moon") F.each(26, 7, (i, a1, b1, c1) => { const v = 260 + c1 * 520, x = ((a1 * 1700 + t * v) % 1700) - 300, y = 640 + b1 * 900 - camY * 0.8; g.strokeStyle = F.rgba("#FFE1B8", 0.10 + c1 * 0.22); g.lineWidth = 2 + c1 * 4; g.lineCap = "round"; g.beginPath(); g.moveTo(x - pan * 300, y); g.lineTo(x + 70 + c1 * 160 - pan * 300, y - 6); g.stroke(); });
+    // you: an astronaut who looks where the voice says; a place nobody can stand on keeps its probe
+    if (type === "venus" || !/\b(you|your|astronauts?|person|people|stand|standing|feet|walk|walked)\b/i.test(s.text) && !(cl >= 0 || cr >= 0)) {
+      g.save(); g.translate(W / 2 - pan * 60, 1290 - camY * 1.1); g.scale(1.9, 1.9); g.fillStyle = "#1A0C06"; g.strokeStyle = "#1A0C06"; g.lineWidth = 7;
+      g.beginPath(); g.ellipse(0, -70, 78, 56, 0, 0, TAU); g.fill(); g.fillRect(-100, -36, 200, 20); g.fillStyle = C.amber; g.fillRect(-34, -84, 68, 10);
+      for (const d of [-1, 1]) { g.beginPath(); g.moveTo(d * 56, -24); g.lineTo(d * 118, 30); g.stroke(); }
+      g.beginPath(); g.moveTo(0, -120); g.lineTo(pan * 14, -190); g.stroke(); F.circle(g, pan * 14, -196, 11, Math.sin(t * 5) > 0 ? "#FF5A3C" : "#5A1A10"); g.restore();
+    } else {
+    const ax = W / 2 - pan * 60, ay = 1300 - camY * 1.1, suit = "#EFE6D6", shade = "#B9A88F", bob = Math.sin(t * 2.2) * 3;
+    g.save(); g.translate(ax, ay + bob); g.scale(1.5, 1.5);
+    g.save(); g.globalAlpha = 0.35; F.circle(g, 0, 0, 1, "#000"); g.beginPath(); g.ellipse(20, 6, 120, 14, 0, 0, TAU); g.fillStyle = "#000"; g.fill(); g.restore();
+    g.fillStyle = shade; F.rrect(g, -62 - pan * 14, -262, 124, 130, 22); g.fill();                                     // the pack
+    g.fillStyle = suit; for (const d of [-1, 1]) { F.rrect(g, d * 28 - 23, -118, 46, 118, 16); g.fill(); g.fillStyle = shade; F.rrect(g, d * 30 - 29, -20, 58, 24, 10); g.fill(); g.fillStyle = suit; }
+    F.rrect(g, -56, -252, 112, 150, 34); g.fill();
+    g.strokeStyle = suit; g.lineWidth = 34; g.lineCap = "round"; for (const d of [-1, 1]) { g.beginPath(); g.moveTo(d * 50, -226); g.lineTo(d * 82, -176); g.lineTo(d * 74, -124 + Math.sin(t * 2.2 + d) * 5); g.stroke(); }
+    g.fillStyle = C.amber; g.fillRect(-26, -204, 22, 12); g.fillStyle = "#C8452F"; g.fillRect(4, -204, 22, 12);
+    F.circle(g, 0, -300, 62, suit); g.save(); g.beginPath(); g.arc(0, -300, 62, 0, TAU); g.clip(); g.fillStyle = "#1A1430"; g.beginPath(); g.ellipse(pan * 30, -298, 46 - Math.abs(pan) * 6, 40, 0, 0, TAU); g.fill(); g.strokeStyle = F.rgba(C.amber, 0.9); g.lineWidth = 6; g.beginPath(); g.arc(pan * 30, -298, 30, Math.PI * 1.1, Math.PI * 1.5); g.stroke(); g.restore();
+    g.restore();
+    }
     // gauges
     const ga = F.tw(t, sp0 + 0.4, sp0 + 1.6);
     const gauge = (x, y, lbl, txt, frac) => {
@@ -455,8 +477,9 @@
       const pn = F.parseNum(txt); F.text(g, pn ? pn.head + F.num(pn.v * ga, pn.dec) + pn.tail : txt, x, y + 18, { family: FONT.d, size: 50, weight: 700, color: C.cream, align: "center" });
       tag(g, lbl, x, y + 128, 1, "center"); g.restore();
     };
-    if (s.kv.temp) gauge(360, 360, "surface temp", s.kv.temp, 0.92);
-    if (s.kv.pressure) gauge(760, 360, "pressure", s.kv.pressure, 0.85);
+    const two = s.kv.temp && s.kv.pressure;   // the gauges stay clear of the helmet and inside the closer framings
+    if (s.kv.temp) gauge(two ? 350 : W / 2, 480, "surface temp", s.kv.temp, 0.92);
+    if (s.kv.pressure) gauge(two ? 730 : W / 2, 480, "pressure", s.kv.pressure, 0.85);
     const lt = F.cueText(s, F.arg(s, 1, name), sp0 + 1);
     label(g, name, F.arg(s, 1, ""), 120, CY + 620, F.seg(t, lt, lt + 0.7));
     F.vignette(g, 0.45);
@@ -508,20 +531,21 @@
   /** [reveal: line ; body=earth] — pull back from the world until it is one point of light */
   shots.reveal = (g, s, t, e) => {
     const type = typeOf(s.kv.body || "earth"), [sp0, sp1] = F.spoken(s);
-    const pz = F.tw(t, F.lerp(s.t0, sp1, 0.3), sp1 + 0.6, E.io2), r = Math.exp(F.lerp(Math.log(420), Math.log(3), pz));
+    const lines = F.wrap(g, F.arg(s, 0, ""), 860, { family: FONT.d, size: 96, weight: 700 });   // two lines of title push the world down, they never lie on it
+    const pz = F.tw(t, F.lerp(s.t0, sp1, 0.3), sp1 + 0.6, E.io2), tall = type === "astronaut" || type === "craft", r = Math.exp(F.lerp(Math.log(tall ? 230 : lines.length > 1 ? 340 : 430), Math.log(tall ? 90 : 118), pz)), cy = CY + (tall ? 70 : (lines.length - 1) * 80);
     const after = Math.max(0, t - sp1);   // once it is a point, the sky keeps receding and the marker keeps breathing
     sky(g, t, { x: after * 320 + pz * 60, y: after * 90, z: F.lerp(1.4, 1, pz) / (1 + after * 0.12) });
-    sphere(g, type, W / 2, CY, r, t, { lit: 1 });
+    sphere(g, type, W / 2, cy, r, t, { lit: 1 });
     if (pz > 0.85) {
-      const a = F.seg(pz, 0.85, 1); F.circle(g, W / 2, CY, 26, null, F.rgba(C.amber, a), 3); leader(g, W / 2 + 18, CY + 18, 330, CY + 260, a);
-      const ph = (Math.max(after, t - s.t0) * 1.1) % 1; F.circle(g, W / 2, CY, 26 + ph * 120, null, F.rgba(C.amber, a * (1 - ph) * 0.6), 2);
+      const a = F.seg(pz, 0.85, 1); F.circle(g, W / 2, cy, r + 26, null, F.rgba(C.amber, a), 3);
+      const ph = (Math.max(after, t - s.t0) * 1.1) % 1; F.circle(g, W / 2, cy, r + 26 + ph * 150, null, F.rgba(C.amber, a * (1 - ph) * 0.6), 2);
       // the point is one stop on a vast orbit: the ring draws itself around the far sun and keeps turning
-      const op = F.seg(t, sp1 - 1.6, sp1 + 0.6); if (op > 0) { g.save(); g.translate(W / 2 - 300, CY);
-        g.beginPath(); g.ellipse(0, 0, 300, 130, 0, 0.1 - op * F.TAU * 0.98, 0.1, true); g.setLineDash([10, 16]); g.lineDashOffset = -t * 40;
+      const op = F.seg(t, sp1 - 1.6, sp1 + 0.6); if (op > 0) { g.save(); g.translate(W / 2 - 330, cy);
+        g.beginPath(); g.ellipse(0, 0, 330, 150, 0, 0.1 - op * F.TAU * 0.98, 0.1, true); g.setLineDash([10, 16]); g.lineDashOffset = -t * 40;
         g.strokeStyle = F.rgba(C.cyan, 0.55 * op); g.lineWidth = 3; g.stroke(); g.setLineDash([]);
         F.circle(g, 0, 0, 14 + 3 * Math.sin(t * 3), F.rgba(C.amber, 0.9 * op)); g.restore(); }
     }
-    const lines = F.wrap(g, F.arg(s, 0, ""), 860, { family: FONT.d, size: 96, weight: 700 });
+    if (!lines.some((ln, k) => F.lost(g, W / 2, 330 + k * 104, F.measure(g, ln, { family: FONT.d, size: 96, weight: 700 }), "center", 96)))   // a title is shown whole or not at all
     lines.forEach((ln, k) => F.rise(g, ln, W / 2, 330 + k * 104, F.seg(t, sp0 + 0.2 + k * 0.15, sp0 + 0.9 + k * 0.15), { family: FONT.d, size: 96, weight: 700, color: C.cream, align: "center" }));
   };
   shots.title = shots.reveal;

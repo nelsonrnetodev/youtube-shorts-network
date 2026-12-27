@@ -434,7 +434,7 @@
     const [a0, a1] = figureTimes(s, sp0, sp1), on = fig !== "none" && t > a0 && t < a1;
     // the light fails around the appearance and comes back without the figure
     const dip = fig !== "none" && (Math.abs(t - a0) < 0.12 || Math.abs(t - a1) < 0.12) ? 0.05 : 0;
-    const torch = F.kv(s, "light", "") === "torch" ? 1 : 0, open = view === "door" ? F.tw(t, s.t0, F.lerp(sp0, sp1, 0.7), E.io2) : 1;
+    const torch = F.kv(s, "light", "") === "torch" ? 1 : 0, open = view === "door" ? F.tw(t, s.t0 - 0.4, F.lerp(sp0, sp1, 0.5), E.out2 || E.io2) : 1;   // light through the gap from the first second
     stage(g, t, view, { p: F.seg(t, s.t0 - 0.3, s.t1 + 0.3), fig: on ? fig : "none", figA: 1, seed: s.i, dip, torch, open, out: dip ? 0.85 : 0 });
     if (view === "door") doorLeaf(g, open);
     plaque(g, F.arg(s, 0, ""), F.arg(s, 1, ""), F.seg(t, s.t0 + 0.4, s.t0 + 1.4) * (1 - F.seg(t, s.t1 - 0.6, s.t1)));
@@ -534,9 +534,12 @@
       F.vignette(g, 0.8, "#000", 0.3);
     } else if (t < card || F.followShot) {   // the end title is the subscribe call when the film has one (P-43)
       g.fillStyle = "#030304"; g.fillRect(0, 0, W, H); fogBank(g, t, 1000, 0.25, 0.2, 2);
-      const o = { family: FONT.d, size: 78, weight: 400, style: "italic" }, wr = F.wrap(g, F.arg(s, 0, ""), 880, o);
-      const a = F.seg(t, lost + 0.3, lost + 1.1) * (F.followShot ? 1 : 1 - F.seg(t, card - 0.45, card));
-      wr.slice(0, 3).forEach((l, k) => F.text(g, l, W / 2, 860 - (wr.length - 1) * 44 + k * 88, { ...o, color: C.bone, align: "center", alpha: a }));
+      // not a blank screen: the light under a door, and two feet that come to stand in it
+      const dl = F.seg(t, lost, lost + 0.25) * (0.75 + 0.25 * F.noise(t * 11, 6)), dy = 1130, st = F.tw(t, lost + 0.5, lost + 1.5, E.io2);
+      glow(g, W / 2, dy, 620, LAMP, 0.34 * dl); g.save(); g.globalAlpha = dl; g.fillStyle = "#F2C27A"; g.fillRect(W / 2 - 330, dy - 7, 660, 14); g.fillStyle = "#030304"; for (const d of [-1, 1]) g.fillRect(W / 2 + (1 - st) * 420 + d * 62 - 42, dy - 12, 84, 24); g.restore();
+      const o = { family: FONT.d, size: 104, weight: 400, style: "italic" }, wr = F.wrap(g, F.arg(s, 0, ""), 880, o);
+      const a = F.seg(t, lost + 0.1, lost + 0.5) * (F.followShot ? 1 : 1 - F.seg(t, card - 0.45, card));
+      wr.slice(0, 3).forEach((l, k) => F.text(g, l, W / 2, 800 - (wr.length - 1) * 56 + k * 112, { ...o, color: C.bone, align: "center", alpha: a }));
     } else {
       // end title, as a film closes: the channel name lit from behind, a red rule drawn under it
       const u = t - card, k = 0.92 + 0.08 * F.noise(t * 9, 3);

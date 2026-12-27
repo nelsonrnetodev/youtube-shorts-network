@@ -112,13 +112,14 @@
     big(g, s, t, { x: 70, y: 200, w: W - 150, h: 640 }, { color: T.hotInk, max: 220, align: "left", key: false });
   };
   P.tape = (g, s, t, pic, T) => {
-    cover(g, pic, 0, 0, W, H, 1.06 + t * 0.05, 0.5); g.fillStyle = F.rgba(lum(T.bg) > 0.5 ? T.ink : T.bg, 0.45); g.fillRect(0, 0, W, H);
+    if (D.channel === "ch08-words") { g.fillStyle = T.bg; g.fillRect(0, 0, W, H); }   // there the picture is a word: letters behind letters read as noise
+    else { cover(g, pic, 0, 0, W, H, 1.06 + t * 0.05, 0.5); g.fillStyle = F.rgba(lum(T.bg) > 0.5 ? T.ink : T.bg, 0.45); g.fillRect(0, 0, W, H); }
     const q = { family: T.family, weight: T.weight, style: T.style || "normal", max: 190, lh: 1.42 }, txt = T.upper ? s.toUpperCase() : s, lay = layout(g, txt, W - 230, 900, q);
     const y0 = 820 - (lay.lines.length * lay.lh) / 2;
     lay.lines.forEach((l, k) => {
       const p = full ? 1 : E.out5(F.seg(t + 0.2, k * 0.09, k * 0.09 + 0.3)), w = F.measure(g, l, { ...q, size: lay.size }), h = lay.size * 1.22, d = k % 2 ? 1 : -1;
-      g.save(); g.translate(W / 2 + (1 - p) * W * 1.1 * d, y0 + k * lay.lh + h / 2); g.rotate((k % 2 ? 0.022 : -0.03)); g.fillStyle = k % 2 ? T.bg : T.hot; g.fillRect(-w / 2 - 46, -h / 2, w + 92, h);
-      F.text(g, l, 0, lay.size * 0.34, { ...q, size: lay.size, align: "center", free: true, color: k % 2 ? T.ink : T.hotInk }); g.restore();
+      g.save(); g.translate(W / 2 + (1 - p) * W * 1.1 * d, y0 + k * lay.lh + h / 2); g.rotate((k % 2 ? 0.022 : -0.03)); g.fillStyle = k % 2 ? T.ink : T.hot; g.fillRect(-w / 2 - 46, -h / 2, w + 92, h);
+      F.text(g, l, 0, lay.size * 0.34, { ...q, size: lay.size, align: "center", free: true, color: k % 2 ? T.bg : T.hotInk }); g.restore();
     });
   };
   P.echo = (g, s, t, pic, T) => {
@@ -153,7 +154,7 @@
   };
   P.number = (g, s, t, pic, T) => {
     const ws = s.split(/\s+/), i = ws.findIndex((w) => /\d/.test(w)); if (i < 0) return P.slam(g, s, t, pic, T);
-    cover(g, pic, 0, 0, W, H, 1.1 + t * 0.04, 0.5); g.fillStyle = F.rgba(T.hot, 0.95); g.fillRect(0, 0, W, H);
+    cover(g, pic, 0, 0, W, H, 1.1 + t * 0.04, 0.5); g.fillStyle = T.hot; g.fillRect(0, 0, W, H);
     const num = ws[i], z = F.fit(g, num, W - 110, { family: T.family, weight: T.weight, size: 620, lo: 160 }), k = 1 + 0.3 * (1 - E.out5(F.seg(t + 0.12, 0, 0.35)));
     g.save(); g.translate(W / 2 + Math.sin(t * 60) * 9 * (1 - F.seg(t, 0, 0.35)), 660); g.scale(k, k); F.text(g, num, 0, z * 0.35, { family: T.family, weight: T.weight, size: z, align: "center", free: true, color: T.hotInk }); g.restore();
     const pre = ws.slice(0, i).join(" "), post = ws.slice(i + 1).join(" ");
@@ -190,11 +191,19 @@
     for (const w of ws) if (w.end > 1.4 && w.end < 2.6) { const c = Math.abs(w.end - 2.0) - (/[.,?!:;—]$/.test(w.text) ? 0.7 : 0); if (c < d) { d = c; best = w.end; } }
     return Math.min(best + 0.05, Math.max(1.2, D.shots[0].t1 - 0.8));
   })();
+  const near = (pic, z) => { if (z === 1) return pic; const [c, x] = buf("near"); x.drawImage(pic, W / 2 - (W / 2) * z, 800 - 800 * z, W * z, H * z); return c; };
   const drawOpening = (g, t) => {
     if (!open || t >= openEnd) return false;
     const s = D.shots[0], [c, x] = buf("post"), OUT = 0.32, from = L.open.from != null && D.shots[L.open.from] ? D.shots[L.open.from] : D.shots.find((x) => !((F.kits[D.channel] || {}).dull || []).includes(x.kind)) || s;   // the first shot with something to see
-    full = true; P[open.style](x, open.text, t, picture(from, F.lerp(from.t0, from.t1, 0.62) + t * 0.6), theme(), { dur: openEnd - OUT }); full = false;
-    leave(g, c, open.style, F.seg(t, openEnd - OUT, openEnd)); return true;
+    // the second blow (P-44): most viewers decide in these two seconds, so on a word the poster changes ground and picture at once
+    const at = D.openHit && D.openHit < openEnd - OUT - 0.25 ? D.openHit : 99, two = t >= at, lt = t - at, T = theme(), dread = D.channel === "ch09-horror";
+    const U = two && !dread ? { ...T, bg: T.hot, ink: T.hotInk, hot: T.bg, hotInk: T.ink, hotText: T.hotInk } : T;
+    const same = dread || D.channel === "ch08-words", other = two && !same ? D.shots.filter((q) => q !== from && !((F.kits[D.channel] || {}).dull || []).includes(q.kind) && q.kind !== "follow")[0] || from : from;
+    full = true; P[open.style](x, open.text, t, near(picture(other, F.lerp(other.t0, other.t1, 0.62) + t * 0.6), two && dread ? 1.55 + 0.1 * lt : 1), U, { dur: openEnd - OUT }); full = false;
+    if (dread && lt > -0.09 && lt < 0.02) { x.fillStyle = "#000"; x.fillRect(0, 0, W, H); }   // the lamp blinks and shows something else
+    const push = 1 + 0.03 * F.seg(t, 0, openEnd) + (two ? 0.05 * (1 - E.out3(F.seg(lt, 0, 0.3))) : 0), sh = two ? 16 * (1 - F.seg(lt, 0, 0.3)) : 0;
+    g.save(); g.translate(W / 2 + Math.sin(t * 95) * sh, 800 + Math.cos(t * 83) * sh); g.scale(push, push); g.translate(-W / 2, -800);
+    leave(g, c, open.style, F.seg(t, openEnd - OUT, openEnd)); g.restore(); return true;
   };
 
   // ------------------------------------------------------------------ turn: the spoken twist
@@ -226,12 +235,15 @@
   const pay = (() => {
     if (!L || !L.payoff || !P[L.payoff] || !last || last.kind !== "reveal") return null;
     const text = F.arg(last, 0, ""); if (!text || text.split(/\s+/).length > 9) return null;
-    const [a, b] = F.spoken(last), end = follow ? follow.t0 : D.total, t0 = F.clamp(F.cueText(last, text, F.lerp(a, b, 0.5)) - 0.12, last.t0 + 0.9, Math.max(last.t0 + 0.9, end - 1.5));
-    return { text, t0 };
+    const [a, b] = F.spoken(last), end = follow ? follow.t0 : D.total, t0 = F.clamp(F.cueText(last, text, F.lerp(a, b, 0.5)) - 0.12, Math.max(last.t0 + 0.9, end - 3), Math.max(last.t0 + 0.9, end - 1.5));   // a phrase said early in a long last scene must not freeze the film
+    // the picture beside the closing line is the scene that talks about it, else the film's first scene (never whatever sat in the middle)
+    const key = new Set(text.toLowerCase().match(/[a-z0-9]{4,}/g) || []), rate = (s) => new Set((s.text.toLowerCase().match(/[a-z0-9]{4,}/g) || []).filter((w) => key.has(w))).size;
+    const pool = D.shots.filter((s) => s !== last && s.kind !== "follow"), pic = pool.reduce((m, s) => (rate(s) > rate(m) ? s : m), pool[0] || last);
+    return { text, t0, pic };
   })();
   const drawPayoff = (g, t) => {
     if (!pay || t < pay.t0) return false;
-    const [c, x] = buf("post"), mid = D.shots[Math.max(0, Math.floor((D.shots.length - 1) / 2))], p = E.out5(F.seg(t, pay.t0, pay.t0 + 0.28));
+    const [c, x] = buf("post"), mid = pay.pic, p = E.out5(F.seg(t, pay.t0, pay.t0 + 0.28));
     P[L.payoff](x, pay.text, t - pay.t0 - 0.05, picture(mid, F.lerp(mid.t0, mid.t1, 0.7) + (t - pay.t0) * 0.5), theme(), { dur: 9 });
     g.save(); if (L.payoff === "window" || L.payoff === "slam") { g.beginPath(); g.arc(W / 2, 800, 1500 * p, 0, F.TAU); g.clip(); g.drawImage(c, 0, 0); } else g.drawImage(c, 0, H * (1 - p)); g.restore(); return true;
   };
@@ -275,10 +287,14 @@
 
   // ------------------------------------------------------------------ framing, punch-ins and cuts
   // the views of a beat: [zoom, roll, x, y of the point that goes to the middle]
-  const VIEWS = { close: [1.62, 0, 540, 800], left: [1.45, 0.02, 400, 770], right: [1.45, 0.02, 680, 770], low: [1.4, 0, 540, 960], roll: [1.16, 0.075, 540, 800], mark: [1.06, 0, 540, 800], far: [0.8, 0.03, 540, 800], macro: [2.5, 0.05, 420, 790], macro2: [2.1, 0.04, 670, 790] };
+  const VIEWS = { close: [1.62, 0, 540, 800], left: [1.45, 0.02, 400, 770], right: [1.45, 0.02, 680, 770], low: [1.4, 0, 540, 960], roll: [1.16, 0.075, 540, 800], mark: [1.06, 0, 540, 800], near: [1.2, -0.03, 540, 800], far: [0.8, 0.03, 540, 800], macro: [2.5, 0.05, 420, 790], macro2: [2.1, 0.04, 670, 790] };
   const beatAt = (t) => { let b = null; for (const x of D.beats || []) { if (t >= x.t0 && t < x.t1) b = x; } return b; };
   const viewOf = (s, t) => { const b = beatAt(t); return b && VIEWS[b.view] && b.t0 >= s.t0 - 0.05 && b.t0 < s.t1 ? b : null; };
-  F.isReframed = (s, t) => { const b = L && viewOf(s, t); return !!b && b.view !== "mark" && b.view !== "far"; };
+  F.isReframed = (s, t) => { const b = L && viewOf(s, t); return !!b && !["mark", "far", "near"].includes(b.view); };
+  const cardZoom = (x, b, t) => { const kit = F.kits[D.channel] || {}, sh = D.shots.find((q) => t >= q.t0 && t < q.t1); return b.whole ? (kit.fitZoom && sh ? F.clamp(0.68 * kit.fitZoom(x, sh), 0.704, 0.98) : 0.704) : 0.88 + (t - b.t0) * 0.03; };   // 0.704: the full width of the picture
+  const cardY = (b) => (b.whole ? 770 : 800);
+  /** the part of the picture a card shows, at its tightest: a label cut by that edge is left out (core F.lost) */
+  F.cardFrame = (s, t) => { const b = L && beatAt(t); if (!b || b.view !== "card") return null; const r = (b.whole ? 380 : 372) / cardZoom(F.ctx(), b, b.t1); return [540 - r, cardY(b) - r, 540 + r, cardY(b) + r]; };
   /** a sample time that is not inside a blackout (preflight) */
   F.awake = (t) => { const b = L && beatAt(t); return b && b.view === "blackout" && t < b.t0 + 0.6 ? b.t0 + 0.6 : t; };
   const scribble = (g, x, y, rx, ry, p, col, lw) => { g.strokeStyle = col; g.lineWidth = lw; g.lineCap = "round"; g.lineJoin = "round"; g.beginPath(); const N = 90, m = Math.max(2, Math.floor(N * p)); for (let k = 0; k <= m; k++) { const a = -2.2 + (k / N) * F.TAU * 1.12, w = 1 + 0.05 * Math.sin(k * 0.21) + 0.05 * (k / N); g.lineTo(x + Math.cos(a) * rx * w, y + Math.sin(a) * ry * w); } g.stroke(); };
@@ -290,12 +306,12 @@
       const c = copy(), n = 3, h = 1290 / n; g.fillStyle = T.hot; g.fillRect(0, 0, W, 1300); g.fillStyle = T.bg; g.fillRect(0, 1300, W, H - 1300);   // the captions keep a clean ground
       for (let k = 0; k < n; k++) { const z = [1.2, 1.6, 1.2][k], d = k % 2 ? 1 : -1, sw = W / z, sh = (h - 18) / z, sx = (W - sw) / 2 + d * (30 - lt * 26), sy = 800 - sh / 2 + (k - 1) * 90; g.drawImage(c, F.clamp(sx, 0, W - sw), sy, sw, sh, (1 - p) * W * d, k * h + 9, W, h - 18); }
     } else if (b.view === "card") {   // the picture on a card, the word above it
-      const c = copy(), dy = b.word ? 905 : 790; g.fillStyle = T.bg; g.fillRect(0, 0, W, H); g.save(); g.translate(W / 2, dy + (1 - p) * 700); g.rotate((b.v % 2 ? 1 : -1) * (0.035 + lt * 0.006)); g.fillStyle = T.hot; g.fillRect(-404, -404, 808, 808); g.beginPath(); g.rect(-380, -380, 760, 760); g.clip(); const z = 0.98 + lt * 0.03; g.drawImage(c, -540 * z, -800 * z, W * z, H * z); g.restore();
+      const c = copy(), x = c.getContext("2d"), dy = b.word ? 905 : 790; g.fillStyle = T.bg; g.fillRect(0, 0, W, H); g.save(); g.translate(W / 2, dy + (1 - p) * 700); g.rotate((b.v % 2 ? 1 : -1) * (0.035 + lt * 0.006)); g.fillStyle = T.hot; g.fillRect(-404, -404, 808, 808); g.beginPath(); g.rect(-380, -380, 760, 760); g.clip(); const z = cardZoom(x, b, t); g.drawImage(c, -540 * z, -cardY(b) * z, W * z, H * z); g.restore();
       if (b.word) big(g, b.word, lt, { x: 70, y: 190, w: W - 140, h: 290 }, { color: T.hotText || T.hot, max: 230, key: false });
     } else if (b.view === "invert") { g.globalCompositeOperation = "difference"; g.fillStyle = "#FFFFFF"; g.fillRect(0, 0, W, H); }
     else if (b.view === "blackout") {   // the lamp dies and comes back on something closer
       const k = lt < 0.34 ? 1 : lt < 0.42 ? 0.2 : lt < 0.52 ? 0.9 : 0; if (k) { g.fillStyle = `rgba(0,0,0,${k})`; g.fillRect(0, 0, W, H); }
-    } else if (b.view === "mark") scribble(g, W / 2, 800, 400, 380, F.seg(lt, 0.05, 0.5), T.hot, 20);
+    } else if (b.view === "mark") scribble(g, W / 2, 800, D.channel === "ch07-maps" ? 470 : 400, 380, F.seg(lt, 0.05, 0.5), T.hot, 20);
     drawSlam(g, t, T);
   };
   const slams = (D.beats || []).map((b) => b.slam).filter(Boolean), slamAt = (t) => slams.find((s) => t >= s.at && t <= s.end);
@@ -305,7 +321,7 @@
     g.globalAlpha = Math.min(1, q * 3) * o;
     if (dread) { g.fillStyle = "rgba(0,0,0,0.82)"; g.fillRect(0, 0, W, H); big(g, s.text, st, { x: 80, y: 480, w: W - 160, h: 640 }, { color: T.hotText || T.hot, max: 330, key: false, shadow: T.hot, blur: 40 }); }
     else if (s.v === 0) { g.fillStyle = T.hot; g.fillRect(0, 0, W, H); big(g, s.text, st, { x: 60, y: 380, w: W - 120, h: 840 }, { color: T.hotInk, max: 460, key: false }); }
-    else if (s.v === 1) { g.fillStyle = F.rgba(T.bg, 0.8); g.fillRect(0, 0, W, H); const c = T.hotText || T.hot; big(g, s.text, st, { x: 60, y: 380, w: W - 120, h: 840 }, { color: c, max: 460, key: false }); }
+    else if (s.v === 1) { g.fillStyle = F.rgba(T.bg, 0.95); g.fillRect(0, 0, W, H); const c = T.hotText || T.hot; big(g, s.text, st, { x: 60, y: 380, w: W - 120, h: 840 }, { color: c, max: 460, key: false }); }
     else { g.fillStyle = T.bg; g.fillRect(0, 0, W, H); const y = [150, 620, 1090]; y.forEach((yy, k) => { g.save(); g.globalAlpha *= k === 1 ? 1 : 0.22; big(g, s.text, st - k * 0.03, { x: 60, y: yy + (1 - q) * (k - 1) * 300, w: W - 120, h: 440 }, { color: k === 1 ? T.hotText || T.hot : T.ink, max: 360, key: false }); g.restore(); }); }
   };
   const slamOn = (t) => { const s = L && slamAt(t); return !!s && t < s.end - 0.06; };
@@ -313,8 +329,10 @@
   F.frames = Object.keys(FRAMES);
   /** this film's framing of every picture: [zoom, roll] (F.text keeps any label on screen) */
   F.framing = (s, t, still) => {
-    const f = (L && FRAMES[L.frame]) || FRAMES.straight, b = still || !s ? null : viewOf(s, t); if (!b) return f;
-    const v = VIEWS[b.view]; const a = E.out5(F.seg(t, b.t0, b.t0 + 0.1)), creep = 1 + 0.035 * F.seg(t, b.t0, b.t1), sd = b.v % 2 ? 1 : -1;
+    const f = (L && FRAMES[L.frame]) || FRAMES.straight, b = still || !s ? null : viewOf(s, t);
+    if (!b) { const c = still || !L ? null : beatAt(t); return c && c.view === "card" && c.whole ? [1, 0] : f; }   // the card tilts by itself and shows the whole width
+    let v = VIEWS[b.view]; const kit = F.kits[D.channel] || {}; if (b.view === "near" && kit.fitZoom) v = [kit.fitZoom(buf("beat")[1], s), v[1], v[2], v[3]];
+    const a = E.out5(F.seg(t, b.t0, b.t0 + 0.1)), creep = 1 + 0.035 * F.seg(t, b.t0, b.t1), sd = b.v % 2 ? 1 : -1;
     return [F.lerp(f[0] * 1.02, v[0] * creep, a), F.lerp(f[1], v[1] * sd, a), F.lerp(W / 2, v[2], a), F.lerp(800, v[3], a)];
   };
   /** zoom of shot s at time t: each new sentence snaps to another framing, and the picture creeps in between */

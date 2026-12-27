@@ -99,7 +99,7 @@
     };
     if (open <= 0) { riso(g, (c) => P(c, r), skinCol, { sx: r * 0.4, sy: r * 0.2 }); extras(r); shine(g, r); return; }
     // two halves slide apart; the inside is printed on the cut face
-    const off = open * r * (F.look ? 0.5 : 0.75);
+    const off = open * r * (F.look ? 0.2 : 0.75);   // the cut faces stay in the middle of the frame, not a gap
     for (const sd of [-1, 1]) {
       g.save(); g.translate(sd * off, 0); g.rotate(sd * open * 0.12);
       g.beginPath(); g.rect(sd < 0 ? -r * 1.3 : 0, -r * 1.4, r * 1.3, r * 2.6); g.clip();
@@ -147,7 +147,7 @@
     F.text(g, txt, 0, size * 0.28, { ...o, keep: true, color: col === C.mustard || col === C.cream ? C.grape : "#fff", align: "center" }); g.restore();
   };
   const hero = (g, t, s, e, o = {}) => {
-    const d = F.drift(t, 10, s.i + 1), z = o.z || 1, drop = F.tw(t, s.t0 - 0.25, s.t0 + 0.35, E.in2), land = s.t0 + 0.35, [sx, sy] = o.bounce === false ? [1, 1] : squash(t, land, 0.22);
+    const d = F.drift(t, 10, s.i + 1), z = o.z || 1, drop = F.tw(t, s.t0 - (F.look ? 0.4 : 0.25), s.t0 + 0.35, E.in2), land = s.t0 + 0.35, [sx, sy] = o.bounce === false ? [1, 1] : squash(t, land, 0.22);
     g.save(); g.translate(W / 2 + d.x + (o.dx || 0), (o.y || CY) + d.y - (1 - drop) * (o.fromTop ? 1400 : 0)); g.rotate(d.r * 3 + (o.rot || 0)); g.scale(z * sx, z * sy);
     kernel(g, t, o); g.restore();
   };
@@ -166,7 +166,7 @@
   /** [inside: label | value ; part=water|starch|hull] — the hero splits open, the camera dives into the cut */
   shots.inside = (g, s, t, e) => {
     const [sp0, sp1] = F.spoken(s), part = F.kv(s, "part", "water"); ground(g, t, SKIN.test(part) ? F.mix(C.cream, C.heat, 0.55) : C.cream);
-    const open = F.tw(t, s.t0, s.t0 + 0.8, E.spring), z = F.lerp(1.1, SKIN.test(part) ? 1.3 : 1.75, E.io3(F.tw(t, sp0 + 0.4, sp1)));
+    const open = F.tw(t, s.t0 - (F.look ? 0.2 : 0), s.t0 + 0.8, E.spring), z = F.lerp(1.1, SKIN.test(part) ? 1.3 : 1.75, E.io3(F.tw(t, sp0 + 0.4, sp1)));
     hero(g, t, s, e, { open: SKIN.test(part) ? 0.25 * open : open, z, hl: part, bounce: false, y: CY + 40 });
     sticker(g, F.arg(s, 0, ""), W / 2, 330, F.seg(t, sp0 + 0.3, sp0 + 0.9), SKIN.test(part) ? C.tomato : C.mint, -0.04);
     const v = F.arg(s, 1, ""); if (v) sticker(g, v, W / 2 + 80, 1230, F.seg(t, F.cueText(s, v, sp0 + 1.5), F.cueText(s, v, sp0 + 1.5) + 0.4), C.mustard, 0.05, 64);

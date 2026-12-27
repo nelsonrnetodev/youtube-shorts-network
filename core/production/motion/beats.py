@@ -21,8 +21,15 @@ OPENING = 2.0       # the opening poster has the screen until about here
 # Views in the order they are used; every channel starts at another place in the list, every film too
 FRAMINGS = ["close", "wide", "left", "low", "wide", "right", "roll"]
 PLATES = ["bands", "card", "mark"]
-SPECIAL = {"ch08-words": {"names": "figures", "whole": {"reveal", "scene", "tally"}, "framings": ["macro", "roll", "macro2", "wide"], "plates": ["card", "invert", "bands"]},   # the word is the picture: walk along its letters
+SPECIAL = {"ch08-words": {"names": "figures", "framings": ["near", "roll", "near", "wide"], "plates": ["card", "invert", "card"]},   # the word is the picture
+           "ch07-maps": {"plates": ["card", "mark"], "fit": True},      # strips cut the place names in half
            "ch09-horror": {"framings": ["close", "wide", "left", "low", "right"], "plates": ["blackout"], "every": 11.0, "names": False}}
+# Pictures that say something only when they are seen whole (a word, a chart, a timeline, a comparison): they are
+# tilted, brought nearer and put on a card, never cropped to a corner or cut in strips.
+WHOLE = {"ch01-space": {"scale", "lineup", "fill"}, "ch02-engineering": {"scale", "load"}, "ch03-business": {"span", "flow", "stack"},
+         "ch04-futuretech": {"bars", "energy", "date", "meter"}, "ch05-history": {"split", "measure"}, "ch06-food": {"gauge", "heat"},
+         "ch07-maps": {"swap", "seal", "area", "count"}, "ch08-words": {"word", "morph", "tally", "scene", "reveal"},
+         "ch10-psychology": {"wait", "scale", "link", "reveal"}}
 WRITTEN = {"telex", "note", "crossed", "quote", "phone"}      # the words on it are the picture: turned and marked, never cropped
 STOP = set("""the a an of and to in on is it its that this for with was are by as at from or be been being you your but not than into
 about why how what who when where which did does do so then they them their there these those have has had can could would should will just only
@@ -111,6 +118,7 @@ def beats(plan: dict, turn: dict | None = None) -> list[dict]:
     for si, sc in enumerate(story):
         if not sc["text"]:
             continue
+        whole = sc["type"] in WHOLE.get(ch, ())
         asked = str(sc["kv"].get("hit", ""))
         ps = pieces(plan["words"][sc["firstWord"]: sc["lastWord"] + 1])
         for k, ws in enumerate(ps):
@@ -119,15 +127,20 @@ def beats(plan: dict, turn: dict | None = None) -> list[dict]:
             free = not any(a < t1 - 0.3 and b > t0 for a, b in quiet)
             view = "wide"
             if k:   # the scene's first view is the picture itself, cut in by the film's own transition
-                if k % 3 == 2 and free and not (sc["type"] in empty and plates[p % len(plates)] in ("bands", "card")) and last_plate != sc["type"] + str(si):
+                if k % 3 == 2 and free and not (sc["type"] in empty and not whole and plates[p % len(plates)] in ("bands", "card")) and last_plate != sc["type"] + str(si):
                     view, last_plate, p = plates[p % len(plates)], sc["type"] + str(si), p + 1
+                    if view == "bands" and whole:
+                        view = "card"
                 else:
                     view, f = framings[f % len(framings)], f + 1
-                    if sc["type"] in WRITTEN or sc["type"] in sp.get("whole", ()):
-                        view = "roll" if view != "roll" else "wide"
-                    if out and view == out[-1]["view"]:
+                    if sc["type"] in WRITTEN or whole:
+                        turns = ["near", "roll", "wide"] if whole else ["roll", "wide"]
+                        view = view if view in turns else turns[f % len(turns)]
+                        if out and view == out[-1]["view"]:
+                            view = turns[(turns.index(view) + 1) % len(turns)]
+                    elif out and view == out[-1]["view"]:
                         view, f = framings[f % len(framings)], f + 1
-            b = {"t0": round(t0, 3), "t1": round(t1, 3), "view": view, "v": len(out)}
+            b = {"t0": round(t0, 3), "t1": round(t1, 3), "view": view, "v": len(out)} | ({"whole": True} if view == "card" and (whole or sp.get("fit")) else {})
             hit = (strong(ws, asked) if asked or (si < len(story) - 1 and sp.get("names", True)) else None) if free else None
             if hit and not asked and sp.get("names") == "figures" and not re.search(r"\d", hit[1]):
                 hit = None      # "English" in giant letters says nothing on a channel about words

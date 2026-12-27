@@ -142,25 +142,37 @@
   // ---------------------------------------------------------------- shots
   const shots = {};
   /** [locate: Baarle-Hertog | Belgian town ; lon=4.93 ; lat=51.44 ; focus=Belgium,Netherlands] */
+  /** a country keeps its colour through the whole film (by the order the film names them), so the viewer never relearns the map */
+  const sides = (names) => {
+    if (!F.look) return (n, k) => k % 2;
+    const order = []; for (const q of F.data.shots) for (const n of [...list(q.kv.focus || ""), q.kv.a, q.kv.b]) if (n && !order.includes(n)) order.push(n);
+    const all = names.map((n) => order.indexOf(n) % 2), same = names.length > 1 && all.every((v) => v === all[0]);
+    return (n, k) => (same || !order.includes(n) ? k % 2 : order.indexOf(n) % 2);
+  };
   shots.locate = (g, s, t, e) => {
-    const [sp0, sp1] = F.spoken(s), focus = list(F.kv(s, "focus", "")), cols = [F.mix(C.red, C.paper, 0.3), C.harbor];
+    const [sp0, sp1] = F.spoken(s), focus = list(F.kv(s, "focus", "")), cols = [F.mix(C.red, C.paper, 0.3), C.harbor], sd = sides(focus);
     paper(g, t); if (!d3 || !feats().length) return;
     const [lon, lat] = place(s) || [0, 20];
     const cut = F.lerp(s.t0, sp1, 0.42), phase = t < cut ? 0 : 1;
     if (!phase) {
       const p = F.seg(t, s.t0, cut), sc = F.lerp(420, 1500, E.in3(p)), rot = F.lerp(70, 0, E.out3(p));
-      g.save(); globe(g, t, lon, lat, rot, sc, p, focus.map((n, k) => [n, cols[k % 2]])); g.restore();
+      g.save(); globe(g, t, lon, lat, rot, sc, p, focus.map((n, k) => [n, cols[sd(n, k)]])); g.restore();
       compass(g, W - 150, 360, t, 1 - p);
     } else {
       const R = region(s.i + ":" + focus.join(), focus, lon, lat, F.clamp(num(s, "span", 2.2), 0.05, 60)), p = F.seg(t, cut, sp1), z = F.lerp(1.35, 1.0, E.out3(F.seg(t, cut, cut + 0.9)));
       const [px, py] = R.proj([lon, lat]);
       g.save(); g.translate(px, py); g.scale(z * (1 + 0.15 * p), z * (1 + 0.15 * p)); g.translate(-px, -py);
-      land(g, "loc" + R.key, R.proj, F.seg(t, cut, cut + 0.6));
-      R.fs.forEach((f, k) => { const rs = rings(`${R.key}:${k}`, f, R.proj); g.save(); g.beginPath(); ringsPath(rs)(g); g.fillStyle = C.paper; g.fill(); g.restore();
-        hatchClip(g, ringsPath(rs), F.rgba(k ? C.harbor : C.red, 0.4), 12, k ? -0.7 : 0.7, 2, F.seg(t, cut + 0.3, cut + 1.4)); plot(g, rs, C.navy, 4, F.seg(t, cut, cut + 1.3)); });
+      land(g, "loc" + R.key, R.proj, F.look ? 1 : F.seg(t, cut, cut + 0.6));
+      if (!R.fs.length) {   // no country asked for: the ones in view still get their own tints, or the map is one flat colour
+        R.near = R.near || [...new Set([[540, 500], [200, 700], [880, 700], [300, 1100], [800, 1100], [540, 860]].map((q) => { const c = R.proj.invert(q); return c && feats().find((f) => d3.geoContains(f, c)); }).filter(Boolean))].slice(0, 4);
+        R.near.forEach((f, k) => { const rs = rings(`${R.key}:n${k}`, f, R.proj); g.save(); g.globalAlpha = 0.3 * F.seg(t, cut + 0.2, cut + 0.9); g.fillStyle = [C.red, C.harbor, C.navy, C.red][k]; g.beginPath(); ringsPath(rs)(g); g.fill(); g.restore(); plot(g, rs, C.navy, 5, F.seg(t, cut, cut + 1.3)); });
+      }
+      R.fs.forEach((f, k) => { const q = sd(f.properties.name, k), rs = rings(`${R.key}:${k}`, f, R.proj); g.save(); g.beginPath(); ringsPath(rs)(g); g.fillStyle = F.look ? F.mix(C.paper, cols[q], q ? 0.5 : 0.62) : C.paper; g.fill(); g.restore();   // the dive lands on the colours the globe had, never on a blank page
+        hatchClip(g, ringsPath(rs), F.rgba(q ? C.harbor : C.red, 0.4), 12, q ? -0.7 : 0.7, 2, F.seg(t, cut + (F.look ? 0 : 0.3), cut + (F.look ? 0.8 : 1.4))); plot(g, rs, C.navy, F.look ? 7 : 4, F.seg(t, cut - (F.look ? 0.6 : 0), cut + (F.look ? 0.6 : 1.3))); });
       g.restore();
       const Z = z * (1 + 0.15 * p);
-      R.fs.forEach((f, k) => { const [cx, cy] = R.proj(d3.geoCentroid(mainland(f))), [sx, sy] = safe(px + (cx - px) * Z, py + (cy - py) * Z); tag(g, f.properties.name, sx, sy, F.seg(t, cut + 0.8, cut + 1.6), k ? C.harbor : C.red, 34); });
+      if (!e.still) R.fs.forEach((f, k) => { const [cx, cy] = R.proj(d3.geoCentroid(mainland(f))), [sx, sy0] = safe(px + (cx - px) * Z, py + (cy - py) * Z), sy = F.look && Math.abs(sy0 - (py + 80)) < 95 ? py + (cy >= py ? 210 : -190) : sy0;   // never on the line of the place name
+        tag(g, f.properties.name, sx, sy, F.look ? F.seg(t, cut + 0.3, cut + 0.9) : F.seg(t, cut + 0.8, cut + 1.6), F.look ? C.navy : sd(f.properties.name, k) ? C.harbor : C.red, F.look ? 38 : 34); });
       const [sx, sy] = [px, py]; pin(g, sx, sy, F.seg(t, F.cueText(s, F.arg(s, 0, "").split(/[ -]/)[0], cut + 0.8), F.cueText(s, F.arg(s, 0, "").split(/[ -]/)[0], cut + 0.8) + 0.7), t, F.arg(s, 0, ""), 58);
       compass(g, W - 150, 360, t);
     }
@@ -225,19 +237,36 @@
     for (let y = 300; y < 1400; y += 90) for (let x = 60; x < W - 60; x += 90) { g.strokeStyle = F.rgba(C.navy, 0.12); g.lineWidth = 2; g.strokeRect(x, y, 90, 90); }
     const bx = W / 2 + 40, wig = (y) => bx + Math.sin(y * 0.01) * 30;
     hatchClip(g, (c) => c.rect(0, 280, bx, 1140), F.rgba(C.harbor, 0.18), 18, -0.7, 2); hatchClip(g, (c) => c.rect(bx, 280, W, 1140), F.rgba(C.red, 0.16), 18, 0.7, 2);
+    const scene = String(s.kv.scene || "").trim() || (/\b(ice|frozen|froze)\b/i.test(s.text) ? "ice" : /\b(road|highway|bridge|drive|car|cars|truck|trucks|checkpoint|customs)\b/i.test(s.text) ? "road" : "town");
+    if (scene !== "town") {   // the road crosses the line: a frozen lake with cracks, or tarmac with a gate
+      const ice = scene === "ice", ry = 800, rx = (x) => ry + Math.sin(x * 0.004) * 90, line = []; for (let x = -200; x <= W + 200; x += 30) line.push([x, rx(x)]);
+      if (ice) { g.fillStyle = F.mix(C.paper, "#FFFFFF", 0.55); g.fillRect(-200, 280, W + 400, 1140); F.each(16, 11, (i, a, b, c2) => { const x = a * W, y = 330 + b * 1040, q = 60 + c2 * 150, r = i * 1.7; F.stroke(g, [[x, y], [x + Math.cos(r) * q, y + Math.sin(r) * q * 0.6], [x + Math.cos(r + 0.7) * q * 1.6, y + Math.sin(r + 0.7) * q]], F.rgba(C.harbor, 0.55), 3); }); F.stroke(g, line, F.rgba(C.navy, 0.25), 290); }
+      F.stroke(g, line, ice ? F.mix(C.harbor, "#FFFFFF", 0.62) : C.navy, ice ? 270 : 250); F.stroke(g, line, "#FFFFFF", 8, 1, { dash: [44, 40] });
+      const car = (x, y, dir, col, k) => { const an = Math.atan(Math.cos(x * 0.004) * 0.36); g.save(); g.translate(x, y); g.rotate(an + (dir < 0 ? Math.PI : 0)); g.scale(k, k);
+        g.fillStyle = F.rgba(C.navy, 0.25); F.rrect(g, -84, -42, 180, 96, 24); g.fill(); g.fillStyle = col; F.rrect(g, -90, -48, 180, 96, 26); g.fill(); g.strokeStyle = C.navy; g.lineWidth = 5; g.stroke();
+        g.fillStyle = F.mix(C.paper, "#FFFFFF", 0.4); F.rrect(g, -34, -36, 78, 72, 14); g.fill(); g.stroke(); g.fillStyle = "#FFE9A8"; g.fillRect(80, -36, 12, 18); g.fillRect(80, 18, 12, 18); g.restore(); };
+      const u = t - s.t0; for (let i = 0; i < 3; i++) { const x = ((u * 330 + i * 620 + 420) % 1760) - 340; car(x, rx(x) + 66, 1, [C.red, "#FFFFFF", C.sand][i], 1); const x2 = W + 340 - ((u * 260 + i * 700 + 160) % 1760); car(x2, rx(x2) - 66, -1, [C.harbor, C.sand, "#FFFFFF"][i], 0.95); }
+      if (!ice) for (const q of [-1, 1]) { g.fillStyle = "#FFFFFF"; g.strokeStyle = C.navy; g.lineWidth = 5; F.rrect(g, bx - 60 + q * 10, ry + q * 235 - 50, 120, 100, 14); g.fill(); g.stroke(); }
+    } else {
     // tables: the border cuts straight through them
-    const tables = [[W / 2 - 10, 560], [W / 2 + 80, 980]];
-    for (const [tx, ty] of tables) { F.circle(g, tx, ty, 150, "#FFFFFF", C.navy, 5); F.each(6, tx, (i) => { const a = (i / 6) * TAU; F.circle(g, tx + Math.cos(a) * 95, ty + Math.sin(a) * 95, 30, C.sand, C.navy, 3); }); }
+      const tables = [[W / 2 - 10, 560], [W / 2 + 80, 980]];
+      for (const [tx, ty] of tables) { F.circle(g, tx, ty, 150, "#FFFFFF", C.navy, 5); F.each(6, tx, (i) => { const a = (i / 6) * TAU; F.circle(g, tx + Math.cos(a) * 95, ty + Math.sin(a) * 95, 30, C.sand, C.navy, 3); }); }
+    }
     const bl = []; for (let y = 280; y <= 1420; y += 20) bl.push([wig(y), y]);
     F.stroke(g, bl, C.red, 8, F.tw(t, s.t0, s.t0 + 1.2), { dash: [26, 16] });
+    if (scene === "town") {
     // diners: heads seen from above, shuffle across the line at the cue
     const mv = F.tw(t, F.cueText(s, "moved", F.lerp(sp0, sp1, 0.55)), F.cueText(s, "moved", F.lerp(sp0, sp1, 0.55)) + 1.6, E.io3);
     F.each(7, 5, (i, a, b) => { const y = 470 + i * 110 + (b - 0.5) * 40, x0 = 210 + a * 150, x1 = bx + 120 + a * 200; const x = F.lerp(x0, x1, F.clamp(mv * 1.4 - i * 0.06));
       F.circle(g, x + 6, y + 6, 34, F.rgba(C.navy, 0.2)); F.circle(g, x, y, 34, i % 2 ? C.navy : C.harbor); F.circle(g, x - 8, y - 8, 10, F.rgba("#fff", 0.35)); });
+    }
     g.restore();
-    if (A) tag(g, A, 270, 330, F.seg(t, s.t0 + 0.5, s.t0 + 1.2), C.harbor, 34); if (B) tag(g, B, W - 270, 330, F.seg(t, s.t0 + 0.7, s.t0 + 1.4), C.red, 34);
+    // each name keeps to its own half of the page, so a long one never runs into the other
+    const half = (txt, x, p, col) => { const o = { family: FONT.d, size: 34, weight: 800, ls: 4 }, ws = txt.toUpperCase().split(" "), rows = []; for (const w of ws) { const q = rows.length ? rows[rows.length - 1] + " " + w : w; if (rows.length && F.measure(g, q, o) > 420) rows.push(w); else if (rows.length) rows[rows.length - 1] = q; else rows.push(w); }
+      if (p > 0) rows.forEach((r, k) => F.text(g, F.typed(r, p), x, 330 + k * 42, { ...o, size: F.fit(g, r, 440, o), color: col, align: "center", stroke: C.paper, lw: 10 })); };
+    if (A) half(A, 270, F.seg(t, s.t0 + 0.2, s.t0 + 0.8), C.harbor); if (B) half(B, W - 270, F.seg(t, s.t0 + 0.3, s.t0 + 0.9), C.red);
     // closing-time clock
-    const cp = F.seg(t, sp0 + 0.8, sp0 + 1.4); if (cp > 0) { g.save(); g.globalAlpha = cp; g.translate(W - 180, 1270); F.circle(g, 0, 0, 74, C.paper, C.navy, 5);
+    const cp = !F.look || (scene === "town" && /\b(clos\w+|hours?|midnight|o'clock|time zones?)\b/i.test(s.text)) ? F.seg(t, sp0 + 0.8, sp0 + 1.4) : 0; if (cp > 0) { g.save(); g.globalAlpha = cp; g.translate(W - 180, 1270); F.circle(g, 0, 0, 74, C.paper, C.navy, 5);
       const hh = (t * 0.6) % TAU; F.stroke(g, [[0, 0], [Math.cos(hh - 1.6) * 52, Math.sin(hh - 1.6) * 52]], C.red, 6); F.stroke(g, [[0, 0], [Math.cos(-0.6) * 36, Math.sin(-0.6) * 36]], C.navy, 7); g.restore(); }
   };
   /** [reveal: 26 Pieces, One Town ; n=26] — every piece lights up, then the map pulls back to the region */
@@ -277,7 +306,7 @@
     const z = F.lerp(1.08, 1.0, E.out3(F.seg(t, s.t0, s.t0 + 1.2))) * F.lerp(1, 1.04, e.p);
     g.save(); g.translate(W / 2, CY); g.scale(z, z); g.translate(-W / 2, -CY);
     land(g, key, V.proj, F.seg(t, s.t0, s.t0 + 0.6));
-    focus.map(byName).filter(Boolean).forEach((f, k) => { const rs = rings(`${key}:f${k}`, f, V.proj); g.save(); g.beginPath(); ringsPath(rs)(g); g.fillStyle = C.paper; g.fill(); g.restore();
+    focus.map(byName).filter(Boolean).forEach((f, k) => { const rs = rings(`${key}:f${k}`, f, V.proj), q = sides(focus)(f.properties.name, k); g.save(); g.beginPath(); ringsPath(rs)(g); g.fillStyle = F.look ? F.mix(C.paper, q ? C.harbor : F.mix(C.red, C.paper, 0.3), q ? 0.45 : 0.55) : C.paper; g.fill(); g.restore();
       hatchClip(g, ringsPath(rs), F.rgba(k ? C.harbor : C.red, 0.4), 12, k ? -0.7 : 0.7, 2, F.seg(t, s.t0 + 0.3, s.t0 + 1.3)); plot(g, rs, C.navy, 3, F.seg(t, s.t0, s.t0 + 1.2)); });
     const dp = F.tw(t, sp0 + 0.3, F.lerp(sp0, sp1, 0.8), E.io2);
     if (V.pts.length > 1) {
@@ -337,11 +366,11 @@
     g.save(); g.translate(W / 2, CY); g.scale(z, z); g.translate(-W / 2, -CY);
     land(g, key, V.proj, F.seg(t, s.t0, s.t0 + 0.6));
     fs.forEach((f, k) => { const at = F.cueText(s, f.properties.name, F.lerp(sp0, sp1, 0.2 + 0.5 * k / Math.max(1, fs.length))), rs = rings(`${key}:${k}`, f, V.proj);
-      g.save(); g.beginPath(); ringsPath(rs)(g); g.fillStyle = C.paper; g.fill(); g.restore();
-      hatchClip(g, ringsPath(rs), F.rgba(k % 2 ? C.harbor : C.red, 0.55), 10, k % 2 ? -0.7 : 0.7, 2.5, F.seg(t, at, at + 0.8)); plot(g, rs, C.navy, 4, F.seg(t, at - 0.2, at + 0.8)); });
+      g.save(); g.beginPath(); ringsPath(rs)(g); const q = sides(focus)(f.properties.name, k); g.fillStyle = F.look ? F.mix(C.paper, q ? C.harbor : F.mix(C.red, C.paper, 0.3), (q ? 0.25 : 0.3) + (q ? 0.28 : 0.35) * F.seg(t, at - 0.1, at + 0.5)) : C.paper; g.fill(); g.restore();
+      hatchClip(g, ringsPath(rs), F.rgba(sides(focus)(f.properties.name, k) ? C.harbor : C.red, 0.55), 10, sides(focus)(f.properties.name, k) ? -0.7 : 0.7, 2.5, F.seg(t, at, at + 0.8)); plot(g, rs, C.navy, 4, F.seg(t, at - 0.2, at + 0.8)); });
     g.restore();
     fs.forEach((f, k) => { const at = F.cueText(s, f.properties.name, F.lerp(sp0, sp1, 0.2 + 0.5 * k / Math.max(1, fs.length))), [cx, cy] = V.proj(d3.geoCentroid(mainland(f))), [sx, sy] = safe(...zs(cx, cy, z));
-      tag(g, f.properties.name, sx, sy, F.seg(t, at + 0.3, at + 1.0), k % 2 ? C.harbor : C.red, 32); });
+      tag(g, f.properties.name, sx, sy, F.seg(t, at + 0.3, at + 1.0), F.look ? C.navy : k % 2 ? C.harbor : C.red, F.look ? 38 : 32); });
     tag(g, F.arg(s, 0, ""), W / 2, 300, F.seg(t, s.t0 + 0.2, s.t0 + 1.2), C.navy, 40);
     const l = F.arg(s, 1, ""); if (l) tag(g, l, W / 2, 1340, F.seg(t, F.lerp(sp0, sp1, 0.5), F.lerp(sp0, sp1, 0.5) + 1), C.red, 36);
     compass(g, W - 150, 360, t);
@@ -353,7 +382,7 @@
     const [lon, lat] = place(s) || withPlace[withPlace.length - 1] || [0, 20];
     const focus = list(F.kv(s, "focus", "")).concat(...prev.map((x) => list(F.kv(x, "focus", "")))).filter((v, k, a) => a.indexOf(v) === k).slice(0, 6);
     const p = F.tw(t, s.t0, F.lerp(sp0, sp1, 0.7), E.io3), sc = F.lerp(1500, 470, p), rot = F.lerp(0, -40, E.io2(F.seg(t, s.t0, s.t1)));
-    globe(g, t, lon, lat, rot, sc, 1, focus.map((n, k) => [n, k % 2 ? C.harbor : F.mix(C.red, C.paper, 0.3)]));
+    globe(g, t, lon, lat, rot, sc, 1, focus.map((n, k) => [n, sides(focus)(n, k) ? C.harbor : F.mix(C.red, C.paper, 0.3)]));
     const pr = d3.geoOrthographic().rotate([-lon - rot, -lat]).scale(sc).translate([W / 2, CY]).clipAngle(90), q = pr([lon, lat]);
     if (q && d3.geoDistance([lon, lat], [lon + rot, lat]) < 1.5) pin(g, q[0], q[1], F.seg(t, s.t0 + 0.2, s.t0 + 0.8), t, "", 56);
     tag(g, F.arg(s, 0, ""), W / 2, 330, F.seg(t, F.lerp(sp0, sp1, 0.4), F.lerp(sp0, sp1, 0.4) + 1.2), C.red, 46);

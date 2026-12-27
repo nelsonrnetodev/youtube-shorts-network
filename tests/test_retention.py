@@ -8,7 +8,7 @@ from core.agents import retention, roles, variety
 from core.agents.run import blocking
 from core.channels.channel_config import ROOT, load
 from core.production.motion import film_catalog as fc
-from core.production.motion.beats import LONGEST, beats, strong
+from core.production.motion.beats import LONGEST, WHOLE, beats, strong
 
 CHANNELS = sorted(fc.LOOKS)
 
@@ -113,3 +113,48 @@ def test_a_short_hop_is_not_drawn_on_an_empty_map():
     assert any("empty at that scale" in b for b in bad)
     _, _, ok = fc.review("ch07-maps", "route", "Maine to Africa | far ; from=-67.0,44.8 ; to=-9.6,31.5")
     assert not any("empty" in b for b in ok)
+
+
+@pytest.mark.parametrize("channel", CHANNELS)
+@pytest.mark.parametrize("n", range(1, 8))
+def test_words_charts_and_timelines_are_never_cropped(channel, n):
+    """2026-12-27: "nice" was shown as "nic", "7,000" lost its first digit and a chart was cut into strips of nothing."""
+    whole = WHOLE.get(channel, set())
+    assert whole <= set(fc.CATALOG[channel])
+    p = plan(channel, retention.example(channel)["scenes"], n)
+    for b in beats(p):
+        sc = next(s for s in p["scenes"] if s["start"] - 0.06 <= b["t0"] < s["end"])
+        if sc["type"] in whole:
+            assert b["view"] in ("wide", "near", "roll", "card", "mark", "invert"), (sc["type"], b["view"])
+            assert b["view"] != "card" or b.get("whole")
+        if channel in ("ch07-maps", "ch08-words"):
+            assert b["view"] != "bands"                                     # strips cut names in half
+
+
+def test_the_opening_changes_under_the_viewer_within_a_second():
+    from core.production.motion.film import second_blow
+    assert second_blow({"words": words("This part of your seat belt works once", 0.1, 0.3)}) == pytest.approx(1.0)
+    assert second_blow({"words": words("Slowly", 2.0)}) == 0.9              # nobody speaks yet: it still changes
+
+
+def test_every_name_the_writer_is_offered_is_really_drawn():
+    """A submarine film drew a sailing ship and a crowd: the names in the catalog must exist in the kit."""
+    kit = (ROOT / "motion/lib/film/ch05-history.js").read_text(encoding="utf-8")
+    for name in fc.PROP_API["ch05-history"]["native"]:
+        assert f"PLATES.{name} = " in kit, name
+    holo = (ROOT / "motion/lib/film/ch04-futuretech.js").read_text(encoding="utf-8")
+    for name in fc.PROP_API["ch04-futuretech"]["native"]:
+        assert f'"{name}"' in holo, name
+
+
+def test_every_font_face_is_loaded_before_it_is_drawn():
+    """2026-12-27: only one weight of each family was warmed, so the first caption could flash in a fallback letter."""
+    import inspect
+
+    from core.production.motion import film
+    assert "font-weight:{w};font-style:{st}" in inspect.getsource(film.design)
+
+
+def test_a_card_with_a_whole_picture_is_not_tilted_twice():
+    show = (ROOT / "motion/lib/film/show.js").read_text(encoding="utf-8")
+    assert "F.cardFrame" in show and "0.704" in show                        # the full width of the picture fits the card

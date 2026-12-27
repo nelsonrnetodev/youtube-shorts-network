@@ -79,8 +79,8 @@
   const SHAPE_ALIAS = [[/fusion|reactor|chamber|plasma|laser/, "chamber"], [/tokamak|torus|ring|stellarator/, "torus"], [/chip|processor|semiconductor|transistor|computer|cpu|gpu/, "chip"],
     [/qubit|quantum/, "qubit"], [/lock|encrypt|security|password|key/, "lock"], [/battery|cell|storage|energy storage/, "battery"], [/rocket|launch|spacecraft/, "rocket"],
     [/solar|panel|photovoltaic/, "panel"], [/dna|gene|crispr|genome|cell therapy/, "dna"], [/brain|neural|ai\b|artificial intelligence|neuron|implant/, "brain"],
-    [/screen|display|headset|phone|glasses|vr|ar\b/, "screen"], [/car|vehicle|truck|ev\b/, "car"], [/drone|aircraft|air taxi|plane/, "drone"], [/robot|humanoid|android/, "robot"], [/sphere|planet|globe/, "sphere"]];
-  const KNOWN_SHAPES = new Set(["torus", "chip", "qubit", "sphere", "chamber", "lock", "battery", "rocket", "panel", "dna", "brain", "screen", "car", "drone", "robot"]);
+    [/\b(smart|cell|mobile )?phones?\b/, "phone"], [/screen|display|headset|glasses|vr|ar\b/, "screen"], [/car|vehicle|truck|ev\b/, "car"], [/drone|aircraft|air taxi|plane/, "drone"], [/robot|humanoid|android/, "robot"], [/sphere|planet|globe/, "sphere"]];
+  const KNOWN_SHAPES = new Set(["torus", "chip", "qubit", "sphere", "chamber", "lock", "battery", "rocket", "panel", "dna", "brain", "screen", "phone", "car", "drone", "robot"]);
   /** obj= or the device's own name picks the shape; anything else is the generic lattice */
   const PTS = {};   // props: (P, R, ring, api) push [x, y, z] points (about ±300) into P
   const shapeOf = (obj, name) => { const o = String(obj || "").toLowerCase().trim(); if (KNOWN_SHAPES.has(o)) return o;
@@ -123,8 +123,15 @@
     } else if (name === "brain") {
       for (let k = 0; k < 1100; k++) { const a = R() * TAU, b = Math.acos(2 * R() - 1), side = a < Math.PI ? 1 : -1, w = 1 + 0.12 * Math.sin(b * 9) * Math.cos(a * 7);
         P.push([side * 30 + 230 * Math.sin(b) * Math.cos(a) * w, -40 + 170 * Math.cos(b) * w, 190 * Math.sin(b) * Math.sin(a) * w]); }
+    } else if (name === "phone") {   // two rounded faces, the edge between them, icons and the camera
+      const w = 165, h = 320, c = 44, edge = (z, kx) => {   // even steps along a rounded rectangle, so the long sides are as solid as the corners
+        const a = w * kx, b = h * kx, L1 = 2 * (a - c), L2 = 2 * (b - c), Q = c * TAU / 4, legs = [[L1, (q) => [-a + c + q, -b]], [Q, (q) => [a - c + c * Math.sin(q / c), -b + c - c * Math.cos(q / c)]], [L2, (q) => [a, -b + c + q]], [Q, (q) => [a - c + c * Math.cos(q / c), b - c + c * Math.sin(q / c)]], [L1, (q) => [a - c - q, b]], [Q, (q) => [-a + c - c * Math.sin(q / c), b - c + c * Math.cos(q / c)]], [L2, (q) => [-a, b - c - q]], [Q, (q) => [-a + c - c * Math.cos(q / c), -b + c - c * Math.sin(q / c)]]];
+        for (const [len, fn] of legs) for (let q = 0; q < len; q += 10) P.push([...fn(q), z]); };
+      for (const z of [-22, -8, 8, 22]) edge(z, 1); edge(-23, 0.92);
+      for (let i = 0; i < 4; i++) for (let j = 0; j < 6; j++) for (let q = 0; q < 16; q++) { const a = q / 16 * TAU, x = -108 + i * 72, y = -220 + j * 78; P.push([x + 24 * Math.sign(Math.cos(a)) * Math.sqrt(Math.abs(Math.cos(a))), y + 24 * Math.sign(Math.sin(a)) * Math.sqrt(Math.abs(Math.sin(a))), -24]); }
+      for (let m = 0; m <= 16; m++) P.push([-40 + m * 5, 282, -24]); ring(24, (a) => [-100 + c * 0.6 * Math.cos(a), -250 + c * 0.6 * Math.sin(a), 24]);
     } else if (name === "screen") {
-      for (let i = 0; i <= 30; i++) for (let j = 0; j <= 20; j++) if (i % 30 === 0 || j % 20 === 0 || (j % 4 === 0 && i % 2 === 0)) P.push([-300 + i * 20, -220 + j * 20, 0]);
+      for (let i = 0; i <= 60; i++) for (let j = 0; j <= 40; j++) if (i % 60 === 0 || j % 40 === 0 || (j % 4 === 0 && i > 6 && i < 54 - (j * 7) % 22)) P.push([-300 + i * 10, -220 + j * 10, 0]);
       for (let m = 0; m <= 30; m++) P.push([0, 180 + m * 4, 0], [-90 + m * 6, 300, 0]);
     } else if (name === "car") {
       for (let i = 0; i <= 40; i++) { const x = -320 + i * 16, top = Math.abs(x) < 150 ? -150 : -60; for (const z of [-120, 120]) { P.push([x, top, z], [x, 40, z]); } }
@@ -186,18 +193,18 @@
   };
   const view = (t, s, e, o = {}) => ({ yaw: (o.yaw || 0.5) + t * 0.35, pitch: F.lerp(o.p0 == null ? 0.55 : o.p0, o.p1 == null ? 0.3 : o.p1, E.io2(e.p)),
     z: F.lerp(o.z0 || 0.9, o.z1 || 1.12, E.io2(e.p)), cy: o.cy || CY, dz: 0 });
-  const outOf = (t, s) => F.seg(t, s.t1 - 0.45, s.t1 + 0.2);
+  const outOf = (t, s) => F.look ? F.seg(t, s.t1 - 0.12, s.t1 + 0.5) : F.seg(t, s.t1 - 0.45, s.t1 + 0.2);
 
   const shots = {};
   /** [device: Fusion | More out than in, not yet ; obj=chamber|torus|chip|qubit|lock|battery] */
   shots.device = (g, s, t, e) => {
     const [sp0] = F.spoken(s), obj = shapeOf(F.kv(s, "obj", ""), F.arg(s, 0, "")), first = s.i === 0;
     lab(g, t, { beam: F.tw(t, s.t0, s.t0 + 0.6, E.out2) });
-    const a = F.tw(t, s.t0 - 0.2, s.t0 + (first ? 1.2 : 1.6), E.lin), v = view(t, s, e, { z0: first ? 1.35 : 0.85, z1: first ? 1.0 : 1.15 });
+    const a = F.tw(t, s.t0 - (F.look ? 0.5 : 0.2), s.t0 + (F.look ? 0.8 : first ? 1.2 : 1.6), E.lin), v = view(t, s, e, { z0: first ? 1.35 : F.look ? 1.05 : 0.85, z1: first ? 1.0 : 1.2 });
     cloud(g, shape(obj), v, a, t, { out: outOf(t, s) });
     if (obj === "chamber") beams(g, v, F.seg(t, sp0 + 0.4, sp0 + 1.4), t);
     if (first) F.rise(g, F.arg(s, 0, ""), W / 2, 300, F.seg(t, s.t0 + 0.15, s.t0 + 0.8), { family: FONT.d, size: 104, weight: 700, color: C.lav, align: "center" });
-    const lp = F.seg(t, sp0 + 0.8, sp0 + 1.8);
+    const lp = F.arg(s, 1, "") ? F.seg(t, sp0 + 0.8, sp0 + 1.8) : 0;   // a leader line only when it leads to a label
     F.stroke(g, [[W / 2 + 200, CY - 180], [W / 2 + 300, CY - 300], [W - 90, CY - 300]], F.rgba(C.mint, 0.8), 2, lp);
     label(g, F.arg(s, 1, ""), W - 90, CY - 320, F.seg(t, sp0 + 1.2, sp0 + 2.4), C.mint, "right");
   };
@@ -249,7 +256,7 @@
     const lock = F.seg(t, sp0 + 1.6, sp0 + 1.9);
     holoNum(g, String(yr), W / 2, CY + 60, 210 * (1 + 0.12 * (1 - E.out3(lock))), lock > 0 ? C.mint : C.lav);
     if (lock > 0) { g.save(); g.globalCompositeOperation = "lighter"; g.strokeStyle = F.rgba(C.mint, 1 - lock); g.lineWidth = 8; F.circle(g, W / 2, CY, 330 + lock * 300, null, F.rgba(C.mint, 1 - lock), 8); g.restore(); }
-    label(g, F.arg(s, 1, ""), W / 2, CY + 230, F.seg(t, sp0 + 1.9, sp0 + 3.0), C.lav, "center");
+    label(g, F.arg(s, 1, ""), W / 2, CY + (F.look ? 420 : 230), F.seg(t, sp0 + (F.look ? 1.2 : 1.9), sp0 + (F.look ? 2 : 3.0)), C.lav, "center");
   };
   /** [energy: Laser light in | 2.05 | Fusion out | 3.15 ; unit=MJ ; year=2024] — light streams in and out of the core */
   shots.energy = (g, s, t, e) => {
@@ -288,7 +295,7 @@
     const [sp0, sp1] = F.spoken(s), a = F.pnum(F.arg(s, 0, "1"), 1), b = F.pnum(F.arg(s, 2, "1"), 1), unit = F.kv(s, "unit", "");
     const grow = F.tw(t, sp0 + 0.2, F.lerp(sp0, sp1, 0.6), E.io3), look = F.tw(t, sp0 + 0.3, F.lerp(sp0, sp1, 0.55), E.io2);
     const hz = 1010 + look * 200; lab(g, t, { hz, pad: false });
-    const base = 1290 + look * 40, top = 330, mxb = Math.max(Math.abs(a.v), Math.abs(b.v)) || 1, hA = Math.max(4, (base - top) * grow * Math.abs(a.v) / mxb), hB = Math.max(4, (base - top) * grow * Math.abs(b.v) / mxb);
+    const base = F.look ? 1120 + look * 40 : 1290 + look * 40, top = F.look ? 385 : 330, mxb = Math.max(Math.abs(a.v), Math.abs(b.v)) || 1, hA = Math.max(4, (base - top) * grow * Math.abs(a.v) / mxb), hB = Math.max(4, (base - top) * grow * Math.abs(b.v) / mxb);
     g.save(); g.globalCompositeOperation = "lighter";
     const col = (x, w, h, c) => {
       const gr = g.createLinearGradient(0, base, 0, base - h); gr.addColorStop(0, F.rgba(c, 0.55)); gr.addColorStop(1, F.rgba(c, 0.12));
@@ -300,10 +307,10 @@
     col(330, 260, hA, C.mag); col(780, 260, hB, C.mint);
     g.restore();
     const ca = a.v * F.tw(t, sp0 + 0.2, sp0 + 1.8, E.out3);
-    holoNum(g, `${F.num(ca, a.dec)}${a.tail}`, 330, Math.max(300, base - hA - 40), 92, C.mag);
-    const lab2 = (txt, x, p, c) => { if (p <= 0) return; g.save(); g.globalAlpha = p; const o = { family: FONT.n, size: 26, weight: 700, ls: 2 };
+    holoNum(g, `${F.num(ca, a.dec)}${a.tail}`, 330, Math.max(F.look ? 322 : 300, base - hA - 40), 92, C.mag);
+    const lab2 = (txt, x, p, c) => { if (p <= 0) return; g.save(); g.globalAlpha = p; const o = { family: FONT.n, size: F.look ? 44 : 26, weight: 700, ls: 2 };
       const z = F.fit(g, txt.toUpperCase(), 420, o); F.text(g, txt.toUpperCase(), x, base + 56, { ...o, size: z, color: c, align: "center" });
-      F.text(g, unit.toUpperCase(), x, base + 96, { ...o, size: 24, color: F.rgba(c, 0.7), align: "center" }); g.restore(); };
+      F.text(g, unit.toUpperCase(), x, base + (F.look ? 104 : 96), { ...o, size: F.look ? 34 : 24, color: F.rgba(c, 0.7), align: "center" }); g.restore(); };
     lab2(F.arg(s, 1, ""), 330, F.seg(t, sp0, sp0 + 1), C.mag);
     const bp = F.seg(t, sp0 + 1.2, sp0 + 1.8);
     holoNum(g, `${F.num(b.v, b.dec)}${b.tail}`, 780, base - hB - 40, 92, C.mint, bp);
