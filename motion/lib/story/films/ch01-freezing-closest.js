@@ -95,7 +95,7 @@ const dusk = x > t.low - 0.4 ? 0.9 * S.on(x, t.low - 0.2, t.never + 1, 0.9, 1) :
       { text: "+3 million miles", to: () => far.getWorldPosition(new T.Vector3()), from: t.three, until: t.sweat - 0.7, dy: -260, dx: 0, bg: "#FFD166" },
       { text: "leans toward", to: () => axisG.localToWorld(new T.Vector3(0, R * 1.45, 0)), from: t.toward, until: t.lands + 0.4, dy: -140, dx: 0, bg: "#FF6B5E", color: "#FFFFFF" },
       { text: "leans away", to: () => axisG.localToWorld(new T.Vector3(0, R * 1.45, 0)), from: t.leansAway - 0.3, until: t.low, dy: -140, dx: 0, bg: "#FF6B5E", color: "#FFFFFF" },
-      { text: "low sun,\nlong shadows", to: () => sun.getWorldPosition(new T.Vector3()), from: t.low + 0.9, until: t.graze + 0.6, dy: 250, dx: 40, bg: "#FFD166" }],
+      { text: "low sun", to: () => sun.getWorldPosition(new T.Vector3()), from: t.low + 0.9, until: t.graze + 0.6, dy: -260, dx: 40, bg: "#FFD166" }],
     over(g, x) {   // the month, riding on the planet
       const k = Math.max(S.on(x, t.ride + 0.25, t.three - 0.35, 0.3, 0.3), S.on(x, t.six - 0.4, t.leansAway - 0.25, 0.3, 0.3)); if (k <= 0) return; const a = angle(x) % TAU, m = MON[Math.floor((a / TAU * 12 + 0.5)) % 12], [px, py] = S.screen(planetAt().add(new T.Vector3(0, R + 6, 0)));
       const o = { family: S.font.d, size: 84, weight: S.font.dw, color: "#FFFFFF", align: "center", shadow: "rgba(0,0,0,0.6)", blur: 20, alpha: k }; S.F.text(g, m, clamp(px, 260, 760), clamp(py - 70, 330, 1250), o); },
