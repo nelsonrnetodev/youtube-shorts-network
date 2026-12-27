@@ -1,0 +1,14 @@
+{
+ "source": "OpenAI gpt-4o-mini-tts, stock voice 'shimmer'",
+ "provider": "openai",
+ "model": "gpt-4o-mini-tts",
+ "voice": "shimmer",
+ "timing_source": "transcription",
+ "characters": 635,
+ "cache": "data/narration/795aff03158985ef.raw.mp3",
+ "kind": "ai_voice",
+ "script": "/home/runner/work/youtube-shorts-network/youtube-shorts-network/channels/ch08-words/scripts/auto/2026-12-27-1-which-everyday-word-began-as-damage-at-sea.md",
+ "duration_s": 43.87,
+ "engine": "OpenMotion native (HyperFrames 0.9.7 + GSAP 3.15.0)",
+ "inputs_sha": "f70d838606a8773e84090502ccb461d0acc2b555c3cdaaf52180fa509c78b070"
+}
