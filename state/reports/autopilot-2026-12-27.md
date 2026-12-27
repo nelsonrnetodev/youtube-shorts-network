@@ -103,3 +103,49 @@
 - ch08-words: today 20:00: EMPTY · published 10, qa_failed 1, rejected 1, scripted 1
 - ch09-horror: today 20:00: EMPTY · published 9, qa_failed 1, rejected 1, scripted 1
 - ch10-psychology: today 20:00: EMPTY · published 9, qa_failed 1, scripted 1
+
+---
+
+## Step at 12:11 UTC
+
+# Autopilot run — 2026-12-27
+
+## Intake
+
+- no new script files
+
+## Agents
+
+- no new drafts from the agents
+- Shorts still to write (free slots today, minus those in hand): ch01-space 0, ch02-engineering 0, ch03-business 0, ch04-futuretech 0, ch05-history 0, ch06-food 0, ch07-maps 0, ch08-words 0, ch09-horror 0, ch10-psychology 0
+
+## Produce
+
+- video 116 (ch03-business): rendered renders/ch03-business/2026-12-27-1-he-paid-100-000-to-a-company-that-didn-t-exist.mp4 ($0.018, OpenAI voice cedar: no OpenRouter credit)
+- render limit (1) reached; 7 left for tomorrow
+
+## QA
+
+- video 116: passed — waiting for your sign-off
+- video 116: approved automatically — automated (P-26): reviewer agent claude-code (opus) + QA gate
+
+## Schedule
+
+- ch03-business video 116 -> 2026-12-27T23:00:00Z He Paid $100,000 to a Company That Didn't Exist
+
+## Publish
+
+- OK live video 116 ch03-business 2026-12-27T23:00:00Z L4kf8yU05zc
+
+## Today
+
+- ch01-space: today 20:00: filled · published 12, qa_failed 3
+- ch02-engineering: today 20:00: filled · published 12
+- ch03-business: today 20:00: filled · published 10, rejected 1
+- ch04-futuretech: today 20:00: EMPTY · published 11, scripted 1
+- ch05-history: today 20:00: EMPTY · published 10, qa_failed 1, rejected 1, scripted 1
+- ch06-food: today 20:00: EMPTY · published 9, qa_failed 1, scripted 1
+- ch07-maps: today 20:00: EMPTY · published 10, qa_failed 1, rejected 1, scripted 1
+- ch08-words: today 20:00: EMPTY · published 10, qa_failed 1, rejected 1, scripted 1
+- ch09-horror: today 20:00: EMPTY · published 9, qa_failed 1, rejected 1, scripted 1
+- ch10-psychology: today 20:00: EMPTY · published 9, qa_failed 1, scripted 1
