@@ -152,12 +152,12 @@
   /** the title, over the first seconds of the story, while the picture already moves */
   const title = (g, text, until, t) => {
     const a = 1 - E.io2(F.seg(t, until - 0.35, until)); if (a <= 0 || !text) return; const o = { family: S.font.d, weight: S.font.dw, size: 104 }, rows = String(text).split("\n"); while (rows.some((r) => F.measure(g, r, o) > W - 210) && o.size > 50) o.size -= 2;
-    g.save(); g.globalAlpha = a; rows.forEach((r, k) => { const p = k ? E.out3(F.seg(t, 0.05 + k * 0.16, 0.45 + k * 0.16)) : 1; F.text(g, r, 80, 330 + k * o.size * 1.08 + (1 - p) * 40, { ...o, color: k % 2 ? S.hi : S.ink, alpha: p, shadow: "rgba(0,0,0,0.55)", blur: 26, stroke: "rgba(10,12,24,0.35)", lw: 8 }); }); g.restore();
+    g.save(); g.globalAlpha = a; rows.forEach((r, k) => { const p = k ? E.out3(F.seg(t, 0.05 + k * 0.16, 0.45 + k * 0.16)) : 1; F.text(g, r, 80, 330 + k * o.size * 1.08 + (1 - p) * 40, { ...o, color: k % 2 ? S.hi : S.ink, alpha: p, shadow: "rgba(0,0,0,0.55)", blur: 26, stroke: "rgba(10,12,24,0.6)", lw: 11 }); }); g.restore();
   };
   const subscribe = (g, t) => {
     const s = D.shots[D.shots.length - 1]; if (s.kind !== "follow" || t < s.t0) return; const p = E.back(F.seg(t, s.t0 + 0.1, s.t0 + 0.6)), press = q("subscribe") + 0.75, done = t > press, sq = 1 - 0.07 * Math.max(0, 1 - Math.abs(t - press) / 0.14);
-    const label = done ? "Subscribed" : "Subscribe", o = { family: S.font.t, size: 58, weight: S.font.tw }, w = F.measure(g, "Subscribed", o) + 150, h = 128;
-    g.save(); g.globalAlpha = F.seg(t, s.t0 + 0.1, s.t0 + 0.3); g.translate(W / 2 - 40, 1240); g.scale(p * sq, p * sq); F.text(g, D.name, 0, -100, { family: S.font.d, size: 66, weight: S.font.dw, color: S.ink, align: "center", shadow: "rgba(0,0,0,0.6)", blur: 22 });
+    const label = done ? "Subscribed" : "Subscribe", o = { family: S.font.t, size: 58, weight: S.font.tw }, w = F.measure(g, "Subscribed", o) + 150, h = 116;
+    g.save(); g.globalAlpha = F.seg(t, s.t0 + 0.1, s.t0 + 0.3); g.translate(W / 2 - 40, 1306); g.scale(p * sq, p * sq); F.text(g, D.name, 0, -84, { family: S.font.d, size: 60, weight: S.font.dw, color: S.ink, align: "center", shadow: "rgba(0,0,0,0.6)", blur: 22 });
     g.shadowColor = "rgba(0,0,0,0.35)"; g.shadowBlur = 26; g.shadowOffsetY = 8; g.fillStyle = done ? "#FFFFFF" : "#F0142F"; F.rrect(g, -w / 2, -h / 2, w, h, 64); g.fill(); g.shadowColor = "transparent";
     const c = done ? "#15171F" : "#FFFFFF", r = done ? Math.sin((t - press) * 22) * 0.35 * Math.exp(-(t - press) * 3) : 0; g.save(); g.translate(-w / 2 + 66, 0); g.rotate(r); g.fillStyle = c; g.beginPath(); g.moveTo(-24, 14); g.quadraticCurveTo(-17, 4, -17, -8); g.arc(0, -8, 17, Math.PI, 0); g.quadraticCurveTo(17, 4, 24, 14); g.closePath(); g.fill(); F.circle(g, 0, 20, 7, c); F.circle(g, 0, -27, 4.5, c); g.restore();
     F.text(g, label, 34, 21, { ...o, color: c, align: "center" }); g.restore();

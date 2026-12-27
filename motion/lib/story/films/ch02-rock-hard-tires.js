@@ -16,13 +16,15 @@ STORY((S, q) => {
   const clouds = [0, 1, 2, 3, 4, 5, 6, 7].map((k) => S.add(at(S.cloud(3 + (k % 3)), [-20 + k * 26, 20 + (k % 3) * 5, -60])));
   S.add(at(S.house({ wall: "#F6D9B2", roof: "#B8503C" }), [-1.5, 0, -5.2]), at(S.fence(8), [2.6, 0, -3.4]));
   // a finish line, on the stones
-  const FIN = 131, gate = group(at(cyl(0.09, 0.09, 4, "#E8E4DA"), [0, 2, -2.8]), at(cyl(0.09, 0.09, 4, "#E8E4DA"), [0, 2, 2.8]), at(S.board(5.7, 0.8, (g, w, h) => { g.fillStyle = "#E4472E"; g.fillRect(0, 0, w, h); S.F.text(g, "FINISH", w / 2, h * 0.74, { family: S.font.d, weight: S.font.dw, size: h * 0.7, color: "#FFF", align: "center", free: true }); }, {}), [0.05, 3.7, 0], [0, Math.PI / 2, 0])); S.add(at(gate, [FIN, 0, 0]));
+  const FIN = 131, gate = group(at(cyl(0.09, 0.09, 3.4, "#E8E4DA"), [0, 1.7, -2.8]), at(cyl(0.09, 0.09, 3.4, "#E8E4DA"), [0, 1.7, 2.8]), at(S.board(5.7, 0.8, (g, w, h) => { g.fillStyle = "#E4472E"; g.fillRect(0, 0, w, h); S.F.text(g, "FINISH", w / 2, h * 0.74, { family: S.font.d, weight: S.font.dw, size: h * 0.7, color: "#FFF", align: "center", free: true }); }, { lit: false }), [0.05, 2.95, 0], [0, Math.PI / 2, 0])); S.add(at(gate, [FIN, 0, 0]));
   // ---- a bicycle that faces +x; tire soft or hard. wheel radius 0.36
   const RW = 0.36, bike = (col, tire) => {
-    const g = group(), fr = group(); g.add(S.contact(2, 0.5)); g.children[0].position.x = 0; g.add(fr); const wheel = (x) => { const w = group(), sq = group(), tr = ring(RW - 0.05, 0.052, tire, { seg: 48 }); sq.add(tr); w.add(sq, ring(RW - 0.1, 0.014, "#D5DAE2"), at(cyl(0.035, 0.035, 0.1, "#8D94A3"), null, [Math.PI / 2, 0, 0])); const sp = group(); for (let k = 0; k < 9; k++) sp.add(at(cyl(0.004, 0.004, (RW - 0.1) * 2, "#C9CED6", { seg: 5, cast: false }), null, [0, 0, k / 9 * Math.PI])); w.add(sp); w.sp = sp; w.sq = sq; w.tr = tr; at(w, [x, RW, 0]); g.add(w); return w; };
+    const g = group(), fr = group(); g.add(S.contact(2, 0.5)); g.children[0].position.x = 0; g.add(fr); const wheel = (x) => { const w = group(), sq = group(), tr = ring(RW - 0.05, 0.052, tire, { seg: 48 }); sq.add(tr); w.add(sq, ring(RW - 0.1, 0.014, "#D5DAE2"), at(cyl(0.035, 0.035, 0.1, "#8D94A3"), null, [Math.PI / 2, 0, 0])); const sp = group(); for (let k = 0; k < 9; k++) sp.add(at(cyl(0.004, 0.004, (RW - 0.1) * 2, "#C9CED6", { seg: 5, cast: false }), null, [0, 0, k / 9 * Math.PI])); w.add(sp); w.sp = sp; w.sq = sq; w.tr = tr; w.tp = tr.geometry.attributes.position; w.t0 = w.tp.array.slice(); at(w, [x, RW, 0]); g.add(w); return w; };
     const bw = wheel(-0.52), fw = wheel(0.56), P = { bb: [-0.06, 0.34, 0], seat: [-0.2, 0.86, 0], head: [0.4, 0.86, 0], back: [-0.52, RW, 0], front: [0.56, RW, 0] }, bar = (a, b, r = 0.026, c = col) => tube([a, [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2, (a[2] + b[2]) / 2], b], r, c, { n: 4 });
     fr.add(bar(P.bb, P.seat), bar(P.bb, P.head), bar([-0.18, 0.8, 0], [0.39, 0.82, 0]), bar(P.back, [-0.19, 0.78, 0], 0.017), bar(P.back, P.bb, 0.017), bar(P.head, P.front, 0.022), bar([0.4, 0.84, 0], [0.38, 1.0, 0], 0.02, "#2B2F3A"), at(cyl(0.02, 0.02, 0.5, "#2B2F3A"), [0.4, 1.0, 0], [Math.PI / 2, 0, 0]), at(ball(0.1, "#2B2F3A", { s: [1.5, 0.42, 0.95] }), [-0.21, 0.9, 0]));
     const cr = group(at(cyl(0.07, 0.07, 0.02, "#C9CED6"), null, [Math.PI / 2, 0, 0]), at(box(0.03, 0.17, 0.02, "#8D94A3", { r: 0.008 }), [0, 0.085, 0.07]), at(box(0.03, 0.17, 0.02, "#8D94A3", { r: 0.008 }), [0, -0.085, -0.07]), at(box(0.09, 0.02, 0.08, "#2B2F3A", { r: 0.008 }), [0, 0.17, 0.12]), at(box(0.09, 0.02, 0.08, "#2B2F3A", { r: 0.008 }), [0, -0.17, -0.12])); at(cr, P.bb); fr.add(cr); g.fr = fr; g.bw = bw; g.fw = fw; g.cr = cr; g.P = P; return g; };
+  // a tire pressed on the road by c metres: a flat foot below, bulging to the sides
+  const press = (w, c) => { const a = w.tp.array, b = w.t0, h = RW + 0.002 - c; for (let i = 0; i < a.length; i += 3) { const y = b[i + 1], k = clamp((-y - h + 0.09) / 0.12) * clamp(c * 14); a[i + 1] = Math.max(y, -h); a[i] = b[i] * (1 + 0.12 * k); a[i + 2] = b[i + 2] * (1 + 0.75 * k); } w.tp.needsUpdate = true; };
   const mine = bike("#E4472E", "#23252D"), hers = bike("#2BA6A0", "#7A5138"); S.add(mine, hers);
   const me = S.person({ shirt: "#FFC93C", pants: "#2F4B7C", hat: ["helmet", "#E4472E"], hair: "#4A2F22", short: true, shoes: "#F4F1E6" }), she = S.person({ skin: "#C98A5E", shirt: "#7A5CC4", pants: "#27424B", hat: ["helmet", "#F4F1E6"], hair: "#2B1B14", style: "pony", short: true, shoes: "#F4B942" }); S.add(me.root, she.root);
   const pump = group(at(cyl(0.045, 0.045, 0.5, "#3D7DD8"), [0, 0.25, 0]), at(box(0.24, 0.03, 0.1, "#2B2F3A", { r: 0.01 }), [0, 0.015, 0])), handle = group(at(cyl(0.013, 0.013, 0.4, "#C9CED6"), [0, -0.2, 0]), at(cyl(0.022, 0.022, 0.32, "#2B2F3A"), null, [Math.PI / 2, 0, 0])); pump.add(handle); S.add(at(pump, [-0.98, 0, 0.35])); S.add(tube([[-0.96, 0.06, 0.33], [-0.8, 0.03, 0.42], [-0.64, 0.05, 0.25], [-0.56, 0.1, 0.06]], 0.012, "#2B2F3A"));
@@ -31,10 +33,10 @@ STORY((S, q) => {
   // ---- the race: positions along the road
   const start = t.fly - 0.55, v = (x, ks) => S.keys(x, ks);
   const mineX = [[start, 0, E.in2], [t.finish, 40, E.lin], [t.endw + 0.1, END - 1.5, E.lin], [t.soft, 92, E.lin], [t.her, 107.5, E.lin], [t.too, 118, E.lin], [t.ride + 0.6, FIN - 3.0, E.out2], [q.total, FIN - 2.4, E.lin]];
-  const herX = [[start, 0, E.in2], [t.finish, 33.5, E.lin], [t.endw + 0.1, END - 9, E.lin], [t.soft, 83, E.lin], [t.her, 102.5, E.lin], [t.too, 121, E.lin], [t.ride + 0.6, FIN - 0.2, E.out2], [q.total, FIN + 0.2, E.lin]];
+  const herX = [[start, 1.9, E.in2], [t.finish, 33.5, E.lin], [t.endw + 0.1, END - 9, E.lin], [t.soft, 83, E.lin], [t.her, 102.5, E.lin], [t.too, 121, E.lin], [t.ride + 0.6, FIN - 0.2, E.out2], [q.total, FIN + 0.2, E.lin]];
   const pose = (b, p, x, X, soft, tm) => {
     const rough = stone(X), nz = (k) => S.noise(X * 1.7, k * 9.1, 3) - 0.0, amp = rough * (soft ? 0.018 : 0.085), hop = Math.abs(nz(1)) * amp, tilt = nz(2) * amp * 1.1, wob = nz(3) * amp * 0.8;
-    b.position.set(X, 0.03 * 1 + hop + rough * 0.03, b.lane); b.rotation.set(wob, 0, tilt); [b.bw, b.fw].forEach((w, k) => { w.sp.rotation.z = -X / RW; const s = soft ? 0.05 + rough * 0.1 * Math.abs(nz(4 + k)) : 0.008; w.sq.scale.set(1 + s * 0.45, 1 - s, 1 + s * 1.4); w.sq.position.y = -s * 0.1; }); b.cr.rotation.z = -X / RW * 0.42;
+    const foot = (k) => 0.05 + 0.022 * Math.sin(tm * 5) * (tm < start ? 1 : 0) + rough * 0.03 * nz(4 + k); b.position.set(X, 0.03 * 1 + hop + rough * 0.03 - (soft ? 0.05 + (tm < start ? 0.022 * Math.sin(tm * 5) : 0) : 0), b.lane); b.rotation.set(wob, 0, tilt); [b.bw, b.fw].forEach((w, k) => { w.sp.rotation.z = -X / RW; press(w, soft ? foot(k) : 0.004); }); b.cr.rotation.z = -X / RW * 0.42;
     if (tm < start - 0.1 && b === mine) return; const seat = S.world(b, -0.2, 0.97, 0), a = X / RW * 0.42; p.root.position.copy(seat); p.root.position.y -= 0.56 - 0.0 + 0; const jig = rough * (soft ? 0.006 : 0.05) * nz(6) * 1.4; p.root.position.y += jig; p.root.rotation.set(0, Math.PI / 2, 0);
     p.act(tm, [[0, () => ({ sp: 0.62 + jig * 1.5, hx: -0.42 + jig * 3, hz: rough * (soft ? 0.02 : 0.16) * nz(7), sz: rough * (soft ? 0.01 : 0.06) * nz(8), lL: 1.0, kL: 1.2, lR: 1.0, kR: 1.2, aLf: 1.2, aRf: 1.2, eL: 0.2, eR: 0.2 })]]);
     p.reach("L", S.world(b, 0.4, 1.03, -0.19)); p.reach("R", S.world(b, 0.4, 1.03, 0.19));
@@ -44,22 +46,22 @@ STORY((S, q) => {
   let meNow = 0, herNow = 0; const mid = (dx, y, z = 0, w = 1) => () => new T.Vector3(lerp(herNow, meNow, w) + dx, y, z);
   const cam = [
     { t: 0, at: [-0.5, 0.98, 0.5], az: 0.12, el: 0.1, d: 4.7, f: 36 },
-    { t: t.beat, at: [-0.35, 0.95, 0.3], az: 0.3, el: 0.12, d: 5.2 },
-    { t: t.hers + 0.5, at: [-0.4, 0.42, -0.75], az: -2.75, el: 0.1, d: 3.1, e: E.io2 },
-    { t: t.waste + 0.5, at: [-0.5, 0.28, -0.75], az: -2.9, el: 0.05, d: 2.1 },
-    { t: t.barely + 0.4, at: [-0.5, 0.3, 0.75], az: -0.25, el: 0.06, d: 2.5, e: E.io2 },
-    { t: t.fly + 0.5, at: mid(0.1, 0.95), az: 0.95, el: 0.12, d: 6.0 },
+    { t: t.beat, at: [0.4, 1.0, 0.0], az: 0.12, el: 0.12, d: 10.2 },
+    { t: t.hers + 0.5, at: [1.8, 0.92, -0.75], az: 0.1, el: 0.07, d: 4.6, e: E.io2 }, { t: t.squash, at: [1.4, 0.26, -0.75], az: 0.22, el: 0.04, d: 1.75 },
+    { t: t.barely - 1.0, at: [1.4, 0.25, -0.75], az: 0.3, el: 0.04, d: 1.6 },
+    { t: t.barely - 0.2, at: [0.56, 0.26, 0.75], az: 0.22, el: 0.04, d: 1.75, e: E.io2 }, { t: start + 0.1, at: () => new T.Vector3(meNow + 0.56, 0.3, 0.75), az: 0.3, el: 0.05, d: 1.8 },
+    { t: t.fly + 0.9, at: mid(0.1, 0.95), az: 0.95, el: 0.12, d: 6.0 },
     { t: t.finish, at: mid(-1.0, 1.0, 0), az: 1.16, el: 0.14, d: 7.4, e: E.lin },
-    { t: t.endw, at: mid(0.1, 0.8, 0.6), az: 0.7, el: 0.14, d: 5.2 },
-    { t: t.throws, at: mid(-0.25, 0.55, 0.7), az: 0.18, el: 0.07, d: 3.9 },
-    { t: t.saddle, at: mid(-0.05, 0.8, 0.7), az: 0.3, el: 0.06, d: 3.9 },
+    { t: t.endw, at: mid(0.1, 0.95, 0.6), az: 0.7, el: 0.14, d: 6.4 },
+    { t: t.throws, at: mid(-0.1, 0.95, 0.7), az: 0.18, el: 0.07, d: 5.0 },
+    { t: t.saddle, at: mid(-0.05, 1.05, 0.7), az: 0.3, el: 0.06, d: 4.6 },
     { t: t.youw, at: mid(0.0, 1.3, 0.7), az: 0.8, el: 0.04, d: 3.6 },
     { t: t.shake + 1.4, at: mid(0.0, 1.2, 0.6), az: 1.0, el: 0.05, d: 3.9 },
-    { t: t.her + 0.3, at: mid(-1.6, 0.7, 0, 0.85), az: 1.1, el: 0.1, d: 6.2 },
-    { t: t.past + 0.5, at: mid(0.0, 0.95, 0, 0.5), az: 1.3, el: 0.12, d: 7.4 },
+    { t: t.her - 0.1, at: () => new T.Vector3(herNow + 0.3, 0.75, -0.75), az: 2.35, el: 0.08, d: 3.6, e: E.io3 }, { t: t.past - 0.5, at: () => new T.Vector3(herNow + 0.45, 0.6, -0.75), az: 2.2, el: 0.06, d: 3.0 },
+    { t: t.past + 0.7, at: mid(0.0, 0.95, 0, 0.5), az: 1.75, el: 0.12, d: 7.4 },
     { t: t.too + 0.6, at: mid(0.0, 1.0, 0, 0.45), az: 1.42, el: 0.12, d: 8.4 },
-    { t: t.ride, at: mid(0.0, 1.25, 0, 0.45), az: 1.36, el: 0.1, d: 8.8 },
-    { t: q.total, at: mid(0.0, 0.75, 0, 0.36), az: 1.34, el: 0.1, d: 8.6 }];
+    { t: t.ride, at: mid(0.0, 1.45, 0, 0.45), az: 1.5, el: 0.07, d: 10.4 },
+    { t: q.total, at: mid(0.0, 1.3, 0, 0.45), az: 1.5, el: 0.07, d: 9.6 }];
   S.sky("#4BA7F0", "#E4F4FF", 0.7); S.fog("#D6ECFA", 45, 190);
   return {
     title: "You pumped your\ntires rock hard.\nBig mistake?", titleUntil: t.beat + 0.1, camera: cam,
@@ -74,9 +76,9 @@ STORY((S, q) => {
       const path = [[-0.52, 0.05], [-0.52, 0.36], [-0.3, 0.6], [-0.2, 0.92], [-0.14, 1.2]], tt = [t.throws, t.up, t.frame, t.saddle, t.youw]; kick.forEach((m, k) => { const y = x - k * 0.09; let i = 0; while (i < 3 && y > tt[i + 1]) i++; const p = E.io2(S.seg(y, tt[i], Math.min(tt[i + 1], tt[i] + 0.55))), a = S.on(x, t.throws, t.youw + 0.4, 0.2, 0.5); m.visible = a > 0.01; const c = S.world(mine, lerp(path[i][0], path[i + 1][0], p), lerp(path[i][1], path[i + 1][1], p), 0.02 + k * 0.02); m.position.copy(c); m.scale.setScalar((0.75 + 0.35 * k + 0.12 * Math.sin(x * 14 - k)) * (i > 2 ? 1.25 : 1)); m.material.opacity = a * (1 - k * 0.25); m.quaternion.copy(S.cam.quaternion); });
     },
     labels: [
-      { text: "a bit softer", to: () => S.world(hers, -0.52, 0.02, 0.06), from: t.hers + 0.5, until: t.barely - 0.3, dx: -190, dy: -330 }, { text: "rock hard", to: () => S.world(mine, -0.52, 0.02, 0.06), from: t.barely - 0.1, until: t.fly - 0.1, dx: 190, dy: -330, bg: "#E4472E", color: "#FFF" },
+      { text: "a bit softer", to: () => S.world(hers, -0.52, 0.1, 0.06), from: t.hers + 0.3, until: t.barely - 0.35, dx: 120, dy: -560 }, { text: "rock hard", to: () => S.world(mine, 0.56, 0.1, 0.06), from: t.barely, until: t.fly - 0.15, dx: 120, dy: -560, bg: "#E4472E", color: "#FFF" },
       { text: "YOU: hard", to: () => me.head, from: t.flyw, until: t.ends + 0.2, dy: -230, bg: "#E4472E", color: "#FFF" },
-      { text: "the only soft part", to: () => me.head, from: t.youw + 0.3, until: t.her - 0.2, dy: -330, dx: -60, bg: "#FFD93D" },
-      { text: "softer", to: () => she.head, from: t.past, until: t.ride - 0.3, dy: -220, bg: "#2BA6A0", color: "#FFF" }, { text: "rock hard", to: () => me.head, from: t.past + 0.3, until: t.ride - 0.3, dy: -200, bg: "#E4472E", color: "#FFF" }],
+      { text: "the softest part", to: () => S.world(mine, -0.14, 1.2, 0.1), from: t.youw + 0.3, until: t.youw + 2.9, dy: 150, dx: 250, bg: "#FFD93D" },
+      { text: "softer", to: () => S.world(hers, 0.56, 0.2, 0), from: t.past + 0.5, until: t.ride - 0.3, dy: 90, dx: 240, bg: "#2BA6A0", color: "#FFF" }, { text: "rock hard", to: () => S.world(mine, 0.56, 0.2, 0), from: t.past + 0.7, until: t.ride - 0.3, dy: 90, dx: -240, bg: "#E4472E", color: "#FFF" }],
   };
 });

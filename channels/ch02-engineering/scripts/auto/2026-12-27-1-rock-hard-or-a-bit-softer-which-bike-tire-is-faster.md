@@ -19,7 +19,7 @@ assets:
 synthetic_media: false
 sensitive_advice: false
 paid_product_placement: false
-description: 'You pump your tires rock hard and leave your neighbor behind. Then the smooth road ends, and the bike finds a new shock absorber: you.
+description: 'You pump your tires rock hard and leave your neighbor behind. Then the smooth road ends, and the bike finds a new shock absorber.
 
 
   Rock hard or a bit soft: how do you ride?'
@@ -62,13 +62,13 @@ answer: the shock absorber
 talk: 'Rock hard or a bit soft: how do you ride?'
 ---
 [story: pumping the tire]
-You pump your tires rock hard. Today, you're beating your neighbor.
+You pump your tires rock hard. Today, you plan on beating your neighbor.
 
 [story: the two tires, close]
 Hers are a bit softer. They squash on the road, and that wastes energy. Yours barely squash at all.
 
 [story: smooth road, you lead]
-So on smooth road, you fly. See you at the finish, right?
+So on a smooth road, you fly. See you at the finish, right?
 
 [story: the road turns to stones]
 Then the smooth road ends. A hard tire can't swallow a bump. So it throws the bump at the bike. Up the wheel. Through the frame. Into the saddle.

@@ -22,7 +22,7 @@ paid_product_placement: false
 description: 'One plate of chocolates, one rule, and a maddening puzzle. In 1998 it looked as if every no wears you out. Then 36 labs went looking for that tired muscle.
 
 
-  Be honest: what did you say no to today?'
+  Be honest: did saying no wear you out today?'
 tags:
 - psychology
 - willpower
@@ -65,7 +65,7 @@ agents:
     quote: there is conflicting evidence about whether ego depletion is a real effect; meta-analyses have mostly found no evidence that the effect exists
 question: Does saying no make you give up sooner afterwards?
 answer: didn't show up
-talk: 'Be honest: what did you say no to today?'
+talk: 'Be honest: did saying no wear you out today?'
 ---
 [story: alone with chocolates]
 You're in a lab, alone with a plate of chocolates. One rule: you can't have any.
@@ -92,7 +92,7 @@ The tired muscle? It never showed up.
 Some scientists still disagree. But 36 labs went looking for it, and couldn't find it.
 
 [story: back at the table]
-Be honest: what did you say no to today?
+Be honest: did saying no wear you out today?
 
 [follow: Another brain bug tomorrow]
 Subscribe for another brain bug tomorrow.

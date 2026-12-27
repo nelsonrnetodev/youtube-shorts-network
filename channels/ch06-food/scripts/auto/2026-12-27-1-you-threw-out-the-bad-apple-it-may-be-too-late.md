@@ -64,7 +64,7 @@ talk: 'Bruised apple: cut around it, or toss it?'
 One apple in your bowl goes bad. So you throw it out. Problem solved.
 
 [story: it already talked]
-Except that apple already told its neighbor something.
+Except it already told its neighbor something.
 
 [story: the invisible message]
 You can't see it. You can't smell it. It's a gas. And it says one thing: grow old.

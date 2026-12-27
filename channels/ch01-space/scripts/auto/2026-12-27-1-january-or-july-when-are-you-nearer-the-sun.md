@@ -60,12 +60,15 @@ agents:
   - claim: When the North Pole points away from the Sun there is less sunlight in the north, leading to winter.
     source_url: https://spaceplace.nasa.gov/seasons/en/
     quote: When it is pointing away, there is less sunlight, leading to winter.
+  - claim: The low winter Sun spreads its light over a larger area, so the light is weaker.
+    source_url: https://en.wikipedia.org/wiki/Season
+    quote: The low angle of the Sun during the winter months means that incoming rays of solar radiation are spread over a larger area of the Earth's surface
 question: Why is it cold up north when Earth is nearest the Sun?
-answer: the tilt
-talk: 'Be honest: did you pick July?'
+answer: which way you're leaning
+talk: 'Be honest: would you have guessed January?'
 ---
 [story: a frozen front yard]
-It's early January. You're freezing in your own front yard.
+It's early January, up north. You're freezing in your front yard.
 
 [story: the yard becomes a planet beside the Sun]
 But pull back for a second. Right now, you're closer to the Sun than on any other day of the year.
@@ -80,7 +83,7 @@ Now it's July. You've drifted over three million miles farther away. And you're 
 Farther from the fire, and hotter. So what changed?
 
 [story: the planet leans in]
-Look at how your world leans. In July, your half leans toward the Sun. Light lands almost straight on your head.
+Look at how your world leans. In July, your half leans toward the Sun. Light lands much more directly on your head.
 
 [story: the ride home]
 Six months on, the same half leans away. Now the Sun stays low, leaves early, and its light barely grazes your yard.

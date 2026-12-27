@@ -73,7 +73,7 @@ Follow the wires. They lead to 177 brain cells, right where signals from the eye
 When those cells fire, math turns the firing back into pictures.
 
 [story: the viewer]
-And at the end of the wires, watching short movies, sits a cat.
+And at the end of the wires, watching short movies, sits one of the cats.
 
 [story: through its eyes]
 You've been looking at the world through a cat's eyes.
@@ -82,7 +82,7 @@ You've been looking at the world through a cat's eyes.
 Cute. Then came 2011, and the one watching was a person. The videos they saw were roughly rebuilt from brain scans.
 
 [story: only what the eyes saw]
-Not their thoughts. Only what their eyes had seen. And for now, it stays in the lab.
+Not their thoughts. Only what their eyes had seen. And both times, it happened in the lab.
 
 [story: your turn]
 Your phone or your eyes: which would you let a stranger watch?

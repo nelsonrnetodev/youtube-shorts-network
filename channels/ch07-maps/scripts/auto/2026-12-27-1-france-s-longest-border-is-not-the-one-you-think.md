@@ -68,7 +68,7 @@ agents:
     quote: the only bridge crossing the border, which connects the towns
 question: Which country shares France's longest land border?
 answer: Brazil
-talk: 'Be honest: did you point at Spain?'
+talk: 'Be honest: did you head for Spain too?'
 ---
 [story: a walker on the map of France]
 You decide to walk France's longest border. Easy. You head for Spain.

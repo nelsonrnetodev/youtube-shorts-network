@@ -21,7 +21,7 @@ assets:
 synthetic_media: false
 sensitive_advice: false
 paid_product_placement: false
-description: 'It is August 1998, and you have just written a check for $100,000. The company on it does not exist. Watch what your money starts.
+description: 'It is August 1998, and you have just written a check for $100,000. The company on it does not exist. Watch what your money starts. The real check came from Andy Bechtolsheim.
 
 
   Would you have written that check?'
@@ -85,10 +85,10 @@ The company on that check doesn't exist yet. So they can't use a cent of it.
 If they want your money, they have to start a company. In September, they do.
 
 [story: the garage]
-And its office? A friend's garage, for $1,700 a month. That's what your money bought.
+And its office? A friend's garage, for $1,700 a month. That's what your money started.
 
 [story: years pass, the garage grows]
-But behind that garage door, something keeps growing. And in 2004, the company goes public.
+But behind that first garage door, something keeps growing. And in 2004, the company goes public.
 
 [story: the check, worth a billion]
 Your check is now worth at least $1 billion. And the name on it? Google.

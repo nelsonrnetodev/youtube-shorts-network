@@ -17,7 +17,7 @@ assets:
 synthetic_media: false
 sensitive_advice: false
 paid_product_placement: false
-description: 'Fiction. Ezra Vale locks up an old library at night. The clock stops, and still something ticks. It gets faster when he climbs the stairs. Original story. Who would you trust with that box?
+description: 'Fiction. Ezra Vale locks up an old library at night. The clock stops, and still something ticks. It gets faster when he climbs the stairs. Original story.
 
 
   Be honest: who would you trust with that box?'
@@ -57,7 +57,7 @@ Behind me, a book falls. I jump. The ticking jumps too.
 I put my ear to the wall. And I know that rhythm. It's my heartbeat.
 
 [story: the box in the wall]
-So I break the plaster. Inside, there's a rusted box, full of gears. And a date scratched under it. My birthday.
+So I break the plaster. Inside, there's a rusted box, gears and a pendulum. And a date scratched under it. My birthday.
 
 [story: one finger]
 I stop the pendulum with one finger. And my chest goes quiet.
