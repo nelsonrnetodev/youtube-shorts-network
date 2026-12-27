@@ -1,7 +1,8 @@
 ---
 channel: ch04-futuretech
-title: Scientists Rebuilt a Movie From Brain Cells. Whose Brain?
-design: film
+title: This Movie Came Out of a Brain. Whose?
+design: story
+film: ch04-movie-from-a-brain
 format: F3
 hook: H4
 unique_insight: 'The movie was not a thought: it was what 177 cells responded to, and that was enough to rebuild a scene, and the viewer could not even talk.'
@@ -10,13 +11,17 @@ fiction: false
 sources:
 - https://en.wikipedia.org/wiki/Brain%E2%80%93computer_interface
 assets:
-- template/film
+- template/story
+- code/three
 - font/Sora
 - font/Orbitron
 synthetic_media: false
 sensitive_advice: false
 paid_product_placement: false
-description: 'You are standing in a lab in 1999. The movie on the screen was rebuilt from brain cells, and you want to know who was watching. Then it was our turn. Your phone or your eyes: which would you let a stranger watch?'
+description: 'A blurry movie on a lab screen in 1999, rebuilt from 177 brain cells. Follow the wires to find out who was watching.
+
+
+  Your phone or your eyes: which would you let a stranger watch?'
 tags:
 - brain computer interface
 - neuroscience
@@ -31,16 +36,7 @@ agents:
     writer: openai gpt-4.1-mini
     reviewer: claude-code (opus)
   review:
-    verdict: pass
-    scores:
-      accuracy: 9
-      originality: 9
-      hook: 9
-      clarity: 9
-      brand_fit: 8
-      policy: 9
-      visuals: 8
-      retention: 9
+    verdict: pending
   facts:
   - claim: In 1999 a team at the University of California, Berkeley decoded neuronal firings to reproduce images from cats.
     source_url: https://en.wikipedia.org/wiki/Brain%E2%80%93computer_interface
@@ -60,41 +56,36 @@ agents:
   - claim: The result was a mash-up image that resembled the video the person had watched.
     source_url: https://en.wikipedia.org/wiki/Brain%E2%80%93computer_interface
     quote: These 100 one-second video extracts were then combined into a mash-up image that resembled the video.
-shape: you-are-there
 question: Whose brain did the movie come out of?
 answer: a cat
 talk: 'Your phone or your eyes: which would you let a stranger watch?'
-look:
-  n: 5
-  palette: base
-  captions: tag
-  cuts: whip
-  frame: close
-  turn: 0
-  payoff: tape
-  follow: takeover
-  open:
-    style: echo
-    text: This movie came out of a brain
-  talk: 'Your phone or your eyes: which would you let a stranger watch?'
 ---
-[date: 1999 | a movie out of a brain ; from=1990 ; hit=out of a brain]
-It's 1999, and a movie is coming out of a brain.
-[device: The screen | who saw this? ; obj=blurry-movie]
-You're in the lab, watching it. Things move. So who saw this?
-[device: A patient? | your first guess ; obj=brain]
-You guess a patient. Some brave volunteer. Wrong.
-[device: Electrodes | tapping the eyes' signal ; obj=chip ; hit=177 brain cells]
-So follow the wires. They read 177 brain cells, right where signals from the eyes come in.
-[device: Eight movies | cells in, pictures out ; obj=blurry-movie ; hit=back into pictures]
-They played eight short movies. Math turned the firing back into pictures.
-[quote: Is this what you saw? | you, to the viewer]
-So you ask the viewer: is this what you saw? But it can't talk.
-[device: The viewer | meow ; obj=cat ; hit=a cat]
-Because the viewer is a cat. You've been watching what its eyes told its brain.
-[date: 2011 | now it's people ; from=1999 ; hit=it was people]
-Cute. Until 2011. Then it was people. Videos they watched, roughly rebuilt from brain scans.
-[meter: Lab ; stages=Idea,Lab,Pilot,Scale,Everyday]
-Readiness Meter: Lab. They got what the eyes saw, not thoughts. Your phone or your eyes: which would you let a stranger watch?
-[follow: Real or hype?]
+[story: a screen in a dark lab]
+It's 1999. And the movie on this screen is coming out of a brain.
+
+[story: the blurry picture]
+It's blurry. But you can make out shapes. Something is moving. So, whose brain is it?
+
+[story: follow the wires]
+Follow the wires. They lead to 177 brain cells, right where signals from the eyes come in.
+
+[story: the machine that decodes]
+When those cells fire, math turns the firing back into pictures.
+
+[story: the viewer]
+And at the end of the wires, watching short movies, sits a cat.
+
+[story: through its eyes]
+You've been looking at the world through a cat's eyes.
+
+[story: 2011, a person]
+Cute. Then came 2011, and the one watching was a person. The videos they saw were roughly rebuilt from brain scans.
+
+[story: only what the eyes saw]
+Not their thoughts. Only what their eyes had seen. And for now, it stays in the lab.
+
+[story: your turn]
+Your phone or your eyes: which would you let a stranger watch?
+
+[follow: Which future is real]
 Subscribe to know which future is real.

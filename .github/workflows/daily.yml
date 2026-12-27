@@ -79,11 +79,9 @@ jobs:
         with:
           path: ~/.cache/hyperframes
           key: hyperframes-chrome-${{ hashFiles('motion/package-lock.json') }}
-      - name: Browser for the film preflight (P-32)
+      - name: Browser for the film preflight (P-32) and the story renderer (P-48)
         run: |
-          # preflight prefers the engine's cached headless Chrome; on a cold cache it needs Playwright's own
-          ls ~/.cache/hyperframes/chrome/*/chrome-headless-shell-linux64/chrome-headless-shell >/dev/null 2>&1 \
-            || python -m playwright install --with-deps chromium
+          python -m playwright install --with-deps chromium
           python -c "from playwright.sync_api import sync_playwright; print('playwright ok')"
       - name: Mode
         id: mode
@@ -110,6 +108,21 @@ jobs:
         run: |
           [[ "$REDO" =~ ^[0-9]+(\ [0-9]+)*$ ]] || { echo "::error::redo takes video ids separated by spaces"; exit 1; }
           python -m core.cli redo-uploads $REDO --live | tee -a "$GITHUB_STEP_SUMMARY"
+      - name: Replace the uploads a pushed run request names (P-41, P-48)
+        if: github.event_name == 'push'
+        env:
+          BEFORE: ${{ github.event.before }}
+          AFTER: ${{ github.sha }}
+        run: |
+          # only request files this very push added: a line `redo: 114 115` in ops/run-requests/<file>.txt
+          git fetch -q --depth=1 origin "$BEFORE" "$AFTER" || exit 0
+          git diff --name-only --diff-filter=A "$BEFORE" "$AFTER" -- 'ops/run-requests/*.txt' > requests.txt
+          IDS=$(python -c "
+          from core.youtube.redo import requested
+          print(*[i for f in open('requests.txt').read().split() for i in requested(open(f, encoding='utf-8').read())])")
+          rm -f requests.txt
+          [ -n "$IDS" ] || { echo "no upload to replace"; exit 0; }
+          python -m core.cli redo-uploads $IDS --live | tee -a "$GITHUB_STEP_SUMMARY"
       - name: Autopilot, one Short at a time (narrate, render, QA, approve, schedule, upload, save)
         if: inputs.mode != 'smoke'
         run: |

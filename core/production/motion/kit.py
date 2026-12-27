@@ -55,6 +55,7 @@ class Comp:
     libs: list[str] = field(default_factory=list)                   # extra engine libraries (see motion.LIBS)
     files: dict[str, str] = field(default_factory=dict)             # extra project files (path -> text)
     raw: list[tuple[float, float, str]] = field(default_factory=list)  # (start, dur, JS line) for scripted tweens
+    mixer: object = None        # (narration or None, dest) -> writes the whole sound track (story design); None: sfx.mix
     _ids: int = 0
 
     # ------------------------------------------------------------ timing

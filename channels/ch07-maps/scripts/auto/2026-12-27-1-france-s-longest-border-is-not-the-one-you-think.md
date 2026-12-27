@@ -1,7 +1,8 @@
 ---
 channel: ch07-maps
-title: France's Longest Border Is Not the One You Think
-design: film
+title: France's Longest Border Isn't in Europe
+design: story
+film: ch07-longest-border
 format: F1
 hook: H1
 unique_insight: France's longest land border is on another continent, not anywhere in Europe.
@@ -13,20 +14,18 @@ sources:
 - https://en.wikipedia.org/wiki/Geography_of_Spain
 - https://en.wikipedia.org/wiki/Oyapock_River_Bridge
 assets:
-- template/film
-- code/d3-array
-- code/d3-geo
-- code/topojson-client
+- template/story
+- code/three
 - data/natural-earth-countries-50m
 - font/Archivo
 - font/Inter Tight
 synthetic_media: false
 sensitive_advice: false
 paid_product_placement: false
-description: 'Most people hunt for France''s longest border on a map of Europe. The answer is across an ocean, with just one bridge over it. Be honest: which country did you point at?
+description: 'Walk France''s longest border and you will need a boat. One small backpack, one ocean, and a single bridge on the other side.
 
 
-  Be honest: did you point at Spain?'
+  Be honest: did you head for Spain too?'
 tags:
 - france
 - geography
@@ -41,16 +40,7 @@ agents:
     writer: claude-code (sonnet)
     reviewer: claude-code (opus)
   review:
-    verdict: pass
-    scores:
-      accuracy: 9
-      originality: 8
-      hook: 9
-      clarity: 9
-      brand_fit: 9
-      policy: 9
-      visuals: 8
-      retention: 9
+    verdict: pending
   facts:
   - claim: The French Guiana-Brazil border is the longest land border France shares with another country, although it is not in metropolitan France.
     source_url: https://en.wikipedia.org/wiki/Brazil%E2%80%93France_border
@@ -76,35 +66,36 @@ agents:
   - claim: The Oyapock River Bridge is the only bridge crossing the France-Brazil border.
     source_url: https://en.wikipedia.org/wiki/Brazil%E2%80%93France_border
     quote: the only bridge crossing the border, which connects the towns
-shape: quiz
 question: Which country shares France's longest land border?
 answer: Brazil
 talk: 'Be honest: did you point at Spain?'
-look:
-  n: 8
-  palette: mint
-  captions: tag
-  cuts: print
-  frame: close
-  turn: 1
-  payoff: window
-  follow: card
-  open:
-    style: quiz
-    text: Who has France's longest border?
-  talk: 'Be honest: did you point at Spain?'
 ---
-[highlight: Pick one | France's neighbours ; focus=France,Spain,Italy,Switzerland,Germany,Belgium]
-Quick: point at one of France's neighbours. Go for the longest border.
-[highlight: Second place | 623 km ; focus=France,Spain ; line=France,Spain]
-Did you say Spain? Good guess. That border runs 623 kilometres. And it only comes second.
-[locate: French Guiana | South America ; lon=-53.1 ; lat=4.0 ; span=8 ; focus=France ; hit=France too]
-But France doesn't stop there. Cross the ocean, to South America. This is French Guiana. It's France too.
-[border: One bridge ; scene=road ; a=France ; b=? ; hit=just one bridge]
-So who is on the other side? There's just one bridge across. Finished in 2011. Opened in 2017.
-[locate: The border | 730 km ; lon=-52.8 ; lat=2.6 ; span=3 ; focus=France,Brazil ; line=France,Brazil ; hit=Brazil]
-It's Brazil. And this border runs 730 kilometres. That's first place.
-[reveal: South America ; focus=France,Brazil ; home=France ; lon=-52.8 ; lat=2.6]
-So France's longest border isn't in Europe at all. Be honest: did you point at Spain?
+[story: a walker on the map of France]
+You decide to walk France's longest border. Easy. You head for Spain.
+
+[story: the walk along Spain]
+623 kilometres later, you're done. And you're wrong. That's only second place.
+
+[story: the beach]
+Because France doesn't end at the beach. Get in the boat.
+
+[story: the ocean]
+Cross the Atlantic, all the way to South America. And you're in France again.
+
+[story: French Guiana]
+This is French Guiana. It's France too. So start walking.
+
+[story: one bridge]
+There's a river, and one single bridge across. Finished in 2011. Opened in 2017.
+
+[story: who is on the other side]
+And who's waiting on the other side? Brazil.
+
+[story: first place]
+This border runs 730 kilometres. France's longest border with another country, and it isn't even in Europe.
+
+[story: both borders]
+Be honest: did you head for Spain too?
+
 [follow: A new map every day]
 Subscribe for a new map every day.

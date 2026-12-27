@@ -55,6 +55,10 @@ def _record(path: Path) -> dict:
 
 
 def directions_sha(d: dict) -> str:
+    if d["draft"].get("film"):      # a story film (P-48): the film code and the words it follows
+        from core.production.motion import story
+        p = story.film_path(d["draft"]["film"])
+        return hashlib.sha256(((p.read_text(encoding="utf-8") if p.exists() else "") + "\n".join(s["direction"] + s["narration"] for s in d["draft"]["scenes"])).encode()).hexdigest()[:16]
     return hashlib.sha256(("\n".join(s["direction"] for s in d["draft"]["scenes"]) + str((d["draft"].get("opening") or {}).get("text", ""))).encode()).hexdigest()[:16]
 
 
@@ -171,7 +175,7 @@ def apply(draft_path: Path, *, today: str | None = None, preflight_fn=None) -> d
     ch = d["channel"]
     cfg = load(ROOT / "channels" / ch)
     today = today or date.today().isoformat()
-    todo, _ = needed(d) if film_catalog.PROP_API.get(ch) else ([], {})
+    todo, _ = needed(d) if film_catalog.PROP_API.get(ch) and not d["draft"].get("film") else ([], {})
     problems = [p for pid in todo for p in lint(ch, pid)]
     out = PREVIEWS / today / f"{ch}-{path.stem}"
     preview = None
@@ -209,7 +213,7 @@ def status(d: dict) -> list[str]:
         return [f"preview fails: {'; '.join(dev.get('problems') or [])[:300]}"]
     if dev.get("directions") and dev["directions"] != directions_sha(d):
         return ["preview fails: the shots changed after the preview (run agents apply-dev again)"]
-    missing = film_catalog.missing_props(ch, [s["direction"] for s in d["draft"]["scenes"]])
+    missing = [] if d["draft"].get("film") else film_catalog.missing_props(ch, [s["direction"] for s in d["draft"]["scenes"]])
     if missing:
         return [f"preview fails: props {missing} are not in the library"]
     return []
@@ -223,7 +227,7 @@ def apply_all(paths: list[Path], *, today: str | None = None) -> list[str]:
         d = _record(path)
         if not roles.film(load(ROOT / "channels" / d["channel"])):
             continue
-        todo = [p for p in (needed(d)[0] if film_catalog.PROP_API.get(d["channel"]) else []) if not prop_path(d["channel"], p).exists()]
+        todo = [p for p in (needed(d)[0] if not d["draft"].get("film") and film_catalog.PROP_API.get(d["channel"]) else []) if not prop_path(d["channel"], p).exists()]
         if todo:
             lines.append(f"NEEDS DEVELOPER {_rel(path)}: draw {', '.join(todo)}")
             continue

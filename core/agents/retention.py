@@ -112,7 +112,8 @@ def problems(draft: dict, cfg: dict) -> list[str]:
             say(f"the talk line has {len(talk.split())} words (max {TALK_WORDS})")
         if STALE.search(talk) or not (talk.endswith("?") or SEND.search(talk)):
             say(f"nobody answers {talk!r}: ask for a side, a choice or a confession, or say who to tell it to")
-    for k, s in enumerate(story):
+    film = bool(draft.get("film"))     # a story film (P-48): one take that moves with every sentence, so no cut or hit= rule
+    for k, s in enumerate([] if film else story):
         n = len(str(s.get("narration", "")).split()) - (len(talk.split()) if talk and k == len(story) - 1 else 0)
         if n > SCENE_WORDS:
             say(f"scene {k + 1} has {n} words on one picture (max {SCENE_WORDS}): split it")
@@ -129,7 +130,7 @@ def problems(draft: dict, cfg: dict) -> list[str]:
         if len(years) > YEARS:
             say(f"{len(years)} dates: it sounds like an encyclopedia; keep at most {YEARS}")
     hits = sum(bool(HIT.search(str(s.get("direction", "")))) for s in story)
-    if hits < HITS:
+    if hits < HITS and not film:
         say(f"{hits} scenes with hit= (at least {HITS}): choose the spoken words that must be slammed on screen")
     return out
 

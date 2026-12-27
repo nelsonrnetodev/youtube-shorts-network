@@ -200,8 +200,8 @@ def theme(channel_id: str, design: str | None = None) -> dict:
     template = design or t["template"]
     cfg = load(ROOT / "channels" / channel_id)
     by_name = {p["name"]: p["hex"] for p in cfg["aesthetic"]["palette"]}
-    if template == "film":
-        return {"template": "film", "colors": {}, "fonts": _fonts(FILM[channel_id])}
+    if template in ("film", "story"):
+        return {"template": template, "colors": {}, "fonts": _fonts(FILM[channel_id])}
     if template == "explainer":
         e = EXPLAINER[channel_id]
         colors = {role: (name if name.startswith("#") else by_name[name]) for role, name in e["colors"].items()}

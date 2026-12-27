@@ -49,6 +49,22 @@ If there is no `NEEDS DEVELOPER` line, go to step 2. Otherwise start **one** sub
 
 Every prop it writes stays in the channel's library, so later films reuse it at no cost.
 
+## 1b. Direct: turn each draft into a story film (P-48)
+
+The owner's standard since 2026-12-27. For each draft in `scripts/review/` of a channel that still needs a Short today, start one
+subagent (`model: opus`, at most three at a time) with this instruction:
+
+> You are the film director of draft F. Read `docs/production/story-engine.md` and the two films it names, then:
+> 1. Rewrite `draft.scenes` as one story with a person in a place (`"direction": "[story: what we see]"`, last scene unchanged), using only the
+>    verified facts. No computed numbers. Keep `question`, `answer`, `talk`, `title`.
+> 2. Write `motion/lib/story/films/<chNN>-<name>.js` and set `draft.film` to that id.
+> 3. Run `python -m core.cli agents apply-dev F` and read its `watch.jpg` (one frame a second). Fix and repeat until every second shows
+>    what is being said, nobody blocks the camera, nothing is cropped, and there are no problems listed.
+> Edit only F and your own film file. Never call a paid API. Reply with one line: file, film id, sheet path.
+
+If a draft cannot be directed in time, leave it as it was: it is rendered with the `film` design. The director never reviews its own film:
+step 2 does, with a fresh agent.
+
 ## 2. Review: two Opus subagents, nothing else
 
 Split the files into two lists of about the same size, keeping each channel's files together.
@@ -86,7 +102,7 @@ and one reviewer subagent (`model: opus`, `agents brief --role reviewer --draft 
 to `channels/<id>/scripts/drafts/` only if `python -m core.cli agents check <draft>` passes. Then:
 
 ```bash
-git add -A channels/*/scripts state/agents motion/lib/film/props
+git add -A channels/*/scripts state/agents motion/lib/film/props motion/lib/story/films
 git commit -m "agents: reviewed drafts <today>" && git push origin main
 ```
 

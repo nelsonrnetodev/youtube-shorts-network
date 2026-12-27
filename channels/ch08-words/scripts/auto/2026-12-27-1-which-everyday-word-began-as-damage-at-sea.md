@@ -1,7 +1,8 @@
 ---
 channel: ch08-words
-title: Which Everyday Word Began as Damage at Sea?
-design: film
+title: This Everyday Word Began as a Bill for a Storm
+design: story
+film: ch08-bill-from-a-storm
 format: F1
 hook: H2
 unique_insight: The word for the middle of a set of numbers began as the bill for cargo thrown off a ship, split between everyone with goods on board.
@@ -11,13 +12,14 @@ sources:
 - https://en.wikipedia.org/wiki/Average
 - https://en.wikipedia.org/wiki/General_average
 assets:
-- template/film
+- template/story
+- code/three
 - font/Fraunces
 - font/DM Mono
 synthetic_media: false
 sensitive_advice: false
 paid_product_placement: false
-description: 'A storm, a stranger''s cargo and a bill with your name on it. The word it left behind is one you use all the time. Guess it before the last letter drops in.
+description: 'A storm, a stranger''s cargo thrown overboard, and a bill with your name on it. The word it left behind is one you use all the time.
 
 
   Be honest: would you have paid for his cargo?'
@@ -35,16 +37,7 @@ agents:
     writer: claude-code (sonnet)
     reviewer: claude-code (opus)
   review:
-    verdict: pass
-    scores:
-      accuracy: 9
-      originality: 9
-      hook: 9
-      clarity: 8
-      brand_fit: 9
-      policy: 10
-      visuals: 8
-      retention: 8
+    verdict: pending
   facts:
   - claim: Medieval Genoa Latin avaria meant damage, loss and unusual expenses on a merchant sea voyage.
     source_url: https://en.wikipedia.org/wiki/Average
@@ -64,39 +57,36 @@ agents:
   - claim: Average comes from French avarie; it first referred to damages and developed into the sense of arithmetic mean through this principle.
     source_url: https://en.wikipedia.org/wiki/General_average
     quote: originally referred to incurred damages, but the meaning of the word developed into the additional modern senses of equitable distribution and arithmetic mean due to the principle
-shape: quiz
 question: Which word you use every day began as the name for damage at sea?
 answer: average
 talk: 'Be honest: would you have paid for his cargo?'
-look:
-  n: 9
-  palette: butter
-  captions: own
-  cuts: fold
-  frame: straight
-  turn: 0
-  payoff: echo
-  follow: takeover
-  open:
-    style: tape
-    text: His cargo sank. You pay
-  talk: 'Be honest: would you have paid for his cargo?'
 ---
-[scene: a bad storm ; draw=cargo-overboard ; hit=Not yours]
-In a storm, the crew throws a stranger's cargo overboard. Not yours.
-[scene: still dry ; draw=salt-sack]
-Your goods are still dry. So it's his problem, right?
-[scene: your share ; draw=contract ; hit=You pay too]
-Wrong. Everyone with goods on that ship takes a share. You pay too.
-[scene: open your purse ; draw=coin-purse]
-Unfair? His loss made the ship safer. Open your purse.
-[word: avarie | in French ; hit=Damage at sea]
-But it had a name. Damage at sea. In French, it looked like this.
-[morph: avarie | averay ; lang=French,English]
-Then English reshaped it. You still say this word all the time. Guess.
-[scene: one last clue ; draw=book]
-One last clue. The math behind those shares gave it the meaning you learned in school.
-[reveal: average ; word=averay]
-The word is average. Your average grade is named after a loss at sea. Be honest: would you have paid for his cargo?
-[follow: One word a day]
+[story: a ship in a storm]
+The ship is too heavy, and the storm is getting worse. So the crew throws a stranger's cargo into the sea.
+
+[story: your crates are dry]
+Not yours. Yours is safe and dry. Lucky you.
+
+[story: the harbor, a bill]
+Then you reach the harbor, and someone hands you a bill.
+
+[story: everyone pays]
+His loss made the ship safer. So everyone with goods on board has to pay a share.
+
+[story: the word comes out of the sea]
+The French word for that loss? Avarie. Damage at sea.
+
+[story: English takes it]
+Then English picks it up, and gives it a new ending. You say this word all the time.
+
+[story: one loss, many shares]
+The math of splitting one loss between everybody gave it the meaning you learned in school. Average.
+
+[story: a grade]
+So your average grade is named after a loss at sea.
+
+[story: the harbor again]
+Be honest: would you have paid for his cargo?
+
+[follow: One strange word a day]
 Subscribe for one strange word every day.

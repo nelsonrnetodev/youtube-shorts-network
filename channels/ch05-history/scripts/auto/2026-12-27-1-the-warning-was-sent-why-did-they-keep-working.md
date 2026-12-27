@@ -1,7 +1,8 @@
 ---
 channel: ch05-history
-title: The Warning Was Sent. Why Did They Keep Working?
-design: film
+title: The Warning Was Sent. Nobody on the Bridge Got It
+design: story
+film: ch05-warning-never-arrived
 format: F1
 hook: H1
 unique_insight: 'The warning had the right words but the wrong address: it went to the company, and the people standing on the steel never got it in time.'
@@ -10,13 +11,17 @@ fiction: false
 sources:
 - https://en.wikipedia.org/wiki/Quebec_Bridge
 assets:
-- template/film
+- template/story
+- code/three
 - font/Libre Baskerville
 - font/Special Elite
 synthetic_media: false
 sensitive_advice: false
 paid_product_placement: false
-description: 'Quebec, 1907. The steel of a giant bridge is bending, and a warning goes out by telegram. So why is the work still going on? Your boss says it''s minor: do you walk off, or stay?'
+description: 'Quebec, 1907. The steel under you is bending, and a warning is on its way by telegram. Follow the wire to see where it stops.
+
+
+  Your boss says it''s minor: do you walk off, or stay?'
 tags:
 - history
 - Quebec Bridge
@@ -31,16 +36,7 @@ agents:
     writer: claude-code (sonnet)
     reviewer: claude-code (opus)
   review:
-    verdict: pass
-    scores:
-      accuracy: 9
-      originality: 8
-      hook: 9
-      clarity: 9
-      brand_fit: 9
-      policy: 9
-      visuals: 9
-      retention: 9
+    verdict: pending
   facts:
   - claim: The site team under Norman McLure noticed growing distortions in parts of the Quebec Bridge already in place.
     source_url: https://en.wikipedia.org/wiki/Quebec_Bridge
@@ -69,39 +65,36 @@ agents:
   - claim: McLure went to New York and met Cooper around noon on 29 August.
     source_url: https://en.wikipedia.org/wiki/Quebec_Bridge
     quote: went to New York to meet with him two days later around noon on 29 August
-shape: mystery
 question: Why were they still on the bridge after the warning was sent?
 answer: not passed on
 talk: 'Your boss says it''s minor: do you walk off, or stay?'
-look:
-  n: 6
-  palette: cyanotype
-  captions: own
-  cuts: lens
-  frame: lean
-  turn: 2
-  payoff: null
-  follow: mini
-  open:
-    style: quiz
-    text: Why is nobody stopping them?
-  talk: 'Your boss says it''s minor: do you walk off, or stay?'
 ---
-[plate: The bridge | Quebec, 1907 ; draw=quebec-bridge ; hit=steel is bending]
-You work on a giant bridge over a river. And the steel is bending.
-[plate: The reply | nothing to worry about? ; draw=document ; hit=it's minor]
-An engineer sees it and writes to the man in charge. His first answer: it's minor.
-[stamp: 29 August 1907 | New York ; draw=city]
-It gets worse. So on 29 August, the engineer goes to New York in person.
-[telex: Add no more load | 29 August ; draw=quebec-bridge ; head=TELEGRAM]
-Now the man in charge agrees. He sends a telegram: add no more load.
-[plate: Still at work | 86 on the bridge ; draw=quebec-bridge ; hit=86 workers]
-So everyone is safe, right? But the work goes on. 86 workers are on that bridge.
-[stamp: 5:31 p.m. | 29 August 1907 ; draw=quebec-bridge-fallen ; hit=15 seconds]
-5:31 p.m. Almost quitting time. The south side falls into the river in 15 seconds.
-[split: The warning | the company | The workers | the bridge ; a=telegram-desk ; b=crowd]
-75 people are killed. So where was the warning? With the bridge company.
-[reveal: Right words, wrong place ; mark=telegram-desk]
-It was not passed on to Quebec in time. Right words, wrong place. Your boss says it's minor: do you walk off, or stay?
+[story: on the steel]
+It's 1907. You're working on a giant bridge in Quebec. And the steel under you is bending.
+
+[story: the engineer writes]
+An engineer sees it. He writes to the man in charge. The answer comes back: it's minor.
+
+[story: he goes himself]
+But it keeps bending. So he goes to New York, to say it to his face.
+
+[story: the telegram]
+This time, the man believes him. He sends a telegram: add no more load.
+
+[story: follow the wire]
+You're saved, right? Follow the wire.
+
+[story: the desk where it stops]
+It doesn't go to the bridge. It goes to the bridge company. And there, it stops. Nobody passes it on in time.
+
+[story: still on the steel]
+5:31 in the afternoon. Almost quitting time. You're still up there. 86 people are on that steel.
+
+[story: fifteen seconds]
+The bridge falls in 15 seconds. 75 people are killed.
+
+[story: the empty river]
+The warning was right. It just never reached the people standing on the steel. If your boss says it's minor: do you walk off, or stay?
+
 [follow: One turning point a day]
 Subscribe for one turning point every day.

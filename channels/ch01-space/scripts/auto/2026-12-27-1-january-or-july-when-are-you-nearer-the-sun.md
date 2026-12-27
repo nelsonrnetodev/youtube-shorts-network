@@ -1,7 +1,8 @@
 ---
 channel: ch01-space
-title: 'January or July: When Are You Nearer the Sun?'
-design: film
+title: You're Freezing. So Why Is the Sun This Close?
+design: story
+film: ch01-freezing-closest
 format: F4
 hook: H3
 unique_insight: Earth is nearest the Sun during northern winter, and warmer overall when farthest.
@@ -13,17 +14,18 @@ sources:
 - https://science.nasa.gov/earth/facts/
 - https://spaceplace.nasa.gov/seasons/en/
 assets:
-- template/film
+- template/story
+- code/three
 - data/natural-earth-countries-50m
 - font/Space Grotesk
 - font/Inter
 synthetic_media: false
 sensitive_advice: false
 paid_product_placement: false
-description: 'Pick a month before you watch: when does Earth sit closer to the Sun? Then find out why the obvious answer feels so right.
+description: 'In early January the Sun is as near as it gets, and the north freezes anyway. Ride half a lap around it and watch what really makes a summer.
 
 
-  Be honest: did you pick July?'
+  Be honest: would you have guessed January?'
 tags:
 - earth
 - sun
@@ -38,16 +40,7 @@ agents:
     writer: claude-code (sonnet)
     reviewer: claude-code (opus)
   review:
-    verdict: pass
-    scores:
-      accuracy: 9
-      originality: 8
-      hook: 9
-      clarity: 9
-      brand_fit: 9
-      policy: 10
-      visuals: 8
-      retention: 9
+    verdict: pending
   facts:
   - claim: Earth's perihelion occurs around 3 January and aphelion around 4 July
     source_url: https://en.wikipedia.org/wiki/Earth%27s_orbit
@@ -67,41 +60,33 @@ agents:
   - claim: When the North Pole points away from the Sun there is less sunlight in the north, leading to winter.
     source_url: https://spaceplace.nasa.gov/seasons/en/
     quote: When it is pointing away, there is less sunlight, leading to winter.
-shape: quiz
 question: Why is it cold up north when Earth is nearest the Sun?
 answer: the tilt
 talk: 'Be honest: did you pick July?'
-look:
-  n: 2
-  palette: aurora
-  captions: tag
-  cuts: fold
-  frame: lean
-  turn: 2
-  payoff: null
-  follow: mini
-  open:
-    style: versus
-    text: January vs July
-  talk: 'Be honest: did you pick July?'
 ---
-[orbit: Sun | Earth | closest when? ; orbiter=earth ; hit=Pick one]
-When are you closest to the Sun, January or July? Pick one.
-[body: Sun | close ; type=sun ; hit=Hot means close]
-July, right? It's northern summer. Hot means close.
-[orbit: Sun | Earth | early January ; orbiter=earth ; hit=early January]
-Wrong. It's early January, in the middle of that winter.
-[travel: Sun | Earth ; what=light ; hit=3 million miles]
-By July, you've drifted over 3 million miles farther out.
-[orbit: Sun | Earth | farther ; orbiter=earth ; hit=warmer]
-But it gets stranger. Farther away, the whole planet is slightly warmer.
-[body: Earth | more land ; type=earth ; hit=more land]
-How? The north has more land, and land warms up more easily than sea.
-[surface: Earth | sets early ; sun=set]
-So it isn't distance. Then why does your winter sun hang low and leave early?
-[body: The tilt | leaning away ; type=lean-january ; hit=It's the tilt]
-It's the tilt. In January, the north leans away from the Sun.
-[reveal: Closer, but leaning away ; body=earth]
-So you're closer, but leaning away. Be honest: did you pick July?
-[follow: The universe, daily]
-Subscribe, and the universe gets a little bigger every day.
+[story: a frozen front yard]
+It's early January. You're freezing in your own front yard.
+
+[story: the yard becomes a planet beside the Sun]
+But pull back for a second. Right now, you're closer to the Sun than on any other day of the year.
+
+[story: the ride]
+Strange, right? So ride along. Six months, half a lap around the Sun.
+
+[story: the same yard in July]
+Now it's July. You've drifted over three million miles farther away. And you're sweating.
+
+[story: hot and puzzled]
+Farther from the fire, and hotter. So what changed?
+
+[story: the planet leans in]
+Look at how your world leans. In July, your half leans toward the Sun. Light lands almost straight on your head.
+
+[story: the ride home]
+Six months on, the same half leans away. Now the Sun stays low, leaves early, and its light barely grazes your yard.
+
+[story: the first picture again, understood]
+So it was never about how close you are. It's about which way you're leaning. Be honest: would you have guessed January?
+
+[follow: Next stop, farther out]
+Subscribe, and tomorrow we go somewhere even farther.

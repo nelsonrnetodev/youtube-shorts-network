@@ -56,3 +56,13 @@ def test_nothing_is_deleted_without_a_complete_narration_or_in_plan_mode(con):
         raise RuntimeError("the voice skipped part of the script")
     assert _run(con, PRIVATE, broken)[1] == [] and _run(con, PRIVATE, live=False)[1] == []
     assert _status(con, 1) == ("published", "AAA")
+
+
+def test_an_unreviewed_or_broken_new_film_never_costs_the_upload(con, monkeypatch):
+    monkeypatch.setattr(redo, "_unreviewed", lambda p: True)
+    assert _run(con, PRIVATE)[1] == []
+    monkeypatch.setattr(redo, "_unreviewed", lambda p: False)
+    sent = []
+    lines = redo.redo(con, [1], live=True, now=NOW, token_for=lambda ch: "t", narrate_fn=lambda *a: sent.append("paid"), preflight_fn=lambda *a: ["blank frame"],
+                      send=lambda *a: (200, {}, json.dumps({"items": [{"status": PRIVATE}]}).encode()))
+    assert "preflight" in lines[0] and sent == [] and _status(con, 1) == ("published", "AAA")

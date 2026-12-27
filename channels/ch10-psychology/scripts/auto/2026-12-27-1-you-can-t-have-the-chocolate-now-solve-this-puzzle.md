@@ -1,7 +1,8 @@
 ---
 channel: ch10-psychology
-title: You Can't Have the Chocolate. Now Solve This Puzzle
-design: film
+title: You Can't Have the Chocolate. Then It Gets Worse
+design: story
+film: ch10-chocolate-willpower
 format: F3
 hook: H4
 unique_insight: The people testing the idea again included one of its own defenders, and even then the tired willpower did not show up.
@@ -11,13 +12,17 @@ sources:
 - https://en.wikipedia.org/wiki/Ego_depletion
 - https://en.wikipedia.org/wiki/Self-control
 assets:
-- template/film
+- template/story
+- code/three
 - font/Baloo 2
 - font/Nunito
 synthetic_media: false
 sensitive_advice: false
 paid_product_placement: false
-description: 'A box of chocolates, one rule, and a maddening puzzle. A famous 1998 study by Roy Baumeister''s team said that saying no wears you out. Then 36 labs tried it again. Be honest: what did you say no to today?'
+description: 'One plate of chocolates, one rule, and a maddening puzzle. In 1998 it looked as if every no wears you out. Then 36 labs went looking for that tired muscle.
+
+
+  Be honest: what did you say no to today?'
 tags:
 - psychology
 - willpower
@@ -32,16 +37,7 @@ agents:
     writer: claude-code (sonnet)
     reviewer: claude-code (opus)
   review:
-    verdict: pass
-    scores:
-      accuracy: 9
-      originality: 8
-      hook: 9
-      clarity: 9
-      brand_fit: 9
-      policy: 9
-      visuals: 9
-      retention: 9
+    verdict: pending
   facts:
   - claim: A 1998 experiment by Baumeister, Bratslavsky, Muraven and Tice gave early evidence of ego depletion.
     source_url: https://en.wikipedia.org/wiki/Ego_depletion
@@ -67,37 +63,36 @@ agents:
   - claim: Most meta-analyses have found no evidence that the effect exists, but the evidence is conflicting.
     source_url: https://en.wikipedia.org/wiki/Self-control
     quote: there is conflicting evidence about whether ego depletion is a real effect; meta-analyses have mostly found no evidence that the effect exists
-shape: you-are-there
 question: Does saying no make you give up sooner afterwards?
 answer: didn't show up
 talk: 'Be honest: what did you say no to today?'
-look:
-  n: 11
-  palette: sunny
-  captions: tag
-  cuts: fold
-  frame: lean
-  turn: 2
-  payoff: echo
-  follow: rows
-  open:
-    style: quiz
-    text: Can you run out of willpower?
-  talk: 'Be honest: what did you say no to today?'
 ---
-[scale: Chocolates | You ; item=chocolate-box ; mood=sad ; q=Not even one ; hit=can't have one]
-You're in a lab with a box of chocolates. You can't have one.
-[test: Just say no ; item=chocolate-box ; who=alone ; mood=sad ; timer=yes]
-You stare at them. You really want one. You say no.
-[test: Now the puzzle ; item=hard-puzzle ; who=alone ; mood=sad ; timer=no ; hit=when do you quit]
-Next, a puzzle. It's hard. It's maddening. So when do you quit?
-[date: 1998 | Baumeister's chocolate test ; item=chocolate-box ; hit=gave up sooner]
-In 1998, a study tried this. People who said no to the chocolates gave up sooner.
-[test: Willpower is a muscle? ; item=tired-arm ; who=crowd ; mood=neutral ; timer=no]
-So willpower had to be like a muscle. Say no, and it gets tired. Feels true, right?
-[crowd: 36 labs | 3531 people ; hit=3531 people]
-But then came the retest. 36 labs. 3531 people. And one of the idea's own defenders in charge.
-[reveal: It didn't show up ; item=chocolate-box]
-The tired willpower? It didn't show up. Some scientists still disagree. But 36 labs couldn't make willpower run out. Be honest: what did you say no to today?
-[follow: Another brain bug]
+[story: alone with chocolates]
+You're in a lab, alone with a plate of chocolates. One rule: you can't have any.
+
+[story: saying no]
+So you sit there. You stare at them. You say no. And no. And no.
+
+[story: the puzzle]
+Then they hand you a puzzle. It's maddening. And pretty soon, you give up.
+
+[story: 1998]
+In 1998, a famous study saw exactly that. People who had resisted the chocolates quit sooner.
+
+[story: the little strongman]
+So willpower had to be like a muscle. Every no makes it more tired. Feels true, right?
+
+[story: 36 labs]
+But then 36 labs tested the idea again, with more than 3,500 people. And one of its own defenders led the project.
+
+[story: nothing there]
+The tired muscle? It never showed up.
+
+[story: still argued]
+Some scientists still disagree. But 36 labs went looking for it, and couldn't find it.
+
+[story: back at the table]
+Be honest: what did you say no to today?
+
+[follow: Another brain bug tomorrow]
 Subscribe for another brain bug tomorrow.

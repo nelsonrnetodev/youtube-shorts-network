@@ -1,7 +1,8 @@
 ---
 channel: ch02-engineering
-title: 'Rock Hard or a Bit Softer: Which Bike Tire Is Faster?'
-design: film
+title: You Pumped Your Tires Rock Hard. Big Mistake?
+design: story
+film: ch02-rock-hard-tires
 format: F1
 hook: H1
 unique_insight: 'A hard tire hands the job of soaking up the road to the only soft part left on the bike: the rider.'
@@ -11,13 +12,14 @@ sources:
 - https://en.wikipedia.org/wiki/Bicycle_tire
 - https://en.wikipedia.org/wiki/Contact_patch
 assets:
-- template/film
+- template/story
+- code/three
 - font/IBM Plex Sans Condensed
 - font/IBM Plex Mono
 synthetic_media: false
 sensitive_advice: false
 paid_product_placement: false
-description: 'Two bikes, two tires, one race. On smooth road the answer is the one everybody gives. Then the road gets rough, and the energy goes somewhere you will feel.
+description: 'You pump your tires rock hard and leave your neighbor behind. Then the smooth road ends, and the bike finds a new shock absorber: you.
 
 
   Rock hard or a bit soft: how do you ride?'
@@ -35,16 +37,7 @@ agents:
     writer: claude-code (sonnet)
     reviewer: claude-code (opus)
   review:
-    verdict: pass
-    scores:
-      accuracy: 9
-      originality: 9
-      hook: 8
-      clarity: 9
-      brand_fit: 8
-      policy: 10
-      visuals: 8
-      retention: 9
+    verdict: pending
   facts:
   - claim: Increasing inflation pressure tends to decrease rolling resistance because the tire deforms less.
     source_url: https://en.wikipedia.org/wiki/Bicycle_tire
@@ -64,37 +57,33 @@ agents:
   - claim: A larger inflation pressure gives a smaller contact patch.
     source_url: https://en.wikipedia.org/wiki/Contact_patch
     quote: The larger the inflation pressure, the smaller the contact patch.
-shape: versus
 question: On a rough road, what does a rock-hard tire turn you into?
 answer: the shock absorber
 talk: 'Rock hard or a bit soft: how do you ride?'
-look:
-  n: 3
-  palette: graphite
-  captions: own
-  cuts: whip
-  frame: straight
-  turn: 1
-  payoff: tape
-  follow: rows
-  open:
-    style: versus
-    text: Rock hard vs softer
-  talk: 'Rock hard or a bit soft: how do you ride?'
 ---
-[cut: Two bikes | who wins? ; obj=tire-duel ; hit=Who wins]
-Two bikes. One has rock hard tires, the other a bit softer. Who wins?
-[view: The squash | barely squashes ; obj=tire-duel ; hit=barely squashes]
-Rock hard, obviously. It barely squashes, so the tire itself wastes less.
-[view: Smooth road | that works ; obj=tire-duel]
-And on a smooth road, that works. So you pump it even harder.
-[view: Real road | every bump ; obj=tire-duel ; hit=hardly gives]
-But real roads are rough. A hard tire hardly gives, so every bump kicks it up.
-[view: The kick | going up ; obj=tire-duel ; hit=keeps going up]
-And the kick keeps going up. Wheel. Frame. Saddle.
-[cut: Something soft ; obj=tire-duel ; hit=What is it]
-The tire won't soak it up. So something soft on that bike has to. What is it?
-[reveal: You're the shock absorber ; part=something soft ; obj=tire-duel]
-You. You're the shock absorber. Past a point, that costs more than the tire saves. On rough roads, softer can win. Rock hard or a bit soft: how do you ride?
-[follow: Another machine tomorrow]
+[story: pumping the tire]
+You pump your tires rock hard. Today, you're beating your neighbor.
+
+[story: the two tires, close]
+Hers are a bit softer. They squash on the road, and that wastes energy. Yours barely squash at all.
+
+[story: smooth road, you lead]
+So on smooth road, you fly. See you at the finish, right?
+
+[story: the road turns to stones]
+Then the smooth road ends. A hard tire can't swallow a bump. So it throws the bump at the bike. Up the wheel. Through the frame. Into the saddle.
+
+[story: who is soft on this bike]
+Something soft has to soak it up. And what's the softest thing on that bike? You.
+
+[story: the shake is energy]
+You're the shock absorber now. Every shake is energy that isn't moving you forward.
+
+[story: she rolls past]
+Her tires soak up the stones instead. So she rolls right past you.
+
+[story: the finish]
+Too hard, and you pay for every bump. Rock hard or a bit soft: how do you ride?
+
+[follow: Next machine]
 Subscribe, and we open up another machine tomorrow.

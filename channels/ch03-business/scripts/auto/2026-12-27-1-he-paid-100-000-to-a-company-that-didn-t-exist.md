@@ -1,7 +1,8 @@
 ---
 channel: ch03-business
-title: He Paid $100,000 to a Company That Didn't Exist
-design: film
+title: You Paid $100,000 to a Company That Didn't Exist
+design: story
+film: ch03-check-no-company
 format: F3
 hook: H5
 unique_insight: 'The money came first: the check gave the founders a reason to make the company real.'
@@ -13,13 +14,14 @@ sources:
 - https://en.wikipedia.org/wiki/History_of_Google
 - https://en.wikipedia.org/wiki/Susan_Wojcicki
 assets:
-- template/film
+- template/story
+- code/three
 - font/Playfair Display
 - font/Inter
 synthetic_media: false
 sensitive_advice: false
 paid_product_placement: false
-description: 'A brief meeting, a quick demo, and a check with nobody to cash it. Put yourself in the investor''s chair and guess the company before the end.
+description: 'It is August 1998, and you have just written a check for $100,000. The company on it does not exist. Watch what your money starts.
 
 
   Would you have written that check?'
@@ -37,16 +39,7 @@ agents:
     writer: openai gpt-4.1-mini
     reviewer: claude-code (opus)
   review:
-    verdict: pass
-    scores:
-      accuracy: 9
-      originality: 8
-      hook: 9
-      clarity: 9
-      brand_fit: 9
-      policy: 10
-      visuals: 8
-      retention: 9
+    verdict: pending
   facts:
   - claim: The first funding was given to a corporation that did not yet exist.
     source_url: https://en.wikipedia.org/wiki/History_of_Google
@@ -75,37 +68,33 @@ agents:
   - claim: The founders formally incorporated the company on September 4, 1998.
     source_url: https://en.wikipedia.org/wiki/History_of_Google
     quote: on September 4, 1998
-shape: you-are-there
 question: Which company was the check for?
 answer: Google
 talk: Would you have written that check?
-look:
-  n: 4
-  palette: slate
-  captions: loud
-  cuts: lens
-  frame: lean
-  turn: 2
-  payoff: slam
-  follow: card
-  open:
-    style: number
-    text: $100,000. To which company?
-  talk: Would you have written that check?
 ---
-[ledger: 1998 | to which company? ; obj=check ; hit=doesn't exist]
-It's 1998. You just wrote a check for $100,000. The company doesn't exist.
-[object: The demo | a quick demo ; obj=search-computer]
-Two men showed you a website. A brief meeting, a quick demo, and you were in.
-[object: The check | no company yet ; obj=check ; hit=no company]
-Deal done, right? But they can't use it. There's no company to take your money.
-[ledger: 1998 | make it real ; obj=company-papers ; hit=start one]
-If they want your money, they have to start one. In September 1998, they do.
-[object: The office | $1,700 a month ; obj=garage ; hit=a friend's garage]
-And the office of your new investment? A friend's garage, for $1,700 a month.
-[ledger: 2004 | worth how much? ; obj=coin-heap ; hit=At least $1 billion]
-In 2004, that company goes public. Your check is now worth how much? At least $1 billion.
-[span: 1998 | no company | 2004 | on the stock market ; a=check ; b=name-bar ; obj=garage]
-Google. That's who you paid before it existed. Would you have written that check?
+[story: a demo at a table]
+August, 1998. Two founders show you their website. One quick demo, and you like it.
+
+[story: the check]
+So you write them a check, for $100,000. There's just one problem.
+
+[story: nobody to cash it]
+The company on that check doesn't exist yet. So they can't use a cent of it.
+
+[story: they have to start one]
+If they want your money, they have to start a company. In September, they do.
+
+[story: the garage]
+And its office? A friend's garage, for $1,700 a month. That's what your money bought.
+
+[story: years pass, the garage grows]
+But behind that garage door, something keeps growing. And in 2004, the company goes public.
+
+[story: the check, worth a billion]
+Your check is now worth at least $1 billion. And the name on it? Google.
+
+[story: back at the table]
+You paid it before it even existed. Be honest: would you have written that check?
+
 [follow: One decision a day]
 Subscribe for one business decision every day.

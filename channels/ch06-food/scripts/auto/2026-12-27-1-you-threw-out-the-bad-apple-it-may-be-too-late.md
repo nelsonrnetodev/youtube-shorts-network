@@ -1,7 +1,8 @@
 ---
 channel: ch06-food
-title: You Threw Out the Bad Apple. It May Be Too Late
-design: film
+title: You Threw Out the Bad Apple. Too Late
+design: story
+film: ch06-bad-apple
 format: F1
 hook: H1
 unique_insight: 'Throwing out the bad apple removes the messenger, not the message: its neighbors may already be making the same gas.'
@@ -13,13 +14,14 @@ sources:
 - https://en.wikipedia.org/wiki/Ethylene
 - https://en.wikipedia.org/wiki/Ethylene_as_a_plant_hormone
 assets:
-- template/film
+- template/story
+- code/three
 - font/Fredoka
 - font/Nunito
 synthetic_media: false
 sensitive_advice: false
 paid_product_placement: false
-description: 'One bad apple in the bowl, and you throw it out. Good move, except something has already left it. The old saying turns out to have real chemistry behind it.
+description: 'You throw out the bad apple and think that is the end of it. But it has been talking to its neighbors, in a gas you can''t see or smell.
 
 
   Bruised apple: cut around it, or toss it?'
@@ -37,16 +39,7 @@ agents:
     writer: claude-code (sonnet)
     reviewer: claude-code (opus)
   review:
-    verdict: pass
-    scores:
-      accuracy: 9
-      originality: 9
-      hook: 9
-      clarity: 9
-      brand_fit: 9
-      policy: 10
-      visuals: 8
-      retention: 9
+    verdict: pending
   facts:
   - claim: Ripening apples give off ethylene gas, which triggers aging and more ethylene in nearby apples.
     source_url: https://en.wikipedia.org/wiki/Bad_apples
@@ -63,37 +56,33 @@ agents:
   - claim: 'The saying has a scientific basis: mold can spread from one rotten fruit to others.'
     source_url: https://en.wikipedia.org/wiki/Bad_apples
     quote: 'The saying has scientific basis: as well as mold being able to spread from one rotten fruit to others'
-shape: one-object
 question: What did the bad apple send to the others before you threw it out?
 answer: ethylene
 talk: 'Bruised apple: cut around it, or toss it?'
-look:
-  n: 7
-  palette: bubblegum
-  captions: loud
-  cuts: own
-  frame: straight
-  turn: 0
-  payoff: null
-  follow: rows
-  open:
-    style: quiz
-    text: What did it leave behind?
-  talk: 'Bruised apple: cut around it, or toss it?'
 ---
-[inside: One bad apple ; part=lift ; food=apple-bowl ; hit=too late]
-You spot one bad apple. You throw it out. It may be too late.
-[hero: The rot? | mold can spread ; food=bad-apple]
-You'd blame the rot. And sure, mold can spread to the others.
-[inside: No color | no smell ; part=signal ; food=apple-pair ; hit=No smell]
-But something else got out. It has no color. No smell. And it reaches the apple next door.
-[inside: Grow old | pass it on ; part=chain ; food=apple-chain ; hit=grow old]
-It gives that apple one order: grow old. So it does. Then it passes that on.
-[inside: Slashed on purpose ; part=gash ; food=slashed-fig ; hit=slashed their figs]
-Ancient Egyptians slashed their figs on purpose. A wounded fruit sends out more of it. So it ripens.
-[puff: Ethylene | a gas ; food=ethylene-gas]
-So what is it? A gas called ethylene. Plants use it to tell fruit: ripen.
-[reveal: Not the message ; food=bad-apple]
-So you threw out the messenger. Not the message. Bruised apple: cut around it, or toss it?
-[follow: Food science, daily]
+[story: a bowl of apples]
+One apple in your bowl goes bad. So you throw it out. Problem solved.
+
+[story: it already talked]
+Except that apple already told its neighbor something.
+
+[story: the invisible message]
+You can't see it. You can't smell it. It's a gas. And it says one thing: grow old.
+
+[story: it spreads]
+So the neighbor does. Then it sends out the same message. To the next one. And the next.
+
+[story: figs in ancient Egypt]
+Ancient Egyptians used this trick. They slashed their figs on purpose. A wounded fruit sends out more of the gas, so it ripens.
+
+[story: its name]
+It's called ethylene. It's how a plant tells its fruit: it's time.
+
+[story: the bowl again]
+So you threw out the messenger. But the message was already in the bowl.
+
+[story: what do you do]
+Bruised apple: cut around it, or toss it?
+
+[follow: One bite of science]
 Subscribe for a new bite of science every day.
