@@ -25,14 +25,14 @@ STORY((S, q) => {
   const plant = group(lathe([[0.001, 0], [0.24, 0], [0.32, 0.4], [0.35, 0.4], [0.35, 0.47], [0.001, 0.47]], "#D9764A", { seg: 32 }), tube([[0, 0.45, 0], [0.03, 0.9, 0], [-0.04, 1.35, 0]], 0.035, "#4E8A3E"), S.contact(0.9)), tomSk = S.mat("#8DC25A", { own: 1 }), tom = at(ball(0.17, tomSk, { s: [1.08, 0.95, 1.08] }), [0.2, 0.88, 0.2]); [[-0.28, 0.85, 0.05, 0.5], [0.3, 1.18, 0, -0.5], [-0.26, 1.28, 0.05, 0.6], [0.08, 1.52, 0, -0.1], [-0.05, 1.05, 0.2, 0.2]].forEach(([x, y, z, r]) => plant.add(at(ball(0.24, "#62A84E", { s: [1.15, 0.35, 0.7] }), [x, y, z], [0.2, 0, -r]))); plant.add(tom); S.add(at(plant, [-1.15, 0, 1.5]));
   const near = (o, y = 0, z = 0) => () => o.getWorldPosition(V3()).add(V3(0, y, z));
   const cam = [
-    { t: 0, at: [-0.05, 2.25, 0.2], az: 0.12, el: 0.1, d: 10.0, f: 36 }, { t: t.bad - 0.1, at: [-0.05, 2.15, 0.2], az: 0.06, el: 0.1, d: 9.4 }, { t: t.thr - 0.35, at: [-0.15, 1.35, 0.4], az: 0.0, el: 0.1, d: 6.0, e: E.io2 }, { t: t.prob, at: [3.1, 1.9, 0.0], az: 0.1, el: 0.1, d: 8.0, e: E.io2 }, { t: t.solved + 0.3, at: [2.9, 1.9, 0], az: 0.05, el: 0.09, d: 9.4 },
+    { t: 0, at: [-0.05, 2.08, 0.2], az: 0.12, el: 0.1, d: 10.0, f: 36 }, { t: t.bad - 0.1, at: [-0.05, 2.0, 0.2], az: 0.06, el: 0.1, d: 9.4 }, { t: t.thr - 0.35, at: [-0.15, 1.35, 0.4], az: 0.0, el: 0.1, d: 6.0, e: E.io2 }, { t: t.prob, at: [3.1, 1.9, 0.0], az: 0.1, el: 0.1, d: 8.0, e: E.io2 }, { t: t.solved + 0.3, at: [2.9, 1.9, 0], az: 0.05, el: 0.09, d: 9.4 },
     { t: t.told, at: [0.05, 0.85, 0.5], az: 0.05, el: 0.08, d: 3.5, e: E.io2 }, { t: t.see, at: [0.1, 0.95, 0.5], az: 0.25, el: 0.1, d: 3.9 }, { t: t.gas, at: [0.2, 0.9, 0.55], az: 0.3, el: 0.08, d: 3.1 }, { t: t.old + 0.2, at: near(nb, 0.03), az: 0.18, el: 0.05, d: 2.3 }, { t: t.does + 0.8, at: near(nb, 0.03), az: 0.05, el: 0.05, d: 2.3 },
     { t: t.next2 + 0.8, at: [0.05, 0.95, 0.1], az: -0.22, el: 0.16, d: 5.0 }, { t: t.egypt - 0.45, at: [0.05, 0.95, 0.1], az: -0.16, el: 0.16, d: 5.4 }, { t: t.egypt + 0.3, at: [EX + 0.2, 1.35, 0.2], az: 0.12, el: 0.12, d: 7.4, e: E.io3 }, { t: t.slash, at: [EX + 0.15, 1.45, 0.4], az: 0.0, el: 0.06, d: 4.2 }, { t: t.wound, at: [EX + 0.32, 1.55, 0.5], az: 0.1, el: 0.03, d: 2.7 }, { t: t.ripe + 0.3, at: [EX + 0.25, 1.6, 0.5], az: -0.12, el: 0.02, d: 3.0 },
     { t: t.called - 0.4, at: [EX + 0.25, 1.6, 0.5], az: -0.16, el: 0.02, d: 3.1 }, { t: t.called + 0.3, at: [0, 2.2, 0.0], az: 0.0, el: 0.05, d: 9.8, e: E.io3 }, { t: t.plant, at: [-0.08, 2.15, 0.1], az: -0.05, el: 0.06, d: 10.0 }, { t: t.time + 0.7, at: [-0.1, 2.05, 0.2], az: 0.08, el: 0.07, d: 9.6 }, { t: t.mess - 0.5, at: [4.0, 1.5, 0.1], az: 0.05, el: 0.18, d: 6.4, e: E.io2 }, { t: t.msg - 0.1, at: [4.0, 1.5, 0.1], az: 0.1, el: 0.18, d: 6.0 }, { t: t.msg + 0.7, at: [0, 1.6, 0.2], az: 0.1, el: 0.1, d: 7.8, e: E.io2 }, { t: t.bru, at: [0, 1.55, 0.2], az: -0.04, el: 0.09, d: 7.2 },
     { t: t.cut + 0.2, at: [0.1, 2.05, -1.0], az: 0.05, el: 0.06, d: 10.5, e: E.io2 }, { t: q.total, at: [0, 1.9, -1.0], az: -0.08, el: 0.06, d: 10.8 }];
   S.sky("#BDE5F7", "#FFF4DD", 0.7);
   return {
-    title: "You threw out\nthe bad apple.\nToo late", titleUntil: t.bad + 0.25, camera: cam, shade: 0.45,
+    title: "You threw out\nthe bad apple.\nToo late", titleUntil: t.bad + 0.5, camera: cam, shade: 0.45,
     update(x) {
       const eg = S.on(x, t.egypt + 0.3, t.called, 0.6, 0.6); S.light({ at: [lerp(1, EX, eg), 0.5, 0], dir: [-0.6, 0.95, 0.8], color: "#FFEBC8", power: 2.6, sky: "#FFF6E6", ground: "#D9B48A", fill: 1.55, area: 7.5, far: 40 });
       // the person takes the bad one by the stem and lets it go over the bin
@@ -52,7 +52,7 @@ STORY((S, q) => {
       if (x > t.cut - 0.5) { const k = S.on(x, t.cut - 0.5, t.toss + 0.9, 0.5, 0.4); A[2].position.lerp(V3(0.72, 1.5, -0.1), k); you.reach("L", V3(0.95, 1.35, -0.35), k); if (!knife.parent) S.add(knife); const h = S.on(x, t.cut - 0.4, t.toss + 0.4, 0.4, 0.3); knife.visible = h > 0.01; knife.position.set(-0.5, 1.5 + Math.sin(x * 4) * 0.05, -0.2); knife.scale.setScalar(Math.max(0.001, h)); knife.rotation.z = 0.15; you.reach("R", V3(-0.7, 1.47, -0.3), h); if (x > t.toss - 0.1 && x < t.toss + 0.9) A[2].position.y += Math.sin(S.seg(x, t.toss - 0.1, t.toss + 0.6) * Math.PI) * 0.9; A[2].f.mood(x, [[0, "scared"], [t.toss + 0.9, "sleepy"]]); }
     },
     labels: [
-      { text: "gone bad", to: near(bad, 0.2), from: t.bad - 0.1, until: t.thr + 0.1, dy: -250, dx: 40, bg: "#8A5A2C", color: "#FFF" }, { text: "psst… grow old", to: near(ghost, 0.2), from: t.says - 0.1, until: t.does, dy: -330, dx: 90, bg: "#7BE08A" },
+      { text: "gone bad", to: near(bad, 0.2), from: t.bad - 0.1, until: t.thr + 0.1, dy: -190, dx: -210, bg: "#8A5A2C", color: "#FFF" }, { text: "psst… grow old", to: near(ghost, 0.2), from: t.says - 0.1, until: t.does, dy: -330, dx: 90, bg: "#7BE08A" },
       { text: "a fig, cut on purpose", to: () => egypt.localToWorld(V3(0.36, 1.75, 0.45)), from: t.slash + 0.3, until: t.ripe - 0.1, dy: -330, dx: 0 }, { text: "ripe", to: () => egypt.localToWorld(V3(0.36, 1.75, 0.45)), from: t.ripe, until: t.called - 0.1, dy: -330, bg: "#6A3472", color: "#FFF" }],
   };
 });
