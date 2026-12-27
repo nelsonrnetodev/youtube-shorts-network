@@ -1,0 +1,14 @@
+{
+ "source": "OpenAI gpt-4o-mini-tts, stock voice 'coral'",
+ "provider": "openai",
+ "model": "gpt-4o-mini-tts",
+ "voice": "coral",
+ "timing_source": "transcription",
+ "characters": 611,
+ "cache": "data/narration/538b7c7a38194483.raw.mp3",
+ "kind": "ai_voice",
+ "script": "/home/runner/work/youtube-shorts-network/youtube-shorts-network/channels/ch06-food/scripts/auto/2026-12-27-1-you-threw-out-the-bad-apple-it-may-be-too-late.md",
+ "duration_s": 44.57,
+ "engine": "OpenMotion native (HyperFrames 0.9.7 + GSAP 3.15.0)",
+ "inputs_sha": "6654aba58f9f12eb699cd5bf656790c2bc67d2fd415c61795e4c6397bf31c48f"
+}
