@@ -37,7 +37,16 @@ agents:
     writer: claude-code (sonnet)
     reviewer: claude-code (opus)
   review:
-    verdict: pending
+    verdict: pass
+    scores:
+      accuracy: 8
+      policy: 10
+      originality: 8
+      hook: 8
+      clarity: 9
+      brand_fit: 9
+      visuals: 7
+      retention: 7
   facts:
   - claim: Medieval Genoa Latin avaria meant damage, loss and unusual expenses on a merchant sea voyage.
     source_url: https://en.wikipedia.org/wiki/Average

@@ -40,7 +40,16 @@ agents:
     writer: claude-code (sonnet)
     reviewer: claude-code (opus)
   review:
-    verdict: pending
+    verdict: pass
+    scores:
+      accuracy: 9
+      policy: 10
+      originality: 8
+      hook: 8
+      clarity: 9
+      brand_fit: 9
+      visuals: 8
+      retention: 7
   facts:
   - claim: The French Guiana-Brazil border is the longest land border France shares with another country, although it is not in metropolitan France.
     source_url: https://en.wikipedia.org/wiki/Brazil%E2%80%93France_border

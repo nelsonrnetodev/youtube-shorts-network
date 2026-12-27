@@ -37,7 +37,16 @@ agents:
     writer: claude-code (sonnet)
     reviewer: claude-code (opus)
   review:
-    verdict: pending
+    verdict: pass
+    scores:
+      accuracy: 9
+      policy: 9
+      originality: 7
+      hook: 8
+      clarity: 9
+      brand_fit: 9
+      visuals: 7
+      retention: 7
   facts:
   - claim: A 1998 experiment by Baumeister, Bratslavsky, Muraven and Tice gave early evidence of ego depletion.
     source_url: https://en.wikipedia.org/wiki/Ego_depletion
