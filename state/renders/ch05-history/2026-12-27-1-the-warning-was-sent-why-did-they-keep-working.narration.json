@@ -1,0 +1,14 @@
+{
+ "source": "OpenAI gpt-4o-mini-tts, stock voice 'fable'",
+ "provider": "openai",
+ "model": "gpt-4o-mini-tts",
+ "voice": "fable",
+ "timing_source": "transcription",
+ "characters": 698,
+ "cache": "data/narration/85d263cc0e8e5132.raw.mp3",
+ "kind": "ai_voice",
+ "script": "/home/runner/work/youtube-shorts-network/youtube-shorts-network/channels/ch05-history/scripts/auto/2026-12-27-1-the-warning-was-sent-why-did-they-keep-working.md",
+ "duration_s": 56.07,
+ "engine": "OpenMotion native (HyperFrames 0.9.7 + GSAP 3.15.0)",
+ "inputs_sha": "a8d879bceeb52e23cd282b5904c3e25811e63b1387a22213e96c49f7b536ccaf"
+}
