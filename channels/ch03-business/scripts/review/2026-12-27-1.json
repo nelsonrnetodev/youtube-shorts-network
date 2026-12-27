@@ -1,0 +1,133 @@
+{
+ "channel": "ch03-business",
+ "date": "2026-12-27",
+ "topic": {
+  "working_title": "Before Google Was Google: The Stanford Garage Decision",
+  "pillar": "Origin Stories",
+  "format": "F3",
+  "hook": "H5",
+  "angle": "Google started as a research project in a tiny garage, pivoting from academic curiosity to the search engine giant today.",
+  "why_it_works": "It’s a classic Origin Story with a relatable physical setting and a clear inflection point, appealing to professionals and aspiring founders curious about humble beginnings.",
+  "props": [
+   {
+    "id": "garage",
+    "new": true,
+    "what": "small garage workspace with computers",
+    "look": "a cramped, modest wooden garage with desks, old computers and wires",
+    "moves": "computer screens light up and data streams across"
+   },
+   {
+    "id": "phone",
+    "new": false,
+    "what": "old mobile phone",
+    "look": "a bulky early 2000s mobile phone with antenna",
+    "moves": "phone screen blinks as if receiving a call"
+   }
+  ],
+  "facts": [
+   {
+    "id": "f1",
+    "claim": "The initial name of Google was Backrub, which analyzed links to determine page importance.",
+    "source_url": "https://about.google/intl/en/our-story/",
+    "quote": "Working from their dorm rooms, they built a search engine that used links to determine the importance of individual pages on the World Wide Web. They called this search engine Backrub."
+   },
+   {
+    "id": "f2",
+    "claim": "Google was renamed after the mathematical expression for 1 followed by 100 zeros (googol).",
+    "source_url": "https://en.wikipedia.org/wiki/Google#History",
+    "quote": "Eventually, they changed the name to Google; the name of the search engine was a misspelling of the word googol, a very large number written 10^100 (1 followed by 100 zeros), picked to signify that the search engine was intended to search a large number of websites."
+   },
+   {
+    "id": "f3",
+    "claim": "Google was officially incorporated in August 1998 after receiving $100,000 investment from Andy Bechtolsheim.",
+    "source_url": "https://about.google/intl/en/our-story/",
+    "quote": "In August 1998, Sun co-founder Andy Bechtolsheim wrote Larry and Sergey a check for $100,000, and Google Inc. was officially born."
+   },
+   {
+    "id": "f4",
+    "claim": "Google’s first office was a garage in Menlo Park owned by Susan Wojcicki.",
+    "source_url": "https://about.google/intl/en/our-story/",
+    "quote": "the newly incorporated team made the upgrade from the dorms to their first office: a garage in suburban Menlo Park, California, owned by Susan Wojcicki (employee #16 and former CEO of YouTube)."
+   },
+   {
+    "id": "f5",
+    "claim": "Google’s early server was made of Lego blocks, and their first logo doodle was a stick figure.",
+    "source_url": "https://about.google/intl/en/our-story/",
+    "quote": "from Google’s initial server (made of Lego) to the first “Doodle” in 1998: a stick figure in the logo announcing to site visitors that the entire staff was playing hooky at the Burning Man Festival."
+   }
+  ]
+ },
+ "draft": {
+  "title": "Before Google Was Google: The Stanford Garage Decision",
+  "question": "Where exactly did Google’s big start happen?",
+  "answer": "A cramped garage in Menlo Park",
+  "talk": "Would you have started your company in a garage?",
+  "shape": "you-are-there",
+  "opening": {
+   "kind": "question",
+   "text": "Where did Google really begin?"
+  },
+  "format": "F3",
+  "hook": "H5",
+  "pillar": "Origin Stories",
+  "unique_insight": "Google’s leap from a dorm project to giant started in a small garage workspace",
+  "description": "Google’s first office was not a sleek high-rise but a modest garage owned by YouTube’s future CEO. This video reveals the humble space where search history started.",
+  "tags": [
+   "Google origin",
+   "startup garage",
+   "business decisions"
+  ],
+  "fact_ids": [
+   "f1",
+   "f2",
+   "f3",
+   "f4",
+   "f5"
+  ],
+  "scenes": [
+   {
+    "direction": "[ledger: 1998 | official incorporation | obj=garage ; hit=garage]",
+    "narration": "This cramped garage in Menlo Park became Google’s first official office."
+   },
+   {
+    "direction": "[object: garage | small workspace with computers ; obj=garage]",
+    "narration": "Before Google, there was Backrub — a search engine built from dorm rooms, analyzing links to rank web pages."
+   },
+   {
+    "direction": "[object: lego server | early tech ; obj=console]",
+    "narration": "Their first server? Made from Lego blocks. Creative, scrappy, and surprisingly effective."
+   },
+   {
+    "direction": "[ledger: 1998 | funding from Andy Bechtolsheim ; obj=coin ; hit=$100,000]",
+    "narration": "In 1998, a $100,000 check turned their project into a company with real fuel."
+   },
+   {
+    "direction": "[object: phone | bulky 2000s phone ; obj=phone]",
+    "narration": "The team upgraded from dorms, moving to this humble garage owned by Susan Wojcicki."
+   },
+   {
+    "direction": "[flow: Backrub | Google | rename ; obj=press ; to=press]",
+    "narration": "Soon enough, Backrub became Google, a misspelling of googol, the number 10 to the 100th power."
+   },
+   {
+    "direction": "[object: doodle | early logo doodle ; obj=press]",
+    "narration": "Their first logo doodle was just a stick figure—a sign they were still small and playful."
+   },
+   {
+    "direction": "[span: 1998 | dorm rooms | 1998 | cramped garage ; a=garage ; b=garage ; gap=office upgrade]",
+    "narration": "From dorm rooms to a cramped garage — the humble start behind one of the world’s biggest companies."
+   },
+   {
+    "direction": "[follow: One decision a day]",
+    "narration": "Subscribe for one business decision every day."
+   }
+  ]
+ },
+ "review": {},
+ "revisions": 0,
+ "agents": {
+  "researcher": "openai gpt-4.1-mini",
+  "writer": "openai gpt-4.1-mini",
+  "reviewer": "claude-code (opus)"
+ }
+}
