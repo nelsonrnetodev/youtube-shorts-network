@@ -1,0 +1,14 @@
+{
+ "source": "OpenAI gpt-4o-mini-tts, stock voice 'coral'",
+ "provider": "openai",
+ "model": "gpt-4o-mini-tts",
+ "voice": "coral",
+ "timing_source": "transcription",
+ "characters": 633,
+ "cache": "data/narration/a0a1ebf32338f5e6.raw.mp3",
+ "kind": "ai_voice",
+ "script": "/home/runner/work/youtube-shorts-network/youtube-shorts-network/channels/ch06-food/scripts/auto/2026-12-28-1-dessert-flooded-the-table-the-recipe-wasn-t-the-problem.md",
+ "duration_s": 50.37,
+ "engine": "OpenMotion story engine (three.js r180, P-48)",
+ "inputs_sha": "38dff65b067095a9e6aac9d034d9a1c833b9d255d8fb6e83c40cb3706f843010"
+}
