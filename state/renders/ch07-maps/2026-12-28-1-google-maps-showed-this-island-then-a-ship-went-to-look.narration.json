@@ -1,0 +1,14 @@
+{
+ "source": "OpenAI gpt-4o-mini-tts, stock voice 'echo'",
+ "provider": "openai",
+ "model": "gpt-4o-mini-tts",
+ "voice": "echo",
+ "timing_source": "transcription",
+ "characters": 590,
+ "cache": "data/narration/3830a14735380ee8.raw.mp3",
+ "kind": "ai_voice",
+ "script": "/home/runner/work/youtube-shorts-network/youtube-shorts-network/channels/ch07-maps/scripts/auto/2026-12-28-1-google-maps-showed-this-island-then-a-ship-went-to-look.md",
+ "duration_s": 45.73,
+ "engine": "OpenMotion story engine (three.js r180, P-48)",
+ "inputs_sha": "0c1deb9a898b4dfa310b0606deda7326316fbb3137160eb3d6f05ab976a3cddc"
+}
