@@ -1,0 +1,14 @@
+{
+ "source": "OpenAI gpt-4o-mini-tts, stock voice 'ash'",
+ "provider": "openai",
+ "model": "gpt-4o-mini-tts",
+ "voice": "ash",
+ "timing_source": "transcription",
+ "characters": 621,
+ "cache": "data/narration/104f5def058039cb.raw.mp3",
+ "kind": "ai_voice",
+ "script": "/home/runner/work/youtube-shorts-network/youtube-shorts-network/channels/ch02-engineering/scripts/auto/2026-12-28-1-your-smoke-alarm-screams-at-night-there-s-no-smoke.md",
+ "duration_s": 51.03,
+ "engine": "OpenMotion story engine (three.js r180, P-48)",
+ "inputs_sha": "6184fbb831dc16153947135f488a1cc87955e5690c3d1ed58b87c6cd1cd61ed4"
+}
