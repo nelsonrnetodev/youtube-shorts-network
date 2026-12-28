@@ -27,7 +27,7 @@ from core.production.motion import film_catalog
 
 SCENE_TYPES = {"title", "word", "route", "number", "date", "card", "tape", "map",
                "hook", "icon", "compare", "steps", "quote", "reveal"}   # last row: explainer design (P-27)
-SCENE_TYPES |= film_catalog.kinds() | {film_catalog.FOLLOW}   # film design (P-31): each channel's own shot kinds
+SCENE_TYPES |= film_catalog.kinds() | {film_catalog.FOLLOW, "story"}   # film design (P-31): each channel's own shot kinds
 DIRECTION_LINE = re.compile(r"^\s*\[([a-z]+):\s*(.*?)\]\s*$")
 INLINE_NOTE = re.compile(r"\[[^\]]*\]")
 WORD = re.compile(r"\S+")
@@ -156,6 +156,7 @@ def build(s: Script, cfg: dict, theme: dict, *, timings: list[tuple[float, float
         "theme": theme,
         "series": series,
         "fiction": s.meta.get("fiction") is True,
+        "film": s.meta.get("film") or None,      # story design (P-48): which film file draws it
         "look": s.meta.get("look") or None,      # this film's own look (P-43); None draws the kit as it was
         "name": brand_name(s.channel),
         "preview": preview,

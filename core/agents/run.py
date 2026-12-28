@@ -36,6 +36,7 @@ import yaml
 
 from core.agents import retention, roles, sources, variety
 from core.production.motion import film_catalog
+from core.production.motion import story as story_film
 from core.channels.channel_config import ROOT, channel_dirs, load
 
 LOGS = ROOT / "state" / "agents"
@@ -113,11 +114,12 @@ def script_text(cfg: dict, draft: dict, topic: dict, review: dict, models: dict,
     fic = roles.fiction(cfg)
     used = [f for f in topic.get("facts", []) if f["id"] in (draft.get("fact_ids") or [])]
     meta = {
-        "channel": cfg["id"], "title": draft["title"].strip(), "design": "film" if roles.film(cfg) else "explainer",
+        "channel": cfg["id"], "title": draft["title"].strip(), "design": "story" if draft.get("film") else "film" if roles.film(cfg) else "explainer",
+        **({"film": draft["film"]} if draft.get("film") else {}),
         "format": draft["format"],
         "hook": draft["hook"], "unique_insight": draft.get("unique_insight", ""), "original": True, "fiction": fic,
         "sources": sorted({f["source_url"] for f in used}) if not fic else [],
-        "assets": film_catalog.assets(cfg["id"]) if roles.film(cfg) else explainer_assets(cfg["id"]),
+        "assets": story_film.assets(cfg["id"], draft["film"]) if draft.get("film") else film_catalog.assets(cfg["id"]) if roles.film(cfg) else explainer_assets(cfg["id"]),
         "synthetic_media": False, "sensitive_advice": False, "paid_product_placement": False,
         "description": draft.get("description", "").strip(), "tags": [str(t) for t in (draft.get("tags") or [])][:10],
         "auto": True,
@@ -132,13 +134,14 @@ def script_text(cfg: dict, draft: dict, topic: dict, review: dict, models: dict,
         meta["talk"] = str(draft.get("talk") or "").strip()
         if meta["talk"] and meta["talk"] not in meta["description"]:   # the same line opens the conversation under the video (P-46)
             meta["description"] = f"{meta['description']}\n\n{meta['talk']}".strip()
-        meta["look"] = variety.look(cfg["id"], draft, history)
+        if not draft.get("film"):
+            meta["look"] = variety.look(cfg["id"], draft, history)
     body = "\n".join(f"{s['direction']}\n{s['narration']}" for s in draft["scenes"])
     return "---\n" + yaml.safe_dump(meta, sort_keys=False, allow_unicode=True, width=1000) + "---\n" + body + "\n"
 
 
 HARD = ("not in the verified facts", "bad direction", "non-English", "no verified fact", "motion graphics only",
-        "must be a hook", "must be a reveal", "no narration",
+        "must be a hook", "story film", "film labels",  "must be a reveal", "no narration",
         # film shots and the horror series (P-32, P-34, P-35)
         "last scene must be", "must be a number", "is not on the map", "on-screen text too long", "is not a valid number",
         "must be lon,lat", "must be a time", "has no arguments", "neither drawn", "new props",

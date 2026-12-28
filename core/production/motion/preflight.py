@@ -17,6 +17,8 @@ import tempfile
 from dataclasses import dataclass, field
 from pathlib import Path
 
+from core.production.motion.capture import GL_FLAGS     # a story film (P-48) needs software WebGL; the flags change nothing for the others
+
 CHROME_CANDIDATES = [os.environ.get("PREFLIGHT_CHROME", ""), "/opt/pw-browsers/chromium",
                      *sorted(glob.glob(str(Path.home() / ".cache/hyperframes/chrome/*/chrome-headless-shell-linux64/chrome-headless-shell")))]
 
@@ -60,10 +62,10 @@ def _launch(p):
     for exe in CHROME_CANDIDATES:
         if exe and Path(exe).exists():
             try:
-                return p.chromium.launch(executable_path=exe, args=["--no-sandbox"])
+                return p.chromium.launch(executable_path=exe, args=GL_FLAGS)
             except Exception:  # noqa: BLE001 - try the next browser
                 continue
-    return p.chromium.launch(args=["--no-sandbox"])
+    return p.chromium.launch(args=GL_FLAGS)
 
 
 def check_project(project: Path, shots: list[dict], *, keep: Path | None = None) -> Report:
@@ -77,7 +79,8 @@ def check_project(project: Path, shots: list[dict], *, keep: Path | None = None)
         page_errors: list[str] = []
         page.on("pageerror", lambda e: page_errors.append(str(e)))
         page.goto((project / "index.html").as_uri())
-        page.wait_for_function("window.F && window.F.render && document.fonts && document.fonts.status === 'loaded'", timeout=30000)
+        page.wait_for_function("window.F && window.F.render && document.fonts && document.fonts.status === 'loaded'"
+                               " && (!window.S || !window.S.ready || window.S.ready())", timeout=60000)
         cut: dict[str, set] = {}
         for s in shots:
             t0, t1 = s["start"], s["end"]

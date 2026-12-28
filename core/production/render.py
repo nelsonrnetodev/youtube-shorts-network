@@ -111,7 +111,8 @@ def inputs_sha(props: dict, engine: str = "motion") -> str:
     return h.hexdigest()
 
 
-ENGINE_LABEL = {"motion": "OpenMotion native (HyperFrames 0.9.7 + GSAP 3.15.0)", "remotion": "Remotion 4 (legacy)"}
+ENGINE_LABEL = {"motion": "OpenMotion native (HyperFrames 0.9.7 + GSAP 3.15.0)", "remotion": "Remotion 4 (legacy)",
+                "story": "OpenMotion story engine (three.js r180, P-48)"}
 
 
 def render(script_path: Path, *, tts: bool = False, audio: Path | None = None, preview: bool = False,
@@ -124,7 +125,7 @@ def render(script_path: Path, *, tts: bool = False, audio: Path | None = None, p
     else:
         out = _render_remotion(script_path, props, out, frames=frames, still=still)
     if provenance and still is None and not frames:
-        provenance["engine"] = ENGINE_LABEL[engine]
+        provenance["engine"] = ENGINE_LABEL["story" if props["theme"]["template"] == "story" else engine]
         provenance["inputs_sha"] = inputs_sha(props, engine)
         out.with_suffix(".narration.json").write_text(json.dumps(provenance, indent=1), encoding="utf-8")
     return out

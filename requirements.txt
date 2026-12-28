@@ -4,3 +4,4 @@ fonttools>=4.50
 uharfbuzz>=0.40
 pillow>=10
 playwright>=1.50        # film preflight in Chromium before narration is bought (P-32)
+numpy>=1.26             # music and sound of the story films (P-48)

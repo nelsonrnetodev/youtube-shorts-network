@@ -21,7 +21,7 @@ import subprocess
 from pathlib import Path
 
 from core.channels.channel_config import ROOT
-from core.production.motion import explainer, film, maps, sfx, words
+from core.production.motion import capture, explainer, film, maps, sfx, story, words
 from core.production.motion.kit import Comp
 
 ENGINE = ROOT / "motion"
@@ -30,7 +30,7 @@ FONT_DIR = ROOT / "brand" / "fonts"
 DEAD_ZONE_S = 1.0
 DURATION_TOLERANCE_S = 0.15
 
-DESIGNS = {"words": words.design, "maps": maps.design, "explainer": explainer.design, "film": film.design}
+DESIGNS = {"words": words.design, "maps": maps.design, "explainer": explainer.design, "film": film.design, "story": story.design}
 LIBS = {"gsap": "node_modules/gsap/dist/gsap.min.js",
         "d3-array": "node_modules/d3-array/dist/d3-array.min.js",
         "d3-geo": "node_modules/d3-geo/dist/d3-geo.min.js"}
@@ -48,7 +48,7 @@ def engine_sha() -> str:
     """Hash of everything in the engine that shapes the picture or the sound."""
     h = hashlib.sha256()
     files = sorted([*Path(__file__).parent.glob("*.py"), ENGINE / "package-lock.json", ENGINE / "lib" / "geo.mjs",
-                    *(ENGINE / "lib" / "film").rglob("*.js")])
+                    *(ENGINE / "lib" / "film").rglob("*.js"), *(ENGINE / "lib" / "story").rglob("*.js")])
     for f in files:
         if f.is_file():
             h.update(f.relative_to(ROOT).as_posix().encode() + b"\0" + f.read_bytes() + b"\0")
@@ -96,7 +96,10 @@ def build(plan: dict, slug: str, narration: Path | None) -> tuple[Path, Comp]:
         (d / rel).write_text(data, encoding="utf-8")
     css = fonts_css(plan["theme"], d / "fonts")
     audio = None
-    if narration:
+    if comp.mixer:      # a story film brings its own music and sounds, with or without a voice
+        comp.mixer(narration, d / "mix.m4a")
+        audio = "mix.m4a"
+    elif narration:
         sfx.mix(narration, comp.sfx, comp.total, d / "mix.m4a")
         audio = "mix.m4a"
     (d / "index.html").write_text(comp.html(fonts_css=css, libs=libs, audio=audio), encoding="utf-8")
@@ -124,6 +127,12 @@ def render(project: Path, out: Path, *, total: float, quality: str = "delivery",
            end: float | None = None) -> Path:
     lint(project)
     out.parent.mkdir(parents=True, exist_ok=True)
+    if (project / "lib" / "story" / "film.js").exists():     # story design: a 3D canvas, drawn by our own renderer (P-48)
+        try:
+            capture.render(project, out, total=total, start=start or 0.0, end=end)
+        except capture.CaptureError as e:
+            raise MotionError(f"story render failed: {e}") from e
+        return _check_length(out, total) if start is None and end is None else out
     args = ["render", str(project), "-o", str(out), "--quality", quality, "--fps", "30", "--quiet"]
     if quality == "delivery":   # YouTube re-encodes anyway; 12 Mb/s peak keeps grain-heavy Shorts under ~60 MB
         args += ["--max-bitrate", "12M"]
@@ -134,9 +143,12 @@ def render(project: Path, out: Path, *, total: float, quality: str = "delivery",
     r = _npx(*args, cwd=ENGINE)
     if r.returncode != 0 or not out.exists():
         raise MotionError(f"hyperframes render failed:\n{(r.stdout + r.stderr)[-3000:]}")
-    if start is None and end is None:
-        got = float(subprocess.run(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", str(out)],
-                                   capture_output=True, text=True).stdout.strip() or 0)
-        if abs(got - total) > DURATION_TOLERANCE_S + 1 / 30:
-            raise MotionError(f"render is {got:.2f}s, plan is {total:.2f}s")
+    return _check_length(out, total) if start is None and end is None else out
+
+
+def _check_length(out: Path, total: float) -> Path:
+    got = float(subprocess.run(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", str(out)],
+                               capture_output=True, text=True).stdout.strip() or 0)
+    if abs(got - total) > DURATION_TOLERANCE_S + 1 / 30:
+        raise MotionError(f"render is {got:.2f}s, plan is {total:.2f}s")
     return out

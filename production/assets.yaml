@@ -27,7 +27,9 @@
 - {path: font/Baloo 2, kind: font, source: "Google Fonts", license: "SIL Open Font License 1.1"}
 - {path: font/Fredoka, kind: font, source: "Google Fonts", license: "SIL Open Font License 1.1"}
 - {path: font/Nunito, kind: font, source: "Google Fonts", license: "SIL Open Font License 1.1"}
+- {path: template/story, kind: other, source: "motion/lib/story/ (this repository): engine, cast, sets and films are original code", license: "own work"}
 - {path: template/film, kind: other, source: "motion/lib/film/ (this repository): engine and the 10 channel kits are original code", license: "own work"}
+- {path: code/three, kind: other, source: "three.js r180 (npm), bundled in motion/lib/story/three.iife.min.js", url: "https://github.com/mrdoob/three.js/blob/dev/LICENSE", license: "MIT"}
 - {path: code/d3-array, kind: other, source: "d3-array 3.2.5 (npm)", url: "https://github.com/d3/d3-array/blob/main/LICENSE", license: "ISC"}
 - {path: code/d3-geo, kind: other, source: "d3-geo 3.1.2 (npm)", url: "https://github.com/d3/d3-geo/blob/main/LICENSE", license: "ISC"}
 - {path: code/topojson-client, kind: other, source: "topojson-client 3.1.0 (npm)", url: "https://github.com/topojson/topojson-client/blob/master/LICENSE", license: "ISC"}

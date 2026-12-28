@@ -93,7 +93,7 @@ def past(channel: str, *, skip_title: str = "", keep: int = KEEP, folder: Path |
             continue
         shots = re.findall(r"^\s*\[([a-z]+):\s*(.*?)\]\s*$", body, re.M)
         out.append({"title": title, "kinds": [k for k, _ in shots if k != film_catalog.FOLLOW],
-                    "look": meta.get("look") or {}, "shape": str(meta.get("shape") or ""),
+                    "look": meta.get("look") or {}, "film": meta.get("film"), "shape": str(meta.get("shape") or ""),
                     "follow": next((b.split(";")[0].strip() for k, b in shots if k == film_catalog.FOLLOW), "")})
         if len(out) >= keep:
             break
@@ -186,6 +186,10 @@ def problems(draft: dict, cfg: dict, history: list[dict]) -> list[str]:
     ch, out = cfg["id"], []
     scenes = [s for s in draft.get("scenes") or []]
     kinds = [m.group(1) for s in scenes if (m := re.match(r"\[([a-z]+):", str(s.get("direction", "")))) and m.group(1) != film_catalog.FOLLOW]
+    if draft.get("film"):      # a story film (P-48) has no shot kinds: every film is its own world
+        kinds = []
+        if any(h.get("film") == draft["film"] for h in history):
+            out.append(f"{SIMILAR} the film {draft['film']!r} was already used; every Short gets its own")
     if kinds and history:
         last = [h["kinds"][0] for h in history[:2] if h["kinds"]]
         if kinds[0] in last:

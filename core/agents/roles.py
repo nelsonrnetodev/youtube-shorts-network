@@ -12,6 +12,7 @@ import re
 
 from core.agents import retention, variety
 from core.production.motion import explainer, film_catalog
+from core.production.motion import story as story_film
 
 NETWORK_RULES = """Network rules (non-negotiable):
 - Everything published is in English.
@@ -315,6 +316,9 @@ ALLOWED = {"hook", "icon", "number", "compare", "steps", "date", "quote", "revea
 def validate(draft: dict, cfg: dict, topic: dict, words: tuple[int, int]) -> tuple[dict, list[str]]:
     """Repairs what is safe to repair (unknown icon -> a known one) and lists what is not."""
     problems: list[str] = []
+    told = bool(film(cfg) and draft.get("film"))      # a story film (P-48): its scenes are [story: what we see]
+    if told:
+        problems += story_film.film_problems(cfg["id"], str(draft["film"]))
     history = variety.past(cfg["id"], skip_title=str(draft.get("title", ""))) if film(cfg) else []
     if film(cfg):   # the opening line and the subscribe call are never missing (P-43)
         draft = variety.repair(draft, cfg, history)
@@ -332,12 +336,14 @@ def validate(draft: dict, cfg: dict, topic: dict, words: tuple[int, int]) -> tup
         d = str(sc.get("direction", "")).strip()
         narr = " ".join(str(sc.get("narration", "")).split())
         m = DIRECTION.match(d)
-        bad = (not m) or (film_catalog.check(cfg["id"], m.group(1)) if film(cfg) else (None if m.group(1) in ALLOWED else "x"))
+        bad = (not m) or (None if m.group(1) in ("story", film_catalog.FOLLOW) else "a story film has only [story: ...] scenes") if told else (not m) or (film_catalog.check(cfg["id"], m.group(1)) if film(cfg) else (None if m.group(1) in ALLOWED else "x"))
         if bad:
             problems.append(f"scene {k + 1}: bad direction {d[:60]!r}" + (f" ({bad})" if film(cfg) and m else ""))
         else:
             kind, body = m.group(1), m.group(2)
-            if film(cfg):
+            if told:
+                pass
+            elif film(cfg):
                 if "=" in body.split(";")[0]:
                     problems.append(f"scene {k + 1}: '=' inside an argument (use ; key=value)")
                 if k == len(story) - 1 and kind not in film_catalog.closings(cfg["id"]):
@@ -378,7 +384,12 @@ def validate(draft: dict, cfg: dict, topic: dict, words: tuple[int, int]) -> tup
             problems.append(f"scene {k + 1}: no narration")
         fixed.append({"direction": d, "narration": narr})
     draft = {**draft, "scenes": fixed}
-    if film(cfg) and film_catalog.PROP_API.get(cfg["id"]):
+    if told and not fiction(cfg):      # the labels the film hangs in the picture are claims too
+        shown = {n.replace(",", "") for x in story_film.labels(str(draft["film"])) for n in re.findall(r"\d+(?:[.,]\d+)*", x)}
+        missing = sorted(n for n in shown if _counts(n) and not supported(n, fact_numbers))
+        if missing:
+            problems.append(f"film labels: numbers {missing} are not in the verified facts")
+    if film(cfg) and not told and film_catalog.PROP_API.get(cfg["id"]):
         # every drawing the film asks for exists or was described by the researcher (P-35)
         described = {str(p.get("id", "")).lower().strip() for p in topic.get("props") or [] if isinstance(p, dict)}
         new = film_catalog.missing_props(cfg["id"], [s["direction"] for s in fixed])
