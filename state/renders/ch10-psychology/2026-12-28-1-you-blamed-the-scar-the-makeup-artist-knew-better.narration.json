@@ -1,0 +1,14 @@
+{
+ "source": "OpenAI gpt-4o-mini-tts, stock voice 'marin'",
+ "provider": "openai",
+ "model": "gpt-4o-mini-tts",
+ "voice": "marin",
+ "timing_source": "transcription",
+ "characters": 584,
+ "cache": "data/narration/a4611f681af7dfe5.raw.mp3",
+ "kind": "ai_voice",
+ "script": "/home/runner/work/youtube-shorts-network/youtube-shorts-network/channels/ch10-psychology/scripts/auto/2026-12-28-1-you-blamed-the-scar-the-makeup-artist-knew-better.md",
+ "duration_s": 41.03,
+ "engine": "OpenMotion story engine (three.js r180, P-48)",
+ "inputs_sha": "7caee7aeaef1015549c2fe1d0bfa806ad42445f36d11cc021b4f2b7914b90663"
+}
