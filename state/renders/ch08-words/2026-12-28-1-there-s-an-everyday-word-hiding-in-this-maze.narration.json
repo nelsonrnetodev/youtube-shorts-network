@@ -1,0 +1,14 @@
+{
+ "source": "OpenAI gpt-4o-mini-tts, stock voice 'shimmer'",
+ "provider": "openai",
+ "model": "gpt-4o-mini-tts",
+ "voice": "shimmer",
+ "timing_source": "transcription",
+ "characters": 608,
+ "cache": "data/narration/4ca58a0adc087269.raw.mp3",
+ "kind": "ai_voice",
+ "script": "/home/runner/work/youtube-shorts-network/youtube-shorts-network/channels/ch08-words/scripts/auto/2026-12-28-1-there-s-an-everyday-word-hiding-in-this-maze.md",
+ "duration_s": 43.63,
+ "engine": "OpenMotion story engine (three.js r180, P-48)",
+ "inputs_sha": "774c64c20572aeb9ebbff0447390ac6386435393606d84338e6736133719b872"
+}
