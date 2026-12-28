@@ -187,5 +187,9 @@
    }
   ],
   "fact_ids": []
+ },
+ "result": {
+  "script": "channels/ch09-horror/scripts/auto/2026-12-28-1-i-guard-a-wax-museum-at-night-one-figure-has-no-stand.md",
+  "problems": []
  }
 }

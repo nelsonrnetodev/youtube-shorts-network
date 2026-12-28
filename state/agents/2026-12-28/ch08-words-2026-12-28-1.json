@@ -221,5 +221,51 @@
    "f4",
    "f5"
   ]
+ },
+ "facts_checked": [
+  {
+   "id": "f1",
+   "claim": "In the myth, Ariadne gave Theseus a ball of thread, a clew, to find his way out of the Labyrinth.",
+   "source_url": "https://en.wikipedia.org/wiki/Theseus",
+   "quote": "gave him a ball of thread (a clew), so he could find his way out of the Labyrinth.",
+   "verified": true,
+   "why": "quote found on the page"
+  },
+  {
+   "id": "f2",
+   "claim": "Theseus tied one end of the ball to the doorpost when he entered.",
+   "source_url": "https://en.wikipedia.org/wiki/Theseus",
+   "quote": "he tied one end of the ball of string to the doorpost",
+   "verified": true,
+   "why": "quote found on the page"
+  },
+  {
+   "id": "f3",
+   "claim": "Clue was originally another spelling of clew, a ball of thread.",
+   "source_url": "https://en.wikipedia.org/wiki/Clue_(information)",
+   "quote": "The word originally was an alternate of spelling of clew, which was defined as \"a ball of thread\".",
+   "verified": false,
+   "why": "quote not found on the page"
+  },
+  {
+   "id": "f4",
+   "claim": "The meaning moved partly because of maze stories with a guiding thread.",
+   "source_url": "https://en.wikipedia.org/wiki/Clue_(information)",
+   "quote": "The word evolved to have its current meaning in part because of the common motif in mythology and folklore of using a ball of thread to aid in escaping a maze.",
+   "verified": true,
+   "why": "quote found on the page"
+  },
+  {
+   "id": "f5",
+   "claim": "A clue today is information that brings someone closer to a conclusion.",
+   "source_url": "https://en.wikipedia.org/wiki/Clue_(information)",
+   "quote": "A clue or a hint is a piece of information bringing someone closer to a conclusion",
+   "verified": true,
+   "why": "quote found on the page"
+  }
+ ],
+ "result": {
+  "script": "channels/ch08-words/scripts/auto/2026-12-28-1-there-s-an-everyday-word-hiding-in-this-maze.md",
+  "problems": []
  }
 }

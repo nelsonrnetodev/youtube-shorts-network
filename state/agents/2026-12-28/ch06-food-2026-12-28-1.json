@@ -243,5 +243,75 @@
    "f7",
    "f8"
   ]
+ },
+ "facts_checked": [
+  {
+   "id": "f1",
+   "claim": "Some fresh fruits have enzymes that cut gelatin molecules into pieces too small to form a firm gel.",
+   "source_url": "https://en.wikipedia.org/wiki/Gelatin_dessert",
+   "quote": "these enzymes cut the gelatine molecule into peptides (protein fragments) too small to form a firm gel.",
+   "verified": true,
+   "why": "quote found on the page"
+  },
+  {
+   "id": "f2",
+   "claim": "Using such fresh fruit gives a dessert that never sets.",
+   "source_url": "https://en.wikipedia.org/wiki/Gelatin_dessert",
+   "quote": "The use of such fresh fruits in a gelatine recipe results in a dessert that never \"sets\".",
+   "verified": true,
+   "why": "quote found on the page"
+  },
+  {
+   "id": "f3",
+   "claim": "Pineapple contains the protein-cutting enzyme bromelain.",
+   "source_url": "https://en.wikipedia.org/wiki/Gelatin_dessert",
+   "quote": "pineapple contains the protease (protein cutting enzyme) bromelain",
+   "verified": true,
+   "why": "quote found on the page"
+  },
+  {
+   "id": "f4",
+   "claim": "Cooking or canning deactivates the enzymes, so canned pineapple works.",
+   "source_url": "https://en.wikipedia.org/wiki/Gelatin_dessert",
+   "quote": "Cooking or canning denatures and deactivates the proteases, so canned pineapple, for example, works fine in a gelatine dessert.",
+   "verified": true,
+   "why": "quote found on the page"
+  },
+  {
+   "id": "f5",
+   "claim": "Gelatin absorbs 5-10 times its weight in water to form a gel.",
+   "source_url": "https://en.wikipedia.org/wiki/Gelatin",
+   "quote": "Gelatin absorbs 5–10 times its weight in water to form a gel.",
+   "verified": true,
+   "why": "quote found on the page"
+  },
+  {
+   "id": "f6",
+   "claim": "Gelatin's chains form a three-dimensional network.",
+   "source_url": "https://en.wikipedia.org/wiki/Gelatin",
+   "quote": "These amino acid chains form a three-dimensional network through hydrogen bonding and hydrophobic interactions",
+   "verified": true,
+   "why": "quote found on the page"
+  },
+  {
+   "id": "f7",
+   "claim": "When cooled, the network traps the water.",
+   "source_url": "https://en.wikipedia.org/wiki/Gelatin",
+   "quote": "When cooled, water is trapped within its network structure, resulting in what is known as a hydrogel.",
+   "verified": true,
+   "why": "quote found on the page"
+  },
+  {
+   "id": "f8",
+   "claim": "Gelatin is peptides and proteins from collagen.",
+   "source_url": "https://en.wikipedia.org/wiki/Gelatin",
+   "quote": "Gelatin is a collection of peptides and proteins produced by partial hydrolysis of collagen",
+   "verified": true,
+   "why": "quote found on the page"
+  }
+ ],
+ "result": {
+  "script": "channels/ch06-food/scripts/auto/2026-12-28-1-dessert-flooded-the-table-the-recipe-wasn-t-the-problem.md",
+  "problems": []
  }
 }

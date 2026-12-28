@@ -251,5 +251,83 @@
    "f8",
    "f9"
   ]
+ },
+ "facts_checked": [
+  {
+   "id": "f1",
+   "claim": "Australian scientists on the Southern Surveyor, studying plate tectonics, noticed maps disagreed and sailed there to check.",
+   "source_url": "https://en.wikipedia.org/wiki/Sandy_Island,_New_Caledonia",
+   "quote": "During the voyage, they noticed a discrepancy between different maps and decided to sail to the supposed location to investigate.",
+   "verified": true,
+   "why": "quote found on the page"
+  },
+  {
+   "id": "f2",
+   "claim": "They found no island; depths were never less than 1,300 metres.",
+   "source_url": "https://en.wikipedia.org/wiki/Sandy_Island,_New_Caledonia",
+   "quote": "The crew found no island; depths recorded were never less than 1,300 metres (4,300 feet)",
+   "verified": true,
+   "why": "quote found on the page"
+  },
+  {
+   "id": "f3",
+   "claim": "A whaling ship, the Velocity, reported the island in 1876.",
+   "source_url": "https://en.wikipedia.org/wiki/Sandy_Island,_New_Caledonia",
+   "quote": "The whaling ship Velocity reported the fictitious island in the year 1876",
+   "verified": true,
+   "why": "quote found on the page"
+  },
+  {
+   "id": "f4",
+   "claim": "Google Maps showed the island until 26 November 2012.",
+   "source_url": "https://en.wikipedia.org/wiki/Sandy_Island,_New_Caledonia",
+   "quote": "The island was displayed on the Google Maps Internet mapping service until 26 November 2012",
+   "verified": true,
+   "why": "quote found on the page"
+  },
+  {
+   "id": "f5",
+   "claim": "The error persisted in a standard global coastline data set, the World Vector Shoreline Database.",
+   "source_url": "https://en.wikipedia.org/wiki/Sandy_Island,_New_Caledonia",
+   "quote": "The erroneously reported island persisted because it was included in the World Vector Shoreline Database (WVS)",
+   "verified": true,
+   "why": "quote found on the page"
+  },
+  {
+   "id": "f6",
+   "claim": "One likely explanation is that the whalers saw a floating raft of pumice.",
+   "source_url": "https://en.wikipedia.org/wiki/Sandy_Island,_New_Caledonia",
+   "quote": "may have observed pumice sea rafts (masses of floating pumice ejected from an underwater volcano) traversing the Sandy Island area in 1876 and mistakenly recorded them as an island.",
+   "verified": true,
+   "why": "quote found on the page"
+  },
+  {
+   "id": "f7",
+   "claim": "The spot is in the eastern Coral Sea.",
+   "source_url": "https://en.wikipedia.org/wiki/Sandy_Island,_New_Caledonia",
+   "quote": "between the Chesterfield Islands and Nereus Reef in the eastern Coral Sea.",
+   "verified": false,
+   "why": "quote not found on the page"
+  },
+  {
+   "id": "f8",
+   "claim": "Many maps and charts included the island.",
+   "source_url": "https://en.wikipedia.org/wiki/Sandy_Island,_New_Caledonia",
+   "quote": "included on many maps and nautical charts from as early as the late 19th century.",
+   "verified": true,
+   "why": "quote found on the page"
+  },
+  {
+   "id": "f9",
+   "claim": "The visit was on 22 November 2012.",
+   "source_url": "https://en.wikipedia.org/wiki/Sandy_Island,_New_Caledonia",
+   "quote": "A discovery of the island's absence was again made on 22 November 2012",
+   "verified": true,
+   "why": "quote found on the page"
+  }
+ ],
+ "result": {
+  "script": "channels/ch07-maps/scripts/auto/2026-12-28-1-google-maps-showed-this-island-then-a-ship-went-to-look.md",
+  "problems": []
  }
 }

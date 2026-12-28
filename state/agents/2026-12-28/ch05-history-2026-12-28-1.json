@@ -181,5 +181,83 @@
   "problems": [],
   "preview": "renders/previews/2026-12-28/ch05-history-2026-12-28-9/sheet.jpg",
   "agent": "claude-code (opus)"
+ },
+ "facts_checked": [
+  {
+   "id": "f1",
+   "claim": "The Carrington Event, peaking on 1-2 September 1859, was the most intense geomagnetic storm in recorded history.",
+   "source_url": "https://en.wikipedia.org/wiki/Carrington_Event",
+   "quote": "The Carrington Event was the most intense geomagnetic storm in recorded history, peaking on 1–2 September 1859",
+   "verified": true,
+   "why": "quote found on the page"
+  },
+  {
+   "id": "f2",
+   "claim": "Telegraph systems in Europe and North America failed, and some operators got electric shocks.",
+   "source_url": "https://en.wikipedia.org/wiki/Carrington_Event",
+   "quote": "telegraph systems all over Europe and North America failed, in some cases giving their operators electric shocks",
+   "verified": true,
+   "why": "quote found on the page"
+  },
+  {
+   "id": "f3",
+   "claim": "Some operators kept sending and receiving after disconnecting their power supplies.",
+   "source_url": "https://en.wikipedia.org/wiki/Carrington_Event",
+   "quote": "Some operators were able to continue to send and receive messages despite having disconnected their power supplies.",
+   "verified": true,
+   "why": "quote found on the page"
+  },
+  {
+   "id": "f4",
+   "claim": "The Boston operator told Portland his battery was disconnected and they were working with the auroral current.",
+   "source_url": "https://en.wikipedia.org/wiki/Carrington_Event",
+   "quote": "Mine is disconnected, and we are working with the auroral current. How do you receive my writing?",
+   "verified": true,
+   "why": "quote found on the page"
+  },
+  {
+   "id": "f5",
+   "claim": "Portland answered that reception was better than with the batteries on.",
+   "source_url": "https://en.wikipedia.org/wiki/Carrington_Event",
+   "quote": "Better than with our batteries on. – Current comes and goes gradually.",
+   "verified": true,
+   "why": "quote found on the page"
+  },
+  {
+   "id": "f6",
+   "claim": "The conversation ran for around two hours with no battery power.",
+   "source_url": "https://en.wikipedia.org/wiki/Carrington_Event",
+   "quote": "The conversation was carried on for around two hours using no battery power and working solely with the current induced by the aurora",
+   "verified": true,
+   "why": "quote found on the page"
+  },
+  {
+   "id": "f7",
+   "claim": "The storm was most likely caused by a coronal mass ejection from the Sun.",
+   "source_url": "https://en.wikipedia.org/wiki/Carrington_Event",
+   "quote": "a coronal mass ejection (CME) from the Sun colliding with Earth's magnetosphere.",
+   "verified": false,
+   "why": "quote not found on the page"
+  },
+  {
+   "id": "f8",
+   "claim": "The aurora was bright enough to read a newspaper by in the north-eastern United States.",
+   "source_url": "https://en.wikipedia.org/wiki/Carrington_Event",
+   "quote": "people in the north-eastern United States could read a newspaper by the aurora's light.",
+   "verified": true,
+   "why": "quote found on the page"
+  },
+  {
+   "id": "f9",
+   "claim": "The Boston operator asked Portland to cut off the battery.",
+   "source_url": "https://en.wikipedia.org/wiki/Carrington_Event",
+   "quote": "Please cut off your battery [power source] entirely for fifteen minutes.",
+   "verified": true,
+   "why": "quote found on the page"
+  }
+ ],
+ "result": {
+  "script": "channels/ch05-history/scripts/auto/2026-12-28-1-they-unplugged-the-telegraph-it-kept-working.md",
+  "problems": []
  }
 }

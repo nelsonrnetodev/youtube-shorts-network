@@ -1,0 +1,59 @@
+# Autopilot run — 2026-12-28
+
+## Intake
+
+- video 124 channels/ch01-space/scripts/auto/2026-12-28-1-they-blamed-the-pigeons-the-noise-came-from-somewhere-else.md: script QA passed
+- video 125 channels/ch02-engineering/scripts/auto/2026-12-28-1-your-smoke-alarm-screams-at-night-there-s-no-smoke.md: script QA passed
+- video 126 channels/ch03-business/scripts/auto/2026-12-28-1-nobody-needed-his-wall-cleaner-a-teacher-did.md: script QA passed
+- video 127 channels/ch04-futuretech/scripts/auto/2026-12-28-1-it-flew-72-times-on-mars-what-stopped-it.md: script QA passed
+- video 128 channels/ch05-history/scripts/auto/2026-12-28-1-they-unplugged-the-telegraph-it-kept-working.md: script QA passed
+- video 129 channels/ch06-food/scripts/auto/2026-12-28-1-dessert-flooded-the-table-the-recipe-wasn-t-the-problem.md: script QA passed
+- video 130 channels/ch07-maps/scripts/auto/2026-12-28-1-google-maps-showed-this-island-then-a-ship-went-to-look.md: script QA passed
+- video 131 channels/ch08-words/scripts/auto/2026-12-28-1-there-s-an-everyday-word-hiding-in-this-maze.md: script QA passed
+- video 132 channels/ch09-horror/scripts/auto/2026-12-28-1-i-guard-a-wax-museum-at-night-one-figure-has-no-stand.md: script QA passed
+- video 133 channels/ch10-psychology/scripts/auto/2026-12-28-1-you-blamed-the-scar-the-makeup-artist-knew-better.md: script QA passed
+
+## Agents
+
+- ch01-space 2026-12-28-1.json: script channels/ch01-space/scripts/auto/2026-12-28-1-they-blamed-the-pigeons-the-noise-came-from-somewhere-else.md
+- ch02-engineering 2026-12-28-1.json: script channels/ch02-engineering/scripts/auto/2026-12-28-1-your-smoke-alarm-screams-at-night-there-s-no-smoke.md
+- ch03-business 2026-12-28-1.json: script channels/ch03-business/scripts/auto/2026-12-28-1-nobody-needed-his-wall-cleaner-a-teacher-did.md
+- ch04-futuretech 2026-12-28-1.json: script channels/ch04-futuretech/scripts/auto/2026-12-28-1-it-flew-72-times-on-mars-what-stopped-it.md
+- ch05-history 2026-12-28-1.json: script channels/ch05-history/scripts/auto/2026-12-28-1-they-unplugged-the-telegraph-it-kept-working.md
+- ch06-food 2026-12-28-1.json: script channels/ch06-food/scripts/auto/2026-12-28-1-dessert-flooded-the-table-the-recipe-wasn-t-the-problem.md
+- ch07-maps 2026-12-28-1.json: script channels/ch07-maps/scripts/auto/2026-12-28-1-google-maps-showed-this-island-then-a-ship-went-to-look.md
+- ch08-words 2026-12-28-1.json: script channels/ch08-words/scripts/auto/2026-12-28-1-there-s-an-everyday-word-hiding-in-this-maze.md
+- ch09-horror 2026-12-28-1.json: script channels/ch09-horror/scripts/auto/2026-12-28-1-i-guard-a-wax-museum-at-night-one-figure-has-no-stand.md
+- ch10-psychology 2026-12-28-1.json: script channels/ch10-psychology/scripts/auto/2026-12-28-1-you-blamed-the-scar-the-makeup-artist-knew-better.md
+- Shorts still to write (free slots today, minus those in hand): ch01-space 0, ch02-engineering 0, ch03-business 0, ch04-futuretech 0, ch05-history 0, ch06-food 0, ch07-maps 0, ch08-words 0, ch09-horror 0, ch10-psychology 0
+
+## Produce
+
+- video 124 (ch01-space): rendered renders/ch01-space/2026-12-28-1-they-blamed-the-pigeons-the-noise-came-from-somewhere-else.mp4 ($0.017, OpenAI voice onyx: no OpenRouter credit)
+- render limit (1) reached; 9 left for tomorrow
+
+## QA
+
+- video 124: passed — waiting for your sign-off
+- video 124: approved automatically — automated (P-26): reviewer agent claude-code (opus) + QA gate
+
+## Schedule
+
+- ch01-space video 124 -> 2026-12-28T23:00:00Z They Blamed the Pigeons. The Noise Came From Somewhere Else
+
+## Publish
+
+- OK live video 124 ch01-space 2026-12-28T23:00:00Z VnDO4tNZdPk
+
+## Today
+
+- ch01-space: today 20:00: filled · published 13, qa_failed 3
+- ch02-engineering: today 20:00: EMPTY · published 12, scripted 1
+- ch03-business: today 20:00: EMPTY · published 10, rejected 1, scripted 1
+- ch04-futuretech: today 20:00: EMPTY · published 12, scripted 1
+- ch05-history: today 20:00: EMPTY · published 11, qa_failed 1, rejected 1, scripted 1
+- ch06-food: today 20:00: EMPTY · published 10, qa_failed 1, scripted 1
+- ch07-maps: today 20:00: EMPTY · published 11, qa_failed 1, rejected 1, scripted 1
+- ch08-words: today 20:00: EMPTY · published 11, qa_failed 1, rejected 1, scripted 1
+- ch09-horror: today 20:00: EMPTY · published 10, qa_failed 1, rejected 1, scripted 1
+- ch10-psychology: today 20:00: EMPTY · published 10, qa_failed 1, scripted 1

@@ -251,5 +251,83 @@
    "f8",
    "f9"
   ]
+ },
+ "facts_checked": [
+  {
+   "id": "f1",
+   "claim": "Ingenuity was designed for up to five test flights over 30 days but performed 72.",
+   "source_url": "https://www.nasa.gov/missions/mars-2020-perseverance/ingenuity-helicopter/nasa-performs-first-aircraft-accident-investigation-on-another-world/",
+   "quote": "Designed as a technology demonstration to perform up to five experimental test flights over 30 days, Ingenuity was the first aircraft on another world. It operated for almost three years, performed 72 flights",
+   "verified": true,
+   "why": "quote found on the page"
+  },
+  {
+   "id": "f2",
+   "claim": "Its navigation tracked surface features with a downward camera, meant for pebbly flat ground.",
+   "source_url": "https://www.nasa.gov/missions/mars-2020-perseverance/ingenuity-helicopter/nasa-performs-first-aircraft-accident-investigation-on-another-world/",
+   "quote": "The helicopter’s vision navigation system was designed to track visual features on the surface using a downward-looking camera over well-textured (pebbly) but flat terrain.",
+   "verified": true,
+   "why": "quote found on the page"
+  },
+  {
+   "id": "f3",
+   "claim": "Flight 72 was over steep, fairly featureless sand ripples.",
+   "source_url": "https://www.nasa.gov/missions/mars-2020-perseverance/ingenuity-helicopter/nasa-performs-first-aircraft-accident-investigation-on-another-world/",
+   "quote": "by Flight 72 the helicopter was in a region of Jezero Crater filled with steep, relatively featureless sand ripples.",
+   "verified": true,
+   "why": "quote found on the page"
+  },
+  {
+   "id": "f4",
+   "claim": "The investigators' most likely explanation is too little surface texture.",
+   "source_url": "https://www.nasa.gov/missions/mars-2020-perseverance/ingenuity-helicopter/nasa-performs-first-aircraft-accident-investigation-on-another-world/",
+   "quote": "“While multiple scenarios are viable with the available data, we have one we believe is most likely: Lack of surface texture gave the navigation system too little information to work with.”",
+   "verified": true,
+   "why": "quote found on the page"
+  },
+  {
+   "id": "f5",
+   "claim": "Images of the helicopter's shadow showed rotor damage.",
+   "source_url": "https://en.wikipedia.org/wiki/Ingenuity_(helicopter)",
+   "quote": "images of Ingenuity's shadow, taken by its navigation and horizon cameras after the flight, showed damage to its rotor blade tips.",
+   "verified": true,
+   "why": "quote found on the page"
+  },
+  {
+   "id": "f6",
+   "claim": "A blade was later seen lying on the sand about 15 m from the helicopter.",
+   "source_url": "https://en.wikipedia.org/wiki/Ingenuity_(helicopter)",
+   "quote": "showing the blade lying on the sand roughly 15 m (50 ft) from the body of the helicopter",
+   "verified": true,
+   "why": "quote found on the page"
+  },
+  {
+   "id": "f7",
+   "claim": "By 32 seconds into flight 72 the helicopter was down and silent.",
+   "source_url": "https://www.nasa.gov/missions/mars-2020-perseverance/ingenuity-helicopter/nasa-performs-first-aircraft-accident-investigation-on-another-world/",
+   "quote": "by 32 seconds the helicopter was back on the surface and had halted communications.",
+   "verified": false,
+   "why": "claim numbers ['72'] not in the quote"
+  },
+  {
+   "id": "f8",
+   "claim": "The hard impact likely tipped it and broke the blades.",
+   "source_url": "https://www.nasa.gov/missions/mars-2020-perseverance/ingenuity-helicopter/nasa-performs-first-aircraft-accident-investigation-on-another-world/",
+   "quote": "the hard impact on the sand ripple’s slope caused Ingenuity to pitch and roll",
+   "verified": true,
+   "why": "quote found on the page"
+  },
+  {
+   "id": "f9",
+   "claim": "It landed moving too fast sideways.",
+   "source_url": "https://www.nasa.gov/missions/mars-2020-perseverance/ingenuity-helicopter/nasa-performs-first-aircraft-accident-investigation-on-another-world/",
+   "quote": "Photographs taken after the flight indicate the navigation errors created high horizontal velocities at touchdown.",
+   "verified": true,
+   "why": "quote found on the page"
+  }
+ ],
+ "result": {
+  "script": "channels/ch04-futuretech/scripts/auto/2026-12-28-1-it-flew-72-times-on-mars-what-stopped-it.md",
+  "problems": []
  }
 }

@@ -252,5 +252,83 @@
    "f8",
    "f9"
   ]
+ },
+ "facts_checked": [
+  {
+   "id": "f1",
+   "claim": "In 1964 Penzias and Wilson were experimenting with a horn antenna built to catch signals bounced off balloon satellites.",
+   "source_url": "https://en.wikipedia.org/wiki/Discovery_of_cosmic_microwave_background_radiation",
+   "quote": "in 1964, Arno Penzias and Robert Wilson were experimenting with a supersensitive, 6 meter (20 ft) horn antenna originally built to detect radio waves bounced off Echo balloon satellites.",
+   "verified": true,
+   "why": "quote found on the page"
+  },
+  {
+   "id": "f2",
+   "claim": "They found a steady noise that was evenly spread over the sky and present day and night.",
+   "source_url": "https://en.wikipedia.org/wiki/Discovery_of_cosmic_microwave_background_radiation",
+   "quote": "This residual noise was 100 times more intense than they had expected, was evenly spread over the sky, and was present day and night.",
+   "verified": true,
+   "why": "quote found on the page"
+  },
+  {
+   "id": "f3",
+   "claim": "After removing pigeons and their droppings, the noise remained.",
+   "source_url": "https://en.wikipedia.org/wiki/Discovery_of_cosmic_microwave_background_radiation",
+   "quote": "After thoroughly checking their equipment, removing some pigeons nesting in the antenna and cleaning out the accumulated droppings, the noise remained.",
+   "verified": false,
+   "why": "quote not found on the page"
+  },
+  {
+   "id": "f4",
+   "claim": "Princeton astrophysicists 60 km away were preparing to search for this radiation.",
+   "source_url": "https://en.wikipedia.org/wiki/Discovery_of_cosmic_microwave_background_radiation",
+   "quote": "astrophysicists at Princeton University just 60 km (37 mi) away, were preparing to search for microwave radiation in this region of the spectrum.",
+   "verified": true,
+   "why": "quote found on the page"
+  },
+  {
+   "id": "f5",
+   "claim": "The discovery was the cosmic microwave background and supported the Big Bang theory.",
+   "source_url": "https://en.wikipedia.org/wiki/Holmdel_Horn_Antenna",
+   "quote": "In 1965, while using this antenna, Penzias and Wilson discovered the cosmic microwave background radiation (CMBR) that permeates the universe.",
+   "verified": true,
+   "why": "quote found on the page"
+  },
+  {
+   "id": "f6",
+   "claim": "Penzias and Wilson received the 1978 Nobel Prize for Physics.",
+   "source_url": "https://en.wikipedia.org/wiki/Holmdel_Horn_Antenna",
+   "quote": "In 1978 Penzias and Wilson received the Nobel Prize for Physics for their discovery.",
+   "verified": true,
+   "why": "quote found on the page"
+  },
+  {
+   "id": "f7",
+   "claim": "The radiation comes from all directions.",
+   "source_url": "https://en.wikipedia.org/wiki/Cosmic_microwave_background",
+   "quote": "The cosmic microwave background radiation is an emission of uniform black body thermal energy coming from all directions.",
+   "verified": true,
+   "why": "quote found on the page"
+  },
+  {
+   "id": "f8",
+   "claim": "It is the key experimental evidence of the Big Bang.",
+   "source_url": "https://en.wikipedia.org/wiki/Cosmic_microwave_background",
+   "quote": "The CMB is the key experimental evidence of the Big Bang theory for the origin of the universe.",
+   "verified": true,
+   "why": "quote found on the page"
+  },
+  {
+   "id": "f9",
+   "claim": "It was read as a signature of the Big Bang.",
+   "source_url": "https://en.wikipedia.org/wiki/Discovery_of_cosmic_microwave_background_radiation",
+   "quote": "Dicke, Peebles, Wilkinson and P. G. Roll interpreted this radiation as a signature of the Big Bang.",
+   "verified": true,
+   "why": "quote found on the page"
+  }
+ ],
+ "result": {
+  "script": "channels/ch01-space/scripts/auto/2026-12-28-1-they-blamed-the-pigeons-the-noise-came-from-somewhere-else.md",
+  "problems": []
  }
 }

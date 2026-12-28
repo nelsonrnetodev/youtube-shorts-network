@@ -252,5 +252,83 @@
    "f8",
    "f9"
   ]
+ },
+ "facts_checked": [
+  {
+   "id": "f1",
+   "claim": "The product began as a wallpaper cleaner made in Cincinnati in the 1930s.",
+   "source_url": "https://en.wikipedia.org/wiki/Play-Doh",
+   "quote": "The product was first manufactured in Cincinnati, Ohio, as a wallpaper cleaner in the 1930s.",
+   "verified": false,
+   "why": "quote not found on the page"
+  },
+  {
+   "id": "f2",
+   "claim": "It was devised to clean coal residue from wallpaper.",
+   "source_url": "https://en.wikipedia.org/wiki/Play-Doh",
+   "quote": "It was devised at the request of Kroger Grocery, which wanted a product that could clean coal residue from wallpaper from coal fired homes.",
+   "verified": false,
+   "why": "quote not found on the page"
+  },
+  {
+   "id": "f3",
+   "claim": "After World War II demand shrank as natural gas replaced coal.",
+   "source_url": "https://en.wikipedia.org/wiki/Play-Doh",
+   "quote": "Following World War II, the demand for wallpaper cleaning putty shrank substantially. The increasing popularity of natural gas in heating applications and corresponding reduction of coal use resulted in a decrease of indoor soot build-up",
+   "verified": false,
+   "why": "quote not found on the page"
+  },
+  {
+   "id": "f4",
+   "claim": "Joe McVicker joined Kutol to save it from bankruptcy.",
+   "source_url": "https://en.wikipedia.org/wiki/Play-Doh",
+   "quote": "McVicker's nephew, Joe McVicker, joined Kutol with the remit to save the company from bankruptcy.",
+   "verified": true,
+   "why": "quote found on the page"
+  },
+  {
+   "id": "f5",
+   "claim": "Teacher Kay Zufall tried the putty for art and persuaded the McVickers to make it as a toy.",
+   "source_url": "https://en.wikipedia.org/wiki/Play-Doh",
+   "quote": "Her students enjoyed it, and she persuaded Noah McVicker (who also sold the putty) and Joe McVicker to manufacture it as a child’s toy.",
+   "verified": true,
+   "why": "quote found on the page"
+  },
+  {
+   "id": "f6",
+   "claim": "More than two billion cans were sold between 1955 and 2005.",
+   "source_url": "https://en.wikipedia.org/wiki/Play-Doh",
+   "quote": "More than two billion cans of Play-Doh were sold between 1955 and 2005",
+   "verified": true,
+   "why": "quote found on the page"
+  },
+  {
+   "id": "f7",
+   "claim": "Kay Zufall was a nursery school teacher and Joe McVicker's sister-in-law.",
+   "source_url": "https://en.wikipedia.org/wiki/Play-Doh",
+   "quote": "Joe McVicker was the brother-in-law of nursery school teacher Kay Zufall",
+   "verified": true,
+   "why": "quote found on the page"
+  },
+  {
+   "id": "f8",
+   "claim": "She had seen an article about making art with the putty.",
+   "source_url": "https://en.wikipedia.org/wiki/Play-Doh",
+   "quote": "who had seen a newspaper article about making art projects with the wallpaper cleaning putty.",
+   "verified": true,
+   "why": "quote found on the page"
+  },
+  {
+   "id": "f9",
+   "claim": "Zufall and her husband named it.",
+   "source_url": "https://en.wikipedia.org/wiki/Play-Doh",
+   "quote": "Zufall and her husband came up with the name Play-Doh",
+   "verified": true,
+   "why": "quote found on the page"
+  }
+ ],
+ "result": {
+  "script": "channels/ch03-business/scripts/auto/2026-12-28-1-nobody-needed-his-wall-cleaner-a-teacher-did.md",
+  "problems": []
  }
 }

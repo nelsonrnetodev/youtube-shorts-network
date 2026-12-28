@@ -237,5 +237,67 @@
    "f6",
    "f7"
   ]
+ },
+ "facts_checked": [
+  {
+   "id": "f1",
+   "claim": "In Kleck and Strenta's 1980 study, volunteers had a fake facial scar applied.",
+   "source_url": "https://en.wikipedia.org/wiki/Spotlight_effect",
+   "quote": "volunteers had a cosmetic effect applied to their face which had the appearance of a prominent facial scar.",
+   "verified": false,
+   "why": "claim numbers ['1980'] not in the quote"
+  },
+  {
+   "id": "f2",
+   "claim": "They saw it in a mirror, then a cream was applied, supposedly to stop the scar drying.",
+   "source_url": "https://en.wikipedia.org/wiki/Spotlight_effect",
+   "quote": "The volunteer was shown the scar in a mirror. The makeup artist then applied a \"cream\" to \"prevent the scar from drying out\".",
+   "verified": true,
+   "why": "quote found on the page"
+  },
+  {
+   "id": "f3",
+   "claim": "They reported being treated differently because of the scar.",
+   "source_url": "https://en.wikipedia.org/wiki/Spotlight_effect",
+   "quote": "The results were that the volunteers perceived that they were treated significantly \"differently\" because of the scar.",
+   "verified": true,
+   "why": "quote found on the page"
+  },
+  {
+   "id": "f4",
+   "claim": "The scar had been removed before they entered the room, without their knowing.",
+   "source_url": "https://en.wikipedia.org/wiki/Spotlight_effect",
+   "quote": "the scar was removed entirely by the makeup artist, without the volunteer realizing it.",
+   "verified": true,
+   "why": "quote found on the page"
+  },
+  {
+   "id": "f5",
+   "claim": "The study is by Kleck and Strenta, 1980.",
+   "source_url": "https://en.wikipedia.org/wiki/Spotlight_effect",
+   "quote": "Kleck and Strenta (1980) examined how subjects perceived reactions to them having a physical disfigurement.",
+   "verified": true,
+   "why": "quote found on the page"
+  },
+  {
+   "id": "f6",
+   "claim": "They then had a conversation with another person in a second room.",
+   "source_url": "https://en.wikipedia.org/wiki/Spotlight_effect",
+   "quote": "The volunteer then went in to a second room where they were instructed to have a normal conversation",
+   "verified": true,
+   "why": "quote found on the page"
+  },
+  {
+   "id": "f7",
+   "claim": "They rated whether the other person seemed tense or avoided eye contact.",
+   "source_url": "https://en.wikipedia.org/wiki/Spotlight_effect",
+   "quote": "as being more tense than normal, making less eye contact, being more distant, more patronizing, etc.",
+   "verified": true,
+   "why": "quote found on the page"
+  }
+ ],
+ "result": {
+  "script": "channels/ch10-psychology/scripts/auto/2026-12-28-1-you-blamed-the-scar-the-makeup-artist-knew-better.md",
+  "problems": []
  }
 }

@@ -151,5 +151,51 @@
   "problems": [],
   "preview": "renders/previews/2026-12-28/ch02-engineering-2026-12-28-9/sheet.jpg",
   "agent": "claude-code (opus)"
+ },
+ "facts_checked": [
+  {
+   "id": "f1",
+   "claim": "A photoelectric detector has a light source, lens and photoreceiver.",
+   "source_url": "https://en.wikipedia.org/wiki/Smoke_detector",
+   "quote": "A photoelectric, or optical smoke detector, contains a source of infrared, visible, or ultraviolet light",
+   "verified": false,
+   "why": "quote not found on the page"
+  },
+  {
+   "id": "f2",
+   "claim": "In chamber types the light points away from the sensor, which sees no reflected light without particles.",
+   "source_url": "https://en.wikipedia.org/wiki/Smoke_detector",
+   "quote": "the light source is directed away from the detector, and detects no reflected light in the absence of particles.",
+   "verified": true,
+   "why": "quote found on the page"
+  },
+  {
+   "id": "f3",
+   "claim": "Particles scatter light back to the detector and trigger the alarm.",
+   "source_url": "https://en.wikipedia.org/wiki/Smoke_detector",
+   "quote": "the light is scattered with some of it reflected back to the detector, triggering the alarm.",
+   "verified": true,
+   "why": "quote found on the page"
+  },
+  {
+   "id": "f4",
+   "claim": "Dust and insect build-up can cause false alarms.",
+   "source_url": "https://en.wikipedia.org/wiki/Smoke_detector",
+   "quote": "Regular cleaning can prevent false alarms caused by the build-up of dust and insects",
+   "verified": true,
+   "why": "quote found on the page"
+  },
+  {
+   "id": "f5",
+   "claim": "Optical alarms are more susceptible to dust and insects.",
+   "source_url": "https://en.wikipedia.org/wiki/Smoke_detector",
+   "quote": "particularly on optical-type alarms as they are more susceptible to these factors.",
+   "verified": true,
+   "why": "quote found on the page"
+  }
+ ],
+ "result": {
+  "script": "channels/ch02-engineering/scripts/auto/2026-12-28-1-your-smoke-alarm-screams-at-night-there-s-no-smoke.md",
+  "problems": []
  }
 }

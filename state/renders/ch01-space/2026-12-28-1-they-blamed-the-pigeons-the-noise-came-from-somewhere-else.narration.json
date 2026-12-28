@@ -1,0 +1,14 @@
+{
+ "source": "OpenAI gpt-4o-mini-tts, stock voice 'onyx'",
+ "provider": "openai",
+ "model": "gpt-4o-mini-tts",
+ "voice": "onyx",
+ "timing_source": "transcription",
+ "characters": 556,
+ "cache": "data/narration/a55b19e381b3f6d0.raw.mp3",
+ "kind": "ai_voice",
+ "script": "/home/runner/work/youtube-shorts-network/youtube-shorts-network/channels/ch01-space/scripts/auto/2026-12-28-1-they-blamed-the-pigeons-the-noise-came-from-somewhere-else.md",
+ "duration_s": 41.53,
+ "engine": "OpenMotion story engine (three.js r180, P-48)",
+ "inputs_sha": "af11bee033febd892a049ac2784e6159405557e5c17111c6f633097c8b199c37"
+}
