@@ -1,0 +1,14 @@
+{
+ "source": "OpenAI gpt-4o-mini-tts, stock voice 'fable'",
+ "provider": "openai",
+ "model": "gpt-4o-mini-tts",
+ "voice": "fable",
+ "timing_source": "transcription",
+ "characters": 611,
+ "cache": "data/narration/3a7c3c45a45c91b4.raw.mp3",
+ "kind": "ai_voice",
+ "script": "/home/runner/work/youtube-shorts-network/youtube-shorts-network/channels/ch05-history/scripts/auto/2026-12-28-1-they-unplugged-the-telegraph-it-kept-working.md",
+ "duration_s": 45.97,
+ "engine": "OpenMotion story engine (three.js r180, P-48)",
+ "inputs_sha": "e0d209a6b75b20b72cc510e179132063c2867f72b31facaa34156a6b4acecdbb"
+}
