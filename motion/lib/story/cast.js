@@ -54,7 +54,7 @@
     const N = 18, mg = new T.BufferGeometry(), mp = new Float32Array((N + 1) * 6), idx = []; for (let k = 0; k < N; k++) idx.push(k * 2, k * 2 + 1, k * 2 + 2, k * 2 + 1, k * 2 + 3, k * 2 + 2); mg.setIndex(idx); mg.setAttribute("position", new T.BufferAttribute(mp, 3)); const mouth = new T.Mesh(mg, S.mat(o.lip || "#4A141B", { basic: 1, side: 1, fog: 0 })); mouth.frustumCulled = false; head.add(mouth);
     const y0 = o.mouthY == null ? -0.09 : o.mouthY; let last = null; head.mood = (t, list, talk = false) => { let k = 0; for (let i = 0; i < list.length; i++) if (t >= list[i][0]) k = i; const f = (n) => MOOD[n] || MOOD.calm, b2 = f(list[k][1]), a = k ? f(list[k - 1][1]) : b2, p1 = k ? E.io2(F.seg(t, list[k][0], list[k][0] + 0.25)) : 1, m = b2.map((v, i) => F.lerp(a[i], v, p1)), c = (t + (o.seed || 0)) % 3.1, blink = c < 0.14 ? 1 - Math.sin(c / 0.14 * Math.PI) : 1;
       eyes.forEach((e) => (e.scale.y = Math.max(0.07, m[2] * blink))); brows.forEach((e, i) => { const s = i ? -1 : 1; e.position.y = 0.11 + m[0]; e.rotation.set(0, s * 0.34, H2 - s * m[1]); }); const say = talk ? Math.max(0, Math.sin(t * 17) * 0.5 + Math.sin(t * 11.3) * 0.4) : 0, open = Math.max(m[4], say * 0.7), w = 0.075 * m[5];
-      for (let j = 0; j <= N; j++) { const u = j / N * 2 - 1, r = Math.sqrt(Math.max(0, 1 - u * u)), mid = y0 - m[3] * 0.03 * (1 - u * u) + m[3] * 0.012, h = 0.0085 * (0.35 + 0.65 * r) + open * 0.045 * r; [mid + h * (open > 0.05 ? 0.75 : 1), mid - h].forEach((y, i) => mp.set(on(u * w, y, 1.013), (j * 2 + i) * 3)); } mg.attributes.position.needsUpdate = true; return head; };
+      for (let j = 0; j <= N; j++) { const u = j / N * 2 - 1, r = Math.sqrt(Math.max(0, 1 - u * u)), mid = y0 - m[3] * 0.03 * (1 - u * u) + m[3] * 0.012, h = 0.0085 * (0.35 + 0.65 * r) + open * 0.045 * r; [mid + h * (open > 0.05 ? 0.75 : 1), mid - h].forEach((y, i) => mp.set(on(u * w, y, 1.013 + open * 0.014), (j * 2 + i) * 3)); } mg.attributes.position.needsUpdate = true; return head; };
     head.eyes = eyes; head.mood(0, [[0, o.mood || "calm"]]); return head;
   };
 
@@ -66,8 +66,8 @@
     // body: one turned shape, a little wider at the bottom, like a wooden toy
     const coat = !!o.coat; spine.add(lathe([[0.001, -0.06], [0.17 * b, -0.055], [0.195 * b, 0], [0.19 * b, 0.12], [0.175 * b, 0.28], [0.16, 0.4], [0.115, 0.48], [0.06, 0.515], [0.001, 0.52]], o.shirt));
     hips.add(at(ball(0.18 * b, o.pants, { s: [1, 0.72, 0.92] }), [0, -0.03, 0]));
-    if (coat) spine.add(lathe([[0.2 * b, 0.1], [0.215 * b, 0], [0.235 * b, -0.16], [0.245 * b, -0.22], [0.235 * b, -0.22], [0.2 * b, 0]], o.coat === true ? o.shirt : o.coat));
-    if (o.dress) spine.add(lathe([[0.17 * b, 0.16], [0.21 * b, 0], [0.27 * b, -0.2], [0.3 * b, -0.32], [0.285 * b, -0.32], [0.19 * b, 0]], o.dress === true ? o.shirt : o.dress));
+    if (coat) spine.add(lathe([[0.2 * b, 0], [0.235 * b, -0.22], [0.245 * b, -0.22], [0.235 * b, -0.16], [0.215 * b, 0], [0.2 * b, 0.1]], o.coat === true ? o.shirt : o.coat));
+    if (o.dress) spine.add(lathe([[0.19 * b, 0], [0.285 * b, -0.32], [0.3 * b, -0.32], [0.27 * b, -0.2], [0.21 * b, 0], [0.17 * b, 0.16]], o.dress === true ? o.shirt : o.dress));
     if (o.buttons) for (let k = 0; k < 3; k++) spine.add(at(ball(0.017, o.buttons), [0, 0.08 + k * 0.12, 0.185 - k * 0.008]));
     if (o.apron) spine.add(at(lathe([[0.2 * b, -0.18], [0.205 * b, 0], [0.198 * b, 0.14], [0.184 * b, 0.29], [0.176 * b, 0.29], [0.19 * b, 0]], o.apron), [0, 0, 0.012], null, [0.93, 1, 1]));
     if (o.tie) spine.add(at(box(0.055, 0.22, 0.02, o.tie, { r: 0.01 }), [0, 0.27, 0.178], [-0.1, 0, 0]));
@@ -91,7 +91,7 @@
     // the mouth: a ribbon that bends (smile, frown) and opens
     const N = 18, mg = new T.BufferGeometry(), mp = new Float32Array((N + 1) * 2 * 3), idx = []; for (let k = 0; k < N; k++) idx.push(k * 2, k * 2 + 1, k * 2 + 2, k * 2 + 1, k * 2 + 3, k * 2 + 2); mg.setIndex(idx); mg.setAttribute("position", new T.BufferAttribute(mp, 3));
     const mouth = new T.Mesh(mg, S.mat("#5B1A22", { basic: 1, side: 1, fog: 0 })); mouth.frustumCulled = false; head.add(mouth);
-    const setMouth = (curve, open, wide) => { const w = 0.085 * wide; for (let k = 0; k <= N; k++) { const u = k / N * 2 - 1, x = u * w, r = Math.sqrt(Math.max(0, 1 - u * u)), mid = -0.128 - curve * 0.03 * (1 - u * u) + curve * 0.012, h = 0.0085 * (0.35 + 0.65 * r) + open * 0.05 * r; [mid + h * (open > 0.05 ? 0.75 : 1), mid - h].forEach((y, j) => { const p = on(x, y, 1.013); mp.set(p, (k * 2 + j) * 3); }); } mg.attributes.position.needsUpdate = true; };
+    const setMouth = (curve, open, wide) => { const w = 0.085 * wide; for (let k = 0; k <= N; k++) { const u = k / N * 2 - 1, x = u * w, r = Math.sqrt(Math.max(0, 1 - u * u)), mid = -0.128 - curve * 0.03 * (1 - u * u) + curve * 0.012, h = 0.0085 * (0.35 + 0.65 * r) + open * 0.05 * r; [mid + h * (open > 0.05 ? 0.75 : 1), mid - h].forEach((y, j) => { const p = on(x, y, 1.013 + open * 0.014); mp.set(p, (k * 2 + j) * 3); }); } mg.attributes.position.needsUpdate = true; };
     // hair, hats, glasses
     const hc = o.hair, dome = (r, th, c, tilt, op = {}) => { const m = S.mesh(new T.SphereGeometry(r, 36, 18, 0, Math.PI * 2, 0, th), S.mat(c, { side: 1 }), op); m.scale.z = 0.97; m.rotation.x = tilt; return m; };
     const HAIR = { bald: () => [], short: () => [dome(0.322, 1.42, hc, -0.42), at(ball(0.13, hc, { s: [1.5, 0.5, 0.75] }), [0.05, 0.265, 0.15], [0.25, 0, -0.2])], side: () => [dome(0.324, 1.5, hc, -0.4), at(ball(0.15, hc, { s: [1.45, 0.62, 0.8] }), [0.09, 0.25, 0.15], [0.2, 0, -0.34])],

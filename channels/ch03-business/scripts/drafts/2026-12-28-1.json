@@ -1,0 +1,256 @@
+{
+ "channel": "ch03-business",
+ "date": "2026-12-28",
+ "review": {
+  "verdict": "pass",
+  "scores": {
+   "accuracy": 9,
+   "originality": 8,
+   "hook": 8,
+   "clarity": 9,
+   "brand_fit": 9,
+   "policy": 9,
+   "visuals": 8,
+   "retention": 8
+  },
+  "watch": {
+   "3": "what this putty is for and why nobody needs it",
+   "8": "what happens when the coal goes",
+   "15": "how the company survives",
+   "25": "what the children will make of it",
+   "end": "the toy has a name everybody knows; which thing at home do you misuse?"
+  },
+  "issues": [
+   "1-2s: the title touches his hair (not blocking)",
+   "30-31s: teacher, then owner, half cut by the edge during the pan (not blocking)"
+  ],
+  "edits": []
+ },
+ "revisions": 0,
+ "agents": {
+  "researcher": "claude-code (sonnet)",
+  "writer": "claude-code (opus)",
+  "reviewer": "claude-code (opus)"
+ },
+ "topic": {
+  "working_title": "His Company Sold Wallpaper Cleaner. A Teacher Saved It",
+  "pillar": "Near-Death Comebacks",
+  "format": "F3",
+  "hook": "H5",
+  "angle": "A dying wallpaper cleaner was rescued by selling the very same putty as Play-Doh.",
+  "why_it_works": "A familiar object with a startling former life; a grey wall-cleaning lump that turns into a toy is fully visible.",
+  "story": "You work at a small Cincinnati firm that sells a putty for wiping coal soot off wallpaper. Then homes switch to gas and washable wallpaper arrives, and nobody needs your putty. Joe McVicker joins to save the company from bankruptcy. His sister-in-law, a nursery school teacher, has tried the cleaner in class as art material, and the children like it. The fix is not a new product: the cleaner in your hand becomes Play-Doh.",
+  "facts": [
+   {
+    "id": "f1",
+    "claim": "The product began as a wallpaper cleaner made in Cincinnati in the 1930s.",
+    "source_url": "https://en.wikipedia.org/wiki/Play-Doh",
+    "quote": "The product was first manufactured in Cincinnati, Ohio, as a wallpaper cleaner in the 1930s."
+   },
+   {
+    "id": "f2",
+    "claim": "It was devised to clean coal residue from wallpaper.",
+    "source_url": "https://en.wikipedia.org/wiki/Play-Doh",
+    "quote": "It was devised at the request of Kroger Grocery, which wanted a product that could clean coal residue from wallpaper from coal fired homes."
+   },
+   {
+    "id": "f3",
+    "claim": "After World War II demand shrank as natural gas replaced coal.",
+    "source_url": "https://en.wikipedia.org/wiki/Play-Doh",
+    "quote": "Following World War II, the demand for wallpaper cleaning putty shrank substantially. The increasing popularity of natural gas in heating applications and corresponding reduction of coal use resulted in a decrease of indoor soot build-up"
+   },
+   {
+    "id": "f4",
+    "claim": "Joe McVicker joined Kutol to save it from bankruptcy.",
+    "source_url": "https://en.wikipedia.org/wiki/Play-Doh",
+    "quote": "McVicker's nephew, Joe McVicker, joined Kutol with the remit to save the company from bankruptcy."
+   },
+   {
+    "id": "f5",
+    "claim": "Teacher Kay Zufall tried the putty for art and persuaded the McVickers to make it as a toy.",
+    "source_url": "https://en.wikipedia.org/wiki/Play-Doh",
+    "quote": "Her students enjoyed it, and she persuaded Noah McVicker (who also sold the putty) and Joe McVicker to manufacture it as a child’s toy."
+   },
+   {
+    "id": "f6",
+    "claim": "More than two billion cans were sold between 1955 and 2005.",
+    "source_url": "https://en.wikipedia.org/wiki/Play-Doh",
+    "quote": "More than two billion cans of Play-Doh were sold between 1955 and 2005"
+   },
+   {
+    "id": "f7",
+    "claim": "Kay Zufall was a nursery school teacher and Joe McVicker's sister-in-law.",
+    "source_url": "https://en.wikipedia.org/wiki/Play-Doh",
+    "quote": "Joe McVicker was the brother-in-law of nursery school teacher Kay Zufall"
+   },
+   {
+    "id": "f8",
+    "claim": "She had seen an article about making art with the putty.",
+    "source_url": "https://en.wikipedia.org/wiki/Play-Doh",
+    "quote": "who had seen a newspaper article about making art projects with the wallpaper cleaning putty."
+   },
+   {
+    "id": "f9",
+    "claim": "Zufall and her husband named it.",
+    "source_url": "https://en.wikipedia.org/wiki/Play-Doh",
+    "quote": "Zufall and her husband came up with the name Play-Doh"
+   }
+  ],
+  "props": []
+ },
+ "draft": {
+  "title": "Nobody Needed His Wall Cleaner. A Teacher Did",
+  "film": "ch03-wall-putty",
+  "question": "What did the wall cleaner turn into?",
+  "answer": "Play-Doh",
+  "talk": "What at home do you use for the wrong job?",
+  "shape": "mystery",
+  "opening": {
+   "kind": "statement",
+   "text": "Nobody needs this putty anymore"
+  },
+  "format": "F3",
+  "hook": "H5",
+  "pillar": "Near-Death Comebacks",
+  "unique_insight": "The company was not saved by a new product, only by a new person using the old one.",
+  "description": "A Cincinnati company sold a putty for cleaning wallpaper. Then homes changed and orders shrank. What saved it was not a new invention but somebody using the old one the wrong way.",
+  "tags": [
+   "business",
+   "business history",
+   "comeback",
+   "invention",
+   "branding"
+  ],
+  "scenes": [
+   {
+    "direction": "[story: the putty]",
+    "narration": "You sell this. A lump of putty. Roll it on wallpaper, and it lifts off the coal dust."
+   },
+   {
+    "direction": "[story: clean heat]",
+    "narration": "Then homes switch from coal to gas. The walls stay clean."
+   },
+   {
+    "direction": "[story: nobody buys]",
+    "narration": "Your putty stops selling like it used to. The company is close to bankruptcy."
+   },
+   {
+    "direction": "[story: the teacher]",
+    "narration": "But one teacher wants it. She's family. And she read you can make art with it."
+   },
+   {
+    "direction": "[story: the classroom]",
+    "narration": "So she tries it in class. Her students love it."
+   },
+   {
+    "direction": "[story: same putty]",
+    "narration": "Same putty. No wall. She tells you: make it a toy."
+   },
+   {
+    "direction": "[story: the name]",
+    "narration": "She even helps name it. Play-Doh."
+   },
+   {
+    "direction": "[story: two billion]",
+    "narration": "By 2005, more than two billion cans were sold. What at home do you use for the wrong job?"
+   },
+   {
+    "direction": "[follow: One comeback a day]",
+    "narration": "Subscribe. Tomorrow, another comeback."
+   }
+  ],
+  "fact_ids": [
+   "f1",
+   "f2",
+   "f3",
+   "f4",
+   "f5",
+   "f6",
+   "f7",
+   "f8",
+   "f9"
+  ]
+ },
+ "dev": {
+  "date": "2026-12-28",
+  "props": [],
+  "directions": "e2c0a269d884e623",
+  "ok": true,
+  "problems": [],
+  "preview": "renders/previews/2026-12-28/ch03-business-2026-12-28-9/sheet.jpg",
+  "agent": "claude-code (opus)"
+ },
+ "previous_draft": {
+  "title": "Nobody Needed His Wall Cleaner. A Teacher Did",
+  "film": "ch03-wall-putty",
+  "question": "What did the wall cleaner turn into?",
+  "answer": "Play-Doh",
+  "talk": "What at home do you use for the wrong job?",
+  "shape": "mystery",
+  "opening": {
+   "kind": "statement",
+   "text": "Nobody needs this putty anymore"
+  },
+  "format": "F3",
+  "hook": "H5",
+  "pillar": "Near-Death Comebacks",
+  "unique_insight": "The company was not saved by a new product, only by a new person using the old one.",
+  "description": "A Cincinnati company sold a putty for cleaning wallpaper. Then homes changed and orders dried up. What saved it was not a new invention but somebody using the old one the wrong way.",
+  "tags": [
+   "business",
+   "business history",
+   "comeback",
+   "invention",
+   "branding"
+  ],
+  "scenes": [
+   {
+    "direction": "[story: the putty]",
+    "narration": "You sell this. A lump of putty. Roll it on wallpaper, and it lifts off the coal dust."
+   },
+   {
+    "direction": "[story: clean heat]",
+    "narration": "Then homes switch from coal to gas. The walls stay clean."
+   },
+   {
+    "direction": "[story: nobody buys]",
+    "narration": "Your putty almost stops selling. The company is close to bankruptcy."
+   },
+   {
+    "direction": "[story: the teacher]",
+    "narration": "But one teacher wants it. She's family. And she read you can make art with it."
+   },
+   {
+    "direction": "[story: the classroom]",
+    "narration": "So she tries it in class. Her students love it."
+   },
+   {
+    "direction": "[story: same putty]",
+    "narration": "Same putty. No wall. She tells you: make it a toy."
+   },
+   {
+    "direction": "[story: the name]",
+    "narration": "She even helps name it. Play-Doh."
+   },
+   {
+    "direction": "[story: two billion]",
+    "narration": "By 2005, more than two billion cans were sold. What at home do you use for the wrong job?"
+   },
+   {
+    "direction": "[follow: One comeback a day]",
+    "narration": "Subscribe. Tomorrow, another comeback."
+   }
+  ],
+  "fact_ids": [
+   "f1",
+   "f2",
+   "f3",
+   "f4",
+   "f5",
+   "f6",
+   "f7",
+   "f8",
+   "f9"
+  ]
+ }
+}

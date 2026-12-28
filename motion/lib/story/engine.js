@@ -149,10 +149,10 @@
     g.translate(bx, by); g.scale(0.8 + 0.2 * p, 0.8 + 0.2 * p); g.shadowColor = "rgba(0,0,0,0.28)"; g.shadowBlur = 22; g.shadowOffsetY = 7; g.fillStyle = L.bg || "#FFFFFF"; F.rrect(g, -w / 2, -h / 2, w, h, Math.min(26, h / 2)); g.fill(); g.shadowColor = "transparent";
     rows.forEach((r, k) => F.text(g, r, 0, (k - (rows.length - 1) / 2) * o.size * 1.12 + o.size * 0.35, { ...o, color: L.color || S.dark, align: "center" })); g.restore();
   };
-  /** the title, over the first seconds of the story, while the picture already moves */
+  /** the title, over the first seconds of the story, while the picture already moves; whole on the very first frame, which is what the feed shows */
   const title = (g, text, until, t) => {
     const a = 1 - E.io2(F.seg(t, until - 0.35, until)); if (a <= 0 || !text) return; const o = { family: S.font.d, weight: S.font.dw, size: 104 }, rows = String(text).split("\n"); while (rows.some((r) => F.measure(g, r, o) > W - 210) && o.size > 50) o.size -= 2;
-    g.save(); g.globalAlpha = a; rows.forEach((r, k) => { const p = k ? E.out3(F.seg(t, 0.05 + k * 0.16, 0.45 + k * 0.16)) : 1; F.text(g, r, 80, 330 + k * o.size * 1.08 + (1 - p) * 40, { ...o, color: k % 2 ? S.hi : S.ink, alpha: p, shadow: "rgba(0,0,0,0.55)", blur: 26, stroke: "rgba(10,12,24,0.6)", lw: 11 }); }); g.restore();
+    g.save(); g.globalAlpha = a; rows.forEach((r, k) => { const j = Math.sin(F.seg(t, 0.1 + k * 0.16, 0.5 + k * 0.16) * Math.PI) * 9; F.text(g, r, 80, 330 + k * o.size * 1.08 - j, { ...o, color: k % 2 ? S.hi : S.ink, shadow: "rgba(0,0,0,0.55)", blur: 26, stroke: "rgba(10,12,24,0.6)", lw: 11 }); }); g.restore();
   };
   const subscribe = (g, t) => {
     const s = D.shots[D.shots.length - 1]; if (s.kind !== "follow" || t < s.t0) return; const p = E.back(F.seg(t, s.t0 + 0.1, s.t0 + 0.6)), press = q("subscribe") + 0.75, done = t > press, sq = 1 - 0.07 * Math.max(0, 1 - Math.abs(t - press) / 0.14);

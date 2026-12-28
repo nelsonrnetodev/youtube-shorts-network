@@ -1,0 +1,225 @@
+{
+ "channel": "ch08-words",
+ "date": "2026-12-28",
+ "review": {
+  "verdict": "pass",
+  "scores": {
+   "accuracy": 9,
+   "originality": 8,
+   "hook": 8,
+   "clarity": 8,
+   "brand_fit": 9,
+   "policy": 10,
+   "visuals": 8,
+   "retention": 8
+  },
+  "watch": {
+   "3": "Something in the maze is hungry: will it get you?",
+   "8": "Every way is a wall: how do you get out?",
+   "15": "The way out is the problem: what is the answer?",
+   "25": "What did English call this ball of thread?",
+   "end": "You send it to the friend who never has a clue."
+  },
+  "issues": [
+   "0-2 s: the end of the title line 'A word gets' covers one of the monster's eyes; move it a little to the right.",
+   "42 s ('The job didn't'): both people are cut in half at the edges for a moment as the camera pulls back.",
+   "27 s ('You follow it'): a dark wall top fills the lower quarter of the picture behind the caption."
+  ],
+  "edits": []
+ },
+ "revisions": 0,
+ "agents": {
+  "researcher": "claude-code (sonnet)",
+  "writer": "claude-code (opus)",
+  "reviewer": "claude-code (opus)"
+ },
+ "topic": {
+  "working_title": "Lost in a Maze, He Was Holding a 'Clue'",
+  "pillar": "Everyday Words",
+  "format": "F1",
+  "hook": "H2",
+  "angle": "A clue was first a real ball of thread, the thing that could walk you out of a maze.",
+  "why_it_works": "The viewer can see the word as an object: the thread unwinds and then rewinds into the word CLUE.",
+  "story": "You are Theseus, inside the Labyrinth, hunting the Minotaur with every corridor looking the same. Winning the fight is not enough, because you cannot find the way out. Then you feel what Ariadne pressed into your hand: a ball of thread tied to the doorpost. You follow it back to daylight, and the ball in your hand has an old name, a clew, which is the word we now spell clue. (This is a myth, and must be called one.)",
+  "facts": [
+   {
+    "id": "f1",
+    "claim": "In the myth, Ariadne gave Theseus a ball of thread, a clew, to find his way out of the Labyrinth.",
+    "source_url": "https://en.wikipedia.org/wiki/Theseus",
+    "quote": "gave him a ball of thread (a clew), so he could find his way out of the Labyrinth."
+   },
+   {
+    "id": "f2",
+    "claim": "Theseus tied one end of the ball to the doorpost when he entered.",
+    "source_url": "https://en.wikipedia.org/wiki/Theseus",
+    "quote": "he tied one end of the ball of string to the doorpost"
+   },
+   {
+    "id": "f3",
+    "claim": "Clue was originally another spelling of clew, a ball of thread.",
+    "source_url": "https://en.wikipedia.org/wiki/Clue_(information)",
+    "quote": "The word originally was an alternate of spelling of clew, which was defined as \"a ball of thread\"."
+   },
+   {
+    "id": "f4",
+    "claim": "The meaning moved partly because of maze stories with a guiding thread.",
+    "source_url": "https://en.wikipedia.org/wiki/Clue_(information)",
+    "quote": "The word evolved to have its current meaning in part because of the common motif in mythology and folklore of using a ball of thread to aid in escaping a maze."
+   },
+   {
+    "id": "f5",
+    "claim": "A clue today is information that brings someone closer to a conclusion.",
+    "source_url": "https://en.wikipedia.org/wiki/Clue_(information)",
+    "quote": "A clue or a hint is a piece of information bringing someone closer to a conclusion"
+   }
+  ],
+  "props": []
+ },
+ "draft": {
+  "title": "There's an Everyday Word Hiding in This Maze",
+  "film": "ch08-out-of-the-maze",
+  "question": "Which everyday word is hiding in the maze?",
+  "answer": "a clue",
+  "talk": "Send this to the friend who never has one.",
+  "shape": "mystery",
+  "opening": {
+   "kind": "statement",
+   "text": "You're lost in a maze. A word gets you out"
+  },
+  "format": "F1",
+  "hook": "H2",
+  "pillar": "Everyday Words",
+  "unique_insight": "The word did not change its job: it still names the thing that leads you out of the dark.",
+  "description": "A Greek myth, a dark maze and a ball of thread. The old name for that ball is a word we still use, with its spelling changed.",
+  "tags": [
+   "etymology",
+   "word origins",
+   "greek myth",
+   "english",
+   "language"
+  ],
+  "scenes": [
+   {
+    "direction": "[story: lost in the maze]",
+    "narration": "You're in a maze. It's dark. Something in here is hungry."
+   },
+   {
+    "direction": "[story: every wall looks the same]",
+    "narration": "You try left. A wall. You try right. Another wall."
+   },
+   {
+    "direction": "[story: the myth]",
+    "narration": "In Greek myth, you're Theseus. The monster isn't the problem. The way out is."
+   },
+   {
+    "direction": "[story: the thread]",
+    "narration": "But look down. A thread. Tied to the doorpost."
+   },
+   {
+    "direction": "[story: the ball in your hand]",
+    "narration": "The rest is in your hand. A ball of thread. English called it a clew."
+   },
+   {
+    "direction": "[story: follow it out]",
+    "narration": "You follow it. Corner after corner. There's the door."
+   },
+   {
+    "direction": "[story: the word changes]",
+    "narration": "Stories like this helped the word move on. First, the thread that leads you out. Then, anything that leads to an answer."
+   },
+   {
+    "direction": "[story: two letters]",
+    "narration": "Two letters changed. The job didn't. A clue. Send this to the friend who never has one."
+   },
+   {
+    "direction": "[follow: One word a day]",
+    "narration": "Subscribe. Another word tomorrow."
+   }
+  ],
+  "fact_ids": [
+   "f1",
+   "f2",
+   "f3",
+   "f4",
+   "f5"
+  ]
+ },
+ "dev": {
+  "date": "2026-12-28",
+  "props": [],
+  "directions": "701363861d9a25fa",
+  "ok": true,
+  "problems": [],
+  "preview": "renders/previews/2026-12-28/ch08-words-2026-12-28-9/sheet.jpg",
+  "agent": "claude-code (opus)"
+ },
+ "previous_draft": {
+  "title": "You Say This Word Every Week. It Began in a Maze",
+  "film": "ch08-out-of-the-maze",
+  "question": "Which everyday word began as the way out of a maze?",
+  "answer": "a clue",
+  "talk": "Send this to the friend who never has one.",
+  "shape": "mystery",
+  "opening": {
+   "kind": "statement",
+   "text": "You're lost in a maze. A word gets you out"
+  },
+  "format": "F1",
+  "hook": "H2",
+  "pillar": "Everyday Words",
+  "unique_insight": "The word did not change its job: it still names the thing that leads you out of the dark.",
+  "description": "A Greek myth, a dark maze and a ball of thread. The old name for that ball is a word we still use, with one spelling changed.",
+  "tags": [
+   "etymology",
+   "word origins",
+   "greek myth",
+   "english",
+   "language"
+  ],
+  "scenes": [
+   {
+    "direction": "[story: lost in the maze]",
+    "narration": "You're in a maze. It's dark. Something in here is hungry."
+   },
+   {
+    "direction": "[story: every wall looks the same]",
+    "narration": "You try left. A wall. You try right. Another wall."
+   },
+   {
+    "direction": "[story: the myth]",
+    "narration": "In Greek myth, you're Theseus. The monster isn't the problem. The way out is."
+   },
+   {
+    "direction": "[story: the thread]",
+    "narration": "But look down. A thread. Tied to the doorpost."
+   },
+   {
+    "direction": "[story: the ball in your hand]",
+    "narration": "The rest is in your hand. A ball of thread. English called it a clew."
+   },
+   {
+    "direction": "[story: follow it out]",
+    "narration": "You follow it. Corner after corner. There's the door."
+   },
+   {
+    "direction": "[story: the word changes]",
+    "narration": "Stories like this helped the word move on. First, the thread that leads you out. Then, anything that leads to an answer."
+   },
+   {
+    "direction": "[story: two letters]",
+    "narration": "Two letters changed. The job didn't. A clue. Send this to the friend who never has one."
+   },
+   {
+    "direction": "[follow: One word a day]",
+    "narration": "Subscribe. Another word tomorrow."
+   }
+  ],
+  "fact_ids": [
+   "f1",
+   "f2",
+   "f3",
+   "f4",
+   "f5"
+  ]
+ }
+}

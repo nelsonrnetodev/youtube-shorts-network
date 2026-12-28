@@ -1,0 +1,185 @@
+{
+ "channel": "ch05-history",
+ "date": "2026-12-28",
+ "review": {
+  "verdict": "pass",
+  "scores": {
+   "accuracy": 9,
+   "originality": 9,
+   "hook": 9,
+   "clarity": 9,
+   "brand_fit": 9,
+   "policy": 10,
+   "visuals": 8,
+   "retention": 9
+  },
+  "watch": {
+   "3": "how it can click when unplugged",
+   "8": "what the glowing sky has to do with it",
+   "15": "what you do with a telegraph that won't behave",
+   "25": "why it clicks with no battery",
+   "end": "the sky was the battery; what would you unplug today?"
+  },
+  "issues": [
+   "40s: the 'around two hours' label still overlaps the top of the Boston clock (not blocking)",
+   "1-5s: the 'Boston, 1859' label still covers the telegraph key (not blocking)",
+   "0-4s: the title runs over the wall clock and map (not blocking)",
+   "26-28s: the glow on the wire has a hard edge at the wall map (not blocking)"
+  ],
+  "edits": []
+ },
+ "revisions": 0,
+ "agents": {
+  "researcher": "claude-code (sonnet)",
+  "writer": "claude-code (opus)",
+  "reviewer": "claude-code (opus)"
+ },
+ "topic": {
+  "working_title": "The Night the Telegraph Ran Without Batteries",
+  "pillar": "Strange but True",
+  "format": "F3",
+  "hook": "H1",
+  "angle": "During the 1859 solar storm, telegraph operators unplugged their batteries and kept talking on current from the aurora.",
+  "why_it_works": "One room, one person, sparks, a dare-like choice and a visible payoff: the key clicks with the battery disconnected.",
+  "story": "September 1859: you are a telegraph operator in Boston, trying to get the night's messages to Portland. The sky fills with aurora and your line goes wild, with current so strong it upsets your equipment; elsewhere operators are getting shocks and pylons throw sparks. You ask Portland to cut off the battery, and you cut yours too. The dead line should be silent, but Portland's writing arrives better than before: the sky itself is powering the telegraph, and you see the key clicking beside a loose battery wire.",
+  "facts": [
+   {
+    "id": "f1",
+    "claim": "The Carrington Event, peaking on 1-2 September 1859, was the most intense geomagnetic storm in recorded history.",
+    "source_url": "https://en.wikipedia.org/wiki/Carrington_Event",
+    "quote": "The Carrington Event was the most intense geomagnetic storm in recorded history, peaking on 1–2 September 1859"
+   },
+   {
+    "id": "f2",
+    "claim": "Telegraph systems in Europe and North America failed, and some operators got electric shocks.",
+    "source_url": "https://en.wikipedia.org/wiki/Carrington_Event",
+    "quote": "telegraph systems all over Europe and North America failed, in some cases giving their operators electric shocks"
+   },
+   {
+    "id": "f3",
+    "claim": "Some operators kept sending and receiving after disconnecting their power supplies.",
+    "source_url": "https://en.wikipedia.org/wiki/Carrington_Event",
+    "quote": "Some operators were able to continue to send and receive messages despite having disconnected their power supplies."
+   },
+   {
+    "id": "f4",
+    "claim": "The Boston operator told Portland his battery was disconnected and they were working with the auroral current.",
+    "source_url": "https://en.wikipedia.org/wiki/Carrington_Event",
+    "quote": "Mine is disconnected, and we are working with the auroral current. How do you receive my writing?"
+   },
+   {
+    "id": "f5",
+    "claim": "Portland answered that reception was better than with the batteries on.",
+    "source_url": "https://en.wikipedia.org/wiki/Carrington_Event",
+    "quote": "Better than with our batteries on. – Current comes and goes gradually."
+   },
+   {
+    "id": "f6",
+    "claim": "The conversation ran for around two hours with no battery power.",
+    "source_url": "https://en.wikipedia.org/wiki/Carrington_Event",
+    "quote": "The conversation was carried on for around two hours using no battery power and working solely with the current induced by the aurora"
+   },
+   {
+    "id": "f7",
+    "claim": "The storm was most likely caused by a coronal mass ejection from the Sun.",
+    "source_url": "https://en.wikipedia.org/wiki/Carrington_Event",
+    "quote": "a coronal mass ejection (CME) from the Sun colliding with Earth's magnetosphere."
+   },
+   {
+    "id": "f8",
+    "claim": "The aurora was bright enough to read a newspaper by in the north-eastern United States.",
+    "source_url": "https://en.wikipedia.org/wiki/Carrington_Event",
+    "quote": "people in the north-eastern United States could read a newspaper by the aurora's light."
+   },
+   {
+    "id": "f9",
+    "claim": "The Boston operator asked Portland to cut off the battery.",
+    "source_url": "https://en.wikipedia.org/wiki/Carrington_Event",
+    "quote": "Please cut off your battery [power source] entirely for fifteen minutes."
+   }
+  ],
+  "props": []
+ },
+ "draft": {
+  "title": "They Unplugged the Telegraph. It Kept Working",
+  "film": "ch05-no-battery",
+  "question": "What was powering the telegraph with no battery?",
+  "answer": "the sky was the battery",
+  "talk": "Same storm today: what would you unplug first?",
+  "shape": "mystery",
+  "opening": {
+   "kind": "statement",
+   "text": "You unplug the telegraph. It keeps clicking"
+  },
+  "format": "F3",
+  "hook": "H1",
+  "pillar": "Strange but True",
+  "unique_insight": "The same storm that broke telegraphs also ran one, because a long wire can drink current from the sky.",
+  "description": "In September 1859 a storm from the Sun hit the Earth. Telegraphs failed across two continents. In Boston, an operator did something odd: cut the battery and kept talking to Portland for about two hours.",
+  "tags": [
+   "history",
+   "carrington event",
+   "telegraph",
+   "solar storm",
+   "aurora"
+  ],
+  "scenes": [
+   {
+    "direction": "[story: the desk]",
+    "narration": "Boston, 1859. You run the telegraph. Tonight it's going crazy."
+   },
+   {
+    "direction": "[story: the sky]",
+    "narration": "Outside, the night sky is glowing. So bright, people can read a newspaper by it."
+   },
+   {
+    "direction": "[story: failing]",
+    "narration": "Telegraphs are failing across Europe and North America. Yours won't behave."
+   },
+   {
+    "direction": "[story: unplug]",
+    "narration": "So you ask Portland to unplug the battery. Then you unplug yours."
+   },
+   {
+    "direction": "[story: silence]",
+    "narration": "No power. It should be dead."
+   },
+   {
+    "direction": "[story: click]",
+    "narration": "But it clicks. Portland is writing back. It works better than before."
+   },
+   {
+    "direction": "[story: where from]",
+    "narration": "A storm from the Sun was pushing current through the wire. The sky was the battery."
+   },
+   {
+    "direction": "[story: two hours]",
+    "narration": "You two talked like that for around two hours. Same storm today: what would you unplug first?"
+   },
+   {
+    "direction": "[follow: One true story a day]",
+    "narration": "Subscribe. Tomorrow, another true story."
+   }
+  ],
+  "fact_ids": [
+   "f1",
+   "f2",
+   "f3",
+   "f4",
+   "f5",
+   "f6",
+   "f7",
+   "f8",
+   "f9"
+  ]
+ },
+ "dev": {
+  "date": "2026-12-28",
+  "props": [],
+  "directions": "da0982e42d40dfff",
+  "ok": true,
+  "problems": [],
+  "preview": "renders/previews/2026-12-28/ch05-history-2026-12-28-9/sheet.jpg",
+  "agent": "claude-code (opus)"
+ }
+}

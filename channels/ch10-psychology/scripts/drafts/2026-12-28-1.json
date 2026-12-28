@@ -1,0 +1,241 @@
+{
+ "channel": "ch10-psychology",
+ "date": "2026-12-28",
+ "review": {
+  "verdict": "pass",
+  "scores": {
+   "accuracy": 9,
+   "originality": 8,
+   "hook": 8,
+   "clarity": 9,
+   "brand_fit": 9,
+   "policy": 10,
+   "visuals": 8,
+   "retention": 8
+  },
+  "watch": {
+   "3": "What is the painted scar for?",
+   "8": "How will people react to a scar nobody could miss?",
+   "15": "You are about to meet a stranger with that face.",
+   "25": "So the scar did change how people behaved: or did it?",
+   "end": "Everyone has one thing they are sure people notice."
+  },
+  "issues": [
+   "7 s ('You check'): the hand mirror grows from a tiny one beside the artist; raise it at full size.",
+   "30 s ('But') and 34 s ('off.'), about 0.2 s each: the camera crosses an empty wall between the two rooms.",
+   "26-29 s: the two people in front still cover the legs of the outer volunteers."
+  ],
+  "edits": []
+ },
+ "revisions": 0,
+ "agents": {
+  "researcher": "claude-code (sonnet)",
+  "writer": "claude-code (opus)",
+  "reviewer": "claude-code (opus)"
+ },
+ "topic": {
+  "working_title": "You Think They're Staring at Your Scar. It's Gone.",
+  "pillar": "Brain Bugs",
+  "format": "F1",
+  "hook": "H5",
+  "angle": "People who believed they had a visible facial scar felt treated differently, though the scar had been secretly removed.",
+  "why_it_works": "A strong visual twist: the viewer sees a clean face while the character still feels stared at.",
+  "story": "You join a study and a makeup artist paints a large scar on your face; you check it in the mirror. Just before you go to talk with a stranger, the artist dabs on a cream 'to stop it drying out'. In the room you notice the other person seems tense, distant, and keeps looking away. Then you see the mirror again: there was no scar, because the cream step wiped it off before you walked in. (Kleck and Strenta, 1980; badge: no direct replication found.)",
+  "facts": [
+   {
+    "id": "f1",
+    "claim": "In Kleck and Strenta's 1980 study, volunteers had a fake facial scar applied.",
+    "source_url": "https://en.wikipedia.org/wiki/Spotlight_effect",
+    "quote": "volunteers had a cosmetic effect applied to their face which had the appearance of a prominent facial scar."
+   },
+   {
+    "id": "f2",
+    "claim": "They saw it in a mirror, then a cream was applied, supposedly to stop the scar drying.",
+    "source_url": "https://en.wikipedia.org/wiki/Spotlight_effect",
+    "quote": "The volunteer was shown the scar in a mirror. The makeup artist then applied a \"cream\" to \"prevent the scar from drying out\"."
+   },
+   {
+    "id": "f3",
+    "claim": "They reported being treated differently because of the scar.",
+    "source_url": "https://en.wikipedia.org/wiki/Spotlight_effect",
+    "quote": "The results were that the volunteers perceived that they were treated significantly \"differently\" because of the scar."
+   },
+   {
+    "id": "f4",
+    "claim": "The scar had been removed before they entered the room, without their knowing.",
+    "source_url": "https://en.wikipedia.org/wiki/Spotlight_effect",
+    "quote": "the scar was removed entirely by the makeup artist, without the volunteer realizing it."
+   },
+   {
+    "id": "f5",
+    "claim": "The study is by Kleck and Strenta, 1980.",
+    "source_url": "https://en.wikipedia.org/wiki/Spotlight_effect",
+    "quote": "Kleck and Strenta (1980) examined how subjects perceived reactions to them having a physical disfigurement."
+   },
+   {
+    "id": "f6",
+    "claim": "They then had a conversation with another person in a second room.",
+    "source_url": "https://en.wikipedia.org/wiki/Spotlight_effect",
+    "quote": "The volunteer then went in to a second room where they were instructed to have a normal conversation"
+   },
+   {
+    "id": "f7",
+    "claim": "They rated whether the other person seemed tense or avoided eye contact.",
+    "source_url": "https://en.wikipedia.org/wiki/Spotlight_effect",
+    "quote": "as being more tense than normal, making less eye contact, being more distant, more patronizing, etc."
+   }
+  ],
+  "props": []
+ },
+ "draft": {
+  "title": "You Blamed the Scar. The Makeup Artist Knew Better",
+  "film": "ch10-painted-scar",
+  "question": "What did the makeup artist really do to your face?",
+  "answer": "wiped the scar off",
+  "talk": "What are you sure everyone notices about you?",
+  "shape": "mystery",
+  "opening": {
+   "kind": "statement",
+   "text": "They painted a scar on your face"
+  },
+  "format": "F1",
+  "hook": "H5",
+  "pillar": "Brain Bugs",
+  "unique_insight": "The feeling of being stared at did not need the scar, only the belief in it.",
+  "description": "A 1980 study gave volunteers a fake scar, then sent them to talk to a stranger. They felt every look. There was one thing nobody told them. It is one study, so treat it as a clue, not a law.",
+  "tags": [
+   "psychology",
+   "spotlight effect",
+   "self image",
+   "experiment",
+   "brain"
+  ],
+  "scenes": [
+   {
+    "direction": "[story: the scar]",
+    "narration": "A makeup artist paints a scar on your face. Long. Red. It's for a study."
+   },
+   {
+    "direction": "[story: the mirror]",
+    "narration": "You check the mirror. Nobody could miss that."
+   },
+   {
+    "direction": "[story: the cream]",
+    "narration": "One last dab of cream, so it won't dry out. Then you go meet a stranger."
+   },
+   {
+    "direction": "[story: the stranger]",
+    "narration": "You feel it right away. They seem tense. They look away. Of course. It's the scar."
+   },
+   {
+    "direction": "[story: the study]",
+    "narration": "In 1980, volunteers said the same: people treated them differently."
+   },
+   {
+    "direction": "[story: the trick]",
+    "narration": "But that cream was a trick. It wiped the scar off."
+   },
+   {
+    "direction": "[story: your face]",
+    "narration": "There was nothing on your face. It was in your head."
+   },
+   {
+    "direction": "[story: you know the feeling]",
+    "narration": "It's one study. But you know the feeling. What are you sure everyone notices about you?"
+   },
+   {
+    "direction": "[follow: One brain bug a day]",
+    "narration": "Subscribe. Tomorrow, another brain trick."
+   }
+  ],
+  "fact_ids": [
+   "f1",
+   "f2",
+   "f3",
+   "f4",
+   "f5",
+   "f6",
+   "f7"
+  ]
+ },
+ "dev": {
+  "date": "2026-12-28",
+  "props": [],
+  "directions": "26ae7e771b8debaa",
+  "ok": true,
+  "problems": [],
+  "preview": "renders/previews/2026-12-28/ch10-psychology-2026-12-28-9/sheet.jpg",
+  "agent": "claude-code (opus)"
+ },
+ "previous_draft": {
+  "title": "They Painted a Scar on Your Face. Then Came the Trick",
+  "film": "ch10-painted-scar",
+  "question": "Why does the stranger keep looking away from you?",
+  "answer": "wiped the scar off",
+  "talk": "What are you sure everyone notices about you?",
+  "shape": "mystery",
+  "opening": {
+   "kind": "statement",
+   "text": "They painted a scar on your face"
+  },
+  "format": "F1",
+  "hook": "H5",
+  "pillar": "Brain Bugs",
+  "unique_insight": "The feeling of being stared at did not need the scar, only the belief in it.",
+  "description": "A 1980 study gave volunteers a fake scar, then sent them to talk to a stranger. They felt every look. There was one thing nobody told them. It is one study, so treat it as a clue, not a law.",
+  "tags": [
+   "psychology",
+   "spotlight effect",
+   "social anxiety",
+   "experiment",
+   "brain"
+  ],
+  "scenes": [
+   {
+    "direction": "[story: the scar]",
+    "narration": "A makeup artist paints a scar on your face. Long. Red. It's for a study."
+   },
+   {
+    "direction": "[story: the mirror]",
+    "narration": "You check the mirror. Nobody could miss that."
+   },
+   {
+    "direction": "[story: the cream]",
+    "narration": "One last dab of cream, so it won't dry out. Then you go meet a stranger."
+   },
+   {
+    "direction": "[story: the stranger]",
+    "narration": "You feel it right away. They're tense. They look away. Of course. It's the scar."
+   },
+   {
+    "direction": "[story: the study]",
+    "narration": "In 1980, real volunteers said the same: people treated them differently."
+   },
+   {
+    "direction": "[story: the trick]",
+    "narration": "But that cream was a trick. It wiped the scar off."
+   },
+   {
+    "direction": "[story: your face]",
+    "narration": "There was nothing on your face. It was in your head."
+   },
+   {
+    "direction": "[story: you know the feeling]",
+    "narration": "It's one study. But you know the feeling. What are you sure everyone notices about you?"
+   },
+   {
+    "direction": "[follow: One brain bug a day]",
+    "narration": "Subscribe. Tomorrow, another brain trick."
+   }
+  ],
+  "fact_ids": [
+   "f1",
+   "f2",
+   "f3",
+   "f4",
+   "f5",
+   "f6",
+   "f7"
+  ]
+ }
+}

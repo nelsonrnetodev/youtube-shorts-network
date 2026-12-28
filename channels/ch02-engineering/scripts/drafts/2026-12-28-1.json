@@ -1,0 +1,155 @@
+{
+ "channel": "ch02-engineering",
+ "date": "2026-12-28",
+ "review": {
+  "verdict": "pass",
+  "scores": {
+   "accuracy": 9,
+   "originality": 8,
+   "hook": 9,
+   "clarity": 9,
+   "brand_fit": 9,
+   "policy": 9,
+   "visuals": 8,
+   "retention": 8
+  },
+  "watch": {
+   "3": "why it screams with no smoke",
+   "8": "is it broken?",
+   "15": "what is in the dark room",
+   "25": "what went wrong if the eye should see nothing",
+   "end": "the culprit is an insect; confess about the battery"
+  },
+  "issues": [
+   "12-29s: long hold on the same view with an empty blue lower half (not blocking)",
+   "4-5s: the alarm is still partly cut by the right edge as he gets up and sniffs (not blocking)"
+  ],
+  "edits": []
+ },
+ "revisions": 0,
+ "agents": {
+  "researcher": "claude-code (sonnet)",
+  "writer": "claude-code (opus)",
+  "reviewer": "claude-code (opus)"
+ },
+ "topic": {
+  "working_title": "Your Smoke Alarm Screams. There's No Smoke.",
+  "pillar": "Everyday Objects",
+  "format": "F2",
+  "hook": "H1",
+  "angle": "An optical smoke alarm watches for light bouncing off particles in a dark chamber, so dust or a tiny insect can set it off.",
+  "why_it_works": "Everyone has had a false alarm; the culprit can be shown huge inside the cutaway.",
+  "story": "You are asleep when the alarm shrieks, and there is no smoke anywhere. You blame the battery or a broken circuit. Cut it open: inside is a chamber where a light points away from the sensor, so the sensor sees nothing. Then something drifts or crawls in, light bounces off it onto the sensor, and the horn fires: dust or an insect, not fire.",
+  "facts": [
+   {
+    "id": "f1",
+    "claim": "A photoelectric detector has a light source, lens and photoreceiver.",
+    "source_url": "https://en.wikipedia.org/wiki/Smoke_detector",
+    "quote": "A photoelectric, or optical smoke detector, contains a source of infrared, visible, or ultraviolet light"
+   },
+   {
+    "id": "f2",
+    "claim": "In chamber types the light points away from the sensor, which sees no reflected light without particles.",
+    "source_url": "https://en.wikipedia.org/wiki/Smoke_detector",
+    "quote": "the light source is directed away from the detector, and detects no reflected light in the absence of particles."
+   },
+   {
+    "id": "f3",
+    "claim": "Particles scatter light back to the detector and trigger the alarm.",
+    "source_url": "https://en.wikipedia.org/wiki/Smoke_detector",
+    "quote": "the light is scattered with some of it reflected back to the detector, triggering the alarm."
+   },
+   {
+    "id": "f4",
+    "claim": "Dust and insect build-up can cause false alarms.",
+    "source_url": "https://en.wikipedia.org/wiki/Smoke_detector",
+    "quote": "Regular cleaning can prevent false alarms caused by the build-up of dust and insects"
+   },
+   {
+    "id": "f5",
+    "claim": "Optical alarms are more susceptible to dust and insects.",
+    "source_url": "https://en.wikipedia.org/wiki/Smoke_detector",
+    "quote": "particularly on optical-type alarms as they are more susceptible to these factors."
+   }
+  ],
+  "props": []
+ },
+ "draft": {
+  "title": "Your Smoke Alarm Screams at Night. There's No Smoke",
+  "film": "ch02-no-smoke",
+  "question": "What set the smoke alarm off?",
+  "answer": "it was an insect",
+  "talk": "Confess: ever pulled the battery out?",
+  "shape": "mystery",
+  "opening": {
+   "kind": "statement",
+   "text": "The alarm screams. There is no smoke"
+  },
+  "format": "F2",
+  "hook": "H1",
+  "pillar": "Everyday Objects",
+  "unique_insight": "The alarm never sees smoke at all; it sees light that something, anything, has knocked off course.",
+  "description": "Inside many smoke alarms there is a dark room, a beam of light and a sensor that should see nothing. Smoke changes that. So can something smaller. If an alarm sounds, always check for fire first and never switch it off.",
+  "tags": [
+   "engineering",
+   "how it works",
+   "smoke alarm",
+   "everyday objects",
+   "home"
+  ],
+  "scenes": [
+   {
+    "direction": "[story: the alarm]",
+    "narration": "Middle of the night. Your smoke alarm screams."
+   },
+   {
+    "direction": "[story: no fire]",
+    "narration": "You run. You sniff. No fire. No smoke. Nothing."
+   },
+   {
+    "direction": "[story: the wrong guess]",
+    "narration": "So it's broken, right? Let's look inside."
+   },
+   {
+    "direction": "[story: the dark room]",
+    "narration": "In many alarms, there's a small dark room. A light shines across it. A sensor sits to the side, like an eye."
+   },
+   {
+    "direction": "[story: the eye sees nothing]",
+    "narration": "The light points away from it. So the eye sees nothing. Good."
+   },
+   {
+    "direction": "[story: smoke]",
+    "narration": "Smoke changes that. It bounces light into the eye, and the alarm goes off."
+   },
+   {
+    "direction": "[story: not smoke]",
+    "narration": "But the eye can't tell what it saw. Tonight, it was an insect, out for a walk."
+   },
+   {
+    "direction": "[story: what to do]",
+    "narration": "Dust does it too. Check for fire first. Then clean it. Never switch it off. Confess: ever pulled the battery out?"
+   },
+   {
+    "direction": "[follow: One machine a day]",
+    "narration": "Subscribe. Tomorrow, another machine."
+   }
+  ],
+  "fact_ids": [
+   "f1",
+   "f2",
+   "f3",
+   "f4",
+   "f5"
+  ]
+ },
+ "dev": {
+  "date": "2026-12-28",
+  "props": [],
+  "directions": "08967cdcd1a811b9",
+  "ok": true,
+  "problems": [],
+  "preview": "renders/previews/2026-12-28/ch02-engineering-2026-12-28-9/sheet.jpg",
+  "agent": "claude-code (opus)"
+ }
+}

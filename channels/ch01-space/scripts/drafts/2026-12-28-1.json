@@ -1,0 +1,256 @@
+{
+ "channel": "ch01-space",
+ "date": "2026-12-28",
+ "review": {
+  "verdict": "pass",
+  "scores": {
+   "accuracy": 9,
+   "originality": 8,
+   "hook": 8,
+   "clarity": 9,
+   "brand_fit": 9,
+   "policy": 10,
+   "visuals": 8,
+   "retention": 8
+  },
+  "watch": {
+   "3": "what the giant metal ear is picking up",
+   "8": "whether turning it away gets rid of the hiss",
+   "15": "whether the pigeons are the cause",
+   "25": "if it is not the birds, what it is",
+   "end": "the scrubbers got a Nobel; decide whether you would have quit"
+  },
+  "issues": [
+   "35-36s: the white glow still sits at one spot while the voice says the whole sky (not blocking)",
+   "13-20s: the bearded man's beard reads as a hard-edged mask from the side (not blocking)"
+  ],
+  "edits": []
+ },
+ "revisions": 0,
+ "agents": {
+  "researcher": "claude-code (sonnet)",
+  "writer": "claude-code (opus)",
+  "reviewer": "claude-code (opus)"
+ },
+ "topic": {
+  "working_title": "They Cleaned Out the Pigeons. The Hiss Was Still There",
+  "pillar": "Deep Time",
+  "format": "F3",
+  "hook": "H5",
+  "angle": "A hiss two scientists tried to scrub out of their antenna turned out to be leftover radiation from the early universe.",
+  "why_it_works": "A relatable nuisance (noise and bird mess) ending in the biggest possible answer; the horn antenna is a great 3D prop.",
+  "story": "You are tuning a giant horn antenna in New Jersey in 1964, trying to measure very faint radio waves. A hiss will not go away, day or night, wherever you point. You find pigeons nesting inside, remove them and clean out their droppings. The hiss is still there. The answer comes from scientists just down the road who were about to go looking for it: you are hearing the afterglow of the Big Bang, coming from the whole sky.",
+  "facts": [
+   {
+    "id": "f1",
+    "claim": "In 1964 Penzias and Wilson were experimenting with a horn antenna built to catch signals bounced off balloon satellites.",
+    "source_url": "https://en.wikipedia.org/wiki/Discovery_of_cosmic_microwave_background_radiation",
+    "quote": "in 1964, Arno Penzias and Robert Wilson were experimenting with a supersensitive, 6 meter (20 ft) horn antenna originally built to detect radio waves bounced off Echo balloon satellites."
+   },
+   {
+    "id": "f2",
+    "claim": "They found a steady noise that was evenly spread over the sky and present day and night.",
+    "source_url": "https://en.wikipedia.org/wiki/Discovery_of_cosmic_microwave_background_radiation",
+    "quote": "This residual noise was 100 times more intense than they had expected, was evenly spread over the sky, and was present day and night."
+   },
+   {
+    "id": "f3",
+    "claim": "After removing pigeons and their droppings, the noise remained.",
+    "source_url": "https://en.wikipedia.org/wiki/Discovery_of_cosmic_microwave_background_radiation",
+    "quote": "After thoroughly checking their equipment, removing some pigeons nesting in the antenna and cleaning out the accumulated droppings, the noise remained."
+   },
+   {
+    "id": "f4",
+    "claim": "Princeton astrophysicists 60 km away were preparing to search for this radiation.",
+    "source_url": "https://en.wikipedia.org/wiki/Discovery_of_cosmic_microwave_background_radiation",
+    "quote": "astrophysicists at Princeton University just 60 km (37 mi) away, were preparing to search for microwave radiation in this region of the spectrum."
+   },
+   {
+    "id": "f5",
+    "claim": "The discovery was the cosmic microwave background and supported the Big Bang theory.",
+    "source_url": "https://en.wikipedia.org/wiki/Holmdel_Horn_Antenna",
+    "quote": "In 1965, while using this antenna, Penzias and Wilson discovered the cosmic microwave background radiation (CMBR) that permeates the universe."
+   },
+   {
+    "id": "f6",
+    "claim": "Penzias and Wilson received the 1978 Nobel Prize for Physics.",
+    "source_url": "https://en.wikipedia.org/wiki/Holmdel_Horn_Antenna",
+    "quote": "In 1978 Penzias and Wilson received the Nobel Prize for Physics for their discovery."
+   },
+   {
+    "id": "f7",
+    "claim": "The radiation comes from all directions.",
+    "source_url": "https://en.wikipedia.org/wiki/Cosmic_microwave_background",
+    "quote": "The cosmic microwave background radiation is an emission of uniform black body thermal energy coming from all directions."
+   },
+   {
+    "id": "f8",
+    "claim": "It is the key experimental evidence of the Big Bang.",
+    "source_url": "https://en.wikipedia.org/wiki/Cosmic_microwave_background",
+    "quote": "The CMB is the key experimental evidence of the Big Bang theory for the origin of the universe."
+   },
+   {
+    "id": "f9",
+    "claim": "It was read as a signature of the Big Bang.",
+    "source_url": "https://en.wikipedia.org/wiki/Discovery_of_cosmic_microwave_background_radiation",
+    "quote": "Dicke, Peebles, Wilkinson and P. G. Roll interpreted this radiation as a signature of the Big Bang."
+   }
+  ],
+  "props": []
+ },
+ "draft": {
+  "title": "They Blamed the Pigeons. The Noise Came From Somewhere Else",
+  "film": "ch01-pigeon-noise",
+  "question": "Where was the noise coming from?",
+  "answer": "the Big Bang",
+  "talk": "Would you have kept cleaning, or given up?",
+  "shape": "mystery",
+  "opening": {
+   "kind": "statement",
+   "text": "A noise that never stops"
+  },
+  "format": "F3",
+  "hook": "H5",
+  "pillar": "Deep Time",
+  "unique_insight": "The noise they tried to scrub off the antenna was the key evidence of the Big Bang.",
+  "description": "In 1964 two scientists had an antenna that hissed day and night. They checked their equipment, moved out some pigeons and scrubbed. The hiss stayed, and years later it won them a Nobel Prize.",
+  "tags": [
+   "space",
+   "big bang",
+   "cosmic microwave background",
+   "astronomy",
+   "history of science"
+  ],
+  "scenes": [
+   {
+    "direction": "[story: the horn]",
+    "narration": "It's 1964. You point a giant metal ear at the sky. And you hear a hiss."
+   },
+   {
+    "direction": "[story: everywhere]",
+    "narration": "You turn it. Still there. Day. Night. Still there."
+   },
+   {
+    "direction": "[story: the pigeons]",
+    "narration": "So you climb inside. And you find pigeons. And what pigeons leave behind."
+   },
+   {
+    "direction": "[story: cleaning]",
+    "narration": "You move them out. You scrub. You switch it on."
+   },
+   {
+    "direction": "[story: still there]",
+    "narration": "But it still hisses."
+   },
+   {
+    "direction": "[story: from everywhere]",
+    "narration": "It isn't the birds. It isn't the city. It comes from the whole sky at once."
+   },
+   {
+    "direction": "[story: the answer]",
+    "narration": "What you're hearing is heat left over from the Big Bang."
+   },
+   {
+    "direction": "[story: the prize]",
+    "narration": "The two people with the scrubbing brush won a Nobel Prize. Would you have kept cleaning, or given up?"
+   },
+   {
+    "direction": "[follow: One space story a day]",
+    "narration": "Subscribe. Tomorrow, another one from up there."
+   }
+  ],
+  "fact_ids": [
+   "f1",
+   "f2",
+   "f3",
+   "f4",
+   "f5",
+   "f6",
+   "f7",
+   "f8",
+   "f9"
+  ]
+ },
+ "dev": {
+  "date": "2026-12-28",
+  "props": [],
+  "directions": "8bf7694adbb78aee",
+  "ok": true,
+  "problems": [],
+  "preview": "renders/previews/2026-12-28/ch01-space-2026-12-28-9/sheet.jpg",
+  "agent": "claude-code (opus)"
+ },
+ "previous_draft": {
+  "title": "They Blamed the Pigeons. The Noise Came From Somewhere Else",
+  "film": "ch01-pigeon-noise",
+  "question": "Where was the noise coming from?",
+  "answer": "the Big Bang",
+  "talk": "Would you have kept cleaning, or given up?",
+  "shape": "mystery",
+  "opening": {
+   "kind": "statement",
+   "text": "A noise that never stops"
+  },
+  "format": "F3",
+  "hook": "H5",
+  "pillar": "Deep Time",
+  "unique_insight": "The dirt they tried to scrub off the antenna was the oldest signal anyone had caught.",
+  "description": "In 1964 two scientists had an antenna that hissed day and night. They checked everything, moved out some pigeons and scrubbed. The hiss stayed, and it turned out to be the best news of their lives.",
+  "tags": [
+   "space",
+   "big bang",
+   "cosmic microwave background",
+   "astronomy",
+   "history of science"
+  ],
+  "scenes": [
+   {
+    "direction": "[story: the horn]",
+    "narration": "It's 1964. You point a giant metal ear at the sky. And you hear a hiss."
+   },
+   {
+    "direction": "[story: everywhere]",
+    "narration": "You turn it. Still there. Day. Night. Still there."
+   },
+   {
+    "direction": "[story: the pigeons]",
+    "narration": "So you climb inside. And you find pigeons. And what pigeons leave behind."
+   },
+   {
+    "direction": "[story: cleaning]",
+    "narration": "You move them out. You scrub. You switch it on."
+   },
+   {
+    "direction": "[story: still there]",
+    "narration": "But it still hisses."
+   },
+   {
+    "direction": "[story: from everywhere]",
+    "narration": "It isn't the birds. It isn't the city. It comes from the whole sky at once."
+   },
+   {
+    "direction": "[story: the answer]",
+    "narration": "What you're hearing is heat left over from the Big Bang."
+   },
+   {
+    "direction": "[story: the prize]",
+    "narration": "The two people with the scrubbing brush won a Nobel Prize. Would you have kept cleaning, or given up?"
+   },
+   {
+    "direction": "[follow: One space story a day]",
+    "narration": "Subscribe. Tomorrow, another one from up there."
+   }
+  ],
+  "fact_ids": [
+   "f1",
+   "f2",
+   "f3",
+   "f4",
+   "f5",
+   "f6",
+   "f7",
+   "f8",
+   "f9"
+  ]
+ }
+}

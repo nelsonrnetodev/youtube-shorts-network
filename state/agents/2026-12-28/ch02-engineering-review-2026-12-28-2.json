@@ -122,5 +122,12 @@
   "researcher": "openai gpt-4.1-mini",
   "writer": "openai gpt-4.1-mini",
   "reviewer": "claude-code (opus)"
+ },
+ "result": {
+  "script": "",
+  "problems": [
+   "reviewer did not pass it: None None",
+   "preview fails: the developer has not built this film yet (agents apply-dev)"
+  ]
  }
 }

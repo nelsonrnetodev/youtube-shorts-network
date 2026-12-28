@@ -1,0 +1,191 @@
+{
+ "channel": "ch09-horror",
+ "date": "2026-12-28",
+ "review": {
+  "verdict": "pass",
+  "scores": {
+   "accuracy": 10,
+   "originality": 8,
+   "hook": 9,
+   "clarity": 9,
+   "brand_fit": 9,
+   "policy": 10,
+   "visuals": 8,
+   "retention": 9
+  },
+  "watch": {
+   "3": "Which one is the twenty-first?",
+   "8": "He is alone with them all night: he will have to count again.",
+   "15": "He is counting again: will it be twenty-one?",
+   "25": "A face he does not remember: what does it want?",
+   "end": "It turns and walks closer: go after it, or lock the door?"
+  },
+  "issues": [
+   "38-39 s ('But all of them'): the turn past the figures is very fast (about 0.3 s); a slightly slower turn would let the viewer see their faces.",
+   "15-16 s ('So I count again'): during the first count two numbers still overlap over the same figure on each side.",
+   "9-10 s, 31 s: a hard orange and grey band across his face from the light."
+  ],
+  "edits": []
+ },
+ "revisions": 0,
+ "agents": {
+  "researcher": "claude-code (sonnet)",
+  "writer": "claude-code (opus)",
+  "reviewer": "claude-code (opus)"
+ },
+ "topic": {
+  "working_title": "The twenty-first wax figure",
+  "pillar": "Night Shift",
+  "format": "F2",
+  "hook": "H3",
+  "premise": "Ezra guards a wax museum with twenty figures. Tonight he counts twenty-one.",
+  "wrong_detail": "The last figure has no stand.",
+  "twist": "It did not come for him: it took his coat and walked out looking like him.",
+  "why_it_works": "A number anyone can check, a figure anyone can look for, and an ending that is worse outside than inside.",
+  "props": [],
+  "facts": []
+ },
+ "draft": {
+  "title": "I Guard a Wax Museum at Night. One Figure Has No Stand",
+  "film": "ch09-twenty-one",
+  "question": "What does the extra figure want?",
+  "answer": "it wanted my coat",
+  "talk": "Be honest: would you go after it, or lock the door?",
+  "shape": "wrong-room",
+  "opening": {
+   "kind": "statement",
+   "text": "20 wax figures. I counted 21"
+  },
+  "format": "F2",
+  "hook": "H3",
+  "pillar": "Liminal Places",
+  "unique_insight": "The extra figure is not hunting the guard; it only needed something to wear so nobody outside would look twice.",
+  "description": "Fiction. Ezra Vale guards a wax museum with twenty figures. Tonight he counts twenty-one, and the last one has no stand. Original story.",
+  "tags": [
+   "horror",
+   "scary stories",
+   "short horror",
+   "wax museum",
+   "creepy"
+  ],
+  "scenes": [
+   {
+    "direction": "[story: the count is wrong]",
+    "narration": "There are twenty wax figures in this museum. Tonight I counted twenty-one."
+   },
+   {
+    "direction": "[story: Ezra and his coat]",
+    "narration": "My name is Ezra Vale. I hang up my coat, and I guard them until morning."
+   },
+   {
+    "direction": "[story: he counts again]",
+    "narration": "So I count again, slowly. Nineteen. Twenty. Twenty-one."
+   },
+   {
+    "direction": "[story: the last one]",
+    "narration": "The last one has no stand. And I don't remember that face."
+   },
+   {
+    "direction": "[story: the lights go out]",
+    "narration": "Then the lights go out. One second. Two."
+   },
+   {
+    "direction": "[story: twenty again]",
+    "narration": "They come back, and I count. Twenty. The number is right again. So I laugh."
+   },
+   {
+    "direction": "[story: the open door]",
+    "narration": "But all of them are looking at the front door. And it's open."
+   },
+   {
+    "direction": "[story: what it took]",
+    "narration": "It never wanted me. It wanted my coat. Out there, in the dark, it looks just like me."
+   },
+   {
+    "direction": "[story: the door]",
+    "narration": "Be honest: would you go after it, or lock the door?"
+   },
+   {
+    "direction": "[follow: Tomorrow night]",
+    "narration": "Subscribe. I'm back on shift tomorrow night."
+   }
+  ],
+  "fact_ids": []
+ },
+ "dev": {
+  "date": "2026-12-28",
+  "props": [],
+  "directions": "013b2510dcb94ea1",
+  "ok": true,
+  "problems": [],
+  "preview": "renders/previews/2026-12-28/ch09-horror-2026-12-28-9/sheet.jpg",
+  "agent": "claude-code (opus)"
+ },
+ "previous_draft": {
+  "title": "Twenty Wax Figures. Tonight I Counted One More",
+  "film": "ch09-twenty-one",
+  "question": "What does the extra figure want?",
+  "answer": "it wanted my coat",
+  "talk": "Be honest: would you go after it, or lock the door?",
+  "shape": "mystery",
+  "opening": {
+   "kind": "statement",
+   "text": "20 wax figures. I counted 21"
+  },
+  "format": "F2",
+  "hook": "H3",
+  "pillar": "Night Shift",
+  "unique_insight": "The extra figure is not hunting the guard; it only needed something to wear so nobody outside would look twice.",
+  "description": "Fiction. Ezra Vale guards a wax museum with twenty figures. Tonight he counts twenty-one, and the last one has no stand. Original story.",
+  "tags": [
+   "horror",
+   "scary stories",
+   "short horror",
+   "wax museum",
+   "creepy"
+  ],
+  "scenes": [
+   {
+    "direction": "[story: the count is wrong]",
+    "narration": "There are twenty wax figures in this museum. Tonight I counted twenty-one."
+   },
+   {
+    "direction": "[story: Ezra and his coat]",
+    "narration": "My name is Ezra Vale. I hang up my coat, and I guard them until morning."
+   },
+   {
+    "direction": "[story: he counts again]",
+    "narration": "So I count again, slowly. Nineteen. Twenty. Twenty-one."
+   },
+   {
+    "direction": "[story: the last one]",
+    "narration": "The last one has no stand. And I don't remember that face."
+   },
+   {
+    "direction": "[story: the lights go out]",
+    "narration": "Then the lights go out. One second. Two."
+   },
+   {
+    "direction": "[story: twenty again]",
+    "narration": "They come back, and I count. Twenty. The number is right again. So I laugh."
+   },
+   {
+    "direction": "[story: the open door]",
+    "narration": "But all of them are looking at the front door. And it's open."
+   },
+   {
+    "direction": "[story: what it took]",
+    "narration": "It never wanted me. It wanted my coat. Out there, in the dark, it looks just like me."
+   },
+   {
+    "direction": "[story: the door]",
+    "narration": "Be honest: would you go after it, or lock the door?"
+   },
+   {
+    "direction": "[follow: Tomorrow night]",
+    "narration": "Subscribe. I'm back on shift tomorrow night."
+   }
+  ],
+  "fact_ids": []
+ }
+}

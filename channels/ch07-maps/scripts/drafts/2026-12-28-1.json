@@ -1,0 +1,255 @@
+{
+ "channel": "ch07-maps",
+ "date": "2026-12-28",
+ "review": {
+  "verdict": "pass",
+  "scores": {
+   "accuracy": 9,
+   "originality": 8,
+   "hook": 8,
+   "clarity": 9,
+   "brand_fit": 9,
+   "policy": 10,
+   "visuals": 8,
+   "retention": 8
+  },
+  "watch": {
+   "3": "Is the island on the map really there?",
+   "8": "The ship is on its way: what will they find?",
+   "15": "No beach, no rocks: where did it go?",
+   "25": "1876: what did the whalers really see?",
+   "end": "Trust the map or your own eyes: a choice with two sides."
+  },
+  "issues": [
+   "1-1.5 s: the back of the head touches the right edge for a moment while the person turns to the map."
+  ],
+  "edits": []
+ },
+ "revisions": 0,
+ "agents": {
+  "researcher": "claude-code (sonnet)",
+  "writer": "claude-code (opus)",
+  "reviewer": "claude-code (opus)"
+ },
+ "topic": {
+  "working_title": "The Island on the Map That Wasn't There",
+  "pillar": "Geography Explains",
+  "format": "F4",
+  "hook": "H4",
+  "angle": "Scientists sailed to an island shown on maps, including Google Maps, and found only deep ocean.",
+  "why_it_works": "A mystery you travel into: the map pin, the ship, the empty horizon and a depth reading; the island then vanishes from the map.",
+  "story": "October-November 2012: you are a scientist aboard the Australian research ship Southern Surveyor in the Coral Sea. You notice that your maps disagree: some show an island called Sandy Island, so you steer straight for it. You brace for reefs and land, but the horizon is empty. The depth sounder shows the sea never shallower than 1,300 metres, and on your screen the island is erased; a whaling ship had reported it back in 1876.",
+  "facts": [
+   {
+    "id": "f1",
+    "claim": "Australian scientists on the Southern Surveyor, studying plate tectonics, noticed maps disagreed and sailed there to check.",
+    "source_url": "https://en.wikipedia.org/wiki/Sandy_Island,_New_Caledonia",
+    "quote": "During the voyage, they noticed a discrepancy between different maps and decided to sail to the supposed location to investigate."
+   },
+   {
+    "id": "f2",
+    "claim": "They found no island; depths were never less than 1,300 metres.",
+    "source_url": "https://en.wikipedia.org/wiki/Sandy_Island,_New_Caledonia",
+    "quote": "The crew found no island; depths recorded were never less than 1,300 metres (4,300 feet)"
+   },
+   {
+    "id": "f3",
+    "claim": "A whaling ship, the Velocity, reported the island in 1876.",
+    "source_url": "https://en.wikipedia.org/wiki/Sandy_Island,_New_Caledonia",
+    "quote": "The whaling ship Velocity reported the fictitious island in the year 1876"
+   },
+   {
+    "id": "f4",
+    "claim": "Google Maps showed the island until 26 November 2012.",
+    "source_url": "https://en.wikipedia.org/wiki/Sandy_Island,_New_Caledonia",
+    "quote": "The island was displayed on the Google Maps Internet mapping service until 26 November 2012"
+   },
+   {
+    "id": "f5",
+    "claim": "The error persisted in a standard global coastline data set, the World Vector Shoreline Database.",
+    "source_url": "https://en.wikipedia.org/wiki/Sandy_Island,_New_Caledonia",
+    "quote": "The erroneously reported island persisted because it was included in the World Vector Shoreline Database (WVS)"
+   },
+   {
+    "id": "f6",
+    "claim": "One likely explanation is that the whalers saw a floating raft of pumice.",
+    "source_url": "https://en.wikipedia.org/wiki/Sandy_Island,_New_Caledonia",
+    "quote": "may have observed pumice sea rafts (masses of floating pumice ejected from an underwater volcano) traversing the Sandy Island area in 1876 and mistakenly recorded them as an island."
+   },
+   {
+    "id": "f7",
+    "claim": "The spot is in the eastern Coral Sea.",
+    "source_url": "https://en.wikipedia.org/wiki/Sandy_Island,_New_Caledonia",
+    "quote": "between the Chesterfield Islands and Nereus Reef in the eastern Coral Sea."
+   },
+   {
+    "id": "f8",
+    "claim": "Many maps and charts included the island.",
+    "source_url": "https://en.wikipedia.org/wiki/Sandy_Island,_New_Caledonia",
+    "quote": "included on many maps and nautical charts from as early as the late 19th century."
+   },
+   {
+    "id": "f9",
+    "claim": "The visit was on 22 November 2012.",
+    "source_url": "https://en.wikipedia.org/wiki/Sandy_Island,_New_Caledonia",
+    "quote": "A discovery of the island's absence was again made on 22 November 2012"
+   }
+  ],
+  "props": []
+ },
+ "draft": {
+  "title": "Google Maps Showed This Island. Then a Ship Went to Look",
+  "film": "ch07-no-island",
+  "question": "Where did the island on the map go?",
+  "answer": "it was never there",
+  "talk": "Would you trust the map, or your own eyes?",
+  "shape": "mistake",
+  "opening": {
+   "kind": "statement",
+   "text": "The map says island. The sea says no"
+  },
+  "format": "F4",
+  "hook": "H4",
+  "pillar": "Geography Explains",
+  "unique_insight": "A map can keep repeating one old report until somebody goes and looks.",
+  "description": "Sandy Island sat on charts of the Coral Sea, and even on Google Maps. In 2012 an Australian research ship sailed to it and found open water. The best guess for how it got on the map starts with a whaling ship.",
+  "tags": [
+   "geography",
+   "maps",
+   "sandy island",
+   "phantom island",
+   "ocean"
+  ],
+  "scenes": [
+   {
+    "direction": "[story: the map]",
+    "narration": "Your map shows an island in the Coral Sea. Other maps show it too. Even Google's."
+   },
+   {
+    "direction": "[story: sail there]",
+    "narration": "So in 2012, scientists sail out to see it. Closer. Closer."
+   },
+   {
+    "direction": "[story: nothing]",
+    "narration": "But something's wrong. No beach. No rocks. Only waves."
+   },
+   {
+    "direction": "[story: the depth]",
+    "narration": "Maybe it sank? They check the depth. At least 1,300 metres, straight down."
+   },
+   {
+    "direction": "[story: who]",
+    "narration": "So who put it on the map?"
+   },
+   {
+    "direction": "[story: the whalers]",
+    "narration": "In 1876, a whaling ship reported an island here. The crew may have seen floating volcanic rock."
+   },
+   {
+    "direction": "[story: map after map]",
+    "narration": "And it stayed, on map after map. But it was never there."
+   },
+   {
+    "direction": "[story: erased]",
+    "narration": "After the trip, Google erased it. Would you trust the map, or your own eyes?"
+   },
+   {
+    "direction": "[follow: One place a day]",
+    "narration": "Subscribe. Tomorrow, another place that makes no sense."
+   }
+  ],
+  "fact_ids": [
+   "f1",
+   "f2",
+   "f3",
+   "f4",
+   "f5",
+   "f6",
+   "f7",
+   "f8",
+   "f9"
+  ]
+ },
+ "dev": {
+  "date": "2026-12-28",
+  "props": [],
+  "directions": "dab606aed1f58f8e",
+  "ok": true,
+  "problems": [],
+  "preview": "renders/previews/2026-12-28/ch07-maps-2026-12-28-9/sheet.jpg",
+  "agent": "claude-code (opus)"
+ },
+ "previous_draft": {
+  "title": "The Map Said Island. The Ship Found Only Sea",
+  "film": "ch07-no-island",
+  "question": "Where did the island on the map go?",
+  "answer": "it was never there",
+  "talk": "Would you trust the map, or your own eyes?",
+  "shape": "mystery",
+  "opening": {
+   "kind": "statement",
+   "text": "The map says island. The sea says no"
+  },
+  "format": "F4",
+  "hook": "H4",
+  "pillar": "Geography Explains",
+  "unique_insight": "A map can keep repeating one old report until somebody goes and looks.",
+  "description": "Sandy Island sat on charts of the Coral Sea, and even on Google Maps. In 2012 an Australian research ship sailed to it and found open water. The best guess for how it got on the map starts with a whaling ship.",
+  "tags": [
+   "geography",
+   "maps",
+   "sandy island",
+   "phantom island",
+   "ocean"
+  ],
+  "scenes": [
+   {
+    "direction": "[story: the map]",
+    "narration": "Your map shows an island in the Coral Sea. Other maps show it too. Even Google's."
+   },
+   {
+    "direction": "[story: sail there]",
+    "narration": "So in 2012, scientists sail out to see it. Closer. Closer."
+   },
+   {
+    "direction": "[story: nothing]",
+    "narration": "But something's wrong. No beach. No rocks. Only waves."
+   },
+   {
+    "direction": "[story: the depth]",
+    "narration": "Maybe it sank? They check the depth. At least 1,300 metres, straight down."
+   },
+   {
+    "direction": "[story: who]",
+    "narration": "So who put it on the map?"
+   },
+   {
+    "direction": "[story: the whalers]",
+    "narration": "In 1876, a whaling ship reported an island here. The crew may have seen floating volcanic rock."
+   },
+   {
+    "direction": "[story: map after map]",
+    "narration": "And it stayed, on map after map. But it was never there."
+   },
+   {
+    "direction": "[story: erased]",
+    "narration": "After the trip, Google erased it. Would you trust the map, or your own eyes?"
+   },
+   {
+    "direction": "[follow: One place a day]",
+    "narration": "Subscribe. Tomorrow, another place that makes no sense."
+   }
+  ],
+  "fact_ids": [
+   "f1",
+   "f2",
+   "f3",
+   "f4",
+   "f5",
+   "f6",
+   "f7",
+   "f8",
+   "f9"
+  ]
+ }
+}
