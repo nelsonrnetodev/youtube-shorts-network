@@ -1,0 +1,14 @@
+{
+ "source": "OpenAI gpt-4o-mini-tts, stock voice 'ballad'",
+ "provider": "openai",
+ "model": "gpt-4o-mini-tts",
+ "voice": "ballad",
+ "timing_source": "transcription",
+ "characters": 633,
+ "cache": "data/narration/3c2321011b7c441b.raw.mp3",
+ "kind": "ai_voice",
+ "script": "/home/runner/work/youtube-shorts-network/youtube-shorts-network/channels/ch09-horror/scripts/auto/2026-12-28-1-i-guard-a-wax-museum-at-night-one-figure-has-no-stand.md",
+ "duration_s": 49.4,
+ "engine": "OpenMotion story engine (three.js r180, P-48)",
+ "inputs_sha": "a903173607e6fd331054085680b0fe19084efe8a79e7e051b5b9a683c4d6c77c"
+}
