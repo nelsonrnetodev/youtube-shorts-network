@@ -1,0 +1,14 @@
+{
+ "source": "OpenAI gpt-4o-mini-tts, stock voice 'cedar'",
+ "provider": "openai",
+ "model": "gpt-4o-mini-tts",
+ "voice": "cedar",
+ "timing_source": "transcription",
+ "characters": 570,
+ "cache": "data/narration/84fd8c152c5b20e0.raw.mp3",
+ "kind": "ai_voice",
+ "script": "/home/runner/work/youtube-shorts-network/youtube-shorts-network/channels/ch03-business/scripts/auto/2026-12-28-1-nobody-needed-his-wall-cleaner-a-teacher-did.md",
+ "duration_s": 36.77,
+ "engine": "OpenMotion story engine (three.js r180, P-48)",
+ "inputs_sha": "bc5a51f3aeaa0dff06e9314bed1a37788e13fc07c2dc723ac9ac9db1ae9bd7c0"
+}
