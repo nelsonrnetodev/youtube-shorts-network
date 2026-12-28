@@ -1,0 +1,135 @@
+{
+ "channel": "ch02-engineering",
+ "date": "2026-12-28",
+ "topic": {
+  "working_title": "Inside a Bicycle Tire: How Tubeless Tires Stay Air Tight",
+  "pillar": "Everyday Objects",
+  "format": "F1",
+  "hook": "H1",
+  "angle": "Tubeless bicycle tires use a clever sealant and rim design to stay airtight without an inner tube bursting under pressure.",
+  "why_it_works": "Bicycle tires are familiar but tubeless tech is less known; this Short demystifies an elegant engineering solution common among enthusiasts and increasingly everyday riders.",
+  "props": [
+   {
+    "id": "bicycle-tire",
+    "new": false,
+    "what": "Standard bicycle tire and rim assembly",
+    "look": "Detailed cutaway showing tire, rim strip, and valve",
+    "moves": "Explode layers from outer tire to inner rim showing sealant layer"
+   },
+   {
+    "id": "sealant-layer",
+    "new": true,
+    "what": "A transparent cross-section showing tire sealant inside tire casing",
+    "look": "Thin, semi-liquid layer inside inner tire",
+    "moves": "Sealant particle movement to simulate sealing action at punctures"
+   }
+  ],
+  "facts": [
+   {
+    "id": "f1",
+    "claim": "Tubeless bicycle tires seal directly to the rim flanges without an inner tube.",
+    "source_url": "https://www.sheldonbrown.com/tubeless.html",
+    "quote": "Instead of having an inner tube, a tubeless tire seals directly to the flanges of the rim . The rim must be airtight."
+   },
+   {
+    "id": "f2",
+    "claim": "Tubeless tires use a liquid sealant to improve sealing and prevent air loss from punctures.",
+    "source_url": "https://en.wikipedia.org/wiki/Bicycle_tire",
+    "quote": "Liquid sealants are often injected into tubeless tires to improve sealing and to stop leaks caused by punctures."
+   },
+   {
+    "id": "f3",
+    "claim": "The tire bead and rim design interlock to keep tubeless tires airtight and on the rim under pressure.",
+    "source_url": "https://en.wikipedia.org/wiki/Bicycle_tire",
+    "quote": "Tubeless tires work similarly to clinchers in that the bead of the tire is specifically designed to interlock into a corresponding tubeless rim, but without an inner tube. Air is inflated directly into the tire, and once \"locked\" into the rim, the system is airtight."
+   },
+   {
+    "id": "f4",
+    "claim": "Tubeless bicycle tires reduce the risk of pinch flats because they lack an inner tube vulnerable to pinching.",
+    "source_url": "https://en.wikipedia.org/wiki/Bicycle_tire",
+    "quote": "An advantage is that pinch flats are less common in a tubeless setup because they require a hole through the tire carcass, not just the inner tube."
+   },
+   {
+    "id": "f5",
+    "claim": "Tubeless compatible rims must be airtight and have a specific shape to seal the tire bead.",
+    "source_url": "https://en.wikipedia.org/wiki/Bicycle_tire",
+    "quote": "Tubeless tires require tubeless-compatible rims, which do not allow air to escape where the spokes connect and have a different shape groove for the tire bead to seat."
+   },
+   {
+    "id": "f6",
+    "claim": "Installation of tubeless tires typically requires lubricating the tire bead to seat properly on the rim.",
+    "source_url": "https://www.sheldonbrown.com/tubeless.html",
+    "quote": "The process of mounting the tire requires soapy water or a special, soapy liquid, both to lubricate the tire to get it on the rim, and then to provide both a semi-sealing effect and a slippery surface for the tire's beads to mount on the steps of the rim."
+   }
+  ]
+ },
+ "draft": {
+  "title": "How Tubeless Bicycle Tires Stay Airtight Without Inner Tubes",
+  "question": "How do tubeless bike tires keep air without inner tubes?",
+  "answer": "A tight bead and sealant",
+  "talk": "Which would you choose: tubes or tubeless?",
+  "shape": "mystery",
+  "opening": {
+   "kind": "question",
+   "text": "How do tubeless tires stay airtight?"
+  },
+  "format": "F1",
+  "hook": "H1",
+  "pillar": "Everyday Objects",
+  "unique_insight": "Tubeless bicycle tires use a precise rim shape and sealant to hold air tight without an inner tube.",
+  "description": "Discover how tubeless bicycle tires cleverly seal air tight without any inner tube. See their three-layer airtight design in action.",
+  "tags": [
+   "bicycle tire",
+   "tubeless technology",
+   "engineering explained"
+  ],
+  "fact_ids": [
+   "f1",
+   "f2",
+   "f3",
+   "f5",
+   "f6"
+  ],
+  "scenes": [
+   {
+    "direction": "[explode: bicycle-tire]",
+    "narration": "You use a bike tire twenty times a day and have no idea what's inside."
+   },
+   {
+    "direction": "[view: shell | rim and tire shell ; obj=bicycle-tire]",
+    "narration": "Layer one is the rubber tire shell, shaped to fit the rim precisely."
+   },
+   {
+    "direction": "[cut: rim | tubeless rim groove ; obj=bicycle-tire]",
+    "narration": "The rim’s special airtight groove hooks the tire bead tight without an inner tube."
+   },
+   {
+    "direction": "[cut: bead | bead interlock ; obj=bicycle-tire]",
+    "narration": "Layer two is the tire bead that locks into the rim, holding air under pressure."
+   },
+   {
+    "direction": "[view: sealant-layer | sealant inside tire ; obj=sealant-layer]",
+    "narration": "But there’s a catch. Inside layer three is liquid sealant that plugs tiny holes instantly."
+   },
+   {
+    "direction": "[steps: sealant | sealing puncture ; obj=sealant-layer]",
+    "narration": "Sealant particles flow and cover any puncture, stopping leaks fast and keeping you moving."
+   },
+   {
+    "direction": "[reveal: Tubeless tires seal tight with just bead and sealant ; obj=bicycle-tire]",
+    "narration": "So tubeless tires stay airtight with just a tight bead and clever sealant inside."
+   },
+   {
+    "direction": "[follow: See inside daily]",
+    "narration": "Subscribe, and we’ll open up another everyday machine tomorrow."
+   }
+  ]
+ },
+ "review": {},
+ "revisions": 0,
+ "agents": {
+  "researcher": "openai gpt-4.1-mini",
+  "writer": "openai gpt-4.1-mini",
+  "reviewer": "claude-code (opus)"
+ }
+}

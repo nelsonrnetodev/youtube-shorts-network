@@ -1,0 +1,102 @@
+{
+ "channel": "ch09-horror",
+ "date": "2026-12-28",
+ "topic": {
+  "working_title": "The Missing Key at the Motel Desk",
+  "pillar": "Found Notes & Tapes",
+  "format": "F4",
+  "hook": "H3",
+  "premise": "Ezra discovers a misplaced motel room key taped to his night shift desk with an unsigned note saying 'Do not lend this key, or you won’t return.'",
+  "wrong_detail": "The key’s number doesn’t match any room in the building’s registry, yet the note is old and yellowed.",
+  "twist": "A voicemail plays on the motel phone of a panicked guest requesting help from that same numbered room—despite the key supposedly leading nowhere.",
+  "why_it_works": "Motel night shifts and mysterious keys fit the channel’s liminal places pillar and establish creepy isolation. The found tape format creates a direct immersive moment.",
+  "props": [
+   {
+    "id": "key",
+    "new": false,
+    "what": "metal room key on a plastic fob",
+    "look": "shiny brass key with a bright red plastic fob tagged with an odd number",
+    "moves": "key rests on the desk, light gleams off it"
+   },
+   {
+    "id": "note",
+    "new": false,
+    "what": "old yellowed paper note",
+    "look": "handwritten single sentence, edges curling",
+    "moves": "taped onto the desk, flutters faintly"
+   },
+   {
+    "id": "phone",
+    "new": false,
+    "what": "old motel phone on desk",
+    "look": "corded, beige rotary style",
+    "moves": "rings, then plays recorded voicemail"
+   }
+  ]
+ },
+ "draft": {
+  "title": "A Key for a Room That Doesn’t Exist",
+  "question": "Why is the key there?",
+  "answer": "No room matches the number",
+  "talk": "Would you answer a call from nowhere?",
+  "shape": "wrong-room",
+  "opening": {
+   "kind": "statement",
+   "text": "The key opens no known room"
+  },
+  "format": "F4",
+  "hook": "H3",
+  "pillar": "Found Notes & Tapes",
+  "unique_insight": "A mysterious motel key with an impossible number leads to a panicked voicemail",
+  "description": "Ezra Vale finds an old key taped to his night desk with a warning not to lend it. The note warns he won’t return—then a voicemail from that impossible room calls out for help.",
+  "tags": [
+   "horror",
+   "found tape",
+   "motel",
+   "mystery",
+   "night shift"
+  ],
+  "fact_ids": [],
+  "scenes": [
+   {
+    "direction": "[scene: Night desk | motel ; view=desk ; figure=none ; at=key ; light=lamp ; hit=key taped]",
+    "narration": "My night shift desk had a key taped down. Metal, brass, with a bright red fob."
+   },
+   {
+    "direction": "[closer: The note ; obj=note ; note=Do not lend ; hit=Do not lend]",
+    "narration": "Taped underneath was a yellowed note. It said, ‘Do not lend this key, or you won’t return.’"
+   },
+   {
+    "direction": "[scene: Motel registry | dusty front page ; view=shelves ; figure=none ; light=lamp]",
+    "narration": "I checked the motel registry. No room matches that number on the key’s fob."
+   },
+   {
+    "direction": "[scene: Night desk | phone ; view=desk ; figure=none ; at=phone ; light=lamp]",
+    "narration": "The motel phone at the desk suddenly rang. I picked it up, cautious."
+   },
+   {
+    "direction": "[phone: Panicked Guest | ‘Help... trapped in room 47...’ ; time=3:12 AM]",
+    "narration": "A voice, panic rising: ‘Help, trapped in room 47. Please hurry.’ It was the impossible number."
+   },
+   {
+    "direction": "[scene: Night desk | my hands ; view=desk ; figure=near ; light=lamp]",
+    "narration": "I’m Ezra Vale. It’s not a joke. That number doesn’t exist here. But there it was, calling."
+   },
+   {
+    "direction": "[reveal: ‘The key matches no room—so who called?’ ; view=door ; match=Do not lend ; series=Ezra Vale · The Missing Key]",
+    "narration": "The key matches no room—so who called from behind that door?"
+   },
+   {
+    "direction": "[follow: Subscribe for more]",
+    "narration": "Subscribe. I’ll share what comes next, tonight at 3:12."
+   }
+  ]
+ },
+ "review": {},
+ "revisions": 0,
+ "agents": {
+  "researcher": "openai gpt-4.1-mini",
+  "writer": "openai gpt-4.1-mini",
+  "reviewer": "claude-code (opus)"
+ }
+}

@@ -1,0 +1,126 @@
+{
+ "channel": "ch02-engineering",
+ "date": "2026-12-28",
+ "topic": {
+  "working_title": "How a Pin-Tumbler Lock’s Inner Springs Make Your Door Secure",
+  "pillar": "Everyday Objects",
+  "format": "F2",
+  "hook": "H3",
+  "angle": "This tiny spring inside a pin-tumbler lock pushes precisely to align pins so only the right key can turn the lock.",
+  "why_it_works": "Focus on a small part that’s absolutely essential but overlooked brings strong interest and clarity, fitting perfectly the 25–35s Short format.",
+  "props": [
+   {
+    "id": "pin-tumbler-lock",
+    "new": false,
+    "what": "Cross-section of a pin-tumbler lock mechanism with key inserted",
+    "look": "Lock cylinder with pins and springs clearly visible",
+    "moves": "Zoom on one spring compressing and releasing under pin pressure"
+   },
+   {
+    "id": "coil-spring",
+    "new": true,
+    "what": "The tiny coil spring inside the lock pushing the pins",
+    "look": "Small slender spring inside lock pin chamber",
+    "moves": "Spring compresses and expands as pin moves"
+   }
+  ],
+  "facts": [
+   {
+    "id": "f1",
+    "claim": "A pin-tumbler lock uses spring-loaded pins to prevent opening without the correct key.",
+    "source_url": "https://en.wikipedia.org/wiki/Pin_tumbler_lock",
+    "quote": "A lock mechanism that uses a series of spring-loaded pins of varying lengths to prevent the lock from opening without the correct key."
+   },
+   {
+    "id": "f2",
+    "claim": "When the correct key is inserted, the pins align precisely allowing the plug to rotate freely and unlock.",
+    "source_url": "https://en.wikipedia.org/wiki/Pin_tumbler_lock",
+    "quote": "When the correct key is inserted the pins align precisely, allowing the plug within the lock cylinder to rotate freely, thereby unlocking the mechanism."
+   },
+   {
+    "id": "f3",
+    "claim": "Without a key, the driver pins are pushed downwards by springs to prevent rotation of the plug.",
+    "source_url": "https://en.wikipedia.org/wiki/Pin_tumbler_lock",
+    "quote": "Without a key in the lock, the driver pins (blue) are pushed downwards, preventing the plug (yellow) from rotating."
+   },
+   {
+    "id": "f4",
+    "claim": "The springs push the pins down into the plug so pins straddle the shear point, blocking rotation without the correct key.",
+    "source_url": "https://en.wikipedia.org/wiki/Pin_tumbler_lock",
+    "quote": "When the plug and outer casing are assembled, the pins are pushed down into the plug by the springs. When the key is not in the lock, the pins straddle the shear point, preventing the plug from rotating."
+   },
+   {
+    "id": "f5",
+    "claim": "The plug must rotate within an outer casing containing the springs and pins for the lock to open.",
+    "source_url": "https://en.wikipedia.org/wiki/Pin_tumbler_lock",
+    "quote": "The pin tumbler is commonly used in cylinder locks. In this type of lock, an outer casing has a cylindrical hole in which the plug is housed. To open the lock, the plug must rotate."
+   }
+  ]
+ },
+ "draft": {
+  "title": "This Tiny Spring Is Why Your Door Stays Locked",
+  "question": "What tiny part makes a pin-tumbler lock secure?",
+  "answer": "The inner springs pushing pins",
+  "talk": "Who knew springs held so much power?",
+  "shape": "mystery",
+  "opening": {
+   "kind": "question",
+   "text": "What tiny part makes a lock secure?"
+  },
+  "format": "F2",
+  "hook": "H3",
+  "pillar": "Everyday Objects",
+  "unique_insight": "A tiny inner spring inside the lock precisely pushes pins to secure it.",
+  "description": "See how the tiny springs inside a pin-tumbler lock keep your door secure by aligning pins to allow the right key to turn the lock.",
+  "tags": [
+   "lock mechanism",
+   "pin tumbler lock",
+   "springs",
+   "security"
+  ],
+  "fact_ids": [
+   "f1",
+   "f2",
+   "f3",
+   "f4",
+   "f5"
+  ],
+  "scenes": [
+   {
+    "direction": "[explode: shell ; obj=pin-tumbler-lock]",
+    "narration": "This tiny spring inside a pin-tumbler lock pushes pins just right."
+   },
+   {
+    "direction": "[cut: pins ; obj=pin-tumbler-lock]",
+    "narration": "Without the key, springs push the pins down, blocking the lock from turning."
+   },
+   {
+    "direction": "[view: coil-spring | idle ; obj=coil-spring]",
+    "narration": "Zoom on one slender spring compressing as pin pressure changes."
+   },
+   {
+    "direction": "[steps: Press spring | Align pins | Rotate plug]",
+    "narration": "When the correct key enters, pins align perfectly, pushed by these springs."
+   },
+   {
+    "direction": "[cut: plug ; obj=pin-tumbler-lock]",
+    "narration": "Aligned pins free the plug inside the outer casing to rotate."
+   },
+   {
+    "direction": "[reveal: The springs make this happen ; part=coil-spring]",
+    "narration": "These inner springs are the unsung heroes, making your door secure."
+   },
+   {
+    "direction": "[follow: Unlock daily]",
+    "narration": "Subscribe, and we open up another clever mechanism tomorrow."
+   }
+  ]
+ },
+ "review": {},
+ "revisions": 0,
+ "agents": {
+  "researcher": "openai gpt-4.1-mini",
+  "writer": "openai gpt-4.1-mini",
+  "reviewer": "claude-code (opus)"
+ }
+}

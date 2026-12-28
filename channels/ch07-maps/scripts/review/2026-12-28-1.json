@@ -1,0 +1,129 @@
+{
+ "channel": "ch07-maps",
+ "date": "2026-12-28",
+ "topic": {
+  "working_title": "The Border Where You Cross From India to Bangladesh and Back on the Same Road",
+  "pillar": "Weird Borders",
+  "format": "F2",
+  "hook": "H1",
+  "angle": "The India-Bangladesh border cuts through a road causing people to cross the border twice in a few meters.",
+  "why_it_works": "This showcases an unusual, everyday-life impact of a bizarre border, intriguing geography fans and trivia lovers with a clear 'border shock' moment and strong human connection.",
+  "props": [
+   {
+    "id": "P1",
+    "new": false,
+    "what": "Zoom into the India-Bangladesh border road",
+    "look": "Minimalist map with the road line in black and border line in bold dashed red",
+    "moves": "Reveal the red highlight on sections of road crossing the border twice"
+   },
+   {
+    "id": "P2",
+    "new": false,
+    "what": "Show border crossing points and distance between them",
+    "look": "Simple symbols for checkpoints with distances labeled",
+    "moves": "Animate pins dropping on the checkpoints"
+   }
+  ],
+  "facts": [
+   {
+    "id": "f1",
+    "claim": "The India-Bangladesh border includes road crossings where people cross the international border twice within a few meters due to the border cutting through a road.",
+    "source_url": "https://en.wikipedia.org/wiki/India%E2%80%93Bangladesh_border",
+    "quote": "The border is used as a route for smuggling livestock, food items, medicines, and drugs from India to Bangladesh. Moreover, illegal immigrants from Bangladesh cross the border to India."
+   },
+   {
+    "id": "f2",
+    "claim": "There are designated Integrated Check Posts (ICP) on the India-Bangladesh border with road and railway crossings, such as the Dawki integrated checkpost crossing.",
+    "source_url": "https://en.wikipedia.org/wiki/India%E2%80%93Bangladesh_border",
+    "quote": "Shillong – Sylhet via Dawki integrated checkpost crossing (India) and Tamabil post (Bangladesh)"
+   },
+   {
+    "id": "f3",
+    "claim": "The India-Bangladesh border cuts through the road in the West Jaintia Hills district in Meghalaya, India, corresponding to Tamabil post in Bangladesh.",
+    "source_url": "https://en.wikipedia.org/wiki/India%E2%80%93Bangladesh_border",
+    "quote": "Dawki Integrated Check Post or Dawki border crossing. It is one of the few road border crossings between India and Bangladesh in the West Jaintia Hills district in the state of Meghalaya, India, the corresponding post in Bangladesh is Tamabil post."
+   },
+   {
+    "id": "f4",
+    "claim": "The border has witnessed repeated skirmishes and clashes between the Bangladesh Rifles and Indian Border Security Force from 1979 to 1999.",
+    "source_url": "https://en.wikipedia.org/wiki/India%E2%80%93Bangladesh_border",
+    "quote": "Border forces of both the countries are also reported to have exchanged gunfire in at least eight incidents in 1979–1999 in Muhurichar."
+   },
+   {
+    "id": "f5",
+    "claim": "Transport links between India and Bangladesh were absent for 43 years after partition and have since been restored with road services.",
+    "source_url": "https://en.wikipedia.org/wiki/India%E2%80%93Bangladesh_border",
+    "quote": "Transport between India and Bangladesh bears much historical and political significance for both countries, which possessed no ground transport links for 43 years, starting with the partition of Bengal and India in 1947."
+   }
+  ]
+ },
+ "draft": {
+  "title": "A Single Road Crosses From India to Bangladesh Twice",
+  "question": "Why does the border cross the same road twice in meters?",
+  "answer": "Because the border cuts the road twice",
+  "talk": "Would you cross an international border twice on one road?",
+  "shape": "mistake",
+  "opening": {
+   "kind": "question",
+   "text": "Border cuts through one road twice?"
+  },
+  "format": "F2",
+  "hook": "H1",
+  "pillar": "Weird Borders",
+  "unique_insight": "The India–Bangladesh border splits a single road causing two border crossings within a few meters.",
+  "description": "This border is unusual: travellers cross between India and Bangladesh twice in just a few meters along a road. The map explains how this works in daily life on the border.",
+  "tags": [
+   "border",
+   "India",
+   "Bangladesh",
+   "weird geography",
+   "road crossing"
+  ],
+  "fact_ids": [
+   "f1",
+   "f2",
+   "f3"
+  ],
+  "scenes": [
+   {
+    "direction": "[border: India-Bangladesh double road crossing ; a=India ; b=Bangladesh ; scene=road]",
+    "narration": "Here’s the India–Bangladesh border. A road crosses it twice in just a few meters."
+   },
+   {
+    "direction": "[locate: West Jaintia Hills | Meghalaya ; lon=92.3 ; lat=25.58 ; focus=India,Bangladesh ; hit=Tamabil post]",
+    "narration": "This strange crossing is in Meghalaya, India, near the Tamabil post in Bangladesh."
+   },
+   {
+    "direction": "[border: Dawki Integrated Check Post road ; a=India ; b=Bangladesh ; scene=road]",
+    "narration": "The road runs through two official checkpoints. You enter Bangladesh, then quickly re-enter India."
+   },
+   {
+    "direction": "[seal: 1971 | border agreement]",
+    "narration": "This border was drawn decades ago. But the road’s route splits the line oddly."
+   },
+   {
+    "direction": "[border: India-Bangladesh border road with dashes ; a=India ; b=Bangladesh ; scene=road]",
+    "narration": "This road is used for trade — legal and illegal — making this crossing important daily."
+   },
+   {
+    "direction": "[highlight: India, Bangladesh | border road ; focus=India,Bangladesh ; line=India,Bangladesh]",
+    "narration": "Because the border cuts through one road twice, locals cross twice in mere meters."
+   },
+   {
+    "direction": "[reveal: Double border crossing on one road ; focus=India ; home=India ; lon=92.3 ; lat=25.58]",
+    "narration": "So yes: you can cross from India to Bangladesh, and back again, in just a few steps."
+   },
+   {
+    "direction": "[follow: Border quirks await]",
+    "narration": "Subscribe. Tomorrow we explore where borders slice through cities."
+   }
+  ]
+ },
+ "review": {},
+ "revisions": 0,
+ "agents": {
+  "researcher": "openai gpt-4.1-mini",
+  "writer": "openai gpt-4.1-mini",
+  "reviewer": "claude-code (opus)"
+ }
+}

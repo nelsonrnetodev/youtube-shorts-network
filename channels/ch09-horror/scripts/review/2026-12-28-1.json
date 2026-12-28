@@ -1,0 +1,105 @@
+{
+ "channel": "ch09-horror",
+ "date": "2026-12-28",
+ "topic": {
+  "working_title": "Rule Zero of the Night Forest Watch",
+  "pillar": "Rules Horror",
+  "format": "F3",
+  "hook": "H1",
+  "premise": "Ezra takes the night shift at a remote ranger tower guarding an ancient forest. He finds a faded rulebook that warns: 'Never follow a light deeper than twice your torch's reach.'",
+  "wrong_detail": "The rulebook's page for Rule Zero is completely blank, except for a cryptic red circle drawn around the number zero.",
+  "twist": "Ezra’s own flashlight flickers out as a second light appears just beyond reach—revealing the forest path is unnaturally longer than it should be.",
+  "why_it_works": "It plays on the fear of the woods at night and the unsettling presence of incomplete or forbidden rules. A lone tower and rulebook are atmospheric visuals that suit After Three Twelve’s style.",
+  "props": [
+   {
+    "id": "rulebook",
+    "new": true,
+    "what": "ancient weathered booklet",
+    "look": "small, cloth-bound with yellowing pages and a mysterious red circle on an otherwise blank page",
+    "moves": "pages flutter slightly as Ezra reads"
+   },
+   {
+    "id": "lantern",
+    "new": false,
+    "what": "handheld ranger’s lantern",
+    "look": "rusty metal with a flickering flame inside",
+    "moves": "flickers and dims at key moments"
+   },
+   {
+    "id": "forest-path",
+    "new": true,
+    "what": "narrow wooded trail",
+    "look": "dark, shadowy trees on either side with faint glowing spots representing distant lights",
+    "moves": "light lengthens distance unnaturally"
+   }
+  ]
+ },
+ "draft": {
+  "title": "Rule Zero of the Night Forest Watch",
+  "question": "What is forbidden beyond twice your torch's reach?",
+  "answer": "Never follow a light",
+  "talk": "Would you follow a light deeper into the forest?",
+  "shape": "instructions",
+  "opening": {
+   "kind": "statement",
+   "text": "Rule zero: never follow a light"
+  },
+  "format": "F3",
+  "hook": "H1",
+  "pillar": "Rules Horror",
+  "unique_insight": "The most dangerous rule is the one left blank but circled in red",
+  "description": "Ezra Vale takes a night shift guarding an ancient forest and discovers a cryptic, incomplete rulebook. An unseen light beyond his torch’s reach changes everything.",
+  "tags": [
+   "forest",
+   "rules",
+   "night shift",
+   "horror"
+  ],
+  "fact_ids": [],
+  "scenes": [
+   {
+    "direction": "[scene: Ranger tower | weathered rulebook ; view=desk ; figure=none ; light=lantern ; hit=Never follow a light]",
+    "narration": "Rule one of the night forest watch: never follow a light deeper than twice your torch's reach."
+   },
+   {
+    "direction": "[closer: Rulebook page ; obj=rulebook ; note=red circle zero]",
+    "narration": "But the page for rule zero is blank. Only a red circle surrounds the number zero."
+   },
+   {
+    "direction": "[scene: Forest path | faint lights ; view=forest-path ; figure=none ; light=lantern]",
+    "narration": "I’m Ezra Vale, on tower duty. The forest path fades in the lantern's flicker."
+   },
+   {
+    "direction": "[scene: Lantern flickering | uncertain glow ; view=desk ; figure=none ; light=lantern]",
+    "narration": "My lantern flickers and dims—then dies. The dark swallows the tower."
+   },
+   {
+    "direction": "[scene: Forest path | single light beyond reach ; view=forest-path ; figure=none ; light=torch]",
+    "narration": "Then another light appears, just beyond the torch’s reach. A glow I didn’t call."
+   },
+   {
+    "direction": "[scene: Forest path | path lengthening ; view=forest-path ; figure=none ; light=torch]",
+    "narration": "But the path stretches longer than it should. Twice my torch’s reach, or more."
+   },
+   {
+    "direction": "[closer: Lantern and rulebook ; obj=lantern]",
+    "narration": "The rules said never to follow a light. And yet, there it was—inviting."
+   },
+   {
+    "direction": "[reveal: Never follow a light., view=forest-path, match=red circle zero, series=Ezra Vale · Rule Zero of the Night Forest Watch]",
+    "narration": "Rule zero is clear. Yet no one wrote it down. Would you follow that light?"
+   },
+   {
+    "direction": "[follow: my next shift awaits]",
+    "narration": "Subscribe. I’m Ezra Vale, and the forest calls me back tomorrow."
+   }
+  ]
+ },
+ "review": {},
+ "revisions": 0,
+ "agents": {
+  "researcher": "openai gpt-4.1-mini",
+  "writer": "openai gpt-4.1-mini",
+  "reviewer": "claude-code (opus)"
+ }
+}
