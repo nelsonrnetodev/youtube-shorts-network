@@ -1,0 +1,14 @@
+{
+ "source": "OpenAI gpt-4o-mini-tts, stock voice 'alloy'",
+ "provider": "openai",
+ "model": "gpt-4o-mini-tts",
+ "voice": "alloy",
+ "timing_source": "transcription",
+ "characters": 597,
+ "cache": "data/narration/189b25b54acc8567.raw.mp3",
+ "kind": "ai_voice",
+ "script": "/home/runner/work/youtube-shorts-network/youtube-shorts-network/channels/ch04-futuretech/scripts/auto/2026-12-28-1-it-flew-72-times-on-mars-what-stopped-it.md",
+ "duration_s": 42.13,
+ "engine": "OpenMotion story engine (three.js r180, P-48)",
+ "inputs_sha": "4a6d07fcb9eb1c42dbc6a29498586216b99899f449e16f401b12992d47767347"
+}
