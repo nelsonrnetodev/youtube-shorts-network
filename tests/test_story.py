@@ -13,7 +13,9 @@ from core.production import motion, render as R, timeline
 from core.production.motion import capture, preflight, score, story
 from core.youtube.redo import requested
 
-SCRIPTS = [p for p in sorted((ROOT / "channels").glob("*/scripts/auto/*.md")) if parse(p).meta.get("design") == "story"]
+PUBLISHED = [p for p in sorted((ROOT / "channels").glob("*/scripts/auto/*.md")) if parse(p).meta.get("design") == "story"]
+EXAMPLE = ROOT / "tests" / "fixtures" / "story" / "ch03-business" / "scripts" / "auto" / "example.md"     # keeps the checks alive when no story script is in the repo
+SCRIPTS = [*PUBLISHED, EXAMPLE]
 IDS = [p.parts[-4] for p in SCRIPTS]
 
 
@@ -28,7 +30,8 @@ def browser() -> bool:
 
 
 def test_there_are_story_films():
-    assert SCRIPTS and len({parse(p).meta["film"] for p in SCRIPTS}) == len(SCRIPTS)      # one film never serves two scripts
+    assert list((story.LIB / "films").glob("*.js"))
+    assert len({parse(p).meta["film"] for p in PUBLISHED}) == len(PUBLISHED)      # one film never serves two scripts
 
 
 @pytest.mark.parametrize("path", SCRIPTS, ids=IDS)
@@ -126,7 +129,7 @@ def test_numbers_on_the_story_scripts_are_in_their_facts():
 def test_a_draft_becomes_a_story_script(monkeypatch):
     from core.agents import roles, run as agents
     from core.channels.channel_config import load
-    p = next(x for x in SCRIPTS if "ch03" in str(x))
+    p = EXAMPLE
     s, cfg = parse(p), load(ROOT / "channels" / "ch03-business")
     m = s.meta
     facts = [{"id": f"f{k}", **f} for k, f in enumerate(m["agents"]["facts"])]
