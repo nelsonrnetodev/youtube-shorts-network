@@ -4,13 +4,13 @@ Real YouTube Analytics rows only (Shorts filter). Score = mean percentile of eng
 
 | # | Channel | Shorts | Engaged views | Per Short | Avg view % | Viewed vs swiped % | Subs /1k | Shares /1k | 90-day pace to 3M | Score | Verdict |
 |---|---|--:|--:|--:|--:|--:|--:|--:|--:|--:|---|
-| 1 | Astroruler | 14 | 3,941 | 282 | 90.7 | — | 2.79 | 1.01 | 0.4% | 83 | too early |
-| 2 | Readiness Meter | 14 | 1,141 | 82 | 57.7 | — | 2.63 | 1.75 | 0.1% | 69 | too early |
-| 3 | Pin & Reveal | 13 | 7,062 | 543 | 62.0 | — | 0.85 | 0.28 | 0.8% | 64 | too early |
-| 4 | Word Wayfarer | 13 | 694 | 53 | 55.1 | — | 1.44 | 1.44 | 0.1% | 53 | too early |
-| 5 | Three Layer View | 14 | 1,143 | 82 | 58.1 | — | 1.75 | 0.00 | 0.1% | 47 | too early |
-| 6 | Pivotal Minute | 13 | 749 | 58 | 93.3 | — | 1.34 | 0.00 | 0.1% | 47 | too early |
-| 7 | After Three Twelve | 12 | 194 | 16 | 41.4 | — | 5.15 | 0.00 | 0.0% | 31 | too early |
-| 8 | Buggy Brain Lab | 12 | 520 | 43 | 41.0 | — | 3.85 | 0.00 | 0.1% | 31 | too early |
-| 9 | Fork Ledger | 12 | 534 | 44 | 82.8 | — | 0.00 | 0.00 | 0.1% | 28 | too early |
-| 10 | Flavor Molecule | 12 | 249 | 21 | 28.4 | — | 0.00 | 0.00 | 0.0% | 3 | too early |
+| 1 | Astroruler | 14 | 4,500 | 321 | 90.4 | — | 2.44 | 0.89 | 0.5% | 81 | too early |
+| 2 | Readiness Meter | 14 | 1,151 | 82 | 57.9 | — | 2.61 | 1.74 | 0.1% | 67 | too early |
+| 3 | Pin & Reveal | 13 | 7,106 | 547 | 62.0 | — | 0.84 | 0.28 | 0.7% | 56 | too early |
+| 4 | Three Layer View | 14 | 1,751 | 125 | 84.2 | — | 2.28 | 0.00 | 0.2% | 53 | too early |
+| 5 | Fork Ledger | 12 | 757 | 63 | 81.9 | — | 2.64 | 0.00 | 0.1% | 50 | too early |
+| 6 | Word Wayfarer | 13 | 708 | 54 | 54.9 | — | 1.41 | 1.41 | 0.1% | 42 | too early |
+| 7 | Buggy Brain Lab | 12 | 1,321 | 110 | 66.8 | — | 1.51 | 0.00 | 0.1% | 42 | too early |
+| 8 | Pivotal Minute | 13 | 783 | 60 | 91.4 | — | 1.28 | 0.00 | 0.1% | 39 | too early |
+| 9 | After Three Twelve | 12 | 270 | 22 | 46.2 | — | 7.41 | 0.00 | 0.0% | 28 | too early |
+| 10 | Flavor Molecule | 12 | 280 | 23 | 28.0 | — | 0.00 | 0.00 | 0.0% | 3 | too early |
