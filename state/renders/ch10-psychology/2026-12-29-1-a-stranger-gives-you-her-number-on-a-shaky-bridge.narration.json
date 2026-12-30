@@ -1,0 +1,14 @@
+{
+ "source": "OpenAI gpt-4o-mini-tts, stock voice 'marin'",
+ "provider": "openai",
+ "model": "gpt-4o-mini-tts",
+ "voice": "marin",
+ "timing_source": "transcription",
+ "characters": 674,
+ "cache": "data/narration/f4959a1da6a7b572.raw.mp3",
+ "kind": "ai_voice",
+ "script": "/home/runner/work/youtube-shorts-network/youtube-shorts-network/channels/ch10-psychology/scripts/auto/2026-12-29-1-a-stranger-gives-you-her-number-on-a-shaky-bridge.md",
+ "duration_s": 47.13,
+ "engine": "OpenMotion story engine (three.js r180, P-48)",
+ "inputs_sha": "ea024409b0e6ca525bf5b8cbfc48f955078bcd9a959491de2663a8fe80f2b4ac"
+}
