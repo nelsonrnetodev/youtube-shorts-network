@@ -1,0 +1,14 @@
+{
+ "source": "OpenAI gpt-4o-mini-tts, stock voice 'shimmer'",
+ "provider": "openai",
+ "model": "gpt-4o-mini-tts",
+ "voice": "shimmer",
+ "timing_source": "transcription",
+ "characters": 666,
+ "cache": "data/narration/f7e80ee44afb3f06.raw.mp3",
+ "kind": "ai_voice",
+ "script": "/home/runner/work/youtube-shorts-network/youtube-shorts-network/channels/ch08-words/scripts/auto/2026-12-29-1-a-moth-got-stuck-in-a-computer-is-that-why-we-say-bug.md",
+ "duration_s": 46.03,
+ "engine": "OpenMotion story engine (three.js r180, P-48)",
+ "inputs_sha": "93f483e6271dc2718a25ec566ab3c813285a302cef356e64ee95ae93bace2de3"
+}
