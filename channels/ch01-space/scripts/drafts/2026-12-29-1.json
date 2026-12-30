@@ -1,0 +1,234 @@
+{
+ "channel": "ch01-space",
+ "date": "2026-12-29",
+ "revisions": 0,
+ "agents": {
+  "researcher": "claude-code (sonnet)",
+  "writer": "claude-code (sonnet)"
+ },
+ "topic": {
+  "working_title": "Water in Your Helmet, in Space",
+  "pillar": "Mission Minute",
+  "format": "F5",
+  "hook": "H2",
+  "angle": "On a 2013 spacewalk the water filling an astronaut's helmet came from the suit's own cooling system.",
+  "why_it_works": "A simple, visible danger with a surprising source.",
+  "story": "You are on a spacewalk outside the space station in July 2013 and want to finish your job. Water starts collecting behind your head and will not stop. You guess sweat or a drink. The spacewalk is called off, the sun sets, and you can hardly see, hear or speak. Back inside, crewmates pull off the helmet and towel you dry. The answer: a clogged filter made the suit's own cooling water back up into the helmet.",
+  "facts": [
+   {
+    "id": "f1",
+    "claim": "On 16 July 2013 Parmitano reported water steadily leaking into his helmet during EVA-23.",
+    "source_url": "https://en.wikipedia.org/wiki/Expedition_36",
+    "quote": "On 2013 July 16, during EVA-23, Luca Parmitano reported that water was steadily leaking into his helmet."
+   },
+   {
+    "id": "f2",
+    "claim": "The water was floating behind his head inside the helmet.",
+    "source_url": "https://en.wikipedia.org/wiki/Christopher_Cassidy",
+    "quote": "The EVA was cut short when Parmitano reported water floating behind his head inside his helmet."
+   },
+   {
+    "id": "f3",
+    "claim": "Orbital sunset came just before he started back.",
+    "source_url": "https://en.wikipedia.org/wiki/Luca_Parmitano",
+    "quote": "Water in his helmet posed the danger of drowning and made his return to the airlock even more difficult, as orbital sunset had occurred just before he started to return."
+   },
+   {
+    "id": "f4",
+    "claim": "By the time the airlock repressurized he had difficulty seeing, hearing and speaking.",
+    "source_url": "https://en.wikipedia.org/wiki/Expedition_36",
+    "quote": "by this time Parmitano was having difficulty seeing, hearing, and speaking due to the amount of water in his suit."
+   },
+   {
+    "id": "f5",
+    "claim": "Crewmates removed the helmet and soaked up the water with towels; he was not injured.",
+    "source_url": "https://en.wikipedia.org/wiki/Expedition_36",
+    "quote": "quickly removed Parmitano's helmet and soaked up the water with towels."
+   },
+   {
+    "id": "f6",
+    "claim": "A clogged filter made water from the suit's cooling system back up.",
+    "source_url": "https://en.wikipedia.org/wiki/Luca_Parmitano",
+    "quote": "Engineers found that contamination had clogged one of the suit's filters, causing water from the suit's cooling system to back up."
+   }
+  ],
+  "props": []
+ },
+ "draft": {
+  "title": "Water Is Filling Your Helmet. You're in Space",
+  "question": "Where is the water in your helmet coming from?",
+  "answer": "the suit's own cooling water",
+  "talk": "Would you wear that suit again?",
+  "shape": "you-are-there",
+  "opening": {
+   "kind": "statement",
+   "text": "Water, inside your space helmet"
+  },
+  "format": "F5",
+  "hook": "H2",
+  "pillar": "Mission Minute",
+  "unique_insight": "The water that threatened a spacewalker came from the very suit keeping him alive.",
+  "description": "A reconstruction of a real 2013 spacewalk, when water began collecting inside an astronaut's helmet. You are the one wearing it.",
+  "tags": [
+   "space",
+   "spacewalk",
+   "astronaut",
+   "space station",
+   "spacesuit"
+  ],
+  "scenes": [
+   {
+    "direction": "[story: the leak]",
+    "narration": "You're on a spacewalk. And water is creeping into your helmet."
+   },
+   {
+    "direction": "[story: the job]",
+    "narration": "In 2013, this really happened. Now it's you, busy working outside the space station."
+   },
+   {
+    "direction": "[story: the wrong guess]",
+    "narration": "Something wet sits behind your head. Sweat? Your drink?"
+   },
+   {
+    "direction": "[story: go back]",
+    "narration": "But it keeps coming. The spacewalk is off. Get inside, now."
+   },
+   {
+    "direction": "[story: sunset]",
+    "narration": "Then the Sun sets."
+   },
+   {
+    "direction": "[story: in the dark]",
+    "narration": "It's dark. Soon it's hard to see, hear or speak."
+   },
+   {
+    "direction": "[story: towels]",
+    "narration": "At last, your crew pulls off the helmet and grabs towels. You're okay."
+   },
+   {
+    "direction": "[story: the clogged filter]",
+    "narration": "The culprit? A clogged filter. It backed the suit's own cooling water up, into your helmet. Would you wear that suit again?"
+   },
+   {
+    "direction": "[follow: One space story a day]",
+    "narration": "Subscribe. Tomorrow, another one from up there."
+   }
+  ],
+  "fact_ids": [
+   "f1",
+   "f2",
+   "f3",
+   "f4",
+   "f5",
+   "f6"
+  ],
+  "film": "ch01-water-helmet"
+ },
+ "dev": {
+  "date": "2026-12-30",
+  "props": [],
+  "directions": "0ab89afb14e2c4ba",
+  "ok": true,
+  "problems": [],
+  "preview": "renders/previews/2026-12-30/ch01-space-2026-12-29-9/sheet.jpg",
+  "agent": "claude-code (opus)"
+ },
+ "previous_draft": {
+  "title": "Water Is Filling Your Helmet. You're in Space",
+  "question": "Where is the water in your helmet coming from?",
+  "answer": "the suit's own cooling water",
+  "talk": "Be honest: would you wear that suit again?",
+  "shape": "you-are-there",
+  "opening": {
+   "kind": "statement",
+   "text": "Water, inside your space helmet"
+  },
+  "format": "F5",
+  "hook": "H2",
+  "pillar": "Mission Minute",
+  "unique_insight": "The water that threatened a spacewalker came from the very suit keeping him alive.",
+  "description": "A reconstruction of a real 2013 spacewalk, when water began collecting inside an astronaut's helmet. You are the one wearing it.",
+  "tags": [
+   "space",
+   "spacewalk",
+   "astronaut",
+   "space station",
+   "spacesuit"
+  ],
+  "scenes": [
+   {
+    "direction": "[story: the leak]",
+    "narration": "You're on a spacewalk. And water is creeping into your helmet."
+   },
+   {
+    "direction": "[story: the job]",
+    "narration": "This really happened to someone, in 2013. Now it's you, busy working outside the space station."
+   },
+   {
+    "direction": "[story: the wrong guess]",
+    "narration": "Something wet sits behind your head. Sweat? Your drink?"
+   },
+   {
+    "direction": "[story: go back]",
+    "narration": "But it keeps coming. The spacewalk is off. Get inside, now."
+   },
+   {
+    "direction": "[story: sunset]",
+    "narration": "Then the Sun sets."
+   },
+   {
+    "direction": "[story: in the dark]",
+    "narration": "It's dark. Soon it's hard to see, hear or speak."
+   },
+   {
+    "direction": "[story: towels]",
+    "narration": "At last, your crew pulls off the helmet and grabs towels. You're okay."
+   },
+   {
+    "direction": "[story: the clogged filter]",
+    "narration": "The culprit? A clogged filter. It backed the suit's own cooling water up, into your helmet. Be honest: would you wear that suit again?"
+   },
+   {
+    "direction": "[follow: One space story a day]",
+    "narration": "Subscribe. Tomorrow, another one from up there."
+   }
+  ],
+  "fact_ids": [
+   "f1",
+   "f2",
+   "f3",
+   "f4",
+   "f5",
+   "f6"
+  ],
+  "film": "ch01-water-helmet"
+ },
+ "review": {
+  "verdict": "pass",
+  "scores": {
+   "accuracy": 9,
+   "originality": 8,
+   "hook": 9,
+   "clarity": 9,
+   "brand_fit": 8,
+   "policy": 10,
+   "visuals": 8,
+   "retention": 9
+  },
+  "watch": {
+   "3": "Water around a face inside a sealed helmet: how does it get in, and will I drown?",
+   "8": "It really happened, and I am out there working: when do I notice?",
+   "15": "Not sweat, not the drink, and it keeps coming: so what is it?",
+   "25": "Dark, blind, deaf: do I reach the airlock?",
+   "end": "The suit keeping me alive did it; would I wear it again?"
+  },
+  "issues": [
+   "25.75-25.8 s: the collar ring just brushes the top of the hair as it starts to move sideways; harmless",
+   "25.85-26.0 s: the helmet passes in front of the crewmate's eyes for a moment, clear of her face; harmless",
+   "15 s: the 'drink?' label still hides the top of the straw; harmless"
+  ],
+  "edits": [
+   "Sixth round, no wording changed: the helmet now moves aside at full height and only then comes down, so the collar no longer cuts through the face"
+  ]
+ }
+}

@@ -1,0 +1,191 @@
+{
+ "channel": "ch09-horror",
+ "date": "2026-12-29",
+ "revisions": 0,
+ "agents": {
+  "researcher": "claude-code (sonnet)",
+  "writer": "claude-code (sonnet)"
+ },
+ "topic": {
+  "working_title": "One bed is still warm",
+  "pillar": "Liminal Places",
+  "format": "F2",
+  "hook": "H3",
+  "premise": "Ezra Vale takes the night shift in a furniture store. One display bed has a dent in the pillow and is still warm; he thinks someone is sneaking in to sleep. The warm dent turns up one bed closer each time, until the chair at his desk sinks by itself.",
+  "wrong_detail": "A warm dent in a made-up display bed.",
+  "twist": "It was never looking for a bed to sleep in; it was walking to his chair.",
+  "why_it_works": "A clear visible trail that gets closer to the one safe spot.",
+  "props": [],
+  "facts": []
+ },
+ "draft": {
+  "title": "One Bed in the Furniture Store Is Still Warm",
+  "question": "Where is the warm dent going?",
+  "answer": "walking to my chair",
+  "talk": "Be honest: would you sit down, or stand till morning?",
+  "shape": "countdown",
+  "opening": {
+   "kind": "statement",
+   "text": "Somebody has been lying here"
+  },
+  "format": "F2",
+  "hook": "H3",
+  "pillar": "Liminal Places",
+  "unique_insight": "The visitor in the showroom is not looking for a bed, only a way to reach the guard's chair.",
+  "description": "Fiction. Ezra Vale guards a furniture store at night, where one perfectly made bed is still warm. Original story.",
+  "tags": [
+   "horror",
+   "scary stories",
+   "short horror",
+   "night shift",
+   "creepy"
+  ],
+  "scenes": [
+   {
+    "direction": "[story: Ezra bends over a bed, the dent in its pillow glows warm]",
+    "narration": "One bed in this furniture store is still warm."
+   },
+   {
+    "direction": "[story: the camera backs away past the row of beds to his empty chair]",
+    "narration": "My name is Ezra Vale. I watch the beds at night, from one chair."
+   },
+   {
+    "direction": "[story: he thinks beside the bed, then tries the chained front doors]",
+    "narration": "Somebody is sneaking in to sleep, I think. But every door is locked."
+   },
+   {
+    "direction": "[story: he smooths the pillow; behind him the next bed sinks]",
+    "narration": "So I smooth the pillow flat. Behind me, the next bed creaks."
+   },
+   {
+    "direction": "[story: he feels the second dent, then a third bed sinks, nearer]",
+    "narration": "It has the same dent. It's warm too. And it's closer."
+   },
+   {
+    "direction": "[story: the last bed sinks by his desk, he drags the blanket off]",
+    "narration": "Then the last bed sinks, right beside my desk. I pull off the blanket. Nobody."
+   },
+   {
+    "direction": "[story: his chair turns round by itself and the cushion sinks]",
+    "narration": "Then my chair moves. Behind me, the cushion slowly sinks."
+   },
+   {
+    "direction": "[story: from above, warm footprints go from the door past every bed to the chair]",
+    "narration": "It never came here to sleep. All night, it was walking to my chair."
+   },
+   {
+    "direction": "[story: Ezra stands beside the warm, pressed chair]",
+    "narration": "Be honest: would you sit down, or stand till morning?"
+   },
+   {
+    "direction": "[follow: Another night shift]",
+    "narration": "Subscribe. Tomorrow night I'm back, still standing."
+   }
+  ],
+  "fact_ids": [],
+  "film": "ch09-warm-bed"
+ },
+ "dev": {
+  "date": "2026-12-29",
+  "props": [],
+  "directions": "5e7e0aa1566d37a9",
+  "ok": true,
+  "problems": [],
+  "preview": "renders/previews/2026-12-29/ch09-horror-2026-12-29-9/sheet.jpg",
+  "agent": "claude-code (opus)"
+ },
+ "previous_draft": {
+  "title": "One Bed in the Furniture Store Is Still Warm",
+  "question": "Where is the warm dent going?",
+  "answer": "walking to my chair",
+  "talk": "Be honest: would you sit down, or stand till morning?",
+  "shape": "countdown",
+  "opening": {
+   "kind": "statement",
+   "text": "Somebody has been lying here"
+  },
+  "format": "F2",
+  "hook": "H3",
+  "pillar": "Liminal Places",
+  "unique_insight": "The visitor in the showroom is not looking for a bed, only a way to reach the guard's chair.",
+  "description": "Fiction. Ezra Vale guards a furniture store at night, where one perfectly made bed is still warm. Original story.",
+  "tags": [
+   "horror",
+   "scary stories",
+   "short horror",
+   "night shift",
+   "creepy"
+  ],
+  "scenes": [
+   {
+    "direction": "[story: Ezra bends over a bed, the dent in its pillow glows warm]",
+    "narration": "One bed in this furniture store is still warm."
+   },
+   {
+    "direction": "[story: the camera backs away past the row of beds to his empty chair]",
+    "narration": "My name is Ezra Vale. I watch the beds at night, from one chair."
+   },
+   {
+    "direction": "[story: he thinks beside the bed, then tries the chained front doors]",
+    "narration": "Somebody is sneaking in to sleep, I think. But every door is locked."
+   },
+   {
+    "direction": "[story: he smooths the pillow; behind him the next bed sinks]",
+    "narration": "So I smooth the pillow flat. Behind me, the next bed creaks."
+   },
+   {
+    "direction": "[story: he feels the second dent, then a third bed sinks, nearer]",
+    "narration": "It has the same dent. It's warm too. And it's closer."
+   },
+   {
+    "direction": "[story: the last bed sinks by his desk, he drags the blanket off]",
+    "narration": "Then the last bed sinks, right beside my desk. I pull off the blanket. Nobody."
+   },
+   {
+    "direction": "[story: his chair turns round by itself and the cushion sinks]",
+    "narration": "Then my chair moves. Behind me, the cushion slowly sinks."
+   },
+   {
+    "direction": "[story: from above, warm footprints go from the door past every bed to the chair]",
+    "narration": "It never wanted a bed. All night, it was walking to my chair."
+   },
+   {
+    "direction": "[story: Ezra stands beside the warm, pressed chair]",
+    "narration": "Be honest: would you sit down, or stand till morning?"
+   },
+   {
+    "direction": "[follow: Another night shift]",
+    "narration": "Subscribe. Tomorrow night I'm back, still standing."
+   }
+  ],
+  "fact_ids": [],
+  "film": "ch09-warm-bed"
+ },
+ "review": {
+  "verdict": "pass",
+  "scores": {
+   "accuracy": 10,
+   "originality": 8,
+   "hook": 9,
+   "clarity": 8,
+   "brand_fit": 9,
+   "policy": 10,
+   "visuals": 8,
+   "retention": 8
+  },
+  "watch": {
+   "3": "Who was lying in that bed?",
+   "8": "He is alone there at night: is somebody in the store?",
+   "15": "He thinks it is a sneaking sleeper: is it?",
+   "25": "The next bed has the dent too: it is moving, where to?",
+   "end": "It is in his chair: would I sit down?"
+  },
+  "issues": [
+   "32-34 s: only the edge of the desk is in the picture, but the chair beside it makes it clear",
+   "Same guard, night shift and closing form as yesterday's wax museum film; the next one should leave the pattern"
+  ],
+  "edits": [
+   "Second round: nothing changed; first round: Payoff line changed from 'It never wanted a bed' to 'It never came here to sleep': yesterday's film paid off with 'It never wanted me. It wanted my coat', and the new line answers his own wrong guess"
+  ]
+ }
+}

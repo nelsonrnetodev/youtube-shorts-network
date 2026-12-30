@@ -117,7 +117,7 @@
   const skyMat = new T.ShaderMaterial({ side: T.BackSide, depthWrite: false, fog: false, uniforms: { a: { value: C("#8ec9f5") }, b: { value: C("#fdf0d8") }, k: { value: 0.75 } },
     vertexShader: "varying vec3 d; void main(){ d = normalize(position); gl_Position = projectionMatrix * modelViewMatrix * vec4(position,1.0); }",
     fragmentShader: "varying vec3 d; uniform vec3 a,b; uniform float k; void main(){ float h = clamp(normalize(d).y,0.0,1.0); gl_FragColor = vec4(mix(b,a,pow(h,k)),1.0);\n#include <colorspace_fragment>\n }" });
-  const sky = new T.Mesh(new T.SphereGeometry(1800, 32, 24), skyMat); sky.renderOrder = -10; sky.frustumCulled = false; scene.add(sky); S.skyMesh = sky;
+  const sky = new T.Mesh(new T.SphereGeometry(1800, 32, 24), skyMat); sky.renderOrder = 10;   /* last of the solid things: only the sky that is seen gets painted */ sky.frustumCulled = false; scene.add(sky); S.skyMesh = sky;
   S.sky = (top, low, k) => { skyMat.uniforms.a.value.set(top); skyMat.uniforms.b.value.set(low); if (k) skyMat.uniforms.k.value = k; };
   S.mix = (a, b, p) => F.mix(a, b, F.clamp(p));
   S.fog = (col, near, far) => { if (!scene.fog) scene.fog = new T.Fog(col, near, far); scene.fog.color.set(col); scene.fog.near = near; scene.fog.far = far; };

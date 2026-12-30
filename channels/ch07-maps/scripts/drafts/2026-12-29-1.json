@@ -1,0 +1,232 @@
+{
+ "channel": "ch07-maps",
+ "date": "2026-12-29",
+ "revisions": 0,
+ "agents": {
+  "researcher": "claude-code (sonnet)",
+  "writer": "claude-code (sonnet)"
+ },
+ "topic": {
+  "working_title": "Four States, One Spot. Is It the Wrong Spot?",
+  "pillar": "Weird Borders",
+  "format": "F2",
+  "hook": "H1",
+  "angle": "The Four Corners marker is not where Congress intended, yet it is still the legal corner.",
+  "why_it_works": "A traveller on the spot, a rumour, a false distance, and a marker on the ground that wins.",
+  "story": "You are a visitor at Four Corners with hands and feet in four states. Someone says the spot is wrong by 2.5 miles. That came from a wrong assumption; it is about 1,800 feet off the intended spot, but the surveyed marker is the legal border.",
+  "facts": [
+   {
+    "id": "f1",
+    "claim": "The monument marks where Arizona, Colorado, New Mexico and Utah meet.",
+    "source_url": "https://en.wikipedia.org/wiki/Four_Corners_Monument",
+    "quote": "The Four Corners Monument marks the quadripoint in the Southwestern United States where the states of Arizona"
+   },
+   {
+    "id": "f2",
+    "claim": "In 2009 media reports said the monument was placed 2.5 miles off.",
+    "source_url": "https://en.wikipedia.org/wiki/Four_Corners_Monument",
+    "quote": "This issue resurfaced briefly in 2009 with U.S. media reports that the monument was placed 2.5 miles (4.0 km) west of its intended location"
+   },
+   {
+    "id": "f3",
+    "claim": "The reports came from a mistaken assumption about which meridian the surveys used.",
+    "source_url": "https://en.wikipedia.org/wiki/Four_Corners_Monument",
+    "quote": "This was soon found to be the result of a mistaken assumption"
+   },
+   {
+    "id": "f4",
+    "claim": "The National Geodetic Survey puts it roughly 1,800 feet east of the intended spot.",
+    "source_url": "https://en.wikipedia.org/wiki/Four_Corners_Monument",
+    "quote": "the modern monument is located roughly 1,800 feet (550 m) east of where the Four Corners marker had originally been intended to be located by the US Congress in 1863"
+   },
+   {
+    "id": "f5",
+    "claim": "The surveyed markers are legally binding.",
+    "source_url": "https://en.wikipedia.org/wiki/Four_Corners_Monument",
+    "quote": "the 1875 survey was accepted by all states and therefore its markers, including the Four Corners Monument, are legally binding."
+   },
+   {
+    "id": "f6",
+    "claim": "The Supreme Court ruled in 1925 that the surveyors' markers were the actual borders.",
+    "source_url": "https://en.wikipedia.org/wiki/Four_Corners_Monument",
+    "quote": "the Supreme Court in 1925 ruled that the markers placed during the initial surveys were the actual borders, even if the markers were off in some locations"
+   }
+  ],
+  "props": []
+ },
+ "draft": {
+  "title": "You're Touching 4 States. Is the Spot Wrong?",
+  "question": "Is the Four Corners marker in the wrong place?",
+  "answer": "the marker wins",
+  "talk": "Be honest: which spot would you stand on?",
+  "shape": "myth",
+  "opening": {
+   "kind": "question",
+   "text": "4 states. Wrong spot?"
+  },
+  "format": "F2",
+  "hook": "H1",
+  "pillar": "Weird Borders",
+  "unique_insight": "A surveyed marker can beat the line it was meant to follow.",
+  "description": "At Four Corners you can touch four states at once, but is the marker where it was meant to be? A look at old surveys, a 2009 rumour and a court ruling.",
+  "tags": [
+   "geography",
+   "maps",
+   "four corners",
+   "borders",
+   "surveying"
+  ],
+  "scenes": [
+   {
+    "direction": "[story: you on hands and knees on the round marker, one limb on each of 4 colours of desert; then the striped border rope starts to wriggle under you]",
+    "narration": "Your hands and feet are in 4 states. Or are they?"
+   },
+   {
+    "direction": "[story: the camera pulls back to the long road, your packed car and a friend who takes your picture]",
+    "narration": "You came all this way to Four Corners for this moment."
+   },
+   {
+    "direction": "[story: a man walks in, shakes his head at the marker, holds up a newspaper, and a red tape runs east to a red pin]",
+    "narration": "A man says the spot is wrong. In 2009, news reports put it 2.5 miles off."
+   },
+   {
+    "direction": "[story: your face falls; far in the east the wrong START line is struck out, the red pin drops away and its tape snaps back]",
+    "narration": "So was the trip wasted? Relax. Those reports used the wrong starting line."
+   },
+   {
+    "direction": "[story: the border rope slides out from under you to a blue ring of light in the west, and the colours of the ground go with it]",
+    "narration": "But it still misses. The spot Congress wanted is about 1,800 feet west."
+   },
+   {
+    "direction": "[story: you crawl west after it, the rope snaps back to the marker, 4 pennants bow to it and an old surveyor stands by]",
+    "narration": "Should you crawl over there? No. All 4 states accepted the old survey."
+   },
+   {
+    "direction": "[story: a court rises from the sand and a judge bangs the gavel; from above, the straight border bends to meet every surveyor's post]",
+    "narration": "In 1925, the Supreme Court agreed. Even where surveyors missed, their markers are the border."
+   },
+   {
+    "direction": "[story: you stay on the glowing marker and smile for your friend, then look west at the blue ring once more]",
+    "narration": "Stay right there. On this spot, the marker wins. Be honest: which spot would you stand on?"
+   },
+   {
+    "direction": "[follow: Next pin tomorrow]",
+    "narration": "Subscribe. Tomorrow, another line that looks wrong."
+   }
+  ],
+  "fact_ids": [
+   "f1",
+   "f2",
+   "f3",
+   "f4",
+   "f5",
+   "f6"
+  ],
+  "film": "ch07-four-corners"
+ },
+ "dev": {
+  "date": "2026-12-29",
+  "props": [],
+  "directions": "fef8788630355087",
+  "ok": true,
+  "problems": [],
+  "preview": "renders/previews/2026-12-29/ch07-maps-2026-12-29-9/sheet.jpg",
+  "agent": "claude-code (opus)"
+ },
+ "previous_draft": {
+  "title": "You're Touching 4 States. Is the Spot Wrong?",
+  "question": "Is the Four Corners marker in the wrong place?",
+  "answer": "the marker wins",
+  "talk": "Be honest: which spot would you stand on?",
+  "shape": "myth",
+  "opening": {
+   "kind": "question",
+   "text": "4 states. Wrong spot?"
+  },
+  "format": "F2",
+  "hook": "H1",
+  "pillar": "Weird Borders",
+  "unique_insight": "A surveyed marker can beat the line it was meant to follow.",
+  "description": "At Four Corners you can touch four states at once, but is the marker where it was meant to be? A look at old surveys, a 2009 rumour and a court ruling.",
+  "tags": [
+   "geography",
+   "maps",
+   "four corners",
+   "borders",
+   "surveying"
+  ],
+  "scenes": [
+   {
+    "direction": "[story: you on hands and knees on the round marker, one limb on each of 4 colours of desert; then the striped border rope starts to wriggle under you]",
+    "narration": "Your hands and feet are in 4 states. Or are they?"
+   },
+   {
+    "direction": "[story: the camera pulls back to the long road, your packed car and a friend who takes your picture]",
+    "narration": "You came all this way to Four Corners for this moment."
+   },
+   {
+    "direction": "[story: a man walks in, shakes his head at the marker, holds up a newspaper, and a red tape runs east to a red pin]",
+    "narration": "A man says the spot is wrong. In 2009, news reports put it 2.5 miles off."
+   },
+   {
+    "direction": "[story: your face falls; far in the east the wrong START line is struck out, the red pin drops away and its tape snaps back]",
+    "narration": "So was the trip wasted? Relax. Those reports used the wrong starting line."
+   },
+   {
+    "direction": "[story: the border rope slides out from under you to a blue ring of light in the west, and the colours of the ground go with it]",
+    "narration": "But it still misses. The spot Congress wanted is about 1,800 feet west."
+   },
+   {
+    "direction": "[story: you crawl west after it, the rope snaps back to the marker, 4 pennants bow to it and an old surveyor stands by]",
+    "narration": "Should you crawl over there? No. All 4 states accepted the old survey."
+   },
+   {
+    "direction": "[story: a court rises from the sand and a judge bangs the gavel; from above, the straight border bends to meet every surveyor's post]",
+    "narration": "In 1925, the Supreme Court agreed. Even where surveyors missed, their markers are the border."
+   },
+   {
+    "direction": "[story: you stay on the glowing marker for the photo, then look west at the blue ring once more]",
+    "narration": "Stay right there. On this spot, the marker wins. Be honest: which spot would you stand on?"
+   },
+   {
+    "direction": "[follow: Next pin tomorrow]",
+    "narration": "Subscribe. Tomorrow, another line that looks wrong."
+   }
+  ],
+  "fact_ids": [
+   "f1",
+   "f2",
+   "f3",
+   "f4",
+   "f5",
+   "f6"
+  ],
+  "film": "ch07-four-corners"
+ },
+ "review": {
+  "verdict": "pass",
+  "scores": {
+   "accuracy": 8,
+   "originality": 8,
+   "hook": 9,
+   "clarity": 8,
+   "brand_fit": 9,
+   "policy": 9,
+   "visuals": 8,
+   "retention": 8
+  },
+  "watch": {
+   "3": "whether the spot under their hands is wrong",
+   "8": "what the walk to this moment was worth",
+   "15": "whether the trip was wasted",
+   "25": "the marker still misses: does that move the border?",
+   "end": "the marker wins, but the blue ring is still out there: which one would you pick?"
+  },
+  "issues": [
+   "14.3-15.1s: the '2.5 miles off?' label covers part of the red pin",
+   "20.2s: the crossed-out START sign leaves at the top right while 'line' is spoken; it is whole from 19.25 to 20.0s",
+   "14-20s: the state names on the ground lie sideways and are hard to read"
+  ],
+  "edits": []
+ }
+}

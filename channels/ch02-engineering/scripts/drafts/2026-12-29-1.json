@@ -1,0 +1,224 @@
+{
+ "channel": "ch02-engineering",
+ "date": "2026-12-29",
+ "revisions": 0,
+ "agents": {
+  "researcher": "claude-code (sonnet)",
+  "writer": "claude-code (sonnet)"
+ },
+ "topic": {
+  "working_title": "The Gas Pump Can't See Your Tank",
+  "pillar": "Everyday Objects",
+  "format": "F2",
+  "hook": "H1",
+  "angle": "A gas pump nozzle stops by itself because of a thin sensing tube and a pressure change, with no computer looking into the tank.",
+  "why_it_works": "Everyone has felt the click and few know why.",
+  "story": "You are filling your car on a cold night and looking away. Click: the handle stops by itself. You guess the pump has a sensor watching your tank. Cut the nozzle open: a thin tube runs from just inside the tip back to a Venturi in the handle. Flowing fuel pulls air through it until the tank is full and the tip is reached; the pressure changes and a valve snaps shut.",
+  "facts": [
+   {
+    "id": "f1",
+    "claim": "Most modern pumps stop the flow automatically when the tank is full.",
+    "source_url": "https://en.wikipedia.org/wiki/Gasoline_pump",
+    "quote": "Most modern pumps have an automatic cut-off feature that stops the flow when the tank is full."
+   },
+   {
+    "id": "f2",
+    "claim": "A sensing tube runs from just inside the nozzle mouth to a Venturi pump in the handle.",
+    "source_url": "https://en.wikipedia.org/wiki/Gasoline_pump",
+    "quote": "This is done with an auxiliary sensing tube running from just inside the mouth of the nozzle to a Venturi pump in the pump handle."
+   },
+   {
+    "id": "f3",
+    "claim": "A mechanical valve in the handle detects a pressure change and closes.",
+    "source_url": "https://en.wikipedia.org/wiki/Gasoline_pump",
+    "quote": "A mechanical valve in the pump handle detects a change of pressure and closes, preventing the flow of fuel."
+   },
+   {
+    "id": "f4",
+    "claim": "The reduced pressure in a Venturi constriction can move other fluids.",
+    "source_url": "https://en.wikipedia.org/wiki/Venturi_effect",
+    "quote": "The reduction in pressure inside the constriction can be used both for measuring the fluid flow and for moving other fluids"
+   },
+   {
+    "id": "f5",
+    "claim": "Forcing in extra fuel after the stop can have unexpected bad results.",
+    "source_url": "https://en.wikipedia.org/wiki/Gasoline_pump",
+    "quote": "Forcing the pump to deliver a few extra liters may have unexpected deleterious results"
+   }
+  ],
+  "props": []
+ },
+ "draft": {
+  "title": "Click. How Did the Gas Pump Know You Were Full?",
+  "question": "How does the pump know your tank is full?",
+  "answer": "a tiny tube",
+  "talk": "Do you stop at the click, or squeeze again?",
+  "shape": "you-are-there",
+  "opening": {
+   "kind": "question",
+   "text": "Who told it to stop?"
+  },
+  "format": "F2",
+  "hook": "H1",
+  "pillar": "Everyday Objects",
+  "unique_insight": "The pump never looks into your tank; a thin tube in the nozzle notices for it.",
+  "description": "You're filling up when the handle clicks off by itself. Look inside the nozzle to see what noticed your full tank.",
+  "tags": [
+   "engineering",
+   "how it works",
+   "gas pump",
+   "everyday objects",
+   "venturi"
+  ],
+  "scenes": [
+   {
+    "direction": "[story: filling up]",
+    "narration": "You're pumping gas, looking away. Click. It stops by itself."
+   },
+   {
+    "direction": "[story: how did it know]",
+    "narration": "Your tank is full. But who told the pump?"
+   },
+   {
+    "direction": "[story: the wrong guess]",
+    "narration": "A computer, peeking into your car? Let's cut the nozzle open."
+   },
+   {
+    "direction": "[story: the thin tube]",
+    "narration": "Inside runs a thin tube. It starts just inside the tip."
+   },
+   {
+    "direction": "[story: the narrow spot]",
+    "narration": "It runs back to a narrow spot in the handle: the Venturi."
+   },
+   {
+    "direction": "[story: tank fills]",
+    "narration": "Now rewind. You're pumping. Your tank fills up."
+   },
+   {
+    "direction": "[story: fuel climbs to the tip]",
+    "narration": "Then the fuel climbs. The pressure changes."
+   },
+   {
+    "direction": "[story: snap]",
+    "narration": "A valve in the handle feels it, and snaps shut. All thanks to a tiny tube. Forcing more in can cause trouble. Do you stop at the click, or squeeze again?"
+   },
+   {
+    "direction": "[follow: One machine a day]",
+    "narration": "Subscribe. Tomorrow, another machine."
+   }
+  ],
+  "fact_ids": [
+   "f1",
+   "f2",
+   "f3",
+   "f4",
+   "f5"
+  ],
+  "film": "ch02-gas-pump-click"
+ },
+ "dev": {
+  "date": "2026-12-30",
+  "props": [],
+  "directions": "e4181f025bfb4f24",
+  "ok": true,
+  "problems": [],
+  "preview": "renders/previews/2026-12-30/ch02-engineering-2026-12-29-9/sheet.jpg",
+  "agent": "claude-code (opus)"
+ },
+ "previous_draft": {
+  "title": "Click. How Did the Gas Pump Know You Were Full?",
+  "question": "How does the pump know your tank is full?",
+  "answer": "a tiny tube",
+  "talk": "Do you stop at the click, or squeeze again?",
+  "shape": "you-are-there",
+  "opening": {
+   "kind": "question",
+   "text": "Who told it to stop?"
+  },
+  "format": "F2",
+  "hook": "H1",
+  "pillar": "Everyday Objects",
+  "unique_insight": "The pump never looks into your tank; a thin tube in the nozzle notices for it.",
+  "description": "You're filling up when the handle clicks off by itself. Look inside the nozzle to see what noticed your full tank.",
+  "tags": [
+   "engineering",
+   "how it works",
+   "gas pump",
+   "everyday objects",
+   "venturi"
+  ],
+  "scenes": [
+   {
+    "direction": "[story: filling up]",
+    "narration": "You're pumping gas, looking away. Click. It stops by itself."
+   },
+   {
+    "direction": "[story: how did it know]",
+    "narration": "Your tank is full. But who told the pump?"
+   },
+   {
+    "direction": "[story: the wrong guess]",
+    "narration": "A computer, peeking into your car? Let's cut the nozzle open."
+   },
+   {
+    "direction": "[story: the thin tube]",
+    "narration": "Inside runs a thin tube. It starts just inside the tip."
+   },
+   {
+    "direction": "[story: the narrow spot]",
+    "narration": "It runs back to a narrow spot in the handle: the Venturi."
+   },
+   {
+    "direction": "[story: tank fills]",
+    "narration": "Now rewind. You're pumping. Your tank fills up."
+   },
+   {
+    "direction": "[story: fuel climbs to the tip]",
+    "narration": "The fuel climbs. The pressure changes."
+   },
+   {
+    "direction": "[story: snap]",
+    "narration": "A valve in the handle feels it, and snaps shut. All thanks to a tiny tube. Forcing more in can cause trouble. Do you stop at the click, or squeeze again?"
+   },
+   {
+    "direction": "[follow: One machine a day]",
+    "narration": "Subscribe. Tomorrow, another machine."
+   }
+  ],
+  "fact_ids": [
+   "f1",
+   "f2",
+   "f3",
+   "f4",
+   "f5"
+  ],
+  "film": "ch02-gas-pump-click"
+ },
+ "review": {
+  "verdict": "pass",
+  "scores": {
+   "accuracy": 9,
+   "originality": 8,
+   "hook": 9,
+   "clarity": 9,
+   "brand_fit": 9,
+   "policy": 10,
+   "visuals": 8,
+   "retention": 8
+  },
+  "watch": {
+   "3": "It clicked off while I looked away: what noticed?",
+   "8": "Who told the pump the tank is full?",
+   "15": "The nozzle is open: what does this thin tube do?",
+   "25": "The fuel is rising towards the tube: what happens when it gets there?",
+   "end": "I always squeeze again; now I know what I am arguing with"
+  },
+  "issues": [
+   "28-33 s: the driver's face is still larger than the nozzle, but tube, valve and Venturi are all readable and whole"
+  ],
+  "edits": [
+   "Sixth round, no wording changed: the startled hand stays low and out, so the cup no longer enters the cheek or the nozzle"
+  ]
+ }
+}

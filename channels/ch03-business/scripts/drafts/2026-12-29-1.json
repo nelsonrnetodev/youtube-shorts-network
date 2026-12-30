@@ -1,0 +1,232 @@
+{
+ "channel": "ch03-business",
+ "date": "2026-12-29",
+ "revisions": 0,
+ "agents": {
+  "researcher": "claude-code (sonnet)",
+  "writer": "claude-code (sonnet)"
+ },
+ "topic": {
+  "working_title": "He Sold Soap. The Free Gift Took Over",
+  "pillar": "Origin Stories",
+  "format": "F3",
+  "hook": "H5",
+  "angle": "Twice the free gift sold better than the product, so Wrigley made the gift the product.",
+  "why_it_works": "Soap, a can and a stick of gum: the whole turn is visible.",
+  "story": "You are William Wrigley in 1890s Chicago, selling scouring soap. You add baking powder free; people want the powder, so you sell powder and add two packs of gum free. Then people want the gum.",
+  "facts": [
+   {
+    "id": "f1",
+    "claim": "In 1891 Wrigley went to Chicago to go into business.",
+    "source_url": "https://en.wikipedia.org/wiki/William_Wrigley_Jr.",
+    "quote": "In 1891, Wrigley moved from Philadelphia to Chicago to go into business for himself."
+   },
+   {
+    "id": "f2",
+    "claim": "He had $32 and started a business selling scouring soap.",
+    "source_url": "https://en.wikipedia.org/wiki/William_Wrigley_Jr.",
+    "quote": "He had $32 to his name"
+   },
+   {
+    "id": "f3",
+    "claim": "He offered premiums, particularly baking powder, to get people to buy his soap.",
+    "source_url": "https://en.wikipedia.org/wiki/William_Wrigley_Jr.",
+    "quote": "He offered customers small premiums, particularly baking powder , as an incentive to buy his soap."
+   },
+   {
+    "id": "f4",
+    "claim": "The baking powder was more popular, so he sold baking powder with two packages of gum.",
+    "source_url": "https://en.wikipedia.org/wiki/William_Wrigley_Jr.",
+    "quote": "Finding the baking powder was more popular than his soap, Wrigley switched to selling baking powder, and giving his customers two packages of chewing gum for each can of baking powder they purchased."
+   },
+   {
+    "id": "f5",
+    "claim": "The gum premium was more popular than the base product, so the company moved to gum.",
+    "source_url": "https://en.wikipedia.org/wiki/William_Wrigley_Jr.",
+    "quote": "Wrigley found that the premium he offered was more popular than his base product, and his company began to concentrate on the manufacture and sale of chewing gum."
+   },
+   {
+    "id": "f6",
+    "claim": "The Wrigley Company is the largest chewing gum maker in the world.",
+    "source_url": "https://en.wikipedia.org/wiki/Wrigley_Company",
+    "quote": "it is currently the largest manufacturer and marketer of chewing gum in the world."
+   }
+  ],
+  "props": []
+ },
+ "draft": {
+  "title": "He Sold Soap. His Customers Wanted Something Else",
+  "question": "What did the soap seller end up selling?",
+  "answer": "Chewing gum",
+  "talk": "What's the silliest thing you ever bought just for the free gift?",
+  "shape": "mistake",
+  "opening": {
+   "kind": "statement",
+   "text": "They only want the freebie"
+  },
+  "format": "F3",
+  "hook": "H5",
+  "pillar": "Origin Stories",
+  "unique_insight": "Twice in a row the free gift sold itself better than the product it was meant to push.",
+  "description": "A soap seller adds a free gift to win customers, and the gift starts beating the soap. Then it happens to him all over again.",
+  "tags": [
+   "business",
+   "business history",
+   "origin story",
+   "marketing",
+   "free gift"
+  ],
+  "fact_ids": [
+   "f1",
+   "f2",
+   "f3",
+   "f4",
+   "f5",
+   "f6"
+  ],
+  "scenes": [
+   {
+    "direction": "[story: a street seller holds up a bar of soap behind his cart, people walk past; a few coins in his palm]",
+    "narration": "Your soap needs buyers. It's Chicago, 1891, and you have $32."
+   },
+   {
+    "direction": "[story: he sets a free can of baking powder on top of each bar of soap]",
+    "narration": "So you add a free gift with every sale: baking powder."
+   },
+   {
+    "direction": "[story: customers crowd the cart, every head follows the can, hands take the cans and leave the soap]",
+    "narration": "People come. But they want the gift, not the soap."
+   },
+   {
+    "direction": "[story: the soap drops into a crate, cans fill the counter, the sign over the cart flips]",
+    "narration": "Fine. You drop the soap and sell baking powder."
+   },
+   {
+    "direction": "[story: he puts two small wrapped packs on top of each can]",
+    "narration": "To move it, you add a new freebie. 2 little packs per can."
+   },
+   {
+    "direction": "[story: every head follows the little pack, customers take the packs and leave the cans]",
+    "narration": "Then it happens again. People love the little packs more than the can."
+   },
+   {
+    "direction": "[story: a pack opens, a flat stick comes out, he chews; the sign flips to gum]",
+    "narration": "Inside is chewing gum. So you make that your business."
+   },
+   {
+    "direction": "[story: he lifts his hat, throws a pack up to a chewing planet, then stands at the same cart with the old soap in one hand and gum in the other]",
+    "narration": "Your name is Wrigley. Today that company is the world's largest gum maker. The freebie beat the soap. What's the silliest thing you ever bought just for the free gift?"
+   },
+   {
+    "direction": "[follow: One decision a day]",
+    "narration": "Subscribe. Tomorrow, another decision and what it earned."
+   }
+  ],
+  "film": "ch03-soap-freebie"
+ },
+ "dev": {
+  "date": "2026-12-29",
+  "props": [],
+  "directions": "baadf261a8449ec4",
+  "ok": true,
+  "problems": [],
+  "preview": "renders/previews/2026-12-29/ch03-business-2026-12-29-9/sheet.jpg",
+  "agent": "claude-code (opus)"
+ },
+ "previous_draft": {
+  "title": "He Sold Soap. His Customers Wanted Something Else",
+  "question": "What did the soap seller end up selling?",
+  "answer": "Chewing gum",
+  "talk": "Ever bought something just for the free gift?",
+  "shape": "mistake",
+  "opening": {
+   "kind": "statement",
+   "text": "They only want the freebie"
+  },
+  "format": "F3",
+  "hook": "H5",
+  "pillar": "Origin Stories",
+  "unique_insight": "Twice in a row the free gift sold itself better than the product it was meant to push.",
+  "description": "A soap seller adds a free gift to win customers, and the gift starts beating the soap. Then it happens to him all over again.",
+  "tags": [
+   "business",
+   "business history",
+   "origin story",
+   "marketing",
+   "free gift"
+  ],
+  "fact_ids": [
+   "f1",
+   "f2",
+   "f3",
+   "f4",
+   "f5",
+   "f6"
+  ],
+  "scenes": [
+   {
+    "direction": "[story: a street seller holds up a bar of soap behind his cart, people walk past; a few coins in his palm]",
+    "narration": "Your soap needs buyers. It's Chicago, 1891, and you have $32."
+   },
+   {
+    "direction": "[story: he sets a free can of baking powder on top of each bar of soap]",
+    "narration": "So you add a free gift with every sale: baking powder."
+   },
+   {
+    "direction": "[story: customers crowd the cart, every head follows the can, hands take the cans and leave the soap]",
+    "narration": "People come. But they want the gift, not the soap."
+   },
+   {
+    "direction": "[story: the soap drops into a crate, cans fill the counter, the sign over the cart flips]",
+    "narration": "Fine. You drop the soap and sell baking powder."
+   },
+   {
+    "direction": "[story: he puts two small wrapped packs on top of each can]",
+    "narration": "To move it, you add a new freebie. 2 little packs per can."
+   },
+   {
+    "direction": "[story: every head follows the little pack, customers take the packs and leave the cans]",
+    "narration": "Then it happens again. People love the little packs more than the can."
+   },
+   {
+    "direction": "[story: a pack opens, a flat stick comes out, he chews; the sign flips to gum]",
+    "narration": "Inside is chewing gum. So you make that your business."
+   },
+   {
+    "direction": "[story: he lifts his hat, throws a pack up to a chewing planet, then stands at the same cart with the old soap in one hand and gum in the other]",
+    "narration": "Your name is Wrigley. Today that company is the world's largest gum maker. The freebie beat the soap. Ever bought something just for the free gift?"
+   },
+   {
+    "direction": "[follow: One decision a day]",
+    "narration": "Subscribe. Tomorrow, another decision and what it earned."
+   }
+  ],
+  "film": "ch03-soap-freebie"
+ },
+ "review": {
+  "verdict": "pass",
+  "scores": {
+   "accuracy": 8,
+   "originality": 8,
+   "hook": 7,
+   "clarity": 9,
+   "brand_fit": 9,
+   "policy": 9,
+   "visuals": 8,
+   "retention": 8
+  },
+  "watch": {
+   "3": "what the customers wanted instead of soap",
+   "8": "whether a free gift can save a man with $32",
+   "15": "what he does now that the gift beats the product",
+   "25": "it is happening again: what is in the little packs?",
+   "end": "soap and gum side by side at the cart; the viewer has a silly purchase to name"
+  },
+  "issues": [
+   "The street cart is an illustration; no fact says how he sold",
+   "24.5-25.0s: in the new side angle the pink pack crosses his eye while he waves it",
+   "8s and 21s: the hat brim hides part of his face; 29s: his forearm covers his mouth"
+  ],
+  "edits": []
+ }
+}

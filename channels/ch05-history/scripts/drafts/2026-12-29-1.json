@@ -1,0 +1,159 @@
+{
+ "channel": "ch05-history",
+ "date": "2026-12-29",
+ "revisions": 0,
+ "agents": {
+  "researcher": "claude-code (sonnet)",
+  "writer": "claude-code (sonnet)"
+ },
+ "topic": {
+  "working_title": "You Went to Bed on 2 September and Woke on the 14th",
+  "pillar": "Strange but True",
+  "format": "F3",
+  "hook": "H1",
+  "angle": "A year counted a few minutes too long grew into eleven missing days in Britain in 1752.",
+  "why_it_works": "A bedroom, a wall calendar, a landlord at the door: everyday stakes with a visible cause.",
+  "story": "London, 1752: you are a tenant. You go to bed on Wednesday 2 September and wake on Thursday 14 September. You fear the landlord will want rent eleven days early; but the law moved due dates back by eleven days. The missing days came from the old calendar's year being a few minutes too long, piling up over centuries.",
+  "facts": [
+   {
+    "id": "f1",
+    "claim": "The Act made Wednesday 2 September 1752 be followed by Thursday 14 September 1752.",
+    "source_url": "https://en.wikipedia.org/wiki/Calendar_(New_Style)_Act_1750",
+    "quote": "Wednesday, 2 September 1752 be followed by Thursday, 14 September 1752."
+   },
+   {
+    "id": "f2",
+    "claim": "The old Julian calendar assumed a year slightly longer than the Earth's trip round the Sun.",
+    "source_url": "https://en.wikipedia.org/wiki/Gregorian_calendar",
+    "quote": "the Julian year is almost 11 minutes longer than the mean tropical year."
+   },
+   {
+    "id": "f3",
+    "claim": "By the 1750s the difference had reached eleven days.",
+    "source_url": "https://en.wikipedia.org/wiki/Calendar_(New_Style)_Act_1750",
+    "quote": "when Britain reformed the calendar in the 1750s, the divergence between the calendars had reached eleven days."
+   },
+   {
+    "id": "f4",
+    "claim": "Rents and other payments did not come due early: due dates were deferred by eleven days.",
+    "source_url": "https://en.wikipedia.org/wiki/Calendar_(New_Style)_Act_1750",
+    "quote": "due dates were deferred by eleven days."
+   },
+   {
+    "id": "f5",
+    "claim": "The story of riots over the eleven days is very likely a myth.",
+    "source_url": "https://en.wikipedia.org/wiki/Calendar_(New_Style)_Act_1750",
+    "quote": "However, this is very likely a myth, based on just two primary sources"
+   },
+   {
+    "id": "f6",
+    "claim": "The UK personal tax year ends on 5 April, eleven days on from 25 March.",
+    "source_url": "https://en.wikipedia.org/wiki/Calendar_(New_Style)_Act_1750",
+    "quote": "It is for this reason that the UK personal tax year ends on 5 April, being eleven days on from the original quarter-day of 25 March (Lady Day)."
+   }
+  ],
+  "props": []
+ },
+ "draft": {
+  "title": "You Went to Sleep and 11 Days Vanished",
+  "question": "Where did 11 days go?",
+  "answer": "almost 11 minutes a year",
+  "talk": "Would you have asked for your days back?",
+  "shape": "mistake",
+  "opening": {
+   "kind": "question",
+   "text": "Who took your days?"
+  },
+  "format": "F3",
+  "hook": "H1",
+  "pillar": "Strange but True",
+  "unique_insight": "A yearly error too small to feel can grow until a whole country has to skip days.",
+  "description": "London, 1752: you go to bed on 2 September and wake up on the 14th. The rent is waiting, and the missing days have a tiny cause.",
+  "tags": [
+   "history",
+   "calendar",
+   "1752",
+   "Gregorian calendar",
+   "Britain"
+  ],
+  "scenes": [
+   {
+    "direction": "[story: at night 11 yellow days climb off the calendar over your bed and tiptoe out of the window while you sleep]",
+    "narration": "You go to sleep, and 11 days disappear. It's London, 1752."
+   },
+   {
+    "direction": "[story: you wake, the calendar closes the gap so 14 stands next to 2, and the landlord comes through the door with his rent book]",
+    "narration": "Last night was 2 September. This morning is the 14th. And your landlord wants rent."
+   },
+   {
+    "direction": "[story: you shake three coins out of your purse and the red rent tile leaps towards today]",
+    "narration": "You panic. Did rent day just jump closer?"
+   },
+   {
+    "direction": "[story: the landlord unrolls the law and the red rent tile hops 11 places down the calendar]",
+    "narration": "But the law saw that coming. Your due date moves later, by just as much."
+   },
+   {
+    "direction": "[story: you hug your purse, jump out of bed and look out of the window for the missing days]",
+    "narration": "So your money is safe. Then where did the days go?"
+   },
+   {
+    "direction": "[story: on your table a brass Earth goes once round the Sun and stops at a flag, but the little calendar runs on past it]",
+    "narration": "Your old calendar made each year a little too long."
+   },
+   {
+    "direction": "[story: one tiny clock lies in your hand, then years race by and a rain of tiny clocks fills a jar]",
+    "narration": "Nobody could feel it. But over centuries, it grew to 11 days."
+   },
+   {
+    "direction": "[story: the 11 days climb out of the jar, pile up on the table and follow you back to bed]",
+    "narration": "Your lost days were almost 11 minutes a year, piled up. Would you have asked for your days back?"
+   },
+   {
+    "direction": "[follow: One true story a day]",
+    "narration": "Subscribe. Tomorrow, another true story."
+   }
+  ],
+  "fact_ids": [
+   "f1",
+   "f2",
+   "f3",
+   "f4"
+  ],
+  "film": "ch05-eleven-days"
+ },
+ "dev": {
+  "date": "2026-12-29",
+  "props": [],
+  "directions": "6475974e6dc96cb9",
+  "ok": true,
+  "problems": [],
+  "preview": "renders/previews/2026-12-29/ch05-history-2026-12-29-9/sheet.jpg",
+  "agent": "claude-code (opus)"
+ },
+ "review": {
+  "verdict": "pass",
+  "scores": {
+   "accuracy": 9,
+   "originality": 8,
+   "hook": 9,
+   "clarity": 9,
+   "brand_fit": 9,
+   "policy": 10,
+   "visuals": 8,
+   "retention": 8
+  },
+  "watch": {
+   "3": "The days are walking out of the window: where are they going?",
+   "8": "I slept one night and it is the 14th: how?",
+   "15": "Do I have to pay rent 11 days early?",
+   "25": "The money is safe, so where did the days go?",
+   "end": "Almost 11 minutes a year became 11 days; would I have asked for them back?"
+  },
+  "issues": [
+   "9 s: the 'today' label covers the tiles 21 and 22",
+   "22 s: the landlord's face is cut at the right edge as the camera moves in"
+  ],
+  "edits": []
+ }
+}
