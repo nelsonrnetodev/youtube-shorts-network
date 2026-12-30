@@ -1,0 +1,14 @@
+{
+ "source": "OpenAI gpt-4o-mini-tts, stock voice 'cedar'",
+ "provider": "openai",
+ "model": "gpt-4o-mini-tts",
+ "voice": "cedar",
+ "timing_source": "transcription",
+ "characters": 634,
+ "cache": "data/narration/b00919cf10210b36.raw.mp3",
+ "kind": "ai_voice",
+ "script": "/home/runner/work/youtube-shorts-network/youtube-shorts-network/channels/ch03-business/scripts/auto/2026-12-29-1-he-sold-soap-his-customers-wanted-something-else.md",
+ "duration_s": 41.57,
+ "engine": "OpenMotion story engine (three.js r180, P-48)",
+ "inputs_sha": "fb06ab7b68c84124601a06b105b332044409eabd1608281297cd97acef7c992d"
+}
