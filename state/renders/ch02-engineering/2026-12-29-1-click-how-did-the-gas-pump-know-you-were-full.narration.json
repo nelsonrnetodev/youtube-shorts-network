@@ -1,0 +1,14 @@
+{
+ "source": "OpenAI gpt-4o-mini-tts, stock voice 'ash'",
+ "provider": "openai",
+ "model": "gpt-4o-mini-tts",
+ "voice": "ash",
+ "timing_source": "transcription",
+ "characters": 570,
+ "cache": "data/narration/6fc1c11706c2165c.raw.mp3",
+ "kind": "ai_voice",
+ "script": "/home/runner/work/youtube-shorts-network/youtube-shorts-network/channels/ch02-engineering/scripts/auto/2026-12-29-1-click-how-did-the-gas-pump-know-you-were-full.md",
+ "duration_s": 46.8,
+ "engine": "OpenMotion story engine (three.js r180, P-48)",
+ "inputs_sha": "43a5b5580c33830bf1c15d67a9133eecef36da817670b6e54e6532bfc1485542"
+}

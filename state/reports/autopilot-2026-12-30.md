@@ -57,3 +57,53 @@
 - ch08-words: today 20:00: EMPTY · published 12, qa_failed 1, rejected 1, scripted 1
 - ch09-horror: today 20:00: EMPTY · published 11, qa_failed 1, rejected 1, scripted 1
 - ch10-psychology: today 20:00: EMPTY · published 11, qa_failed 1, scripted 1
+
+---
+
+## Step at 15:38 UTC
+
+# Autopilot run — 2026-12-30
+
+## Intake
+
+- no new script files
+
+## Agents
+
+- no new drafts from the agents
+- Shorts still to write (free slots today, minus those in hand): ch01-space 1, ch02-engineering 0, ch03-business 0, ch04-futuretech 0, ch05-history 0, ch06-food 0, ch07-maps 0, ch08-words 0, ch09-horror 0, ch10-psychology 0
+
+## Produce
+
+- video 135 (ch02-engineering): rendered renders/ch02-engineering/2026-12-29-1-click-how-did-the-gas-pump-know-you-were-full.mp4 ($0.017, OpenAI voice ash: no OpenRouter credit)
+- render limit (1) reached; 8 left for tomorrow
+
+## QA
+
+- video 135: passed — waiting for your sign-off
+- video 135: approved automatically — automated (P-26): reviewer agent claude-code (opus) + QA gate
+
+## Schedule
+
+- ch02-engineering video 135 -> public now Click. How Did the Gas Pump Know You Were Full?
+
+## Publish
+
+- OK live video 135 ch02-engineering 2026-12-30T15:27:24Z hNSQb_rTzI4
+
+## Today
+
+- ch01-space: today 20:00: EMPTY · published 14, qa_failed 3
+- ch02-engineering: today 20:00: EMPTY · published 14
+- ch03-business: today 20:00: EMPTY · published 11, rejected 1, scripted 1
+- ch04-futuretech: today 20:00: EMPTY · published 13, scripted 1
+- ch05-history: today 20:00: EMPTY · published 12, qa_failed 1, rejected 1, scripted 1
+- ch06-food: today 20:00: EMPTY · published 11, qa_failed 1, scripted 1
+- ch07-maps: today 20:00: EMPTY · published 12, qa_failed 1, rejected 1, scripted 1
+- ch08-words: today 20:00: EMPTY · published 12, qa_failed 1, rejected 1, scripted 1
+- ch09-horror: today 20:00: EMPTY · published 11, qa_failed 1, rejected 1, scripted 1
+- ch10-psychology: today 20:00: EMPTY · published 11, qa_failed 1, scripted 1
+
+## Write next
+
+- ch02-engineering: today's slot is empty and nothing is in work; next ideas: How a Pin Tumbler Lock Works; How a Zipper Actually Works; Inside a Mechanical Watch: the Escapement
