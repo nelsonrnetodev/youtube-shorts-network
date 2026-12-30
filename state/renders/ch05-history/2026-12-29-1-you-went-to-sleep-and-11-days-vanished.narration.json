@@ -1,0 +1,14 @@
+{
+ "source": "OpenAI gpt-4o-mini-tts, stock voice 'fable'",
+ "provider": "openai",
+ "model": "gpt-4o-mini-tts",
+ "voice": "fable",
+ "timing_source": "transcription",
+ "characters": 568,
+ "cache": "data/narration/900826853a36679e.raw.mp3",
+ "kind": "ai_voice",
+ "script": "/home/runner/work/youtube-shorts-network/youtube-shorts-network/channels/ch05-history/scripts/auto/2026-12-29-1-you-went-to-sleep-and-11-days-vanished.md",
+ "duration_s": 44.8,
+ "engine": "OpenMotion story engine (three.js r180, P-48)",
+ "inputs_sha": "46f1b4d4466b40a4c918196537301db81fa6329ebe5ceb0c034e0da7908db47c"
+}
