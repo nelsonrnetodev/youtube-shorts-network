@@ -228,5 +228,59 @@
    "14-20s: the state names on the ground lie sideways and are hard to read"
   ],
   "edits": []
+ },
+ "facts_checked": [
+  {
+   "id": "f1",
+   "claim": "The monument marks where Arizona, Colorado, New Mexico and Utah meet.",
+   "source_url": "https://en.wikipedia.org/wiki/Four_Corners_Monument",
+   "quote": "The Four Corners Monument marks the quadripoint in the Southwestern United States where the states of Arizona",
+   "verified": true,
+   "why": "quote found on the page"
+  },
+  {
+   "id": "f2",
+   "claim": "In 2009 media reports said the monument was placed 2.5 miles off.",
+   "source_url": "https://en.wikipedia.org/wiki/Four_Corners_Monument",
+   "quote": "This issue resurfaced briefly in 2009 with U.S. media reports that the monument was placed 2.5 miles (4.0 km) west of its intended location",
+   "verified": true,
+   "why": "quote found on the page"
+  },
+  {
+   "id": "f3",
+   "claim": "The reports came from a mistaken assumption about which meridian the surveys used.",
+   "source_url": "https://en.wikipedia.org/wiki/Four_Corners_Monument",
+   "quote": "This was soon found to be the result of a mistaken assumption",
+   "verified": true,
+   "why": "quote found on the page"
+  },
+  {
+   "id": "f4",
+   "claim": "The National Geodetic Survey puts it roughly 1,800 feet east of the intended spot.",
+   "source_url": "https://en.wikipedia.org/wiki/Four_Corners_Monument",
+   "quote": "the modern monument is located roughly 1,800 feet (550 m) east of where the Four Corners marker had originally been intended to be located by the US Congress in 1863",
+   "verified": true,
+   "why": "quote found on the page"
+  },
+  {
+   "id": "f5",
+   "claim": "The surveyed markers are legally binding.",
+   "source_url": "https://en.wikipedia.org/wiki/Four_Corners_Monument",
+   "quote": "the 1875 survey was accepted by all states and therefore its markers, including the Four Corners Monument, are legally binding.",
+   "verified": true,
+   "why": "quote found on the page"
+  },
+  {
+   "id": "f6",
+   "claim": "The Supreme Court ruled in 1925 that the surveyors' markers were the actual borders.",
+   "source_url": "https://en.wikipedia.org/wiki/Four_Corners_Monument",
+   "quote": "the Supreme Court in 1925 ruled that the markers placed during the initial surveys were the actual borders, even if the markers were off in some locations",
+   "verified": true,
+   "why": "quote found on the page"
+  }
+ ],
+ "result": {
+  "script": "channels/ch07-maps/scripts/auto/2026-12-29-1-you-re-touching-4-states-is-the-spot-wrong.md",
+  "problems": []
  }
 }

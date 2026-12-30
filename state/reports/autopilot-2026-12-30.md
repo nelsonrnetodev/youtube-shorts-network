@@ -1,0 +1,59 @@
+# Autopilot run — 2026-12-30
+
+## Intake
+
+- video 134 channels/ch01-space/scripts/auto/2026-12-29-1-water-is-filling-your-helmet-you-re-in-space.md: script QA passed
+- video 135 channels/ch02-engineering/scripts/auto/2026-12-29-1-click-how-did-the-gas-pump-know-you-were-full.md: script QA passed
+- video 136 channels/ch03-business/scripts/auto/2026-12-29-1-he-sold-soap-his-customers-wanted-something-else.md: script QA passed
+- video 137 channels/ch04-futuretech/scripts/auto/2026-12-29-1-your-roof-is-baking-where-can-the-heat-go.md: script QA passed
+- video 138 channels/ch05-history/scripts/auto/2026-12-29-1-you-went-to-sleep-and-11-days-vanished.md: script QA passed
+- video 139 channels/ch06-food/scripts/auto/2026-12-29-1-your-chocolate-turned-white-is-it-ruined.md: script QA passed
+- video 140 channels/ch07-maps/scripts/auto/2026-12-29-1-you-re-touching-4-states-is-the-spot-wrong.md: script QA passed
+- video 141 channels/ch08-words/scripts/auto/2026-12-29-1-a-moth-got-stuck-in-a-computer-is-that-why-we-say-bug.md: script QA passed
+- video 142 channels/ch09-horror/scripts/auto/2026-12-29-1-one-bed-in-the-furniture-store-is-still-warm.md: script QA passed
+- video 143 channels/ch10-psychology/scripts/auto/2026-12-29-1-a-stranger-gives-you-her-number-on-a-shaky-bridge.md: script QA passed
+
+## Agents
+
+- ch01-space 2026-12-29-1.json: script channels/ch01-space/scripts/auto/2026-12-29-1-water-is-filling-your-helmet-you-re-in-space.md
+- ch02-engineering 2026-12-29-1.json: script channels/ch02-engineering/scripts/auto/2026-12-29-1-click-how-did-the-gas-pump-know-you-were-full.md
+- ch03-business 2026-12-29-1.json: script channels/ch03-business/scripts/auto/2026-12-29-1-he-sold-soap-his-customers-wanted-something-else.md
+- ch04-futuretech 2026-12-29-1.json: script channels/ch04-futuretech/scripts/auto/2026-12-29-1-your-roof-is-baking-where-can-the-heat-go.md
+- ch05-history 2026-12-29-1.json: script channels/ch05-history/scripts/auto/2026-12-29-1-you-went-to-sleep-and-11-days-vanished.md
+- ch06-food 2026-12-29-1.json: script channels/ch06-food/scripts/auto/2026-12-29-1-your-chocolate-turned-white-is-it-ruined.md
+- ch07-maps 2026-12-29-1.json: script channels/ch07-maps/scripts/auto/2026-12-29-1-you-re-touching-4-states-is-the-spot-wrong.md
+- ch08-words 2026-12-29-1.json: script channels/ch08-words/scripts/auto/2026-12-29-1-a-moth-got-stuck-in-a-computer-is-that-why-we-say-bug.md
+- ch09-horror 2026-12-29-1.json: script channels/ch09-horror/scripts/auto/2026-12-29-1-one-bed-in-the-furniture-store-is-still-warm.md
+- ch10-psychology 2026-12-29-1.json: script channels/ch10-psychology/scripts/auto/2026-12-29-1-a-stranger-gives-you-her-number-on-a-shaky-bridge.md
+- Shorts still to write (free slots today, minus those in hand): ch01-space 0, ch02-engineering 0, ch03-business 0, ch04-futuretech 0, ch05-history 0, ch06-food 0, ch07-maps 0, ch08-words 0, ch09-horror 0, ch10-psychology 0
+
+## Produce
+
+- video 134 (ch01-space): rendered renders/ch01-space/2026-12-29-1-water-is-filling-your-helmet-you-re-in-space.mp4 ($0.017, OpenAI voice onyx: no OpenRouter credit)
+- render limit (1) reached; 9 left for tomorrow
+
+## QA
+
+- video 134: passed — waiting for your sign-off
+- video 134: approved automatically — automated (P-26): reviewer agent claude-code (opus) + QA gate
+
+## Schedule
+
+- ch01-space video 134 -> public now Water Is Filling Your Helmet. You're in Space
+
+## Publish
+
+- OK live video 134 ch01-space 2026-12-30T15:15:19Z CxwS5afkFdw
+
+## Today
+
+- ch01-space: today 20:00: EMPTY · published 14, qa_failed 3
+- ch02-engineering: today 20:00: EMPTY · published 13, scripted 1
+- ch03-business: today 20:00: EMPTY · published 11, rejected 1, scripted 1
+- ch04-futuretech: today 20:00: EMPTY · published 13, scripted 1
+- ch05-history: today 20:00: EMPTY · published 12, qa_failed 1, rejected 1, scripted 1
+- ch06-food: today 20:00: EMPTY · published 11, qa_failed 1, scripted 1
+- ch07-maps: today 20:00: EMPTY · published 12, qa_failed 1, rejected 1, scripted 1
+- ch08-words: today 20:00: EMPTY · published 12, qa_failed 1, rejected 1, scripted 1
+- ch09-horror: today 20:00: EMPTY · published 11, qa_failed 1, rejected 1, scripted 1
+- ch10-psychology: today 20:00: EMPTY · published 11, qa_failed 1, scripted 1

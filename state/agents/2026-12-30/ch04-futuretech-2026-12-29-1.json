@@ -243,5 +243,75 @@
    "0-2s: the person is still small on a phone, though larger than before"
   ],
   "edits": []
+ },
+ "facts_checked": [
+  {
+   "id": "f1",
+   "claim": "Commercial white paints reflect only 80-90% of sunlight.",
+   "source_url": "https://en.wikipedia.org/wiki/Barium_sulfate",
+   "quote": "Commercially available white paints only reflect 80–90% of solar radiation.",
+   "verified": true,
+   "why": "quote found on the page"
+  },
+  {
+   "id": "f2",
+   "claim": "Researchers made a barium sulfate paint that reflects 98.1% of sunlight, so surfaces stay cooler.",
+   "source_url": "https://en.wikipedia.org/wiki/Barium_sulfate",
+   "quote": "Researchers used it as an ingredient in paint that reflects 98.1% of solar radiation , allowing surfaces to which it has been applied to stay cooler in sunlit conditions.",
+   "verified": true,
+   "why": "quote found on the page"
+  },
+  {
+   "id": "f3",
+   "claim": "This kind of cooling uses an infrared window to radiate heat to outer space with no energy input.",
+   "source_url": "https://en.wikipedia.org/wiki/Passive_daytime_radiative_cooling",
+   "quote": "PDRC uses the infrared window (8–13 μm) for heat transfer with the coldness of outer space",
+   "verified": true,
+   "why": "quote found on the page"
+  },
+  {
+   "id": "f4",
+   "claim": "It works with zero energy consumption by sending heat to outer space.",
+   "source_url": "https://en.wikipedia.org/wiki/Passive_daytime_radiative_cooling",
+   "quote": "PDRCs can be applied to building roofs and urban shelters to significantly lower surface temperatures with zero energy consumption",
+   "verified": true,
+   "why": "quote found on the page"
+  },
+  {
+   "id": "f5",
+   "claim": "Challenges toward commercialization remain.",
+   "source_url": "https://en.wikipedia.org/wiki/Passive_daytime_radiative_cooling",
+   "quote": "Low-cost scalable materials have been developed for widescale implementation, although some challenges toward commercialization remain.",
+   "verified": true,
+   "why": "quote found on the page"
+  },
+  {
+   "id": "f6",
+   "claim": "Glare is the main obstacle to using it.",
+   "source_url": "https://en.wikipedia.org/wiki/Passive_daytime_radiative_cooling",
+   "quote": "The primary obstacle to PDRC implementation is the glare that may be caused through the reflection of visible light onto surrounding buildings.",
+   "verified": true,
+   "why": "quote found on the page"
+  },
+  {
+   "id": "f7",
+   "claim": "A published study made barium sulfate paints and films for daytime cooling below the surrounding air temperature.",
+   "source_url": "https://en.wikipedia.org/wiki/Passive_daytime_radiative_cooling",
+   "quote": "Ultrawhite BaSO 4 Paints and Films for Remarkable Daytime Subambient Radiative Cooling",
+   "verified": true,
+   "why": "quote found on the page"
+  },
+  {
+   "id": "f8",
+   "claim": "Humidity and clouds weaken this kind of cooling.",
+   "source_url": "https://en.wikipedia.org/wiki/Passive_daytime_radiative_cooling",
+   "quote": "Humidity and cloud coverage significantly weaken PDRC effectiveness.",
+   "verified": true,
+   "why": "quote found on the page"
+  }
+ ],
+ "result": {
+  "script": "channels/ch04-futuretech/scripts/auto/2026-12-29-1-your-roof-is-baking-where-can-the-heat-go.md",
+  "problems": []
  }
 }

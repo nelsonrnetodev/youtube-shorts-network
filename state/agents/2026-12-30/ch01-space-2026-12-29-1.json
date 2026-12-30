@@ -230,5 +230,59 @@
   "edits": [
    "Sixth round, no wording changed: the helmet now moves aside at full height and only then comes down, so the collar no longer cuts through the face"
   ]
+ },
+ "facts_checked": [
+  {
+   "id": "f1",
+   "claim": "On 16 July 2013 Parmitano reported water steadily leaking into his helmet during EVA-23.",
+   "source_url": "https://en.wikipedia.org/wiki/Expedition_36",
+   "quote": "On 2013 July 16, during EVA-23, Luca Parmitano reported that water was steadily leaking into his helmet.",
+   "verified": true,
+   "why": "quote found on the page"
+  },
+  {
+   "id": "f2",
+   "claim": "The water was floating behind his head inside the helmet.",
+   "source_url": "https://en.wikipedia.org/wiki/Christopher_Cassidy",
+   "quote": "The EVA was cut short when Parmitano reported water floating behind his head inside his helmet.",
+   "verified": true,
+   "why": "quote found on the page"
+  },
+  {
+   "id": "f3",
+   "claim": "Orbital sunset came just before he started back.",
+   "source_url": "https://en.wikipedia.org/wiki/Luca_Parmitano",
+   "quote": "Water in his helmet posed the danger of drowning and made his return to the airlock even more difficult, as orbital sunset had occurred just before he started to return.",
+   "verified": true,
+   "why": "quote found on the page"
+  },
+  {
+   "id": "f4",
+   "claim": "By the time the airlock repressurized he had difficulty seeing, hearing and speaking.",
+   "source_url": "https://en.wikipedia.org/wiki/Expedition_36",
+   "quote": "by this time Parmitano was having difficulty seeing, hearing, and speaking due to the amount of water in his suit.",
+   "verified": true,
+   "why": "quote found on the page"
+  },
+  {
+   "id": "f5",
+   "claim": "Crewmates removed the helmet and soaked up the water with towels; he was not injured.",
+   "source_url": "https://en.wikipedia.org/wiki/Expedition_36",
+   "quote": "quickly removed Parmitano's helmet and soaked up the water with towels.",
+   "verified": true,
+   "why": "quote found on the page"
+  },
+  {
+   "id": "f6",
+   "claim": "A clogged filter made water from the suit's cooling system back up.",
+   "source_url": "https://en.wikipedia.org/wiki/Luca_Parmitano",
+   "quote": "Engineers found that contamination had clogged one of the suit's filters, causing water from the suit's cooling system to back up.",
+   "verified": true,
+   "why": "quote found on the page"
+  }
+ ],
+ "result": {
+  "script": "channels/ch01-space/scripts/auto/2026-12-29-1-water-is-filling-your-helmet-you-re-in-space.md",
+  "problems": []
  }
 }

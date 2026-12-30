@@ -155,5 +155,59 @@
    "22 s: the landlord's face is cut at the right edge as the camera moves in"
   ],
   "edits": []
+ },
+ "facts_checked": [
+  {
+   "id": "f1",
+   "claim": "The Act made Wednesday 2 September 1752 be followed by Thursday 14 September 1752.",
+   "source_url": "https://en.wikipedia.org/wiki/Calendar_(New_Style)_Act_1750",
+   "quote": "Wednesday, 2 September 1752 be followed by Thursday, 14 September 1752.",
+   "verified": true,
+   "why": "quote found on the page"
+  },
+  {
+   "id": "f2",
+   "claim": "The old Julian calendar assumed a year slightly longer than the Earth's trip round the Sun.",
+   "source_url": "https://en.wikipedia.org/wiki/Gregorian_calendar",
+   "quote": "the Julian year is almost 11 minutes longer than the mean tropical year.",
+   "verified": true,
+   "why": "quote found on the page"
+  },
+  {
+   "id": "f3",
+   "claim": "By the 1750s the difference had reached eleven days.",
+   "source_url": "https://en.wikipedia.org/wiki/Calendar_(New_Style)_Act_1750",
+   "quote": "when Britain reformed the calendar in the 1750s, the divergence between the calendars had reached eleven days.",
+   "verified": true,
+   "why": "quote found on the page"
+  },
+  {
+   "id": "f4",
+   "claim": "Rents and other payments did not come due early: due dates were deferred by eleven days.",
+   "source_url": "https://en.wikipedia.org/wiki/Calendar_(New_Style)_Act_1750",
+   "quote": "due dates were deferred by eleven days.",
+   "verified": true,
+   "why": "quote found on the page"
+  },
+  {
+   "id": "f5",
+   "claim": "The story of riots over the eleven days is very likely a myth.",
+   "source_url": "https://en.wikipedia.org/wiki/Calendar_(New_Style)_Act_1750",
+   "quote": "However, this is very likely a myth, based on just two primary sources",
+   "verified": true,
+   "why": "quote found on the page"
+  },
+  {
+   "id": "f6",
+   "claim": "The UK personal tax year ends on 5 April, eleven days on from 25 March.",
+   "source_url": "https://en.wikipedia.org/wiki/Calendar_(New_Style)_Act_1750",
+   "quote": "It is for this reason that the UK personal tax year ends on 5 April, being eleven days on from the original quarter-day of 25 March (Lady Day).",
+   "verified": true,
+   "why": "quote found on the page"
+  }
+ ],
+ "result": {
+  "script": "channels/ch05-history/scripts/auto/2026-12-29-1-you-went-to-sleep-and-11-days-vanished.md",
+  "problems": []
  }
 }

@@ -1,0 +1,14 @@
+{
+ "source": "OpenAI gpt-4o-mini-tts, stock voice 'onyx'",
+ "provider": "openai",
+ "model": "gpt-4o-mini-tts",
+ "voice": "onyx",
+ "timing_source": "transcription",
+ "characters": 582,
+ "cache": "data/narration/9fca07cd14118141.raw.mp3",
+ "kind": "ai_voice",
+ "script": "/home/runner/work/youtube-shorts-network/youtube-shorts-network/channels/ch01-space/scripts/auto/2026-12-29-1-water-is-filling-your-helmet-you-re-in-space.md",
+ "duration_s": 44.13,
+ "engine": "OpenMotion story engine (three.js r180, P-48)",
+ "inputs_sha": "d513f40f4de8f2eb5089892fc08028b259a3aacb064f3a886c15f7a30131a754"
+}

@@ -245,5 +245,67 @@
    "14.2-14.4s: the moth is out of frame at the left while 'tape' is spoken"
   ],
   "edits": []
+ },
+ "facts_checked": [
+  {
+   "id": "f1",
+   "claim": "In about 1947 operators traced a Mark II error to a moth in a relay.",
+   "source_url": "https://en.wikipedia.org/wiki/Bug_(engineering)",
+   "quote": "in about 1947, operators traced an error in the Mark II to a moth trapped in a relay.",
+   "verified": true,
+   "why": "quote found on the page"
+  },
+  {
+   "id": "f2",
+   "claim": "The moth was taped in a log book with a note.",
+   "source_url": "https://en.wikipedia.org/wiki/Bug_(engineering)",
+   "quote": "taped in a log book with the note \"First actual case of bug being found.\"",
+   "verified": true,
+   "why": "quote found on the page"
+  },
+  {
+   "id": "f3",
+   "claim": "The operators reportedly knew the engineering term and were probably punning.",
+   "source_url": "https://en.wikipedia.org/wiki/Bug_(engineering)",
+   "quote": "were familiar with the engineering term and probably making a pun",
+   "verified": true,
+   "why": "quote found on the page"
+  },
+  {
+   "id": "f4",
+   "claim": "Bug for a defect was engineering jargon since at least the 1870s.",
+   "source_url": "https://en.wikipedia.org/wiki/Bug_(engineering)",
+   "quote": "has been engineering jargon since at least as far back as the 1870s",
+   "verified": true,
+   "why": "quote found on the page"
+  },
+  {
+   "id": "f5",
+   "claim": "Thomas Edison wrote about bugs in a letter in 1878.",
+   "source_url": "https://en.wikipedia.org/wiki/Bug_(engineering)",
+   "quote": "Thomas Edison wrote the following words in a letter to an associate in 1878",
+   "verified": true,
+   "why": "quote found on the page"
+  },
+  {
+   "id": "f6",
+   "claim": "The log book with the moth is at the Smithsonian's National Museum of American History.",
+   "source_url": "https://en.wikipedia.org/wiki/Bug_(engineering)",
+   "quote": "The log book, complete with moth, is part of the collection of the Smithsonian National Museum of American History",
+   "verified": true,
+   "why": "quote found on the page"
+  },
+  {
+   "id": "f7",
+   "claim": "Edison called little faults and difficulties Bugs.",
+   "source_url": "https://en.wikipedia.org/wiki/Bug_(engineering)",
+   "quote": "\"Bugs\"—as such little faults and difficulties are called",
+   "verified": true,
+   "why": "quote found on the page"
+  }
+ ],
+ "result": {
+  "script": "channels/ch08-words/scripts/auto/2026-12-29-1-a-moth-got-stuck-in-a-computer-is-that-why-we-say-bug.md",
+  "problems": []
  }
 }

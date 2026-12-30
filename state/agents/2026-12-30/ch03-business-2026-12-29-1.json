@@ -228,5 +228,59 @@
    "8s and 21s: the hat brim hides part of his face; 29s: his forearm covers his mouth"
   ],
   "edits": []
+ },
+ "facts_checked": [
+  {
+   "id": "f1",
+   "claim": "In 1891 Wrigley went to Chicago to go into business.",
+   "source_url": "https://en.wikipedia.org/wiki/William_Wrigley_Jr.",
+   "quote": "In 1891, Wrigley moved from Philadelphia to Chicago to go into business for himself.",
+   "verified": true,
+   "why": "quote found on the page"
+  },
+  {
+   "id": "f2",
+   "claim": "He had $32 and started a business selling scouring soap.",
+   "source_url": "https://en.wikipedia.org/wiki/William_Wrigley_Jr.",
+   "quote": "He had $32 to his name",
+   "verified": true,
+   "why": "quote found on the page"
+  },
+  {
+   "id": "f3",
+   "claim": "He offered premiums, particularly baking powder, to get people to buy his soap.",
+   "source_url": "https://en.wikipedia.org/wiki/William_Wrigley_Jr.",
+   "quote": "He offered customers small premiums, particularly baking powder , as an incentive to buy his soap.",
+   "verified": true,
+   "why": "quote found on the page"
+  },
+  {
+   "id": "f4",
+   "claim": "The baking powder was more popular, so he sold baking powder with two packages of gum.",
+   "source_url": "https://en.wikipedia.org/wiki/William_Wrigley_Jr.",
+   "quote": "Finding the baking powder was more popular than his soap, Wrigley switched to selling baking powder, and giving his customers two packages of chewing gum for each can of baking powder they purchased.",
+   "verified": true,
+   "why": "quote found on the page"
+  },
+  {
+   "id": "f5",
+   "claim": "The gum premium was more popular than the base product, so the company moved to gum.",
+   "source_url": "https://en.wikipedia.org/wiki/William_Wrigley_Jr.",
+   "quote": "Wrigley found that the premium he offered was more popular than his base product, and his company began to concentrate on the manufacture and sale of chewing gum.",
+   "verified": true,
+   "why": "quote found on the page"
+  },
+  {
+   "id": "f6",
+   "claim": "The Wrigley Company is the largest chewing gum maker in the world.",
+   "source_url": "https://en.wikipedia.org/wiki/Wrigley_Company",
+   "quote": "it is currently the largest manufacturer and marketer of chewing gum in the world.",
+   "verified": true,
+   "why": "quote found on the page"
+  }
+ ],
+ "result": {
+  "script": "channels/ch03-business/scripts/auto/2026-12-29-1-he-sold-soap-his-customers-wanted-something-else.md",
+  "problems": []
  }
 }

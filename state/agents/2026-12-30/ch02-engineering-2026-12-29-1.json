@@ -220,5 +220,51 @@
   "edits": [
    "Sixth round, no wording changed: the startled hand stays low and out, so the cup no longer enters the cheek or the nozzle"
   ]
+ },
+ "facts_checked": [
+  {
+   "id": "f1",
+   "claim": "Most modern pumps stop the flow automatically when the tank is full.",
+   "source_url": "https://en.wikipedia.org/wiki/Gasoline_pump",
+   "quote": "Most modern pumps have an automatic cut-off feature that stops the flow when the tank is full.",
+   "verified": true,
+   "why": "quote found on the page"
+  },
+  {
+   "id": "f2",
+   "claim": "A sensing tube runs from just inside the nozzle mouth to a Venturi pump in the handle.",
+   "source_url": "https://en.wikipedia.org/wiki/Gasoline_pump",
+   "quote": "This is done with an auxiliary sensing tube running from just inside the mouth of the nozzle to a Venturi pump in the pump handle.",
+   "verified": true,
+   "why": "quote found on the page"
+  },
+  {
+   "id": "f3",
+   "claim": "A mechanical valve in the handle detects a pressure change and closes.",
+   "source_url": "https://en.wikipedia.org/wiki/Gasoline_pump",
+   "quote": "A mechanical valve in the pump handle detects a change of pressure and closes, preventing the flow of fuel.",
+   "verified": true,
+   "why": "quote found on the page"
+  },
+  {
+   "id": "f4",
+   "claim": "The reduced pressure in a Venturi constriction can move other fluids.",
+   "source_url": "https://en.wikipedia.org/wiki/Venturi_effect",
+   "quote": "The reduction in pressure inside the constriction can be used both for measuring the fluid flow and for moving other fluids",
+   "verified": true,
+   "why": "quote found on the page"
+  },
+  {
+   "id": "f5",
+   "claim": "Forcing in extra fuel after the stop can have unexpected bad results.",
+   "source_url": "https://en.wikipedia.org/wiki/Gasoline_pump",
+   "quote": "Forcing the pump to deliver a few extra liters may have unexpected deleterious results",
+   "verified": true,
+   "why": "quote found on the page"
+  }
+ ],
+ "result": {
+  "script": "channels/ch02-engineering/scripts/auto/2026-12-29-1-click-how-did-the-gas-pump-know-you-were-full.md",
+  "problems": []
  }
 }

@@ -187,5 +187,9 @@
   "edits": [
    "Second round: nothing changed; first round: Payoff line changed from 'It never wanted a bed' to 'It never came here to sleep': yesterday's film paid off with 'It never wanted me. It wanted my coat', and the new line answers his own wrong guess"
   ]
+ },
+ "result": {
+  "script": "channels/ch09-horror/scripts/auto/2026-12-29-1-one-bed-in-the-furniture-store-is-still-warm.md",
+  "problems": []
  }
 }

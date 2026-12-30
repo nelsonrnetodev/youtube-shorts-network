@@ -226,5 +226,59 @@
    "15-18s: the wiped bar goes back in the sun, so the cause is told after the cure"
   ],
   "edits": []
+ },
+ "facts_checked": [
+  {
+   "id": "f1",
+   "claim": "The white coating can be fat bloom, caused by changes in the fat crystals in chocolate.",
+   "source_url": "https://en.wikipedia.org/wiki/Chocolate_bloom",
+   "quote": "fat bloom, caused by changes in the fat crystals in the chocolate",
+   "verified": true,
+   "why": "quote found on the page"
+  },
+  {
+   "id": "f2",
+   "claim": "Fats in cocoa butter with lower melting points move to the surface.",
+   "source_url": "https://en.wikipedia.org/wiki/Chocolate_bloom",
+   "quote": "those with lower melt temperatures are more mobile than other constituents and migrate to the surface of the chocolate.",
+   "verified": true,
+   "why": "quote found on the page"
+  },
+  {
+   "id": "f3",
+   "claim": "Chocolate bloom is caused by storage temperature fluctuating or exceeding 24 C (75 F).",
+   "source_url": "https://en.wikipedia.org/wiki/Chocolate",
+   "quote": "Chocolate bloom is caused by storage temperature fluctuating or exceeding 24 °C (75 °F)",
+   "verified": true,
+   "why": "quote found on the page"
+  },
+  {
+   "id": "f4",
+   "claim": "A fat bloom disappears if the surface is lightly rubbed.",
+   "source_url": "https://en.wikipedia.org/wiki/Chocolate",
+   "quote": "A fat bloom can be distinguished by touch; it disappears if the surface of affected chocolate is lightly rubbed.",
+   "verified": true,
+   "why": "quote found on the page"
+  },
+  {
+   "id": "f5",
+   "claim": "Cocoa butter melts slightly below human body temperature.",
+   "source_url": "https://en.wikipedia.org/wiki/Cocoa_butter",
+   "quote": "Its melting point is slightly below human body temperature.",
+   "verified": true,
+   "why": "quote found on the page"
+  },
+  {
+   "id": "f6",
+   "claim": "Bloom can be reversed by retempering the chocolate.",
+   "source_url": "https://en.wikipedia.org/wiki/Chocolate",
+   "quote": "Bloom can be reversed by retempering the chocolate",
+   "verified": true,
+   "why": "quote found on the page"
+  }
+ ],
+ "result": {
+  "script": "channels/ch06-food/scripts/auto/2026-12-29-1-your-chocolate-turned-white-is-it-ruined.md",
+  "problems": []
  }
 }

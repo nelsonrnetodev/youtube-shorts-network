@@ -227,5 +227,51 @@
   "edits": [
    "Second round: nothing changed; first round: Scene 7: 'more likely to call later', as in the source; Description names the study's authors (f1), as the channel promises"
   ]
+ },
+ "facts_checked": [
+  {
+   "id": "f1",
+   "claim": "Dutton and Aron ran a well-known experiment on the Capilano bridge in 1974.",
+   "source_url": "https://en.wikipedia.org/wiki/Capilano_Suspension_Bridge",
+   "quote": "In 1974, social psychologists Donald Dutton and Arthur Aron conducted a well-known experiment on the bridge.",
+   "verified": true,
+   "why": "quote found on the page"
+  },
+  {
+   "id": "f2",
+   "claim": "Men approached on the swaying bridge were more likely to call the researcher later than men on a solid bridge.",
+   "source_url": "https://en.wikipedia.org/wiki/Capilano_Suspension_Bridge",
+   "quote": "Men approached by a female researcher on the bridge were more likely to call her later than men approached on a more solid bridge across the river.",
+   "verified": true,
+   "why": "quote found on the page"
+  },
+  {
+   "id": "f3",
+   "claim": "The authors argued the men mistook the arousal of fear for attraction.",
+   "source_url": "https://en.wikipedia.org/wiki/Capilano_Suspension_Bridge",
+   "quote": "Dutton and Aron argued that this supported the theory that the men were mis-attributing the arousal caused by fear to sexual attraction toward the woman.",
+   "verified": true,
+   "why": "quote found on the page"
+  },
+  {
+   "id": "f4",
+   "claim": "She gave the men her phone number for questions.",
+   "source_url": "https://en.wikipedia.org/wiki/Two-factor_theory_of_emotion",
+   "quote": "She gave the participants a questionnaire which included an ambiguous picture to describe and her number to call if they had any further questions.",
+   "verified": true,
+   "why": "quote found on the page"
+  },
+  {
+   "id": "f5",
+   "claim": "A 1989 study suggested an alternative explanation.",
+   "source_url": "https://en.wikipedia.org/wiki/Misattribution_of_arousal",
+   "quote": "a study conducted by Allen, Kenrick, Linder and McCall in 1989 suggested an alternative explanation to the misattribution of arousal",
+   "verified": true,
+   "why": "quote found on the page"
+  }
+ ],
+ "result": {
+  "script": "channels/ch10-psychology/scripts/auto/2026-12-29-1-a-stranger-gives-you-her-number-on-a-shaky-bridge.md",
+  "problems": []
  }
 }
