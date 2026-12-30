@@ -1,0 +1,14 @@
+{
+ "source": "OpenAI gpt-4o-mini-tts, stock voice 'coral'",
+ "provider": "openai",
+ "model": "gpt-4o-mini-tts",
+ "voice": "coral",
+ "timing_source": "transcription",
+ "characters": 611,
+ "cache": "data/narration/77c089810aa1cc9a.raw.mp3",
+ "kind": "ai_voice",
+ "script": "/home/runner/work/youtube-shorts-network/youtube-shorts-network/channels/ch06-food/scripts/auto/2026-12-29-1-your-chocolate-turned-white-is-it-ruined.md",
+ "duration_s": 43.97,
+ "engine": "OpenMotion story engine (three.js r180, P-48)",
+ "inputs_sha": "958a54e31418b197c4d700d97610e9f6dd0ae3a8e7fd4aef39cf22b6d2e14e8c"
+}
