@@ -100,6 +100,7 @@ production:
   publish_horizon_hours: 48        # uploads go up (private + publishAt) when due within this window
   live_publish: true               # owner 2026-12-18: upload everything
   auto_approve: true               # P-26: QA gate + reviewer agent
+  publish_now_until: "2026-12-30"  # owner 2026-12-30: the ten Shorts that missed 29/12 go public as soon as each one is ready; ends by itself
   scheduled_runs_from: "2026-12-19" # owner 2026-12-18: daily production resumes on 19/12 at 08:30
 
 publishing:
