@@ -1,0 +1,14 @@
+{
+ "source": "OpenAI gpt-4o-mini-tts, stock voice 'echo'",
+ "provider": "openai",
+ "model": "gpt-4o-mini-tts",
+ "voice": "echo",
+ "timing_source": "transcription",
+ "characters": 641,
+ "cache": "data/narration/b19de60db500ef7b.raw.mp3",
+ "kind": "ai_voice",
+ "script": "/home/runner/work/youtube-shorts-network/youtube-shorts-network/channels/ch07-maps/scripts/auto/2026-12-29-1-you-re-touching-4-states-is-the-spot-wrong.md",
+ "duration_s": 46.3,
+ "engine": "OpenMotion story engine (three.js r180, P-48)",
+ "inputs_sha": "0f180221a25814fa29f406113191616c09367afa7ed4e019d0cc31df3ebe118b"
+}
