@@ -1,0 +1,14 @@
+{
+ "source": "OpenAI gpt-4o-mini-tts, stock voice 'ballad'",
+ "provider": "openai",
+ "model": "gpt-4o-mini-tts",
+ "voice": "ballad",
+ "timing_source": "transcription",
+ "characters": 615,
+ "cache": "data/narration/0ee9435d9b1fb4c6.raw.mp3",
+ "kind": "ai_voice",
+ "script": "/home/runner/work/youtube-shorts-network/youtube-shorts-network/channels/ch09-horror/scripts/auto/2026-12-29-1-one-bed-in-the-furniture-store-is-still-warm.md",
+ "duration_s": 48.83,
+ "engine": "OpenMotion story engine (three.js r180, P-48)",
+ "inputs_sha": "b08ad0c6f0a02b2f1296986c80096a1489af12c5cb7571383c8746426ff418fc"
+}
