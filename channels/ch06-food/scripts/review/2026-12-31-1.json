@@ -1,0 +1,129 @@
+{
+ "channel": "ch06-food",
+ "date": "2026-12-31",
+ "topic": {
+  "working_title": "Does Lemon Juice Really ‘Cook’ Fish?",
+  "pillar": "Kitchen Chemistry",
+  "format": "F2",
+  "hook": "H3",
+  "angle": "The common belief that lemon juice ‘cooks’ fish is actually about acid changing proteins, not heat.",
+  "why_it_works": "Citric acid denatures proteins causing them to solidify like cooking but without thermal heat.",
+  "props": [
+   {
+    "id": "fish-fillet",
+    "new": true,
+    "what": "thin fish fillet",
+    "look": "translucent soft fish slice turning opaque after acid exposure",
+    "moves": "gradual opacity change spreading across fillet"
+   },
+   {
+    "id": "drop",
+    "new": false,
+    "what": "acid droplet (lemon juice)",
+    "look": "yellow clear droplet",
+    "moves": "drops fall and spread, triggering protein changes"
+   },
+   {
+    "id": "reaction-bubble",
+    "new": false,
+    "what": "protein denaturation reaction bubbles",
+    "look": "bubbles form and expand inside the fish flesh",
+    "moves": "bubbles spread as proteins unfold"
+   }
+  ],
+  "facts": [
+   {
+    "id": "f1",
+    "claim": "Lemon or lime juice denatures the protein molecules in fish, causing it to turn opaque and firm.",
+    "source_url": "https://en.wikipedia.org/wiki/Ceviche",
+    "quote": "The citric acid denatures the protein molecules in the fish, altering their structure, causing the flesh to turn opaque and firm."
+   },
+   {
+    "id": "f2",
+    "claim": "The acid marination process mimics the look and texture of heat-cooked fish but the fish remains structurally raw.",
+    "source_url": "https://en.wikipedia.org/wiki/Ceviche",
+    "quote": "While this process mimics the look and texture of heat-cooked fish, the seafood remains structurally raw, as acid marination does not preserve the fish or kill pathogens the way true heat-cooking or curing does."
+   },
+   {
+    "id": "f3",
+    "claim": "Acid marinades will not kill bacteria or parasitic worms unlike heat cooking.",
+    "source_url": "https://en.wikipedia.org/wiki/Ceviche",
+    "quote": "Acid marinades will not kill bacteria or parasitic worms, unlike the heat of cooking."
+   },
+   {
+    "id": "f4",
+    "claim": "Traditional-style ceviche was marinated for about three hours, modern style ceviche has a short marinating period.",
+    "source_url": "https://en.wikipedia.org/wiki/Ceviche",
+    "quote": "Traditional-style ceviche was marinated for about three hours. Modern-style ceviche, popularized in the 1970s, usually has a very short marinating period."
+   }
+  ]
+ },
+ "draft": {
+  "title": "Does Lemon Juice Really ‘Cook’ Fish? The Acid Effect",
+  "question": "Does lemon juice actually cook fish with heat?",
+  "answer": "It doesn’t heat-cook, but acid denatures proteins",
+  "talk": "Would you trust your taste buds more than heat?",
+  "shape": "quiz",
+  "opening": {
+   "kind": "question",
+   "text": "Does lemon juice really cook fish?"
+  },
+  "format": "F2",
+  "hook": "H3",
+  "pillar": "Kitchen Chemistry",
+  "unique_insight": "Lemon juice chemically alters fish proteins but doesn’t cook with heat like a stove.",
+  "description": "Is ceviche raw or cooked? This short reveals how lemon juice ‘cooks’ fish through acid, not heat. Science demystifies the kitchen myth.",
+  "tags": [
+   "acid denaturation",
+   "ceviche",
+   "food science",
+   "kitchen chemistry"
+  ],
+  "fact_ids": [
+   "f1",
+   "f2",
+   "f3"
+  ],
+  "scenes": [
+   {
+    "direction": "[hero: Thin fish fillet | translucent turning opaque ; food=fish-fillet]",
+    "narration": "Does lemon juice cook fish by heat? It actually changes fish proteins chemically."
+   },
+   {
+    "direction": "[hero: Acid droplet | drops falling ; food=drop]",
+    "narration": "Lemon juice’s citric acid falls on the fish, starting a protein makeover."
+   },
+   {
+    "direction": "[inside: Fish flesh | protein unfolding ; part=water ; food=fish-fillet]",
+    "narration": "The acid denatures protein molecules, unfolding them and firming the flesh."
+   },
+   {
+    "direction": "[inside: Protein bubbles | expanding ; part=water ; food=reaction-bubble]",
+    "narration": "These protein bubbles spread inside the fish, making it turn opaque, like cooking."
+   },
+   {
+    "direction": "[hero: Fish fillet | opaque ; food=fish-fillet]",
+    "narration": "But here’s the catch: no heat is involved — the fish stays raw inside."
+   },
+   {
+    "direction": "[hero: Unsafe fish | bacteria remain ; food=fish-fillet]",
+    "narration": "Acid can’t kill bacteria or parasites like heat cooking can."
+   },
+   {
+    "direction": "[reveal: Ceviche looks cooked but isn’t]",
+    "narration": "So lemon juice ‘cooks’ fish by acid changing proteins, not by heat."
+   },
+   {
+    "direction": "[follow: More food science]",
+    "narration": "Subscribe, and we’ll unravel another tasty food myth tomorrow."
+   }
+  ]
+ },
+ "review": {},
+ "revisions": 0,
+ "agents": {
+  "researcher": "openai gpt-4.1-mini",
+  "writer": "openai gpt-4.1-mini",
+  "reviewer": "claude-code (opus)"
+ }
+}

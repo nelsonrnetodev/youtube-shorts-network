@@ -1,0 +1,106 @@
+{
+ "channel": "ch09-horror",
+ "date": "2026-12-31",
+ "topic": {
+  "working_title": "Rule Four of the Night Greenhouse",
+  "pillar": "The Rules",
+  "format": "F3",
+  "hook": "H1",
+  "premise": "Ezra tends a vast night greenhouse filled with strange bioluminescent plants. He follows strict rules, including watering schedules and lighting conditions. But the final rule warns never to open the last sealed pod after midnight.",
+  "wrong_detail": "One pod pulses faintly after the greenhouse lights have gone out.",
+  "twist": "Opening that last pod releases a creeping vine that blurs reality and traps Ezra inside the plants' world; the rules exist to contain it.",
+  "why_it_works": "The greenhouse setting naturally feels liminal and eerie at night. The rules format capitalizes on the audience’s curiosity about strange jobs and the shocking last rule. The bioluminescence provides unsettling visual contrast in darkness.",
+  "props": [
+   {
+    "id": "note",
+    "new": false,
+    "what": "Rules written on an old, weathered laminated sheet hung on a greenhouse wall",
+    "look": "Rectangular with worn edges, faint water spots, simple typed font with rule numbers clearly visible",
+    "moves": "Static but shifts subtly under dim greenhouse lighting"
+   },
+   {
+    "id": "bioluminescent-plant",
+    "new": true,
+    "what": "A glowing, tendril-leaved plant inside a translucent pod",
+    "look": "Pod is vase-shaped and slightly cracked, plant glows faint blue-green with thin twisting vines",
+    "moves": "Subtle pulsing glow and occasional slight vine movements that creep closer to the pod’s opening"
+   },
+   {
+    "id": "greenhouse-light-switch",
+    "new": true,
+    "what": "A large old-fashioned switch panel with glass covers for each light zone",
+    "look": "Boxy panel with four glass-covered switches, some flipped off, one left illuminated",
+    "moves": "Click sound and flicker effect when switched, reinforcing control over the environment"
+   }
+  ]
+ },
+ "draft": {
+  "title": "Rule Four of the Night Greenhouse",
+  "question": "Why is the last pod never opened?",
+  "answer": "To contain it",
+  "talk": "Would you open the last pod?",
+  "shape": "rules",
+  "opening": {
+   "kind": "statement",
+   "text": "Rule four must be obeyed"
+  },
+  "format": "F3",
+  "hook": "H1",
+  "pillar": "The Rules",
+  "unique_insight": "The bioluminescent pods hide something dangerous that breaks reality when opened",
+  "description": "Ezra Vale explains the strict rules of his night shift tending a bioluminescent greenhouse. The final rule warns never to open the last sealed pod after midnight—and there's a terrifying reason why.",
+  "tags": [
+   "bioluminescence",
+   "greenhouse",
+   "night shift",
+   "rules",
+   "horror"
+  ],
+  "fact_ids": [],
+  "scenes": [
+   {
+    "direction": "[closer: Rules sheet ; obj=note]",
+    "narration": "Rule one: follow watering schedules exactly."
+   },
+   {
+    "direction": "[closer: Bioluminescent plant in pod ; obj=bioluminescent-plant]",
+    "narration": "Rule two: maintain perfect lighting. The plants depend on it."
+   },
+   {
+    "direction": "[closer: Light switch panel ; obj=greenhouse-light-switch]",
+    "narration": "Rule three: switch off lights zone by zone at exactly 11 p.m."
+   },
+   {
+    "direction": "[closer: Rules sheet ; obj=note]",
+    "narration": "Rule four: never open the last sealed pod after midnight."
+   },
+   {
+    "direction": "[scene: Greenhouse interior | glowing pods ; view=room ; figure=none ; light=torch]",
+    "narration": "But tonight, one pod pulses faintly after the lights go out."
+   },
+   {
+    "direction": "[closer: Bioluminescent plant inside cracked pod ; obj=bioluminescent-plant]",
+    "narration": "Its vines creep closer to the cracked opening, as if waiting."
+   },
+   {
+    "direction": "[scene: Greenhouse interior | dark shadows ; view=room ; figure=far ; light=torch]",
+    "narration": "I’m Ezra Vale. I shouldn’t open it. The rules exist to contain it."
+   },
+   {
+    "direction": "[reveal: Opening that pod traps me inside. ; view=greenhouse ; match=Rule four must be obeyed ; series=Ezra Vale · Rule Four of the Night Greenhouse]",
+    "narration": "Opening that last pod releases a creeping vine. It blurs reality and traps me in the plants’ world."
+   },
+   {
+    "direction": "[follow: Subscribe for more rules]",
+    "narration": "Subscribe. Tomorrow, more rules you don’t want to break."
+   }
+  ]
+ },
+ "review": {},
+ "revisions": 0,
+ "agents": {
+  "researcher": "openai gpt-4.1-mini",
+  "writer": "openai gpt-4.1-mini",
+  "reviewer": "claude-code (opus)"
+ }
+}

@@ -1,0 +1,98 @@
+{
+ "channel": "ch09-horror",
+ "date": "2026-12-31",
+ "topic": {
+  "working_title": "You Hear a Knock from the Third Floor",
+  "pillar": "POV Nightmares",
+  "format": "F2",
+  "hook": "H3",
+  "premise": "Ezra works the night reception at an old hotel. A routine check in an empty hallway is interrupted by a sudden knock on a door where there shouldn’t be a room—floor plans say there’s nothing there.",
+  "wrong_detail": "The door number doesn’t exist in the hotel directory on his desk.",
+  "twist": "The knocking stops only when Ezra notices his own name carved faintly on the doorframe—he's not just the observer but the next guest trapped inside.",
+  "why_it_works": "Empty, liminal hotel hallways are classic creepy settings, perfect for POV tension. The wrong detail is easy to show and immediately unsettling. The twist flips observer and participant roles, ideal for a short story.",
+  "props": [
+   {
+    "id": "hotel-room-door",
+    "new": true,
+    "what": "An old wooden door with peeling paint, a rusty knob, and a faded number that looks odd",
+    "look": "Door has paint flaking off, number ‘312’ slightly misaligned, faint ghostly scratches near the edges",
+    "moves": "Knocking sound echoes, shadows creep subtly around the door edges"
+   },
+   {
+    "id": "hotel-desktop-directory",
+    "new": false,
+    "what": "A small desk directory booklet showing hotel rooms and names",
+    "look": "Worn leather cover, yellowed pages with typed room numbers in neat columns",
+    "moves": "Pages flip open to the relevant floors with Ezra’s finger lingering over room numbers"
+   },
+   {
+    "id": "wall-clock",
+    "new": false,
+    "what": "Analog wall clock showing a late hour, its second hand stops briefly",
+    "look": "Round clock with faded numbers, cracked glass cover, hands near 3:12am",
+    "moves": "Ticking sound mixed with a subtle pause and distant knock"
+   }
+  ]
+ },
+ "draft": {
+  "title": "You Hear a Knock From a Door That Shouldn’t Exist",
+  "question": "What’s behind that impossible door?",
+  "answer": "Ezra is next",
+  "talk": "Would you enter a door with your name on it?",
+  "shape": "message",
+  "opening": {
+   "kind": "statement",
+   "text": "You’re not supposed to hear this knock"
+  },
+  "format": "F2",
+  "hook": "H3",
+  "pillar": "POV Nightmares",
+  "unique_insight": "A hotel hallway hides a door with an impossible number and a terrifying secret",
+  "description": "Ezra Vale works the night shift at an old hotel. When a knock comes from a door that’s not on any floor plan, the truth hits close—he’s trapped as the next guest behind it.",
+  "tags": [
+   "horror",
+   "original story",
+   "hotel nightmare",
+   "night shift",
+   "Ezra Vale"
+  ],
+  "fact_ids": [],
+  "scenes": [
+   {
+    "direction": "[scene: The hallway | endless doors ; view=hallway ; figure=none ; at=knock ; light=torcht]",
+    "narration": "You’ve been the only person here all night. Then a knock comes from a door that’s not on the hotel directory."
+   },
+   {
+    "direction": "[closer: Hotel door 312 ; obj=hotel-room-door ; note=faint scratches]",
+    "narration": "The door number is 312. But the booklet on my desk doesn’t list it. That room shouldn’t exist."
+   },
+   {
+    "direction": "[closer: Desk directory ; obj=hotel-desktop-directory]",
+    "narration": "I’m Ezra Vale. Night shifts are my habit. Tonight, I check the directory again. No 312."
+   },
+   {
+    "direction": "[clock: 3:12 | the time ; hit=3:12 a.m.]",
+    "narration": "At 3:12 a.m., the knocking is steady. I approach cautiously, the clock ticking beside me."
+   },
+   {
+    "direction": "[scene: Doorframe close-up ; view=door ; figure=none]",
+    "narration": "Then it stops. I lean in. Faintly carved on the frame is a name—Ezra Vale."
+   },
+   {
+    "direction": "[reveal: I’m next. ; view=door ; match=not on directory ; series=Ezra Vale · You Hear a Knock from the Third Floor]",
+    "narration": "The knock was never a warning. It was an invitation. And I was never just watching."
+   },
+   {
+    "direction": "[follow: Subscribe for more shadows]",
+    "narration": "Subscribe. Tomorrow, I’ll share why you shouldn’t answer after midnight."
+   }
+  ]
+ },
+ "review": {},
+ "revisions": 0,
+ "agents": {
+  "researcher": "openai gpt-4.1-mini",
+  "writer": "openai gpt-4.1-mini",
+  "reviewer": "claude-code (opus)"
+ }
+}

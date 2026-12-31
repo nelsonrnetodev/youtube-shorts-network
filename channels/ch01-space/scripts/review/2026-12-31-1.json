@@ -1,0 +1,142 @@
+{
+ "channel": "ch01-space",
+ "date": "2026-12-31",
+ "topic": {
+  "working_title": "You Just Landed on Mercury. The Sun Would Blind You Instantly.",
+  "pillar": "Hostile Worlds",
+  "format": "F2",
+  "hook": "H2",
+  "angle": "On Mercury, sunlight is 7 times stronger than on Earth and would overwhelm your senses without protection.",
+  "why_it_works": "Using the second-person POV immerses the viewer directly onto Mercury's harsh surface, conveying physics-based danger in an awe-filled but calm tone. It helps demystify why Mercury is so visually extreme and deadly despite being a rocky planet like Earth.",
+  "props": [
+   {
+    "id": "mercury",
+    "new": false,
+    "what": "Mercury's rocky surface",
+    "look": "Gray cratered landscape with jagged rocks and sunlight blazing from a close Sun",
+    "moves": "Sunlight intensity brightens screen, shadows remain sharp"
+   },
+   {
+    "id": "sun",
+    "new": false,
+    "what": "The Sun appearing huge and intense",
+    "look": "Bright yellow sphere with corona, positioned very near horizon",
+    "moves": "Sun glows strongly, radiates intense glare and heat waves"
+   },
+   {
+    "id": "helmet",
+    "new": true,
+    "what": "Space helmet visor simulating intense brightness",
+    "look": "Transparent visor with simulated light flares and glare",
+    "moves": "Visor darkens when 'sunlight' hits directly, flickers as wearer turns head"
+   }
+  ],
+  "facts": [
+   {
+    "id": "f1",
+    "claim": "Sunlight on Mercury is as much as seven times brighter than on Earth.",
+    "source_url": "https://solarsystem.nasa.gov/planets/mercury/in-depth/",
+    "quote": "From the surface of Mercury, the Sun would appear more than three times as large as it does when viewed from Earth, and the sunlight would be as much as seven times brighter."
+   },
+   {
+    "id": "f2",
+    "claim": "Temperatures on Mercury can reach highs of 800°F (430°C) during the day.",
+    "source_url": "https://solarsystem.nasa.gov/planets/mercury/in-depth/",
+    "quote": "Because the planet is so close to the Sun, day temperatures can reach highs of 800°F (430°C)."
+   },
+   {
+    "id": "f3",
+    "claim": "Sunlight takes 3.2 minutes to travel from the Sun to Mercury.",
+    "source_url": "https://solarsystem.nasa.gov/planets/mercury/in-depth/",
+    "quote": "From this distance, it takes sunlight 3.2 minutes to travel from the Sun to Mercury."
+   },
+   {
+    "id": "f4",
+    "claim": "Mercury spins slowly completing one rotation every 59 Earth days.",
+    "source_url": "https://solarsystem.nasa.gov/planets/mercury/in-depth/",
+    "quote": "Mercury spins slowly on its axis and completes one rotation every 59 Earth days."
+   },
+   {
+    "id": "f5",
+    "claim": "One solar day (sunrise to sunrise) on Mercury equals 176 Earth days.",
+    "source_url": "https://solarsystem.nasa.gov/planets/mercury/in-depth/",
+    "quote": "One Mercury solar day (one full day-night cycle) equals 176 Earth days – just over two years on Mercury."
+   }
+  ]
+ },
+ "draft": {
+  "title": "You Just Landed on Mercury. The Sun Would Blind You Instantly.",
+  "question": "Why does the Sun blind you on Mercury?",
+  "answer": "Sunlight is seven times brighter",
+  "talk": "Would you brave seven times Earth’s sunlight?",
+  "shape": "one-object",
+  "opening": {
+   "kind": "question",
+   "text": "Why does the Sun blind you on Mercury?"
+  },
+  "format": "F2",
+  "hook": "H2",
+  "pillar": "Hostile Worlds",
+  "unique_insight": "Mercury’s close Sun makes its sunlight seven times brighter than Earth’s, overwhelming your senses.",
+  "description": "Experience what it would be like landing on Mercury, where the Sun blazes with seven times Earth’s brightness.",
+  "tags": [
+   "Mercury",
+   "space",
+   "sunlight",
+   "hostile worlds",
+   "astronomy"
+  ],
+  "fact_ids": [
+   "f1",
+   "f2",
+   "f3",
+   "f4",
+   "f5"
+  ],
+  "scenes": [
+   {
+    "direction": "[body: mercury | Mercury's rocky surface ; type=mercury ; hit=You just landed]",
+    "narration": "You just landed on Mercury. The Sun is enormous in the sky."
+   },
+   {
+    "direction": "[body: sun | The Sun appearing huge and intense ; type=sun]",
+    "narration": "It shines more than three times larger than on Earth."
+   },
+   {
+    "direction": "[surface: mercury | Mercury's rocky surface ; type=mercury ; hit=seven times brighter]",
+    "narration": "Its sunlight is as much as seven times brighter than what you feel at home."
+   },
+   {
+    "direction": "[surface: mercury | helmet visor simulating glare ; type=mercury ; hit=blinding glare]",
+    "narration": "Your helmet visor would darken instantly, fighting this blinding glare."
+   },
+   {
+    "direction": "[surface: mercury | Mercury's daytime temperature ; temp=430°C ; type=mercury]",
+    "narration": "The day warms the surface to nearly 800 degrees Fahrenheit, or 430 Celsius."
+   },
+   {
+    "direction": "[travel: sun | mercury | 3.2 minutes ; what=light]",
+    "narration": "Sunlight takes just over 3 minutes to reach here from the Sun."
+   },
+   {
+    "direction": "[body: mercury | Mercury spins slowly ; type=mercury]",
+    "narration": "Mercury spins slowly, completing one rotation every 59 Earth days."
+   },
+   {
+    "direction": "[reveal: Sunlight is seven times brighter ; body=mercury ; sun=set]",
+    "narration": "That's why the Sun would blind you. Its light here is seven times Earth’s."
+   },
+   {
+    "direction": "[follow: Next stop: tomorrow]",
+    "narration": "Subscribe. Tomorrow we land somewhere else."
+   }
+  ]
+ },
+ "review": {},
+ "revisions": 0,
+ "agents": {
+  "researcher": "openai gpt-4.1-mini",
+  "writer": "openai gpt-4.1-mini",
+  "reviewer": "claude-code (opus)"
+ }
+}

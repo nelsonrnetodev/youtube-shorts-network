@@ -1,0 +1,134 @@
+{
+ "channel": "ch10-psychology",
+ "date": "2026-12-31",
+ "topic": {
+  "working_title": "The Marshmallow Test: Did Waiting Predict Success?",
+  "pillar": "Did It Replicate?",
+  "format": "F3",
+  "hook": "H4",
+  "angle": "The famous 1970s marshmallow test found kids who waited longer tended to do better later — but newer studies show it’s not so simple.",
+  "why_it_works": "This is a beloved psychology story with a neat visual and a clear update on what replication studies found, fueling curiosity about child self-control myths.",
+  "props": [
+   {
+    "id": "marshmallow",
+    "new": false,
+    "what": "A single marshmallow on a plate in front of a child",
+    "look": "Fluffy white marshmallow on simple plate, cartoon style",
+    "moves": "Marshmallow waits while a clock or timer ticks"
+   },
+   {
+    "id": "group-of-people",
+    "new": false,
+    "what": "Children in the original experiment and grown-ups in follow-up studies",
+    "look": "Cartoon children sitting at tables; grown-up figures shown thinking or working",
+    "moves": "Child looks at marshmallow, grown-up smile or appear successful"
+   }
+  ],
+  "facts": [
+   {
+    "id": "f1",
+    "claim": "The original Stanford marshmallow test was conducted in 1970 by Walter Mischel and Ebbe B. Ebbesen.",
+    "source_url": "https://en.wikipedia.org/wiki/Stanford_marshmallow_experiment",
+    "quote": "The first experiment in delayed gratification was conducted by Walter Mischel and Ebbe B. Ebbesen at Stanford University in 1970."
+   },
+   {
+    "id": "f2",
+    "claim": "A replication with a more diverse sample over 10 times larger showed only half the effect of the original marshmallow test study.",
+    "source_url": "https://en.wikipedia.org/wiki/Stanford_marshmallow_experiment",
+    "quote": "A replication attempt with a sample from a more diverse population that was over 10 times larger than the original study showed only half the effect of the original study."
+   },
+   {
+    "id": "f3",
+    "claim": "The replication suggested that economic background explained about half of the effect attributed to the marshmallow test.",
+    "source_url": "https://en.wikipedia.org/wiki/Stanford_marshmallow_experiment",
+    "quote": "The replication suggested that economic background, rather than willpower, explained the other half."
+   },
+   {
+    "id": "f4",
+    "claim": "Later studies including those in 2018 and 2024 found that the marshmallow test does not reliably predict adult functioning.",
+    "source_url": "https://en.wikipedia.org/wiki/Stanford_marshmallow_experiment",
+    "quote": "Work done in 2018 and 2024 found that the marshmallow test \"does not reliably predict adult functioning\"."
+   },
+   {
+    "id": "f5",
+    "claim": "The original experiment involved children waiting up to 15 minutes to receive a second treat if they did not eat the first one.",
+    "source_url": "https://en.wikipedia.org/wiki/Stanford_marshmallow_experiment",
+    "quote": "The researchers let the children know they could eat the treat, but if they waited 15 minutes without giving in to the temptation, they would be rewarded with a second treat."
+   }
+  ]
+ },
+ "draft": {
+  "title": "The Marshmallow Test: What Waiting Really Means",
+  "question": "Does waiting predict success?",
+  "answer": "Not reliably",
+  "talk": "Send this to a patient friend you know.",
+  "shape": "one-object",
+  "opening": {
+   "kind": "question",
+   "text": "Does waiting predict success?"
+  },
+  "format": "F3",
+  "hook": "H4",
+  "pillar": "Did It Replicate?",
+  "unique_insight": "Newer studies show waiting in the marshmallow test connects more to background than self-control.",
+  "description": "The famous marshmallow test seemed to predict life success, but newer research shows patience links more to economic background than pure willpower. Here’s what the latest science says.",
+  "tags": [
+   "psychology",
+   "marshmallow test",
+   "replication",
+   "self-control"
+  ],
+  "fact_ids": [
+   "f1",
+   "f2",
+   "f3",
+   "f4",
+   "f5"
+  ],
+  "scenes": [
+   {
+    "direction": "[test: Marshmallow ; item=marshmallow ; mood=neutral]",
+    "narration": "Kids see one marshmallow. If they wait, they get two."
+   },
+   {
+    "direction": "[date: 1970 | original test ; from=1969]",
+    "narration": "In 1970, Walter Mischel and Ebbe Ebbesen ran this experiment."
+   },
+   {
+    "direction": "[wait: 15 | how long kids waited ; suffix=min ; a=waited ; b=gave in]",
+    "narration": "Kids waited 15 minutes without eating, to earn a second treat."
+   },
+   {
+    "direction": "[crowd: original kids grow up successful ; times=5]",
+    "narration": "The original study linked waiting longer to later success."
+   },
+   {
+    "direction": "[crowd: bigger diverse group shrinks effect ; times=10]",
+    "narration": "But a new study with 10 times more kids found only half the effect."
+   },
+   {
+    "direction": "[scale: economic background | willpower ; q=What explains success? ; item=cash ; mood=sad]",
+    "narration": "Half the link came from kids’ economic background, not just willpower."
+   },
+   {
+    "direction": "[date: 2018 | later studies ; from=2019]",
+    "narration": "By 2018 and 2024, the test didn’t reliably predict adult outcomes."
+   },
+   {
+    "direction": "[reveal: Verdict ; line=Not reliably predictive]",
+    "narration": "So waiting in this test? It’s not a sure sign of success."
+   },
+   {
+    "direction": "[follow: Your brain tomorrow]",
+    "narration": "Subscribe. Tomorrow we unpack another surprising psychology study."
+   }
+  ]
+ },
+ "review": {},
+ "revisions": 0,
+ "agents": {
+  "researcher": "openai gpt-4.1-mini",
+  "writer": "openai gpt-4.1-mini",
+  "reviewer": "claude-code (opus)"
+ }
+}

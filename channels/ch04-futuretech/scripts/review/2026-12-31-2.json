@@ -1,0 +1,130 @@
+{
+ "channel": "ch04-futuretech",
+ "date": "2026-12-31",
+ "topic": {
+  "working_title": "Brain-Computer Interfaces: From Lab Signals to Real Control",
+  "pillar": "Human Interfaces",
+  "format": "F1",
+  "hook": "H1",
+  "angle": "Brain-machine links decode signals, but reading and interpreting intent remains the big hurdle.",
+  "why_it_works": "BCIs promise direct control but understanding noisy brain signals is a steep challenge. This explains the neural interface tech and the current gap to practical use.",
+  "props": [
+   {
+    "id": "brain",
+    "new": false,
+    "what": "Neural signals schematic",
+    "look": "Simplified brain outline with pulsing dots representing neurons",
+    "moves": "Dots flash in patterns to show signal transmission"
+   },
+   {
+    "id": "robot",
+    "new": false,
+    "what": "Robotic prosthetic arm",
+    "look": "Clean mechanical arm with multiple joints and fingers",
+    "moves": "Fingers close and move to grasp a virtual object in sync with neural signal bursts"
+   }
+  ],
+  "facts": [
+   {
+    "id": "f1",
+    "claim": "A brain–computer interface (BCI) measures brain activity and translates it into useful outputs for external or internal systems like computers or robotic limbs.",
+    "source_url": "https://en.wikipedia.org/wiki/Brain%E2%80%93computer_interface",
+    "quote": "A brain–computer interface ( BCI ), sometimes called a brain–machine interface ( BMI ), is a system that measures brain activity and translates it into functionally useful outputs, allowing interaction with an external or internal system, most commonly a computer or robotic limb."
+   },
+   {
+    "id": "f2",
+    "claim": "Early BCIs decoded neuronal firings to reproduce images from cats using implanted arrays in the thalamus.",
+    "source_url": "https://en.wikipedia.org/wiki/Brain%E2%80%93computer_interface",
+    "quote": "In 1999, Yang Dan et al. at University of California, Berkeley decoded neuronal firings to reproduce images from cats. The team used an array of electrodes embedded in the thalamus (which integrates the brain's sensory input)."
+   },
+   {
+    "id": "f3",
+    "claim": "BCIs can read arm movement intentions and translate them into actuator movements, enabling control of robotic limbs.",
+    "source_url": "https://en.wikipedia.org/wiki/Brain%E2%80%93computer_interface",
+    "quote": "Nicolelis and colleagues demonstrated that large neural ensembles can predict arm position. This work allowed BCIs to read arm movement intentions and translate them into actuator movements."
+   },
+   {
+    "id": "f4",
+    "claim": "Invasive BCIs require electrode implantation under the scalp to access brain signals, increasing accuracy but involving surgery risks.",
+    "source_url": "https://en.wikipedia.org/wiki/Brain%E2%80%93computer_interface",
+    "quote": "Invasive BCI requires surgery to implant electrodes under the scalp for accessing brain signals. The main advantage is to increase accuracy. Downsides include side effects from the surgery, including scar tissue that can obstruct brain signals, or the body potentially rejecting the implanted electrodes."
+   },
+   {
+    "id": "f5",
+    "claim": "A patient with 'locked-in syndrome' was implanted with a brain implant in 1998 and learned to control a computer cursor using the implant.",
+    "source_url": "https://en.wikipedia.org/wiki/Brain%E2%80%93computer_interface",
+    "quote": "Kennedy and Bakay were first to install a human brain implant that produced signals of high enough quality to simulate movement. Their patient, Johnny Ray (1944–2002), developed 'locked-in syndrome' after a brain-stem stroke in 1997. Ray's implant was installed in 1998 and he lived long enough to start working with the implant, eventually learning to control a computer cursor."
+   }
+  ]
+ },
+ "draft": {
+  "title": "Brain-Computer Interfaces: Why Control Is Still Out of Reach",
+  "question": "What blocks real control of robotic limbs?",
+  "answer": "noisy brain signals",
+  "talk": "Would you trust your mind to control a robot arm?",
+  "shape": "quiz",
+  "opening": {
+   "kind": "question",
+   "text": "What blocks real robotic control?"
+  },
+  "format": "F1",
+  "hook": "H1",
+  "pillar": "Human Interfaces",
+  "unique_insight": "BCIs translate brain signals but decoding true intent remains the greatest challenge",
+  "description": "Brain-computer interfaces promise mind control of machines but face a tough hurdle decoding noisy brain signals into clear commands.",
+  "tags": [
+   "brain-computer interface",
+   "BCI",
+   "neural control",
+   "robotic limbs",
+   "human interfaces"
+  ],
+  "fact_ids": [
+   "f1",
+   "f3",
+   "f4",
+   "f5"
+  ],
+  "scenes": [
+   {
+    "direction": "[device: brain | neural signals ; obj=brain]",
+    "narration": "Everyone says brain-computer interfaces will change everything. Our meter says not yet."
+   },
+   {
+    "direction": "[device: brain | decode signals ; obj=brain]",
+    "narration": "A BCI measures brain activity and translates it into functional outputs like moving a robot arm."
+   },
+   {
+    "direction": "[device: robot | robotic limb ; obj=robot]",
+    "narration": "BCIs can read your intent to move an arm and turn that into actual movements in a mechanical limb."
+   },
+   {
+    "direction": "[device: brain | invasive electrodes ; obj=brain]",
+    "narration": "More accurate BCIs implant electrodes under your scalp, but that means risky surgery and scar tissue."
+   },
+   {
+    "direction": "[device: brain | patient control ; obj=brain]",
+    "narration": "A patient with locked-in syndrome learned to control a cursor from his brain implant in 1998."
+   },
+   {
+    "direction": "[device: brain | noisy signals ; obj=brain ; hit=noisy brain signals]",
+    "narration": "But noisy brain signals make it very hard to truly read what you want to do."
+   },
+   {
+    "direction": "[meter: Lab ; stages=Idea,Lab,Pilot,Scale,Everyday]",
+    "narration": "Readiness Meter: Lab. Decoding intent is still the giant step left for real BCI control."
+   },
+   {
+    "direction": "[follow: Tomorrow, tested daily]",
+    "narration": "Subscribe for clearer insights on tomorrow’s tech and their true readiness."
+   }
+  ]
+ },
+ "review": {},
+ "revisions": 0,
+ "agents": {
+  "researcher": "openai gpt-4.1-mini",
+  "writer": "openai gpt-4.1-mini",
+  "reviewer": "claude-code (opus)"
+ }
+}

@@ -1,0 +1,142 @@
+{
+ "channel": "ch03-business",
+ "date": "2026-12-31",
+ "topic": {
+  "working_title": "Amazon’s Pivot from Online Bookstore to Cloud Giant",
+  "pillar": "Origin Stories",
+  "format": "F3",
+  "hook": "H5",
+  "angle": "Amazon began as just an online bookstore before Jeff Bezos’s pivotal choice launched AWS, a $80B business today.",
+  "why_it_works": "Illustrates an unexpected origin with a decisive pivot and huge financial payoff, educating on hidden growth.",
+  "props": [
+   {
+    "id": "box",
+    "new": false,
+    "what": "A box with books inside",
+    "look": "Open cardboard box filled with colorful books",
+    "moves": "Books being lifted out"
+   },
+   {
+    "id": "search-computer",
+    "new": false,
+    "what": "Computer screen showing early Amazon book search",
+    "look": "Monitor with search bar and book titles list",
+    "moves": "Search query appearing letter by letter"
+   },
+   {
+    "id": "jetliner",
+    "new": true,
+    "what": "Cargo plane delivering AWS hardware globally",
+    "look": "Modern white cargo jetliner angled front-side view with slight company-neutral styling",
+    "moves": "Jet flying across screen with clouds moving"
+   }
+  ],
+  "facts": [
+   {
+    "id": "f1",
+    "claim": "Amazon started as an online bookstore in 1994.",
+    "source_url": "https://en.wikipedia.org/wiki/Amazon_(company)#History",
+    "quote": "On July 5, 1994, Amazon was founded as \"Cadabra\" by Jeff Bezos , after he relocated from New York City to Bellevue, Washington , to operate an online bookstore."
+   },
+   {
+    "id": "f2",
+    "claim": "Jeff Bezos renamed the company Amazon in November 1994.",
+    "source_url": "https://en.wikipedia.org/wiki/Amazon_(company)#History",
+    "quote": "In November 1994, Bezos renamed the company Amazon to reflect his ambitions for his company."
+   },
+   {
+    "id": "f3",
+    "claim": "Amazon launched its website on July 16, 1995.",
+    "source_url": "https://en.wikipedia.org/wiki/Amazon_(company)#History",
+    "quote": "On July 16, 1995, the Amazon website launched, initially sourcing its books directly from wholesalers and publishers."
+   },
+   {
+    "id": "f4",
+    "claim": "Amazon eventually expanded its offerings beyond books into music, videos, and more.",
+    "source_url": "https://en.wikipedia.org/wiki/Amazon_(company)#History",
+    "quote": "In 1998, Amazon began selling music and videos. It began international operations by acquiring online booksellers in the UK and Germany. In 1999, it expanded to sell more products, including music, video ga …"
+   },
+   {
+    "id": "f5",
+    "claim": "Amazon Web Services (AWS) became a major cloud computing business powering global organizations.",
+    "source_url": "https://aws.amazon.com/what-is-aws/",
+    "quote": "AWS is the world's most comprehensive cloud, enabling organizations to accelerate innovation, reduce costs, and scale more efficiently."
+   },
+   {
+    "id": "f6",
+    "claim": "AWS is recognized as a Magic Quadrant Leader for Strategic Cloud Platform Services for 15 straight years.",
+    "source_url": "https://aws.amazon.com/what-is-aws/",
+    "quote": "Gartner has recognized AWS as a Magic Quadrant Leader for Strategic Cloud Platform Services (SCPS) for the 15th straight year."
+   }
+  ]
+ },
+ "draft": {
+  "title": "Amazon’s Cloud Empire Began Selling Books",
+  "question": "How did Amazon become a cloud giant?",
+  "answer": "By pivoting from books to AWS",
+  "talk": "Would you have bet on books or the cloud?",
+  "shape": "one-object",
+  "opening": {
+   "kind": "question",
+   "text": "Started as books, now cloud giant?"
+  },
+  "format": "F3",
+  "hook": "H5",
+  "pillar": "Origin Stories",
+  "unique_insight": "Amazon's massive cloud success stemmed from a bold pivot beyond books",
+  "description": "Amazon began as an online bookstore in 1994. Jeff Bezos’s decision to launch Amazon Web Services transformed it into a global cloud leader.",
+  "tags": [
+   "Amazon",
+   "AWS",
+   "business pivot",
+   "origin story"
+  ],
+  "fact_ids": [
+   "f1",
+   "f2",
+   "f3",
+   "f5"
+  ],
+  "scenes": [
+   {
+    "direction": "[object: books box | cardboard box with books ; obj=box ; hit=online bookstore]",
+    "narration": "Amazon started in 1994 as an online bookstore selling just books."
+   },
+   {
+    "direction": "[ledger: 1994 | renamed Amazon ; obj=box ; hit=Amazon]",
+    "narration": "That November, Jeff Bezos renamed it Amazon, signaling bigger ambitions."
+   },
+   {
+    "direction": "[object: computer screen | early search bar with book titles ; obj=search-computer ; hit=1995]",
+    "narration": "On July 16, 1995, the website launched, letting you search and buy books online."
+   },
+   {
+    "direction": "[span: 1995 | book sales | 2006 | launch of AWS ; a=box ; b=jetliner ; gap=shift]",
+    "narration": "For years it sold books, until 2006, when Amazon Web Services began."
+   },
+   {
+    "direction": "[object: cargo jet | neutral cargo plane flying with tech hardware ; obj=jetliner ; hit=cloud]",
+    "narration": "AWS grew to become the world’s largest cloud platform serving global business."
+   },
+   {
+    "direction": "[stack: 15 | years as cloud leader ; obj=jetliner]",
+    "narration": "For 15 years straight, Gartner named AWS the leading cloud platform."
+   },
+   {
+    "direction": "[object: books box | a box with few books inside ; obj=box]",
+    "narration": "So, Amazon’s huge cloud business began as just an online bookstore."
+   },
+   {
+    "direction": "[follow: Next decision revealed]",
+    "narration": "Subscribe. Tomorrow, another sharp decision and its impact."
+   }
+  ]
+ },
+ "review": {},
+ "revisions": 0,
+ "agents": {
+  "researcher": "openai gpt-4.1-mini",
+  "writer": "openai gpt-4.1-mini",
+  "reviewer": "claude-code (opus)"
+ }
+}

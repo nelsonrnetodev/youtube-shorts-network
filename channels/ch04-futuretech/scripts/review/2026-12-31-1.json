@@ -1,0 +1,137 @@
+{
+ "channel": "ch04-futuretech",
+ "date": "2026-12-31",
+ "topic": {
+  "working_title": "Why Fusion Energy Is Still Decades Away",
+  "pillar": "Energy",
+  "format": "F1",
+  "hook": "H1",
+  "angle": "Fusion reactors recreate star heat but converting that to usable energy is still elusive.",
+  "why_it_works": "Fusion is the ultimate clean energy goal, with sustained plasma demonstrated but net power production and material durability remain unsolved. The video explains the physics and rates readiness realistically.",
+  "props": [
+   {
+    "id": "torus",
+    "new": false,
+    "what": "Tokamak reactor shape",
+    "look": "Donut-shaped chamber with magnetic coils wrapping around",
+    "moves": "Plasma glows inside torus and magnetic lines pulse to confine it"
+   },
+   {
+    "id": "chamber",
+    "new": true,
+    "what": "Fusion reaction chamber cross-section",
+    "look": "Cylinder with layered walls showing magnets, plasma core, and cooling systems",
+    "moves": "Heat waves radiate outward and magnets pulse to keep plasma stable"
+   }
+  ],
+  "facts": [
+   {
+    "id": "f1",
+    "claim": "Fusion reactors recreate star-like conditions requiring extreme heat, pressure, and confinement time to fuse hydrogen isotopes into helium and release energy.",
+    "source_url": "https://en.wikipedia.org/wiki/Nuclear_fusion_power",
+    "quote": "Thermonuclear fusion reactions require fuel in a plasma state and a confined environment with high temperature , pressure , and sufficient confinement time. The relationship between these parameters is expressed by the Lawson criterion . In stars, gravity provides the conditions for fusing hydrogen isotopes."
+   },
+   {
+    "id": "f2",
+    "claim": "As of 2025, only the National Ignition Facility has demonstrated fusion energy gain factor above one, but much higher efficiencies are needed for net electricity production.",
+    "source_url": "https://en.wikipedia.org/wiki/Nuclear_fusion_power",
+    "quote": "As of 2025, the National Ignition Facility (NIF) in the United States is the only laboratory to have demonstrated a fusion energy gain factor above one, but efficiencies orders of magnitude higher are required to reach engineering breakeven (a net electricity-producing plant)..."
+   },
+   {
+    "id": "f3",
+    "claim": "Fusion fuel often used is deuterium and tritium, but tritium is scarce and decays with a half-life of about 12.3 years, so future reactors plan to breed tritium using lithium blankets.",
+    "source_url": "https://en.wikipedia.org/wiki/Nuclear_fusion_power",
+    "quote": "Experimental reactors use deuterium and tritium , heavier isotopes of hydrogen, in a process known as DT fusion .... Fusion fuel is extremely energy-dense, but tritium is scarce on Earth and decays with a half-life of about 12.3 years. Future reactors plan to use lithium breeding blankets that generate tritium when exposed to neutron radiation."
+   },
+   {
+    "id": "f4",
+    "claim": "Achieving sustained energy gain and efficiently converting fusion energy to electricity remain major technical challenges.",
+    "source_url": "https://en.wikipedia.org/wiki/Nuclear_fusion_power",
+    "quote": "Achieving sustained energy gain beyond breakeven and converting it efficiently into electricity remain major technical challenges."
+   },
+   {
+    "id": "f5",
+    "claim": "ITER, the world's largest tokamak under construction in France, aims to produce 500 MW of fusion power from 50 MW input heating power (Q=10), demonstrating a ten-fold return on power.",
+    "source_url": "https://www.iter.org/proj/inafewlines",
+    "quote": "ITER is designed to yield in its plasma a ten-fold return on power (Q=10), or 500 MW of fusion power from 50 MW of input heating power."
+   },
+   {
+    "id": "f6",
+    "claim": "ITER's goal is to demonstrate burning plasma where fusion reactions self-heat the plasma, reducing the need for external heating.",
+    "source_url": "https://www.iter.org/proj/inafewlines",
+    "quote": "The primary objective of ITER is the investigation and demonstration of burning plasmas—plasmas in which the energy of the helium nuclei produced by the fusion reactions is enough to maintain the temperature of the plasma, thereby reducing or eliminating the need for external heating."
+   }
+  ]
+ },
+ "draft": {
+  "title": "Why Fusion Energy Is Still Decades Away",
+  "question": "When will fusion power run our grids?",
+  "answer": "Decades away",
+  "talk": "Would you wait decades for perfect clean energy?",
+  "shape": "one-object",
+  "opening": {
+   "kind": "question",
+   "text": "When will fusion power run our grids?"
+  },
+  "format": "F1",
+  "hook": "H1",
+  "pillar": "Energy",
+  "unique_insight": "Fusion reactors have recreated star heat but struggle to make net usable energy today",
+  "description": "Fusion energy promises clean power from star-like conditions, but major hurdles remain. This video explains why net electricity fusion is still decades from everyday use.",
+  "tags": [
+   "fusion",
+   "energy",
+   "clean power",
+   "tokamak",
+   "ITER"
+  ],
+  "fact_ids": [
+   "f1",
+   "f2",
+   "f4",
+   "f5",
+   "f6"
+  ],
+  "scenes": [
+   {
+    "direction": "[device: Tokamak reactor shape | glowing plasma torus ; obj=torus]",
+    "narration": "Fusion reactors recreate star-like heat by fusing hydrogen isotopes into helium."
+   },
+   {
+    "direction": "[device: Fusion reaction chamber cross-section | magnets confine plasma ; obj=chamber]",
+    "narration": "Magnetic fields hold plasma at extreme temperature and pressure, a star in a bottle."
+   },
+   {
+    "direction": "[energy: Input power | 50 MW | Fusion output | 500 MW ; unit=MW ; year=2024 ; obj=chamber]",
+    "narration": "The largest prototype, ITER, aims for ten times more fusion power than input energy."
+   },
+   {
+    "direction": "[bars: 1 | net fusion gain achieved | 10+ | needed for electricity ; unit=Q-factor]",
+    "narration": "But so far, only one facility showed net gain, far below what's needed for power plants."
+   },
+   {
+    "direction": "[device: Fusion reaction chamber cross-section | heat waves pulsing ; obj=chamber]",
+    "narration": "Sustaining the reaction and turning fusion heat into electricity still block real fusion energy."
+   },
+   {
+    "direction": "[quote: \"burning plasmas self-heat plasma\" | ITER goals, 2024]",
+    "narration": "ITER aims to prove fusion self-heats plasma, lowering external energy needs. A critical step."
+   },
+   {
+    "direction": "[meter: Lab ; stages=Idea,Lab,Pilot,Scale,Everyday ; hit=decades away]",
+    "narration": "Public evidence shows fusion energy is still at the lab stage. Decades away from your grid."
+   },
+   {
+    "direction": "[follow: Fusion and beyond]",
+    "narration": "Subscribe, and we explore the next frontier of energy breakthroughs tomorrow."
+   }
+  ]
+ },
+ "review": {},
+ "revisions": 0,
+ "agents": {
+  "researcher": "openai gpt-4.1-mini",
+  "writer": "openai gpt-4.1-mini",
+  "reviewer": "claude-code (opus)"
+ }
+}
