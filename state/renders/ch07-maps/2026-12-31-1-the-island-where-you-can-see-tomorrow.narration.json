@@ -1,0 +1,14 @@
+{
+ "source": "OpenAI gpt-4o-mini-tts, stock voice 'echo'",
+ "provider": "openai",
+ "model": "gpt-4o-mini-tts",
+ "voice": "echo",
+ "timing_source": "transcription",
+ "characters": 627,
+ "cache": "data/narration/f1d9e43148e482de.raw.mp3",
+ "kind": "ai_voice",
+ "script": "/home/runner/work/youtube-shorts-network/youtube-shorts-network/channels/ch07-maps/scripts/auto/2026-12-31-1-the-island-where-you-can-see-tomorrow.md",
+ "duration_s": 47.13,
+ "engine": "OpenMotion story engine (three.js r180, P-48)",
+ "inputs_sha": "e20ca4bc570245478cb2e5b68cd1c1a63175e56a3fbc8ff17ddfb72441e460db"
+}
