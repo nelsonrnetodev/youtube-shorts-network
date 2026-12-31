@@ -1,0 +1,14 @@
+{
+ "source": "OpenAI gpt-4o-mini-tts, stock voice 'ash'",
+ "provider": "openai",
+ "model": "gpt-4o-mini-tts",
+ "voice": "ash",
+ "timing_source": "transcription",
+ "characters": 601,
+ "cache": "data/narration/a6a0eb9d35f2f40c.raw.mp3",
+ "kind": "ai_voice",
+ "script": "/home/runner/work/youtube-shorts-network/youtube-shorts-network/channels/ch02-engineering/scripts/auto/2026-12-31-1-why-does-a-cork-need-a-cage.md",
+ "duration_s": 47.27,
+ "engine": "OpenMotion story engine (three.js r180, P-48)",
+ "inputs_sha": "2f9df42de45cd0e981ea19426bb44caf75288946a41a6c4f3305da9b96f6b1cb"
+}
