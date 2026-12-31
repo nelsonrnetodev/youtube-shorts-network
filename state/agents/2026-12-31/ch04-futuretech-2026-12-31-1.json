@@ -215,5 +215,51 @@
   },
   "issues": [],
   "edits": []
+ },
+ "facts_checked": [
+  {
+   "id": "f1",
+   "claim": "Wattway is an experimental 1-kilometer solar road in France.",
+   "source_url": "https://en.wikipedia.org/wiki/Solar_road",
+   "quote": "An experimental 1-kilometer road in France called Wattway",
+   "verified": true,
+   "why": "quote found on the page"
+  },
+  {
+   "id": "f2",
+   "claim": "It was inaugurated in December 2016 and fell apart by August 2018.",
+   "source_url": "https://en.wikipedia.org/wiki/Solar_road",
+   "quote": "inaugurated in December 2016 by Segolene Royal, the Minister of the Environment, fell apart by August 2018.",
+   "verified": true,
+   "why": "quote found on the page"
+  },
+  {
+   "id": "f3",
+   "claim": "It produced half the expected electricity, made bothersome traffic noise and deteriorated substantially over two years.",
+   "source_url": "https://en.wikipedia.org/wiki/Solar_road",
+   "quote": "it produced half of the electricity expected, created bothersome noises from traffic, and deteriorated substantially over two years.",
+   "verified": true,
+   "why": "quote found on the page"
+  },
+  {
+   "id": "f4",
+   "claim": "Flat road panels cannot be angled to the Sun, need thicker glass for traffic and are not cooled.",
+   "source_url": "https://en.wikipedia.org/wiki/Solar_road",
+   "quote": "the panels cannot be angled towards the Sun, requiring thicker glass to withstand the weight of traffic and lack of cooling of the panels.",
+   "verified": true,
+   "why": "quote found on the page"
+  },
+  {
+   "id": "f5",
+   "claim": "The photovoltaic road was built at Tourouvre.",
+   "source_url": "https://en.wikipedia.org/wiki/Solar_Roadways",
+   "quote": "Tourouvre - where the first photovoltaic road in the world was under construction in November–December 2016",
+   "verified": true,
+   "why": "quote found on the page"
+  }
+ ],
+ "result": {
+  "script": "channels/ch04-futuretech/scripts/auto/2026-12-31-1-a-road-made-of-solar-panels-what-happened-to-it.md",
+  "problems": []
  }
 }

@@ -1,0 +1,14 @@
+{
+ "source": "OpenAI gpt-4o-mini-tts, stock voice 'onyx'",
+ "provider": "openai",
+ "model": "gpt-4o-mini-tts",
+ "voice": "onyx",
+ "timing_source": "transcription",
+ "characters": 577,
+ "cache": "data/narration/7d88fdcb37dc3d3a.raw.mp3",
+ "kind": "ai_voice",
+ "script": "/home/runner/work/youtube-shorts-network/youtube-shorts-network/channels/ch01-space/scripts/auto/2026-12-31-1-16-sunrises-a-day-so-when-is-new-year-in-space.md",
+ "duration_s": 39.23,
+ "engine": "OpenMotion story engine (three.js r180, P-48)",
+ "inputs_sha": "51c9cfc80cfdd781af816e939e45f3bc1f713062410fc823d0163d51ba3050eb"
+}

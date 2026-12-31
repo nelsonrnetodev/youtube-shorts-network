@@ -149,5 +149,51 @@
    "The title 'Lime Turns Raw Fish White. Is It Cooked?' has the same pattern as the channel's last film 'Your Chocolate Turned White. Is It Ruined?'."
   ],
   "edits": []
+ },
+ "facts_checked": [
+  {
+   "id": "f1",
+   "claim": "Citrus acid changes the fish proteins, turning the flesh opaque and firm.",
+   "source_url": "https://en.wikipedia.org/wiki/Ceviche",
+   "quote": "The citric acid denatures the protein molecules in the fish, altering their structure, causing the flesh to turn opaque and firm.",
+   "verified": true,
+   "why": "quote found on the page"
+  },
+  {
+   "id": "f2",
+   "claim": "It looks heat-cooked but stays raw.",
+   "source_url": "https://en.wikipedia.org/wiki/Ceviche",
+   "quote": "While this process mimics the look and texture of heat-cooked fish, the seafood remains structurally raw",
+   "verified": true,
+   "why": "quote found on the page"
+  },
+  {
+   "id": "f3",
+   "claim": "Acid marinades do not kill bacteria or parasitic worms.",
+   "source_url": "https://en.wikipedia.org/wiki/Ceviche",
+   "quote": "Acid marinades will not kill bacteria or parasitic worms, unlike the heat of cooking.",
+   "verified": true,
+   "why": "quote found on the page"
+  },
+  {
+   "id": "f4",
+   "claim": "Freezing kills parasites that may be present.",
+   "source_url": "https://www.fda.gov/food/buy-store-serve-safe-food/selecting-and-serving-fresh-and-frozen-seafood-safely",
+   "quote": "Some species of fish can contain parasites, and freezing will kill any parasites that may be present.",
+   "verified": true,
+   "why": "quote found on the page"
+  },
+  {
+   "id": "f5",
+   "claim": "Freezing does not kill all harmful germs; cooking is the safest route.",
+   "source_url": "https://www.fda.gov/food/buy-store-serve-safe-food/selecting-and-serving-fresh-and-frozen-seafood-safely",
+   "quote": "freezing doesn't kill all harmful germs. That's why the safest route is to cook your seafood.",
+   "verified": true,
+   "why": "quote found on the page"
+  }
+ ],
+ "result": {
+  "script": "channels/ch06-food/scripts/auto/2026-12-31-1-lime-turns-raw-fish-white-is-it-cooked.md",
+  "problems": []
  }
 }

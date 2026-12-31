@@ -165,5 +165,67 @@
    "The narration has 114 words against a target of 77-108. Not blocking."
   ],
   "edits": []
+ },
+ "facts_checked": [
+  {
+   "id": "f1",
+   "claim": "Ochs held New Year's fireworks at the building since 1904.",
+   "source_url": "https://en.wikipedia.org/wiki/Times_Square_Ball",
+   "quote": "expanding upon New Year's fireworks displays he held at the building since 1904",
+   "verified": true,
+   "why": "quote found on the page"
+  },
+  {
+   "id": "f2",
+   "claim": "The city banned fireworks directly over the crowd for safety, and Ochs wanted a bigger spectacle.",
+   "source_url": "https://en.wikipedia.org/wiki/Times_Square_Ball",
+   "quote": "the city banning the fireworks from being launched directly over the crowd due to safety concerns,",
+   "verified": true,
+   "why": "quote found on the page"
+  },
+  {
+   "id": "f3",
+   "claim": "Chief electrician Walter F. Palmer suggested a time ball after seeing one on the Western Union building.",
+   "source_url": "https://en.wikipedia.org/wiki/Times_Square_Ball",
+   "quote": "suggested using a time ball , after seeing one used on the Western Union Telegraph Building near Trinity Church.",
+   "verified": true,
+   "why": "quote found on the page"
+  },
+  {
+   "id": "f4",
+   "claim": "Time balls were mainly there so navigators on ships could set their clocks.",
+   "source_url": "https://en.wikipedia.org/wiki/Time_ball",
+   "quote": "balls were principally erected to allow navigators aboard nearby ships to synchronize their marine chronometers",
+   "verified": true,
+   "why": "quote found on the page"
+  },
+  {
+   "id": "f5",
+   "claim": "The first ball had a hundred bulbs and weighed 700 pounds.",
+   "source_url": "https://en.wikipedia.org/wiki/Times_Square_Ball",
+   "quote": "illuminated by a hundred incandescent light bulbs , weighed 700 pounds (320 kg)",
+   "verified": true,
+   "why": "quote found on the page"
+  },
+  {
+   "id": "f6",
+   "claim": "Six men hoisted it on the flagpole with rope.",
+   "source_url": "https://en.wikipedia.org/wiki/Times_Square_Ball",
+   "quote": "The ball was hoisted on the building's seventy-foot flagpole with rope by a team of six men.",
+   "verified": true,
+   "why": "quote found on the page"
+  },
+  {
+   "id": "f7",
+   "claim": "The first ball drop was on December 31, 1907.",
+   "source_url": "https://en.wikipedia.org/wiki/Times_Square_Ball",
+   "quote": "The first ever \"ball drop\" was held on December 31, 1907, welcoming the year 1908",
+   "verified": true,
+   "why": "quote found on the page"
+  }
+ ],
+ "result": {
+  "script": "channels/ch05-history/scripts/auto/2026-12-31-1-your-fireworks-are-banned-now-beat-them.md",
+  "problems": []
  }
 }

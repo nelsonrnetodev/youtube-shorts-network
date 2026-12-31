@@ -186,5 +186,91 @@
    "36.46-36.5 s: the wire tail loop crosses in front of the dog's cheek as the cage moves away. Not blocking."
   ],
   "edits": []
+ },
+ "facts_checked": [
+  {
+   "id": "f1",
+   "claim": "A muselet is a wire cage that keeps the cork from coming out under pressure.",
+   "source_url": "https://en.wikipedia.org/wiki/Muselet",
+   "quote": "to prevent the cork from emerging under the pressure of the carbonated contents.",
+   "verified": true,
+   "why": "quote found on the page"
+  },
+  {
+   "id": "f2",
+   "claim": "The name comes from the French for to muzzle.",
+   "source_url": "https://en.wikipedia.org/wiki/Muselet",
+   "quote": "It derives its name from the French museler, to muzzle.",
+   "verified": true,
+   "why": "quote found on the page"
+  },
+  {
+   "id": "f3",
+   "claim": "The pressure in a champagne bottle is six bar (90 psi).",
+   "source_url": "https://en.wikipedia.org/wiki/Champagne",
+   "quote": "The six-bar (90 psi) pressure",
+   "verified": true,
+   "why": "quote found on the page"
+  },
+  {
+   "id": "f4",
+   "claim": "Early cellar workers wore iron masks against bursting bottles.",
+   "source_url": "https://en.wikipedia.org/wiki/Champagne",
+   "quote": "cellar workers had to wear a heavy iron mask to prevent injury from spontaneously bursting bottles.",
+   "verified": true,
+   "why": "quote found on the page"
+  },
+  {
+   "id": "f5",
+   "claim": "Cellars routinely lost 20 to 90 percent of bottles in chain reactions.",
+   "source_url": "https://en.wikipedia.org/wiki/Champagne",
+   "quote": "The disturbance caused by one bottle exploding could cause a chain reaction, with it being routine for cellars to lose 20–90% of their bottles",
+   "verified": true,
+   "why": "quote found on the page"
+  },
+  {
+   "id": "f6",
+   "claim": "Before wire, corks were restrained with cord; Jacquesson introduced steel wire in 1844.",
+   "source_url": "https://en.wikipedia.org/wiki/Muselet",
+   "quote": "In 1844, Adolphe Jacquesson invented the more secure method involving steel wire",
+   "verified": true,
+   "why": "quote found on the page"
+  },
+  {
+   "id": "f7",
+   "claim": "Holding the cork and rotating the bottle eases the stopper out and stops it flying.",
+   "source_url": "https://en.wikipedia.org/wiki/Champagne",
+   "quote": "the bottle is opened by holding the cork and rotating the bottle at an angle in order to ease out the stopper.",
+   "verified": true,
+   "why": "quote found on the page"
+  },
+  {
+   "id": "f8",
+   "claim": "Cord was used to restrain corks before wire.",
+   "source_url": "https://en.wikipedia.org/wiki/Muselet",
+   "quote": "a method of restraining the corks using cord was developed.",
+   "verified": true,
+   "why": "quote found on the page"
+  },
+  {
+   "id": "f9",
+   "claim": "The cage is normally covered by foil.",
+   "source_url": "https://en.wikipedia.org/wiki/Muselet",
+   "quote": "They are normally covered by a metal foil envelope.",
+   "verified": true,
+   "why": "quote found on the page"
+  },
+  {
+   "id": "f10",
+   "claim": "Early stoppers could blow out of the bottle.",
+   "source_url": "https://en.wikipedia.org/wiki/Muselet",
+   "quote": "This method proved inconsistent either from leaking or blowing out of the stopper",
+   "verified": true,
+   "why": "quote found on the page"
+  }
+ ],
+ "result": {
+  "script": "channels/ch02-engineering/scripts/auto/2026-12-31-1-why-does-a-cork-need-a-cage.md",
+  "problems": []
  }
 }

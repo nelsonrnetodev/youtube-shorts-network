@@ -240,5 +240,75 @@
    "34.4-35.6 s: you wave towards the camera with the far island behind you. Not blocking."
   ],
   "edits": []
+ },
+ "facts_checked": [
+  {
+   "id": "f1",
+   "claim": "Little Diomede is American and Big Diomede is Russian.",
+   "source_url": "https://en.wikipedia.org/wiki/Diomede_Islands",
+   "quote": "One is the Russian island of Big Diomede (part of Chukotka). The other is the U.S. island of Little Diomede (part of Alaska).",
+   "verified": true,
+   "why": "quote found on the page"
+  },
+  {
+   "id": "f2",
+   "claim": "The islands are about 2.4 miles apart.",
+   "source_url": "https://en.wikipedia.org/wiki/Diomede_Islands",
+   "quote": "At their closest points, the two islands are approximately 2.4 miles (3.8 km) away from each other.",
+   "verified": true,
+   "why": "quote found on the page"
+  },
+  {
+   "id": "f3",
+   "claim": "Separated by the Date Line, Big Diomede is almost a day ahead: 21 hours, 20 in summer.",
+   "source_url": "https://en.wikipedia.org/wiki/Diomede_Islands",
+   "quote": "due to locally defined time zones, Big Diomede is 21 hours ahead of Little Diomede (20 in summer).",
+   "verified": true,
+   "why": "quote found on the page"
+  },
+  {
+   "id": "f4",
+   "claim": "They are nicknamed Yesterday Island and Tomorrow Island.",
+   "source_url": "https://en.wikipedia.org/wiki/Little_Diomede_Island",
+   "quote": "The two islands are respectively nicknamed \"Yesterday Island\" (Little Diomede Island) and \"Tomorrow Island\" (Big Diomede Island)",
+   "verified": true,
+   "why": "quote found on the page"
+  },
+  {
+   "id": "f5",
+   "claim": "In the right winter conditions ice spans the gap.",
+   "source_url": "https://en.wikipedia.org/wiki/Diomede_Islands",
+   "quote": "Under the right winter conditions, an ice bridge spans the distance between the two islands.",
+   "verified": true,
+   "why": "quote found on the page"
+  },
+  {
+   "id": "f6",
+   "claim": "Inuit crossed between the islands until the Soviet Union closed its border in 1948.",
+   "source_url": "https://en.wikipedia.org/wiki/Little_Diomede_Island",
+   "quote": "continued to cross between the two islands until the Soviet Union closed its border at Big Diomede in 1948.",
+   "verified": true,
+   "why": "quote found on the page"
+  },
+  {
+   "id": "f7",
+   "claim": "Big Diomede is now inhabited only by military units.",
+   "source_url": "https://en.wikipedia.org/wiki/Diomede_Islands",
+   "quote": "The island is now inhabited only by military units.",
+   "verified": true,
+   "why": "quote found on the page"
+  },
+  {
+   "id": "f8",
+   "claim": "The border there, about halfway, also defines the Date Line.",
+   "source_url": "https://en.wikipedia.org/wiki/Diomede_Islands",
+   "quote": "The islands are separated by an international border, which also defines the International Date Line in that area",
+   "verified": true,
+   "why": "quote found on the page"
+  }
+ ],
+ "result": {
+  "script": "channels/ch07-maps/scripts/auto/2026-12-31-1-the-island-where-you-can-see-tomorrow.md",
+  "problems": []
  }
 }

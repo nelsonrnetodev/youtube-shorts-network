@@ -158,5 +158,59 @@
    "Minor: at 17-18.5 s the spider hangs right beside the poet's hair and for a moment looks attached to it."
   ],
   "edits": []
+ },
+ "facts_checked": [
+  {
+   "id": "f1",
+   "claim": "The Scots title can be put as 'old long since'.",
+   "source_url": "https://en.wikipedia.org/wiki/Auld_Lang_Syne",
+   "quote": "Its Scots title may be translated into standard English as \"old long since\"",
+   "verified": true,
+   "why": "quote found on the page"
+  },
+  {
+   "id": "f2",
+   "claim": "'For auld lang syne' might be loosely translated as 'for the sake of old times'.",
+   "source_url": "https://en.wikipedia.org/wiki/Auld_Lang_Syne",
+   "quote": "might be loosely translated as \"for the sake of old times\".",
+   "verified": true,
+   "why": "quote found on the page"
+  },
+  {
+   "id": "f3",
+   "claim": "Burns sent the song in 1788 saying he took it down from an old man and it had never been in print.",
+   "source_url": "https://en.wikipedia.org/wiki/Auld_Lang_Syne",
+   "quote": "which has never been in print, nor even in manuscript until I took it down from an old man.",
+   "verified": false,
+   "why": "claim numbers ['1788'] not in the quote"
+  },
+  {
+   "id": "f4",
+   "claim": "A ballad printed in 1711 shows considerable similarity in the first verse and chorus.",
+   "source_url": "https://en.wikipedia.org/wiki/Auld_Lang_Syne",
+   "quote": "the ballad \"Old Long Syne\" printed in 1711 by James Watson shows considerable similarity in the first verse and the chorus",
+   "verified": true,
+   "why": "quote found on the page"
+  },
+  {
+   "id": "f5",
+   "claim": "The song opens with a question: is it right for old times to be forgotten?",
+   "source_url": "https://en.wikipedia.org/wiki/Auld_Lang_Syne",
+   "quote": "Is it right for old times to be forgotten? The answer is generally interpreted as a call to remember long-standing friendships.",
+   "verified": true,
+   "why": "quote found on the page"
+  },
+  {
+   "id": "f6",
+   "claim": "In Scotland people join hands in a circle at Hogmanay.",
+   "source_url": "https://en.wikipedia.org/wiki/Auld_Lang_Syne",
+   "quote": "everyone joins hands with the person next to them to form a great circle",
+   "verified": true,
+   "why": "quote found on the page"
+  }
+ ],
+ "result": {
+  "script": "channels/ch08-words/scripts/auto/2026-12-31-1-auld-lang-syne-what-are-you-actually-singing.md",
+  "problems": []
  }
 }

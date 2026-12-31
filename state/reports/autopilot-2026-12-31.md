@@ -1,0 +1,59 @@
+# Autopilot run — 2026-12-31
+
+## Intake
+
+- video 144 channels/ch01-space/scripts/auto/2026-12-31-1-16-sunrises-a-day-so-when-is-new-year-in-space.md: script QA passed
+- video 145 channels/ch02-engineering/scripts/auto/2026-12-31-1-why-does-a-cork-need-a-cage.md: script QA passed
+- video 146 channels/ch03-business/scripts/auto/2026-12-31-1-buy-a-vacuum-fly-to-america-what-went-wrong.md: script QA passed
+- video 147 channels/ch04-futuretech/scripts/auto/2026-12-31-1-a-road-made-of-solar-panels-what-happened-to-it.md: script QA passed
+- video 148 channels/ch05-history/scripts/auto/2026-12-31-1-your-fireworks-are-banned-now-beat-them.md: script QA passed
+- video 149 channels/ch06-food/scripts/auto/2026-12-31-1-lime-turns-raw-fish-white-is-it-cooked.md: script QA passed
+- video 150 channels/ch07-maps/scripts/auto/2026-12-31-1-the-island-where-you-can-see-tomorrow.md: script QA passed
+- video 151 channels/ch08-words/scripts/auto/2026-12-31-1-auld-lang-syne-what-are-you-actually-singing.md: script QA passed
+- video 152 channels/ch09-horror/scripts/auto/2026-12-31-1-someone-counts-down-with-me-in-the-empty-ballroom.md: script QA passed
+- video 153 channels/ch10-psychology/scripts/auto/2026-12-31-1-your-embarrassing-shirt-how-many-people-noticed.md: script QA passed
+
+## Agents
+
+- ch01-space 2026-12-31-1.json: script channels/ch01-space/scripts/auto/2026-12-31-1-16-sunrises-a-day-so-when-is-new-year-in-space.md
+- ch02-engineering 2026-12-31-1.json: script channels/ch02-engineering/scripts/auto/2026-12-31-1-why-does-a-cork-need-a-cage.md
+- ch03-business 2026-12-31-1.json: script channels/ch03-business/scripts/auto/2026-12-31-1-buy-a-vacuum-fly-to-america-what-went-wrong.md
+- ch04-futuretech 2026-12-31-1.json: script channels/ch04-futuretech/scripts/auto/2026-12-31-1-a-road-made-of-solar-panels-what-happened-to-it.md
+- ch05-history 2026-12-31-1.json: script channels/ch05-history/scripts/auto/2026-12-31-1-your-fireworks-are-banned-now-beat-them.md
+- ch06-food 2026-12-31-1.json: script channels/ch06-food/scripts/auto/2026-12-31-1-lime-turns-raw-fish-white-is-it-cooked.md
+- ch07-maps 2026-12-31-1.json: script channels/ch07-maps/scripts/auto/2026-12-31-1-the-island-where-you-can-see-tomorrow.md
+- ch08-words 2026-12-31-1.json: script channels/ch08-words/scripts/auto/2026-12-31-1-auld-lang-syne-what-are-you-actually-singing.md
+- ch09-horror 2026-12-31-1.json: script channels/ch09-horror/scripts/auto/2026-12-31-1-someone-counts-down-with-me-in-the-empty-ballroom.md
+- ch10-psychology 2026-12-31-1.json: script channels/ch10-psychology/scripts/auto/2026-12-31-1-your-embarrassing-shirt-how-many-people-noticed.md
+- Shorts still to write (free slots today, minus those in hand): ch01-space 0, ch02-engineering 0, ch03-business 0, ch04-futuretech 0, ch05-history 0, ch06-food 0, ch07-maps 0, ch08-words 0, ch09-horror 0, ch10-psychology 0
+
+## Produce
+
+- video 144 (ch01-space): rendered renders/ch01-space/2026-12-31-1-16-sunrises-a-day-so-when-is-new-year-in-space.mp4 ($0.017, OpenAI voice onyx: no OpenRouter credit)
+- render limit (1) reached; 9 left for tomorrow
+
+## QA
+
+- video 144: passed — waiting for your sign-off
+- video 144: approved automatically — automated (P-26): reviewer agent claude-code (opus) + QA gate
+
+## Schedule
+
+- ch01-space video 144 -> 2026-12-31T23:00:00Z 16 Sunrises a Day. So When Is New Year in Space?
+
+## Publish
+
+- OK live video 144 ch01-space 2026-12-31T23:00:00Z vmFd2oLo7mE
+
+## Today
+
+- ch01-space: today 20:00: filled · published 15, qa_failed 3
+- ch02-engineering: today 20:00: EMPTY · published 14, scripted 1
+- ch03-business: today 20:00: EMPTY · published 12, rejected 1, scripted 1
+- ch04-futuretech: today 20:00: EMPTY · published 14, scripted 1
+- ch05-history: today 20:00: EMPTY · published 13, qa_failed 1, rejected 1, scripted 1
+- ch06-food: today 20:00: EMPTY · published 12, qa_failed 1, scripted 1
+- ch07-maps: today 20:00: EMPTY · published 13, qa_failed 1, rejected 1, scripted 1
+- ch08-words: today 20:00: EMPTY · published 13, qa_failed 1, rejected 1, scripted 1
+- ch09-horror: today 20:00: EMPTY · published 12, qa_failed 1, rejected 1, scripted 1
+- ch10-psychology: today 20:00: EMPTY · published 12, qa_failed 1, scripted 1

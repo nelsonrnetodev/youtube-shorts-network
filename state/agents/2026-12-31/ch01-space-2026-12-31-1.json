@@ -151,5 +151,51 @@
    "Minor: at 18.5-19 s the face is the darkest of the film, still readable."
   ],
   "edits": []
+ },
+ "facts_checked": [
+  {
+   "id": "f1",
+   "claim": "In 24 hours the station makes 16 orbits, with 16 sunrises and sunsets.",
+   "source_url": "https://www.nasa.gov/international-space-station/space-station-facts-and-figures/",
+   "quote": "In 24 hours, the space station makes 16 orbits of Earth, traveling through 16 sunrises and sunsets.",
+   "verified": true,
+   "why": "quote found on the page"
+  },
+  {
+   "id": "f2",
+   "claim": "The station operates on Coordinated Universal Time (UTC).",
+   "source_url": "https://en.wikipedia.org/wiki/International_Space_Station",
+   "quote": "The ISS operates on Coordinated Universal Time (UTC).",
+   "verified": true,
+   "why": "quote found on the page"
+  },
+  {
+   "id": "f3",
+   "claim": "Station midnight is midnight UTC, also known as GMT, in London.",
+   "source_url": "https://www.nasa.gov/blogs/spacestation/2014/12/31/happy-new-year-16-times-on-space-station/",
+   "quote": "midnight by the Universal Time Clock (UTC), also known as Greenwich Mean Time (GMT), in London.",
+   "verified": true,
+   "why": "quote found on the page"
+  },
+  {
+   "id": "f4",
+   "claim": "The Expedition 42 crew planned to celebrate with fruit juice toasts.",
+   "source_url": "https://www.nasa.gov/blogs/spacestation/2014/12/31/happy-new-year-16-times-on-space-station/",
+   "quote": "say they plan to celebrate with fruit juice toasts.",
+   "verified": false,
+   "why": "claim numbers ['42'] not in the quote"
+  },
+  {
+   "id": "f5",
+   "claim": "The crew was scheduled to be asleep but could stay up, with New Year's Day off.",
+   "source_url": "https://www.nasa.gov/blogs/spacestation/2014/12/31/happy-new-year-16-times-on-space-station/",
+   "quote": "The crew is scheduled to be in its sleep shift, but may elect to stay up late since it has a day off planned for New Year’s Day.",
+   "verified": true,
+   "why": "quote found on the page"
+  }
+ ],
+ "result": {
+  "script": "channels/ch01-space/scripts/auto/2026-12-31-1-16-sunrises-a-day-so-when-is-new-year-in-space.md",
+  "problems": []
  }
 }

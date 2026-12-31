@@ -141,5 +141,43 @@
    "Not blocking: the channel guardrail asks for the replication status of each study. Neither the narration nor the facts on file state it."
   ],
   "edits": []
+ },
+ "facts_checked": [
+  {
+   "id": "f1",
+   "claim": "Thomas Gilovich and coauthors asked college students to wear a Barry Manilow shirt and walk into a room of strangers facing the door.",
+   "source_url": "https://en.wikipedia.org/wiki/Thomas_Gilovich",
+   "quote": "conducted an experiment asking college students to put on a Barry Manilow shirt and walk into a room of strangers facing the door.",
+   "verified": true,
+   "why": "quote found on the page"
+  },
+  {
+   "id": "f2",
+   "claim": "Participants thought roughly half the strangers would recognize the shirt; it was closer to 20 percent.",
+   "source_url": "https://en.wikipedia.org/wiki/Thomas_Gilovich",
+   "quote": "with participants thinking that roughly half the strangers would have recognized the Barry Manilow shirt, when in fact the number was closer to 20 percent.",
+   "verified": true,
+   "why": "quote found on the page"
+  },
+  {
+   "id": "f3",
+   "claim": "The spotlight effect is the tendency to believe you are noticed more than you are.",
+   "source_url": "https://en.wikipedia.org/wiki/Spotlight_effect",
+   "quote": "The spotlight effect is the psychological phenomenon by which people tend to believe they are being noticed more than they really are.",
+   "verified": true,
+   "why": "quote found on the page"
+  },
+  {
+   "id": "f4",
+   "claim": "The reason given: each person is at the center of their own world, not of everyone else's.",
+   "source_url": "https://en.wikipedia.org/wiki/Spotlight_effect",
+   "quote": "As individuals are often at the center of their own world, an accurate evaluation of how much they are noticed by others is uncommon. The reason for the spotlight effect is a cognitive bias which overlooks the fact that individuals are unlikely to be at the center of everyone else's world.",
+   "verified": true,
+   "why": "quote found on the page"
+  }
+ ],
+ "result": {
+  "script": "channels/ch10-psychology/scripts/auto/2026-12-31-1-your-embarrassing-shirt-how-many-people-noticed.md",
+  "problems": []
  }
 }
