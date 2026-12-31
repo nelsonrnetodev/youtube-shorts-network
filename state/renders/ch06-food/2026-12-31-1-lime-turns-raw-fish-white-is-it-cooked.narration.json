@@ -1,0 +1,14 @@
+{
+ "source": "OpenAI gpt-4o-mini-tts, stock voice 'coral'",
+ "provider": "openai",
+ "model": "gpt-4o-mini-tts",
+ "voice": "coral",
+ "timing_source": "transcription",
+ "characters": 560,
+ "cache": "data/narration/d35474a1d1198e83.raw.mp3",
+ "kind": "ai_voice",
+ "script": "/home/runner/work/youtube-shorts-network/youtube-shorts-network/channels/ch06-food/scripts/auto/2026-12-31-1-lime-turns-raw-fish-white-is-it-cooked.md",
+ "duration_s": 40.53,
+ "engine": "OpenMotion story engine (three.js r180, P-48)",
+ "inputs_sha": "deccf616d55ddbfbddbf14a96d0c0854aed5c6d4f1cd52fd74c5fb008b09dc00"
+}
