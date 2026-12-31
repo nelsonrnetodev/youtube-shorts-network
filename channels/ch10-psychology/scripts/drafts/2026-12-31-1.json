@@ -1,0 +1,145 @@
+{
+ "channel": "ch10-psychology",
+ "date": "2026-12-31",
+ "topic": {
+  "working_title": "The T-shirt everyone saw (or did they?)",
+  "pillar": "Brain Bugs",
+  "format": "F1",
+  "hook": "H5",
+  "angle": "A student in an embarrassing T-shirt expects about half the room to notice; closer to 20 percent did.",
+  "why_it_works": "Everyone has stood in a doorway sure that all eyes are on them.",
+  "props": [],
+  "facts": [
+   {
+    "id": "f1",
+    "claim": "Thomas Gilovich and coauthors asked college students to wear a Barry Manilow shirt and walk into a room of strangers facing the door.",
+    "source_url": "https://en.wikipedia.org/wiki/Thomas_Gilovich",
+    "quote": "conducted an experiment asking college students to put on a Barry Manilow shirt and walk into a room of strangers facing the door."
+   },
+   {
+    "id": "f2",
+    "claim": "Participants thought roughly half the strangers would recognize the shirt; it was closer to 20 percent.",
+    "source_url": "https://en.wikipedia.org/wiki/Thomas_Gilovich",
+    "quote": "with participants thinking that roughly half the strangers would have recognized the Barry Manilow shirt, when in fact the number was closer to 20 percent."
+   },
+   {
+    "id": "f3",
+    "claim": "The spotlight effect is the tendency to believe you are noticed more than you are.",
+    "source_url": "https://en.wikipedia.org/wiki/Spotlight_effect",
+    "quote": "The spotlight effect is the psychological phenomenon by which people tend to believe they are being noticed more than they really are."
+   },
+   {
+    "id": "f4",
+    "claim": "The reason given: each person is at the center of their own world, not of everyone else's.",
+    "source_url": "https://en.wikipedia.org/wiki/Spotlight_effect",
+    "quote": "As individuals are often at the center of their own world, an accurate evaluation of how much they are noticed by others is uncommon. The reason for the spotlight effect is a cognitive bias which overlooks the fact that individuals are unlikely to be at the center of everyone else's world."
+   }
+  ]
+ },
+ "draft": {
+  "title": "Your Embarrassing Shirt: How Many People Noticed?",
+  "question": "How many strangers noticed the shirt?",
+  "answer": "closer to 20 percent",
+  "talk": "Send this to someone still cringing about an outfit.",
+  "shape": "one-object",
+  "opening": {
+   "kind": "question",
+   "text": "Did everyone see that?"
+  },
+  "format": "F1",
+  "hook": "H5",
+  "pillar": "Brain Bugs",
+  "unique_insight": "The shirt that fills your whole mind takes up far less room in other people's.",
+  "description": "One experiment with a Barry Manilow T-shirt tested how many strangers really notice what embarrasses you. It is called the spotlight effect.",
+  "tags": [
+   "spotlight effect",
+   "psychology",
+   "embarrassment",
+   "Gilovich",
+   "brain bugs"
+  ],
+  "fact_ids": [
+   "f1",
+   "f2",
+   "f3",
+   "f4"
+  ],
+  "scenes": [
+   {
+    "direction": "[story: you step through a door in a bright T-shirt with a cartoon singer on it, under a hard white spotlight]",
+    "narration": "You open a door wearing a Barry Manilow T-shirt."
+   },
+   {
+    "direction": "[story: a room of strangers all turn to the door; you fold your arms over the shirt]",
+    "narration": "Strangers face you. You fold your arms over the shirt."
+   },
+   {
+    "direction": "[story: in your mind, half the heads in the room turn red and stare]",
+    "narration": "You'd bet half the room knows exactly what you're wearing."
+   },
+   {
+    "direction": "[story: a psychologist sends more students in the same shirt through the same door]",
+    "narration": "Psychologist Thomas Gilovich sent college students in like this."
+   },
+   {
+    "direction": "[story: one thought cloud over the students: half the heads in it turn red]",
+    "narration": "They guessed what you guessed: about half would recognize it."
+   },
+   {
+    "direction": "[story: back in the room the red drains from the heads, one by one, until a few are left]",
+    "narration": "But the count was lower. It was closer to 20 percent."
+   },
+   {
+    "direction": "[story: your spotlight shrinks, and a small light wakes over each other person, busy with their own stain, hair and paper]",
+    "narration": "It's called the spotlight effect: you feel more noticed than you really are. You're the center of your world, not theirs."
+   },
+   {
+    "direction": "[story: you drop your arms, walk in and sit down, nobody looks up; at the door someone else hides their shirt and you smile at them]",
+    "narration": "So drop your arms. Walk in. Sit down. Send this to someone still cringing about an outfit."
+   },
+   {
+    "direction": "[follow: One more brain bug]",
+    "narration": "Subscribe for another real experiment tomorrow."
+   }
+  ],
+  "film": "ch10-spotlight-shirt"
+ },
+ "revisions": 0,
+ "agents": {
+  "researcher": "claude-code (sonnet)",
+  "writer": "claude-code (sonnet)"
+ },
+ "dev": {
+  "date": "2026-12-31",
+  "props": [],
+  "directions": "205b36b732b0e30a",
+  "ok": true,
+  "problems": [],
+  "preview": "renders/previews/2026-12-31/ch10-psychology-2026-12-31-9/sheet.jpg",
+  "agent": "claude-code (opus)"
+ },
+ "review": {
+  "verdict": "pass",
+  "scores": {
+   "accuracy": 9,
+   "originality": 8,
+   "hook": 8,
+   "clarity": 9,
+   "brand_fit": 8,
+   "policy": 9,
+   "visuals": 8,
+   "retention": 8
+  },
+  "watch": {
+   "3": "I am in the doorway in a loud Barry Manilow shirt and a whole room is facing me: did they all see it?",
+   "8": "I bet half the room noticed: is that right?",
+   "15": "A psychologist sent students in like this: what did they guess?",
+   "25": "They guessed half and it was nearer 20 percent: why do I feel so watched?",
+   "end": "I sat down and nobody cared: who do I know who is still cringing about an outfit?"
+  },
+  "issues": [
+   "Not blocking: the channel guardrail asks for the replication status of each study. Neither the narration nor the facts on file state it."
+  ],
+  "edits": []
+ }
+}

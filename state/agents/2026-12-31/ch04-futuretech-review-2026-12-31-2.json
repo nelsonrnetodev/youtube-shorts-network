@@ -126,5 +126,20 @@
   "researcher": "openai gpt-4.1-mini",
   "writer": "openai gpt-4.1-mini",
   "reviewer": "claude-code (opus)"
+ },
+ "dev": {
+  "date": "2026-12-31",
+  "props": [],
+  "directions": "d1ac03774b7c3db5",
+  "ok": true,
+  "problems": [],
+  "preview": "renders/previews/2026-12-31/ch04-futuretech-2026-12-31-2/sheet.jpg",
+  "agent": "claude-code (opus)"
+ },
+ "result": {
+  "script": "",
+  "problems": [
+   "reviewer did not pass it: None None"
+  ]
  }
 }

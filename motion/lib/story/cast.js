@@ -145,6 +145,6 @@
       const c = (t + seed * 0.37) % 3.4, blink = c < 0.14 ? 1 - Math.sin(c / 0.14 * Math.PI) : 1; eyes.forEach((e, i) => { e.scale.y = Math.max(0.07, m[2] * blink); e.scale.x = 0.9 + 0.1 * m[2]; }); brows.forEach((e, i) => { const s = i ? -1 : 1; e.position.y = 0.118 + m[0]; e.rotation.set(0, s * 0.36, H2 - s * m[1]); });
       const say = talk ? Math.max(0, Math.sin(t * 17) * 0.5 + Math.sin(t * 11.3) * 0.4) : 0; setMouth(m[3], Math.max(m[4], say * 0.7), m[5]); return p;
     };
-    set(POSE.stand(0)); p.mood(0, [[0, o.mood || "calm"]]); root.traverse((x) => { x.userData.person = p; }); return p;
+    set(POSE.stand(0)); p.mood(0, [[0, o.mood || "calm"]]); root.traverse((x) => { x.userData.person = p; }); (S.people = S.people || []).push(p); return p;
   };
 })();

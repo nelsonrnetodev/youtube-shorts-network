@@ -1,0 +1,169 @@
+{
+ "channel": "ch05-history",
+ "date": "2026-12-31",
+ "revisions": 0,
+ "agents": {
+  "researcher": "claude-code (sonnet)",
+  "writer": "claude-code (sonnet)"
+ },
+ "topic": {
+  "working_title": "Why Does a Ball Drop at Midnight in Times Square?",
+  "pillar": "Strange but True",
+  "format": "F3",
+  "hook": "H3",
+  "angle": "When the city banned fireworks over the crowd, the newspaper borrowed a sailors' time signal.",
+  "why_it_works": "A party, a ban, a false fix, and an object everyone has seen that turns out to be a ship clock.",
+  "story": "You are Walter Palmer, chief electrician of the New York Times. Your boss Adolph Ochs has thrown New Year's fireworks from the tower, then the city bans firing them over the crowd. He wants something even bigger. You remember a time ball on the Western Union building. Time balls told ships the exact time. You build a lit 700-pound ball and six men haul it up the flagpole; it drops for the first time on 31 December 1907.",
+  "facts": [
+   {
+    "id": "f1",
+    "claim": "Ochs held New Year's fireworks at the building since 1904.",
+    "source_url": "https://en.wikipedia.org/wiki/Times_Square_Ball",
+    "quote": "expanding upon New Year's fireworks displays he held at the building since 1904"
+   },
+   {
+    "id": "f2",
+    "claim": "The city banned fireworks directly over the crowd for safety, and Ochs wanted a bigger spectacle.",
+    "source_url": "https://en.wikipedia.org/wiki/Times_Square_Ball",
+    "quote": "the city banning the fireworks from being launched directly over the crowd due to safety concerns,"
+   },
+   {
+    "id": "f3",
+    "claim": "Chief electrician Walter F. Palmer suggested a time ball after seeing one on the Western Union building.",
+    "source_url": "https://en.wikipedia.org/wiki/Times_Square_Ball",
+    "quote": "suggested using a time ball , after seeing one used on the Western Union Telegraph Building near Trinity Church."
+   },
+   {
+    "id": "f4",
+    "claim": "Time balls were mainly there so navigators on ships could set their clocks.",
+    "source_url": "https://en.wikipedia.org/wiki/Time_ball",
+    "quote": "balls were principally erected to allow navigators aboard nearby ships to synchronize their marine chronometers"
+   },
+   {
+    "id": "f5",
+    "claim": "The first ball had a hundred bulbs and weighed 700 pounds.",
+    "source_url": "https://en.wikipedia.org/wiki/Times_Square_Ball",
+    "quote": "illuminated by a hundred incandescent light bulbs , weighed 700 pounds (320 kg)"
+   },
+   {
+    "id": "f6",
+    "claim": "Six men hoisted it on the flagpole with rope.",
+    "source_url": "https://en.wikipedia.org/wiki/Times_Square_Ball",
+    "quote": "The ball was hoisted on the building's seventy-foot flagpole with rope by a team of six men."
+   },
+   {
+    "id": "f7",
+    "claim": "The first ball drop was on December 31, 1907.",
+    "source_url": "https://en.wikipedia.org/wiki/Times_Square_Ball",
+    "quote": "The first ever \"ball drop\" was held on December 31, 1907, welcoming the year 1908"
+   }
+  ],
+  "props": []
+ },
+ "draft": {
+  "title": "Your Fireworks Are Banned. Now Beat Them",
+  "question": "Where did the falling ball idea come from?",
+  "answer": "a clock for sailors",
+  "talk": "Fireworks or a falling ball: which would you keep?",
+  "shape": "one-object",
+  "opening": {
+   "kind": "statement",
+   "text": "Your fireworks are banned"
+  },
+  "format": "F3",
+  "hook": "H3",
+  "pillar": "Strange but True",
+  "unique_insight": "The famous New Year's Eve ball was borrowed from a signal that helped ships set their clocks.",
+  "description": "New York, 1907: the city had banned fireworks over the Times Square crowd, and the newspaper's boss wanted something bigger. His electrician had seen a ball on a roof.",
+  "tags": [
+   "history",
+   "times square",
+   "new year's eve",
+   "ball drop",
+   "new york"
+  ],
+  "scenes": [
+   {
+    "direction": "[story: you hold a lit rocket on the newspaper tower's roof over a packed street; an officer with a BANNED sign takes it and pinches out the fuse]",
+    "narration": "The city just banned your New Year fireworks over the crowd."
+   },
+   {
+    "direction": "[story: you light a bulb in your hand; the triangular tower from above; the boss strides in from the stairs and spreads his arms wide]",
+    "narration": "You're the electrician at the New York Times, and your boss wants something bigger."
+   },
+   {
+    "direction": "[story: you unroll a drawing of bigger and bigger rockets, run to the edge, see all the heads below and crush the drawing into a ball]",
+    "narration": "You think of bigger rockets. Not over all those heads."
+   },
+   {
+    "direction": "[story: you toss the paper ball, look across the rooftops, and a ball on a pole drops on the telegraph building]",
+    "narration": "But then you remember something. A ball that drops, on the telegraph building's roof."
+   },
+   {
+    "direction": "[story: iron hoops and ribs close around the flagpole, a hundred bulbs light one by one on your face, and the ball crushes its blocks]",
+    "narration": "So you have a giant one built, with a hundred light bulbs. It weighs 700 pounds."
+   },
+   {
+    "direction": "[story: six men on one rope; with every pull the ball climbs the flagpole]",
+    "narration": "Six men haul it up the flagpole with a rope."
+   },
+   {
+    "direction": "[story: the lit ball high over the triangular tower; the roof clock reaches midnight; the ball slides down past the camera and the faces turn up]",
+    "narration": "31 December 1907. Midnight comes, the ball falls, and the crowd looks up."
+   },
+   {
+    "direction": "[story: the falling ball comes out on a harbour tower, a navigator sets his ship's clock by it; through the clock's face back to you between the rocket and the ball]",
+    "narration": "Your party trick started life as a clock for sailors. Fireworks or a falling ball: which would you keep?"
+   },
+   {
+    "direction": "[follow: Tiny detail, huge ending]",
+    "narration": "Subscribe. Tomorrow, another tiny detail changes everything."
+   }
+  ],
+  "fact_ids": [
+   "f1",
+   "f2",
+   "f3",
+   "f4",
+   "f5",
+   "f6",
+   "f7"
+  ],
+  "film": "ch05-ball-for-sailors"
+ },
+ "dev": {
+  "date": "2026-12-31",
+  "props": [],
+  "directions": "39efbdc9aeb2ecf9",
+  "ok": true,
+  "problems": [],
+  "preview": "renders/previews/2026-12-31/ch05-history-2026-12-31-9/sheet.jpg",
+  "agent": "claude-code (opus)"
+ },
+ "review": {
+  "verdict": "pass",
+  "scores": {
+   "accuracy": 9,
+   "originality": 8,
+   "hook": 9,
+   "clarity": 8,
+   "brand_fit": 9,
+   "policy": 9,
+   "visuals": 8,
+   "retention": 8
+  },
+  "watch": {
+   "3": "The fuse is pinched out: what do you do now with a packed street waiting?",
+   "8": "The boss wants something bigger: what can beat fireworks?",
+   "15": "Rockets are out, and a ball drops on another roof: why would a ball do that?",
+   "25": "Six men haul 700 pounds up a pole: will it work at midnight?",
+   "end": "The ball turns red over a harbour and the clock explains it; then I pick rocket or ball."
+  },
+  "issues": [
+   "29.75-29.85 s: the caption crosses your face as the camera tilts to the crowd. Not blocking.",
+   "36.03-36.06 s: about 0.05 s of empty roof between the clock and the ball. Not blocking.",
+   "The narration has 114 words against a target of 77-108. Not blocking."
+  ],
+  "edits": []
+ }
+}

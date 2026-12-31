@@ -138,5 +138,23 @@
   "researcher": "openai gpt-4.1-mini",
   "writer": "openai gpt-4.1-mini",
   "reviewer": "claude-code (opus)"
+ },
+ "dev": {
+  "date": "2026-12-31",
+  "props": [
+   "jetliner",
+   "search-computer"
+  ],
+  "directions": "80405cbecb1db5a1",
+  "ok": true,
+  "problems": [],
+  "preview": "renders/previews/2026-12-31/ch03-business-2026-12-31-1/sheet.jpg",
+  "agent": "claude-code (opus)"
+ },
+ "result": {
+  "script": "",
+  "problems": [
+   "reviewer did not pass it: None None"
+  ]
  }
 }

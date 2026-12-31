@@ -1,0 +1,190 @@
+{
+ "channel": "ch02-engineering",
+ "date": "2026-12-31",
+ "topic": {
+  "working_title": "Why Does a Cork Need a Cage?",
+  "pillar": "Everyday Objects",
+  "format": "F2",
+  "hook": "H1",
+  "angle": "The little wire cage is a muzzle that holds the cork against the pressure of the bubbles.",
+  "why_it_works": "Everyone has untwisted one; the reason is a violent history of bursting bottles and flying corks.",
+  "story": "At a party you peel the foil off a sparkling wine bottle and find a wire cage over the cork. You guess decoration. But the pressure inside is strong; bottles once burst in cellars and corks blew out; cord, then steel wire, held them.",
+  "facts": [
+   {
+    "id": "f1",
+    "claim": "A muselet is a wire cage that keeps the cork from coming out under pressure.",
+    "source_url": "https://en.wikipedia.org/wiki/Muselet",
+    "quote": "to prevent the cork from emerging under the pressure of the carbonated contents."
+   },
+   {
+    "id": "f2",
+    "claim": "The name comes from the French for to muzzle.",
+    "source_url": "https://en.wikipedia.org/wiki/Muselet",
+    "quote": "It derives its name from the French museler, to muzzle."
+   },
+   {
+    "id": "f3",
+    "claim": "The pressure in a champagne bottle is six bar (90 psi).",
+    "source_url": "https://en.wikipedia.org/wiki/Champagne",
+    "quote": "The six-bar (90 psi) pressure"
+   },
+   {
+    "id": "f4",
+    "claim": "Early cellar workers wore iron masks against bursting bottles.",
+    "source_url": "https://en.wikipedia.org/wiki/Champagne",
+    "quote": "cellar workers had to wear a heavy iron mask to prevent injury from spontaneously bursting bottles."
+   },
+   {
+    "id": "f5",
+    "claim": "Cellars routinely lost 20 to 90 percent of bottles in chain reactions.",
+    "source_url": "https://en.wikipedia.org/wiki/Champagne",
+    "quote": "The disturbance caused by one bottle exploding could cause a chain reaction, with it being routine for cellars to lose 20–90% of their bottles"
+   },
+   {
+    "id": "f6",
+    "claim": "Before wire, corks were restrained with cord; Jacquesson introduced steel wire in 1844.",
+    "source_url": "https://en.wikipedia.org/wiki/Muselet",
+    "quote": "In 1844, Adolphe Jacquesson invented the more secure method involving steel wire"
+   },
+   {
+    "id": "f7",
+    "claim": "Holding the cork and rotating the bottle eases the stopper out and stops it flying.",
+    "source_url": "https://en.wikipedia.org/wiki/Champagne",
+    "quote": "the bottle is opened by holding the cork and rotating the bottle at an angle in order to ease out the stopper."
+   },
+   {
+    "id": "f8",
+    "claim": "Cord was used to restrain corks before wire.",
+    "source_url": "https://en.wikipedia.org/wiki/Muselet",
+    "quote": "a method of restraining the corks using cord was developed."
+   },
+   {
+    "id": "f9",
+    "claim": "The cage is normally covered by foil.",
+    "source_url": "https://en.wikipedia.org/wiki/Muselet",
+    "quote": "They are normally covered by a metal foil envelope."
+   },
+   {
+    "id": "f10",
+    "claim": "Early stoppers could blow out of the bottle.",
+    "source_url": "https://en.wikipedia.org/wiki/Muselet",
+    "quote": "This method proved inconsistent either from leaking or blowing out of the stopper"
+   }
+  ],
+  "props": []
+ },
+ "draft": {
+  "title": "Why Does a Cork Need a Cage?",
+  "question": "Why is there a cage on the cork?",
+  "answer": "to muzzle the cork",
+  "talk": "Loud pop or quiet sigh: which do you want?",
+  "shape": "one-object",
+  "opening": {
+   "kind": "question",
+   "text": "Why is this cork caged?"
+  },
+  "format": "F2",
+  "hook": "H1",
+  "pillar": "Everyday Objects",
+  "unique_insight": "The wire cage on a sparkling wine cork is literally named after a muzzle.",
+  "description": "A party, a bottle of bubbly, and a tiny wire cage over the cork. It goes back to the days when bottles burst in cellars and corks would not stay put.",
+  "tags": [
+   "engineering",
+   "champagne",
+   "how it works",
+   "muselet",
+   "invention"
+  ],
+  "scenes": [
+   {
+    "direction": "[story: at a party of adults, you peel the foil off a sparkling wine bottle and find a tiny wire cage gripping the cork]",
+    "narration": "You peel off the foil, and a cage grips the cork."
+   },
+   {
+    "direction": "[story: you shrug, smile and start untwisting the wire loop while friends wait with empty glasses]",
+    "narration": "Just decoration, you guess. You start untwisting it."
+   },
+   {
+    "direction": "[story: a friend clamps your hand and presses your thumb on the cork; arrows push up inside the cutaway bottle]",
+    "narration": "Then your friend stops you. Behind that cork: 90 pounds per square inch."
+   },
+   {
+    "direction": "[story: an old stone cellar, a worker in a heavy iron mask walks between racks as a bottle bursts]",
+    "narration": "Long ago, bottles burst in cellars. Workers wore heavy iron masks."
+   },
+   {
+    "direction": "[story: one burst sets off the next along the racks, bottles breaking in a chain]",
+    "narration": "One blast could set off the next. Cellars routinely lost 20 to 90 percent."
+   },
+   {
+    "direction": "[story: a stopper pops out of a bottle; the worker ties the next cork down with cord]",
+    "narration": "But corks escaped too. So people tied them down with cord."
+   },
+   {
+    "direction": "[story: 1844, a man twists steel wire around a cork and it stays put]",
+    "narration": "In 1844, a man used steel wire instead. That was more secure."
+   },
+   {
+    "direction": "[story: back at the party, the cage comes off, your hand holds the cork, you turn the bottle away from people and ease it out]",
+    "narration": "Its French name explains it: it's there to muzzle the cork. Loud pop or quiet sigh: which do you want?"
+   },
+   {
+    "direction": "[follow: Opened up daily]",
+    "narration": "Subscribe, and we open up another machine tomorrow."
+   }
+  ],
+  "fact_ids": [
+   "f1",
+   "f2",
+   "f3",
+   "f4",
+   "f5",
+   "f6",
+   "f8",
+   "f9",
+   "f10",
+   "f7"
+  ],
+  "film": "ch02-cork-cage"
+ },
+ "revisions": 0,
+ "agents": {
+  "researcher": "claude-code (sonnet)",
+  "writer": "claude-code (sonnet)"
+ },
+ "dev": {
+  "date": "2026-12-31",
+  "props": [],
+  "directions": "02d5e6fa1819d7e2",
+  "ok": true,
+  "problems": [],
+  "preview": "renders/previews/2026-12-31/ch02-engineering-2026-12-31-9/sheet.jpg",
+  "agent": "claude-code (opus)"
+ },
+ "review": {
+  "verdict": "pass",
+  "scores": {
+   "accuracy": 9,
+   "originality": 8,
+   "hook": 8,
+   "clarity": 9,
+   "brand_fit": 8,
+   "policy": 9,
+   "visuals": 8,
+   "retention": 8
+  },
+  "watch": {
+   "3": "Why would a cork need a cage?",
+   "8": "I guessed decoration; the friend's grab says that is wrong.",
+   "15": "90 psi, then a man in an iron mask: how bad did it get?",
+   "25": "The corks still fly: what finally held them?",
+   "end": "The cork becomes a muzzled dog and the name lands; then I pick pop or sigh."
+  },
+  "issues": [
+   "36.18-36.19 s: the muzzle ring over the dog's nose disappears in one frame as the cage starts to rise; small, not blocking. Could scale out over 0.1 s.",
+   "36.29-36.42 s: the friend's hand covers part of your right eye while the cage goes up; in front of the face, not through it. Not blocking.",
+   "36.46-36.5 s: the wire tail loop crosses in front of the dog's cheek as the cage moves away. Not blocking."
+  ],
+  "edits": []
+ }
+}

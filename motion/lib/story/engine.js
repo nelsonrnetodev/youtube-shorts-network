@@ -168,15 +168,26 @@
   window.STORY = (fn) => makers.push(fn);
   F.start = () => {
     out = document.getElementById("film"); ctx = out.getContext("2d");
-    root.clear();   // built again once the fonts are in: signs and wooden letters are cut from them
+    root.clear(); S.people = [];   // built again once the fonts are in: signs and wooden letters are cut from them
     if (!gl) { const c = document.createElement("canvas"); gl = new T.WebGLRenderer({ canvas: c, antialias: true, preserveDrawingBuffer: true, powerPreference: "high-performance" }); gl.setPixelRatio(1); gl.setSize(Math.round(W * RES), Math.round(H * RES), false);
     gl.shadowMap.enabled = true; gl.shadowMap.type = T.BasicShadowMap; gl.outputColorSpace = T.SRGBColorSpace; S.gl = gl; }
     try { film = makers[0](S, q); if (film.look) Object.assign(S, film.look); } catch (e) { F.fail("story", e); film = { camera: [{ t: 0, at: [0, 1, 0], d: 6 }], update() {} }; }
     S.film = film; F.render(0);
   };
+  /** a head never turns from one frame to the next: a film may hand person.look() a new target at once, so the turn of every head is the
+   *  average over the quarter second around this moment. Only the clock decides it, so any frame can be drawn on its own, in any order. */
+  const Q0 = new T.Quaternion(), heads = () => (S.people || []).map((p) => p.neck.quaternion.clone());
+  const pose = (t) => {
+    if (!film.update) return; const N = (S.people || []).length; if (!N) return film.update(t);
+    const H = 0.12, ks = [-3, 3], got = new Map(); for (const k of ks) { film.update(F.clamp(t + k * H / 3, 0, D.total - 0.001)); got.set(k, heads()); }
+    film.update(t); got.set(0, heads()); const now = got.get(0), still = now.every((h, i) => h.angleTo(got.get(-3)[i]) < 0.03 && h.angleTo(got.get(3)[i]) < 0.03); if (still) return;
+    for (const k of [-2, -1, 1, 2]) { film.update(F.clamp(t + k * H / 3, 0, D.total - 0.001)); got.set(k, heads()); } film.update(t);
+    S.people.forEach((p, i) => { Q0.set(0, 0, 0, 0); for (const [k, L] of got) { const h = L[i], w = (4 - Math.abs(k)) * (h.dot(now[i]) < 0 ? -1 : 1); Q0.x += h.x * w; Q0.y += h.y * w; Q0.z += h.z * w; Q0.w += h.w * w; } p.neck.quaternion.copy(Q0.normalize()); });
+  }; S.pose = pose;
+  let drawn = -9;   // a film may look at the camera: it is set before the pose, so a frame after a jump equals the same frame drawn in order
   F.render = (t) => {
     if (!film) return; t = F.clamp(t, 0, D.total - 0.001); F.now = t;
-    try { film.update && film.update(t); S.camera(typeof film.camera === "function" ? film.camera(t) : film.camera, t); if (film.after) film.after(t); sky.position.copy(cam.position); root.updateMatrixWorld(true); gl.render(scene, cam); } catch (e) { F.fail("frame", e); }
+    try { const look = () => S.camera(typeof film.camera === "function" ? film.camera(t) : film.camera, t); if (film.update && Math.abs(t - drawn) > 0.05) film.update(t); drawn = t; look(); pose(t); look(); if (film.after) film.after(t); sky.position.copy(cam.position); root.updateMatrixWorld(true); gl.render(scene, cam); } catch (e) { F.fail("frame", e); }
     const g = ctx; g.setTransform(1, 0, 0, 1, 0, 0); g.globalAlpha = 1; g.imageSmoothingQuality = "high"; g.drawImage(gl.domElement, 0, 0, W, H);
     try {
       const gr = g.createLinearGradient(0, 1180, 0, H); gr.addColorStop(0, "rgba(6,8,18,0)"); gr.addColorStop(1, `rgba(6,8,18,${film.shade == null ? 0.42 : film.shade})`); g.fillStyle = gr; g.fillRect(0, 1180, W, H - 1180);

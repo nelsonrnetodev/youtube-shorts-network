@@ -1,0 +1,116 @@
+{
+ "channel": "ch09-horror",
+ "date": "2026-12-31",
+ "topic": {
+  "working_title": "The hat in the closed ballroom",
+  "pillar": "Liminal Places",
+  "format": "F2",
+  "hook": "H4",
+  "angle": "Ezra clears a closed ballroom; when he counts the stopped clock down, a second voice counts with him and a party hat comes closer.",
+  "why_it_works": "One hat the viewer can track, and a clock that waits for a last guest.",
+  "props": [],
+  "facts": [],
+  "premise": "Ezra Vale is hired to take down decorations in a closed ballroom whose clock stopped one minute before midnight.",
+  "wrong_detail": "A second voice counts with him.",
+  "twist": "The party was waiting for its last guest, him, so midnight could come."
+ },
+ "draft": {
+  "title": "Someone Counts Down With Me in the Empty Ballroom",
+  "question": "Why did the clock stop before midnight?",
+  "answer": "the last guest",
+  "talk": "Would you sit down and let them have it?",
+  "shape": "log",
+  "opening": {
+   "kind": "statement",
+   "text": "Somebody else is counting"
+  },
+  "format": "F2",
+  "hook": "H4",
+  "pillar": "Liminal Places",
+  "unique_insight": "The party never ended because midnight is waiting for one late guest to sit down.",
+  "description": "Fiction. Ezra Vale is taking down the decorations in a closed ballroom when a second voice joins his countdown. Original story.",
+  "tags": [
+   "horror",
+   "scary stories",
+   "short horror",
+   "ballroom",
+   "creepy"
+  ],
+  "fact_ids": [],
+  "scenes": [
+   {
+    "direction": "[story: an empty ballroom with balloons and streamers; a gold party hat alone on a far table]",
+    "narration": "In this closed ballroom, a party hat keeps moving closer."
+   },
+   {
+    "direction": "[story: Ezra pulls down a balloon, looks up at the clock at one minute to midnight and starts counting]",
+    "narration": "I'm Ezra Vale. The clock stopped before midnight, so I count."
+   },
+   {
+    "direction": "[story: his mouth and a second breath of fog beside an empty table; the hat on the far table]",
+    "narration": "Ten. Nine. Someone counts with me. Just an echo, I think."
+   },
+   {
+    "direction": "[story: the hat now sits one table nearer]",
+    "narration": "Then I see the hat. It's one table closer."
+   },
+   {
+    "direction": "[story: Ezra says one number, claps his hand over his mouth; the second fog keeps coming]",
+    "narration": "So I say eight, and stop. But it says seven."
+   },
+   {
+    "direction": "[story: the hat on the chair right beside him]",
+    "narration": "Six. Five. The hat is on the chair beside me."
+   },
+   {
+    "direction": "[story: the mirror wall: every chair filled with guests in hats; one guest pulls out the only empty chair]",
+    "narration": "In the mirror, every chair is full but one. A man pulls it out."
+   },
+   {
+    "direction": "[story: the mirror guests all turn to Ezra, the hat held out; the clock hand trembles at one minute to midnight]",
+    "narration": "Midnight is waiting for the last guest. Would you sit down and let them have it?"
+   },
+   {
+    "direction": "[follow: Count with me]",
+    "narration": "Subscribe, so I don't count alone tomorrow."
+   }
+  ],
+  "film": "ch09-last-guest"
+ },
+ "revisions": 0,
+ "agents": {
+  "researcher": "claude-code (sonnet)",
+  "writer": "claude-code (sonnet)"
+ },
+ "dev": {
+  "date": "2026-12-31",
+  "props": [],
+  "directions": "00045718e9a4e0e3",
+  "ok": true,
+  "problems": [],
+  "preview": "renders/previews/2026-12-31/ch09-horror-2026-12-31-9/sheet.jpg",
+  "agent": "claude-code (opus)"
+ },
+ "review": {
+  "verdict": "pass",
+  "scores": {
+   "accuracy": 9,
+   "originality": 9,
+   "hook": 9,
+   "clarity": 9,
+   "brand_fit": 9,
+   "policy": 9,
+   "visuals": 8,
+   "retention": 8
+  },
+  "watch": {
+   "3": "Stays: a big party hat, a man behind it, and a balloon passes: the hat has moved.",
+   "8": "Stays: Ezra, the stopped clock, he will count.",
+   "15": "Stays: a second voice counts from the mirror and the hat is a table closer.",
+   "25": "Stays: he stops at eight, it goes on to five, and the mirror shows every chair full.",
+   "end": "Stays: the hat floats beside him and is held by the man in the mirror; the clock stands at one minute to midnight and the question hangs."
+  },
+  "issues": [],
+  "edits": []
+ }
+}

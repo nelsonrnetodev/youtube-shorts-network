@@ -1,0 +1,155 @@
+{
+ "channel": "ch01-space",
+ "date": "2026-12-31",
+ "revisions": 0,
+ "agents": {
+  "researcher": "claude-code (sonnet)",
+  "writer": "claude-code (sonnet)"
+ },
+ "topic": {
+  "working_title": "When Is Midnight on the Space Station?",
+  "pillar": "Mission Minute",
+  "format": "F2",
+  "hook": "H2",
+  "angle": "On the station the Sun rises 16 times a day, so midnight comes from an agreed clock, not the sky.",
+  "why_it_works": "Everyday stake (when do we toast?), visible sunrises, a false guess, a clock as the answer.",
+  "story": "You are an astronaut on the station on New Year's Eve with a juice toast ready. You wait for a dark sky to mean midnight, but the Sun keeps rising and setting, 16 times a day. The answer is the clock on the wall: the station keeps UTC, London's clock.",
+  "facts": [
+   {
+    "id": "f1",
+    "claim": "In 24 hours the station makes 16 orbits, with 16 sunrises and sunsets.",
+    "source_url": "https://www.nasa.gov/international-space-station/space-station-facts-and-figures/",
+    "quote": "In 24 hours, the space station makes 16 orbits of Earth, traveling through 16 sunrises and sunsets."
+   },
+   {
+    "id": "f2",
+    "claim": "The station operates on Coordinated Universal Time (UTC).",
+    "source_url": "https://en.wikipedia.org/wiki/International_Space_Station",
+    "quote": "The ISS operates on Coordinated Universal Time (UTC)."
+   },
+   {
+    "id": "f3",
+    "claim": "Station midnight is midnight UTC, also known as GMT, in London.",
+    "source_url": "https://www.nasa.gov/blogs/spacestation/2014/12/31/happy-new-year-16-times-on-space-station/",
+    "quote": "midnight by the Universal Time Clock (UTC), also known as Greenwich Mean Time (GMT), in London."
+   },
+   {
+    "id": "f4",
+    "claim": "The Expedition 42 crew planned to celebrate with fruit juice toasts.",
+    "source_url": "https://www.nasa.gov/blogs/spacestation/2014/12/31/happy-new-year-16-times-on-space-station/",
+    "quote": "say they plan to celebrate with fruit juice toasts."
+   },
+   {
+    "id": "f5",
+    "claim": "The crew was scheduled to be asleep but could stay up, with New Year's Day off.",
+    "source_url": "https://www.nasa.gov/blogs/spacestation/2014/12/31/happy-new-year-16-times-on-space-station/",
+    "quote": "The crew is scheduled to be in its sleep shift, but may elect to stay up late since it has a day off planned for New Year’s Day."
+   }
+  ],
+  "props": []
+ },
+ "draft": {
+  "title": "16 Sunrises a Day. So When Is New Year in Space?",
+  "question": "When is midnight on the space station?",
+  "answer": "London's midnight",
+  "talk": "Would you toast once, or all 16 times?",
+  "shape": "one-object",
+  "opening": {
+   "kind": "question",
+   "text": "Which night is midnight?"
+  },
+  "format": "F2",
+  "hook": "H2",
+  "pillar": "Mission Minute",
+  "unique_insight": "When the Sun rises 16 times a day, midnight has to come from a clock, not the sky.",
+  "description": "You are on the space station waiting to toast the New Year, and the Sun keeps coming back. The answer to when midnight happens is not out the window.",
+  "tags": [
+   "space",
+   "space station",
+   "astronauts",
+   "new year",
+   "time in space"
+  ],
+  "scenes": [
+   {
+    "direction": "[story: the astronaut at the window with a juice pouch as the Sun comes up over Earth]",
+    "narration": "You wait for New Year in space, and the Sun comes up."
+   },
+   {
+    "direction": "[story: the astronaut holds up the juice and watches for darkness]",
+    "narration": "Your juice toast is ready. Midnight is dark, you think, so you wait."
+   },
+   {
+    "direction": "[story: dark outside, the cup is raised, then the Sun bursts back]",
+    "narration": "The Sun sets. You lift your juice. Then it rises again."
+   },
+   {
+    "direction": "[story: the station racing round Earth, day and night flicking past]",
+    "narration": "You're circling Earth so fast that you get 16 sunrises a day."
+   },
+   {
+    "direction": "[story: the astronaut lowers the juice, puzzled, light and dark crossing the face]",
+    "narration": "But the sky can't help. Which night gets the toast?"
+   },
+   {
+    "direction": "[story: the astronaut turns from the window and floats to a clock on the wall]",
+    "narration": "So you turn away from the window and float over to a clock."
+   },
+   {
+    "direction": "[story: the whole crew gathers round the same clock while the window changes]",
+    "narration": "The whole station follows one agreed time, whatever the sky is doing."
+   },
+   {
+    "direction": "[story: the clock hits twelve, a small London clock tower on the globe below, the crew toasts]",
+    "narration": "So you toast at London's midnight, light or dark outside. Would you toast once, or all 16 times?"
+   },
+   {
+    "direction": "[follow: Next stop: tomorrow]",
+    "narration": "Subscribe. Tomorrow, another trip off the planet."
+   }
+  ],
+  "fact_ids": [
+   "f1",
+   "f2",
+   "f3",
+   "f4",
+   "f5"
+  ],
+  "film": "ch01-sixteen-sunrises"
+ },
+ "dev": {
+  "date": "2026-12-31",
+  "props": [],
+  "directions": "fb5631f350e71d8e",
+  "ok": true,
+  "problems": [],
+  "preview": "renders/previews/2026-12-31/ch01-space-2026-12-31-9/sheet.jpg",
+  "agent": "claude-code (opus)"
+ },
+ "review": {
+  "verdict": "pass",
+  "scores": {
+   "accuracy": 9,
+   "originality": 8,
+   "hook": 9,
+   "clarity": 9,
+   "brand_fit": 9,
+   "policy": 9,
+   "visuals": 8,
+   "retention": 8
+  },
+  "watch": {
+   "3": "Why the Sun is coming up when you are waiting for midnight, and whether you will turn the right way up",
+   "8": "Whether the dark that is about to fall is the midnight you are waiting for",
+   "15": "How midnight can exist at all if the Sun keeps coming back this fast",
+   "25": "What happens when the hands of the racing clock reach twelve, and whose twelve it is",
+   "end": "Whether you would toast once or all 16 times"
+  },
+  "issues": [
+   "Minor: at 16.2-16.8 s the caption 'day.' touches the two lowest suns of the ring.",
+   "Minor: at 24.7-25.1 s the woman in teal enters cropped by the right edge and the end of the caption crosses her head.",
+   "Minor: at 18.5-19 s the face is the darkest of the film, still readable."
+  ],
+  "edits": []
+ }
+}

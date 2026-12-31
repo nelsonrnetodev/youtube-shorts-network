@@ -138,5 +138,22 @@
   "researcher": "openai gpt-4.1-mini",
   "writer": "openai gpt-4.1-mini",
   "reviewer": "claude-code (opus)"
+ },
+ "dev": {
+  "date": "2026-12-31",
+  "props": [
+   "mercury"
+  ],
+  "directions": "805a36b2ce7ba6c1",
+  "ok": true,
+  "problems": [],
+  "preview": "renders/previews/2026-12-31/ch01-space-2026-12-31-1/sheet.jpg",
+  "agent": "claude-code (opus)"
+ },
+ "result": {
+  "script": "",
+  "problems": [
+   "reviewer did not pass it: None None"
+  ]
  }
 }

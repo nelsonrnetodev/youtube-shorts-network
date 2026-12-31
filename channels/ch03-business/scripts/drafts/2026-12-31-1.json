@@ -1,0 +1,198 @@
+{
+ "channel": "ch03-business",
+ "date": "2026-12-31",
+ "topic": {
+  "working_title": "Buy a Vacuum, Fly to America",
+  "pillar": "Fatal Decisions",
+  "format": "F1",
+  "hook": "H2",
+  "angle": "Hoover offered two US flights for a small purchase, betting that people would not claim them.",
+  "why_it_works": "You would have done it too; the trap springs on the company.",
+  "story": "In a British shop you see: spend £100 on Hoover, get two flights to America worth about £600. You buy a cleaner you do not need. Hoover expects you to give up at the forms, but crowds do not; far more apply than planned and the company cannot deliver.",
+  "facts": [
+   {
+    "id": "f1",
+    "claim": "US tickets worth about £600 could apparently be had for spending just £100.",
+    "source_url": "https://en.wikipedia.org/wiki/Hoover_free_flights_promotion",
+    "quote": "the airline tickets held an approximate retail value of £600 and could apparently be obtained for an outlay of just £100."
+   },
+   {
+    "id": "f2",
+    "claim": "Hoover counted on customers being put off by the difficult application.",
+    "source_url": "https://en.wikipedia.org/wiki/Hoover_free_flights_promotion",
+    "quote": "as well as being deterred from completing the difficult application process, and not meeting its exact terms."
+   },
+   {
+    "id": "f3",
+    "claim": "The receipt and application had to be mailed within 14 days.",
+    "source_url": "https://en.wikipedia.org/wiki/Hoover_free_flights_promotion",
+    "quote": "they had to mail in their receipt along with their application within 14 days of making their purchase."
+   },
+   {
+    "id": "f4",
+    "claim": "Some buyers did not even return to collect their purchase.",
+    "source_url": "https://en.wikipedia.org/wiki/Hoover_free_flights_promotion",
+    "quote": "Consumers were increasingly purchasing the cheapest products available to satisfy the £100 requirement, sometimes not even returning to pick up their order."
+   },
+   {
+    "id": "f5",
+    "claim": "Hoover expected 50,000 applications and got around 300,000.",
+    "source_url": "https://en.wikipedia.org/wiki/Hoover_free_flights_promotion",
+    "quote": "Hoover had estimated that it would receive 50,000 applications, but the final total was around 300,000."
+   },
+   {
+    "id": "f6",
+    "claim": "Customers who did not get tickets protested and sued; the case ran to 1998.",
+    "source_url": "https://en.wikipedia.org/wiki/Hoover_free_flights_promotion",
+    "quote": "Public response was vocal and resulted in protests and an extended court case that continued until 1998."
+   },
+   {
+    "id": "f7",
+    "claim": "The European business was eventually sold to a competitor, Candy.",
+    "source_url": "https://en.wikipedia.org/wiki/Hoover_free_flights_promotion",
+    "quote": "The European branch of the company was eventually sold to one of its competitors, Candy"
+   },
+   {
+    "id": "f8",
+    "claim": "Hoover cancelled the ticket promotion after people had already bought and applied.",
+    "source_url": "https://en.wikipedia.org/wiki/Hoover_free_flights_promotion",
+    "quote": "Hoover cancelled the ticket promotion after consumers had already bought the products and filled in forms applying for millions of pounds' worth of tickets."
+   },
+   {
+    "id": "f9",
+    "claim": "The European business never recovered from the losses and the scandal.",
+    "source_url": "https://en.wikipedia.org/wiki/Hoover_free_flights_promotion",
+    "quote": "having never recovered from the losses, the promotion, and the subsequent scandal."
+   },
+   {
+    "id": "f10",
+    "claim": "After the first step, a registration form had to be returned within 14 days.",
+    "source_url": "https://en.wikipedia.org/wiki/Hoover_free_flights_promotion",
+    "quote": "Hoover then sent back a registration form which needed to be completed and returned within 14 days."
+   },
+   {
+    "id": "f11",
+    "claim": "The promotion was run by Hoover's British division in late 1992 and offered two tickets to the United States.",
+    "source_url": "https://en.wikipedia.org/wiki/Hoover_free_flights_promotion",
+    "quote": "was a marketing promotion run by the British division of the Hoover Company in late 1992."
+   }
+  ],
+  "props": []
+ },
+ "draft": {
+  "title": "Buy a Vacuum, Fly to America. What Went Wrong?",
+  "question": "What did two free flights cost Hoover?",
+  "answer": "its European business",
+  "talk": "If you only wanted the flights, do they owe you?",
+  "shape": "one-object",
+  "opening": {
+   "kind": "statement",
+   "text": "A vacuum with free flights"
+  },
+  "format": "F1",
+  "hook": "H2",
+  "pillar": "Fatal Decisions",
+  "unique_insight": "A promotion that counts on people giving up can collapse when they do not.",
+  "description": "In 1992 Hoover offered British shoppers two free flights with a purchase. Far more people took up the offer than the company expected.",
+  "tags": [
+   "business",
+   "hoover",
+   "marketing fail",
+   "promotion",
+   "brands"
+  ],
+  "scenes": [
+   {
+    "direction": "[story: in a British shop you hug a vacuum cleaner; its hose lifts two plane tickets like a trunk and a toy plane circles you]",
+    "narration": "This vacuum cleaner comes with two flights to America."
+   },
+   {
+    "direction": "[story: you put 100 pounds on the counter while the hose waves the two tickets at you]",
+    "narration": "It's 1992. Spend 100 pounds on Hoover, get flights worth about 600."
+   },
+   {
+    "direction": "[story: you push the cleaner home, next door; the envelope with your receipt flies up to the office above your kitchen, and a form longer than your table comes back]",
+    "narration": "So you buy it. Mail the receipt within 14 days. Then another form."
+   },
+   {
+    "direction": "[story: upstairs the manager leans back over a tiny pile, sure you will quit; your envelope lands on it anyway]",
+    "narration": "Hoover is counting on many people giving up."
+   },
+   {
+    "direction": "[story: next door a queue fills the shop; a shopper pays, takes only the receipt and leaves the cleaner on the counter]",
+    "narration": "But the crowd keeps coming. Some don't even collect their cleaner."
+   },
+   {
+    "direction": "[story: one neat pile on the manager's desk, then a mountain of envelopes that lifts desk and manager through the roof]",
+    "narration": "Hoover expected 50,000 applications. About 300,000 arrive."
+   },
+   {
+    "direction": "[story: the manager throws a giant stamp down into your kitchen; CANCELLED hits the poster, the toy plane falls off; you hold the receipt]",
+    "narration": "Then the company cancels the ticket offer. You've already paid."
+   },
+   {
+    "direction": "[story: buyers raise their cleaners in the street, a court gavel knocks the company sign loose, a crane lifts the whole office away; you are left hugging the cleaner]",
+    "narration": "Buyers protest and sue. And Hoover ends up losing its European business. If you only wanted the flights, do they owe you?"
+   },
+   {
+    "direction": "[follow: One decision a day]",
+    "narration": "Subscribe for another costly decision tomorrow."
+   }
+  ],
+  "fact_ids": [
+   "f1",
+   "f2",
+   "f3",
+   "f4",
+   "f5",
+   "f6",
+   "f7",
+   "f8",
+   "f9",
+   "f10",
+   "f11"
+  ],
+  "film": "ch03-free-flights"
+ },
+ "revisions": 0,
+ "agents": {
+  "researcher": "claude-code (sonnet)",
+  "writer": "claude-code (sonnet)"
+ },
+ "dev": {
+  "date": "2026-12-31",
+  "props": [],
+  "directions": "59f137b0d6d3a5c5",
+  "ok": true,
+  "problems": [],
+  "preview": "renders/previews/2026-12-31/ch03-business-2026-12-31-9/sheet.jpg",
+  "agent": "claude-code (opus)"
+ },
+ "review": {
+  "verdict": "pass",
+  "scores": {
+   "accuracy": 9,
+   "originality": 8,
+   "hook": 8,
+   "clarity": 8,
+   "brand_fit": 8,
+   "policy": 9,
+   "visuals": 8,
+   "retention": 8
+  },
+  "watch": {
+   "3": "Two flights with a vacuum cleaner: what is the catch?",
+   "8": "600 pounds of flights for 100: how can the company afford it?",
+   "15": "The form is longer than the table: is that the trick?",
+   "25": "50,000 expected and envelopes everywhere: how many came?",
+   "end": "The office is lifted away as SOLD and I am asked whether the buyers were owed anything."
+  },
+  "issues": [
+   "28.45-28.72 s: the stamp is out of frame while the camera drops; it returns in clear view and the hit reads well. Not blocking.",
+   "28.8-29.2 s: the right end of the stamp is cut by the frame edge while it hangs in front of the poster. Not blocking.",
+   "17.5-17.7 s: the caption crosses the HOOVER sign for a moment. Not blocking.",
+   "Policy was first scored 8 with no issue behind it; rechecked rule by rule (sourced claims about a named company, plain-type name with no logo, invented manager, true title, no advice) and corrected to 9."
+  ],
+  "edits": []
+ }
+}
