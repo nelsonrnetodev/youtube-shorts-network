@@ -1,0 +1,14 @@
+{
+ "source": "OpenAI gpt-4o-mini-tts, stock voice 'alloy'",
+ "provider": "openai",
+ "model": "gpt-4o-mini-tts",
+ "voice": "alloy",
+ "timing_source": "transcription",
+ "characters": 656,
+ "cache": "data/narration/57a590d0a227e7d6.raw.mp3",
+ "kind": "ai_voice",
+ "script": "/home/runner/work/youtube-shorts-network/youtube-shorts-network/channels/ch04-futuretech/scripts/auto/2026-12-31-1-a-road-made-of-solar-panels-what-happened-to-it.md",
+ "duration_s": 44.73,
+ "engine": "OpenMotion story engine (three.js r180, P-48)",
+ "inputs_sha": "7614b470fc91d9b6caaf6f0b43c97266275a427b2512a07f86fbcfb751aaf1d9"
+}
