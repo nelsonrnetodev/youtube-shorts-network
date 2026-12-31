@@ -1,0 +1,14 @@
+{
+ "source": "OpenAI gpt-4o-mini-tts, stock voice 'fable'",
+ "provider": "openai",
+ "model": "gpt-4o-mini-tts",
+ "voice": "fable",
+ "timing_source": "transcription",
+ "characters": 659,
+ "cache": "data/narration/a8478063f1c79ea8.raw.mp3",
+ "kind": "ai_voice",
+ "script": "/home/runner/work/youtube-shorts-network/youtube-shorts-network/channels/ch05-history/scripts/auto/2026-12-31-1-your-fireworks-are-banned-now-beat-them.md",
+ "duration_s": 43.73,
+ "engine": "OpenMotion story engine (three.js r180, P-48)",
+ "inputs_sha": "5adf8170f3e5c43efb90bf647f8703b82d4626037d904be33b94ecfefa092eaa"
+}
