@@ -1,0 +1,14 @@
+{
+ "source": "OpenAI gpt-4o-mini-tts, stock voice 'cedar'",
+ "provider": "openai",
+ "model": "gpt-4o-mini-tts",
+ "voice": "cedar",
+ "timing_source": "transcription",
+ "characters": 602,
+ "cache": "data/narration/1683ab5ebca096d3.raw.mp3",
+ "kind": "ai_voice",
+ "script": "/home/runner/work/youtube-shorts-network/youtube-shorts-network/channels/ch03-business/scripts/auto/2026-12-31-1-buy-a-vacuum-fly-to-america-what-went-wrong.md",
+ "duration_s": 37.4,
+ "engine": "OpenMotion story engine (three.js r180, P-48)",
+ "inputs_sha": "12dd5e4fa2af2ff41a7d6d22e97af579e17fb9f3d0854a969da2257fb11e28cc"
+}
