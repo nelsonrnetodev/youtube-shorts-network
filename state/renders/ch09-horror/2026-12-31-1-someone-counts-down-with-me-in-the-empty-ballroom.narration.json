@@ -1,0 +1,14 @@
+{
+ "source": "OpenAI gpt-4o-mini-tts, stock voice 'ballad'",
+ "provider": "openai",
+ "model": "gpt-4o-mini-tts",
+ "voice": "ballad",
+ "timing_source": "transcription",
+ "characters": 508,
+ "cache": "data/narration/f043378cc448c320.raw.mp3",
+ "kind": "ai_voice",
+ "script": "/home/runner/work/youtube-shorts-network/youtube-shorts-network/channels/ch09-horror/scripts/auto/2026-12-31-1-someone-counts-down-with-me-in-the-empty-ballroom.md",
+ "duration_s": 44.53,
+ "engine": "OpenMotion story engine (three.js r180, P-48)",
+ "inputs_sha": "0ae0745b4d2b487229499b296c8a113ab4e1a4d735b30b92c95eb39a457d9872"
+}
