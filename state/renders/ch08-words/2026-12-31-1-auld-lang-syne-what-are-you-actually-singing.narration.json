@@ -1,0 +1,14 @@
+{
+ "source": "OpenAI gpt-4o-mini-tts, stock voice 'shimmer'",
+ "provider": "openai",
+ "model": "gpt-4o-mini-tts",
+ "voice": "shimmer",
+ "timing_source": "transcription",
+ "characters": 593,
+ "cache": "data/narration/8be62f8759d5cf6f.raw.mp3",
+ "kind": "ai_voice",
+ "script": "/home/runner/work/youtube-shorts-network/youtube-shorts-network/channels/ch08-words/scripts/auto/2026-12-31-1-auld-lang-syne-what-are-you-actually-singing.md",
+ "duration_s": 43.97,
+ "engine": "OpenMotion story engine (three.js r180, P-48)",
+ "inputs_sha": "b604f3ae2a3c15be11b6a1e97cb0de6b94b92fb4b9ac88887bad4cc43551cfb5"
+}
