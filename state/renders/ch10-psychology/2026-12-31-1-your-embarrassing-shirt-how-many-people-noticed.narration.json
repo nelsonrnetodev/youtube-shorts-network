@@ -1,0 +1,14 @@
+{
+ "source": "OpenAI gpt-4o-mini-tts, stock voice 'marin'",
+ "provider": "openai",
+ "model": "gpt-4o-mini-tts",
+ "voice": "marin",
+ "timing_source": "transcription",
+ "characters": 612,
+ "cache": "data/narration/b164992b3701cd7e.raw.mp3",
+ "kind": "ai_voice",
+ "script": "/home/runner/work/youtube-shorts-network/youtube-shorts-network/channels/ch10-psychology/scripts/auto/2026-12-31-1-your-embarrassing-shirt-how-many-people-noticed.md",
+ "duration_s": 40.73,
+ "engine": "OpenMotion story engine (three.js r180, P-48)",
+ "inputs_sha": "fec504421872c3d159ba5357462414345e8316a1bb3fcfaa5e65e15e9c72c123"
+}
