@@ -1,0 +1,134 @@
+{
+ "channel": "ch08-words",
+ "date": "2027-01-01",
+ "topic": {
+  "working_title": "Why Does Your Calendar Start on Sunday?",
+  "pillar": "Phrase Origins",
+  "format": "F1",
+  "hook": "H4",
+  "angle": "The week’s start day in English calendars comes from ancient religious and cultural journeys across languages and empires.",
+  "why_it_works": "It reveals a hidden numeric and cultural story behind something everyone uses daily—a calendar. The topic is familiar but the origin surprising, fitting the audience’s curiosity about everyday words and phrases.",
+  "props": [
+   {
+    "id": "calendar-page",
+    "new": true,
+    "what": "A single calendar sheet showing Sunday as the first day and Saturday last",
+    "look": "A rectangular sheet with a grid of seven columns representing days, Sunday marked with a slightly bigger top-left cell",
+    "moves": "The highlight moves from Sunday across to Saturday to show the week's flow"
+   },
+   {
+    "id": "sun-icon",
+    "new": true,
+    "what": "A stylized sun symbol representing Sunday’s etymology from the Sun god",
+    "look": "A round sun with rays extending, simple silhouette resembling a historical icon",
+    "moves": "The sun glows softly then dims in a loop"
+   },
+   {
+    "id": "jester-cap",
+    "new": false,
+    "what": "Used to mark playful commentary or a humorous reveal",
+    "look": "Classic pointed jester hat with bells",
+    "moves": "Wobbles lightly when appearing"
+   }
+  ],
+  "facts": [
+   {
+    "id": "f1",
+    "claim": "In AD 321, Emperor Constantine the Great decreed a seven-day week in the Roman Empire, including making Sunday a public holiday.",
+    "source_url": "https://en.wikipedia.org/wiki/Week",
+    "quote": "In AD 321, Emperor Constantine the Great decreed a seven-day week in the Roman Empire, including making Sunday a public holiday. This spread across Europe, then the rest of the world."
+   },
+   {
+    "id": "f2",
+    "claim": "The International Organization for Standardization (ISO) uses Monday as the first day of the week in its ISO week date system through ISO 8601.",
+    "source_url": "https://en.wikipedia.org/wiki/Week",
+    "quote": "The International Organization for Standardization uses Monday as the first day of the week in its ISO week date system through the international ISO 8601 standard."
+   },
+   {
+    "id": "f3",
+    "claim": "Most of America, South and Southeast Asia, and southern Africa count Sunday as the first day of the week.",
+    "source_url": "https://en.wikipedia.org/wiki/Week",
+    "quote": "Most of America, South and Southeast Asia, and southern Africa count Sunday as the first day of the week."
+   },
+   {
+    "id": "f4",
+    "claim": "In English, the days of the week use Germanic equivalents of the Roman names, apart from Saturday, which had no equivalent.",
+    "source_url": "https://en.wikipedia.org/wiki/Week",
+    "quote": "In English, the days use Germanic equivalents of the Roman names, apart from Saturday, which had no equivalent: Sunday ..."
+   }
+  ]
+ },
+ "draft": {
+  "title": "Why Does Your Calendar Start on Sunday?",
+  "question": "Why does the calendar week begin on Sunday?",
+  "answer": "It’s a Roman tradition",
+  "talk": "Pass this to someone who swears Monday is first.",
+  "shape": "backwards",
+  "opening": {
+   "kind": "number",
+   "text": "7-day week from AD 321"
+  },
+  "format": "F1",
+  "hook": "H4",
+  "pillar": "Phrase Origins",
+  "unique_insight": "The first day on calendars traces back to Emperor Constantine’s decree in ancient Rome.",
+  "description": "Discover why most English calendars start the week on Sunday, tracing it back to ancient empires and cultural shifts.",
+  "tags": [
+   "calendar",
+   "weekdays",
+   "etymology",
+   "history",
+   "language"
+  ],
+  "fact_ids": [
+   "f1",
+   "f3",
+   "f4"
+  ],
+  "scenes": [
+   {
+    "direction": "[word: Sunday | first day?]",
+    "narration": "Why does your calendar start on Sunday? It hides a number—7 days long."
+   },
+   {
+    "direction": "[scene: calendar-page ; draw=calendar-page]",
+    "narration": "Look: Sunday sits bright at the top-left, the week flows from there to Saturday."
+   },
+   {
+    "direction": "[word: Sunday | named for the Sun ; draw=sun-icon]",
+    "narration": "Sunday means Sun’s day, named after an ancient Sun god."
+   },
+   {
+    "direction": "[scene: roman empire ; draw=ship]",
+    "narration": "But the real reason goes back to AD 321, when Rome’s Emperor Constantine made Sunday a public holiday."
+   },
+   {
+    "direction": "[word: Constantine | Roman emperor]",
+    "narration": "His decree fixed the seven-day week across an empire stretching continents."
+   },
+   {
+    "direction": "[scene: world map ; draw=harbor]",
+    "narration": "That Roman tradition traveled far. Today, much of America, Asia, and Africa still count Sunday first."
+   },
+   {
+    "direction": "[word: English | Germanic days]",
+    "narration": "English days use Germanic versions of Roman names, except for Saturday."
+   },
+   {
+    "direction": "[reveal: a Roman tradition ; word=Sunday ; mark=first]",
+    "narration": "So the week starts Sunday, for a reason older than most calendars. It’s a Roman tradition."
+   },
+   {
+    "direction": "[follow: Next word: tomorrow]",
+    "narration": "Subscribe. Tomorrow, another word takes you on a trip through time."
+   }
+  ]
+ },
+ "review": {},
+ "revisions": 0,
+ "agents": {
+  "researcher": "openai gpt-4.1-mini",
+  "writer": "openai gpt-4.1-mini",
+  "reviewer": "claude-code (opus)"
+ }
+}

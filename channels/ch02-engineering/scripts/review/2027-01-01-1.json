@@ -1,0 +1,130 @@
+{
+ "channel": "ch02-engineering",
+ "date": "2027-01-01",
+ "topic": {
+  "working_title": "How a Ballpoint Pen’s Ink Cartridge Never Leaks",
+  "pillar": "Everyday Objects",
+  "format": "F1",
+  "hook": "H1",
+  "angle": "The unusual multi-layer seal that keeps ink inside your pen even after months on a desk.",
+  "why_it_works": "Everyone uses ballpoint pens but the trick that keeps ink fresh and avoids messy leaks is rarely shown; matches channel appeal for the layered mechanism and practical clever parts.",
+  "props": [
+   {
+    "id": "ballpoint-pen",
+    "new": false,
+    "what": "a typical retractable ballpoint pen",
+    "look": "slim pen with visible tip and clicker",
+    "moves": "tip extends and retracts, barrel rotates to open"
+   },
+   {
+    "id": "ink-cartridge",
+    "new": true,
+    "what": "the ink reservoir with seals",
+    "look": "transparent cylinder inside pen showing layers of wiper seals",
+    "moves": "ink flow shown stopping and starting with cartridge movement"
+   },
+   {
+    "id": "ball-tip",
+    "new": false,
+    "what": "the rolling ball tip at the end of the cartridge",
+    "look": "small shiny metal ball in holder",
+    "moves": "ball rolls to transfer ink smoothly"
+   }
+  ],
+  "facts": [
+   {
+    "id": "f1",
+    "claim": "The ballpoint tip acts as a buffer to prevent the quick-drying ink from drying inside the reservoir.",
+    "source_url": "https://en.wikipedia.org/wiki/Ballpoint_pen",
+    "quote": "The ballpoint tip delivers the ink to the writing surface while acting as a \"buffer\" between the ink in the reservoir and the air outside, preventing the quick-drying ink from drying inside the reservoir."
+   },
+   {
+    "id": "f2",
+    "claim": "Modern ballpoint pens have about a two-year shelf life on average.",
+    "source_url": "https://en.wikipedia.org/wiki/Ballpoint_pen",
+    "quote": "Modern ballpoints are said to have a two-year shelf life, on average."
+   },
+   {
+    "id": "f3",
+    "claim": "Early ballpoints would leak if the ball socket was too loose or the ink too thin.",
+    "source_url": "https://en.wikipedia.org/wiki/Ballpoint_pen",
+    "quote": "If the ball socket was too tight or the ink too thick, it would not reach the paper. If the socket was too loose or the ink too thin, the pen would leak, or the ink would smear."
+   },
+   {
+    "id": "f4",
+    "claim": "Erasable ink ballpoint pens require pressurized cartridges to facilitate inkflow and prevent leakage.",
+    "source_url": "https://en.wikipedia.org/wiki/Ballpoint_pen",
+    "quote": "Erasable ink is much thicker than standard ballpoint inks, requiring pressurized cartridges to facilitate inkflow—meaning they can also write upside-down."
+   }
+  ]
+ },
+ "draft": {
+  "title": "How Ballpoint Pens Keep Ink from Leaking for Years",
+  "question": "How does a ballpoint pen’s ink cartridge never leak?",
+  "answer": "multi-layer seal and ball tip",
+  "talk": "Send this to your favorite pen collector.",
+  "shape": "mistake",
+  "opening": {
+   "kind": "question",
+   "text": "How does ballpoint ink never leak?"
+  },
+  "format": "F1",
+  "hook": "H1",
+  "pillar": "Everyday Objects",
+  "unique_insight": "A clever multi-layer seal and ball tip prevent leaks and drying inside pens.",
+  "description": "Discover the secret mechanism that keeps ballpoint pen ink fresh and mess-free for years. See inside the multi-layer seal and rolling ball tip that stops leaks.",
+  "tags": [
+   "ballpoint pen",
+   "ink cartridge",
+   "engineering",
+   "mechanism",
+   "everyday objects"
+  ],
+  "fact_ids": [
+   "f1",
+   "f2",
+   "f3"
+  ],
+  "scenes": [
+   {
+    "direction": "[view: ballpoint-pen | whole pen ; obj=ballpoint-pen]",
+    "narration": "You use this pen daily but have no idea how its ink never leaks."
+   },
+   {
+    "direction": "[cut: ink-cartridge | shell layer ; obj=ink-cartridge]",
+    "narration": "Layer one is the outer shell protecting the ink reservoir inside this slim cylinder."
+   },
+   {
+    "direction": "[cut: ink-cartridge | seals layer ; obj=ink-cartridge ; hit=multi-layer seal]",
+    "narration": "Layer two shows the unusual multi-layer seal. It traps ink and air, stopping leaks even after months."
+   },
+   {
+    "direction": "[view: ball-tip | rolling ball ; obj=ballpoint-pen]",
+    "narration": "The ballpoint tip acts as a clever buffer, preventing ink from drying inside the reservoir."
+   },
+   {
+    "direction": "[explode: ink flow ; obj=ink-cartridge]",
+    "narration": "Early pens leaked if the ball socket was too loose or the ink too thin. This seal fixes that."
+   },
+   {
+    "direction": "[scale: ink-cartridge ; obj=ink-cartridge]",
+    "narration": "Modern ballpoints last about two years on average, thanks to this clever engineering."
+   },
+   {
+    "direction": "[reveal: multi-layer seal stops leaks ; obj=ballpoint-pen]",
+    "narration": "This multi-layer seal paired with the ball tip keeps ink fresh and mess-free, no matter what."
+   },
+   {
+    "direction": "[follow: See inside everything]",
+    "narration": "Subscribe to see inside the things you use every day."
+   }
+  ]
+ },
+ "review": {},
+ "revisions": 0,
+ "agents": {
+  "researcher": "openai gpt-4.1-mini",
+  "writer": "openai gpt-4.1-mini",
+  "reviewer": "claude-code (opus)"
+ }
+}

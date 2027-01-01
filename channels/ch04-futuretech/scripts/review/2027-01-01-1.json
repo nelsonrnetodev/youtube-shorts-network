@@ -1,0 +1,127 @@
+{
+ "channel": "ch04-futuretech",
+ "date": "2027-01-01",
+ "topic": {
+  "working_title": "How Brain-Computer Interfaces Decode Intentions",
+  "pillar": "Human Interfaces",
+  "format": "F1",
+  "hook": "Scientists can read some brain patterns. The meter says: early prototype.",
+  "angle": "BCIs translate neural signals into machine commands but require complex decoding and calibration.",
+  "why_it_works": "Sensors detect electrical brain activity linked to specific intentions, but noisy signals and individual variability make high-accuracy control difficult today.",
+  "props": [
+   {
+    "id": "brain",
+    "new": false,
+    "what": "3D schematic of brain electrical activity",
+    "look": "Colorful patterns flowing across brain regions",
+    "moves": "Patterns pulse in response to a command intention"
+   },
+   {
+    "id": "screen",
+    "new": false,
+    "what": "Cursor controlled by BCI",
+    "look": "Simple cursor on a blank screen moving in response to brain signals",
+    "moves": "Cursor moves as brain activity changes"
+   }
+  ],
+  "facts": [
+   {
+    "id": "f1",
+    "claim": "A brain-computer interface (BCI) measures brain activity and translates it into useful outputs allowing interaction with a system such as a computer or robotic limb.",
+    "source_url": "https://en.wikipedia.org/wiki/Brain%E2%80%93computer_interface",
+    "quote": "A brain–computer interface ( BCI ), sometimes called a brain–machine interface ( BMI ), is a system that measures brain activity and translates it into functionally useful outputs, allowing interaction with an external or internal system, most commonly a computer or robotic limb."
+   },
+   {
+    "id": "f2",
+    "claim": "BCIs decode neural motor cortex signals by recording from groups of neurons and using these to control external devices.",
+    "source_url": "https://en.wikipedia.org/wiki/Brain%E2%80%93computer_interface",
+    "quote": "Several groups have been able to capture complex brain motor cortex signals by recording from neural ensembles (groups of neurons) and using these to control external devices."
+   },
+   {
+    "id": "f3",
+    "claim": "Invasive BCIs require surgery to implant electrodes under the scalp to increase accuracy but may cause side effects like scar tissue obstructing brain signals.",
+    "source_url": "https://en.wikipedia.org/wiki/Brain%E2%80%93computer_interface",
+    "quote": "Invasive BCI requires surgery to implant electrodes under the scalp for accessing brain signals. The main advantage is to increase accuracy. Downsides include side effects from the surgery, including scar tissue that can obstruct brain signals , or the body potentially rejecting the implanted electrod."
+   },
+   {
+    "id": "f4",
+    "claim": "BCIs require complex decoding and calibration to translate neural signals into actuator movements for control of prosthetic devices.",
+    "source_url": "https://en.wikipedia.org/wiki/Brain%E2%80%93computer_interface",
+    "quote": "Nicolelis and colleagues demonstrated that large neural ensembles can predict arm position. This work allowed BCIs to read arm movement intentions and translate them into actuator movements."
+   }
+  ]
+ },
+ "draft": {
+  "title": "How Brain-Computer Interfaces Decode Intentions",
+  "question": "Why can’t BCIs perfectly control devices yet?",
+  "answer": "Noisy signals and complex decoding",
+  "talk": "Would you trust a cursor controlled by your thoughts?",
+  "shape": "countdown",
+  "opening": {
+   "kind": "statement",
+   "text": "Scientists can read some brain patterns"
+  },
+  "format": "F1",
+  "hook": "H1",
+  "pillar": "Human Interfaces",
+  "unique_insight": "Decoding brain signals into commands needs complex calibration and noise filtering",
+  "description": "Brain-computer interfaces translate neural activity into commands but face noisy signals and decoding challenges. We explain how they work and their current readiness.",
+  "tags": [
+   "brain-computer interface",
+   "neural decoding",
+   "human interfaces",
+   "prototype tech"
+  ],
+  "fact_ids": [
+   "f1",
+   "f2",
+   "f3",
+   "f4"
+  ],
+  "scenes": [
+   {
+    "direction": "[device: brain | colorful pulses ; obj=brain ; hit=brain patterns]",
+    "narration": "Scientists can read some brain patterns. These are electrical signals from brain regions."
+   },
+   {
+    "direction": "[device: brain | pulses linked to intention ; obj=brain]",
+    "narration": "Sensors detect activity linked to your intentions, like moving a cursor or limb."
+   },
+   {
+    "direction": "[device: screen | cursor controlled by brain ; obj=screen]",
+    "narration": "BCIs translate these signals to control devices, moving a cursor on a screen."
+   },
+   {
+    "direction": "[bars: 1 | complex decoding challenges | 1 | noisy signals ; unit=none]",
+    "narration": "But there's a catch. Brain signals are noisy and vary a lot by person."
+   },
+   {
+    "direction": "[device: brain | electrode implants ; obj=brain]",
+    "narration": "More accurate BCIs implant electrodes under the scalp, improving signal quality."
+   },
+   {
+    "direction": "[bars: 1 | scar tissue risk | 1 | signal loss problem ; unit=none]",
+    "narration": "Surgery risks scar tissue that blocks signals, causing long-term problems."
+   },
+   {
+    "direction": "[device: screen | cursor moves with effort ; obj=screen]",
+    "narration": "So decoding and calibration must be complex and ongoing for reliable control."
+   },
+   {
+    "direction": "[meter: Prototype ; stages=Idea,Lab,Pilot,Scale,Everyday]",
+    "narration": "Public evidence shows BCIs are early prototypes, promising but far from everyday use."
+   },
+   {
+    "direction": "[follow: Brain in control]",
+    "narration": "Subscribe, and we test another future tomorrow."
+   }
+  ]
+ },
+ "review": {},
+ "revisions": 0,
+ "agents": {
+  "researcher": "openai gpt-4.1-mini",
+  "writer": "openai gpt-4.1-mini",
+  "reviewer": "claude-code (opus)"
+ }
+}

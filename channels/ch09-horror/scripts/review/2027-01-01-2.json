@@ -1,0 +1,103 @@
+{
+ "channel": "ch09-horror",
+ "date": "2027-01-01",
+ "topic": {
+  "working_title": "You Hear the Elevator Bell at 3:12 a.m.",
+  "pillar": "Liminal Places",
+  "format": "F2",
+  "hook": "H4",
+  "premise": "Ezra is alone in an office building's elevator late at night. The panel shows no floors above five, but at 3:12 a.m. the bell rings and an unlit button for floor seven suddenly glows.",
+  "wrong_detail": "An elevator button lights up for a floor that does not exist on the building plans.",
+  "twist": "When the elevator doors open, it reveals an endless corridor stretching into darkness, suggesting the building extends beyond its known dimension.",
+  "why_it_works": "Elevators and unknown floors are a classic horror setting that can be made unique with a liminal twist. The claustrophobia of an elevator combined with surreal architecture supports psychological dread. The visual focus on the panel and the threshold offers a strong visual anchor.",
+  "props": [
+   {
+    "id": "elevator-panel",
+    "new": true,
+    "what": "A retro elevator floor panel with buttons from 1 to 5, and a mysterious unlit button at the bottom.",
+    "look": "Metallic panel with worn-out numbers, a small bell icon above the floor seven button.",
+    "moves": "Floor seven button flickers to life exactly at 3:12 a.m."
+   },
+   {
+    "id": "door-threshold",
+    "new": true,
+    "what": "Elevator doors that open onto a pitch-black long hallway with no visible end.",
+    "look": "Reflective metal doors parting to reveal darkness with dim light above the corridor.",
+    "moves": "Doors slide open slowly; a faint ambient hum comes from the darkness."
+   },
+   {
+    "id": "clock-digital",
+    "new": true,
+    "what": "A digital clock inside the elevator showing 3:12 a.m. in red digits.",
+    "look": "Small digital LED display with red seven-segment digits.",
+    "moves": "Hours and minutes change until stopping precisely at 3:12 a.m."
+   }
+  ]
+ },
+ "draft": {
+  "title": "You Hear the Elevator Bell at 3:12 a.m.",
+  "question": "What lies behind the unlit elevator button?",
+  "answer": "An endless corridor",
+  "talk": "Would you step into the unknown with me?",
+  "shape": "object",
+  "opening": {
+   "kind": "statement",
+   "text": "A button for a floor that doesn't exist"
+  },
+  "format": "F2",
+  "hook": "H4",
+  "pillar": "Liminal Places",
+  "unique_insight": "The elevator reveals a hidden dimension beyond the building's known floors",
+  "description": "Ezra Vale encounters an impossible floor button lighting up at 3:12 a.m. in an empty office building elevator—what he finds beyond changes everything.",
+  "tags": [
+   "elevator",
+   "liminal spaces",
+   "psychological horror",
+   "3:12 a.m."
+  ],
+  "fact_ids": [
+   "f1"
+  ],
+  "scenes": [
+   {
+    "direction": "[closer: The elevator-panel ; obj=elevator-panel ; note=a mysterious button]",
+    "narration": "The elevator panel shows floors one through five. Then, at exactly 3:12 a.m., the button for floor seven flickers alive."
+   },
+   {
+    "direction": "[clock: 3:12 | digital elevator clock ; hit=3:12 a.m.]",
+    "narration": "A small red digital clock clicks to 3:12 a.m., the moment the impossible begins."
+   },
+   {
+    "direction": "[scene: Inside the elevator | metal walls ; view=panel ; figure=none ; light=lamp]",
+    "narration": "My name is Ezra Vale. I’m alone in this office building late at night. The elevator should only go five floors up."
+   },
+   {
+    "direction": "[closer: Elevator doors opening ; obj=door-threshold]",
+    "narration": "The elevator doors slide open slowly, revealing what shouldn’t be there — a pitch-black hallway stretching endlessly."
+   },
+   {
+    "direction": "[scene: Endless dark corridor | faint light above ; view=hallway ; figure=none ; light=dim]",
+    "narration": "The corridor goes on without end. No ceiling, no walls that match the building plans I know."
+   },
+   {
+    "direction": "[closer: The floor seven button ; obj=elevator-panel ; note=impossible floor]",
+    "narration": "That button wasn’t part of the building. But I pressed it. Now I’m here. So why?"
+   },
+   {
+    "direction": "[reveal: I’m still waiting for the elevator. ; view=door-threshold ; match=impossible floor ; series=Ezra Vale · You Hear the Elevator Bell]",
+    "narration": "The elevator never left. This corridor isn’t behind those doors. It exists somewhere else. And I’m still waiting."
+   },
+   {
+    "direction": "[follow: Subscribe for more]",
+    "narration": "Subscribe. Tomorrow night, I’ll tell you what’s beyond the endless hallway."
+   }
+  ]
+ },
+ "review": {},
+ "revisions": 0,
+ "agents": {
+  "researcher": "openai gpt-4.1-mini",
+  "writer": "openai gpt-4.1-mini",
+  "reviewer": "claude-code (opus)"
+ }
+}

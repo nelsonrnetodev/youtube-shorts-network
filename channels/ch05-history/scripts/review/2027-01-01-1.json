@@ -1,0 +1,130 @@
+{
+ "channel": "ch05-history",
+ "date": "2027-01-01",
+ "topic": {
+  "working_title": "The Emu War: Australia’s Bird Battle",
+  "pillar": "Strange but True",
+  "format": "F3",
+  "hook": "H3",
+  "angle": "In 1932, Australia deployed soldiers with machine guns to fight emus—and the birds won.",
+  "why_it_works": "Its absurdity and humor draw viewers in, and the bizarre but documented event fits perfectly within the channel’s ‘Strange but True’ pillar.",
+  "props": [
+   {
+    "id": "emu",
+    "new": true,
+    "what": "Stylized emu birds in a swarm",
+    "look": "Tall, flightless birds with textured feathers, long legs and necks",
+    "moves": "Emus move in a loose flock stampeding across the screen"
+   },
+   {
+    "id": "portrait",
+    "new": false,
+    "what": "Portrait of Major G.P.W. Meredith, who led the military operation",
+    "look": "Serious military officer style portrait in vintage black and white",
+    "moves": "Zoom slightly during narration"
+   }
+  ],
+  "facts": [
+   {
+    "id": "f1",
+    "claim": "The Emu War was a 1932 military operation by the Australian Army to cull emus damaging farmland.",
+    "source_url": "https://en.wikipedia.org/wiki/Emu_War",
+    "quote": "The Emu War (or Great Emu War) was a nuisance wildlife management operation undertaken by the Australian Army in late 1932. The so-called 'war' was started in an attempt to cull emus damaging farmland in the Campion district within the Wheatbelt of Western Australia."
+   },
+   {
+    "id": "f2",
+    "claim": "The operation lasted from 2 November to 10 December 1932.",
+    "source_url": "https://en.wikipedia.org/wiki/Emu_War",
+    "quote": "Date 2 November – 10 December 1932 (1 month, 1 week and 1 day)"
+   },
+   {
+    "id": "f3",
+    "claim": "The operation had minimal impact on the overall emu population despite confirmed kills.",
+    "source_url": "https://en.wikipedia.org/wiki/Emu_War",
+    "quote": "Outcome Minimal impact on the overall emu population. Casualties 986 emus confirmed killed."
+   },
+   {
+    "id": "f4",
+    "claim": "Emus were described as 'like tanks' and very hard to kill by the military commander.",
+    "source_url": "https://en.wikipedia.org/wiki/Emu_War",
+    "quote": "Individual emus proved surprisingly hard to kill, being compared to \"tanks\" by the Australian commander."
+   },
+   {
+    "id": "f5",
+    "claim": "The military eventually abandoned the cull due to ineffective results and public sympathy for emus.",
+    "source_url": "https://en.wikipedia.org/wiki/Emu_War",
+    "quote": "The attacks aroused both ridicule of the military and sympathy for the emus, and eventually the attempted cull was abandoned."
+   }
+  ]
+ },
+ "draft": {
+  "title": "When Australia Went to War with Emus — and Lost",
+  "question": "Who really won the Emu War?",
+  "answer": "The emus",
+  "talk": "Would you have sent soldiers to fight birds?",
+  "shape": "quiz",
+  "opening": {
+   "kind": "statement",
+   "text": "Australia's unusual war with birds"
+  },
+  "format": "F3",
+  "hook": "H3",
+  "pillar": "Strange but True",
+  "unique_insight": "Australia's military used machine guns against emus but failed spectacularly",
+  "description": "In 1932, Australia sent soldiers with machine guns to cull emus damaging farmland. Despite confirmed kills, the emus proved extremely resilient, and public sympathy forced the military to quit.",
+  "tags": [
+   "Australia",
+   "Emu War",
+   "Strange History",
+   "Military Failures"
+  ],
+  "fact_ids": [
+   "f1",
+   "f2",
+   "f3",
+   "f4",
+   "f5"
+  ],
+  "scenes": [
+   {
+    "direction": "[plate: Emu swarm | flock of emus advance ; draw=emu]",
+    "narration": "In 1932, Australia went to war with emus. Yes, birds."
+   },
+   {
+    "direction": "[stamp: November 1932 | the 'Emu War' begins ; draw=portrait]",
+    "narration": "From November to December, soldiers with machine guns tried to stop emus ruining farms."
+   },
+   {
+    "direction": "[plate: Major G.P.W. Meredith | military leader ; draw=portrait]",
+    "narration": "Led by Major Meredith, the military launched this unusual operation."
+   },
+   {
+    "direction": "[plate: Emus described as \"tanks\" | tough to kill ; draw=emu]",
+    "narration": "Emus proved extremely tough. Meredith called them ‘like tanks.’"
+   },
+   {
+    "direction": "[telex: 986 emus killed | minimal overall impact ; draw=document ; head=Death toll]",
+    "narration": "They killed 986 emus, but it barely affected the population."
+   },
+   {
+    "direction": "[split: Military abandons the cull | sympathy for emus rises ; a=portrait ; b=emu]",
+    "narration": "Then sympathy for the birds grew. The army gave up."
+   },
+   {
+    "direction": "[reveal: The emus won the war ; mark=emu]",
+    "narration": "In the end, the emus won. An unexpected triumph in a bird battle."
+   },
+   {
+    "direction": "[follow: More tiny moments]",
+    "narration": "Subscribe for the next minute that changed history."
+   }
+  ]
+ },
+ "review": {},
+ "revisions": 0,
+ "agents": {
+  "researcher": "openai gpt-4.1-mini",
+  "writer": "openai gpt-4.1-mini",
+  "reviewer": "claude-code (opus)"
+ }
+}

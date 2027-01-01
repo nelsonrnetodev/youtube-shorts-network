@@ -1,0 +1,130 @@
+{
+ "channel": "ch08-words",
+ "date": "2027-01-01",
+ "topic": {
+  "working_title": "The Word 'Quarantine' Hides a Number",
+  "pillar": "Everyday Words",
+  "format": "F1",
+  "hook": "H4",
+  "angle": "The word 'quarantine' literally means 'forty days' reflecting medieval health measures.",
+  "why_it_works": "Combines a topical global interest in health with linguistic surprise on a very common word, engaging learners and trivia fans alike.",
+  "props": [
+   {
+    "id": "hourglass",
+    "new": false,
+    "what": "A classic hourglass representing time, especially forty days",
+    "look": "Two glass bulbs connected, with sand slowly falling",
+    "moves": "Sand flows down during the video, emphasizing passage of time"
+   },
+   {
+    "id": "plague-doctor-mask",
+    "new": true,
+    "what": "A stylized plague doctor’s mask to evoke historical quarantine times",
+    "look": "Beaked mask silhouette, historical style with straps",
+    "moves": "Mask fades in and glides slightly as if worn by a shadow figure"
+   },
+   {
+    "id": "salt-sack",
+    "new": false,
+    "what": "Referencing quarantine’s medieval port origins where salt was common cargo",
+    "look": "A tied cloth sack",
+    "moves": "Slight shake as if cargo is settling"
+   }
+  ],
+  "facts": [
+   {
+    "id": "f1",
+    "claim": "The word 'quarantine' comes from a Venetian language term meaning 'forty days'.",
+    "source_url": "https://en.wikipedia.org/wiki/Quarantine",
+    "quote": "The word quarantine comes from quarantena or quarantaine , meaning \"forty days\", used in the Venetian language in the 14th and 15th centuries and also in France."
+   },
+   {
+    "id": "f2",
+    "claim": "In 1377, a thirty-day isolation period called the trentino was first imposed in Ragusa (modern Dubrovnik).",
+    "source_url": "https://en.wikipedia.org/wiki/Quarantine",
+    "quote": "The quarantena followed the trentino , or \"thirty-day isolation\" period, first imposed in 1377 in the Republic of Ragusa , Dalmatia (modern Dubrovnik in Croatia)."
+   },
+   {
+    "id": "f3",
+    "claim": "In 1448, the Venetian Senate extended the waiting period from thirty to forty days, creating the term 'quarantine'.",
+    "source_url": "https://en.wikipedia.org/wiki/Quarantine",
+    "quote": "In 1448 the Venetian Senate prolonged the waiting period to 40 days, thus giving birth to the term \"quarantine\"."
+   },
+   {
+    "id": "f4",
+    "claim": "Dubrovnik was the first city in Europe to set up sites where ship personnel were held for up to 40 days.",
+    "source_url": "https://en.wikipedia.org/wiki/Quarantine",
+    "quote": "Dubrovnik was the first city in Europe to set up quarantine sites such as the Lazzarettos of Dubrovnik where arriving ship personnel were held for up to 40 days."
+   }
+  ]
+ },
+ "draft": {
+  "title": "Why 'Quarantine' Means 40 Days, Literally",
+  "question": "What number does 'quarantine' hide?",
+  "answer": "Forty days",
+  "talk": "Send this to someone who waits patiently.",
+  "shape": "countdown",
+  "opening": {
+   "kind": "number",
+   "text": "40 days"
+  },
+  "format": "F1",
+  "hook": "H4",
+  "pillar": "Everyday Words",
+  "unique_insight": "The word quarantine literally means 'forty days' from medieval health rules",
+  "description": "The word 'quarantine' comes from a Venetian term meaning 'forty days', reflecting medieval isolation rules for ships. This video traces its journey through history and language.",
+  "tags": [
+   "quarantine",
+   "etymology",
+   "everyday words",
+   "language history",
+   "medieval"
+  ],
+  "fact_ids": [
+   "f1",
+   "f3",
+   "f4"
+  ],
+  "scenes": [
+   {
+    "direction": "[word: quarantena | forty days ; hit=forty days ; gloss=time ; draw=hourglass]",
+    "narration": "Quarantine hides a number in plain sight. It literally means forty days."
+   },
+   {
+    "direction": "[scene: medieval port harbor ; draw=harbor,salt-sack]",
+    "narration": "Back in the 14th century, European ports kept ships waiting in isolation."
+   },
+   {
+    "direction": "[scene: Ragusa harbor ; draw=ship]",
+    "narration": "The first city to isolate ships this long was Dubrovnik, once called Ragusa."
+   },
+   {
+    "direction": "[scene: Venetian senate chamber ; draw=contract]",
+    "narration": "Then in 1448, Venice made it official—forty days became the rule."
+   },
+   {
+    "direction": "[word: quarantena | forty days ; mark=quaran ; draw=hourglass]",
+    "narration": "They named it quarantena, from the Venetian word meaning forty days."
+   },
+   {
+    "direction": "[scene: plague doctor mask fades in ; draw=plague-doctor-mask]",
+    "narration": "This kept illnesses from spreading by watching for forty days."
+   },
+   {
+    "direction": "[reveal: forty days ; word=quarantine ; mark=quaran]",
+    "narration": "So quarantine means exactly what it says: forty days of safe pause."
+   },
+   {
+    "direction": "[follow: More word journeys]",
+    "narration": "Subscribe. Tomorrow, another word’s secret travels will surprise you."
+   }
+  ]
+ },
+ "review": {},
+ "revisions": 0,
+ "agents": {
+  "researcher": "openai gpt-4.1-mini",
+  "writer": "openai gpt-4.1-mini",
+  "reviewer": "claude-code (opus)"
+ }
+}

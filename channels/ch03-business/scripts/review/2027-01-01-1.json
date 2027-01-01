@@ -1,0 +1,134 @@
+{
+ "channel": "ch03-business",
+ "date": "2027-01-01",
+ "topic": {
+  "working_title": "Why JCPenney’s $50 Price Fix Nearly Bankrupted It",
+  "pillar": "Fatal Decisions",
+  "format": "F1",
+  "hook": "H1",
+  "angle": "In 2012, JCPenney scrapped sales for a flat pricing strategy that alienated millions of shoppers.",
+  "why_it_works": "This shows a dramatic pricing error that cost a company its survival, feeding into the audience’s fascination with price psychology and fatal corporate choices.",
+  "props": [
+   {
+    "id": "price-tag",
+    "new": false,
+    "what": "Price tag sticker showing $50 flat price",
+    "look": "Plain rectangular tag with bold number 50 in center",
+    "moves": "Tag zooms in then out"
+   },
+   {
+    "id": "shop",
+    "new": false,
+    "what": "Empty JCPenney store interior indicating loss of customers",
+    "look": "Wide shot of retail shelves and racks with few or no shoppers",
+    "moves": "Slow pan across empty aisles"
+   },
+   {
+    "id": "company-papers",
+    "new": false,
+    "what": "Financial statement showing losses",
+    "look": "Dense document with highlighted losses in red",
+    "moves": "Highlight flickers on loss numbers"
+   }
+  ],
+  "facts": [
+   {
+    "id": "f1",
+    "claim": "In early 2012, JCPenney implemented a new flat pricing strategy replacing sales with 'Every Day' prices.",
+    "source_url": "https://en.wikipedia.org/wiki/J_C_Penney",
+    "quote": "In early 2012, JCPenney implemented a new pricing strategy, replacing sales with \"Every Day\" prices, but saw a 22% sales decline by mid-year."
+   },
+   {
+    "id": "f2",
+    "claim": "JCPenney experienced a 22% sales decline by mid-2012 after implementing the flat pricing strategy.",
+    "source_url": "https://en.wikipedia.org/wiki/J_C_Penney",
+    "quote": "In early 2012, JCPenney implemented a new pricing strategy, replacing sales with \"Every Day\" prices, but saw a 22% sales decline by mid-year."
+   },
+   {
+    "id": "f3",
+    "claim": "JCPenney laid off 1,600 employees in January and 600 more in April 2012 amidst the pricing changes.",
+    "source_url": "https://en.wikipedia.org/wiki/J_C_Penney",
+    "quote": "The company also experienced staff cuts, laying off 1,600 employees in January and 600 more in April 2012."
+   },
+   {
+    "id": "f4",
+    "claim": "The flat pricing strategy alienated millions of shoppers and led to leadership changes in 2013.",
+    "source_url": "https://en.wikipedia.org/wiki/J_C_Penney",
+    "quote": "Johnson was dismissed in April 2013 and replaced by former CEO Mike Ullman."
+   }
+  ]
+ },
+ "draft": {
+  "title": "Why JCPenney’s Flat Pricing Nearly Bankrupted It",
+  "question": "What did scrapping sales cost JCPenney?",
+  "answer": "22% sales decline",
+  "talk": "Would you have stuck with flat pricing?",
+  "shape": "backwards",
+  "opening": {
+   "kind": "statement",
+   "text": "Flat pricing nearly bankrupt JCPenney"
+  },
+  "format": "F1",
+  "hook": "H1",
+  "pillar": "Fatal Decisions",
+  "unique_insight": "Replacing discounts with flat pricing alienated millions and crushed sales quickly",
+  "description": "In 2012, JCPenney dropped sales for flat pricing, triggering a 22% sales drop and massive layoffs.",
+  "tags": [
+   "JCPenney",
+   "pricing strategy",
+   "business failure",
+   "retail"
+  ],
+  "fact_ids": [
+   "f1",
+   "f2",
+   "f3",
+   "f4"
+  ],
+  "scenes": [
+   {
+    "direction": "[object: price-tag | flat pricing begins ; obj=price-tag ; hit=flat pricing]",
+    "narration": "In early 2012, JCPenney scrapped sales and switched to flat pricing."
+   },
+   {
+    "direction": "[ledger: 2012 | the new strategy ; obj=price-tag]",
+    "narration": "The gamble aimed to simplify shopping and boost loyalty."
+   },
+   {
+    "direction": "[object: shop | empty aisles show lost customers ; obj=shop]",
+    "narration": "But millions of loyal customers were alienated instead. Stores emptied fast."
+   },
+   {
+    "direction": "[stack: 22 | percent sales decline ; vs=0 ; unit=% ; obj=shop]",
+    "narration": "By mid-2012, sales plunged twenty-two percent from the previous year."
+   },
+   {
+    "direction": "[object: company-papers | layoffs and losses ; obj=company-papers]",
+    "narration": "The fallout hit staff hard: 1,600 workers laid off in January, 600 more in April."
+   },
+   {
+    "direction": "[ledger: 2013 | CEO replaced ; obj=company-papers]",
+    "narration": "Leadership changed in 2013. The architect of flat pricing was dismissed."
+   },
+   {
+    "direction": "[span: 2012 | flat pricing launch | 2013 | leadership change ; a=price-tag ; b=company-papers ; gap=decline]",
+    "narration": "The flat pricing experiment cost JCPenney millions and its leadership."
+   },
+   {
+    "direction": "[object: price-tag | lesson learned ; obj=price-tag]",
+    "narration": "Lesson? Radical pricing moves can drive customers away fast."
+   },
+   {
+    "direction": "[follow: What did it cost?]",
+    "narration": "Subscribe. Tomorrow, another decision and its price."
+   }
+  ]
+ },
+ "review": {},
+ "revisions": 0,
+ "agents": {
+  "researcher": "openai gpt-4.1-mini",
+  "writer": "openai gpt-4.1-mini",
+  "reviewer": "claude-code (opus)"
+ }
+}

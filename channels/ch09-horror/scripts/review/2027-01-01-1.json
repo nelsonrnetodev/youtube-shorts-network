@@ -1,0 +1,105 @@
+{
+ "channel": "ch09-horror",
+ "date": "2027-01-01",
+ "topic": {
+  "working_title": "Rule Three of the Night Janitor: Don't Sweep Near the South Window",
+  "pillar": "Rules Horror",
+  "format": "F2",
+  "hook": "H1",
+  "premise": "Ezra takes the night janitor job at an old school. He's handed a well-worn rulebook with peculiar rules. The third rule warns against sweeping near the south window, as the dust there tends to 'return' by morning.",
+  "wrong_detail": "The dust near the south window swirls back onto the floor even after being swept away.",
+  "twist": "The swirling dust is actually tiny shadowy hands trying to cling to the room, revealing the school is haunted by trapped spirits linked to that window.",
+  "why_it_works": "The setting of a school hallway at night is visually clear and relatable; focusing on a simple task with strange rules builds suspense naturally. The motif of dust behaving unnaturally fits well with atmospheric dread and the analog visual style. The rulebook prop can be shown clearly, and the dust effect allows subtle visual horror without gore.",
+  "props": [
+   {
+    "id": "rulebook",
+    "new": true,
+    "what": "An old leather-bound janitor's manual with yellowed pages, small stains and tabs.",
+    "look": "Thin book with worn edges and a simple embossed emblem on the cover, small handwritten notes visible inside.",
+    "moves": "Pages flip open to show rules one to four; the third rule is highlighted."
+   },
+   {
+    "id": "dust-cluster",
+    "new": true,
+    "what": "A small swirling cloud of dust near a window, moving against natural air currents.",
+    "look": "Faintly glowing grey particles clustered and slowly spinning horizontally.",
+    "moves": "Swirling motion grows stronger when swept, then regathers to original spot."
+   },
+   {
+    "id": "south-window",
+    "new": true,
+    "what": "A tall old-fashioned classroom window with cracked single-pane glass reflecting moonlight.",
+    "look": "Divided into four rectangular panels with peeling paint around frame.",
+    "moves": "Faint shadows shift behind the glass as dust swirls beneath."
+   }
+  ]
+ },
+ "draft": {
+  "title": "Rule Three of the Night Janitor: Never Sweep Near That Window",
+  "question": "Why can't you sweep near the south window?",
+  "answer": "Dust returns",
+  "talk": "Would you sweep if you knew the dust returns?",
+  "shape": "rules",
+  "opening": {
+   "kind": "statement",
+   "text": "Rule Three: Don't sweep here"
+  },
+  "format": "F2",
+  "hook": "H1",
+  "pillar": "Rules Horror",
+  "unique_insight": "An old janitor's rule reveals trapped spirits disguised as swirling dust",
+  "description": "Ezra Vale takes a night janitor job with odd rules about sweeping at an old school. One rule warns against cleaning near the south window — the dust keeps returning. But there's a haunted reason behind it.",
+  "tags": [
+   "night shift",
+   "janitor rules",
+   "school haunting",
+   "dust spirits"
+  ],
+  "fact_ids": [],
+  "scenes": [
+   {
+    "direction": "[closer: The old janitor's rulebook ; obj=rulebook ; note=Rule Three highlighted]",
+    "narration": "Rule one of the night janitor: never sweep near the south window."
+   },
+   {
+    "direction": "[scene: School hallway | dark corridor ; view=hallway ; figure=none ; light=moon]",
+    "narration": "My name is Ezra Vale. I took the night janitor job at this old school."
+   },
+   {
+    "direction": "[closer: The swirling dust near the window ; obj=dust-cluster]",
+    "narration": "The dust here moves on its own, swirling back even after I sweep it away."
+   },
+   {
+    "direction": "[scene: The south window | cracked glass ; view=window ; figure=none ; light=moon]",
+    "narration": "But there's a catch."
+   },
+   {
+    "direction": "[closer: The rulebook open to Rule Three ; obj=rulebook ; note=The dust returns ; hit=returns]",
+    "narration": "The third rule warned me: the dust near this window doesn’t just settle — it returns."
+   },
+   {
+    "direction": "[scene: Dust swirling under the moonlight ; view=hallway ; figure=none ; light=moon]",
+    "narration": "The swirling dust is actually tiny shadowy hands, trying to cling to the room."
+   },
+   {
+    "direction": "[closer: Dust revealing shadow hands ; obj=dust-cluster]",
+    "narration": "This school holds trapped spirits, tied to that window."
+   },
+   {
+    "direction": "[reveal: The dust never leaves. ; view=window ; match=returns ; series=Ezra Vale · Rule Three]",
+    "narration": "That’s why you don’t sweep near the south window."
+   },
+   {
+    "direction": "[follow: Subscribe for more]",
+    "narration": "Subscribe. I’ll share what I find in the next night shift."
+   }
+  ]
+ },
+ "review": {},
+ "revisions": 0,
+ "agents": {
+  "researcher": "openai gpt-4.1-mini",
+  "writer": "openai gpt-4.1-mini",
+  "reviewer": "claude-code (opus)"
+ }
+}
