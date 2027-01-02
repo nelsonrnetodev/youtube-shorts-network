@@ -1,0 +1,14 @@
+{
+ "source": "OpenAI gpt-4o-mini-tts, stock voice 'cedar'",
+ "provider": "openai",
+ "model": "gpt-4o-mini-tts",
+ "voice": "cedar",
+ "timing_source": "transcription",
+ "characters": 616,
+ "cache": "data/narration/075834626e32faf7.raw.mp3",
+ "kind": "ai_voice",
+ "script": "/home/runner/work/youtube-shorts-network/youtube-shorts-network/channels/ch03-business/scripts/auto/2027-01-02-1-a-fairer-price-and-shoppers-left-why.md",
+ "duration_s": 41.53,
+ "engine": "OpenMotion story engine (three.js r180, P-48)",
+ "inputs_sha": "6289e7a5e99945d6289111993a4f4561e14fc1d58dc7fc04fc22c9a625f3e961"
+}
