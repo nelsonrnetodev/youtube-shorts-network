@@ -1,0 +1,14 @@
+{
+ "source": "OpenAI gpt-4o-mini-tts, stock voice 'ash'",
+ "provider": "openai",
+ "model": "gpt-4o-mini-tts",
+ "voice": "ash",
+ "timing_source": "transcription",
+ "characters": 632,
+ "cache": "data/narration/72286125a5ee993f.raw.mp3",
+ "kind": "ai_voice",
+ "script": "/home/runner/work/youtube-shorts-network/youtube-shorts-network/channels/ch02-engineering/scripts/auto/2027-01-02-1-should-you-glue-that-wobbly-tape-measure-hook.md",
+ "duration_s": 43.57,
+ "engine": "OpenMotion story engine (three.js r180, P-48)",
+ "inputs_sha": "5424ecc9ced25ed87e36d294f027e9e62fb1bf485c5051d18de6bec2059074c9"
+}
