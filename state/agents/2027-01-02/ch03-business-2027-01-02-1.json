@@ -161,5 +161,59 @@
    "minor: 'no markdown to catch' at 23 s half tells the answer"
   ],
   "edits": []
+ },
+ "facts_checked": [
+  {
+   "id": "f1",
+   "claim": "The former head of the Apple Store division became JCPenney's CEO.",
+   "source_url": "https://en.wikipedia.org/wiki/J_C_Penney",
+   "quote": "former head of the Apple Store division, became JCPenney's CEO",
+   "verified": true,
+   "why": "quote found on the page"
+  },
+  {
+   "id": "f2",
+   "claim": "In early 2012 JCPenney replaced sales with Every Day prices and saw a 22% sales decline by mid-year.",
+   "source_url": "https://en.wikipedia.org/wiki/J_C_Penney",
+   "quote": "In early 2012, JCPenney implemented a new pricing strategy, replacing sales with \"Every Day\" prices, but saw a 22% sales decline by mid-year.",
+   "verified": true,
+   "why": "quote found on the page"
+  },
+  {
+   "id": "f3",
+   "claim": "Shoppers did not react positively to the disappearance of coupons and sales.",
+   "source_url": "https://en.wikipedia.org/wiki/Ron_Johnson_(businessman)",
+   "quote": "When shoppers were not reacting positively to the disappearance of coupons and sales, Johnson did not blame the new policies.",
+   "verified": true,
+   "why": "quote found on the page"
+  },
+  {
+   "id": "f4",
+   "claim": "The boss's view was that customers needed to be educated about the new pricing.",
+   "source_url": "https://en.wikipedia.org/wiki/Ron_Johnson_(businessman)",
+   "quote": "he offered the assessment that customers needed to be \"educated\" as to how the new pricing strategy worked.",
+   "verified": true,
+   "why": "quote found on the page"
+  },
+  {
+   "id": "f5",
+   "claim": "By removing the thrill of pursuing markdowns, the fair and square every day pricing disenfranchised the traditional customers.",
+   "source_url": "https://en.wikipedia.org/wiki/Ron_Johnson_(businessman)",
+   "quote": "By eliminating the thrill of pursuing markdowns, the \"fair and square every day\" pricing strategy disenfranchised JCPenney's traditional customer base.",
+   "verified": true,
+   "why": "quote found on the page"
+  },
+  {
+   "id": "f6",
+   "claim": "He was dismissed in April 2013.",
+   "source_url": "https://en.wikipedia.org/wiki/J_C_Penney",
+   "quote": "Johnson was dismissed in April 2013 and replaced by former CEO Mike Ullman.",
+   "verified": true,
+   "why": "quote found on the page"
+  }
+ ],
+ "result": {
+  "script": "channels/ch03-business/scripts/auto/2027-01-02-1-a-fairer-price-and-shoppers-left-why.md",
+  "problems": []
  }
 }

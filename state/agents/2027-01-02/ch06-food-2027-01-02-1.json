@@ -226,5 +226,51 @@
    "Minor: about 0.2 s of caption over the casein faces while the camera leaves the mouth"
   ],
   "edits": []
+ },
+ "facts_checked": [
+  {
+   "id": "f1",
+   "claim": "Capsaicin produces a sensation of burning in tissue it touches.",
+   "source_url": "https://en.wikipedia.org/wiki/Capsaicin",
+   "quote": "it produces a sensation of burning in any tissue with which it comes into contact.",
+   "verified": true,
+   "why": "quote found on the page"
+  },
+  {
+   "id": "f2",
+   "claim": "The TRPV1 receptor is activated by heat above 43 °C (109 °F) and by capsaicin.",
+   "source_url": "https://en.wikipedia.org/wiki/TRPV1",
+   "quote": "The best-known activators of TRPV1 are temperature greater than 43 °C (109 °F), acidic conditions, capsaicin",
+   "verified": true,
+   "why": "quote found on the page"
+  },
+  {
+   "id": "f3",
+   "claim": "Pure capsaicin is hydrophobic.",
+   "source_url": "https://en.wikipedia.org/wiki/Capsaicin",
+   "quote": "Pure capsaicin is a hydrophobic",
+   "verified": true,
+   "why": "quote found on the page"
+  },
+  {
+   "id": "f4",
+   "claim": "Plain water is ineffective at removing capsaicin in most situations.",
+   "source_url": "https://en.wikipedia.org/wiki/Capsaicin",
+   "quote": "Plain water is ineffective at removing capsaicin in most situations",
+   "verified": true,
+   "why": "quote found on the page"
+  },
+  {
+   "id": "f5",
+   "claim": "Cold milk may relieve the burn, partly due to its caseins.",
+   "source_url": "https://en.wikipedia.org/wiki/Capsaicin",
+   "quote": "cold milk may be an effective way to relieve the burning sensation due to caseins in milk",
+   "verified": true,
+   "why": "quote found on the page"
+  }
+ ],
+ "result": {
+  "script": "channels/ch06-food/scripts/auto/2027-01-02-1-why-your-glass-of-water-loses-to-a-chilli.md",
+  "problems": []
  }
 }

@@ -211,5 +211,43 @@
    "Minor: the title touches the hair and brows, not the eyes"
   ],
   "edits": []
+ },
+ "facts_checked": [
+  {
+   "id": "f1",
+   "claim": "Construction tape measures have a hook on the end to aid measuring.",
+   "source_url": "https://en.wikipedia.org/wiki/Tape_measure",
+   "quote": "This type of tape measure will have a hook on the end to aid measuring.",
+   "verified": true,
+   "why": "quote found on the page"
+  },
+  {
+   "id": "f2",
+   "claim": "The hook is held by loose rivets through oval holes.",
+   "source_url": "https://en.wikipedia.org/wiki/Tape_measure",
+   "quote": "The hook is connected to the tape with loose rivets through oval holes",
+   "verified": true,
+   "why": "quote found on the page"
+  },
+  {
+   "id": "f3",
+   "claim": "The hook moves its own thickness so inside and outside measurements are accurate.",
+   "source_url": "https://en.wikipedia.org/wiki/Tape_measure",
+   "quote": "can move a distance equal to its thickness, to provide both inside and outside measurements that are accurate.",
+   "verified": true,
+   "why": "quote found on the page"
+  },
+  {
+   "id": "f4",
+   "claim": "End accuracy depends on the hook's sliding mechanism and thickness.",
+   "source_url": "https://en.wikipedia.org/wiki/Tape_measure",
+   "quote": "The accuracy for the end of a retractable tape measure is dependent on the hook's sliding mechanism and thickness.",
+   "verified": true,
+   "why": "quote found on the page"
+  }
+ ],
+ "result": {
+  "script": "channels/ch02-engineering/scripts/auto/2027-01-02-1-should-you-glue-that-wobbly-tape-measure-hook.md",
+  "problems": []
  }
 }

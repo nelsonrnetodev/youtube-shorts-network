@@ -115,5 +115,9 @@
    "Minor, not blocking: the first 4 s are calm."
   ],
   "edits": []
+ },
+ "result": {
+  "script": "channels/ch09-horror/scripts/auto/2027-01-02-1-inside-this-snow-globe-my-upstairs-light-comes-on.md",
+  "problems": []
  }
 }

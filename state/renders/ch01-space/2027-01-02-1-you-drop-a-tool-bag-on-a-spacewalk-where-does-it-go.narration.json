@@ -1,0 +1,14 @@
+{
+ "source": "OpenAI gpt-4o-mini-tts, stock voice 'onyx'",
+ "provider": "openai",
+ "model": "gpt-4o-mini-tts",
+ "voice": "onyx",
+ "timing_source": "transcription",
+ "characters": 567,
+ "cache": "data/narration/f28d824eecc42f99.raw.mp3",
+ "kind": "ai_voice",
+ "script": "/home/runner/work/youtube-shorts-network/youtube-shorts-network/channels/ch01-space/scripts/auto/2027-01-02-1-you-drop-a-tool-bag-on-a-spacewalk-where-does-it-go.md",
+ "duration_s": 40.63,
+ "engine": "OpenMotion story engine (three.js r180, P-48)",
+ "inputs_sha": "e722b4f42a9706e99141e33326ff5a60da3cf8373fd9db6c4caa66ffadc81919"
+}

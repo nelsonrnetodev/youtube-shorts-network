@@ -235,5 +235,59 @@
    "minor, 16.4, 31.1 and 37.4 s: the climber on the far side is cut for about 0.2 s while the camera moves"
   ],
   "edits": []
+ },
+ "facts_checked": [
+  {
+   "id": "f1",
+   "claim": "Everest reaches 8,848 meters and is the highest point above sea level.",
+   "source_url": "https://oceanservice.noaa.gov/facts/highestpoint.html",
+   "quote": "Reaching 8,848 meters at its summit, Everest is indeed the highest point above global mean sea level",
+   "verified": true,
+   "why": "quote found on the page"
+  },
+  {
+   "id": "f2",
+   "claim": "Everest's summit is not the farthest point from Earth's center.",
+   "source_url": "https://oceanservice.noaa.gov/facts/highestpoint.html",
+   "quote": "But the summit of Mt. Everest is not the farthest point from Earth’s center .",
+   "verified": true,
+   "why": "quote found on the page"
+  },
+  {
+   "id": "f3",
+   "claim": "Earth is a bit thicker at the Equator because of its constant rotation.",
+   "source_url": "https://oceanservice.noaa.gov/facts/highestpoint.html",
+   "quote": "Earth is not a perfect sphere , but is a bit thicker at the Equator due to the centrifugal force created by the planet’s constant rotation.",
+   "verified": true,
+   "why": "quote found on the page"
+  },
+  {
+   "id": "f4",
+   "claim": "Ecuador's Chimborazo, one degree south of the Equator, is the highest point above Earth's center.",
+   "source_url": "https://oceanservice.noaa.gov/facts/highestpoint.html",
+   "quote": "the highest point above Earth’s center is the peak of Ecuador’s Mount Chimborazo, located just one degree south of the Equator where Earth’s bulge is greatest.",
+   "verified": true,
+   "why": "quote found on the page"
+  },
+  {
+   "id": "f5",
+   "claim": "Chimborazo is 6,268 meters above sea level.",
+   "source_url": "https://oceanservice.noaa.gov/facts/highestpoint.html",
+   "quote": "The summit of Chimborazo is 6,268 meters above sea level.",
+   "verified": true,
+   "why": "quote found on the page"
+  },
+  {
+   "id": "f6",
+   "claim": "Chimborazo's summit is over 2,072 meters farther from Earth's center than Everest's peak.",
+   "source_url": "https://oceanservice.noaa.gov/facts/highestpoint.html",
+   "quote": "due to the Earth’s bulge, the summit of Chimborazo is over 2,072 meters farther from the center of the Earth than Everest’s peak.",
+   "verified": true,
+   "why": "quote found on the page"
+  }
+ ],
+ "result": {
+  "script": "channels/ch07-maps/scripts/auto/2027-01-02-1-top-of-everest-and-someone-is-still-farther-out.md",
+  "problems": []
  }
 }

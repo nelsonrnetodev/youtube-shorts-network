@@ -193,5 +193,91 @@
    "Note: the car broke down at the 19th mile; the film shows it near the gate. The narration claims no distance."
   ],
   "edits": []
+ },
+ "facts_checked": [
+  {
+   "id": "f1",
+   "claim": "The marathon was run on dusty country roads in the hottest part of the day.",
+   "source_url": "https://en.wikipedia.org/wiki/Athletics_at_the_1904_Summer_Olympics_%E2%80%93_Men%27s_marathon",
+   "quote": "The race was run during the hottest part of the day on dusty country roads with minimal water supply.",
+   "verified": true,
+   "why": "quote found on the page"
+  },
+  {
+   "id": "f2",
+   "claim": "Hicks's trainers kept him from stopping and lying down.",
+   "source_url": "https://en.wikipedia.org/wiki/Athletics_at_the_1904_Summer_Olympics_%E2%80%93_Men%27s_marathon",
+   "quote": "10 miles (16 km) from the finish, Hicks led the race by 1.5 miles (2.4 km) , but he had to be restrained from stopping and lying down by his trainers.",
+   "verified": true,
+   "why": "quote found on the page"
+  },
+  {
+   "id": "f3",
+   "claim": "Hicks got several doses of strychnine, a rat poison, mixed with brandy and egg white, and went on hallucinating.",
+   "source_url": "https://en.wikipedia.org/wiki/Athletics_at_the_1904_Summer_Olympics_%E2%80%93_Men%27s_marathon",
+   "quote": "From then until the end of the race, Hicks received several doses of strychnine – a common rat poison, which stimulates the nervous system in small doses – mixed with brandy and egg white.",
+   "verified": true,
+   "why": "quote found on the page"
+  },
+  {
+   "id": "f4",
+   "claim": "Frederick Lorz was greeted as the winner, but spectators claimed he had not run the entire race.",
+   "source_url": "https://en.wikipedia.org/wiki/Athletics_at_the_1904_Summer_Olympics_%E2%80%93_Men%27s_marathon",
+   "quote": "she placed a wreath upon Lorz's head, and was about to award him the gold medal when spectators claimed Lorz had not run the entire race.",
+   "verified": true,
+   "why": "quote found on the page"
+  },
+  {
+   "id": "f5",
+   "claim": "Lorz had dropped out with cramps and hitched a ride back in a car, waving at spectators and runners.",
+   "source_url": "https://en.wikipedia.org/wiki/Athletics_at_the_1904_Summer_Olympics_%E2%80%93_Men%27s_marathon",
+   "quote": "Lorz, suffering cramps, had actually dropped out of the race after nine miles and hitched a ride back to the stadium in a car, waving at spectators and runners alike during the ride.",
+   "verified": true,
+   "why": "quote found on the page"
+  },
+  {
+   "id": "f7",
+   "claim": "The car broke down and Lorz jogged across the finish line; Hicks ended up winning.",
+   "source_url": "https://en.wikipedia.org/wiki/Athletics_at_the_1904_Summer_Olympics_%E2%80%93_Men%27s_marathon",
+   "quote": "When the car broke down at the 19th mile, he re-entered the race and jogged across the finish line.",
+   "verified": true,
+   "why": "quote found on the page"
+  },
+  {
+   "id": "f8",
+   "claim": "Hicks's team carried him over the finish line while he shuffled his feet.",
+   "source_url": "https://en.wikipedia.org/wiki/Athletics_at_the_1904_Summer_Olympics_%E2%80%93_Men%27s_marathon",
+   "quote": "When he reached the stadium, his support team carried him over the line, holding him in the air while he shuffled his feet as if still running.",
+   "verified": true,
+   "why": "quote found on the page"
+  },
+  {
+   "id": "f6",
+   "claim": "The official classification, with Hicks as the winner, has not been revised.",
+   "source_url": "https://en.wikipedia.org/wiki/Athletics_at_the_1904_Summer_Olympics_%E2%80%93_Men%27s_marathon",
+   "quote": "the official classification of the event has not been revised.",
+   "verified": true,
+   "why": "quote found on the page"
+  },
+  {
+   "id": "f9",
+   "claim": "Historian Clément Genty argues Hicks got help although the organizers had announced that no help to runners was allowed.",
+   "source_url": "https://en.wikipedia.org/wiki/Athletics_at_the_1904_Summer_Olympics_%E2%80%93_Men%27s_marathon",
+   "quote": "despite race organizers having explicitly announced before the start that no assistance to runners would be permitted.",
+   "verified": true,
+   "why": "quote found on the page"
+  },
+  {
+   "id": "f10",
+   "claim": "The race was the men's marathon of the 1904 Olympics in St. Louis.",
+   "source_url": "https://en.wikipedia.org/wiki/Athletics_at_the_1904_Summer_Olympics_%E2%80%93_Men%27s_marathon",
+   "quote": "marathon at the 1904 Summer Olympics in St. Louis",
+   "verified": true,
+   "why": "quote found on the page"
+  }
+ ],
+ "result": {
+  "script": "channels/ch05-history/scripts/auto/2027-01-02-1-the-olympic-winner-s-wreath-went-to-the-wrong-man.md",
+  "problems": []
  }
 }

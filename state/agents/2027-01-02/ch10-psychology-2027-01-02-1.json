@@ -156,5 +156,59 @@
    "Small, does not block: on the final frame you blink while turning to the waiter."
   ],
   "edits": []
+ },
+ "facts_checked": [
+  {
+   "id": "f1",
+   "claim": "Kurt Lewin noticed a waiter remembered still unpaid orders better.",
+   "source_url": "https://en.wikipedia.org/wiki/Zeigarnik_effect",
+   "quote": "Kurt Lewin noticed that a waiter had better recollections of still unpaid orders.",
+   "verified": true,
+   "why": "quote found on the page"
+  },
+  {
+   "id": "f2",
+   "claim": "After everyone paid, the waiter could not remember more details of the orders.",
+   "source_url": "https://en.wikipedia.org/wiki/Zeigarnik_effect",
+   "quote": "after everyone had paid — the waiter was unable to remember any more details of the orders.",
+   "verified": true,
+   "why": "quote found on the page"
+  },
+  {
+   "id": "f3",
+   "claim": "Bluma Zeigarnik ran experiments, published in 1927.",
+   "source_url": "https://en.wikipedia.org/wiki/Zeigarnik_effect",
+   "quote": "The research report was published in 1927",
+   "verified": true,
+   "why": "quote found on the page"
+  },
+  {
+   "id": "f4",
+   "claim": "Several later replication attempts found no significant recall difference.",
+   "source_url": "https://en.wikipedia.org/wiki/Zeigarnik_effect",
+   "quote": "failed to find any significant differences in recall between \"finished\" and \"unfinished\" (interrupted) tasks",
+   "verified": true,
+   "why": "quote found on the page"
+  },
+  {
+   "id": "f5",
+   "claim": "A 2025 meta-analysis found no memory advantage for unfinished tasks but a tendency to resume them.",
+   "source_url": "https://en.wikipedia.org/wiki/Zeigarnik_effect",
+   "quote": "In a 2025 systematic review and meta-analysis of the accumulated research on the Zeigarnik and Ovsiankina effects, the authors found no memory advantage for unfinished tasks but found a general tendency to resume tasks.",
+   "verified": true,
+   "why": "quote found on the page"
+  },
+  {
+   "id": "f6",
+   "claim": "The Zeigarnik effect postulates that unfinished or interrupted tasks are remembered better than completed ones.",
+   "source_url": "https://en.wikipedia.org/wiki/Zeigarnik_effect",
+   "quote": "postulates that people remember unfinished or interrupted tasks better than completed tasks.",
+   "verified": true,
+   "why": "quote found on the page"
+  }
+ ],
+ "result": {
+  "script": "channels/ch10-psychology/scripts/auto/2027-01-02-1-the-waiter-who-lost-your-order-once-you-paid.md",
+  "problems": []
  }
 }

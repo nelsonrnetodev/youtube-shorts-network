@@ -150,5 +150,51 @@
    "Small, does not block: the bite in your half looks slightly grey at the end."
   ],
   "edits": []
+ },
+ "facts_checked": [
+  {
+   "id": "f1",
+   "claim": "The word companion comes from Latin com, with, and panis, bread.",
+   "source_url": "https://en.wikipedia.org/wiki/Bread_in_culture",
+   "quote": "The word companion comes from Latin com- \"with\" + panis \"bread\".",
+   "verified": true,
+   "why": "quote found on the page"
+  },
+  {
+   "id": "f2",
+   "claim": "Late Latin companio meant one who eats bread with you.",
+   "source_url": "https://en.wikipedia.org/wiki/Company",
+   "quote": "came from the Late Latin word companio (\"one who eats bread with you\")",
+   "verified": true,
+   "why": "quote found on the page"
+  },
+  {
+   "id": "f3",
+   "claim": "It is first attested in the Salic law, about AD 500, as a copy of a Germanic expression that literally means with bread.",
+   "source_url": "https://en.wikipedia.org/wiki/Company",
+   "quote": "first attested in the Salic law (c. AD 500) as a calque of the Germanic expression gahlaibo (literally, \"with bread\")",
+   "verified": true,
+   "why": "quote found on the page"
+  },
+  {
+   "id": "f4",
+   "claim": "It is related to the Gothic word gahlaiba, messmate.",
+   "source_url": "https://en.wikipedia.org/wiki/Company",
+   "quote": "related to Old High German galeipo (\"companion\") and to Gothic gahlaiba (\"messmate\").",
+   "verified": true,
+   "why": "quote found on the page"
+  },
+  {
+   "id": "f5",
+   "claim": "The English word company goes back through Old French to that Late Latin word companio.",
+   "source_url": "https://en.wikipedia.org/wiki/Company",
+   "quote": "The English word, \"company\", has its origins in the Old French term compagnie",
+   "verified": true,
+   "why": "quote found on the page"
+  }
+ ],
+ "result": {
+  "script": "channels/ch08-words/scripts/auto/2027-01-02-1-a-stranger-joins-your-walk-is-that-a-companion-yet.md",
+  "problems": []
  }
 }

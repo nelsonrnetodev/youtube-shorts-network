@@ -163,5 +163,67 @@
    "Checked again after the fixes: the bag is whole and drifts in the opening, the tool and the joint are clear of the captions, the way back and the grease on the glove are easy to read, the button no longer covers the blue bag. Nothing blocks."
   ],
   "edits": []
+ },
+ "facts_checked": [
+  {
+   "id": "f1",
+   "claim": "On a spacewalk, Heidemarie Stefanyshyn-Piper found grease from a grease gun inside her tool bag.",
+   "source_url": "https://en.wikipedia.org/wiki/Heidemarie_Stefanyshyn-Piper",
+   "quote": "she noticed a significant amount of grease in her tool bag. \"I think we had a grease gun explode in the large bag, because there's grease in the bag,\"",
+   "verified": true,
+   "why": "quote found on the page"
+  },
+  {
+   "id": "f2",
+   "claim": "While cleaning the grease she accidentally pushed the bag aside.",
+   "source_url": "https://en.wikipedia.org/wiki/Heidemarie_Stefanyshyn-Piper",
+   "quote": "Mission Control managers instructed Stefanyshyn-Piper to clean up the grease using a dry wipe, and while she was doing the cleanup, she accidentally pushed aside the bag.",
+   "verified": true,
+   "why": "quote found on the page"
+  },
+  {
+   "id": "f3",
+   "claim": "She said it was disheartening to watch it float away.",
+   "source_url": "https://en.wikipedia.org/wiki/Heidemarie_Stefanyshyn-Piper",
+   "quote": "that definitely was not the high point of the EVA. It was very disheartening to watch it float away.",
+   "verified": true,
+   "why": "quote found on the page"
+  },
+  {
+   "id": "f4",
+   "claim": "While in orbit the bag was visible from the ground using a telescope.",
+   "source_url": "https://en.wikipedia.org/wiki/Heidemarie_Stefanyshyn-Piper",
+   "quote": "When in orbit, it was visible from the ground using a telescope.",
+   "verified": true,
+   "why": "quote found on the page"
+  },
+  {
+   "id": "f5",
+   "claim": "The bag orbited Earth as debris and burned up entering the atmosphere west of Mexico on August 3, 2009.",
+   "source_url": "https://en.wikipedia.org/wiki/Heidemarie_Stefanyshyn-Piper",
+   "quote": "The bag and its contents entered Low Earth Orbit as space debris , where it eventually burned-up as it entered the Earth's atmosphere west of Mexico on August 3, 2009.",
+   "verified": true,
+   "why": "quote found on the page"
+  },
+  {
+   "id": "f6",
+   "claim": "Her spacewalk partner had the same items, so they could share.",
+   "source_url": "https://en.wikipedia.org/wiki/Heidemarie_Stefanyshyn-Piper",
+   "quote": "managers on the ground determined that Bowen had all those items in his bag, and the two could share equipment.",
+   "verified": true,
+   "why": "quote found on the page"
+  },
+  {
+   "id": "f7",
+   "claim": "The bag was lost on a spacewalk on November 18, 2008.",
+   "source_url": "https://en.wikipedia.org/wiki/Heidemarie_Stefanyshyn-Piper",
+   "quote": "During the first EVA of STS-126 on November 18, 2008, as Stefanyshyn-Piper was preparing to begin work on the Solar Alpha Rotary Joint",
+   "verified": true,
+   "why": "quote found on the page"
+  }
+ ],
+ "result": {
+  "script": "channels/ch01-space/scripts/auto/2027-01-02-1-you-drop-a-tool-bag-on-a-spacewalk-where-does-it-go.md",
+  "problems": []
  }
 }
