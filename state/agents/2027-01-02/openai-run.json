@@ -1,0 +1,235 @@
+{
+ "date": "2027-01-02",
+ "model": "gpt-4.1-mini",
+ "budget_usd": 0.6,
+ "channels": {
+  "ch10-psychology": {
+   "wanted": 1,
+   "written": [],
+   "notes": [
+    "Why Most People Pick a Wrong Answer to Fit In: 3 facts on the pages, 4 needed",
+    "The Invisible Gorilla: Why You Miss What’s Right in Front of You: 3 facts on the pages, 4 needed",
+    "Your Brain Can Be Fooled by Random Numbers — Here’s Proof: 0 facts on the pages, 4 needed",
+    "The Famous Stroop Test: Why Reading Is Hard to Ignore: 1 facts on the pages, 4 needed"
+   ]
+  },
+  "ch01-space": {
+   "wanted": 1,
+   "written": [
+    "channels/ch01-space/scripts/review/2027-01-02-1.json"
+   ],
+   "notes": [
+    "The Deep Time of a Photon: Sunlight Takes 8 Minutes to Reach You: 3 facts on the pages, 4 needed",
+    "The Voyager 1 Spacecraft: The Farthest Human-Made Object and Its Signal Delay: 2 facts on the pages, 4 needed",
+    "If Saturn Were a Basketball, How Huge Would Its Rings Be?: dropped, scene 4: numbers ['7300'] are not in the verified facts"
+   ]
+  },
+  "ch06-food": {
+   "wanted": 1,
+   "written": [],
+   "notes": [
+    "Why Does Butter Melt at a Perfect Speed?: 2 facts on the pages, 4 needed",
+    "Do Eggs Always Set Bottom Up?: 0 facts on the pages, 4 needed",
+    "Why Does Salt Make Food Crunchier?: 1 facts on the pages, 4 needed",
+    "Why Does Spicy Feel Like Burning?: 1 facts on the pages, 4 needed"
+   ]
+  },
+  "ch07-maps": {
+   "wanted": 1,
+   "written": [],
+   "notes": [
+    "Where Almost All Icelanders Live: One Dot on the Map: 2 facts on the pages, 4 needed",
+    "The Only Country With Three Capital Cities: South Africa’s Tri-Capital Map: no source page could be downloaded",
+    "Why Canada Has the Longest Coastline — By Far: 0 facts on the pages, 4 needed",
+    "The Invisible Line That Divides the World’s Time Zones: 2 facts on the pages, 4 needed"
+   ]
+  }
+ },
+ "spent_usd": 0.0465,
+ "calls": [
+  {
+   "step": "ch10-psychology scout",
+   "model": "gpt-4.1-mini",
+   "input_tokens": 2326,
+   "output_tokens": 984,
+   "searches": 0,
+   "usd": 0.0025
+  },
+  {
+   "step": "ch10-psychology facts",
+   "model": "gpt-4.1-mini",
+   "input_tokens": 2037,
+   "output_tokens": 431,
+   "searches": 0,
+   "usd": 0.0015
+  },
+  {
+   "step": "ch10-psychology facts",
+   "model": "gpt-4.1-mini",
+   "input_tokens": 2161,
+   "output_tokens": 541,
+   "searches": 0,
+   "usd": 0.00173
+  },
+  {
+   "step": "ch10-psychology facts",
+   "model": "gpt-4.1-mini",
+   "input_tokens": 2302,
+   "output_tokens": 72,
+   "searches": 0,
+   "usd": 0.00104
+  },
+  {
+   "step": "ch10-psychology facts",
+   "model": "gpt-4.1-mini",
+   "input_tokens": 2200,
+   "output_tokens": 475,
+   "searches": 0,
+   "usd": 0.00164
+  },
+  {
+   "step": "ch01-space scout",
+   "model": "gpt-4.1-mini",
+   "input_tokens": 2485,
+   "output_tokens": 1038,
+   "searches": 0,
+   "usd": 0.00265
+  },
+  {
+   "step": "ch01-space facts",
+   "model": "gpt-4.1-mini",
+   "input_tokens": 4171,
+   "output_tokens": 425,
+   "searches": 0,
+   "usd": 0.00235
+  },
+  {
+   "step": "ch01-space facts",
+   "model": "gpt-4.1-mini",
+   "input_tokens": 4155,
+   "output_tokens": 367,
+   "searches": 0,
+   "usd": 0.00225
+  },
+  {
+   "step": "ch01-space facts",
+   "model": "gpt-4.1-mini",
+   "input_tokens": 2631,
+   "output_tokens": 292,
+   "searches": 0,
+   "usd": 0.00152
+  },
+  {
+   "step": "ch01-space facts",
+   "model": "gpt-4.1-mini",
+   "input_tokens": 2616,
+   "output_tokens": 354,
+   "searches": 0,
+   "usd": 0.00161
+  },
+  {
+   "step": "ch01-space writer",
+   "model": "gpt-4.1-mini",
+   "input_tokens": 4924,
+   "output_tokens": 481,
+   "searches": 0,
+   "usd": 0.00274
+  },
+  {
+   "step": "ch01-space writer fix",
+   "model": "gpt-4.1-mini",
+   "input_tokens": 5484,
+   "output_tokens": 517,
+   "searches": 0,
+   "usd": 0.00302
+  },
+  {
+   "step": "ch01-space writer",
+   "model": "gpt-4.1-mini",
+   "input_tokens": 4980,
+   "output_tokens": 547,
+   "searches": 0,
+   "usd": 0.00287
+  },
+  {
+   "step": "ch01-space writer fix",
+   "model": "gpt-4.1-mini",
+   "input_tokens": 5738,
+   "output_tokens": 578,
+   "searches": 0,
+   "usd": 0.00322
+  },
+  {
+   "step": "ch06-food scout",
+   "model": "gpt-4.1-mini",
+   "input_tokens": 2206,
+   "output_tokens": 1102,
+   "searches": 0,
+   "usd": 0.00265
+  },
+  {
+   "step": "ch06-food facts",
+   "model": "gpt-4.1-mini",
+   "input_tokens": 2380,
+   "output_tokens": 330,
+   "searches": 0,
+   "usd": 0.00148
+  },
+  {
+   "step": "ch06-food facts",
+   "model": "gpt-4.1-mini",
+   "input_tokens": 2390,
+   "output_tokens": 171,
+   "searches": 0,
+   "usd": 0.00123
+  },
+  {
+   "step": "ch06-food facts",
+   "model": "gpt-4.1-mini",
+   "input_tokens": 2564,
+   "output_tokens": 171,
+   "searches": 0,
+   "usd": 0.0013
+  },
+  {
+   "step": "ch06-food facts",
+   "model": "gpt-4.1-mini",
+   "input_tokens": 4329,
+   "output_tokens": 404,
+   "searches": 0,
+   "usd": 0.00238
+  },
+  {
+   "step": "ch07-maps scout",
+   "model": "gpt-4.1-mini",
+   "input_tokens": 1989,
+   "output_tokens": 757,
+   "searches": 0,
+   "usd": 0.00201
+  },
+  {
+   "step": "ch07-maps facts",
+   "model": "gpt-4.1-mini",
+   "input_tokens": 4235,
+   "output_tokens": 135,
+   "searches": 0,
+   "usd": 0.00191
+  },
+  {
+   "step": "ch07-maps facts",
+   "model": "gpt-4.1-mini",
+   "input_tokens": 427,
+   "output_tokens": 236,
+   "searches": 0,
+   "usd": 0.00055
+  },
+  {
+   "step": "ch07-maps facts",
+   "model": "gpt-4.1-mini",
+   "input_tokens": 3896,
+   "output_tokens": 488,
+   "searches": 0,
+   "usd": 0.00234
+  }
+ ]
+}

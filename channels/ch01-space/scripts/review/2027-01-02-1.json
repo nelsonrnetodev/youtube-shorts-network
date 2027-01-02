@@ -1,0 +1,129 @@
+{
+ "channel": "ch01-space",
+ "date": "2027-01-02",
+ "topic": {
+  "working_title": "You Just Landed on Mercury. One Day Lasts 59 Earth Days Here.",
+  "pillar": "Hostile Worlds",
+  "format": "F2",
+  "hook": "H2",
+  "angle": "Experiencing Mercury’s extremely long day and scorching surface from a first-person POV",
+  "why_it_works": "Mercury’s unusual day length and extreme temperatures create a vivid hostile world visualization that many people find astonishing, highlighting the channel’s personality and the Hostile Worlds pillar.",
+  "props": [
+   {
+    "id": "mercury",
+    "new": false,
+    "what": "The rocky, cratered surface of Mercury",
+    "look": "grey rocky planet surface with craters and some shading variation",
+    "moves": "slow rotation showing sunlight and darkness transitions over 59 Earth days"
+   },
+   {
+    "id": "clock-face",
+    "new": false,
+    "what": "A clock face to visualize time passing slowly on Mercury",
+    "look": "classic clock face with hour and minute hands",
+    "moves": "hands move extremely slowly to show the long day length"
+   }
+  ],
+  "facts": [
+   {
+    "id": "f1",
+    "claim": "One rotation of Mercury takes about 59 Earth days.",
+    "source_url": "https://solarsystem.nasa.gov/planets/mercury/in-depth/",
+    "quote": "Mercury spins slowly on its axis and completes one rotation every 59 Earth days."
+   },
+   {
+    "id": "f2",
+    "claim": "One Mercury solar day equals 176 Earth days.",
+    "source_url": "https://solarsystem.nasa.gov/planets/mercury/in-depth/",
+    "quote": "One Mercury solar day (one full day-night cycle) equals 176 Earth days – just over two years on Mercury."
+   },
+   {
+    "id": "f3",
+    "claim": "Surface temperature on Mercury can reach as high as 800°F (430°C) during the day.",
+    "source_url": "https://solarsystem.nasa.gov/planets/mercury/in-depth/",
+    "quote": "Because the planet is so close to the Sun, day temperatures can reach highs of 800°F (430°C)."
+   },
+   {
+    "id": "f4",
+    "claim": "Nighttime temperatures on Mercury can drop to minus 290°F (minus 180°C).",
+    "source_url": "https://solarsystem.nasa.gov/planets/mercury/in-depth/",
+    "quote": "Without an atmosphere to retain that heat at night, temperatures can dip as low as -290°F (-180°C)."
+   },
+   {
+    "id": "f5",
+    "claim": "From Mercury's surface, the Sun would appear more than three times as large as from Earth.",
+    "source_url": "https://solarsystem.nasa.gov/planets/mercury/in-depth/",
+    "quote": "From the surface of Mercury, the Sun would appear more than three times as large as it does when viewed from Earth, and the sunlight would be as much as seven times brighter."
+   }
+  ]
+ },
+ "draft": {
+  "title": "You Just Landed on Mercury. One Day Lasts 59 Earth Days",
+  "question": "How long is a day on Mercury?",
+  "answer": "59 Earth days",
+  "talk": "Would you survive a day that lasts two months?",
+  "shape": "countdown",
+  "opening": {
+   "kind": "question",
+   "text": "How long is a day on Mercury?"
+  },
+  "format": "F2",
+  "hook": "H2",
+  "pillar": "Hostile Worlds",
+  "unique_insight": "Experiencing Mercury’s extremely slow rotation reveals a day lasting 59 Earth days with drastic sunlight changes.",
+  "description": "Explore what it feels like to land on Mercury, where one rotation takes 59 Earth days, and surface conditions are extreme.",
+  "tags": [
+   "Mercury",
+   "Solar System",
+   "Planetary Science",
+   "Space Exploration"
+  ],
+  "fact_ids": [
+   "f1",
+   "f3",
+   "f4",
+   "f5"
+  ],
+  "scenes": [
+   {
+    "direction": "[body: mercury | cratered surface ; type=mercury ; hit=one rotation]",
+    "narration": "You just landed on Mercury. One rotation takes about 59 Earth days."
+   },
+   {
+    "direction": "[surface: mercury | day side ; temp=430°C]",
+    "narration": "The sun scorches the surface, reaching highs of 800 degrees Fahrenheit."
+   },
+   {
+    "direction": "[surface: mercury | night side ; temp=-180°C]",
+    "narration": "But at night, temperatures drop to minus 290 degrees Fahrenheit."
+   },
+   {
+    "direction": "[body: clock-face | extreme slow rotation]",
+    "narration": "Imagine the sun crossing the sky so slowly it takes almost two months."
+   },
+   {
+    "direction": "[body: mercury | sun large in sky ; type=mercury]",
+    "narration": "The sun seems more than three times bigger than it looks from Earth."
+   },
+   {
+    "direction": "[body: mercury | slow sunset ; type=mercury]",
+    "narration": "But there’s a catch. One full solar day lasts 176 Earth days, longer than its orbit."
+   },
+   {
+    "direction": "[reveal: 59 Earth days ; body=mercury]",
+    "narration": "Still, your full spin, one rotation, takes 59 Earth days here."
+   },
+   {
+    "direction": "[follow: One world a day]",
+    "narration": "Subscribe for one new world every day."
+   }
+  ]
+ },
+ "review": {},
+ "revisions": 0,
+ "agents": {
+  "researcher": "openai gpt-4.1-mini",
+  "writer": "openai gpt-4.1-mini",
+  "reviewer": "claude-code (opus)"
+ }
+}
