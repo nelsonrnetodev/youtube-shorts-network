@@ -9,6 +9,7 @@ from __future__ import annotations
 
 import html as _html
 import re
+import time
 import urllib.error
 import urllib.parse
 import http.client
@@ -24,6 +25,8 @@ BLOCKED_HOSTS = ("youtube.com", "youtu.be", "tiktok.com", "instagram.com", "face
 RUNNER_UNREACHABLE = ("merriam-webster.com",)
 
 Fetch = Callable[[str], str]
+BUSY = (429, 503)            # "ask again later": Wikipedia answers 429 when ten drafts are checked in a row (2027-01-02)
+WAITS = (8, 20, 45)          # seconds before each new try, unless the site names its own (at most a minute)
 
 
 def _fetch(url: str) -> str:
@@ -33,12 +36,19 @@ def _fetch(url: str) -> str:
     if not url or any(c.isspace() or ord(c) < 32 for c in url):
         raise ValueError(f"not a plain URL: {url[:120]!r}")
     req = urllib.request.Request(url, headers={"User-Agent": UA, "Accept": "text/html,application/xhtml+xml,text/plain"})
-    try:
-        with urllib.request.urlopen(req, timeout=25) as r:
-            raw = r.read(MAX_BYTES)
-            charset = r.headers.get_content_charset() or "utf-8"
-    except http.client.HTTPException as e:
-        raise ValueError(f"bad response or URL: {e}") from e
+    for wait in (*WAITS, None):
+        try:
+            with urllib.request.urlopen(req, timeout=25) as r:
+                raw = r.read(MAX_BYTES)
+                charset = r.headers.get_content_charset() or "utf-8"
+            break
+        except urllib.error.HTTPError as e:
+            if e.code not in BUSY or wait is None:
+                raise
+            asked = str((e.headers or {}).get("Retry-After") or "")
+            time.sleep(min(60, int(asked)) if asked.isdigit() and int(asked) else wait)
+        except http.client.HTTPException as e:
+            raise ValueError(f"bad response or URL: {e}") from e
     return raw.decode(charset, errors="replace")
 
 

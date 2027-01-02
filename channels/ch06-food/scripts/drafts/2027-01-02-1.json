@@ -1,0 +1,230 @@
+{
+ "channel": "ch06-food",
+ "date": "2027-01-02",
+ "topic": {
+  "working_title": "Why Water Can't Wash Away a Chilli Burn",
+  "pillar": "Taste & Senses",
+  "format": "F4",
+  "hook": "H4",
+  "angle": "Capsaicin sets off a heat-sensing receptor and water is poor at removing it.",
+  "why_it_works": "Everyone has gulped water after a hot chilli.",
+  "story": "You bite a hot chilli and your mouth burns. You grab water, guessing it puts out fire. The burn is still there, because nothing is on fire: capsaicin sets off a heat sensor. Cold milk may help.",
+  "facts": [
+   {
+    "id": "f1",
+    "claim": "Capsaicin produces a sensation of burning in tissue it touches.",
+    "source_url": "https://en.wikipedia.org/wiki/Capsaicin",
+    "quote": "it produces a sensation of burning in any tissue with which it comes into contact."
+   },
+   {
+    "id": "f2",
+    "claim": "The TRPV1 receptor is activated by heat above 43 °C (109 °F) and by capsaicin.",
+    "source_url": "https://en.wikipedia.org/wiki/TRPV1",
+    "quote": "The best-known activators of TRPV1 are temperature greater than 43 °C (109 °F), acidic conditions, capsaicin"
+   },
+   {
+    "id": "f3",
+    "claim": "Pure capsaicin is hydrophobic.",
+    "source_url": "https://en.wikipedia.org/wiki/Capsaicin",
+    "quote": "Pure capsaicin is a hydrophobic"
+   },
+   {
+    "id": "f4",
+    "claim": "Plain water is ineffective at removing capsaicin in most situations.",
+    "source_url": "https://en.wikipedia.org/wiki/Capsaicin",
+    "quote": "Plain water is ineffective at removing capsaicin in most situations"
+   },
+   {
+    "id": "f5",
+    "claim": "Cold milk may relieve the burn, partly due to its caseins.",
+    "source_url": "https://en.wikipedia.org/wiki/Capsaicin",
+    "quote": "cold milk may be an effective way to relieve the burning sensation due to caseins in milk"
+   }
+  ],
+  "props": []
+ },
+ "draft": {
+  "title": "Why Your Glass of Water Loses to a Chilli",
+  "question": "If there is no fire, what burns?",
+  "answer": "your heat sensor",
+  "talk": "So what do you grab: milk, or nothing?",
+  "shape": "mistake",
+  "opening": {
+   "kind": "question",
+   "text": "Water puts out chilli fire?"
+  },
+  "unique_insight": "A chilli burn is a heat sensor being switched on, which is why plain water does so little.",
+  "description": "You bite a hot chilli and reach for water, but the burn stays. The reason is a heat sensor in your body and a molecule water handles badly.",
+  "tags": [
+   "food science",
+   "chilli",
+   "capsaicin",
+   "spicy",
+   "kitchen chemistry"
+  ],
+  "format": "F4",
+  "hook": "H4",
+  "pillar": "Taste & Senses",
+  "fact_ids": [
+   "f1",
+   "f2",
+   "f3",
+   "f4",
+   "f5"
+  ],
+  "scenes": [
+   {
+    "direction": "[story: at a kitchen table you bite into a red chilli; your eyes go wide and your face flushes]",
+    "narration": "You bite a really hot chilli, and your whole mouth catches fire."
+   },
+   {
+    "direction": "[story: you grab a tall glass of water and gulp it, picturing a fire hose on little flames]",
+    "narration": "You grab a big glass of water. Water puts out fire, right?"
+   },
+   {
+    "direction": "[story: you lower the empty glass, still fanning your open mouth]",
+    "narration": "You swallow it all, and the burn just hangs on."
+   },
+   {
+    "direction": "[story: the imagined flames vanish; the camera goes in through your open mouth: no fire at all, only a small chilli-red capsaicin character on your tongue]",
+    "narration": "But there's no fire. What you feel comes from a molecule called capsaicin."
+   },
+   {
+    "direction": "[story: close-up: water rushes past the capsaicin character, which folds its arms and stays put]",
+    "narration": "Pure capsaicin doesn't mix with water, so plain water usually can't remove it."
+   },
+   {
+    "direction": "[story: next to it a sensor: an alarm bell with a thermometer climbing past 109 degrees]",
+    "narration": "Your body has a sensor that fires when heat passes 109 degrees Fahrenheit."
+   },
+   {
+    "direction": "[story: capsaicin jumps on the alarm button while the thermometer stays low]",
+    "narration": "Capsaicin sets it off too. The fire you feel is your heat sensor."
+   },
+   {
+    "direction": "[story: back out: you drink cold milk; inside, little casein helpers carry capsaicin off]",
+    "narration": "You try cold milk instead. Its caseins may carry some relief."
+   },
+   {
+    "direction": "[story: you, calm, with your glass of milk; capsaicin waves from the chilli on the plate]",
+    "narration": "So what do you grab: milk, or nothing?"
+   },
+   {
+    "direction": "[follow: The why behind food]",
+    "narration": "Subscribe for another bite of food science tomorrow."
+   }
+  ],
+  "film": "ch06-water-vs-chilli"
+ },
+ "revisions": 0,
+ "agents": {
+  "researcher": "claude-code (sonnet)",
+  "writer": "claude-code (sonnet)"
+ },
+ "dev": {
+  "date": "2027-01-02",
+  "props": [],
+  "directions": "591a5806c3e871ed",
+  "ok": true,
+  "problems": [],
+  "preview": "renders/previews/2027-01-02/ch06-food-2027-01-01-9/sheet.jpg",
+  "agent": "claude-code (opus)"
+ },
+ "previous_draft": {
+  "title": "Why Your Glass of Water Loses to a Chilli",
+  "question": "If there is no fire, what burns?",
+  "answer": "your heat sensor",
+  "talk": "So what do you grab: milk, or nothing?",
+  "shape": "mistake",
+  "opening": {
+   "kind": "myth",
+   "text": "Water puts out chilli fire"
+  },
+  "unique_insight": "A chilli burn is a heat sensor being switched on, which is why plain water does so little.",
+  "description": "You bite a hot chilli and reach for water, but the burn stays. The reason is a heat sensor in your body and a molecule water handles badly.",
+  "tags": [
+   "food science",
+   "chilli",
+   "capsaicin",
+   "spicy",
+   "kitchen chemistry"
+  ],
+  "format": "F4",
+  "hook": "H4",
+  "pillar": "Taste & Senses",
+  "fact_ids": [
+   "f1",
+   "f2",
+   "f3",
+   "f4",
+   "f5"
+  ],
+  "scenes": [
+   {
+    "direction": "[story: at a kitchen table you bite into a red chilli; your eyes go wide and your face flushes]",
+    "narration": "You bite a really hot chilli, and your whole mouth catches fire."
+   },
+   {
+    "direction": "[story: you grab a tall glass of water and gulp it, picturing a fire hose on little flames]",
+    "narration": "You grab a big glass of water. Water puts out fire, right?"
+   },
+   {
+    "direction": "[story: you lower the empty glass, still fanning your open mouth]",
+    "narration": "You swallow it all, and the burn just hangs on."
+   },
+   {
+    "direction": "[story: the imagined flames vanish; the camera goes in through your open mouth: no fire at all, only a small chilli-red capsaicin character on your tongue]",
+    "narration": "But there's no fire. What you feel comes from a molecule called capsaicin."
+   },
+   {
+    "direction": "[story: close-up: water rushes past the capsaicin character, which folds its arms and stays put]",
+    "narration": "Pure capsaicin doesn't mix with water, so plain water usually can't remove it."
+   },
+   {
+    "direction": "[story: next to it a sensor: an alarm bell with a thermometer climbing past 109 degrees]",
+    "narration": "Your body has a sensor that fires when heat passes 109 degrees Fahrenheit."
+   },
+   {
+    "direction": "[story: capsaicin jumps on the alarm button while the thermometer stays low]",
+    "narration": "Capsaicin sets it off too. The fire you feel is your heat sensor."
+   },
+   {
+    "direction": "[story: back out: you drink cold milk; inside, little casein helpers carry capsaicin off]",
+    "narration": "You try cold milk instead. Its caseins may carry some relief."
+   },
+   {
+    "direction": "[story: you, calm, with your glass of milk; capsaicin waves from the chilli on the plate]",
+    "narration": "So what do you grab: milk, or nothing?"
+   },
+   {
+    "direction": "[follow: The why behind food]",
+    "narration": "Subscribe for another bite of food science tomorrow."
+   }
+  ],
+  "film": "ch06-water-vs-chilli"
+ },
+ "review": {
+  "verdict": "pass",
+  "scores": {
+   "accuracy": 9,
+   "originality": 9,
+   "hook": 8,
+   "clarity": 9,
+   "brand_fit": 9,
+   "policy": 9,
+   "visuals": 8,
+   "retention": 8
+  },
+  "watch": {
+   "3": "Stay: red face, flame, a glass of water and a question.",
+   "8": "Stay: the flame goes out as he drinks, will it last?",
+   "15": "Very good: through the open mouth, and there is no fire.",
+   "25": "Clear: heat climbs past 109 and the bell rings.",
+   "end": "Warm and funny: milk helps a bit, the face stays slightly red."
+  },
+  "issues": [
+   "Minor: about 0.2 s of caption over the casein faces while the camera leaves the mouth"
+  ],
+  "edits": []
+ }
+}

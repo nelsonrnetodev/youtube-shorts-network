@@ -259,3 +259,45 @@ def test_a_site_that_refuses_the_runner_never_verifies():
     r = sources.verify([{"id": "f1", "claim": "Posh dates from 1914", "quote": "Posh is first recorded in 1914 as a word.",
                          "source_url": "https://www.merriam-webster.com/wordplay/posh"}], fetch=lambda u: page)
     assert not r[0]["verified"] and "runner" in r[0]["why"]
+
+
+def test_a_busy_page_is_asked_again_and_a_refusal_is_not(monkeypatch):
+    """2027-01-02: Wikipedia answered 429 while ten drafts were checked in a row; on the runner that
+    would have rejected good drafts."""
+    import io
+    import urllib.error
+    from email.message import Message
+
+    calls, slept = [], []
+
+    class Page(io.BytesIO):
+        headers = Message()
+
+    def answer(codes, retry_after=None):
+        def urlopen(req, timeout):
+            calls.append(req.full_url)
+            code = codes.pop(0)
+            if code == 200:
+                return Page(b"<p>Forty metres tall.</p>")
+            h = Message()
+            if retry_after:
+                h["Retry-After"] = retry_after
+            raise urllib.error.HTTPError(req.full_url, code, "no", h, None)
+        return urlopen
+
+    monkeypatch.setattr(sources.time, "sleep", slept.append)
+    monkeypatch.setattr(sources.urllib.request, "urlopen", answer([429, 503, 200]))
+    assert "Forty metres" in sources._fetch("https://example.org/a")
+    assert len(calls) == 3 and slept == list(sources.WAITS[:2])
+
+    slept.clear()
+    monkeypatch.setattr(sources.urllib.request, "urlopen", answer([429, 200], retry_after="3600"))
+    sources._fetch("https://example.org/b")
+    assert slept == [60]          # never longer than a minute
+
+    for codes, tries in (([404], 1), ([429] * 4, 4)):
+        calls.clear()
+        monkeypatch.setattr(sources.urllib.request, "urlopen", answer(list(codes)))
+        with pytest.raises(urllib.error.HTTPError):
+            sources._fetch("https://example.org/c")
+        assert len(calls) == tries

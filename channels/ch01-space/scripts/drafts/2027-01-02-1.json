@@ -1,0 +1,167 @@
+{
+ "channel": "ch01-space",
+ "date": "2027-01-02",
+ "topic": {
+  "working_title": "The tool bag that got away",
+  "pillar": "Mission Minute",
+  "format": "F2",
+  "hook": "H2",
+  "angle": "You are on a spacewalk wiping grease, you bump a tool bag and watch it float away; it did not vanish into deep space, it kept orbiting, could be seen from Earth and months later burned up.",
+  "why_it_works": "A small everyday mistake in the strangest place.",
+  "premise": "A spacewalker loses a tool bag.",
+  "props": [],
+  "facts": [
+   {
+    "id": "f1",
+    "claim": "On a spacewalk, Heidemarie Stefanyshyn-Piper found grease from a grease gun inside her tool bag.",
+    "source_url": "https://en.wikipedia.org/wiki/Heidemarie_Stefanyshyn-Piper",
+    "quote": "she noticed a significant amount of grease in her tool bag. \"I think we had a grease gun explode in the large bag, because there's grease in the bag,\""
+   },
+   {
+    "id": "f2",
+    "claim": "While cleaning the grease she accidentally pushed the bag aside.",
+    "source_url": "https://en.wikipedia.org/wiki/Heidemarie_Stefanyshyn-Piper",
+    "quote": "Mission Control managers instructed Stefanyshyn-Piper to clean up the grease using a dry wipe, and while she was doing the cleanup, she accidentally pushed aside the bag."
+   },
+   {
+    "id": "f3",
+    "claim": "She said it was disheartening to watch it float away.",
+    "source_url": "https://en.wikipedia.org/wiki/Heidemarie_Stefanyshyn-Piper",
+    "quote": "that definitely was not the high point of the EVA. It was very disheartening to watch it float away."
+   },
+   {
+    "id": "f4",
+    "claim": "While in orbit the bag was visible from the ground using a telescope.",
+    "source_url": "https://en.wikipedia.org/wiki/Heidemarie_Stefanyshyn-Piper",
+    "quote": "When in orbit, it was visible from the ground using a telescope."
+   },
+   {
+    "id": "f5",
+    "claim": "The bag orbited Earth as debris and burned up entering the atmosphere west of Mexico on August 3, 2009.",
+    "source_url": "https://en.wikipedia.org/wiki/Heidemarie_Stefanyshyn-Piper",
+    "quote": "The bag and its contents entered Low Earth Orbit as space debris , where it eventually burned-up as it entered the Earth's atmosphere west of Mexico on August 3, 2009."
+   },
+   {
+    "id": "f6",
+    "claim": "Her spacewalk partner had the same items, so they could share.",
+    "source_url": "https://en.wikipedia.org/wiki/Heidemarie_Stefanyshyn-Piper",
+    "quote": "managers on the ground determined that Bowen had all those items in his bag, and the two could share equipment."
+   },
+   {
+    "id": "f7",
+    "claim": "The bag was lost on a spacewalk on November 18, 2008.",
+    "source_url": "https://en.wikipedia.org/wiki/Heidemarie_Stefanyshyn-Piper",
+    "quote": "During the first EVA of STS-126 on November 18, 2008, as Stefanyshyn-Piper was preparing to begin work on the Solar Alpha Rotary Joint"
+   }
+  ]
+ },
+ "draft": {
+  "title": "You Drop a Tool Bag on a Spacewalk. Where Does It Go?",
+  "question": "Where does the lost tool bag go?",
+  "answer": "burned up",
+  "talk": "Would you own up, or blame the grease?",
+  "shape": "mistake",
+  "opening": {
+   "kind": "statement",
+   "text": "Don't let go"
+  },
+  "format": "F2",
+  "hook": "H2",
+  "pillar": "Mission Minute",
+  "unique_insight": "A tool bag lost on a spacewalk does not sail into deep space; it keeps circling Earth.",
+  "description": "You are on a spacewalk and your tool bag drifts off. It is based on astronaut Heidemarie Stefanyshyn-Piper's real spacewalk in 2008.",
+  "tags": [
+   "space",
+   "astronauts",
+   "spacewalk",
+   "space station",
+   "space debris"
+  ],
+  "fact_ids": [
+   "f1",
+   "f2",
+   "f3",
+   "f4",
+   "f5",
+   "f6",
+   "f7"
+  ],
+  "scenes": [
+   {
+    "direction": "[story: an astronaut outside the space station reaches out as a white tool bag drifts away from her glove, Earth below]",
+    "narration": "You are on a spacewalk, and your tool bag floats away."
+   },
+   {
+    "direction": "[story: time winds back: the bag flies to her and opens, grease on the tools; she wipes with a blue cloth and the wiping hand shoves the bag away]",
+    "narration": "Rewind. You find grease in your bag. While you wipe, you push it aside by accident."
+   },
+   {
+    "direction": "[story: the bag shrinks against the black, her greasy glove still held out after it]",
+    "narration": "You can only watch. It's gone into deep space forever, you think."
+   },
+   {
+    "direction": "[story: her spacewalk partner opens his own bag and hands her a tool; the two work on together]",
+    "narration": "Your partner has the same tools, so you share and keep working."
+   },
+   {
+    "direction": "[story: the camera leaves the two and follows the bag, then draws back until the whole Earth is seen and the bag goes round it]",
+    "narration": "But it stays in orbit."
+   },
+   {
+    "direction": "[story: on the night side a person looks up a backyard telescope; the round view shows the bag tumbling past]",
+    "narration": "It keeps circling Earth, and people on the ground can see it through a telescope."
+   },
+   {
+    "direction": "[story: the bag circles lower and lower, then drops toward the sea west of Mexico and starts to glow]",
+    "narration": "Months later, it drops into the air west of Mexico."
+   },
+   {
+    "direction": "[story: the bag flares into a streak of light and is gone; the camera comes back to the astronaut, who looks at her empty, greasy glove]",
+    "narration": "It never reached deep space. It burned up. Would you own up, or blame the grease?"
+   },
+   {
+    "direction": "[follow: Another trip tomorrow]",
+    "narration": "Subscribe for another trip off the planet tomorrow."
+   }
+  ],
+  "film": "ch01-lost-tool-bag"
+ },
+ "revisions": 0,
+ "agents": {
+  "researcher": "claude-code (sonnet)",
+  "writer": "claude-code (sonnet)"
+ },
+ "dev": {
+  "date": "2027-01-01",
+  "props": [],
+  "directions": "6e3d1f2dfa0c6144",
+  "ok": true,
+  "problems": [],
+  "preview": "renders/previews/2027-01-01/ch01-space-2027-01-01-9/sheet.jpg",
+  "agent": "claude-code (opus)"
+ },
+ "review": {
+  "verdict": "pass",
+  "scores": {
+   "accuracy": 9,
+   "originality": 9,
+   "hook": 8,
+   "clarity": 9,
+   "brand_fit": 9,
+   "policy": 9,
+   "visuals": 9,
+   "retention": 8
+  },
+  "watch": {
+   "3": "The tool bag is drifting off my glove: can I still grab it?",
+   "8": "Time went back and there is grease in the bag: how did that lose it?",
+   "15": "The bag shrinks into the dark: is it really gone into deep space forever?",
+   "25": "No, it stays in orbit and circles the Earth: where does it end up?",
+   "end": "It burned up west of Mexico; the grease is still on my glove, so do I admit it? Talk: I would own up, everybody saw the grease anyway; others will blame the grease gun."
+  },
+  "issues": [
+   "Checked again after the fixes: the bag is whole and drifts in the opening, the tool and the joint are clear of the captions, the way back and the grease on the glove are easy to read, the button no longer covers the blue bag. Nothing blocks."
+  ],
+  "edits": []
+ }
+}

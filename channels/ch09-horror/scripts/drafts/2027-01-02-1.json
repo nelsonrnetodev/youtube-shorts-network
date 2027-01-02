@@ -1,0 +1,119 @@
+{
+ "channel": "ch09-horror",
+ "date": "2027-01-02",
+ "topic": {
+  "working_title": "My house inside a snow globe",
+  "pillar": "POV Nightmares",
+  "format": "F2",
+  "hook": "H4",
+  "angle": "Ezra is given a snow globe that holds his own house exactly; what happens to the globe happens to the house, and then he sees someone is holding his house too.",
+  "why_it_works": "One globe the viewer can track, calm dread, and a choice people argue about: break it or shelve it.",
+  "premise": "Ezra Vale is handed a snow globe with his own house inside, exactly.",
+  "wrong_detail": "When he shakes it, snow falls outside his window too.",
+  "twist": "In the globe's window someone tiny holds a smaller globe, and a huge eye fills Ezra's real window.",
+  "props": [],
+  "facts": []
+ },
+ "draft": {
+  "title": "Inside This Snow Globe, My Upstairs Light Comes On",
+  "question": "Why does the house do what the globe does?",
+  "answer": "holding my house",
+  "talk": "Would you break your globe, or shelve it gently?",
+  "shape": "object",
+  "opening": {
+   "kind": "statement",
+   "text": "That is my roof"
+  },
+  "format": "F2",
+  "hook": "H4",
+  "pillar": "POV Nightmares",
+  "unique_insight": "The man with a snow globe of his house learns that his house is a snow globe too.",
+  "description": "Fiction. Ezra Vale unwraps a snow globe with his own house inside, shakes it, and watches the snow start outside. Original story.",
+  "tags": [
+   "horror",
+   "scary stories",
+   "short horror",
+   "snow globe",
+   "creepy"
+  ],
+  "fact_ids": [],
+  "scenes": [
+   {
+    "direction": "[story: Ezra at a table in his living room holds a snow globe; inside it a tiny copy of his own house]",
+    "narration": "The snow globe in my hands has my house inside."
+   },
+   {
+    "direction": "[story: wrapping paper on the floor; Ezra turns the globe and compares its red door and crooked chimney with a framed window view]",
+    "narration": "I'm Ezra Vale. I unwrap it alone. Same red door, same crooked chimney."
+   },
+   {
+    "direction": "[story: Ezra shakes the globe; snow swirls inside it and at the same moment snow falls past the real window]",
+    "narration": "I shake it, and snow falls outside my window too. Just winter, I tell myself."
+   },
+   {
+    "direction": "[story: he sets the globe on the table; a tiny warm light comes on in its upstairs room]",
+    "narration": "I set it down. Upstairs in the globe, a little light comes on."
+   },
+   {
+    "direction": "[story: Ezra freezes and looks at the ceiling; dust drops from one spot above him]",
+    "narration": "Then I hear a step, upstairs, right above me. I live alone."
+   },
+   {
+    "direction": "[story: Ezra kneels at the table and puts his eye close to the globe's tiny upstairs window]",
+    "narration": "But I don't go up. I bend close and look into the little window."
+   },
+   {
+    "direction": "[story: inside the tiny window a tiny man holds an even smaller globe, then slowly tips his head back to look up]",
+    "narration": "Someone tiny stands there, holding a smaller globe. He slowly looks up."
+   },
+   {
+    "direction": "[story: Ezra turns his head up to the real window; one huge calm eye fills it; he lifts the globe level and holds it very still]",
+    "narration": "So I look up too. An eye fills my window. Someone is holding my house. Would you break your globe, or shelve it gently?"
+   },
+   {
+    "direction": "[follow: Stay with me]",
+    "narration": "Subscribe, and I'll tell you another one tomorrow."
+   }
+  ],
+  "film": "ch09-snow-globe"
+ },
+ "revisions": 0,
+ "agents": {
+  "researcher": "claude-code (sonnet)",
+  "writer": "claude-code (sonnet)"
+ },
+ "dev": {
+  "date": "2027-01-01",
+  "props": [],
+  "directions": "a964cbd88c8181ea",
+  "ok": true,
+  "problems": [],
+  "preview": "renders/previews/2027-01-01/ch09-horror-2027-01-01-9/sheet.jpg",
+  "agent": "claude-code (opus)"
+ },
+ "review": {
+  "verdict": "pass",
+  "scores": {
+   "accuracy": 10,
+   "originality": 9,
+   "hook": 8,
+   "clarity": 9,
+   "brand_fit": 9,
+   "policy": 10,
+   "visuals": 9,
+   "retention": 9
+  },
+  "watch": {
+   "3": "Why is his own house inside the globe he just unwrapped?",
+   "8": "Door and chimney match exactly: what happens when he does something to the globe?",
+   "15": "Snow fell outside when he shook it, so what will the globe do next?",
+   "25": "A light came on upstairs in the globe and he lives alone: who is up there?",
+   "end": "An eye fills his window, so he is inside a globe too; the viewer waits to see whether it will be shaken. Talk: I would shelve it, very gently, because somebody holds mine; others will say break it."
+  },
+  "issues": [
+   "Ceiling shot checked again after the fix: the globe is clear of the captions except for its lowest part. Nothing blocks.",
+   "Minor, not blocking: the first 4 s are calm."
+  ],
+  "edits": []
+ }
+}

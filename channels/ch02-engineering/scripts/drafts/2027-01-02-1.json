@@ -1,0 +1,215 @@
+{
+ "channel": "ch02-engineering",
+ "date": "2027-01-02",
+ "topic": {
+  "working_title": "Your Tape Measure's Hook Is Loose on Purpose",
+  "pillar": "Everyday Objects",
+  "format": "F2",
+  "hook": "H1",
+  "angle": "The hook slides by its own thickness so inside and outside measurements are both accurate.",
+  "why_it_works": "Almost everyone has wiggled that hook and thought it was broken.",
+  "story": "You pull out your tape measure and the metal hook wobbles. You think it is broken and reach for glue. Then you hook it over a board, and push it against a wall: the hook slides its own thickness each way.",
+  "facts": [
+   {
+    "id": "f1",
+    "claim": "Construction tape measures have a hook on the end to aid measuring.",
+    "source_url": "https://en.wikipedia.org/wiki/Tape_measure",
+    "quote": "This type of tape measure will have a hook on the end to aid measuring."
+   },
+   {
+    "id": "f2",
+    "claim": "The hook is held by loose rivets through oval holes.",
+    "source_url": "https://en.wikipedia.org/wiki/Tape_measure",
+    "quote": "The hook is connected to the tape with loose rivets through oval holes"
+   },
+   {
+    "id": "f3",
+    "claim": "The hook moves its own thickness so inside and outside measurements are accurate.",
+    "source_url": "https://en.wikipedia.org/wiki/Tape_measure",
+    "quote": "can move a distance equal to its thickness, to provide both inside and outside measurements that are accurate."
+   },
+   {
+    "id": "f4",
+    "claim": "End accuracy depends on the hook's sliding mechanism and thickness.",
+    "source_url": "https://en.wikipedia.org/wiki/Tape_measure",
+    "quote": "The accuracy for the end of a retractable tape measure is dependent on the hook's sliding mechanism and thickness."
+   }
+  ],
+  "props": []
+ },
+ "draft": {
+  "title": "Should You Glue That Wobbly Tape Measure Hook?",
+  "question": "Why does the hook wobble?",
+  "answer": "its own thickness",
+  "talk": "Did you ever think yours was broken?",
+  "shape": "mistake",
+  "opening": {
+   "kind": "question",
+   "text": "Is your tape measure broken?"
+  },
+  "unique_insight": "The wobble in a tape measure hook is exactly what keeps both kinds of measurement accurate.",
+  "description": "You find the hook on your tape measure wobbling and reach for the glue. A board and a wall show why it is built to move.",
+  "tags": [
+   "engineering",
+   "tape measure",
+   "how it works",
+   "tools",
+   "workshop"
+  ],
+  "format": "F2",
+  "hook": "H1",
+  "pillar": "Everyday Objects",
+  "fact_ids": [
+   "f1",
+   "f2",
+   "f3",
+   "f4"
+  ],
+  "scenes": [
+   {
+    "direction": "[story: in a small workshop, you pull out your tape measure and the metal hook at its end wobbles between your fingers]",
+    "narration": "The little metal hook on your tape measure wobbles. Something seems wrong."
+   },
+   {
+    "direction": "[story: a board waits to be measured; you frown and uncap a tube of glue over the hook]",
+    "narration": "You wiggle it, and it rattles. You want true measurements, so you grab the glue. Surely the thing is broken."
+   },
+   {
+    "direction": "[story: your hand with the glue stops just above the hook; the hook slides a little on its own]",
+    "narration": "But it's loose on purpose."
+   },
+   {
+    "direction": "[story: big close-up of the hook: two rivets sit loosely in oval holes and the hook glides back and forth]",
+    "narration": "Look closely. Loose rivets sit in oval holes, so the hook can slide."
+   },
+   {
+    "direction": "[story: you hook the end over the edge of the board and pull the tape; the hook slides out]",
+    "narration": "You hook it over a board and pull. The hook slides out."
+   },
+   {
+    "direction": "[story: you push the end of the tape against a wall; the hook slides back in]",
+    "narration": "Then you push it against a wall. The hook slides back in."
+   },
+   {
+    "direction": "[story: the board and the wall side by side, the tape reading cleanly on both]",
+    "narration": "Outside or inside, your reading stays accurate, because that slide has a size."
+   },
+   {
+    "direction": "[story: close-up: a ghost copy of the thin hook metal fits exactly into the gap it travels; you put the glue away]",
+    "narration": "The hook moves exactly its own thickness. Glue would ruin that. Did you ever think yours was broken?"
+   },
+   {
+    "direction": "[follow: See inside your tools]",
+    "narration": "Subscribe, and we open up another object tomorrow."
+   }
+  ],
+  "film": "ch02-loose-hook"
+ },
+ "revisions": 0,
+ "agents": {
+  "researcher": "claude-code (sonnet)",
+  "writer": "claude-code (sonnet)"
+ },
+ "dev": {
+  "date": "2027-01-02",
+  "props": [],
+  "directions": "ee80889d427c86a4",
+  "ok": true,
+  "problems": [],
+  "preview": "renders/previews/2027-01-02/ch02-engineering-2027-01-01-9/sheet.jpg",
+  "agent": "claude-code (opus)"
+ },
+ "previous_draft": {
+  "title": "Should You Glue That Wobbly Tape Measure Hook?",
+  "question": "Why does the hook wobble?",
+  "answer": "its own thickness",
+  "talk": "Did you ever think yours was broken?",
+  "shape": "mistake",
+  "opening": {
+   "kind": "question",
+   "text": "Broken, or on purpose?"
+  },
+  "unique_insight": "The wobble in a tape measure hook is exactly what keeps both kinds of measurement accurate.",
+  "description": "You find the hook on your tape measure wobbling and reach for the glue. A board and a wall show why it is built to move.",
+  "tags": [
+   "engineering",
+   "tape measure",
+   "how it works",
+   "tools",
+   "workshop"
+  ],
+  "format": "F2",
+  "hook": "H1",
+  "pillar": "Everyday Objects",
+  "fact_ids": [
+   "f1",
+   "f2",
+   "f3",
+   "f4"
+  ],
+  "scenes": [
+   {
+    "direction": "[story: in a small workshop, you pull out your tape measure and the metal hook at its end wobbles between your fingers]",
+    "narration": "The little metal hook on your tape measure wobbles. Something seems wrong."
+   },
+   {
+    "direction": "[story: a board waits to be measured; you frown and uncap a tube of glue over the hook]",
+    "narration": "You wiggle it, and it rattles. You want true measurements, so you grab the glue. Surely the thing is broken."
+   },
+   {
+    "direction": "[story: your hand with the glue stops just above the hook; the hook slides a little on its own]",
+    "narration": "But it's loose on purpose."
+   },
+   {
+    "direction": "[story: big close-up of the hook: two rivets sit loosely in oval holes and the hook glides back and forth]",
+    "narration": "Look closely. Loose rivets sit in oval holes, so the hook can slide."
+   },
+   {
+    "direction": "[story: you hook the end over the edge of the board and pull the tape; the hook slides out]",
+    "narration": "You hook it over a board and pull. The hook slides out."
+   },
+   {
+    "direction": "[story: you push the end of the tape against a wall; the hook slides back in]",
+    "narration": "Then you push it against a wall. The hook slides back in."
+   },
+   {
+    "direction": "[story: the board and the wall side by side, the tape reading cleanly on both]",
+    "narration": "Outside or inside, your reading stays accurate, because that slide has a size."
+   },
+   {
+    "direction": "[story: close-up: a ghost copy of the thin hook metal fits exactly into the gap it travels; you put the glue away]",
+    "narration": "The hook moves exactly its own thickness. Glue would ruin that. Did you ever think yours was broken?"
+   },
+   {
+    "direction": "[follow: See inside your tools]",
+    "narration": "Subscribe, and we open up another object tomorrow."
+   }
+  ],
+  "film": "ch02-loose-hook"
+ },
+ "review": {
+  "verdict": "pass",
+  "scores": {
+   "accuracy": 9,
+   "originality": 8,
+   "hook": 8,
+   "clarity": 8,
+   "brand_fit": 9,
+   "policy": 9,
+   "visuals": 8,
+   "retention": 7
+  },
+  "watch": {
+   "3": "Stay: the title names my tape measure and the hook wobbles in front of me.",
+   "8": "Stay: worried face and rattling hook, both fully in view.",
+   "15": "Clear: rivets in oval holes, the hook slides.",
+   "25": "Clear: the hook slides out in full view, zero is the board edge.",
+   "end": "Satisfying: the mint block is exactly as thick as the hook."
+  },
+  "issues": [
+   "Minor: the last 4 s are calm (slow push-in only)",
+   "Minor: the title touches the hair and brows, not the eyes"
+  ],
+  "edits": []
+ }
+}
