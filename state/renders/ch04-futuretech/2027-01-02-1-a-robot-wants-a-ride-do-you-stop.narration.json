@@ -1,0 +1,14 @@
+{
+ "source": "OpenAI gpt-4o-mini-tts, stock voice 'alloy'",
+ "provider": "openai",
+ "model": "gpt-4o-mini-tts",
+ "voice": "alloy",
+ "timing_source": "transcription",
+ "characters": 634,
+ "cache": "data/narration/90f7492480875efb.raw.mp3",
+ "kind": "ai_voice",
+ "script": "/home/runner/work/youtube-shorts-network/youtube-shorts-network/channels/ch04-futuretech/scripts/auto/2027-01-02-1-a-robot-wants-a-ride-do-you-stop.md",
+ "duration_s": 42.83,
+ "engine": "OpenMotion story engine (three.js r180, P-48)",
+ "inputs_sha": "3cb684066ddb35d07aa5f7718ae8d0cec6dd0d589a908cf58892bb6e15296db7"
+}
